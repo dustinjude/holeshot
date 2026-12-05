@@ -149,8 +149,8 @@ async function loadRiggedModel(modelFolder: string, maxAniso: number): Promise<L
 
   root.traverse(o => {
     if (o instanceof THREE.Mesh) {
-      o.frustumCulled = false;
-      o.castShadow = true;
+      o.frustumCulled = !(o as THREE.SkinnedMesh).isSkinnedMesh;
+      o.castShadow = false; // Grounded contact discs avoid 18x expensive skinned shadow-pass skinning on iOS!
       o.receiveShadow = true;
       const mats = Array.isArray(o.material) ? o.material : [o.material];
       for (const m of mats) {
@@ -247,25 +247,32 @@ async function loadRiggedModel(modelFolder: string, maxAniso: number): Promise<L
   return { wrap, root, clips, bones, idleQuats };
 }
 
-// 1:1 Offscreen 3D Portrait Studio — renders each character's actual 3D head for Phone & Dialogue UI!
+// Lazy On-Demand 3D Portrait Studio — 0ms instant stylized fallback at boot (ZERO readRenderTargetPixels freezes!),
+// snapping real 3D headshots ONLY on-demand when opening Dialogue or Wardrobe!
 class PortraitStudio {
-  private rt: THREE.WebGLRenderTarget;
-  private scene = new THREE.Scene();
+  private rt: THREE.WebGLRenderTarget | null = null;
+  private scene: THREE.Scene | null = null;
   private cam = new THREE.PerspectiveCamera(28, 1, 0.1, 12);
-  private rimLight: THREE.DirectionalLight;
+  private rimLight: THREE.DirectionalLight | null = null;
   private canvas: HTMLCanvasElement;
   private ctx: CanvasRenderingContext2D;
   private cache = new Map<string, string>();
-  private pxBuf: Uint8Array;
+  private fallbackCache = new Map<string, string>();
+  private pxBuf: Uint8Array | null = null;
 
   constructor() {
     const size = 160;
-    this.rt = new THREE.WebGLRenderTarget(size, size, { type: THREE.UnsignedByteType });
-    this.pxBuf = new Uint8Array(size * size * 4);
     this.canvas = document.createElement("canvas");
     this.canvas.width = this.canvas.height = size;
     this.ctx = this.canvas.getContext("2d")!;
+  }
 
+  private ensureStudio() {
+    if (this.scene) return;
+    const size = 160;
+    this.rt = new THREE.WebGLRenderTarget(size, size, { type: THREE.UnsignedByteType });
+    this.pxBuf = new Uint8Array(size * size * 4);
+    this.scene = new THREE.Scene();
     this.scene.add(new THREE.HemisphereLight(0xf6fbff, 0x3b4e6c, 1.95));
     const key = new THREE.DirectionalLight(0xfff4e4, 2.85);
     key.position.set(0.9, 2.2, 2.6);
@@ -279,11 +286,45 @@ class PortraitStudio {
   }
 
   public get(id: string): string {
-    return this.cache.get(id) || "";
+    const hit = this.cache.get(id);
+    if (hit) return hit;
+    const fb = this.fallbackCache.get(id);
+    if (fb) return fb;
+    const def = CAST.find(c => c.id === id);
+    const label = def ? def.name.slice(0, 2).toUpperCase() : id === "player" ? "YOU" : id.slice(0, 2).toUpperCase();
+    const accent = def?.color || "#35e2f5";
+    const ctx = this.ctx;
+    ctx.clearRect(0, 0, 160, 160);
+    const g = ctx.createRadialGradient(80, 56, 12, 80, 80, 86);
+    g.addColorStop(0, accent);
+    g.addColorStop(0.55, "#15253c");
+    g.addColorStop(1, "#09101d");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 160, 160);
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.arc(80, 80, 74, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 54px 'Archivo Black', Inter, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(label, 80, 84);
+    const url = this.canvas.toDataURL("image/png");
+    this.fallbackCache.set(id, url);
+    return url;
+  }
+
+  public hasRealSnap(id: string): boolean {
+    return this.cache.has(id);
   }
 
   public snap(renderer: THREE.WebGLRenderer, id: string, rigWrap: THREE.Group, accentHex: string, force = false) {
     if (!force && this.cache.has(id)) return;
+    this.ensureStudio();
+    if (!this.scene || !this.rt || !this.pxBuf || !this.rimLight) return;
+
     const prevParent = rigWrap.parent;
     const prevPos = rigWrap.position.clone();
     const prevRot = rigWrap.rotation.clone();
@@ -314,7 +355,7 @@ class PortraitStudio {
       img.data.set(this.pxBuf.subarray(srcRow, srcRow + 160 * 4), dstRow);
     }
     this.ctx.putImageData(img, 0, 0);
-    this.cache.set(id, this.canvas.toDataURL("image/jpeg", 0.88));
+    this.cache.set(id, this.canvas.toDataURL("image/jpeg", 0.86));
 
     // Restore actor rig cleanly back into world
     this.scene.remove(rigWrap);
@@ -525,6 +566,9 @@ export class CharacterSystem {
     group.add(disc);
   }
 
+  private loadingIds = new Set<string>();
+  private lazyCooldown = 0;
+
   public async setPlayerOutfit(modelName: string) {
     if (this.currentOutfit === modelName && this.player.rigWrap) return;
     this.currentOutfit = modelName;
@@ -534,7 +578,31 @@ export class CharacterSystem {
     }
     const rig = await loadRiggedModel(modelName, this.maxAniso);
     this.bindRig(this.player, rig, "#35e2f5");
-    this.portraits.snap(this.renderer, "player", rig.wrap, "#35e2f5", true);
+  }
+
+  public ensurePortrait(charId: string): string {
+    if (this.portraits.hasRealSnap(charId)) return this.portraits.get(charId);
+    const actor = charId === "player" ? this.player : this.npcs.find(n => n.id === charId);
+    if (actor?.rigWrap) {
+      this.portraits.snap(this.renderer, actor.id, actor.rigWrap, actor.def?.color || "#35e2f5");
+    }
+    return this.portraits.get(charId);
+  }
+
+  public async ensureNpcLoaded(npcId: string): Promise<void> {
+    const actor = this.npcs.find(n => n.id === npcId);
+    if (!actor || actor.rigWrap || this.loadingIds.has(npcId)) return;
+    const def = actor.def;
+    if (!def) return;
+    this.loadingIds.add(npcId);
+    try {
+      const rig = await loadRiggedModel(def.id, this.maxAniso);
+      this.bindRig(actor, rig, def.color);
+    } catch (err) {
+      console.warn("Could not load rigged model:", def.id, err);
+    } finally {
+      this.loadingIds.delete(npcId);
+    }
   }
 
   public async spawnCast(onProgress?: (loaded: number, total: number) => void, priorityIds?: string[]) {
@@ -542,14 +610,17 @@ export class CharacterSystem {
     const total = CAST.length;
     const beaconGeo = new THREE.OctahedronGeometry(0.09, 0);
 
-    const spawnOne = async (def: CastDef, idx: number) => {
+    // 1. Create all 18 lightweight logical actors immediately (0ms!) so Phone, Map, Story & Pulse work from frame 1!
+    for (let idx = 0; idx < CAST.length; idx++) {
+      const def = CAST[idx];
       const g = new THREE.Group();
       g.position.set(def.home[0], 0, def.home[1]);
       g.rotation.y = def.home[2];
+      g.visible = !isOffshoreZone(def.zone);
       this.addContactDisc(g);
 
       const ring = new THREE.Mesh(
-        new THREE.RingGeometry(0.52, 0.66, 24),
+        new THREE.RingGeometry(0.52, 0.66, 20),
         new THREE.MeshBasicMaterial({ color: def.color, transparent: true, opacity: 0.25, side: THREE.DoubleSide, depthWrite: false })
       );
       ring.rotation.x = -Math.PI / 2;
@@ -563,10 +634,11 @@ export class CharacterSystem {
       beacon.position.y = 2.48;
       beacon.visible = def.racer || !!def.underworld;
       g.add(beacon);
+      g.visible = false;
 
       this.scene.add(g);
 
-      const actor: CharacterActor = {
+      this.npcs.push({
         id: def.id,
         def,
         group: g,
@@ -609,33 +681,19 @@ export class CharacterSystem {
         ring,
         beacon,
         mode: "idle"
-      };
-      this.npcs.push(actor);
-
-      try {
-        const rig = await loadRiggedModel(def.id, this.maxAniso);
-        this.bindRig(actor, rig, def.color);
-        this.portraits.snap(this.renderer, def.id, rig.wrap, def.color);
-      } catch (err) {
-        console.warn("Could not load rigged model:", def.id, err);
-      }
-      loaded++;
-      onProgress?.(loaded, total);
-    };
-
-    const prioSet = new Set(priorityIds || []);
-    const prioList = priorityIds?.length ? CAST.map((d, i) => ({ d, i })).filter(x => prioSet.has(x.d.id)) : CAST.map((d, i) => ({ d, i }));
-    const restList = priorityIds?.length ? CAST.map((d, i) => ({ d, i })).filter(x => !prioSet.has(x.d.id)) : [];
-
-    await Promise.all(prioList.map(x => spawnOne(x.d, x.i)));
-    if (restList.length) {
-      // Stream remaining crew seamlessly in background without blocking play!
-      void (async () => {
-        for (const x of restList) {
-          await spawnOne(x.d, x.i);
-        }
-      })();
+      });
     }
+
+    // 2. ONLY download the priority Bayfront starter cast at boot (~5 models instead of 18 -> 3.5x faster boot, zero stalls!)
+    // Remaining local & offshore cast lazy-load seamlessly when the player walks near them or visits their destination!
+    const prioList = priorityIds?.length ? priorityIds : ["rory", "mateo", "camille", "nico", "vale"];
+    await Promise.all(
+      prioList.map(async id => {
+        await this.ensureNpcLoaded(id);
+        loaded++;
+        onProgress?.(loaded, total);
+      })
+    );
   }
 
   private bindRig(actor: CharacterActor, rig: LoadedRig, accent: string) {
@@ -834,52 +892,83 @@ export class CharacterSystem {
     playerRiding: boolean,
     rels: Record<string, RelState>,
     weather: WeatherMode = "chop",
-    playerHull = 100
+    playerHull = 100,
+    inWaterEvent = false
   ): CharacterActor | null {
+    // During active water events (Race, Drag, Crate Smash, Chase), hide all shore NPCs & skip bone skinning for peak 60fps!
+    if (inWaterEvent) {
+      for (const n of this.npcs) {
+        n.group.visible = false;
+      }
+      return null;
+    }
+
     let nearest: CharacterActor | null = null;
     let bestD = 3.5;
     const followNpc = this.followId ? this.npcs.find(n => n.id === this.followId) || null : null;
     const stormy = weather === "squall";
 
-    // Schedule spontaneous GTA/Sims NPC-to-NPC overheard conversations every ~11-16s
-    this.pairChatCd -= dt;
-    if (this.pairChatCd <= 0 && !this.focusId) {
-      this.pairChatCd = 11 + Math.random() * 6;
-      const avail = this.npcs.filter(
-        n => !isOffshoreZone(n.def?.zone) && n.id !== this.followId && !n.chatPartnerId && !n.targetPos && n.sayT <= 0
-      );
-      if (avail.length >= 2) {
-        const a = avail[Math.floor(Math.random() * avail.length)];
-        let b: CharacterActor | null = null;
-        let bd = 13;
-        for (const cand of avail) {
-          if (cand.id === a.id) continue;
-          const dist = Math.hypot(cand.x - a.x, cand.z - a.z);
-          if (dist < bd) { bd = dist; b = cand; }
+    // Gentle proximity lazy-loading on foot (1 character at a time so there is NEVER a download storm or racing hitch!)
+    if (!playerRiding && !this.focusId) {
+      this.lazyCooldown = Math.max(0, this.lazyCooldown - dt);
+      if (this.lazyCooldown <= 0 && this.loadingIds.size === 0) {
+        let bestCand: CharacterActor | null = null;
+        let bestCandD = 58;
+        for (const n of this.npcs) {
+          if (n.rigWrap) continue;
+          const d = Math.hypot(playerX - n.x, playerZ - n.z);
+          if (d < bestCandD) {
+            bestCandD = d;
+            bestCand = n;
+          }
         }
-        if (b) {
-          a.chatPartnerId = b.id;
-          b.chatPartnerId = a.id;
-          a.chatTimer = 9.0;
-          b.chatTimer = 9.0;
-          const pairKey = `${a.id}:${b.id}`;
-          const script = PAIR_BANTER[pairKey] || GENERIC_DUO[Math.floor(Math.random() * GENERIC_DUO.length)];
-          a.sayTxt = `"${script[0]}"`;
-          a.sayT = 4.2;
-          a.simIcon = script[2];
-          a.simIconT = 6.5;
-          b.simIcon = "💬";
-          b.simIconT = 6.5;
-          // Partner replies 3.2s later via delayed sayCd hook
-          window.setTimeout(() => {
-            if (b && b.chatPartnerId === a.id && !this.focusId) {
-              b.sayTxt = `"${script[1]}"`;
-              b.sayT = 4.4;
-              b.simIcon = script[2];
-              b.simIconT = 4.8;
-              b.greet = 1.6;
-            }
-          }, 3200);
+        if (bestCand) {
+          this.lazyCooldown = 0.65;
+          void this.ensureNpcLoaded(bestCand.id);
+        }
+      }
+    }
+
+    // Schedule spontaneous GTA/Sims NPC-to-NPC overheard conversations every ~11-16s (only while on foot at Marina)
+    if (!playerRiding) {
+      this.pairChatCd -= dt;
+      if (this.pairChatCd <= 0 && !this.focusId) {
+        this.pairChatCd = 11 + Math.random() * 6;
+        const avail = this.npcs.filter(
+          n => !!n.rigWrap && !isOffshoreZone(n.def?.zone) && n.id !== this.followId && !n.chatPartnerId && !n.targetPos && n.sayT <= 0
+        );
+        if (avail.length >= 2) {
+          const a = avail[Math.floor(Math.random() * avail.length)];
+          let b: CharacterActor | null = null;
+          let bd = 13;
+          for (const cand of avail) {
+            if (cand.id === a.id) continue;
+            const dist = Math.hypot(cand.x - a.x, cand.z - a.z);
+            if (dist < bd) { bd = dist; b = cand; }
+          }
+          if (b) {
+            a.chatPartnerId = b.id;
+            b.chatPartnerId = a.id;
+            a.chatTimer = 9.0;
+            b.chatTimer = 9.0;
+            const pairKey = `${a.id}:${b.id}`;
+            const script = PAIR_BANTER[pairKey] || GENERIC_DUO[Math.floor(Math.random() * GENERIC_DUO.length)];
+            a.sayTxt = `"${script[0]}"`;
+            a.sayT = 4.2;
+            a.simIcon = script[2];
+            a.simIconT = 6.5;
+            b.simIcon = "💬";
+            b.simIconT = 6.5;
+            window.setTimeout(() => {
+              if (b && b.chatPartnerId === a.id && !this.focusId) {
+                b.sayTxt = `"${script[1]}"`;
+                b.sayT = 4.4;
+                b.simIcon = script[2];
+                b.simIconT = 4.8;
+                b.greet = 1.6;
+              }
+            }, 3200);
+          }
         }
       }
     }
@@ -889,12 +978,13 @@ export class CharacterSystem {
       if (o.slotId) usedSlots.add(o.slotId);
     }
 
+    const visRange = playerRiding ? 34 : 44;
+
     for (const n of this.npcs) {
       const def = n.def!;
       const ridingWithPlayer = playerRiding && n.id === this.followId;
-      n.group.visible = !ridingWithPlayer;
       if (ridingWithPlayer) {
-        // Keep logical position synced to player so they step off WITH you at Sandbar or Marina!
+        n.group.visible = false;
         n.x = playerX;
         n.z = playerZ;
         continue;
@@ -904,6 +994,13 @@ export class CharacterSystem {
       const dx = playerX - n.x;
       const dz = playerZ - n.z;
       const d = Math.hypot(dx, dz);
+
+      // Strict distance culling: hide & skip all bone skinning/animations for distant NPCs!
+      if (!isFollow && this.focusId !== n.id && d > visRange) {
+        n.group.visible = false;
+        continue;
+      }
+      n.group.visible = Boolean(n.rigWrap);
       const close = !playerRiding && d < 4.3;
 
       if (n.sayT > 0) n.sayT = Math.max(0, n.sayT - dt);

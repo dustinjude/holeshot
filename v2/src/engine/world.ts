@@ -11,6 +11,17 @@ export interface RampSpec {
   height: number;
 }
 
+export interface TrackSample {
+  x: number;
+  z: number;
+  tx: number;
+  tz: number;
+  yaw: number;
+  k: number; // signed curvature (rad/m, positive = turning right)
+  w: number; // lane half-width (meters)
+  s: number; // cumulative arc length
+}
+
 export interface RaceGate {
   x: number;
   z: number;
@@ -18,6 +29,7 @@ export interface RaceGate {
   yaw: number;
   turnDir: "left" | "right" | "start";
   turnSharp: boolean;
+  trackIdx: number;
   group: THREE.Group;
   ring: THREE.Mesh;
   skyBeam: THREE.Mesh;
@@ -163,6 +175,48 @@ function makeBannerTex(title: string, sub: string, accent: string): THREE.Canvas
   return t;
 }
 
+function makeCrateTex(gold: boolean): THREE.CanvasTexture {
+  const c = document.createElement("canvas");
+  c.width = c.height = 256;
+  const x = c.getContext("2d")!;
+  x.fillStyle = gold ? "#3b2608" : "#0b2236";
+  x.fillRect(0, 0, 256, 256);
+
+  // Diagonal hazard border stripes
+  x.strokeStyle = gold ? "#ffd15c" : "#35e2f5";
+  x.lineWidth = 18;
+  x.strokeRect(10, 10, 236, 236);
+
+  // Inner wood/carbon planks & X-bracing
+  x.fillStyle = gold ? "#5a3b0f" : "#11324f";
+  x.fillRect(28, 28, 200, 200);
+  x.strokeStyle = gold ? "rgba(255, 224, 128, 0.85)" : "rgba(92, 238, 255, 0.82)";
+  x.lineWidth = 12;
+  x.beginPath();
+  x.moveTo(32, 32); x.lineTo(224, 224);
+  x.moveTo(224, 32); x.lineTo(32, 224);
+  x.stroke();
+
+  // Center neon emblem badge
+  x.fillStyle = "#08121f";
+  x.beginPath();
+  x.arc(128, 128, 52, 0, Math.PI * 2);
+  x.fill();
+  x.lineWidth = 6;
+  x.strokeStyle = gold ? "#ffd15c" : "#35e2f5";
+  x.stroke();
+  x.fillStyle = gold ? "#ffd15c" : "#ffffff";
+  x.font = "900 54px 'Archivo Black', Impact, sans-serif";
+  x.textAlign = "center";
+  x.textBaseline = "middle";
+  x.fillText(gold ? "★" : "⚡", 128, 132);
+
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+
 export class MiamiWorld {
   public readonly group = new THREE.Group();
   public readonly ramps: RampSpec[] = [
@@ -172,6 +226,8 @@ export class MiamiWorld {
     { x: 96, z: 68, yaw: -0.78, width: 6.0, length: 12.0, height: 2.9 }
   ];
   public readonly raceGates: RaceGate[] = [];
+  public trackPts: TrackSample[] = [];
+  public trackLen = 0;
   public currentCourseId: CourseId = "classic";
   public readonly dropPoints: BayDrop[] = [];
   public readonly crates: SmashCrate[] = [];
@@ -219,6 +275,7 @@ export class MiamiWorld {
   private raceRibbon: THREE.Mesh | null = null;
   private raceRibbonPos: Float32Array | null = null;
   private raceRibbonTex: THREE.CanvasTexture | null = null;
+  private laneGroup: THREE.Group | null = null;
   private dragStripGroup: THREE.Group | null = null;
   private crateGroup = new THREE.Group();
   private walkRing: THREE.Group | null = null;
@@ -1074,49 +1131,202 @@ export class MiamiWorld {
     return t;
   }
 
+  public getStartGridPos(): { x: number; z: number; yaw: number; trackIdx: number } {
+    const N = this.trackPts.length;
+    if (!N) return { x: 0, z: 36, yaw: 0, trackIdx: 0 };
+    // Start 9 spline samples (~26m) before Gate 0, dead center of the lane facing straight at Start/Finish!
+    const g0Idx = this.raceGates[0]?.trackIdx ?? 0;
+    const idx = (g0Idx - 9 + N) % N;
+    const p = this.trackPts[idx];
+    return { x: p.x, z: p.z, yaw: p.yaw, trackIdx: idx };
+  }
+
+  public findTrackIdx(x: number, z: number, hintIdx = -1): number {
+    const pts = this.trackPts;
+    const N = pts.length;
+    if (!N) return 0;
+    let best = 0;
+    let bd = Infinity;
+    if (hintIdx >= 0 && hintIdx < N) {
+      for (let k = -8; k <= 26; k++) {
+        const j = (hintIdx + k + N) % N;
+        const p = pts[j];
+        const d = (p.x - x) * (p.x - x) + (p.z - z) * (p.z - z);
+        if (d < bd) { bd = d; best = j; }
+      }
+      if (bd < 48 * 48) return best;
+    }
+    // Global fallback if far from hint
+    bd = Infinity;
+    for (let i = 0; i < N; i++) {
+      const p = pts[i];
+      const d = (p.x - x) * (p.x - x) + (p.z - z) * (p.z - z);
+      if (d < bd) { bd = d; best = i; }
+    }
+    return best;
+  }
+
   public setCourse(courseId: CourseId) {
-    if (this.currentCourseId === courseId && this.raceGates.length > 0) return;
+    if (this.currentCourseId === courseId && this.raceGates.length > 0 && this.trackPts.length > 0) return;
     this.currentCourseId = courseId;
     for (const old of this.raceGates) {
       this.group.remove(old.group);
     }
     this.raceGates.length = 0;
+    if (this.laneGroup) {
+      this.group.remove(this.laneGroup);
+      this.laneGroup = null;
+    }
 
-    // 3 Distinct 8-Gate Biscayne Bay Pro Tour Circuits
+    // 3 Distinct Non-Intersecting Closed-Loop Biscayne Bay Pro Tour Circuits (clean water clearance around Marina, Lantern, Sandbar & Stiltsville!)
     const COURSE_PTS: Record<CourseId, [number, number][]> = {
       classic: [
-        [0, 58],       // Gate 0: Start/Finish Checkered Arch straight off Marina
-        [-74, 114],    // Gate 1: Sharp Right/Chicane entry
-        [-46, 174],    // Gate 2: Quick Right sweeper
-        [-104, 212],   // Gate 3: Sharp Left hair-pin around north reef
-        [24, 208],     // Gate 4: Fast Right backstretch
-        [112, 146],    // Gate 5: Wide Right sweep toward Sandbar channel
-        [74, 96],      // Gate 6: Sharp Left S-bend
-        [96, 48]       // Gate 7: Final Right sweep back to Start/Finish
+        [0, 74],       // Gate 0: Start/Finish Checkered Arch straight off Marina
+        [-12, 148],    // Gate 1: Full-boost north straight into Turn 1
+        [-74, 196],    // Gate 2: High-speed sweeping right across north bay
+        [-116, 156],   // Gate 3: Sharp right hairpin off Stiltsville channel
+        [-68, 122],    // Gate 4: Fast left S-bend apex!
+        [-106, 72],    // Gate 5: Sweeping right around south reef
+        [-46, 34],     // Gate 6: Fast right onto Marina home stretch
+        [-4, 42]       // Gate 7: Clean alignment straight into Start/Finish
       ],
       star_island: [
-        [0, 58],       // Gate 0: Marina launch straightaway
-        [68, 82],      // Gate 1: Fast east sweeper toward The Lantern
-        [124, 102],    // Gate 2: Wide left around Sandbar shoals
-        [176, 168],    // Gate 3: High-speed outer bay blast
-        [142, 232],    // Gate 4: Cape Florida lighthouse bend
-        [54, 212],     // Gate 5: Venetian Causeway sprint
-        [42, 142],     // Gate 6: Mega-Yacht chicane
-        [-24, 96]      // Gate 7: Final left hairpin to Marina finish
+        [0, 72],       // Gate 0: Marina launch straightaway
+        [24, 142],     // Gate 1: Fast sweeping left into East Bay
+        [52, 196],     // Gate 2: Wide left north of The Lantern yacht
+        [120, 194],    // Gate 3: High-speed backstretch above Sandbar
+        [124, 146],    // Gate 4: Technical left between Lantern & Sandbar
+        [106, 86],     // Gate 5: Fast sweep south of The Lantern
+        [48, 52],      // Gate 6: S-bend chicane toward Marina
+        [8, 40]        // Gate 7: Home straight entry
       ],
       stiltsville: [
-        [0, 58],       // Gate 0: Marina launch
-        [-58, 92],     // Gate 1: West channel kink
-        [-118, 128],   // Gate 2: Stiltsville outer approach
-        [-188, 172],   // Gate 3: Reef slalom hairpin
-        [-126, 236],   // Gate 4: Causeway north sweep
-        [-38, 248],    // Gate 5: Open-water full-boost straight
-        [-22, 176],    // Gate 6: Mid-bay chicane
-        [-64, 124]     // Gate 7: Tight left exit into home stretch
+        [0, 72],       // Gate 0: Marina launch
+        [-32, 138],    // Gate 1: Fast west channel sweeper
+        [-92, 194],    // Gate 2: Outer Causeway approach
+        [-138, 206],   // Gate 3: North Stiltsville hairpin
+        [-104, 142],   // Gate 4: Technical slalom off Stiltsville pilings
+        [-134, 86],    // Gate 5: South Reef hairpin
+        [-70, 44],     // Gate 6: Fast bay sweeper
+        [-12, 40]      // Gate 7: Final alignment into Start/Finish
       ]
     };
 
     const pts = COURSE_PTS[courseId] || COURSE_PTS.classic;
+    const ctrl = pts.map(([x, z]) => new THREE.Vector3(x, 0, z));
+    const curve = new THREE.CatmullRomCurve3(ctrl, true, "centripetal", 0.5);
+    const totalLen = curve.getLength();
+    this.trackLen = totalLen;
+
+    // Sample ~180 evenly spaced closed-course spline points (step ≈ 2.6..3.2m, just like Claude v1's W.path!)
+    const N = 180;
+    const rawPts = curve.getSpacedPoints(N).slice(0, N);
+    const samples: TrackSample[] = [];
+    let cumS = 0;
+    for (let i = 0; i < N; i++) {
+      const prev = rawPts[(i - 1 + N) % N];
+      const cur = rawPts[i];
+      const next = rawPts[(i + 1) % N];
+      if (i > 0) cumS += cur.distanceTo(rawPts[i - 1]);
+      let tx = next.x - prev.x;
+      let tz = next.z - prev.z;
+      const tl = Math.hypot(tx, tz) || 1;
+      tx /= tl;
+      tz /= tl;
+      const yaw = Math.atan2(tx, tz);
+      samples.push({ x: cur.x, z: cur.z, tx, tz, yaw, k: 0, w: 14.0, s: cumS });
+    }
+    // Compute signed curvature (positive = right turn in XZ) & dynamic lane width (wider on straights, crisp in corners!)
+    const stepM = totalLen / N;
+    for (let i = 0; i < N; i++) {
+      const pA = samples[(i - 3 + N) % N];
+      const pB = samples[(i + 3) % N];
+      let dYaw = (pB.yaw - pA.yaw) % (Math.PI * 2);
+      if (dYaw > Math.PI) dYaw -= Math.PI * 2;
+      if (dYaw < -Math.PI) dYaw += Math.PI * 2;
+      // Right turn decreases yaw in Three.js XZ (+Z forward, -X right)
+      const k = -dYaw / Math.max(1, 6 * stepM);
+      samples[i].k = k;
+      samples[i].w = Math.abs(k) > 0.022 ? 12.6 : 14.4;
+    }
+    this.trackPts = samples;
+
+    // Build Continuous Closed-Course Floating Buoy Lane (1 InstancedMesh draw call + 1 translucent rail mesh = ~0ms GPU!)
+    const lg = new THREE.Group();
+    const buoyStride = 4; // every ~11-12m along both edges of the track!
+    const buoyCount = Math.floor(N / buoyStride) * 2;
+    const buoyGeo = new THREE.CylinderGeometry(0.46, 0.72, 1.85, 7);
+    const buoyMat = new THREE.MeshStandardMaterial({ roughness: 0.34, metalness: 0.08 });
+    const buoyInst = new THREE.InstancedMesh(buoyGeo, buoyMat, buoyCount);
+    const dummy = new THREE.Object3D();
+    const cLeft = new THREE.Color("#ffd626");  // Yellow port/left lane buoys
+    const cRight = new THREE.Color("#ff3855"); // Coral-red starboard/right lane buoys
+    const cWhite = new THREE.Color("#e8f8ff"); // Crisp white straightaway buoys
+    let bi = 0;
+    for (let i = 0; i < N && bi + 1 < buoyCount; i += buoyStride) {
+      const p = samples[i];
+      const rx = -p.tz;
+      const rz = p.tx;
+      const isCorner = Math.abs(p.k) > 0.015;
+      // Left edge buoy (laneOffset = -w)
+      dummy.position.set(p.x - rx * p.w, -0.35, p.z - rz * p.w);
+      dummy.rotation.set(0, p.yaw, 0);
+      dummy.scale.setScalar(isCorner ? 1.15 : 0.92);
+      dummy.updateMatrix();
+      buoyInst.setMatrixAt(bi, dummy.matrix);
+      buoyInst.setColorAt(bi, isCorner && p.k < 0 ? cLeft : cWhite);
+      bi++;
+      // Right edge buoy (laneOffset = +w)
+      dummy.position.set(p.x + rx * p.w, -0.35, p.z + rz * p.w);
+      dummy.updateMatrix();
+      buoyInst.setMatrixAt(bi, dummy.matrix);
+      buoyInst.setColorAt(bi, isCorner && p.k > 0 ? cRight : cWhite);
+      bi++;
+    }
+    buoyInst.instanceMatrix.needsUpdate = true;
+    if (buoyInst.instanceColor) buoyInst.instanceColor.needsUpdate = true;
+    lg.add(buoyInst);
+
+    // Continuous Floating Translucent Lane Boundary Lines (Left & Right water-surface track borders!)
+    const makeRail = (side: -1 | 1, hex: number) => {
+      const pos = new Float32Array((N + 1) * 2 * 3);
+      const idx: number[] = [];
+      for (let i = 0; i <= N; i++) {
+        const p = samples[i % N];
+        const rx = -p.tz;
+        const rz = p.tx;
+        const cx = p.x + rx * p.w * side;
+        const cz = p.z + rz * p.w * side;
+        const hw = 0.42;
+        pos[i * 6] = cx - rx * hw;
+        pos[i * 6 + 1] = -0.58;
+        pos[i * 6 + 2] = cz - rz * hw;
+        pos[i * 6 + 3] = cx + rx * hw;
+        pos[i * 6 + 4] = -0.58;
+        pos[i * 6 + 5] = cz + rz * hw;
+        if (i < N) {
+          const a = i * 2, b = a + 1, cI = a + 2, d = a + 3;
+          idx.push(a, b, cI, b, d, cI);
+        }
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      geo.setIndex(idx);
+      return new THREE.Mesh(
+        geo,
+        new THREE.MeshBasicMaterial({
+          color: hex,
+          transparent: true,
+          opacity: 0.46,
+          side: THREE.DoubleSide,
+          depthWrite: false
+        })
+      );
+    };
+    lg.add(makeRail(-1, 0x35e2f5), makeRail(1, 0xff5a8a));
+    this.laneGroup = lg;
+    this.group.add(lg);
+
     const startTex = this.makeArchTex("start");
     const rightTex = this.makeArchTex("right");
     const leftTex = this.makeArchTex("left");
@@ -1137,13 +1347,17 @@ export class MiamiWorld {
       const turnDeg = (Math.acos(cosAng) * 180) / Math.PI;
 
       const turnDir: "left" | "right" | "start" = idx === 0 ? "start" : turnDotRight > 0 ? "right" : "left";
-      const turnSharp = turnDeg >= 58;
+      const turnSharp = turnDeg >= 52;
 
-      const avgX = ux1 + ux2, avgZ = uz1 + uz2;
-      const yaw = Math.atan2(avgX, avgZ);
+      // Snap each gate cleanly onto its exact spline sample & align perpendicular to the spline tangent!
+      const trackIdx = this.findTrackIdx(x, z);
+      const sp = samples[trackIdx];
+      const gx = sp.x;
+      const gz = sp.z;
+      const yaw = sp.yaw;
 
       const g = new THREE.Group();
-      g.position.set(x, -1.0, z);
+      g.position.set(gx, -1.0, gz);
       g.rotation.y = yaw;
 
       const primaryHex = turnDir === "start" ? 0x42e88b : turnDir === "right" ? 0xff2842 : 0xffd626;
@@ -1154,7 +1368,7 @@ export class MiamiWorld {
         roughness: 0.34,
         metalness: 0.06,
         emissive: new THREE.Color(primaryHex),
-        emissiveIntensity: 0.26
+        emissiveIntensity: 0.3
       });
       const baseMat = new THREE.MeshStandardMaterial({
         color: 0x0e1828,
@@ -1166,22 +1380,22 @@ export class MiamiWorld {
         side: THREE.DoubleSide
       });
 
-      const halfW = 8.2;
+      const halfW = sp.w * 0.86;
       for (const sx of [-halfW, halfW]) {
-        const pontoon = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 2.05, 1.4, 12), baseMat);
+        const pontoon = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 2.05, 1.4, 10), baseMat);
         pontoon.position.set(sx, 0.5, 0);
         g.add(pontoon);
 
-        const pylon = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.45, 11.6, 12), pylonMat);
+        const pylon = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.45, 11.6, 10), pylonMat);
         pylon.position.set(sx, 6.4, 0);
         g.add(pylon);
 
-        const cap = new THREE.Mesh(new THREE.SphereGeometry(1.02, 10, 8), pylonMat);
+        const cap = new THREE.Mesh(new THREE.SphereGeometry(1.02, 8, 6), pylonMat);
         cap.position.set(sx, 12.2, 0);
         g.add(cap);
 
         const collar = new THREE.Mesh(
-          new THREE.TorusGeometry(1.22, 0.16, 8, 16),
+          new THREE.TorusGeometry(1.22, 0.16, 6, 14),
           new THREE.MeshBasicMaterial({ color: 0xffffff })
         );
         collar.rotation.x = Math.PI / 2;
@@ -1194,14 +1408,14 @@ export class MiamiWorld {
       g.add(crossbar);
 
       const ring = new THREE.Mesh(
-        new THREE.TorusGeometry(4.8, 0.26, 8, 32),
+        new THREE.TorusGeometry(4.8, 0.26, 6, 24),
         new THREE.MeshBasicMaterial({ color: primaryHex, transparent: true, opacity: 0.48 })
       );
       ring.position.set(0, 5.8, 0);
       g.add(ring);
 
       const skyBeam = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.7, 2.8, 72, 12, 1, true),
+        new THREE.CylinderGeometry(0.7, 2.8, 72, 10, 1, true),
         new THREE.MeshBasicMaterial({
           color: primaryHex,
           transparent: true,
@@ -1215,7 +1429,7 @@ export class MiamiWorld {
       g.add(skyBeam);
 
       this.group.add(g);
-      this.raceGates.push({ x, z, rad: 15.5, yaw, turnDir, turnSharp, group: g, ring, skyBeam });
+      this.raceGates.push({ x: gx, z: gz, rad: Math.max(15.5, sp.w + 2.5), yaw, turnDir, turnSharp, trackIdx, group: g, ring, skyBeam });
     });
   }
 
@@ -1366,54 +1580,57 @@ export class MiamiWorld {
   }
 
   private buildDragStrip() {
-    // 1,000-ft (305m) Pro Drag Strip running straight north from z = 34 to z = 339!
-    // Left lane (Player): x = -0.5 | Center buoys: x = 2.75 | Right lane (Rival): x = 6.0
+    // 1,000-ft (305m) Pro Drag Strip centered at x = 0 running north from z = 34 to z = 339!
+    // Left lane (Player): x = -1.65 | Center divider: x = 0.0 | Right lane (Rival): x = +1.65
     const dg = new THREE.Group();
     const laneMatL = new THREE.MeshBasicMaterial({ color: 0x35e2f5 });
     const laneMatC = new THREE.MeshBasicMaterial({ color: 0xffd15c });
     const laneMatR = new THREE.MeshBasicMaterial({ color: 0xff4fa3 });
-    const buoyGeo = new THREE.CylinderGeometry(0.45, 0.65, 2.2, 8);
+    const outerGeo = new THREE.CylinderGeometry(0.28, 0.44, 1.35, 8);
+    const midGeo = new THREE.CylinderGeometry(0.18, 0.28, 0.85, 8);
 
-    for (let z = 44; z <= 339; z += 34) {
-      for (const [bx, mat] of [[-4.5, laneMatL], [2.75, laneMatC], [10.0, laneMatR]] as [number, THREE.Material][]) {
-        const b = new THREE.Mesh(buoyGeo, mat);
-        b.position.set(bx, 0.2, z);
-        dg.add(b);
-      }
+    for (let z = 48; z <= 339; z += 36) {
+      const bL = new THREE.Mesh(outerGeo, laneMatL);
+      bL.position.set(-3.65, -0.15, z);
+      const bC = new THREE.Mesh(midGeo, laneMatC);
+      bC.position.set(0, -0.35, z);
+      const bR = new THREE.Mesh(outerGeo, laneMatR);
+      bR.position.set(3.65, -0.15, z);
+      dg.add(bL, bC, bR);
     }
 
     // Glowing Twin Lane Water Guides
-    const stripGeo = new THREE.PlaneGeometry(0.45, 305);
-    for (const [lx, col] of [[-4.5, 0x35e2f5], [2.75, 0xffd15c], [10.0, 0xff4fa3]] as [number, number][]) {
+    const stripGeo = new THREE.PlaneGeometry(0.24, 305);
+    for (const [lx, col] of [[-3.65, 0x35e2f5], [0, 0xffd15c], [3.65, 0xff4fa3]] as [number, number][]) {
       const rail = new THREE.Mesh(
         stripGeo,
         new THREE.MeshBasicMaterial({
           color: col,
           transparent: true,
-          opacity: 0.52,
+          opacity: 0.46,
           side: THREE.DoubleSide,
           depthWrite: false
         })
       );
       rail.rotation.x = -Math.PI / 2;
-      rail.position.set(lx, -0.55, 186.5);
+      rail.position.set(lx, -0.58, 186.5);
       dg.add(rail);
     }
 
-    // Towering 1,000-FT Checkered Finish Gantry at z = 339
+    // Towering 1,000-FT Checkered Finish Gantry at z = 339 centered on x = 0
     const fin = new THREE.Group();
-    fin.position.set(2.75, -0.8, 339);
+    fin.position.set(0, -0.8, 339);
     const pylonM = new THREE.MeshStandardMaterial({ color: 0x42e88b, emissive: new THREE.Color(0x42e88b), emissiveIntensity: 0.35, roughness: 0.3 });
-    for (const sx of [-9.2, 9.2]) {
-      const p = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.4, 13, 10), pylonM);
-      p.position.set(sx, 6.5, 0);
+    for (const sx of [-6.4, 6.4]) {
+      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 1.2, 12, 10), pylonM);
+      p.position.set(sx, 6.0, 0);
       fin.add(p);
     }
     const bar = new THREE.Mesh(
-      new THREE.BoxGeometry(19.6, 3.0, 1.4),
+      new THREE.BoxGeometry(14.2, 2.8, 1.2),
       new THREE.MeshBasicMaterial({ map: makeBannerTex("1,000 FT FINISH", "PRO DRAG STRIP · BISCAYNE BAY", "#42e88b") })
     );
-    bar.position.set(0, 12.6, 0);
+    bar.position.set(0, 11.6, 0);
     fin.add(bar);
     const beam = new THREE.Mesh(
       new THREE.CylinderGeometry(0.9, 3.2, 75, 12, 1, true),
@@ -1436,6 +1653,7 @@ export class MiamiWorld {
     for (const g of this.raceGates) {
       g.group.visible = on;
     }
+    if (this.laneGroup) this.laneGroup.visible = on;
   }
 
   public spawnCrateField() {
@@ -1446,20 +1664,22 @@ export class MiamiWorld {
       [-28, 146], [8, 152], [44, 142], [74, 118],
       [62, 86], [28, 104], [-10, 124], [24, 178]
     ];
-    const crateGeo = new THREE.BoxGeometry(2.3, 2.3, 2.3);
+    const crateGeo = new THREE.BoxGeometry(2.4, 2.4, 2.4);
+    const waterTex = makeCrateTex(false);
+    const goldTex = makeCrateTex(true);
     const waterMat = new THREE.MeshStandardMaterial({
-      color: 0x35e2f5,
+      map: waterTex,
       emissive: new THREE.Color(0x1698c4),
-      emissiveIntensity: 0.55,
-      roughness: 0.28,
-      metalness: 0.2
+      emissiveIntensity: 0.35,
+      roughness: 0.34,
+      metalness: 0.18
     });
     const goldMat = new THREE.MeshStandardMaterial({
-      color: 0xffd15c,
+      map: goldTex,
       emissive: new THREE.Color(0xff9a1a),
-      emissiveIntensity: 0.72,
-      roughness: 0.22,
-      metalness: 0.45
+      emissiveIntensity: 0.45,
+      roughness: 0.28,
+      metalness: 0.38
     });
     const ringGeo = new THREE.RingGeometry(1.8, 2.5, 18);
 
@@ -1487,7 +1707,7 @@ export class MiamiWorld {
       const az = r.z + Math.cos(r.yaw) * (r.length * 0.68);
       const ay = r.height + 1.25;
       const g = new THREE.Group();
-      const box = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.6, 2.6), goldMat);
+      const box = new THREE.Mesh(new THREE.BoxGeometry(2.65, 2.65, 2.65), goldMat);
       const beam = new THREE.Mesh(
         new THREE.CylinderGeometry(0.28, 1.15, 16, 8, 1, true),
         new THREE.MeshBasicMaterial({ color: 0xffd15c, transparent: true, opacity: 0.3, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
@@ -1675,26 +1895,30 @@ export class MiamiWorld {
       const hg = new THREE.Group();
       hg.position.set(cx + ox, 0, cz + oz);
       hg.rotation.y = rot;
-      // Slalom wooden pilings
-      for (const px of [-3.6, 0, 3.6]) {
-        for (const pz of [-2.8, 2.8]) {
-          const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 5.2, 7), pilingM);
-          pil.position.set(px, 0.2, pz);
+      const isHeroDeck = ox === 0 && oz === 0;
+      const pilingXs = isHeroDeck ? [-4.4, 4.4] : [-3.6, 0, 3.6];
+      const pilingZs = isHeroDeck ? [-3.5, 3.5] : [-2.8, 2.8];
+      const deckY = isHeroDeck ? 3.3 : 2.6;
+      // Slalom wooden pilings (hero deck keeps center 100% open for unobstructed camera & Velvet Dice!)
+      for (const px of pilingXs) {
+        for (const pz of pilingZs) {
+          const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, deckY + 2.6, 7), pilingM);
+          pil.position.set(px, deckY - 2.4, pz);
           hg.add(pil);
         }
       }
-      const deck = new THREE.Mesh(new THREE.BoxGeometry(8.8, 0.32, 7.2), deckM);
-      deck.position.y = 2.6;
+      const deck = new THREE.Mesh(new THREE.BoxGeometry(isHeroDeck ? 9.8 : 8.8, 0.32, isHeroDeck ? 8.0 : 7.2), deckM);
+      deck.position.y = deckY;
       hg.add(deck);
       const walls = new THREE.Mesh(new THREE.BoxGeometry(6.8, 3.2, 5.2), new THREE.MeshStandardMaterial({ color: col, roughness: 0.78 }));
-      walls.position.y = 4.35;
+      walls.position.y = deckY + 1.75;
       hg.add(walls);
       const roof = new THREE.Mesh(new THREE.ConeGeometry(5.6, 1.8, 4), roofM);
       roof.rotation.y = Math.PI / 4;
-      roof.position.y = 6.85;
+      roof.position.y = deckY + 4.25;
       hg.add(roof);
       const lantern = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffd178 }));
-      lantern.position.set(0, 3.9, 3.1);
+      lantern.position.set(0, deckY + 1.3, 3.1);
       hg.add(lantern);
       sg.add(this.cast(hg));
     }
@@ -1996,7 +2220,7 @@ export class MiamiWorld {
     }
   }
 
-  public update(dt: number, t: number, activeGateIdx: number, showGates: boolean, skiX = 0, skiZ = 34) {
+  public update(dt: number, t: number, activeGateIdx: number, showGates: boolean, skiX = 0, skiZ = 34, playerTrackIdx = -1) {
     if (this.pulseStageBoost > 0) this.pulseStageBoost = Math.max(0, this.pulseStageBoost - dt);
     const eqBoost = this.pulseStageBoost > 0 ? 1.85 : 1.0;
     for (const eq of this.eqBars) {
@@ -2085,7 +2309,8 @@ export class MiamiWorld {
       }
     }
 
-    // Giant Pro-Tour Turn-Gate Arches + Towering Sky Beacons
+    // Floating Buoy Lane & Giant Pro-Tour Turn-Gate Arches
+    if (this.laneGroup) this.laneGroup.visible = showGates;
     const nGates = this.raceGates.length;
     const next2Idx = (activeGateIdx + 1) % nGates;
     this.raceGates.forEach((g, idx) => {
@@ -2095,72 +2320,37 @@ export class MiamiWorld {
       g.ring.visible = showGates;
       g.skyBeam.visible = showGates || idx === 0;
       const mat = g.ring.material as THREE.MeshBasicMaterial;
-      mat.opacity = isNext ? 0.62 : isNext2 ? 0.28 : 0.10;
+      mat.opacity = isNext ? 0.65 : isNext2 ? 0.30 : 0.10;
       g.ring.scale.setScalar(isNext ? 1.06 + Math.sin(t * 6.5) * 0.06 : 0.86);
       g.ring.rotation.z = t * (isNext ? 2.4 : 0.5);
 
       const beamMat = g.skyBeam.material as THREE.MeshBasicMaterial;
-      beamMat.opacity = isNext ? 0.24 + Math.sin(t * 5) * 0.04 : isNext2 ? 0.14 : showGates ? 0.07 : 0.08;
+      beamMat.opacity = isNext ? 0.26 + Math.sin(t * 5) * 0.04 : isNext2 ? 0.14 : showGates ? 0.07 : 0.08;
     });
 
-    // Animated Glowing Water-Surface Racing Ribbon (ski -> next gate -> gate+1)
+    // Animated Glowing Water-Surface Racing Ribbon following the TRUE Closed-Course Spline ahead of the player!
     if (this.raceRibbon && this.raceRibbonPos && this.raceRibbonTex) {
-      this.raceRibbon.visible = showGates && nGates >= 2;
-      if (showGates && nGates >= 2) {
+      const N = this.trackPts.length;
+      this.raceRibbon.visible = showGates && N >= 20 && nGates >= 2;
+      if (this.raceRibbon.visible) {
         const g1 = this.raceGates[activeGateIdx % nGates];
-        const g2 = this.raceGates[(activeGateIdx + 1) % nGates];
-        const g3 = this.raceGates[(activeGateIdx + 2) % nGates];
-
-        // Scroll chevrons forward briskly so direction is unmistakable!
-        this.raceRibbonTex.offset.y = -(t * 1.9) % 1;
-        // Tint ribbon subtly toward the upcoming gate's turn color (Red = Right, Yellow = Left, Cyan/Green = Start)
+        this.raceRibbonTex.offset.y = -(t * 2.1) % 1;
         const rMat = this.raceRibbon.material as THREE.MeshBasicMaterial;
         rMat.color.setHex(g1.turnDir === "right" ? 0xff6278 : g1.turnDir === "left" ? 0xffe45c : 0x56f7ff);
 
-        // Build smooth 2-segment Catmull-like curve: ski -> g1 -> g2 (with mild bend toward g3)
+        const baseIdx = playerTrackIdx >= 0 ? playerTrackIdx : this.findTrackIdx(skiX, skiZ);
         const segs = 40;
-        const p0x = skiX, p0z = skiZ;
-        const p1x = g1.x, p1z = g1.z;
-        const p2x = g2.x, p2z = g2.z;
-        const p3x = g3.x, p3z = g3.z;
-
-        const sample = (u: number): [number, number] => {
-          if (u <= 0.52) {
-            // Smooth quadratic curve from ski to Gate 1 curving into Gate 2's heading
-            const s = u / 0.52;
-            const c1x = p0x * 0.45 + p1x * 0.55;
-            const c1z = p0z * 0.45 + p1z * 0.55;
-            const inv = 1 - s;
-            return [
-              inv * inv * p0x + 2 * inv * s * c1x + s * s * p1x,
-              inv * inv * p0z + 2 * inv * s * c1z + s * s * p1z
-            ];
-          } else {
-            // Smooth quadratic curve from Gate 1 to Gate 2 anticipating Gate 3
-            const s = (u - 0.52) / 0.48;
-            const c2x = p1x * 0.42 + p2x * 0.46 + p3x * 0.12;
-            const c2z = p1z * 0.42 + p2z * 0.46 + p3z * 0.12;
-            const inv = 1 - s;
-            return [
-              inv * inv * p1x + 2 * inv * s * c2x + s * s * p2x,
-              inv * inv * p1z + 2 * inv * s * c2z + s * s * p2z
-            ];
-          }
-        };
-
         const pos = this.raceRibbonPos;
         for (let i = 0; i <= segs; i++) {
-          const u = i / segs;
-          const [cx, cz] = sample(u);
-          const [nx, nz] = sample(Math.min(1, u + 0.02));
-          let tx = nx - cx, tz = nz - cz;
-          const tl = Math.hypot(tx, tz) || 1;
-          tx /= tl; tz /= tl;
-          // Right perpendicular in XZ
-          const halfW = u < 0.55 ? 2.65 : 2.1;
-          const rx = -tz * halfW;
-          const rz = tx * halfW;
-          const wy = waveHeight(cx, cz, t) + 0.36;
+          const sp = this.trackPts[(baseIdx + i) % N];
+          // Blend first 3 points smoothly from ski position into the centerline spline!
+          const blend = i < 3 ? i / 3 : 1;
+          const cx = skiX * (1 - blend) + sp.x * blend;
+          const cz = skiZ * (1 - blend) + sp.z * blend;
+          const halfW = i < 20 ? 2.55 : 2.05;
+          const rx = -sp.tz * halfW;
+          const rz = sp.tx * halfW;
+          const wy = waveHeight(cx, cz, t) + 0.32;
 
           pos[i * 6] = cx - rx;
           pos[i * 6 + 1] = wy;

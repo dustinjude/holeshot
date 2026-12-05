@@ -129,6 +129,8 @@ export class GtaHud {
   private tapStart: { x: number; y: number; ts: number; id: number } | null = null;
   private autoSteerTouches = new Map<number, "left" | "right">();
   private mouseSteerSide: "left" | "right" | null = null;
+  private steerPadLeftDown = false;
+  private steerPadRightDown = false;
   private autoBoostBtnDown = false;
   private autoBrakeBtnDown = false;
   private currentMissionKind: MissionState["kind"] = "none";
@@ -161,6 +163,11 @@ export class GtaHud {
     el.textContent = text;
     el.hidden = false;
     this.bannerTimer = sec;
+  }
+
+  public clearBanner() {
+    this.bannerTimer = 0;
+    $<HTMLDivElement>("banner").hidden = true;
   }
 
   public showAlertBanner(fromName: string, text: string, color = "#ffd15c", sec = 5.2) {
@@ -253,8 +260,8 @@ export class GtaHud {
     }
 
     if (this.isAutoSteerOnSki()) {
-      let leftOn = this.keys.has("KeyA") || this.keys.has("ArrowLeft") || this.mouseSteerSide === "left";
-      let rightOn = this.keys.has("KeyD") || this.keys.has("ArrowRight") || this.mouseSteerSide === "right";
+      let leftOn = this.steerPadLeftDown || this.keys.has("KeyA") || this.keys.has("ArrowLeft") || this.mouseSteerSide === "left";
+      let rightOn = this.steerPadRightDown || this.keys.has("KeyD") || this.keys.has("ArrowRight") || this.mouseSteerSide === "right";
       for (const side of this.autoSteerTouches.values()) {
         if (side === "left") leftOn = true;
         if (side === "right") rightOn = true;
@@ -262,7 +269,9 @@ export class GtaHud {
       const bothBrake = leftOn && rightOn;
       this.input.moveX = bothBrake ? 0 : (rightOn ? 1 : 0) - (leftOn ? 1 : 0);
       this.input.moveY = 0;
-      this.input.gas = !bothBrake && !this.autoBrakeBtnDown && !this.keys.has("KeyS") && !this.keys.has("ArrowDown");
+      // Only set gas=true on active press so 3-2-1 Holeshot gauge stays controllable (autoGas kicks in automatically after GO!)
+      const activeTouch = leftOn || rightOn || this.autoBoostBtnDown || this.keys.has("KeyW") || this.keys.has("ArrowUp") || this.keys.has("Space");
+      this.input.gas = activeTouch;
       this.input.brake = bothBrake || this.autoBrakeBtnDown || this.keys.has("KeyS") || this.keys.has("ArrowDown");
       this.input.boost = this.autoBoostBtnDown || this.keys.has("Space") || this.keys.has("ShiftLeft");
       return;
@@ -371,35 +380,54 @@ export class GtaHud {
       $<HTMLButtonElement>("dlg-cam").textContent = ang === "ots" ? "OTS" : ang === "twoshot" ? "2-SHOT" : "CLOSE";
     });
 
-    // Auto-Steer Boost & Brake thumb buttons
-    const autoBst = $<HTMLButtonElement>("btn-auto-boost");
-    autoBst.addEventListener("pointerdown", e => {
-      e.stopPropagation();
-      autoBst.setPointerCapture(e.pointerId);
-      this.autoBoostBtnDown = true;
-      autoBst.classList.add("down");
-      this.cb.onSfx("boost");
-    });
-    const endAutoBst = () => {
-      this.autoBoostBtnDown = false;
-      autoBst.classList.remove("down");
+    // Rock-solid multi-touch hold binder (tracks active pointerIds via window pointerup/cancel — zero fragile lostpointercapture drops on iOS Safari!)
+    const bindHoldBtn = (
+      id: string,
+      onChange: (down: boolean) => void,
+      onPress?: () => void
+    ) => {
+      const el = $<HTMLButtonElement>(id);
+      const activePtrs = new Set<number>();
+      const sync = () => onChange(activePtrs.size > 0);
+      el.addEventListener("pointerdown", e => {
+        e.preventDefault();
+        e.stopPropagation();
+        const wasDown = activePtrs.size > 0;
+        activePtrs.add(e.pointerId);
+        sync();
+        if (!wasDown) onPress?.();
+      });
+      const releasePtr = (e: PointerEvent) => {
+        if (activePtrs.delete(e.pointerId)) sync();
+      };
+      window.addEventListener("pointerup", releasePtr);
+      window.addEventListener("pointercancel", releasePtr);
+      window.addEventListener("blur", () => {
+        if (activePtrs.size > 0) {
+          activePtrs.clear();
+          sync();
+        }
+      });
     };
-    autoBst.addEventListener("pointerup", endAutoBst);
-    autoBst.addEventListener("pointercancel", endAutoBst);
+
+    bindHoldBtn("steer-l", down => { this.steerPadLeftDown = down; });
+    bindHoldBtn("steer-r", down => { this.steerPadRightDown = down; });
+
+    const autoBst = $<HTMLButtonElement>("btn-auto-boost");
+    bindHoldBtn(
+      "btn-auto-boost",
+      down => {
+        this.autoBoostBtnDown = down;
+        autoBst.classList.toggle("down", down);
+      },
+      () => this.cb.onSfx("boost")
+    );
 
     const autoBrk = $<HTMLButtonElement>("btn-auto-brake");
-    autoBrk.addEventListener("pointerdown", e => {
-      e.stopPropagation();
-      autoBrk.setPointerCapture(e.pointerId);
-      this.autoBrakeBtnDown = true;
-      autoBrk.classList.add("down");
+    bindHoldBtn("btn-auto-brake", down => {
+      this.autoBrakeBtnDown = down;
+      autoBrk.classList.toggle("down", down);
     });
-    const endAutoBrk = () => {
-      this.autoBrakeBtnDown = false;
-      autoBrk.classList.remove("down");
-    };
-    autoBrk.addEventListener("pointerup", endAutoBrk);
-    autoBrk.addEventListener("pointercancel", endAutoBrk);
 
     // Live online/offline connectivity banner
     const syncNet = () => {
@@ -464,10 +492,11 @@ export class GtaHud {
       ridePad.classList.remove("active", "boost", "brake");
     };
     ridePad.addEventListener("pointerdown", e => {
+      e.preventDefault();
       e.stopPropagation();
       ridePtrId = e.pointerId;
       this.ridePadActive = true;
-      ridePad.setPointerCapture(e.pointerId);
+      try { ridePad.setPointerCapture(e.pointerId); } catch {}
       updateRidePad(e.clientX, e.clientY);
     });
     ridePad.addEventListener("pointermove", e => {
@@ -485,7 +514,7 @@ export class GtaHud {
         el.classList.toggle("down", down);
         if (down && prop === "boost") this.cb.onSfx("boost");
       };
-      el.addEventListener("pointerdown", e => { e.stopPropagation(); el.setPointerCapture(e.pointerId); set(true); });
+      el.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); try { el.setPointerCapture(e.pointerId); } catch {} set(true); });
       el.addEventListener("pointerup", () => set(false));
       el.addEventListener("pointercancel", () => set(false));
     };
@@ -493,16 +522,15 @@ export class GtaHud {
     bindPedal("btn-brake", "brake");
     bindPedal("btn-boost", "boost");
 
-    // Full-screen Canvas Multi-Touch:
-    // - On-Ski Auto-Steer: Left Half = Carve Left, Right Half = Carve Right, Both = Brake-Carve!
-    // - On-Ski Drag Race: Tap anywhere = Launch / Shift Trim!
-    // - On-Foot: Short Tap = Tap-to-Walk / Tap-Character-to-Talk; Drag Left = Thumbstick; Drag Right = Orbit!
+    // Full-screen Canvas Multi-Touch (NON-PASSIVE with preventDefault so iOS Safari NEVER hijacks steering or edge-swipes!)
     const gl = $<HTMLCanvasElement>("gl");
     const stickBase = $<HTMLDivElement>("stick-base");
     const stickKnob = $<HTMLDivElement>("stick-knob");
 
     gl.addEventListener("touchstart", e => {
       if (this.anyModalOpen) return;
+      e.preventDefault();
+      this.cb.onFirstTouch();
       if (this.currentMode === "ski" && this.currentMissionKind === "drag") {
         this.cb.onDragTap();
         return;
@@ -531,10 +559,11 @@ export class GtaHud {
           this.lookLast = { x: t.clientX, y: t.clientY };
         }
       }
-    }, { passive: true });
+    }, { passive: false });
 
     gl.addEventListener("touchmove", e => {
       if (this.anyModalOpen) return;
+      e.preventDefault();
       if (this.isAutoSteerOnSki()) {
         const halfW = window.innerWidth * 0.5;
         for (const t of Array.from(e.changedTouches)) {
@@ -570,7 +599,7 @@ export class GtaHud {
           this.cb.onOrbitDrag(dx, dy);
         }
       }
-    }, { passive: true });
+    }, { passive: false });
 
     const endTouch = (e: TouchEvent) => {
       for (const t of Array.from(e.changedTouches)) {
@@ -595,8 +624,8 @@ export class GtaHud {
         }
       }
     };
-    gl.addEventListener("touchend", endTouch, { passive: true });
-    gl.addEventListener("touchcancel", endTouch, { passive: true });
+    gl.addEventListener("touchend", endTouch, { passive: false });
+    gl.addEventListener("touchcancel", endTouch, { passive: false });
 
     // Desktop Mouse: Auto-Steer hold on ski, Drag tap in drag mode, Click-to-Walk or Orbit Drag on foot!
     gl.addEventListener("mousedown", e => {
@@ -756,6 +785,7 @@ export class GtaHud {
     const inDrag = mission.kind === "drag";
     const inCrates = mission.kind === "crates";
     const inEvent = mission.kind !== "none";
+    $<HTMLDivElement>("hud").classList.toggle("in-event", inEvent);
     if (inRace || inDrag || inCrates) {
       $<HTMLDivElement>("alert-banner").hidden = true;
       $<HTMLDivElement>("toast").hidden = true;
@@ -937,9 +967,9 @@ export class GtaHud {
     $<HTMLDivElement>("ski-pedals").hidden = !onSki || inDrag || save.controlMode !== "pedals";
     $<HTMLButtonElement>("btn-cam").textContent = onSki ? (camMode === "helmet" ? "HELM" : "CHASE") : "CAM";
 
-    // Auto-Steer translucent left/right edge visual indicators
-    const stL = $<HTMLDivElement>("steer-l");
-    const stR = $<HTMLDivElement>("steer-r");
+    // Auto-Steer tactile left/right thumb pads
+    const stL = $<HTMLButtonElement>("steer-l");
+    const stR = $<HTMLButtonElement>("steer-r");
     stL.hidden = !autoMode;
     stR.hidden = !autoMode;
     if (autoMode) {
@@ -1275,7 +1305,7 @@ export class GtaHud {
     const rel = save.rels[def.id];
 
     const pic = $<HTMLImageElement>("dlg-pic");
-    const snap = chars.portraits.get(def.id);
+    const snap = chars.ensurePortrait(def.id);
     if (snap) pic.src = snap;
     pic.style.borderColor = def.color;
 
@@ -1810,15 +1840,28 @@ export class GtaHud {
           : "autosteer";
         this.cb.onSaveChanged();
       });
+      addUtil(save.riderAids ? "🎯 Rider Aids ON" : "🎯 Rider Aids OFF", save.riderAids, () => {
+        save.riderAids = !save.riderAids;
+        this.cb.onSaveChanged();
+        this.showToast(save.riderAids ? "Rider Aids ON — lane assist + auto-rescue active" : "Rider Aids OFF — full manual steering", 2.0);
+      });
       addUtil(save.radioOn ? "📻 Radio ON" : "📻 Radio OFF", save.radioOn, () => this.cb.onToggleRadio());
       addUtil(save.ttsOn ? "🔊 Voice ON" : "🔇 Voice OFF", save.ttsOn, () => {
         save.ttsOn = !save.ttsOn;
         this.cb.onSaveChanged();
       });
-      addUtil(`☁️ Sync: ${cloudStatus.toUpperCase()}`, cloudStatus === "synced", () => {
+      const syncBtn = document.createElement("button");
+      syncBtn.type = "button";
+      syncBtn.className = `ph-tile ${cloudStatus === "synced" ? "on" : ""}`;
+      syncBtn.style.gridColumn = "span 2";
+      syncBtn.textContent = `☁️ Cloud Sync: ${cloudStatus.toUpperCase()}`;
+      syncBtn.onclick = () => {
+        this.cb.onSfx("ui");
         this.cb.onSaveChanged();
         this.showToast("Cloud career synced!", 1.8);
-      });
+        this.renderPhoneBody();
+      };
+      utilGrid.appendChild(syncBtn);
       body.appendChild(utilGrid);
 
     // ── TAB 2: MAP (Bay GPS + Gold Story Pin + Live Event Pins + Fast Travel) ──
@@ -2389,6 +2432,40 @@ export class GtaHud {
       }
       body.appendChild(grid);
     };
+
+    if (save) {
+      const ctrlRow = document.createElement("div");
+      ctrlRow.className = "mode-assist-row";
+      const ctrlBtn = document.createElement("button");
+      ctrlBtn.type = "button";
+      ctrlBtn.className = "mode-assist-pill on";
+      const ctrlName =
+        save.controlMode === "autosteer" ? "⚡ Auto-Steer"
+        : save.controlMode === "onehand" ? "🕹 1-Hand Pad"
+        : "🦶 2-Thumb Pedals";
+      ctrlBtn.textContent = ctrlName;
+      ctrlBtn.onclick = () => {
+        this.cb.onSfx("ui");
+        save.controlMode =
+          save.controlMode === "autosteer" ? "onehand"
+          : save.controlMode === "onehand" ? "pedals"
+          : "autosteer";
+        this.cb.onSaveChanged();
+        this.openPlayModes();
+      };
+      const aidBtn = document.createElement("button");
+      aidBtn.type = "button";
+      aidBtn.className = `mode-assist-pill ${save.riderAids ? "on" : ""}`;
+      aidBtn.textContent = save.riderAids ? "🎯 Rider Aids: ON" : "🎯 Rider Aids: OFF";
+      aidBtn.onclick = () => {
+        this.cb.onSfx("ui");
+        save.riderAids = !save.riderAids;
+        this.cb.onSaveChanged();
+        this.openPlayModes();
+      };
+      ctrlRow.append(ctrlBtn, aidBtn);
+      body.appendChild(ctrlRow);
+    }
 
     addGroup("🏁 PRO CIRCUIT RACING (3 BISCAYNE COURSES)");
     addGrid([

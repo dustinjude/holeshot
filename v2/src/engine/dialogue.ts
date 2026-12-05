@@ -28,13 +28,15 @@ export function defaultSave(): SaveState {
     };
   }
   return {
+    saveVer: 2,
     cash: 1800,
     rep: 120,
     heat: 0,
     hull: 78, // Slightly beat-up starter ski ready for Mateo at Bay 7!
-    time: "sunset",
+    time: "noon",
     weather: "chop",
     controlMode: "autosteer",
+    riderAids: true,
     skiId: "ski-miami",
     skiPaint: "default",
     ownedSkis: ["ski-miami"],
@@ -55,7 +57,7 @@ export function defaultSave(): SaveState {
     wardrobe: {},
     rels,
     day: 1,
-    clockHour: 15.75, // 3:45 PM Day 1 — golden afternoon leading right into Sunset Pro Qualifier!
+    clockHour: 15.25, // 3:15 PM bright Miami afternoon leading cleanly into 5:30 PM Sunset Qualifier!
     storyIdx: 0,
     semiHeatWins: 0,
     standings: defaultStandings(),
@@ -68,7 +70,7 @@ export function defaultSave(): SaveState {
         fromName: "Rory",
         color: "#ffd15c",
         text: "Welcome to Miami. Meet me at Pit Row for your Wildcard brief—Sunset Qualifier gate opens at 5:30 PM.",
-        timeStr: "3:45 PM",
+        timeStr: "3:15 PM",
         unread: true,
         eventId: "sunset_qualifier"
       }
@@ -81,12 +83,24 @@ let cloudRev = 0;
 export let cloudStatus: "local" | "synced" | "offline" = "local";
 
 function hydrateSave(base: SaveState, parsed: Partial<SaveState>): SaveState {
+  // Force-migrate legacy v1/pre-overhaul saves off the old cramped 1-hand circle onto Auto-Steer + Rider Aids!
+  const legacySave = typeof parsed.saveVer !== "number" || parsed.saveVer < 2;
+  const controlMode: SaveState["controlMode"] = legacySave
+    ? "autosteer"
+    : parsed.controlMode === "pedals"
+      ? "pedals"
+      : parsed.controlMode === "onehand"
+        ? "onehand"
+        : "autosteer";
+  const riderAids = legacySave ? true : typeof parsed.riderAids === "boolean" ? parsed.riderAids : true;
   return {
     ...base,
     ...parsed,
+    saveVer: 2,
     hull: typeof parsed.hull === "number" ? Math.max(0, Math.min(100, parsed.hull)) : base.hull,
     weather: parsed.weather || base.weather,
-    controlMode: parsed.controlMode === "pedals" ? "pedals" : parsed.controlMode === "onehand" ? "onehand" : "autosteer",
+    controlMode,
+    riderAids,
     skiPaint: typeof parsed.skiPaint === "string" ? parsed.skiPaint : base.skiPaint,
     cachesFound: Array.isArray(parsed.cachesFound) ? parsed.cachesFound : base.cachesFound,
     scenesPlayed: Array.isArray(parsed.scenesPlayed) ? parsed.scenesPlayed : base.scenesPlayed,

@@ -27,6 +27,47 @@ function makeSoftDotTex(): THREE.CanvasTexture {
   return t;
 }
 
+// Feathered frothy twin V-wake foam texture (zero flat solid grey trapezoid!)
+function makeWakeTex(): THREE.CanvasTexture {
+  const c = document.createElement("canvas");
+  c.width = 128;
+  c.height = 256;
+  const x = c.getContext("2d")!;
+  x.clearRect(0, 0, 128, 256);
+
+  // Twin frothy whitewater wake rails fading cleanly to transparent edges & tail
+  for (let y = 0; y < 256; y++) {
+    const v = y / 255; // 0 = right behind jet ski nozzle, 1 = faded tail
+    const fade = Math.pow(1 - v, 1.55) * Math.min(1, v * 10);
+    const g = x.createLinearGradient(0, y, 128, y);
+    g.addColorStop(0.0, "rgba(235,252,255,0)");
+    g.addColorStop(0.16, `rgba(245,254,255,${(0.78 * fade).toFixed(3)})`);
+    g.addColorStop(0.32, `rgba(195,244,255,${(0.28 * fade).toFixed(3)})`);
+    g.addColorStop(0.50, `rgba(255,255,255,${(0.52 * fade * (1 - v * 0.55)).toFixed(3)})`);
+    g.addColorStop(0.68, `rgba(195,244,255,${(0.28 * fade).toFixed(3)})`);
+    g.addColorStop(0.84, `rgba(245,254,255,${(0.78 * fade).toFixed(3)})`);
+    g.addColorStop(1.0, "rgba(235,252,255,0)");
+    x.fillStyle = g;
+    x.fillRect(0, y, 128, 1);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = THREE.ClampToEdgeWrapping;
+  t.wrapT = THREE.ClampToEdgeWrapping;
+  return t;
+}
+
+function angDiff(target: number, current: number): number {
+  let d = (target - current) % (Math.PI * 2);
+  if (d > Math.PI) d -= Math.PI * 2;
+  if (d < -Math.PI) d += Math.PI * 2;
+  return d;
+}
+
+function clamp(v: number, lo: number, hi: number): number {
+  return v < lo ? lo : v > hi ? hi : v;
+}
+
 async function loadSkiModel(modelDir: string): Promise<THREE.Group> {
   if (!skiCache.has(modelDir)) {
     skiCache.set(
@@ -35,7 +76,7 @@ async function loadSkiModel(modelDir: string): Promise<THREE.Group> {
         const root = gltf.scene;
         root.traverse(o => {
           if (o instanceof THREE.Mesh) {
-            o.castShadow = true;
+            o.castShadow = false;
             o.receiveShadow = true;
             const mats = Array.isArray(o.material) ? o.material : [o.material];
             for (const m of mats) {
@@ -98,7 +139,7 @@ async function loadMountedRider(): Promise<THREE.Group> {
       root.traverse(o => {
         if (o instanceof THREE.Mesh) {
           o.frustumCulled = false;
-          o.castShadow = true;
+          o.castShadow = false;
           o.receiveShadow = true;
           const mats = Array.isArray(o.material) ? o.material : [o.material];
           for (const m of mats) {
@@ -163,11 +204,13 @@ interface AiRacer {
   yaw: number;
   roll: number;
   speed: number;
+  trackIdx: number;
   gateIdx: number;
   lap: number;
   finished: boolean;
   skill: number;
   laneOffset: number;
+  progressSteps: number;
 }
 
 interface PatrolBoat {
@@ -193,6 +236,9 @@ export class JetSkiSystem {
   public vy = 0;
   public yaw = 0;
   public speed = 0;
+  public steerState = 0; // Smoothed handlebar angle (-1..+1, Claude v1 core.js style!)
+  public trackIdx = 0;
+  public laneOffset = 0;
   public slipAngle = 0;
   public roll = 0;
   public pitch = 0;
@@ -206,6 +252,8 @@ export class JetSkiSystem {
   public comboTimer = 0;
   private airSpin = 0;
   private launchedFromWake = false;
+  private wrongWaySec = 0;
+  private offCourseSec = 0;
 
   public readonly aiRacers: AiRacer[] = [];
   public readonly patrols: PatrolBoat[] = [];
@@ -219,7 +267,7 @@ export class JetSkiSystem {
   private currentSkiId = "";
   private carveTimer = 0;
 
-  public resetMotion(x: number, z: number, yaw = 0, spd = 0) {
+  public resetMotion(x: number, z: number, yaw = 0, spd = 0, trackIdx = 0) {
     this.x = x;
     this.z = z;
     this.yaw = yaw;
@@ -227,6 +275,9 @@ export class JetSkiSystem {
     this.vx = Math.sin(yaw) * spd;
     this.vz = Math.cos(yaw) * spd;
     this.vy = 0;
+    this.steerState = 0;
+    this.trackIdx = trackIdx;
+    this.laneOffset = 0;
     this.slipAngle = 0;
     this.roll = 0;
     this.pitch = 0;
@@ -234,9 +285,12 @@ export class JetSkiSystem {
     this.airSpin = 0;
     this.apexSurge = 0;
     this.carveTimer = 0;
+    this.wrongWaySec = 0;
+    this.offCourseSec = 0;
+    this.wakePts.length = 0;
   }
 
-  // Dynamic 3D Wake Foam Trail & Soft Mist Spray Particles
+  // Dynamic 3D Feathered V-Wake Foam Trail & Soft Mist Spray Particles
   private wakePts: { x: number; z: number; yaw: number; life: number }[] = [];
   private wakeMesh: THREE.Mesh;
   private wakePos: Float32Array;
@@ -251,23 +305,32 @@ export class JetSkiSystem {
     this.group.position.set(this.x, this.y, this.z);
     scene.add(this.group);
 
-    // Wake foam ribbon mesh
-    const maxSegs = 48;
+    // Feathered UV-mapped V-Wake foam ribbon (zero flat grey trapezoid!)
+    const maxSegs = 40;
     this.wakePos = new Float32Array(maxSegs * 2 * 3);
+    const wakeUv = new Float32Array(maxSegs * 2 * 2);
     const wGeo = new THREE.BufferGeometry();
-    wGeo.setAttribute("position", new THREE.BufferAttribute(this.wakePos, 3));
     const indices: number[] = [];
-    for (let i = 0; i < maxSegs - 1; i++) {
-      const a = i * 2, b = a + 1, c = a + 2, d = a + 3;
-      indices.push(a, b, c, b, d, c);
+    for (let i = 0; i < maxSegs; i++) {
+      const v = i / (maxSegs - 1);
+      wakeUv[i * 4] = 0;
+      wakeUv[i * 4 + 1] = v;
+      wakeUv[i * 4 + 2] = 1;
+      wakeUv[i * 4 + 3] = v;
+      if (i < maxSegs - 1) {
+        const a = i * 2, b = a + 1, c = a + 2, d = a + 3;
+        indices.push(a, b, c, b, d, c);
+      }
     }
+    wGeo.setAttribute("position", new THREE.BufferAttribute(this.wakePos, 3));
+    wGeo.setAttribute("uv", new THREE.BufferAttribute(wakeUv, 2));
     wGeo.setIndex(indices);
     this.wakeMesh = new THREE.Mesh(
       wGeo,
       new THREE.MeshBasicMaterial({
-        color: 0xe6f8ff,
+        map: makeWakeTex(),
         transparent: true,
-        opacity: 0.42,
+        opacity: 0.72,
         side: THREE.DoubleSide,
         depthWrite: false
       })
@@ -276,7 +339,7 @@ export class JetSkiSystem {
     scene.add(this.wakeMesh);
 
     // Soft circular misty water spray particle cloud
-    const S = 180;
+    const S = 140;
     this.sprayPos = new Float32Array(S * 3);
     this.sprayVel = new Float32Array(S * 3);
     this.sprayLife = new Float32Array(S);
@@ -286,10 +349,10 @@ export class JetSkiSystem {
       sGeo,
       new THREE.PointsMaterial({
         map: makeSoftDotTex(),
-        color: 0xf0fbff,
-        size: 0.72,
+        color: 0xeafaff,
+        size: 0.32,
         transparent: true,
-        opacity: 0.72,
+        opacity: 0.48,
         depthWrite: false
       })
     );
@@ -462,7 +525,8 @@ export class JetSkiSystem {
     mission: MissionState,
     onStunt?: (label: string, airSec: number, reward: number, combo: number) => void,
     onSplash?: () => void,
-    onSlideBoost?: () => void
+    onSlideBoost?: () => void,
+    onRescue?: () => void
   ) {
     if (this.comboTimer > 0) {
       this.comboTimer = Math.max(0, this.comboTimer - dt);
@@ -470,6 +534,7 @@ export class JetSkiSystem {
     }
     const spec = this.getSpec(save);
     const isDrag = mission.kind === "drag";
+    const isCircuitRace = (mission.kind === "race" || mission.kind === "grudge") && world.trackPts.length > 20;
     const lockedStart = !isDrag && mission.kind !== "none" && mission.countdown > 0;
 
     if (!riding) {
@@ -479,6 +544,7 @@ export class JetSkiSystem {
       this.speed *= Math.exp(-3 * dt);
       this.vx *= Math.exp(-3 * dt);
       this.vz *= Math.exp(-3 * dt);
+      this.steerState *= Math.exp(-8 * dt);
       this.slipAngle *= Math.exp(-5 * dt);
       this.roll *= Math.exp(-5 * dt);
       this.pitch = Math.sin(t * 1.6) * 0.03;
@@ -491,7 +557,8 @@ export class JetSkiSystem {
     // Dedicated Straight-Line 1,000-Ft Pro Drag Mode physics!
     if (isDrag) {
       this.yaw = 0;
-      this.x += (-0.5 - this.x) * (1 - Math.exp(-10 * dt));
+      this.steerState = 0;
+      this.x += (-1.65 - this.x) * (1 - Math.exp(-10 * dt));
       if (mission.dragPhase === "green") {
         const trimMul = 1 + mission.dragTrimHits * 0.095 + (this.apexSurge > 0 ? 0.16 : 0);
         const topSpd = spec.topSpeed * 1.24 * trimMul;
@@ -522,39 +589,128 @@ export class JetSkiSystem {
       return;
     }
 
-    // 3-2-1 Throttle-Timing Holeshot Launch Rev Meter
+    // 3-2-1 Holeshot Launch Rev Meter — works seamlessly in Auto-Steer (hold anywhere / Boost / Space) AND manual modes!
     if (lockedStart) {
-      const revving = input.gas || input.boost || input.moveY < -0.25 || (save.controlMode === "autosteer" && Math.abs(input.moveX) > 0.1);
+      const revving = input.gas || input.boost || input.brake || input.moveY < -0.25 || Math.abs(input.moveX) > 0.08;
       if (revving) {
-        mission.launchRev = Math.min(1, mission.launchRev + dt * 0.92);
+        mission.launchRev = Math.min(1, mission.launchRev + dt * 0.90);
       } else {
-        mission.launchRev = Math.max(0, mission.launchRev - dt * 0.56);
+        mission.launchRev = Math.max(0, mission.launchRev - dt * 0.52);
+      }
+      this.steerState *= Math.exp(-10 * dt);
+      const wy = waveHeight(this.x, this.z, t);
+      this.y += (wy + 0.08 - this.y) * (1 - Math.exp(-12 * dt));
+      this.pitch = -0.04 - mission.launchRev * 0.06;
+      this.roll = Math.sin(t * 14) * mission.launchRev * 0.025;
+      this.group.position.set(this.x, this.y, this.z);
+      this.group.rotation.set(this.pitch, this.yaw, this.roll, "YXZ");
+      this.updateWakeAndSpray(dt, t, false);
+      return;
+    }
+
+    const rawSteer = -clamp(input.moveX, -1, 1); // +1 = Left (+yaw), -1 = Right (-yaw)
+    const brake = input.brake || input.moveY > 0.35;
+    const autoGas = save.controlMode === "autosteer" && !brake;
+    const manualGas = input.gas || input.moveY < -0.25;
+    let baseThrottle = autoGas || manualGas ? 1 : 0;
+
+    this.boostActive = input.boost && this.boostMeter > 0.06 && !brake;
+    if (this.boostActive) {
+      this.boostMeter = Math.max(0, this.boostMeter - dt * 0.28);
+    } else {
+      this.boostMeter = Math.min(1, this.boostMeter + dt * 0.16);
+    }
+
+    // Fixed-step physics sub-stepping (<= 1/90s per step, matching Claude v1 stability across 30/60/120Hz displays!)
+    const subSteps = Math.max(1, Math.min(5, Math.ceil(dt / (1 / 90))));
+    const subDt = dt / subSteps;
+    const pts = world.trackPts;
+    const N = pts.length;
+
+    // Track spline position & compute Claude v1 Pure-Pursuit Rider Aids (silky lane holding + hairpin corner trim)
+    let wantSteer = rawSteer;
+    let aidThrottleCap = 1.0;
+
+    if (isCircuitRace && N > 0) {
+      this.trackIdx = world.findTrackIdx(this.x, this.z, this.trackIdx);
+      const sp = pts[this.trackIdx];
+      const spRx = -sp.tz, spRz = sp.tx; // True Right perpendicular to track spline
+      this.laneOffset = (this.x - sp.x) * spRx + (this.z - sp.z) * spRz;
+      mission.trackIdx = this.trackIdx;
+      mission.laneOffset = this.laneOffset;
+
+      if (save.riderAids) {
+        // Pure-pursuit aim point ahead on the spline naturally combines heading alignment + lane centering!
+        const look = 6 + Math.floor(this.speed * 0.24);
+        const ahead = pts[(this.trackIdx + look) % N];
+        const laneW = Math.min(sp.w, ahead.w);
+        const edgeRatio = Math.abs(this.laneOffset) / Math.max(6, laneW) - 0.38;
+
+        let maxCurv = 0;
+        for (let k = 0; k <= look + 8; k += 2) {
+          const c = Math.abs(pts[(this.trackIdx + k) % N].k);
+          if (c > maxCurv) maxCurv = c;
+        }
+        const aimYaw = Math.atan2(ahead.x - this.x, ahead.z - this.z);
+        const yawErr = angDiff(aimYaw, this.yaw);
+        // Positive laneOffset = right of center -> positive help steers LEFT (+yaw) back into lane!
+        const lanePull = edgeRatio > 0 ? (this.laneOffset > 0 ? edgeRatio : -edgeRatio) * 1.45 : 0;
+        const aidLim = clamp(0.50 + maxCurv * 5.8, 0.46, 0.90);
+        const help = clamp(yawErr * 1.55 + lanePull, -aidLim, aidLim);
+        wantSteer = clamp(rawSteer + help * (1 - 0.78 * Math.abs(rawSteer)), -1, 1);
+
+        // Smooth corner throttle trim before sharp hairpins so the ski carves rails instead of washing wide!
+        if (baseThrottle > 0 && !this.boostActive && maxCurv > 0.018) {
+          aidThrottleCap = clamp(1.04 - maxCurv * 9.5, 0.66, 1.0);
+        }
+      }
+
+      // Track off-course & wrong-way timers for clean Auto-Rescue
+      const headingDot = Math.sin(this.yaw) * sp.tx + Math.cos(this.yaw) * sp.tz;
+      if (Math.abs(this.laneOffset) > sp.w * 1.45) {
+        this.offCourseSec += dt;
+        mission.offCourseSec = this.offCourseSec;
+        if (this.offCourseSec > 0.45 && mission.flowLevel > 0) {
+          mission.flowLevel = 0;
+        }
+      } else {
+        this.offCourseSec = Math.max(0, this.offCourseSec - dt * 2.5);
+        mission.offCourseSec = this.offCourseSec;
+      }
+      if (headingDot < -0.35 && this.speed > 4) {
+        this.wrongWaySec += dt;
+      } else {
+        this.wrongWaySec = Math.max(0, this.wrongWaySec - dt * 2);
+      }
+
+      if (this.offCourseSec > 1.75 || this.wrongWaySec > 1.65) {
+        // Smooth Claude v1 Auto-Rescue back onto the spline centerline at speed!
+        this.x = sp.x;
+        this.z = sp.z;
+        this.yaw = sp.yaw;
+        this.speed = Math.max(15, this.speed * 0.72);
+        this.vx = sp.tx * this.speed;
+        this.vz = sp.tz * this.speed;
+        this.steerState = 0;
+        this.laneOffset = 0;
+        this.offCourseSec = 0;
+        this.wrongWaySec = 0;
+        this.wakePts.length = 0;
+        onRescue?.();
       }
     }
 
-    const steer = -input.moveX;
-    const brake = !lockedStart && (input.brake || input.moveY > 0.35);
-    // Claude v1's Effortless Auto-Throttle when in "autosteer" mode (zero awkward throttle thumb gymnastics!)
-    const autoGas = save.controlMode === "autosteer" && !lockedStart && !brake;
-    const manualGas = !lockedStart && (input.gas || input.moveY < -0.25);
-    const throttle = lockedStart ? 0 : (autoGas || manualGas ? 1 : 0);
-
-    this.boostActive = !lockedStart && input.boost && this.boostMeter > 0.06 && !brake;
-    if (this.boostActive) {
-      this.boostMeter = Math.max(0, this.boostMeter - dt * 0.30);
-    } else {
-      this.boostMeter = Math.min(1, this.boostMeter + dt * 0.15);
-    }
+    const throttle = Math.min(baseThrottle, aidThrottleCap);
 
     // Hydrodynamic Sponson Carving + Slide-Boost Charge & Release Burst!
-    const carvingHard = Math.abs(steer) > 0.36 && this.speed > 11 && !lockedStart;
+    const carvingHard = Math.abs(rawSteer) > 0.36 && this.speed > 11;
     if (carvingHard) {
       this.carveTimer += dt;
-      mission.slideCharge = Math.min(1, mission.slideCharge + dt * (brake ? 1.35 : 0.92));
+      mission.slideCharge = Math.min(1, mission.slideCharge + dt * (brake ? 1.35 : 0.88));
     } else {
-      if (mission.slideCharge >= 0.48 && throttle > 0 && !lockedStart) {
+      if (mission.slideCharge >= 0.48 && throttle > 0) {
         const power = mission.slideCharge;
-        this.apexSurge = 0.85 + power * 0.45;
+        this.apexSurge = Math.max(this.apexSurge, 0.85 + power * 0.45);
         this.boostMeter = Math.min(1, this.boostMeter + 0.18 * power);
         onSlideBoost?.();
       }
@@ -565,71 +721,140 @@ export class JetSkiSystem {
 
     // 5-Bar Flow Combo (+4% top speed per bar up to +20%) + Boost + Slide-Boost Surge!
     const flowMul = 1 + Math.max(0, Math.min(5, mission.flowLevel)) * 0.04;
-    const boostMul = (this.boostActive ? spec.boost : 1) * (this.apexSurge > 0 ? 1.16 : 1) * flowMul;
-    const hullPenalty = save.hull < 40 ? 0.84 + (save.hull / 40) * 0.16 : 1.0;
+    const boostMul = (this.boostActive ? spec.boost : 1) * (this.apexSurge > 0 ? 1.15 : 1) * flowMul;
+    const hullPenalty = save.hull < 40 ? 0.86 + (save.hull / 40) * 0.14 : 1.0;
     const maxSpd = spec.topSpeed * boostMul * hullPenalty;
 
-    // Crisp, responsive carving rate with smooth brake-pivot for tight hairpins
-    const steerRate = (spec.carve * 1.18 + (brake ? 1.15 : 0)) * (0.52 + 0.48 * Math.min(1, this.speed / 12));
-    if (!lockedStart) {
-      this.yaw += steer * steerRate * dt;
-    }
+    let fx = Math.sin(this.yaw);
+    let fz = Math.cos(this.yaw);
 
-    // True 2D Hydrodynamic Velocity (vx, vz) with Keel Grip & Lateral Drift!
-    const fx = Math.sin(this.yaw), fz = Math.cos(this.yaw);
-    const rx = Math.cos(this.yaw), rz = -Math.sin(this.yaw);
-    let vFwd = this.vx * fx + this.vz * fz;
-    let vLat = this.vx * rx + this.vz * rz;
+    for (let step = 0; step < subSteps; step++) {
+      // 1. Claude v1 Smooth Handlebar Ramp (turns cleanly into lock, snaps back to center 2.2x faster — ZERO twitchy spinouts!)
+      const returning = Math.abs(wantSteer) < Math.abs(this.steerState) || wantSteer * this.steerState < 0;
+      const barRate = returning ? 10.6 : 5.0;
+      this.steerState += clamp(wantSteer - this.steerState, -barRate * subDt, barRate * subDt);
 
-    if (throttle > 0) {
-      const accelPush = (spec.accel * 1.18) * boostMul;
-      vFwd += accelPush * dt;
-    } else {
-      vFwd *= Math.exp(-1.15 * dt);
-    }
-    if (brake) {
-      vFwd *= Math.exp(-3.4 * dt);
-    }
-    if (carvingHard) {
-      vFwd *= Math.exp(-0.22 * dt); // gentle carve bite without killing momentum
-    }
-    vFwd = Math.max(0, Math.min(maxSpd, vFwd));
+      // 2. Hull basis (TRUE RIGHT = (-cos, sin) matching Three.js +Z forward, -X right)
+      fx = Math.sin(this.yaw);
+      fz = Math.cos(this.yaw);
+      const rx = -Math.cos(this.yaw);
+      const rz = Math.sin(this.yaw);
+      let vFwd = this.vx * fx + this.vz * fz;
+      let vLat = this.vx * rx + this.vz * rz;
+      const spNow = Math.hypot(this.vx, this.vz);
+      const speedRatio = clamp(spNow / Math.max(18, spec.topSpeed), 0, 1);
 
-    // Lateral keel slip: holds a thrilling controlled water drift on turn entry & whips cleanly into the exit!
-    const latGrip = brake ? 2.6 : carvingHard ? 3.8 : 6.2;
-    vLat *= Math.exp(-latGrip * dt);
-    const maxLat = Math.max(4, vFwd * 0.44);
-    vLat = Math.max(-maxLat, Math.min(maxLat, vLat));
+      // 3. Claude v1 Yaw Authority + Natural Keel Self-Alignment (sliding stern smoothly catches & straightens!)
+      const flying = this.airTime > 0.04;
+      const carveBite = brake && !flying ? 1.32 : 1.0;
+      const auth = flying ? 0.32 : (0.66 + 0.34 * Math.sqrt(Math.max(0.05, throttle)));
+      const steerRate = (spec.carve * 1.12 * carveBite * auth * clamp(spNow / 9 + 0.34 * throttle, 0.38, 1)) / (1 + 0.32 * speedRatio * speedRatio);
+      const alignRate = flying ? 0 : 0.44 * (vLat / Math.max(spNow, 10));
+      this.yaw += (this.steerState * steerRate - alignRate) * subDt;
 
-    this.vx = fx * vFwd + rx * vLat;
-    this.vz = fz * vFwd + rz * vLat;
-    this.speed = Math.hypot(this.vx, this.vz);
-    this.slipAngle = this.speed > 4 ? Math.atan2(vLat, Math.max(2, vFwd)) : 0;
+      // Recompute basis after yaw update
+      fx = Math.sin(this.yaw);
+      fz = Math.cos(this.yaw);
+      const rx2 = -Math.cos(this.yaw);
+      const rz2 = Math.sin(this.yaw);
+      vFwd = this.vx * fx + this.vz * fz;
+      vLat = this.vx * rx2 + this.vz * rz2;
 
-    const nx = this.x + this.vx * dt;
-    const nz = this.z + this.vz * dt;
-
-    // World boundary & solid pier/bridge-pylon deflection
-    const blockedPier = Math.abs(nx) < 15.6 && nz < 11.4 && nz > -24;
-    let hitPylon = false;
-    for (const py of world.bridgePylons) {
-      if (Math.hypot(nx - py.x, nz - py.z) < py.r + 1.6) {
-        hitPylon = true;
-        break;
+      // 4. Water Jet Drive & Hydrodynamic Drag
+      if (flying) {
+        vFwd *= Math.exp(-0.08 * subDt);
+      } else if (throttle > 0) {
+        const u = clamp(vFwd / Math.max(10, maxSpd), 0, 0.99);
+        const accelPush = spec.accel * 1.24 * boostMul * throttle * (1 - 0.58 * u * u);
+        vFwd = Math.min(maxSpd, vFwd + Math.max(0, accelPush) * subDt);
+      } else {
+        vFwd *= Math.exp(-1.1 * subDt);
       }
-    }
-    if (blockedPier || hitPylon || Math.abs(nx) > 330 || nz < -22 || nz > 345) {
-      if (this.speed > 10 && (blockedPier || hitPylon)) {
-        save.hull = Math.max(15, save.hull - Math.min(10, this.speed * 0.3));
-        mission.flowLevel = Math.max(0, mission.flowLevel - 1);
+      if (brake && !flying) {
+        vFwd = Math.max(0, vFwd - 24 * subDt);
       }
-      this.vx *= 0.4;
-      this.vz *= 0.4;
-      this.speed *= 0.4;
-      if (blockedPier && this.z >= 11.4) this.z = 11.7;
-    } else {
-      this.x = nx;
-      this.z = nz;
+
+      // 5. Controlled Keel Grip & Water Slide (sponsons bite cleanly without spinning out!)
+      const latGrip = flying ? 0.25 : brake ? 3.2 : Math.abs(this.steerState) > 0.35 ? 4.6 : 6.8;
+      vLat *= Math.exp(-latGrip * subDt);
+      const maxLat = Math.max(3.5, vFwd * 0.34);
+      vLat = clamp(vLat, -maxLat, maxLat);
+      if (!flying && vFwd > 0) {
+        vFwd = Math.max(0, vFwd - Math.abs(vLat) * 0.14 * subDt);
+      }
+
+      this.vx = fx * vFwd + rx2 * vLat;
+      this.vz = fz * vFwd + rz2 * vLat;
+
+      // 6. Elastic Buoy-Lane Cushion during Closed-Course Races (catches wide slides cleanly along the floating buoys!)
+      if (isCircuitRace && N > 0) {
+        const sp = pts[this.trackIdx];
+        const spRx = -sp.tz, spRz = sp.tx;
+        const off = (this.x - sp.x) * spRx + (this.z - sp.z) * spRz;
+        const limit = sp.w * 0.96;
+        if (Math.abs(off) > limit) {
+          const sign = off > 0 ? 1 : -1;
+          const over = Math.min(12, Math.abs(off) - limit);
+          // Cancel outward drift immediately & cushion smoothly back inside the floating buoys
+          const vOut = (this.vx * spRx + this.vz * spRz) * sign;
+          if (vOut > 0) {
+            const kill = vOut * Math.min(1, 14 * subDt);
+            this.vx -= spRx * sign * kill;
+            this.vz -= spRz * sign * kill;
+          }
+          this.vx -= spRx * sign * (12 + over * 3.8) * subDt;
+          this.vz -= spRz * sign * (12 + over * 3.8) * subDt;
+          // Gently bend nose back along track tangent when riding the buoy line
+          this.yaw += angDiff(sp.yaw, this.yaw) * Math.min(1, 2.2 * subDt);
+          this.vx *= Math.exp(-0.5 * subDt);
+          this.vz *= Math.exp(-0.5 * subDt);
+        }
+      }
+
+      const nx = this.x + this.vx * subDt;
+      const nz = this.z + this.vz * subDt;
+
+      // World boundary & solid pier/bridge-pylon smooth glancing deflection (never traps the ski!)
+      const blockedPier = Math.abs(nx) < 15.6 && nz < 11.4 && nz > -24;
+      let hitPylon: { x: number; z: number; r: number } | null = null;
+      for (const py of world.bridgePylons) {
+        if (Math.hypot(nx - py.x, nz - py.z) < py.r + 1.6) {
+          hitPylon = py;
+          break;
+        }
+      }
+      if (blockedPier || hitPylon || Math.abs(nx) > 330 || nz < -22 || nz > 345) {
+        if (this.speed > 10 && (blockedPier || hitPylon)) {
+          save.hull = Math.max(15, save.hull - Math.min(8, this.speed * 0.25));
+          mission.flowLevel = Math.max(0, mission.flowLevel - 1);
+        }
+        if (hitPylon) {
+          const pdx = nx - hitPylon.x;
+          const pdz = nz - hitPylon.z;
+          const pd = Math.max(0.01, Math.hypot(pdx, pdz));
+          const pnx = pdx / pd, pnz = pdz / pd;
+          this.x = hitPylon.x + pnx * (hitPylon.r + 1.8);
+          this.z = hitPylon.z + pnz * (hitPylon.r + 1.8);
+          const vn = this.vx * pnx + this.vz * pnz;
+          if (vn < 0) {
+            this.vx -= pnx * vn * 1.35;
+            this.vz -= pnz * vn * 1.35;
+          }
+          this.vx *= 0.72;
+          this.vz *= 0.72;
+        } else {
+          this.vx *= 0.45;
+          this.vz *= 0.45;
+          if (blockedPier && this.z >= 11.4) this.z = 11.8;
+          else if (blockedPier) this.x += (this.x >= 0 ? 1 : -1) * 0.6;
+        }
+      } else {
+        this.x = nx;
+        this.z = nz;
+      }
+
+      this.speed = Math.hypot(this.vx, this.vz);
+      this.slipAngle = this.speed > 4 ? Math.atan2(vLat, Math.max(2, vFwd)) : 0;
     }
 
     // Shared wave buoyancy + Stunt Ramp launches + Star Island Mega-Yacht Rideable V-Wakes!
@@ -652,7 +877,7 @@ export class JetSkiSystem {
       this.vy -= 18.5 * dt;
       this.y += this.vy * dt;
       this.airTime += dt;
-      if (Math.abs(steer) > 0.35) this.airSpin += Math.abs(steer) * dt * 2.8;
+      if (Math.abs(rawSteer) > 0.35) this.airSpin += Math.abs(rawSteer) * dt * 2.8;
       if (this.y <= surfY) {
         this.y = surfY;
         const landedAir = this.airTime;
@@ -683,21 +908,21 @@ export class JetSkiSystem {
       this.airSpin = 0;
     }
 
-    // Dynamic carve roll (amplified by lateral drift slip + Barrel Spin!) & wave pitch
+    // Dynamic carve roll (leaning smoothly INTO every turn!) & wave pitch
     const slope = waveSlope(this.x, this.z, t);
-    const targetRoll = this.airTime > 0 && Math.abs(steer) > 0.35
-      ? this.roll - steer * dt * 6.5
-      : (-steer * Math.min(0.48, this.speed / 38) - this.slipAngle * 0.28);
+    const targetRoll = this.airTime > 0 && Math.abs(rawSteer) > 0.35
+      ? this.roll - rawSteer * dt * 6.2
+      : (-this.steerState * Math.min(0.46, this.speed / 34) + this.slipAngle * 0.22);
     const targetPitch = this.airTime > 0
-      ? Math.max(-0.45, Math.min(0.35, -this.vy * 0.04))
-      : Math.max(-0.28, Math.min(0.28, -(slope.nx * fx + slope.nz * fz) * 0.7 - (throttle * 0.09) - (this.boostActive ? 0.06 : 0)));
-    this.roll = this.airTime > 0 && Math.abs(steer) > 0.35 ? targetRoll : this.roll + (targetRoll - this.roll) * (1 - Math.exp(-10 * dt));
+      ? clamp(-this.vy * 0.04, -0.45, 0.35)
+      : clamp(-(slope.nx * fx + slope.nz * fz) * 0.65 - (throttle * 0.085) - (this.boostActive ? 0.055 : 0), -0.26, 0.26);
+    this.roll = this.airTime > 0 && Math.abs(rawSteer) > 0.35 ? targetRoll : this.roll + (targetRoll - this.roll) * (1 - Math.exp(-9.5 * dt));
     this.pitch += (targetPitch - this.pitch) * (1 - Math.exp(-9 * dt));
 
     this.group.position.set(this.x, this.y, this.z);
     this.group.rotation.set(this.pitch, this.yaw, this.roll, "YXZ");
     if (this.mountedRider) {
-      const wantLean = -steer * 0.25;
+      const wantLean = -this.steerState * 0.26;
       this.mountedRider.rotation.z += (wantLean - this.mountedRider.rotation.z) * (1 - Math.exp(-10 * dt));
       if (this.passengerMesh) this.passengerMesh.rotation.z = this.mountedRider.rotation.z * 0.9;
     }
@@ -711,45 +936,45 @@ export class JetSkiSystem {
 
   private updateWakeAndSpray(dt: number, t: number, emitting: boolean) {
     if (emitting) {
-      const backX = this.x - Math.sin(this.yaw) * 1.7;
-      const backZ = this.z - Math.cos(this.yaw) * 1.7;
+      const backX = this.x - Math.sin(this.yaw) * 1.75;
+      const backZ = this.z - Math.cos(this.yaw) * 1.75;
       const last = this.wakePts[0];
-      if (!last || Math.hypot(backX - last.x, backZ - last.z) > 1.1) {
+      if (!last || Math.hypot(backX - last.x, backZ - last.z) > 1.15) {
         this.wakePts.unshift({ x: backX, z: backZ, yaw: this.yaw, life: 1.0 });
-        if (this.wakePts.length > 48) this.wakePts.pop();
+        if (this.wakePts.length > 40) this.wakePts.pop();
       }
       // Emit lively spray droplets from stern/sponsons
-      const count = this.boostActive ? 5 : 3;
+      const count = this.boostActive ? 4 : 2;
       for (let i = 0; i < count; i++) {
-        const idx = this.sprayIdx % 180;
+        const idx = this.sprayIdx % 140;
         this.sprayIdx++;
         const side = (i % 2 === 0 ? 1 : -1) * (0.65 + Math.random() * 0.5);
-        const rx = Math.cos(this.yaw), rz = -Math.sin(this.yaw);
+        const rx = -Math.cos(this.yaw), rz = Math.sin(this.yaw);
         this.sprayPos[idx * 3] = backX + rx * side;
         this.sprayPos[idx * 3 + 1] = this.y + 0.25;
         this.sprayPos[idx * 3 + 2] = backZ + rz * side;
-        this.sprayVel[idx * 3] = rx * side * (2.5 + Math.random() * 2.5) - Math.sin(this.yaw) * 3;
-        this.sprayVel[idx * 3 + 1] = 2.6 + Math.random() * 2.4 + (this.boostActive ? 1.2 : 0);
-        this.sprayVel[idx * 3 + 2] = rz * side * (2.5 + Math.random() * 2.5) - Math.cos(this.yaw) * 3;
-        this.sprayLife[idx] = 0.55 + Math.random() * 0.35;
+        this.sprayVel[idx * 3] = rx * side * (2.4 + Math.random() * 2.4) - Math.sin(this.yaw) * 3;
+        this.sprayVel[idx * 3 + 1] = 2.5 + Math.random() * 2.2 + (this.boostActive ? 1.1 : 0);
+        this.sprayVel[idx * 3 + 2] = rz * side * (2.4 + Math.random() * 2.4) - Math.cos(this.yaw) * 3;
+        this.sprayLife[idx] = 0.52 + Math.random() * 0.32;
       }
     }
 
-    // Update wake ribbon geometry
+    // Update feathered V-wake ribbon geometry (40 segments)
     for (let i = this.wakePts.length - 1; i >= 0; i--) {
-      this.wakePts[i].life -= dt * 0.55;
+      this.wakePts[i].life -= dt * 0.62;
       if (this.wakePts[i].life <= 0) this.wakePts.splice(i, 1);
     }
     const n = this.wakePts.length;
-    for (let i = 0; i < 48; i++) {
+    for (let i = 0; i < 40; i++) {
       const p = this.wakePts[Math.min(i, Math.max(0, n - 1))];
       if (!p || n < 2) {
         this.wakePos[i * 6] = this.wakePos[i * 6 + 3] = this.x;
         this.wakePos[i * 6 + 1] = this.wakePos[i * 6 + 4] = -5;
         this.wakePos[i * 6 + 2] = this.wakePos[i * 6 + 5] = this.z;
       } else {
-        const w = 0.55 + (1 - p.life) * 2.8;
-        const rx = Math.cos(p.yaw) * w, rz = -Math.sin(p.yaw) * w;
+        const w = 0.62 + (1 - p.life) * 3.1;
+        const rx = -Math.cos(p.yaw) * w, rz = Math.sin(p.yaw) * w;
         const wy = waveHeight(p.x, p.z, t) + 0.14;
         this.wakePos[i * 6] = p.x - rx;
         this.wakePos[i * 6 + 1] = wy;
@@ -761,8 +986,8 @@ export class JetSkiSystem {
     }
     (this.wakeMesh.geometry.attributes.position as THREE.BufferAttribute).needsUpdate = true;
 
-    // Integrate spray cloud
-    for (let i = 0; i < 180; i++) {
+    // Integrate spray cloud (140 particles)
+    for (let i = 0; i < 140; i++) {
       if (this.sprayLife[i] > 0) {
         this.sprayLife[i] -= dt;
         this.sprayVel[i * 3 + 1] -= 11.5 * dt;
@@ -776,26 +1001,31 @@ export class JetSkiSystem {
     (this.sprayPts.geometry.attributes.position as THREE.BufferAttribute).needsUpdate = true;
   }
 
-  public async spawnRaceField(grudgeRivalId?: string, save?: SaveState) {
+  public async spawnRaceField(world: MiamiWorld, grudgeRivalId?: string, save?: SaveState) {
     this.clearRaceField();
     const grudgeBoost = (id: string) => {
       const g = save?.rels?.[id]?.grudge || 0;
-      return Math.min(0.09, g * 0.0012); // high rivalry grudge raises on-water pace & aggression!
+      return Math.min(0.08, g * 0.0012);
     };
     const specs: { id: string; name: string; model: string; skill: number }[] = grudgeRivalId
       ? [{
           id: grudgeRivalId,
           name: grudgeRivalId.charAt(0).toUpperCase() + grudgeRivalId.slice(1),
           model: grudgeRivalId === "camille" ? "models/ski-116/" : grudgeRivalId === "sienna" ? "models/ski-apex/" : "models/ski-105/",
-          skill: 0.96 + grudgeBoost(grudgeRivalId)
+          skill: 0.95 + grudgeBoost(grudgeRivalId)
         }]
       : [
-          { id: "camille", name: "Camille", model: "models/ski-116/", skill: 0.99 + grudgeBoost("camille") },
-          { id: "nico", name: "Nico", model: "models/ski-105/", skill: 0.95 + grudgeBoost("nico") },
-          { id: "sienna", name: "Sienna", model: "models/ski-apex/", skill: 0.92 },
-          { id: "mateo", name: "Mateo", model: "models/green-black/", skill: 0.89 },
-          { id: "vale", name: "Vale", model: "models/ski-blue/", skill: 0.85 }
+          { id: "camille", name: "Camille", model: "models/ski-116/", skill: 0.98 + grudgeBoost("camille") },
+          { id: "nico", name: "Nico", model: "models/ski-105/", skill: 0.94 + grudgeBoost("nico") },
+          { id: "sienna", name: "Sienna", model: "models/ski-apex/", skill: 0.91 },
+          { id: "mateo", name: "Mateo", model: "models/green-black/", skill: 0.88 },
+          { id: "vale", name: "Vale", model: "models/ski-blue/", skill: 0.84 }
         ];
+
+    const grid = world.getStartGridPos();
+    const rx = -Math.cos(grid.yaw), rz = Math.sin(grid.yaw);
+    const fx = Math.sin(grid.yaw), fz = Math.cos(grid.yaw);
+    const laneSlots = [-6.8, -3.4, 3.4, 6.8, -5.1];
 
     await Promise.all(
       specs.map(async (s, i) => {
@@ -804,12 +1034,20 @@ export class JetSkiSystem {
           const [m, rider] = await Promise.all([loadSkiModel(s.model), loadMountedRider()]);
           g.add(m, rider);
         } catch {
-          // Fallback hull if slow
+          // Fallback racing hull so rival is always visible even offline
+          const fb = new THREE.Mesh(
+            new THREE.BoxGeometry(1.15, 0.75, 3.1),
+            new THREE.MeshStandardMaterial({ color: i === 0 ? "#ff4fa3" : "#35e2f5", roughness: 0.3 })
+          );
+          fb.position.y = 0.4;
+          g.add(fb);
         }
-        const laneIdx = i - (specs.length - 1) / 2;
-        const gx = laneIdx * 5.6 + (Math.abs(laneIdx) < 0.2 ? 5.6 : 0);
-        const gz = 34;
+        const lat = specs.length === 1 ? 4.8 : laneSlots[i % laneSlots.length];
+        const rowBack = specs.length === 1 ? 0 : Math.floor(i / 2) * 3.2;
+        const gx = grid.x + rx * lat - fx * rowBack;
+        const gz = grid.z + rz * lat - fz * rowBack;
         g.position.set(gx, -1.0, gz);
+        g.rotation.set(0, grid.yaw, 0, "YXZ");
         this.scene.add(g);
         this.aiRacers.push({
           id: s.id,
@@ -817,14 +1055,16 @@ export class JetSkiSystem {
           group: g,
           x: gx,
           z: gz,
-          yaw: 0,
+          yaw: grid.yaw,
           roll: 0,
           speed: 0,
+          trackIdx: grid.trackIdx,
           gateIdx: 0,
           lap: 1,
           finished: false,
           skill: s.skill,
-          laneOffset: (i % 2 === 0 ? -1 : 1) * (1.8 + (i % 3) * 1.1)
+          laneOffset: (i % 2 === 0 ? -1 : 1) * (2.2 + (i % 3) * 1.4),
+          progressSteps: 0
         });
       })
     );
@@ -843,20 +1083,24 @@ export class JetSkiSystem {
       : rivalId === "mateo" ? "models/green-black/"
       : "models/ski-105/";
     const skill =
-      rivalId === "camille" ? 1.03
-      : rivalId === "sienna" ? 0.96
-      : rivalId === "mateo" ? 0.92
-      : 0.89;
+      rivalId === "camille" ? 1.02
+      : rivalId === "sienna" ? 0.95
+      : rivalId === "mateo" ? 0.91
+      : 0.88;
     const g = new THREE.Group();
     try {
-      const m = await loadSkiModel(model);
-      g.add(m);
-      const rider = await loadMountedRider();
-      g.add(rider);
+      const [m, rider] = await Promise.all([loadSkiModel(model), loadMountedRider()]);
+      g.add(m, rider);
     } catch {
-      // Fallback
+      const fb = new THREE.Mesh(
+        new THREE.BoxGeometry(1.15, 0.75, 3.1),
+        new THREE.MeshStandardMaterial({ color: "#ff4fa3", roughness: 0.3 })
+      );
+      fb.position.y = 0.4;
+      g.add(fb);
     }
-    const gx = 6.0;
+    // Right lane right next to player's left lane (-1.65) across center divider (x=0) so BOTH skis fit cleanly on portrait iPhone!
+    const gx = 1.65;
     const gz = 34;
     g.position.set(gx, -1.0, gz);
     this.scene.add(g);
@@ -869,11 +1113,13 @@ export class JetSkiSystem {
       yaw: 0,
       roll: 0,
       speed: 0,
+      trackIdx: 0,
       gateIdx: 0,
       lap: 1,
       finished: false,
       skill,
-      laneOffset: 0
+      laneOffset: 0,
+      progressSteps: 0
     });
   }
 
@@ -883,7 +1129,6 @@ export class JetSkiSystem {
       const r = this.aiRacers[0];
       if (!r) return;
       if (mission.dragPhase === "green") {
-        // Slight realistic human reaction delay (~0.18s..0.32s) after green
         if (mission.elapsed > 0.22) {
           const topSpd = 35.5 * r.skill;
           const accel = 15.8 * r.skill;
@@ -908,53 +1153,67 @@ export class JetSkiSystem {
     if (mission.countdown > 0) {
       for (const r of this.aiRacers) {
         r.group.position.set(r.x, waveHeight(r.x, r.z, t) + 0.08, r.z);
-        r.group.rotation.set(0, 0, 0, "YXZ");
+        r.group.rotation.set(0, r.yaw, 0, "YXZ");
       }
       return;
     }
+
+    const pts = world.trackPts;
+    const N = pts.length;
     const gates = world.raceGates;
     const gLen = gates.length;
+    if (N < 10 || gLen === 0) return;
+
     const myScore = this.raceProgressScore(world, mission.lap, mission.nextGate, this.x, this.z);
     for (const r of this.aiRacers) {
       if (r.finished) {
         r.speed *= Math.exp(-1.5 * dt);
         r.roll *= Math.exp(-4 * dt);
       } else {
-        const g = gates[r.gateIdx % gLen];
-        const nextG = gates[(r.gateIdx + 1) % gLen];
-        const apexSign = g.turnDir === "right" ? -1 : g.turnDir === "left" ? 1 : 0;
-        const lateral = apexSign * 3.2 + r.laneOffset * 0.55;
-        const rightX = -Math.cos(g.yaw);
-        const rightZ = Math.sin(g.yaw);
-        const aimX = g.x + rightX * lateral;
-        const aimZ = g.z + rightZ * lateral;
+        const prevIdx = r.trackIdx;
+        r.trackIdx = world.findTrackIdx(r.x, r.z, r.trackIdx);
+        const stepDelta = (r.trackIdx - prevIdx + N) % N;
+        if (stepDelta > 0 && stepDelta < N / 2) r.progressSteps += stepDelta;
 
-        const dx = aimX - r.x, dz = aimZ - r.z;
-        const dCenter = Math.hypot(g.x - r.x, g.z - r.z);
-        const lookBlend = Math.max(0, Math.min(0.45, (22 - dCenter) / 36));
-        const tx = dx * (1 - lookBlend) + (nextG.x - r.x) * lookBlend;
-        const tz = dz * (1 - lookBlend) + (nextG.z - r.z) * lookBlend;
+        const look = 7 + Math.floor(r.speed * 0.28);
+        const targetPt = pts[(r.trackIdx + look) % N];
+        const rx = -targetPt.tz, rz = targetPt.tx;
+        const apexOffset = targetPt.k > 0.014 ? 4.5 : targetPt.k < -0.014 ? -4.5 : 0;
+        const lat = clamp(r.laneOffset * 0.65 + apexOffset, -targetPt.w * 0.72, targetPt.w * 0.72);
+        const aimX = targetPt.x + rx * lat;
+        const aimZ = targetPt.z + rz * lat;
 
-        const wantYaw = Math.atan2(tx, tz);
-        let diff = (wantYaw - r.yaw) % (Math.PI * 2);
-        if (diff > Math.PI) diff -= Math.PI * 2;
-        if (diff < -Math.PI) diff += Math.PI * 2;
-        const maxTurn = 3.15 * dt;
-        const stepYaw = Math.max(-maxTurn, Math.min(maxTurn, diff));
+        const wantYaw = Math.atan2(aimX - r.x, aimZ - r.z);
+        const diff = angDiff(wantYaw, r.yaw);
+        const maxTurn = 2.85 * dt;
+        const stepYaw = clamp(diff, -maxTurn, maxTurn);
         r.yaw += stepYaw;
 
-        const targetRoll = Math.max(-0.42, Math.min(0.42, -(stepYaw / Math.max(0.001, dt)) * 0.14));
+        const targetRoll = clamp(-(stepYaw / Math.max(0.001, dt)) * 0.16, -0.44, 0.44);
         r.roll += (targetRoll - r.roll) * (1 - Math.exp(-8 * dt));
 
-        // Fair competitive pack elasticity so every race has thrilling overtakes without feeling scripted
+        // Competitive pack elasticity + curvature corner braking (Claude v1 style!)
         const rScore = this.raceProgressScore(world, r.lap, r.gateIdx, r.x, r.z);
         const scoreDiff = rScore - myScore;
-        const packMul = scoreDiff > 650 ? 0.92 : scoreDiff < -650 ? 1.06 : 1.0;
+        const packMul = scoreDiff > 520 ? 0.91 : scoreDiff < -520 ? 1.07 : 1.0;
 
-        const cornerBrake = Math.abs(diff) > 0.72 ? 0.76 : Math.abs(diff) > 0.38 ? 0.90 : 1.0;
-        const targetSpd = 30.2 * r.skill * cornerBrake * packMul;
-        r.speed += (targetSpd - r.speed) * (1 - Math.exp(-3.2 * dt));
-        if (dCenter < g.rad) {
+        let aheadCurv = 0;
+        for (let k = 0; k <= 12; k += 2) {
+          const c = Math.abs(pts[(r.trackIdx + k) % N].k);
+          if (c > aheadCurv) aheadCurv = c;
+        }
+        const cornerBrake = aheadCurv > 0.032 ? 0.76 : aheadCurv > 0.018 ? 0.88 : 1.0;
+        const targetSpd = 29.5 * r.skill * cornerBrake * packMul;
+        r.speed += (targetSpd - r.speed) * (1 - Math.exp(-3.4 * dt));
+
+        // Advance gate smoothly via EITHER proximity OR passing the gate's spline index!
+        const g = gates[r.gateIdx % gLen];
+        const dCenter = Math.hypot(g.x - r.x, g.z - r.z);
+        const passedSpline =
+          r.progressSteps > 4 &&
+          ((prevIdx < g.trackIdx && r.trackIdx >= g.trackIdx && r.trackIdx - prevIdx < N / 2) ||
+           (prevIdx > r.trackIdx && (g.trackIdx > prevIdx || g.trackIdx <= r.trackIdx)));
+        if (dCenter < g.rad || passedSpline) {
           r.gateIdx++;
           if (r.gateIdx >= gLen) {
             r.gateIdx = 0;
@@ -965,6 +1224,45 @@ export class JetSkiSystem {
       }
       r.x += Math.sin(r.yaw) * r.speed * dt;
       r.z += Math.cos(r.yaw) * r.speed * dt;
+    }
+
+    // Soft Ski-to-Ski Hull Separation (AI vs Player + AI vs AI) so hulls rub wakes cleanly and NEVER clip through each other!
+    const minPlayerSep = 2.75;
+    const minAiSep = 2.55;
+    for (let i = 0; i < this.aiRacers.length; i++) {
+      const a = this.aiRacers[i];
+      // 1. Push AI cleanly clear of Player hull
+      const pdx = a.x - this.x;
+      const pdz = a.z - this.z;
+      const pd = Math.hypot(pdx, pdz);
+      if (pd < minPlayerSep && pd > 0.001) {
+        const push = minPlayerSep - pd;
+        const nx = pdx / pd, nz = pdz / pd;
+        a.x += nx * push * 0.78;
+        a.z += nz * push * 0.78;
+        this.x -= nx * push * 0.22;
+        this.z -= nz * push * 0.22;
+        this.vx -= nx * push * 2.2;
+        this.vz -= nz * push * 2.2;
+      }
+      // 2. Push AI pairs apart so pack fans out side-by-side in turns
+      for (let j = i + 1; j < this.aiRacers.length; j++) {
+        const b = this.aiRacers[j];
+        const dx = b.x - a.x;
+        const dz = b.z - a.z;
+        const d = Math.hypot(dx, dz);
+        if (d < minAiSep && d > 0.001) {
+          const half = (minAiSep - d) * 0.52;
+          const nx = dx / d, nz = dz / d;
+          a.x -= nx * half;
+          a.z -= nz * half;
+          b.x += nx * half;
+          b.z += nz * half;
+        }
+      }
+    }
+
+    for (const r of this.aiRacers) {
       r.group.position.set(r.x, waveHeight(r.x, r.z, t) + 0.08, r.z);
       r.group.rotation.set(-0.06, r.yaw, r.roll, "YXZ");
     }
@@ -972,6 +1270,7 @@ export class JetSkiSystem {
 
   private raceProgressScore(world: MiamiWorld, lap: number, gateIdx: number, px: number, pz: number): number {
     const gLen = world.raceGates.length;
+    if (!gLen) return 0;
     const g = world.raceGates[gateIdx % gLen];
     return lap * 10000 + gateIdx * 1000 - Math.hypot(g.x - px, g.z - pz);
   }
@@ -987,7 +1286,7 @@ export class JetSkiSystem {
 
   // Live rival split gap in seconds (e.g., "-0.4s CAMILLE" when chasing, "+0.8s NICO" when leading)
   public getRaceSplitGap(world: MiamiWorld, mission: MissionState): { text: string; ahead: boolean } {
-    if (!this.aiRacers.length) return { text: "", ahead: true };
+    if (!this.aiRacers.length || !world.raceGates.length) return { text: "", ahead: true };
     const myScore = this.raceProgressScore(world, mission.lap, mission.nextGate, this.x, this.z);
     const refSpd = Math.max(18, this.speed || 26);
 
@@ -996,13 +1295,12 @@ export class JetSkiSystem {
 
     for (const r of this.aiRacers) {
       const rScore = this.raceProgressScore(world, r.lap, r.gateIdx, r.x, r.z);
-      // Convert progress score gap cleanly into approximate course meters (~105m per gate)
       const gateGap = (r.lap * world.raceGates.length + r.gateIdx) - (mission.lap * world.raceGates.length + mission.nextGate);
       const curG = world.raceGates[mission.nextGate % world.raceGates.length];
       const rG = world.raceGates[r.gateIdx % world.raceGates.length];
       const dMine = Math.hypot(curG.x - this.x, curG.z - this.z);
       const dRival = Math.hypot(rG.x - r.x, rG.z - r.z);
-      const meters = gateGap * 92 + (dMine - dRival);
+      const meters = gateGap * 64 + (dMine - dRival);
 
       if (rScore > myScore) {
         if (!bestAhead || meters < bestAhead.diffMeters) {

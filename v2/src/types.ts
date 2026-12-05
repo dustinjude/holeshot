@@ -233,6 +233,7 @@ export interface StoryScene {
 }
 
 export interface SaveState {
+  saveVer?: number;
   cash: number;
   rep: number;
   heat: number; // 0..5 stars
@@ -240,6 +241,7 @@ export interface SaveState {
   time: TimeOfDay;
   weather: WeatherMode;
   controlMode: "autosteer" | "onehand" | "pedals";
+  riderAids: boolean;
   skiId: string;
   skiPaint: string; // custom hull livery hex ("default" or hex)
   ownedSkis: string[];
@@ -282,6 +284,9 @@ export interface MissionState {
   lap: number;
   nextGate: number;
   totalGates: number;
+  trackIdx: number;
+  laneOffset: number;
+  offCourseSec: number;
   countdown: number;
   elapsed: number;
   stake: number;

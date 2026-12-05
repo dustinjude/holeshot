@@ -1,8 +1,4 @@
 import * as THREE from "three";
-import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
-import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
-import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
-import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import type { TimeOfDay, WeatherMode } from "../types";
 import { setWaveScale, WATER_Y, WAVE_GLSL } from "./waves";
 
@@ -22,8 +18,6 @@ interface SkyPalette {
   rimCol: number;
   rimInt: number;
   exposure: number;
-  bloomStrength: number;
-  bloomThreshold: number;
   nightFactor: number;
   warmFactor: number;
 }
@@ -35,18 +29,16 @@ const PALETTES: Record<TimeOfDay, SkyPalette> = {
     sunCol: "#ffdca8",
     sunDir: [0.58, 0.24, -0.78],
     fogCol: "#d8a894",
-    fogDensity: 0.0021,
+    fogDensity: 0.0020,
     deep: "#0d3d5c",
     shallow: "#2da6a8",
     hemiSky: 0xffd7b8,
     hemiGnd: 0x3a6472,
-    hemiInt: 0.95,
-    sunInt: 2.35,
+    hemiInt: 1.05,
+    sunInt: 2.45,
     rimCol: 0x99d6ff,
-    rimInt: 0.7,
-    exposure: 1.05,
-    bloomStrength: 0.34,
-    bloomThreshold: 0.85,
+    rimInt: 0.72,
+    exposure: 1.08,
     nightFactor: 0.08,
     warmFactor: 0.65
   },
@@ -56,18 +48,16 @@ const PALETTES: Record<TimeOfDay, SkyPalette> = {
     sunCol: "#fff8e4",
     sunDir: [0.36, 0.72, -0.58],
     fogCol: "#9fd6e8",
-    fogDensity: 0.0014,
+    fogDensity: 0.0013,
     deep: "#074b78",
     shallow: "#22cbd4",
     hemiSky: 0xdff4ff,
     hemiGnd: 0x2c8a98,
-    hemiInt: 1.05,
-    sunInt: 2.65,
+    hemiInt: 1.15,
+    sunInt: 2.75,
     rimCol: 0xbcecff,
-    rimInt: 0.65,
-    exposure: 1.02,
-    bloomStrength: 0.18,
-    bloomThreshold: 0.94,
+    rimInt: 0.68,
+    exposure: 1.05,
     nightFactor: 0.0,
     warmFactor: 0.15
   },
@@ -77,18 +67,16 @@ const PALETTES: Record<TimeOfDay, SkyPalette> = {
     sunCol: "#ffb366",
     sunDir: [-0.46, 0.15, -0.87],
     fogCol: "#8f4552",
-    fogDensity: 0.0022,
+    fogDensity: 0.0020,
     deep: "#10284a",
     shallow: "#25889c",
     hemiSky: 0xffae82,
     hemiGnd: 0x2a314c,
-    hemiInt: 0.92,
-    sunInt: 2.45,
+    hemiInt: 1.02,
+    sunInt: 2.55,
     rimCol: 0x5ce0ff,
-    rimInt: 0.75,
-    exposure: 1.08,
-    bloomStrength: 0.46,
-    bloomThreshold: 0.80,
+    rimInt: 0.78,
+    exposure: 1.12,
     nightFactor: 0.22,
     warmFactor: 0.95
   },
@@ -98,18 +86,16 @@ const PALETTES: Record<TimeOfDay, SkyPalette> = {
     sunCol: "#bdd6ff",
     sunDir: [0.28, 0.48, -0.83],
     fogCol: "#0b1426",
-    fogDensity: 0.0031,
+    fogDensity: 0.0029,
     deep: "#041224",
     shallow: "#0d3852",
     hemiSky: 0x4b74b8,
     hemiGnd: 0x101c30,
-    hemiInt: 0.85,
-    sunInt: 1.25,
+    hemiInt: 0.95,
+    sunInt: 1.35,
     rimCol: 0x35e2f5,
-    rimInt: 0.85,
-    exposure: 1.18,
-    bloomStrength: 0.62,
-    bloomThreshold: 0.72,
+    rimInt: 0.88,
+    exposure: 1.22,
     nightFactor: 1.0,
     warmFactor: 0.10
   }
@@ -164,8 +150,6 @@ export class EngineRenderer {
   public readonly renderer: THREE.WebGLRenderer;
   public readonly scene: THREE.Scene;
   public readonly camera: THREE.PerspectiveCamera;
-  public readonly composer: EffectComposer;
-  public readonly bloomPass: UnrealBloomPass;
   public readonly sun: THREE.DirectionalLight;
   public readonly hemi: THREE.HemisphereLight;
   public readonly rim: THREE.DirectionalLight;
@@ -177,69 +161,68 @@ export class EngineRenderer {
   public readonly pmrem: THREE.PMREMGenerator;
   private envRT: THREE.WebGLRenderTarget | null = null;
   private sunDir = new THREE.Vector3();
-  public timeOfDay: TimeOfDay = "sunset";
+  public timeOfDay: TimeOfDay = "noon";
+  public currentDpr = 1.5;
+  private maxDpr = 1.5;
+  private isSoftwareGl = false;
+  private govAccum = 0;
+  private govFrames = 0;
+  private govSlowStreak = 0;
+  private govFastStreak = 0;
 
   constructor(canvas: HTMLCanvasElement) {
+    const isMobile = (navigator.maxTouchPoints || 0) > 0 || window.innerWidth < 900;
     this.renderer = new THREE.WebGLRenderer({
       canvas,
-      antialias: true,
-      powerPreference: "high-performance"
+      antialias: !isMobile,
+      powerPreference: "high-performance",
+      alpha: false
     });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    this.renderer.setSize(window.innerWidth, window.innerHeight, false);
-    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.08;
-    this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFShadowMap;
 
     const glCtx = this.renderer.getContext();
     const dbg = glCtx.getExtension("WEBGL_debug_renderer_info");
     const gpuStr = dbg ? String(glCtx.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || "") : "";
-    const isSoftwareGl = /swiftshader|llvmpipe|software/i.test(gpuStr);
+    this.isSoftwareGl = /swiftshader|llvmpipe|software/i.test(gpuStr);
+
+    const nativeDpr = window.devicePixelRatio || 1;
+    this.maxDpr = this.isSoftwareGl ? 1.0 : Math.min(nativeDpr, isMobile ? 1.5 : 1.75);
+    this.currentDpr = this.maxDpr;
+    this.renderer.setPixelRatio(this.currentDpr);
+    this.renderer.setSize(window.innerWidth, window.innerHeight, false);
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 1.06;
+    this.renderer.shadowMap.enabled = !this.isSoftwareGl;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
 
     this.scene = new THREE.Scene();
-    this.scene.fog = new THREE.FogExp2(0x8f4552, 0.0022);
+    this.scene.fog = new THREE.FogExp2(0x9fd6e8, 0.0014);
 
     const aspect = Math.max(1, window.innerWidth) / Math.max(1, window.innerHeight);
-    this.camera = new THREE.PerspectiveCamera(aspect < 1 ? 62 : 50, aspect, 0.25, 1600);
-
-    this.composer = new EffectComposer(this.renderer);
-    this.composer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSoftwareGl ? 1 : 2));
-    this.composer.setSize(window.innerWidth, window.innerHeight);
-    this.composer.addPass(new RenderPass(this.scene, this.camera));
-    this.bloomPass = new UnrealBloomPass(
-      new THREE.Vector2(window.innerWidth, window.innerHeight),
-      isSoftwareGl ? 0.25 : 0.42,
-      0.55,
-      0.82
-    );
-    this.bloomPass.enabled = !isSoftwareGl || window.innerWidth < 1200;
-    this.composer.addPass(this.bloomPass);
-    this.composer.addPass(new OutputPass());
+    this.camera = new THREE.PerspectiveCamera(aspect < 1 ? 62 : 50, aspect, 0.3, 1400);
 
     this.pmrem = new THREE.PMREMGenerator(this.renderer);
     this.pmrem.compileEquirectangularShader();
 
-    // 3-Point Coastal Lighting + Following Real-Time Sun Shadow Camera
-    this.hemi = new THREE.HemisphereLight(0xffae82, 0x2a314c, 0.92);
+    // 3-Point Coastal Lighting + Lean 1024px Sun Shadow Camera (disabled during water racing for max 60fps!)
+    this.hemi = new THREE.HemisphereLight(0xdff4ff, 0x2c8a98, 1.15);
     this.scene.add(this.hemi);
 
-    this.sun = new THREE.DirectionalLight(0xffb366, 2.45);
-    this.sun.castShadow = true;
-    this.sun.shadow.mapSize.set(2048, 2048);
-    this.sun.shadow.camera.left = -36;
-    this.sun.shadow.camera.right = 36;
-    this.sun.shadow.camera.top = 36;
-    this.sun.shadow.camera.bottom = -36;
+    this.sun = new THREE.DirectionalLight(0xfff8e4, 2.75);
+    this.sun.castShadow = !this.isSoftwareGl;
+    this.sun.shadow.mapSize.set(1024, 1024);
+    this.sun.shadow.camera.left = -28;
+    this.sun.shadow.camera.right = 28;
+    this.sun.shadow.camera.top = 28;
+    this.sun.shadow.camera.bottom = -28;
     this.sun.shadow.camera.near = 6;
-    this.sun.shadow.camera.far = 180;
-    this.sun.shadow.bias = -0.0005;
-    this.sun.shadow.normalBias = 0.035;
+    this.sun.shadow.camera.far = 140;
+    this.sun.shadow.bias = -0.0006;
+    this.sun.shadow.normalBias = 0.04;
     this.scene.add(this.sun);
     this.scene.add(this.sun.target);
 
-    this.rim = new THREE.DirectionalLight(0x5ce0ff, 0.75);
+    this.rim = new THREE.DirectionalLight(0x5ce0ff, 0.72);
     this.scene.add(this.rim);
 
     // GLSL Atmospheric Cloud Sky Dome
@@ -315,23 +298,23 @@ export class EngineRenderer {
     );
     this.scene.add(this.stars);
 
-    // Shared-Wave GLSL Biscayne Bay Ocean Shader
+    // Shared-Wave GLSL Biscayne Bay Ocean Shader (lean 68x68 mesh -> 4.2x fewer vertex evals, silky 60fps on iPhone!)
     const detTex = createWaterDetailTex();
-    const wGeo = new THREE.PlaneGeometry(1400, 1400, 140, 140);
+    const wGeo = new THREE.PlaneGeometry(1200, 1200, 68, 68);
     wGeo.rotateX(-Math.PI / 2);
     this.waterMat = new THREE.ShaderMaterial({
       uniforms: {
         uT: { value: 0 },
         uDet: { value: detTex },
-        uDeep: { value: new THREE.Color("#10284a") },
-        uShal: { value: new THREE.Color("#25889c") },
-        uZen: { value: new THREE.Color("#1b1c4a") },
-        uHor: { value: new THREE.Color("#ff6e54") },
-        uFogCol: { value: new THREE.Color("#8f4552") },
-        uFogD: { value: 0.0022 },
-        uSun: { value: new THREE.Vector3(-0.46, 0.15, -0.87).normalize() },
-        uSunCol: { value: new THREE.Color("#ffb366") },
-        uGlow: { value: 0.65 },
+        uDeep: { value: new THREE.Color("#074b78") },
+        uShal: { value: new THREE.Color("#22cbd4") },
+        uZen: { value: new THREE.Color("#1862b8") },
+        uHor: { value: new THREE.Color("#a4def0") },
+        uFogCol: { value: new THREE.Color("#9fd6e8") },
+        uFogD: { value: 0.0014 },
+        uSun: { value: new THREE.Vector3(0.36, 0.72, -0.58).normalize() },
+        uSunCol: { value: new THREE.Color("#fff8e4") },
+        uGlow: { value: 0.0 },
         uWaveScale: { value: 1.0 }
       },
       vertexShader: /* glsl */ `
@@ -423,8 +406,50 @@ export class EngineRenderer {
     this.waterMesh.position.y = WATER_Y;
     this.scene.add(this.waterMesh);
 
-    this.setTimeOfDay("sunset");
+    this.setTimeOfDay("noon");
     window.addEventListener("resize", this.onResize);
+  }
+
+  public setShadowEnabled(on: boolean) {
+    if (this.isSoftwareGl) return;
+    const want = !!on;
+    if (this.sun.castShadow !== want) {
+      this.sun.castShadow = want;
+      this.renderer.shadowMap.enabled = want;
+      this.renderer.shadowMap.needsUpdate = true;
+    }
+  }
+
+  public govern(dt: number) {
+    if (this.isSoftwareGl) return;
+    this.govAccum += dt;
+    this.govFrames++;
+    if (this.govAccum < 1.2) return;
+    const avgMs = (this.govAccum / Math.max(1, this.govFrames)) * 1000;
+    this.govAccum = 0;
+    this.govFrames = 0;
+    if (avgMs > 23.5) {
+      this.govSlowStreak++;
+      this.govFastStreak = 0;
+      if (this.govSlowStreak >= 2 && this.currentDpr > 1.0) {
+        this.govSlowStreak = 0;
+        this.currentDpr = Math.max(1.0, Number((this.currentDpr - 0.25).toFixed(2)));
+        this.renderer.setPixelRatio(this.currentDpr);
+        this.renderer.setSize(window.innerWidth, window.innerHeight, false);
+      }
+    } else if (avgMs < 15.5) {
+      this.govFastStreak++;
+      this.govSlowStreak = 0;
+      if (this.govFastStreak >= 4 && this.currentDpr < this.maxDpr) {
+        this.govFastStreak = 0;
+        this.currentDpr = Math.min(this.maxDpr, Number((this.currentDpr + 0.15).toFixed(2)));
+        this.renderer.setPixelRatio(this.currentDpr);
+        this.renderer.setSize(window.innerWidth, window.innerHeight, false);
+      }
+    } else {
+      this.govSlowStreak = 0;
+      this.govFastStreak = 0;
+    }
   }
 
   public setTimeOfDay(tod: TimeOfDay) {
@@ -469,12 +494,10 @@ export class EngineRenderer {
     this.rim.position.set(-this.sun.position.x * 0.6, 22, -this.sun.position.z * 0.6);
 
     this.renderer.toneMappingExposure = p.exposure;
-    this.bloomPass.strength = p.bloomStrength;
-    this.bloomPass.threshold = p.bloomThreshold;
 
     // Bake crisp HDR environment map directly from our atmospheric sky dome for PBR reflections!
     const envScene = new THREE.Scene();
-    const envDome = new THREE.Mesh(new THREE.SphereGeometry(20, 24, 14), this.skyMat);
+    const envDome = new THREE.Mesh(new THREE.SphereGeometry(20, 20, 12), this.skyMat);
     envScene.add(envDome);
     if (this.envRT) this.envRT.dispose();
     this.envRT = this.pmrem.fromScene(envScene, 0.02);
@@ -483,7 +506,7 @@ export class EngineRenderer {
 
   public weather: WeatherMode = "chop";
   public lightningFlash = 0;
-  private lastEnvBucket: TimeOfDay = "sunset";
+  private lastEnvBucket: TimeOfDay = "noon";
   private cTmp1 = new THREE.Color();
   private cTmp2 = new THREE.Color();
   private vTmp1 = new THREE.Vector3();
@@ -548,8 +571,6 @@ export class EngineRenderer {
       this.rim.position.set(-this.sun.position.x * 0.6, 22, -this.sun.position.z * 0.6);
 
       this.renderer.toneMappingExposure = lerpNum(pA.exposure, pB.exposure, t);
-      this.bloomPass.strength = lerpNum(pA.bloomStrength, pB.bloomStrength, t);
-      this.bloomPass.threshold = lerpNum(pA.bloomThreshold, pB.bloomThreshold, t);
     };
 
     let bucket: TimeOfDay = "night";
@@ -590,9 +611,8 @@ export class EngineRenderer {
         this.scene.fog.color.set("#1a2736");
         this.scene.fog.density = 0.0040;
       }
-      this.hemi.intensity = 0.78;
-      this.sun.intensity = 0.95;
-      this.bloomPass.strength = 0.45;
+      this.hemi.intensity = 0.82;
+      this.sun.intensity = 1.05;
       (this.stars.material as THREE.PointsMaterial).opacity = 0.0;
     }
 
@@ -600,7 +620,7 @@ export class EngineRenderer {
     if (bucket !== this.lastEnvBucket) {
       this.lastEnvBucket = bucket;
       const envScene = new THREE.Scene();
-      const envDome = new THREE.Mesh(new THREE.SphereGeometry(20, 24, 14), this.skyMat);
+      const envDome = new THREE.Mesh(new THREE.SphereGeometry(20, 20, 12), this.skyMat);
       envScene.add(envDome);
       if (this.envRT) this.envRT.dispose();
       this.envRT = this.pmrem.fromScene(envScene, 0.02);
@@ -633,34 +653,34 @@ export class EngineRenderer {
 
     if (this.lightningFlash > 0) {
       this.lightningFlash = Math.max(0, this.lightningFlash - dt * 3.8);
-      this.hemi.intensity = 0.78 + this.lightningFlash * 2.4;
-      this.sun.intensity = 0.95 + this.lightningFlash * 3.2;
+      this.hemi.intensity = 0.82 + this.lightningFlash * 2.4;
+      this.sun.intensity = 1.05 + this.lightningFlash * 3.2;
     }
 
-    // Keep high-res shadow frustum centered around the player!
-    this.sun.target.position.set(focusX, 0, focusZ);
-    this.sun.position.set(
-      focusX + this.sunDir.x * 68,
-      Math.max(18, this.sunDir.y * 68),
-      focusZ + this.sunDir.z * 68
-    );
+    if (this.sun.castShadow) {
+      this.sun.target.position.set(focusX, 0, focusZ);
+      this.sun.position.set(
+        focusX + this.sunDir.x * 68,
+        Math.max(18, this.sunDir.y * 68),
+        focusZ + this.sunDir.z * 68
+      );
+    }
   }
 
   public render() {
-    this.composer.render();
+    this.renderer.render(this.scene, this.camera);
   }
 
   public onResize = () => {
     const w = Math.max(1, window.innerWidth);
     const h = Math.max(1, window.innerHeight);
-    const pr = Math.min(window.devicePixelRatio || 1, 2);
+    const isMobile = (navigator.maxTouchPoints || 0) > 0 || w < 900;
+    this.maxDpr = this.isSoftwareGl ? 1.0 : Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 1.75);
+    this.currentDpr = Math.min(this.currentDpr, this.maxDpr);
     this.camera.aspect = w / h;
     this.camera.fov = w < h ? 62 : 50;
     this.camera.updateProjectionMatrix();
-    this.renderer.setPixelRatio(pr);
+    this.renderer.setPixelRatio(this.currentDpr);
     this.renderer.setSize(w, h, false);
-    this.composer.setPixelRatio(pr);
-    this.composer.setSize(w, h);
-    this.bloomPass.setSize(w, h);
   };
 }

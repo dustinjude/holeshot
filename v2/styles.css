@@ -1544,7 +1544,7 @@ html, body {
   padding: 6px 10px;
 }
 .race-hud {
-  top: calc(var(--safe-t) + 98px) !important;
+  top: calc(var(--safe-t) + 52px);
 }
 .map-card {
   flex-shrink: 0;
@@ -2253,34 +2253,51 @@ html, body {
   box-shadow: 0 6px 20px rgba(66, 232, 139, 0.25);
 }
 
-.steer-edge {
+.steer-pad {
   position: fixed;
-  top: 44%;
+  top: 55%;
   transform: translateY(-50%);
-  padding: 12px 10px;
-  border-radius: 14px;
-  background: rgba(8, 18, 32, 0.55);
-  border: 1px solid rgba(53, 226, 245, 0.28);
-  color: rgba(215, 248, 255, 0.58);
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 0.1em;
-  pointer-events: none;
-  z-index: 6;
-  transition: transform 0.08s ease, background 0.08s ease, color 0.08s ease;
+  width: 74px;
+  height: 108px;
+  padding: 0;
+  border-radius: 20px;
+  background: rgba(6, 16, 30, 0.58);
+  border: 1.5px solid rgba(53, 226, 245, 0.44);
+  color: rgba(230, 250, 255, 0.88);
+  font-family: 'Archivo Black', Inter, sans-serif;
+  font-size: 20px;
+  line-height: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: pointer;
+  z-index: 12;
+  transition: transform 0.06s ease, background 0.06s ease, border-color 0.06s ease;
 }
-.steer-edge.left { left: 8px; }
-.steer-edge.right { right: 8px; }
-.steer-edge.on {
-  background: rgba(53, 226, 245, 0.28);
-  border-color: rgba(53, 226, 245, 0.92);
+.steer-pad span {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  opacity: 0.84;
+}
+.steer-pad.left { left: calc(var(--safe-l) + 6px); }
+.steer-pad.right { right: calc(var(--safe-r) + 6px); }
+.steer-pad.on {
+  background: rgba(53, 226, 245, 0.34);
+  border-color: #35e2f5;
   color: #ffffff;
   transform: translateY(-50%) scale(1.06);
+  box-shadow: 0 0 22px rgba(53, 226, 245, 0.44);
 }
-.steer-edge.brk {
-  background: rgba(255, 134, 59, 0.32);
-  border-color: rgba(255, 134, 59, 0.95);
-  color: #ffe8d6;
+.steer-pad.brk {
+  background: rgba(255, 134, 59, 0.38);
+  border-color: #ff863b;
+  color: #fff0e3;
 }
 
 .ski-flow-row {
@@ -2678,6 +2695,88 @@ html, body {
   letter-spacing: 0.05em;
   color: #ffd15c;
   white-space: nowrap;
+}
+
+/* ══ Real-Device iPhone Portrait Zero-Overlap Racing HUD & Handling Strip (Zero backdrop-filter) ══ */
+.hud.in-event .stat-clock,
+.hud.in-event .stat-meta,
+.hud.in-event #hud-story,
+.hud.in-event #btn-genie,
+.hud.in-event #btn-pulse-quick,
+.hud.in-event #btn-skip-quick,
+.hud.in-event #btn-gps-clear {
+  display: none !important;
+}
+.hud.in-event .stars:empty {
+  display: none;
+  min-height: 0;
+}
+.hud.in-event .hud-right {
+  padding: 5px 10px;
+}
+.hud.in-event .stat-cash {
+  font-size: 17px;
+}
+.hud.in-event #hud-obj {
+  position: fixed;
+  top: calc(var(--safe-t) + 106px);
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 28px);
+  text-align: center;
+  z-index: 16;
+}
+
+.alert-banner {
+  top: calc(var(--safe-t) + 148px);
+}
+.race-hud,
+.drag-hud,
+.crate-hud {
+  top: calc(var(--safe-t) + 52px);
+  z-index: 18;
+}
+.apex-cue {
+  top: calc(var(--safe-t) + 110px);
+  z-index: 22;
+}
+.banner {
+  top: 37%;
+  z-index: 25;
+}
+.holeshot-box {
+  top: 46%;
+  width: min(244px, calc(100vw - 172px));
+  z-index: 24;
+}
+.steer-pad {
+  top: 60%;
+  width: 68px;
+  height: 96px;
+}
+
+.mode-assist-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.mode-assist-pill {
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  background: rgba(16, 28, 46, 0.96);
+  color: #b7d0e6;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.mode-assist-pill.on {
+  border-color: rgba(66, 232, 139, 0.72);
+  background: rgba(14, 48, 42, 0.96);
+  color: #baffd8;
 }
 
 

@@ -69,18 +69,18 @@
     <!-- Impossible-to-Miss Turn Apex Callout (Flashes within 70m of Turn Arch) -->
     <div id="apex-cue" class="apex-cue" hidden>◀ SHARP LEFT</div>
 
-    <!-- 3-2-1 Throttle-Timing Holeshot Launch Rev Gauge -->
+    <!-- 3-2-1 Holeshot Launch Rev Gauge (works with Auto-Steer screen hold, Boost, Gas, or Space) -->
     <div id="holeshot-box" class="holeshot-box" hidden>
-      <div class="hs-lbl">HOLD GAS IN GREEN FOR HOLESHOT!</div>
+      <div class="hs-lbl">HOLD SCREEN OR BOOST IN GREEN FOR HOLESHOT!</div>
       <div class="hs-track">
         <div class="hs-sweet"></div>
         <div id="hs-fill" class="hs-fill"></div>
       </div>
     </div>
 
-    <!-- Auto-Steer Edge Visual Feedback (pointer-events: none) -->
-    <div id="steer-l" class="steer-edge left" hidden>◀ CARVE</div>
-    <div id="steer-r" class="steer-edge right" hidden>CARVE ▶</div>
+    <!-- Tactile iPhone Auto-Steer Thumb Pads (non-passive, iOS-safe, plus full-screen half-tap support!) -->
+    <button id="steer-l" class="steer-pad left" type="button" hidden>◀<span>LEFT</span></button>
+    <button id="steer-r" class="steer-pad right" type="button" hidden>▶<span>RIGHT</span></button>
 
     <div id="race-hud" class="race-hud" hidden>
       <div class="rh-pos" id="rh-pos">1ST<span>/6</span></div>

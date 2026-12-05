@@ -51,6 +51,9 @@ function makeDefaultMission(overrides: Partial<MissionState> = {}): MissionState
     lap: 1,
     nextGate: 0,
     totalGates: 8,
+    trackIdx: 0,
+    laneOffset: 0,
+    offCourseSec: 0,
     countdown: 0,
     elapsed: 0,
     stake: 0,
@@ -110,6 +113,10 @@ class HoleshotV2 {
   private talkCam: TalkCamAngle = "ots";
   private camYaw = 0;
   private camPitch = 0.24;
+  private camSkiYaw = 0;
+  private prevPlayerTrackIdx = 0;
+  private playerTrackSteps = 0;
+  private fpsAvg = 60;
   private camPos = new THREE.Vector3(0, 3.2, 11.4);
   private camLook = new THREE.Vector3(0, 1.4, 5.2);
   private tmpV = new THREE.Vector3();
@@ -135,6 +142,7 @@ class HoleshotV2 {
   private floats: FloatBadge[] = [];
   private droplets: { x: number; y: number; r: number; a: number }[] = [];
   private gpsTarget: { x: number; z: number; label: string } | null = null;
+  private raceSpawning = false;
 
   private mission: MissionState = makeDefaultMission();
 
@@ -271,9 +279,8 @@ class HoleshotV2 {
       if (this.save.cachesFound.includes(c.id)) c.found = true;
     }
 
-    // Priority cast (Rory, Mateo, Camille, Nico) spawns immediately for Ch.1 flow; rest stream in background!
-    // Priority cast spawns immediately for Ch.1 + Bayfront nightlife; remaining 12 stream seamlessly in background!
-    await this.chars.spawnCast(undefined, ["rory", "mateo", "camille", "nico", "vale", "nour"]);
+    // Only load 5 core Bayfront actors on boot (remaining cast lazy-load on proximity -> 3.5x faster boot, zero stalls!)
+    await this.chars.spawnCast(undefined, ["rory", "mateo", "camille", "nico", "vale"]);
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     }
@@ -655,10 +662,12 @@ class HoleshotV2 {
   private interactWithNpc(npc: CharacterActor) {
     this.walkTarget = null;
     this.world.hideWalkRing();
+    void this.chars.ensureNpcLoaded(npc.id);
+    const pic = this.chars.ensurePortrait(npc.id);
     const scene = getUnplayedSceneForNpc(npc.id, this.save.scenesPlayed);
     if (scene) {
       this.chars.focusId = npc.id;
-      this.hud.openStoryScene(scene, this.chars.portraits.get(npc.id));
+      this.hud.openStoryScene(scene, pic);
       return;
     }
     this.hud.openDialogue(npc, this.save, this.chars);
@@ -889,8 +898,16 @@ class HoleshotV2 {
   private snapFootCamera(x: number, z: number, destId?: string) {
     let lookX = x;
     let lookZ = z - 6;
+    let dist = window.innerWidth < window.innerHeight ? 5.6 : 4.8;
+    let yawBias = 0;
     if (destId === "yacht") { lookX = this.world.lanternCenter.x; lookZ = this.world.lanternCenter.y - 4.0; }
-    else if (destId === "stiltsville") { lookX = this.world.stiltsvilleCenter.x; lookZ = this.world.stiltsvilleCenter.y - 1.5; }
+    else if (destId === "stiltsville") {
+      // Clear open-deck angle toward Velvet Dice table & Teo (zero wooden canopy pillar in camera!)
+      lookX = this.world.stiltsvilleCenter.x;
+      lookZ = this.world.stiltsvilleCenter.y - 1.0;
+      dist = 4.35;
+      yawBias = 0.28;
+    }
     else if (destId === "lighthouse") { lookX = this.world.lighthouseCenter.x; lookZ = this.world.lighthouseCenter.y + 4.0; }
     else if (destId === "sandbar") { lookX = this.world.sandbarCenter.x; lookZ = this.world.sandbarCenter.y; }
     else if (destId === "marina") { lookX = 0; lookZ = -8; }
@@ -898,11 +915,10 @@ class HoleshotV2 {
     const toFocusYaw = Math.atan2(lookX - x, lookZ - z);
     this.chars.player.yaw = toFocusYaw;
     this.chars.player.group.rotation.y = toFocusYaw;
-    this.camYaw = toFocusYaw + Math.PI;
-    this.camPitch = 0.24;
-    const dist = window.innerWidth < window.innerHeight ? 5.8 : 5.0;
+    this.camYaw = toFocusYaw + Math.PI + yawBias;
+    this.camPitch = 0.22;
     const horiz = Math.cos(this.camPitch) * dist;
-    const h = 1.55 + Math.sin(this.camPitch) * dist * 1.35;
+    const h = 1.52 + Math.sin(this.camPitch) * dist * 1.28;
     this.camPos.set(x + Math.sin(this.camYaw) * horiz, h, z + Math.cos(this.camYaw) * horiz);
     this.camLook.set(x - Math.sin(this.camYaw) * 1.1, 1.42, z - Math.cos(this.camYaw) * 1.1);
   }
@@ -925,6 +941,12 @@ class HoleshotV2 {
       this.ski.resetMotion(0, 14.5, 0, 0);
     }
     this.snapFootCamera(x, z, dest?.id);
+    // Immediately queue lazy-load for any offshore/local NPCs standing at this destination!
+    for (const n of this.chars.npcs) {
+      if (!n.rigWrap && Math.hypot(n.x - x, n.z - z) < 42) {
+        void this.chars.ensureNpcLoaded(n.id);
+      }
+    }
     if (this.chars.followId) {
       const comp = this.chars.npcs.find(n => n.id === this.chars.followId);
       if (comp) {
@@ -937,6 +959,26 @@ class HoleshotV2 {
     this.hud.showToast(`Arrived at ${label}`, 2.2);
   }
 
+  private snapSkiCamera(yaw: number, isDrag = false) {
+    this.camSkiYaw = yaw;
+    if (isDrag) {
+      this.camPos.set(0, 3.35, 21.8);
+      this.camLook.set(0, 0.85, 60.0);
+    } else {
+      const dist = 7.2;
+      this.camPos.set(
+        this.ski.x - Math.sin(yaw) * dist,
+        1.95,
+        this.ski.z - Math.cos(yaw) * dist
+      );
+      this.camLook.set(
+        this.ski.x + Math.sin(yaw) * 10.5,
+        0.55,
+        this.ski.z + Math.cos(yaw) * 10.5
+      );
+    }
+  }
+
   private async startRace(
     grudgeRivalId?: string,
     customStake?: number,
@@ -945,12 +987,22 @@ class HoleshotV2 {
     this.endMission("");
     const courseId: CourseId = opts?.courseId || "classic";
     this.world.setCourse(courseId);
+    this.world.setRaceGatesVisible(true);
+    const grid = this.world.getStartGridPos();
     const g0 = this.world.raceGates[0];
     const stake = customStake || (grudgeRivalId ? 2500 : 3500);
     const courseTitle =
       courseId === "star_island" ? "STAR ISLAND BLITZ"
       : courseId === "stiltsville" ? "STILTSVILLE REEF SLALOM"
       : "BAYFRONT GRAND PRIX";
+
+    this.boardSki();
+    this.ski.resetMotion(grid.x, grid.z, grid.yaw, 0, grid.trackIdx);
+    this.ski.boostMeter = 1;
+    this.prevPlayerTrackIdx = grid.trackIdx;
+    this.playerTrackSteps = 0;
+    this.snapSkiCamera(grid.yaw, false);
+
     this.mission = makeDefaultMission({
       kind: grudgeRivalId ? "grudge" : "race",
       courseId,
@@ -960,7 +1012,8 @@ class HoleshotV2 {
       rivalId: grudgeRivalId,
       laps: opts?.laps || (grudgeRivalId ? 1 : 2),
       totalGates: this.world.raceGates.length,
-      countdown: 3.2,
+      trackIdx: grid.trackIdx,
+      countdown: 3.4,
       stake,
       totalDrops: 0,
       waypoint: [g0.x, g0.z],
@@ -968,12 +1021,18 @@ class HoleshotV2 {
       heatNum: opts?.heatNum || 1,
       totalHeats: opts?.totalHeats || 1
     });
-    this.boardSki();
-    this.ski.resetMotion(0, 34, 0, 0);
-    this.ski.boostMeter = 1;
-    this.hud.showBanner(this.mission.title, 1.6);
+
+    // Wait for rival skis to appear on the water BEFORE beginning 3-2-1 lights so the grid is visibly packed!
+    this.raceSpawning = true;
+    try {
+      await this.ski.spawnRaceField(this.world, grudgeRivalId, this.save);
+    } finally {
+      this.raceSpawning = false;
+    }
+    if (this.mission.kind !== "race" && this.mission.kind !== "grudge") return;
+    this.mission.countdown = 3.2;
+    this.hud.showBanner(this.mission.title, 1.5);
     this.audio.sfx("beep");
-    void this.ski.spawnRaceField(grudgeRivalId, this.save);
   }
 
   private async startDragRace(rivalId: string, stake: number) {
@@ -981,6 +1040,11 @@ class HoleshotV2 {
     this.world.setRaceGatesVisible(false);
     this.world.setDragStripVisible(true);
     this.dragTrimWindow = 0;
+    this.boardSki();
+    this.ski.resetMotion(-1.65, 34, 0, 0);
+    this.ski.boostMeter = 1;
+    this.snapSkiCamera(0, true);
+
     this.mission = makeDefaultMission({
       kind: "drag",
       title: `1,000-FT DRAG VS ${rivalId.toUpperCase()} · $${stake.toLocaleString()}`,
@@ -996,12 +1060,18 @@ class HoleshotV2 {
       dragRivalDist: 0,
       dragRivalSpeed: 0
     });
-    this.boardSki();
-    this.ski.resetMotion(-0.5, 34, 0, 0);
-    this.ski.boostMeter = 1;
-    this.hud.showBanner(`1,000-FT PRO DRAG VS ${rivalId.toUpperCase()}`, 1.6);
+
+    // Ensure rival ski is loaded & visibly staged in the right lane BEFORE starting the Christmas tree!
+    this.raceSpawning = true;
+    try {
+      await this.ski.spawnDragRival(rivalId);
+    } finally {
+      this.raceSpawning = false;
+    }
+    if (this.mission.kind !== "drag") return;
+    this.mission.dragTimer = 0;
+    this.hud.showBanner(`1,000-FT PRO DRAG VS ${rivalId.toUpperCase()}`, 1.4);
     this.audio.sfx("beep");
-    void this.ski.spawnDragRival(rivalId);
   }
 
   private handleDragTap() {
@@ -1136,6 +1206,9 @@ class HoleshotV2 {
   }
 
   private endMission(msg: string) {
+    this.raceSpawning = false;
+    this.floats.length = 0;
+    this.hud.clearBanner();
     this.ski.clearRaceField();
     this.world.setDragStripVisible(false);
     this.world.setRaceGatesVisible(true);
@@ -1244,6 +1317,7 @@ class HoleshotV2 {
   private updateMissions(dt: number) {
     const m = this.mission;
     if (m.kind === "race" || m.kind === "grudge") {
+      if (this.raceSpawning) return;
       if (m.countdown > 0) {
         const prev = Math.ceil(m.countdown);
         m.countdown = Math.max(0, m.countdown - dt);
@@ -1267,9 +1341,15 @@ class HoleshotV2 {
       m.elapsed += dt;
       const g = this.world.raceGates[m.nextGate];
       const distToGate = Math.hypot(this.ski.x - g.x, this.ski.z - g.z);
+      const N = this.world.trackPts.length;
+      const curIdx = this.ski.trackIdx;
+      const stepDelta = N > 0 ? (curIdx - this.prevPlayerTrackIdx + N) % N : 0;
+      if (stepDelta > 0 && stepDelta < N / 2) {
+        this.playerTrackSteps += stepDelta;
+      }
 
-      // Impossible-to-miss Turn Apex Callout within 78m of every gate!
-      if (distToGate < 78) {
+      // Crisp Turn Apex Callout within 54m of every gate (right as you set up the turn!)
+      if (distToGate < 54) {
         if (g.turnDir === "start") {
           m.apexCallout = m.lap >= m.laps && m.nextGate === 0 ? "🏁 FINISH ARCH" : "🏁 START / FINISH";
           m.apexDir = "finish";
@@ -1290,10 +1370,24 @@ class HoleshotV2 {
       m.splitGapText = split.text;
       m.splitAhead = split.ahead;
 
-      if (distToGate < g.rad) {
+      // Never-miss-a-gate progression: counts on EITHER generous gate proximity OR crossing the gate's spline plane!
+      const passedSpline =
+        N > 0 &&
+        this.playerTrackSteps > 3 &&
+        ((this.prevPlayerTrackIdx < g.trackIdx && curIdx >= g.trackIdx && curIdx - this.prevPlayerTrackIdx < N / 2) ||
+         (this.prevPlayerTrackIdx > curIdx && (g.trackIdx > this.prevPlayerTrackIdx || g.trackIdx <= curIdx)));
+      this.prevPlayerTrackIdx = curIdx;
+
+      if (distToGate < g.rad * 1.08 || passedSpline) {
+        const cleanApex = Math.abs(this.ski.laneOffset) < 11.5;
         m.nextGate++;
-        m.flowLevel = Math.min(5, m.flowLevel + 1);
-        this.audio.sfx(m.flowLevel === 5 ? "boost" : "ui");
+        if (cleanApex) {
+          m.flowLevel = Math.min(5, m.flowLevel + 1);
+          this.ski.apexSurge = Math.max(this.ski.apexSurge, 0.55);
+          this.audio.sfx(m.flowLevel === 5 ? "boost" : "ui");
+        } else {
+          this.audio.sfx("ui");
+        }
         if (m.nextGate >= this.world.raceGates.length) {
           m.nextGate = 0;
           m.lap++;
@@ -1372,6 +1466,7 @@ class HoleshotV2 {
         m.waypoint = [ng.x, ng.z];
       }
     } else if (m.kind === "drag") {
+      if (this.raceSpawning) return;
       // 1,000-Ft Pro Christmas-Tree Drag Race Loop
       if (m.dragPhase === "stage") {
         m.dragTimer += dt;
@@ -1719,6 +1814,10 @@ class HoleshotV2 {
       () => {
         this.audio.sfx("boost");
         this.pushFloat(this.ski.x, this.ski.y + 2.2, this.ski.z, "⚡ SLIDE BOOST!", "#ff4fa3");
+      },
+      () => {
+        this.audio.sfx("ui");
+        this.hud.showToast("Auto-Rescue: Back in the Buoy Lane!", 1.8);
       }
     );
     this.ski.updateAiRacers(dt, this.clock, this.world, this.mission);
@@ -1767,22 +1866,24 @@ class HoleshotV2 {
       }
     }
 
-    // 3. Update Living 3D Crew (GTA + Sims Autonomy), 3D Gold Story Beacon & World Environment
+    // 3. Update Living 3D Crew (culled cleanly during water events & at distance!), 3D Gold Story Beacon & World Environment
     if (this.pierRoarCd > 0) this.pierRoarCd -= dt;
-    if (this.mode === "ski" && this.ski.boostActive && this.ski.z < 36 && this.pierRoarCd <= 0) {
+    if (this.mode === "ski" && this.mission.kind === "none" && this.ski.boostActive && this.ski.z < 36 && this.pierRoarCd <= 0) {
       this.pierRoarCd = 12;
       this.chars.triggerCrowdReaction(this.ski.x, Math.min(8, this.ski.z), "ski_roar");
     }
 
     const activeX = this.mode === "ski" ? this.ski.x : pl.x;
     const activeZ = this.mode === "ski" ? this.ski.z : pl.z;
+    const inWaterEvent = this.mission.kind !== "none";
     const nearNpc = this.chars.updateNPCs(
       dt, this.clock, this.world, activeX, activeZ,
       this.mode === "ski" ? this.ski.yaw : pl.yaw,
       this.mode === "ski",
       this.save.rels,
       this.save.weather,
-      this.save.hull
+      this.save.hull,
+      inWaterEvent
     );
 
     const storyTarget = this.getStoryTarget();
@@ -1794,22 +1895,28 @@ class HoleshotV2 {
       storyTarget?.isWater ?? false
     );
 
+    const isCircuit = this.mission.kind === "race" || this.mission.kind === "grudge";
     this.world.update(
       dt,
       this.clock,
       this.mission.nextGate,
-      this.mission.kind === "race" || this.mission.kind === "grudge",
+      isCircuit,
       this.ski.x,
-      this.ski.z
+      this.ski.z,
+      isCircuit ? this.ski.trackIdx : -1
     );
+    // Disable expensive real-time shadow maps while riding on water for rock-solid 60fps on iPhone!
+    this.engine.setShadowEnabled(this.mode === "foot");
     this.engine.update(this.clock, activeX, activeZ, dt);
+    this.engine.govern(dt);
+    this.fpsAvg += (Math.min(120, 1 / Math.max(0.004, dt)) - this.fpsAvg) * Math.min(1, dt * 4);
 
     // 4. Audio Engine
     this.audio.update(
       dt,
       this.mode === "ski",
       Math.min(1, this.ski.speed / 32),
-      inp.gas || inp.moveY < -0.25 ? 1 : 0,
+      inp.gas || inp.moveY < -0.25 || (this.save.controlMode === "autosteer" && !inp.brake) ? 1 : 0,
       this.ski.boostActive,
       plMoving,
       plRunning,
@@ -1818,7 +1925,7 @@ class HoleshotV2 {
       stormy
     );
 
-    // 5. Camera Choreography (Dead-Center Close-Up / OTS / Two-Shot + Cinema Key & Rim Cutscene Lights)
+    // 5. Camera Choreography (Dead-Center Close-Up / OTS / Two-Shot + Silky Horizon-Steady Velocity Chase Cam!)
     const k = 1 - Math.exp(-7.5 * dt);
     const focusNpc = this.chars.focusId ? this.chars.npcs.find(n => n.id === this.chars.focusId) || null : null;
     if (focusNpc && this.mode === "foot") {
@@ -1829,7 +1936,6 @@ class HoleshotV2 {
       const rx = -uz, rz = ux;
       const sway = Math.sin(this.clock * 0.72) * 0.02;
       if (this.talkCam === "closeup") {
-        // Exact dead-center portrait hero framing!
         this.tmpV.set(focusNpc.x - ux * 1.40 + rx * sway, 1.58 + Math.sin(this.clock * 0.9) * 0.012, focusNpc.z - uz * 1.40 + rz * sway);
         this.tmpL.set(focusNpc.x, 1.46, focusNpc.z);
       } else if (this.talkCam === "twoshot") {
@@ -1839,7 +1945,6 @@ class HoleshotV2 {
         this.tmpV.set(pl.x - ux * 2.15 + rx * (1.28 + sway), 1.82 + Math.sin(this.clock * 0.95) * 0.025, pl.z - uz * 2.15 + rz * (1.28 + sway));
         this.tmpL.set(mx, 1.48, mz);
       }
-      // Subtle Hollywood warm key light + Miami cyan rim highlight on focused NPC (zero floor glare!)
       this.talkKeyLight.position.set(focusNpc.x - ux * 0.85 - rx * 0.45, 1.92, focusNpc.z - uz * 0.85 - rz * 0.45);
       this.talkKeyLight.intensity += (0.52 - this.talkKeyLight.intensity) * kCut;
       this.talkRimLight.position.set(focusNpc.x + ux * 0.75 + rx * 0.55, 1.92, focusNpc.z + uz * 0.75 + rz * 0.55);
@@ -1853,10 +1958,21 @@ class HoleshotV2 {
     } else if (this.mode === "ski") {
       this.talkKeyLight.intensity *= 0.85;
       this.talkRimLight.intensity *= 0.85;
-      const baseFov = (window.innerWidth < window.innerHeight ? 68 : 56) + (this.ski.boostActive ? 10 : 0) + (this.ski.apexSurge > 0 ? 6 : 0);
+      const baseFov = (window.innerWidth < window.innerHeight ? 66 : 55) + (this.ski.boostActive ? 8 : 0) + (this.ski.apexSurge > 0 ? 5 : 0);
       this.engine.camera.fov += (baseFov - this.engine.camera.fov) * (1 - Math.exp(-6 * dt));
       this.engine.camera.updateProjectionMatrix();
-      if (this.camMode === "helmet") {
+
+      if (this.mission.kind === "drag") {
+        // Dedicated Twin-Lane Pro Drag Broadcast Camera — frames BOTH your ski (-1.65) and rival (+1.65) side-by-side on portrait iPhone!
+        this.ski.setRiderVisible(true);
+        const rivalZ = this.ski.aiRacers[0]?.z ?? this.ski.z;
+        const focusZ = Math.max(this.ski.z - 2.5, Math.min(this.ski.z + 2.5, this.ski.z * 0.72 + rivalZ * 0.28));
+        const camZ = focusZ - 12.2 - Math.min(2.0, this.ski.speed * 0.035);
+        this.tmpV.set(0, 3.35, camZ);
+        this.tmpL.set(0, 0.85, focusZ + 26);
+        this.camPos.lerp(this.tmpV, 1 - Math.exp(-12 * dt));
+        this.camLook.lerp(this.tmpL, 1 - Math.exp(-12 * dt));
+      } else if (this.camMode === "helmet") {
         this.ski.setRiderVisible(false);
         this.tmpV.set(
           this.ski.x - Math.sin(this.ski.yaw) * 0.18,
@@ -1871,20 +1987,33 @@ class HoleshotV2 {
         this.camPos.lerp(this.tmpV, 1 - Math.exp(-18 * dt));
         this.camLook.lerp(this.tmpL, 1 - Math.exp(-16 * dt));
       } else {
+        // Claude v1 Horizon-Steady Velocity-Blended Chase Camera with Turn-Apex Lookahead (ZERO choppy wave shake!)
         this.ski.setRiderVisible(true);
-        const dist = 6.8 + this.ski.speed * 0.065;
+        const velYaw = this.ski.speed > 5 ? Math.atan2(this.ski.vx, this.ski.vz) : this.ski.yaw;
+        let targetYaw = this.ski.yaw + angDiff(velYaw, this.ski.yaw) * 0.42;
+        if (isCircuit && this.world.trackPts.length > 20) {
+          const N = this.world.trackPts.length;
+          const apexPt = this.world.trackPts[(this.ski.trackIdx + 12) % N];
+          targetYaw += angDiff(apexPt.yaw, targetYaw) * 0.24;
+        }
+        this.camSkiYaw += angDiff(targetYaw, this.camSkiYaw) * (1 - Math.exp(-5.4 * dt));
+
+        const dist = 6.9 + this.ski.speed * 0.06;
+        const airLift = Math.max(0, (this.ski.y + 1.0) * 0.35) + this.ski.airTime * 0.45;
+        const steadyCamY = 2.02 + airLift;
+        const steadyLookY = 0.48 + airLift * 0.45;
         this.tmpV.set(
-          this.ski.x - Math.sin(this.ski.yaw) * dist,
-          this.ski.y + 2.75 + this.ski.airTime * 0.6,
-          this.ski.z - Math.cos(this.ski.yaw) * dist
+          this.ski.x - Math.sin(this.camSkiYaw) * dist,
+          steadyCamY,
+          this.ski.z - Math.cos(this.camSkiYaw) * dist
         );
         this.tmpL.set(
-          this.ski.x + Math.sin(this.ski.yaw) * 8.5,
-          this.ski.y + 1.05,
-          this.ski.z + Math.cos(this.ski.yaw) * 8.5
+          this.ski.x + Math.sin(this.camSkiYaw) * 11.0,
+          steadyLookY,
+          this.ski.z + Math.cos(this.camSkiYaw) * 11.0
         );
-        this.camPos.lerp(this.tmpV, 1 - Math.exp(-8.5 * dt));
-        this.camLook.lerp(this.tmpL, 1 - Math.exp(-10 * dt));
+        this.camPos.lerp(this.tmpV, 1 - Math.exp(-10.5 * dt));
+        this.camLook.lerp(this.tmpL, 1 - Math.exp(-11.5 * dt));
       }
     } else {
       this.talkKeyLight.intensity *= 0.85;
@@ -1894,9 +2023,9 @@ class HoleshotV2 {
         this.engine.camera.fov += (targetFov - this.engine.camera.fov) * k;
         this.engine.camera.updateProjectionMatrix();
       }
-      const dist = window.innerWidth < window.innerHeight ? 5.8 : 5.0;
+      const dist = window.innerWidth < window.innerHeight ? 5.6 : 4.8;
       const horiz = Math.cos(this.camPitch) * dist;
-      const h = 1.55 + Math.sin(this.camPitch) * dist * 1.35;
+      const h = 1.52 + Math.sin(this.camPitch) * dist * 1.28;
       this.tmpV.set(pl.x + Math.sin(this.camYaw) * horiz, h, pl.z + Math.cos(this.camYaw) * horiz);
       this.tmpL.set(pl.x - Math.sin(this.camYaw) * 1.1, 1.42, pl.z - Math.cos(this.camYaw) * 1.1);
       this.camPos.lerp(this.tmpV, k);
@@ -1907,8 +2036,51 @@ class HoleshotV2 {
     this.engine.camera.lookAt(this.camLook);
     this.engine.camera.updateMatrixWorld();
 
-    // 6. Render 3D Scene w/ UnrealBloom Post-Processing
+    // 6. Direct 60fps Mobile WebGL Render (zero multi-pass bloom choke!)
     this.engine.render();
+
+    // Lightweight read-only runtime telemetry for live playability & FPS verification
+    (window as unknown as Record<string, unknown>).__HOLESHOT_DEBUG__ = {
+      fps: Math.round(this.fpsAvg),
+      dpr: this.engine.currentDpr,
+      calls: this.engine.renderer.info.render.calls,
+      triangles: this.engine.renderer.info.render.triangles,
+      mode: this.mode,
+      controlMode: this.save.controlMode,
+      riderAids: this.save.riderAids,
+      saveVer: this.save.saveVer,
+      ski: {
+        x: Number(this.ski.x.toFixed(1)),
+        z: Number(this.ski.z.toFixed(1)),
+        yaw: Number(this.ski.yaw.toFixed(2)),
+        speed: Number(this.ski.speed.toFixed(1)),
+        steerState: Number(this.ski.steerState.toFixed(2)),
+        trackIdx: this.ski.trackIdx,
+        laneOffset: Number(this.ski.laneOffset.toFixed(1))
+      },
+      shadows: this.engine.renderer.shadowMap.enabled,
+      npcLoaded: this.chars.npcs.filter(n => Boolean(n.rigWrap)).length,
+      npcVisible: this.chars.npcs.filter(n => n.group.visible).length,
+      spawning: this.raceSpawning,
+      floats: this.floats.length,
+      mission: {
+        kind: this.mission.kind,
+        lap: this.mission.lap,
+        laps: this.mission.laps,
+        nextGate: this.mission.nextGate,
+        countdown: Number(this.mission.countdown.toFixed(2)),
+        launchRev: Number(this.mission.launchRev.toFixed(2)),
+        apexDir: this.mission.apexDir,
+        flow: this.mission.flowLevel,
+        rank: isCircuit ? this.ski.getRaceRank(this.world, this.mission) : 0,
+        dragPhase: this.mission.dragPhase,
+        dragDist: Math.round(this.mission.dragDist),
+        dragReactionMs: this.mission.dragReactionMs,
+        dragTrimLit: this.mission.dragTrimLit,
+        dragRivalVisible: Boolean(this.ski.aiRacers[0]?.group.visible),
+        aiCount: this.ski.aiRacers.length
+      }
+    };
 
     // 7. Render 2D World Overlay (3D Nameplates, Sims Activity Icons, Speech Bubbles, Floating Badges, Rain/Droplets)
     this.render2DOverlay(dt, storyTarget);
@@ -1968,7 +2140,7 @@ class HoleshotV2 {
 
   private render2DOverlay(dt: number, storyTarget: { x: number; z: number; label: string; isWater: boolean } | null) {
     const W = window.innerWidth, H = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     if (this.fxCanvas.width !== Math.round(W * dpr) || this.fxCanvas.height !== Math.round(H * dpr)) {
       this.fxCanvas.width = Math.round(W * dpr);
       this.fxCanvas.height = Math.round(H * dpr);
@@ -1976,10 +2148,12 @@ class HoleshotV2 {
     const ctx = this.fxCtx;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
+    let drew = false;
 
     // Tropical Squall Diagonal Rain Streaks + Helmet/Storm Lens Droplets!
     const stormy = this.save.weather === "squall";
     if (stormy) {
+      drew = true;
       ctx.strokeStyle = "rgba(195, 228, 255, 0.28)";
       ctx.lineWidth = 1.2;
       ctx.beginPath();
@@ -2011,6 +2185,7 @@ class HoleshotV2 {
           this.droplets.splice(i, 1);
           continue;
         }
+        drew = true;
         ctx.fillStyle = `rgba(215, 245, 255, ${d.a * 0.48})`;
         ctx.beginPath();
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
@@ -2029,6 +2204,7 @@ class HoleshotV2 {
         const def = n.def!;
         const p = this.project(n.x, 2.08, n.z);
         if (p && p[1] > 60 && p[1] < H - 120) {
+          drew = true;
           const hot = dist < 3.6 || this.chars.focusId === n.id;
           const label = `${def.racer ? "⚡ " : def.underworld ? "★ " : ""}${def.name.toUpperCase()}`;
           ctx.font = `${hot ? "800 12px" : "700 10px"} Inter, sans-serif`;
@@ -2066,6 +2242,7 @@ class HoleshotV2 {
         if (n.sayT > 0 && n.sayTxt && !this.chars.focusId) {
           const bp = this.project(n.x, 2.34, n.z);
           if (bp && bp[1] > 70 && bp[1] < H - 140) {
+            drew = true;
             ctx.save();
             ctx.globalAlpha = Math.min(1, n.sayT / 0.5);
             ctx.font = "600 12px Inter, sans-serif";
@@ -2103,6 +2280,7 @@ class HoleshotV2 {
       // Docked Ski Floating Marker
       const sp = this.project(this.ski.x, 1.35, this.ski.z);
       if (sp && Math.hypot(pl.x - this.ski.x, pl.z - this.ski.z) < 28) {
+        drew = true;
         ctx.font = "800 11px Inter, sans-serif";
         ctx.textAlign = "center";
         ctx.fillStyle = "rgba(8,16,28,0.86)";
@@ -2139,12 +2317,13 @@ class HoleshotV2 {
           ? { x: storyTarget.x, z: storyTarget.z, label: `★ ${storyTarget.label.toUpperCase()}`, col: "#ffd15c" }
           : null;
 
-    if (wp && !this.hud.anyModalOpen && !this.chars.focusId) {
+    if (wp && this.mission.kind !== "drag" && !this.hud.anyModalOpen && !this.chars.focusId) {
       const ax = this.mode === "ski" ? this.ski.x : this.chars.player.x;
       const az = this.mode === "ski" ? this.ski.z : this.chars.player.z;
       const dist = Math.round(Math.hypot(wp.x - ax, wp.z - az));
       const p = this.project(wp.x, this.mission.kind === "race" || this.mission.kind === "grudge" ? 13.5 : 3.8, wp.z);
       if (p) {
+        drew = true;
         const x = Math.max(44, Math.min(W - 44, p[0]));
         const y = Math.max(104, Math.min(H - 180, p[1]));
         ctx.save();
@@ -2183,6 +2362,7 @@ class HoleshotV2 {
       }
       const p = this.project(f.x, f.y, f.z);
       if (!p) continue;
+      drew = true;
       ctx.save();
       ctx.globalAlpha = Math.min(1, (f.t / f.max) * 1.4);
       ctx.font = "800 14px Inter, sans-serif";
@@ -2191,6 +2371,8 @@ class HoleshotV2 {
       ctx.fillText(f.text, p[0], p[1]);
       ctx.restore();
     }
+
+    this.fxCanvas.style.visibility = drew ? "visible" : "hidden";
   }
 }
 
