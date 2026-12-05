@@ -390,7 +390,10 @@ Chris Macclugage #46, Dustin Charrier #40. Deven, Tory, Andre and GJ have placeh
   and tattooed forearms, in three outfits, `models-source/people/hero-casual.glb` (a tee and a cap, both with words printed on
   them), `hero-club.glb` (plain black shirt and trousers) and `hero-race.glb` (a black and yellow race suit with a gear
   maker's name on it). About 102,000 triangles each with Mixamo bones and two animations, so each needs cutting down and its
-  printed words removed before the game loads it. Nothing uses them yet. Plate One's photographs stay first person (the
+  printed words removed before the game loads it. Since 5 Dec 2026 the race suit one is the player's rider in races
+  (`models/rider-hero/`, `HERO` in r3.js: 11,999 triangles through `tools/next/lod.mjs` and `npm run model`, the white brand
+  lettering painted out of `tex1.jpg`, a small yellow emblem still on the suit; he keeps his own colours and has no helmet;
+  rivals keep the shared rider). The other two outfits are unused. Plate One's photographs stay first person (the
   player is never in shot), so he is for where the player is seen: the rider on the player's ski, the podium, the creation
   screen. Two more women from the same day are stored and not cast: `extra-rocker.glb` (big black and pink hair, an
   eighties rock look) and `extra-rapper.glb` (a high braided updo, a purple stage outfit).

@@ -3898,7 +3898,7 @@ function g3Clear(grp){
   for(const k in G.mdl||{}){const o=G.mdl[k]; if(o.parent) o.parent.remove(o);}
   // so is the shape of a painted ski model, which every racer on that model shares
   for(const b of G.bases||[]) if(b&&b.mesh){for(const m of b.mesh){if(m.parent) m.parent.remove(m); m.material.dispose();} b.mesh=[];}
-  if(G.rider){for(const k of G.rider.used){if(k.root.parent) k.root.parent.remove(k.root); k.mesh.material.dispose(); k.mesh.skeleton.dispose();} G.rider.used=[];}
+  for(const src of [G.rider,G.hero]) if(src){for(const k of src.used){if(k.root.parent) k.root.parent.remove(k.root); k.mesh.material.dispose(); k.mesh.skeleton.dispose();} src.used=[];}
   grp.traverse(o=>{if(o.geometry&&o.geometry!==G.shGeo&&o.geometry!==G.plGeo) o.geometry.dispose(); if(o.material&&o.material.userData.own) o.material.dispose(); if(o.isInstancedMesh) o.dispose();});
   while(grp.children.length) grp.remove(grp.children[0]);
 }
@@ -5100,6 +5100,8 @@ function g3Bases(){
     if(mesh&&mesh.material.map) g3Work({bi:i,mesh},false);
   }).catch(()=>{}));
   g3Load(RIDER).then(gl=>{G.rider=g3RiderSrc(gl.scene); g3UseRiders();}).catch(()=>{});
+  // the player's own rider: Dustin's main character, kept in his own colours
+  g3Load(HERO).then(gl=>{const h=g3RiderSrc(gl.scene); if(h){h.own=true; G.hero=h; g3UseRiders();}}).catch(()=>{});
 }
 // The slow work (reading a model, painting a ski) goes through one queue, a piece at a time, so it is spread over
 // several frames rather than stalling one. The player's own ski goes to the front.
@@ -5432,7 +5434,7 @@ function skinPaint(prep,racer,half,plate,name){
 // the place of the built rider's body: every frame the built rider's joints are still worked out (hips on the seat, hands on
 // the grips, boots in the footwells, lean, standing up, the fist in the air), and the rig's bones are turned to match,
 // using the rig's own bone lengths. Each racer gets their own copy of the skeleton and their colours on the gear.
-const RIDER='models/rider-fly/', K3BACK=.6;
+const RIDER='models/rider-fly/', HERO='models/rider-hero/', K3BACK=.6;
 const RIG3=['Hips','Spine02','Spine01','Spine','neck','Head','LeftArm','LeftForeArm','LeftHand','RightArm','RightForeArm','RightHand','LeftUpLeg','LeftLeg','LeftFoot','RightUpLeg','RightLeg','RightFoot'];
 function g3RiderSrc(scene){
   let mesh=null; scene.traverse(o=>{if(o.isSkinnedMesh&&!mesh) mesh=o;});
@@ -5462,19 +5464,24 @@ function g3RiderCopy(src){
 }
 function g3RiderKey(s){return s.gear?'g|'+s.gear[0]+'|'+s.gear[1]:s.hull+'|'+s.trim;}   //<R6/> gear: the player's own two colours
 function g3UseRiders(){
-  const src=G.rider; if(!src) return;
+  if(!G.rider&&!G.hero) return;
   for(const s of skis){
     const R=s.rig; if(!R||!s.g3||s.model) continue;
     if(s.boat) continue;   //<R6/> nobody is drawn aboard a boat
+    // The player rides as the main character once his model has loaded; everyone else, and the player until then, as the
+    // shared rider. A rider already on the ski from the other model is taken off first.
+    const src=(s.me&&G.hero)||G.rider; if(!src) continue;
+    if(R.k3&&R.k3.src!==src){s.g3.remove(R.k3.root); R.k3=null;}
     if(!R.k3){
-      const K=g3RiderCopy(src); R.k3=K; src.used.push(K);
+      const K=g3RiderCopy(src); K.src=src; R.k3=K; src.used.push(K);
       K.mesh.material=src.mesh.material.clone(); K.mesh.material.skinning=true;
       if(G.env){K.mesh.material.envMap=G.env; K.mesh.material.envMapIntensity=.6;}
       s.g3.add(K.root); R.torso.visible=false; for(const q of R.limbs) q.visible=false;
       // the back number stays: it moves off the hidden built torso and follows it from outside, a little further back to
       // sit on the rigged rider's vest
-      if(R.bk){R.bk.position.x-=K3BACK; R.bk.updateMatrix(); R.bkM=R.bk.matrix.clone(); R.torso.remove(R.bk); s.g3.add(R.bk); R.bk.matrixAutoUpdate=false;}
+      if(R.bk&&!R.bkM){R.bk.position.x-=K3BACK; R.bk.updateMatrix(); R.bkM=R.bk.matrix.clone(); R.torso.remove(R.bk); s.g3.add(R.bk); R.bk.matrixAutoUpdate=false;}
     }
+    if(src.own) continue;                     // the main character keeps his own suit: no repaint
     const key=g3RiderKey(s), t=src.tex[key];
     if(t){if(R.k3.mesh.material.map!==t){R.k3.mesh.material.map=t; R.k3.mesh.material.needsUpdate=true;}}
     else if(!G.skinQ.some(j=>j.rider&&j.key===key)) g3Work({rider:true,key,hull:s.gear?s.gear[0]:s.hull,trim:s.trim,to2:s.gear?s.gear[1]:null/*<R6/>*/},s.me);
