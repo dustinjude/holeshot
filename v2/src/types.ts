@@ -25,6 +25,8 @@ export interface ActiveDeal {
   stake: number;
 }
 
+export type WalkZoneId = "marina" | "bar" | "pits" | "stage" | "sandbar" | "yacht" | "stiltsville" | "lighthouse";
+
 export interface CastDef {
   id: string;
   name: string;
@@ -34,15 +36,18 @@ export interface CastDef {
   rom: boolean;
   racer: boolean;
   underworld?: boolean;
+  ex?: boolean;
   pitch: number;
   rate: number;
   home: [number, number, number]; // x, z, yaw
-  zone: "marina" | "bar" | "pits" | "stage" | "sandbar";
+  zone: WalkZoneId;
   defaultAct: ActivityType;
   greet: string;
   flirt: string;
   taunt: string;
   banter: string[];
+  /** Optional custom mature quick-prompt lines tailored to this character */
+  quickPrompts?: { label: string; line: string; style?: "hot" | "rom" | "go" }[];
 }
 
 export interface SkiDef {
@@ -86,12 +91,29 @@ export interface CharacterWardrobe {
 }
 
 export interface WorldSpot {
-  id: "bar" | "stage" | "bay7" | "campfire";
+  id: "bar" | "stage" | "bay7" | "campfire" | "vip_lounge" | "tiki_bar" | "jacuzzi" | "reef_dice" | "overlook";
   title: string;
   sub: string;
   x: number;
   z: number;
   rad: number;
+}
+
+export interface PulseEncounter {
+  id: string;
+  fromId: string;
+  fromName: string;
+  color: string;
+  tag: string;
+  title: string;
+  dm: string;
+  cta: string;
+  kind: "date_spot" | "grudge_race" | "midnight_run" | "photo_shoot" | "stunt_jam" | "meet_npc";
+  destPos: [number, number];
+  destLabel: string;
+  stake: number;
+  weatherHint?: WeatherMode;
+  clockHint?: number;
 }
 
 export interface TourStanding {

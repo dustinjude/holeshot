@@ -1,4 +1,4 @@
-import type { ActionKind, ActiveDeal, CamMode, CharacterWardrobe, DailyEvent, InputState, MissionState, PlayMode, PodiumSummary, SaveState, TalkCamAngle, WeatherMode, WorldSpot } from "../types";
+import type { ActionKind, ActiveDeal, CamMode, CharacterWardrobe, DailyEvent, InputState, MissionState, PlayMode, PodiumSummary, PulseEncounter, SaveState, TalkCamAngle, WeatherMode, WorldSpot } from "../types";
 import { CAST } from "../data/cast";
 import { HERO_OUTFITS, SKIS } from "../data/skis";
 import {
@@ -14,6 +14,7 @@ import {
   sortStandings,
   STORY_MISSIONS
 } from "../data/campaign";
+import { getHotTonightEncounters, getRomanceTier, zoneDisplayLabel } from "../data/pulse";
 import type { CharacterActor, CharacterSystem } from "../engine/characters";
 import type { JetSkiSystem } from "../engine/jetski";
 import type { MiamiWorld } from "../engine/world";
@@ -34,6 +35,8 @@ export interface HudCallbacks {
   onStartStoryMission: () => void;
   onStartDailyEvent: (ev: DailyEvent) => void;
   onSkipToNextEvent: () => void;
+  onAcceptPulse: (p: PulseEncounter) => void;
+  onPrivateDate: (npcId: string, dest: "yacht" | "overlook") => void;
   onEndMission: () => void;
   onSelectSki: (skiId: string) => void;
   onSelectSkiPaint: (paintId: string) => void;
@@ -95,6 +98,9 @@ export class GtaHud {
   private toastTimer = 0;
   private bannerTimer = 0;
   private alertTimer = 0;
+  private pulseTimer = 0;
+  private activePulse: PulseEncounter | null = null;
+  private pulseOffset = 0;
   private phoneTickCd = 0;
   private dlgBusy = false;
   private deferredInstall: { prompt: () => Promise<void> } | null = null;
@@ -141,6 +147,21 @@ export class GtaHud {
     this.alertTimer = sec;
   }
 
+  public showPulseInvite(p: PulseEncounter, sec = 22) {
+    this.activePulse = p;
+    this.pulseTimer = sec;
+    this.showAlertBanner(`${p.fromName} · ${p.tag}`, p.dm, p.color, 6.2);
+    const chip = $<HTMLButtonElement>("btn-pulse-quick");
+    chip.textContent = `🔥 ${p.fromName.toUpperCase()}: ${p.cta}`;
+    chip.hidden = false;
+  }
+
+  public clearPulseInvite() {
+    this.activePulse = null;
+    this.pulseTimer = 0;
+    $<HTMLButtonElement>("btn-pulse-quick").hidden = true;
+  }
+
   public showPodium(summary: PodiumSummary, save: SaveState) {
     this.podiumOpen = true;
     const ord = summary.rank === 1 ? "1ST PLACE" : summary.rank === 2 ? "2ND PLACE" : summary.rank === 3 ? "3RD PLACE" : `${summary.rank}TH PLACE`;
@@ -173,6 +194,10 @@ export class GtaHud {
     if (this.alertTimer > 0) {
       this.alertTimer -= dt;
       if (this.alertTimer <= 0) $<HTMLDivElement>("alert-banner").hidden = true;
+    }
+    if (this.pulseTimer > 0) {
+      this.pulseTimer -= dt;
+      if (this.pulseTimer <= 0) this.clearPulseInvite();
     }
     // Live-tick Today countdowns once per second while Phone is open
     if (this.phoneOpen && this.phoneTab === "today") {
@@ -245,6 +270,13 @@ export class GtaHud {
     $<HTMLButtonElement>("btn-skip-quick").addEventListener("click", () => {
       this.cb.onSfx("ui");
       this.cb.onSkipToNextEvent();
+    });
+    $<HTMLButtonElement>("btn-pulse-quick").addEventListener("click", () => {
+      if (!this.activePulse) return;
+      const p = this.activePulse;
+      this.clearPulseInvite();
+      this.cb.onSfx("boost");
+      this.cb.onAcceptPulse(p);
     });
     $<HTMLButtonElement>("pod-close").addEventListener("click", () => {
       this.cb.onSfx("ui");
@@ -1125,10 +1157,11 @@ export class GtaHud {
         this.cb.onStartRace(def.id, grudgeStake);
       });
     }
-    if (def.id === "boyd") {
-      addBtn("🚤 Midnight Bay Run ($4,500)", "hot", () => {
+    if (def.id === "boyd" || def.id === "teo") {
+      const runStake = def.id === "teo" ? 4800 : 4500;
+      addBtn(`🚤 ${def.id === "teo" ? "Shadow" : "Midnight"} Bay Run ($${runStake.toLocaleString()})`, "hot", () => {
         this.closeDialogue();
-        this.cb.onStartMidnightRun(4500);
+        this.cb.onStartMidnightRun(runStake);
       });
     }
     if (def.id === "mateo") {
@@ -1159,17 +1192,30 @@ export class GtaHud {
         });
       }
     }
-    if (def.rom) {
-      addBtn("♥ Flirt", "rom", () => this.submitLiveDialogue("You look dangerously good under these marina lights tonight."));
+    if (def.quickPrompts?.length) {
+      for (const qp of def.quickPrompts) {
+        addBtn(qp.label, qp.style || "rom", () => this.submitLiveDialogue(qp.line));
+      }
+    } else if (def.rom) {
+      const hotLine =
+        rel.spark >= 35
+          ? "Stop teasing and disappear with me to The Lantern's aft deck before this crowd catches on."
+          : "You look dangerously good under these Miami lights tonight. Let me buy the next pour.";
+      addBtn(rel.spark >= 35 ? "🔥 Turn Up Heat" : "♥ Flirt", "rom", () => this.submitLiveDialogue(hotLine));
     }
-    if (def.zone !== "sandbar") {
-      const following = chars.followId === def.id;
-      addBtn(following ? "Part Ways" : "Walk With Me", "go", () => {
-        this.cb.onToggleFollow(following ? null : def.id);
-        this.showToast(following ? `Parted ways with ${def.name}` : `${def.name} is rolling with you (board ski to ride together!)`);
+    if (def.rom && (rel.spark >= 20 || def.ex)) {
+      const dest: "yacht" | "overlook" = def.zone === "lighthouse" || def.id === "nour" || def.id === "ari" ? "overlook" : "yacht";
+      addBtn(dest === "yacht" ? "🥂 Yacht Date" : "🌙 Overlook Date", "rom", () => {
         this.closeDialogue();
+        this.cb.onPrivateDate(def.id, dest);
       });
     }
+    const following = chars.followId === def.id;
+    addBtn(following ? "Part Ways" : "Roll With Me", "go", () => {
+      this.cb.onToggleFollow(following ? null : def.id);
+      this.showToast(following ? `Parted ways with ${def.name}` : `${def.name} is rolling with you (board ski to ride together!)`);
+      this.closeDialogue();
+    });
     addBtn("🎨 Style Outfit", "rom", () => {
       this.styleCharId = def.id;
       this.closeDialogue();
@@ -1290,12 +1336,18 @@ export class GtaHud {
       return `Bay 7 Parts LV 1–${cap.maxStage}${rel?.bond >= 40 ? " · Free Storm Patch" : ""}`;
     }
     if (id === "nico" || id === "camille") return `Pro Rival · Grudge ${Math.round(rel?.grudge || 0)} (Raises Stakes & Pace)`;
+    if (id === "marisa") return "Northwake Factory · $2,800 Stopwatch Trials";
     if (id === "vale" || id === "quinn") return `Sponsor Stipend · $${getSponsorStipend(save)}/day`;
     if (id === "boyd") return "Midnight Runs · Fast Cash vs 3★ Heat";
+    if (id === "teo") return "Stiltsville Shadow Runs · $4,800 Envelopes";
+    if (id === "marlo") return "The Lantern Ex · Private Yacht & Secret Guest Log";
+    if (id === "nour") return "Off-Air Tour Host · Moonlit Overlook Dates";
+    if (id === "ari") return "Virginia Key Reef Guard · Slow-Burn Chemistry";
+    if (id === "yoyi") return "Hialeah Beatmaker · River Studio & Reef Dice";
     if (id === "sienna" || id === "dalia" || id === "lux" || id === "jali") {
-      return rel?.claim ? "♥ Exclusive Romance · Jealousy Active" : "♥ Romance Arc · Sandbar Events";
+      return rel?.claim ? "♥ Exclusive Romance · Jealousy Active" : "♥ Romance Arc · Yacht & Sandbar Dates";
     }
-    return "Stiltsville & Sandbar Offshore Guide";
+    return "Sandbar Beach Club · Offshore Guide";
   }
 
   private renderPhoneBody() {
@@ -1307,7 +1359,7 @@ export class GtaHud {
 
     $<HTMLSpanElement>("ph-clock").textContent = `${getDayLabel(save.day)} · ${formatClock(save.clockHour)}`;
 
-    // ── TAB 1: TODAY (Active Gold Story Mission, Live Event Countdowns, 1-Tap Skip, Pro Tour Standings) ──
+    // ── TAB 1: TODAY (Active Gold Story Mission, Hot Tonight Live Invites, Genie 4, Schedule, Standings) ──
     if (this.phoneTab === "today") {
       const activeStory = getActiveStoryMission(save);
       this.addPhoneSection(body, activeStory ? `CHAPTER ${activeStory.chapter}: ${activeStory.chapterTitle.toUpperCase()}` : "PRO TOUR CHAMPIONSHIP");
@@ -1344,6 +1396,37 @@ export class GtaHud {
         `;
       }
       body.appendChild(storyBox);
+
+      // 🔥 HOT TONIGHT: 3 Rotating Spontaneous Alluring Encounters & Side-Hustles
+      const hotList = getHotTonightEncounters(save, this.pulseOffset);
+      this.addPhoneSection(body, "🔥 HOT TONIGHT · LIVE MIAMI INVITES");
+      for (const p of hotList) {
+        const card = document.createElement("div");
+        card.className = "hot-pulse-card";
+        const pic = chars.portraits.get(p.fromId);
+        card.innerHTML = `
+          <div class="hot-pulse-top">
+            <div class="hot-pulse-who">
+              ${pic ? `<img src="${pic}" alt="">` : ""}
+              <b>${p.fromName} · ${p.title}</b>
+            </div>
+            <span class="hot-pulse-tag">${p.tag}</span>
+          </div>
+          <p class="hot-pulse-dm">"${p.dm}"</p>
+        `;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "hot-pulse-btn";
+        btn.textContent = `⚡ ${p.cta}`;
+        btn.onclick = () => {
+          this.cb.onSfx("boost");
+          this.togglePhone(false);
+          this.pulseOffset++;
+          this.cb.onAcceptPulse(p);
+        };
+        card.appendChild(btn);
+        body.appendChild(card);
+      }
 
       // Genie 4 Live World Mode 1-tap card
       const genieCard = document.createElement("div");
@@ -1511,13 +1594,14 @@ export class GtaHud {
       }
 
       const landmarks: { label: string; sub: string; x: number; z: number; fastTravel?: boolean }[] = [
-        { label: "Bayfront Marina & Pit Row", sub: "Rory, Mateo Bay 7, Vice Bar & Your Ski Slip", x: 0, z: 6.2, fastTravel: true },
-        { label: "Sandbar Party Island", sub: "Walkable turquoise shoal · Hang with Hap & Bonfire", x: 148, z: 134, fastTravel: true },
-        { label: "Stiltsville Reef Houses", sub: "Shallow slalom pilings · Patrol-free + 3 Caches", x: -155, z: 165 },
-        { label: "Star Island Yacht Row & Light", sub: "Cruising V-wakes & Pink Sponsor Photo Passes", x: 82, z: 138 },
-        { label: "Venetian Causeway Bridge", sub: "Cut under pylons to break Coast Chopper & Patrol", x: 0, z: 225 }
+        { label: "Bayfront Marina & Velvet VIP", sub: "Walkable · Rory, Mateo, Vale, Marisa, Nour, Yoyi & VIP Champagne", x: 0, z: 6.2, fastTravel: true },
+        { label: "The Lantern Mega-Yacht (Star Island)", sub: "Walkable Yacht · Marlo (Your Ex), Steaming Jacuzzi & Onyx Bar", x: 86, z: 141.5, fastTravel: true },
+        { label: "Sandbar Beach & Tiki Club", sub: "Walkable Island · Hap, Sunset Bonfire & Tiki Rum Bar", x: 148, z: 134, fastTravel: true },
+        { label: "Stiltsville Velvet Reef Deck", sub: "Walkable Boardwalk · Teo, High-Stakes Dice & 3 Hidden Caches", x: -155, z: 170.5, fastTravel: true },
+        { label: "Cape Florida Lighthouse Overlook", sub: "Walkable Pier · Ari, Moonlit Miami Skyline Bench & Reef Lab", x: 175, z: 243.5, fastTravel: true },
+        { label: "Venetian Causeway Bridge", sub: "Water Route · Cut under pylons to break Coast Chopper & Patrol", x: 0, z: 225 }
       ];
-      this.addPhoneSection(body, "GPS WAYPOINTS & FAST TRAVEL");
+      this.addPhoneSection(body, "5 WALKABLE DESTINATIONS & BAY GPS");
       for (const lm of landmarks) {
         const isPinned = this.currentGps?.label === lm.label;
         this.addPhoneCard(
@@ -1535,7 +1619,7 @@ export class GtaHud {
         );
       }
 
-    // ── TAB 3: CREW (Relationships, Rivalries, Text Alerts & Inline Style Studio) ──
+    // ── TAB 3: CREW (Relationships, Chemistry Tiers, Rivalries, Text Alerts & Inline Style Studio) ──
     } else if (this.phoneTab === "crew") {
       if (this.styleCharId) {
         this.renderInlineStyleStudio(body, save, chars);
@@ -1564,10 +1648,12 @@ export class GtaHud {
         }
       }
 
-      this.addPhoneSection(body, `MIAMI CREW · BONDS, RIVALRIES & PERKS (${CAST.length})`);
+      this.addPhoneSection(body, `MIAMI CAST · CHEMISTRY, RIVALS & PERKS (${CAST.length})`);
       for (const def of CAST) {
-        const rel = save.rels[def.id];
+        const rel = save.rels[def.id] || { bond: 20, trust: 20, spark: 0, grudge: 0, mood: "flat", claim: false, mem: [], hist: [] };
         const pic = chars.portraits.get(def.id);
+        const tier = getRomanceTier(rel, { rom: def.rom, ex: def.ex, racer: def.racer });
+        const loc = zoneDisplayLabel(def.zone);
         const row = document.createElement("div");
         row.className = "ph-card";
         if (pic) {
@@ -1577,8 +1663,16 @@ export class GtaHud {
         }
         const info = document.createElement("div");
         info.className = "ph-info";
-        const statsStr = `Bond ${Math.round(rel.bond)} · Trust ${Math.round(rel.trust)}${def.racer ? ` · Grudge ${Math.round(rel.grudge)}` : ""}${def.rom ? ` · ${rel.claim ? "♥ Together" : `♥ ${Math.round(rel.spark)}`}` : ""}`;
-        info.innerHTML = `<b>${def.name} · ${def.role}</b><span>${statsStr}</span><div class="perk-pill">${this.crewPerkLabel(def.id, save)}</div>`;
+        const statsStr = `Bond ${Math.round(rel.bond)} · Trust ${Math.round(rel.trust)}${def.racer ? ` · Grudge ${Math.round(rel.grudge)}` : ""}${def.rom ? ` · ♥ ${Math.round(rel.spark)}` : ""}`;
+        info.innerHTML = `
+          <b>${def.name} · ${def.role}</b>
+          <span>${statsStr}</span>
+          <div class="crew-meta-row">
+            <span class="chem-badge" style="color:${tier.color}">${tier.label}</span>
+            <span class="loc-badge">📍 ${loc}</span>
+          </div>
+          <div class="perk-pill">${this.crewPerkLabel(def.id, save)}</div>
+        `;
         row.appendChild(info);
 
         const btns = document.createElement("div");
@@ -1594,7 +1688,7 @@ export class GtaHud {
         };
         const meetB = document.createElement("button");
         meetB.type = "button";
-        meetB.className = def.racer ? "ph-go hot" : "ph-go";
+        meetB.className = def.rom || def.racer ? "ph-go hot" : "ph-go";
         meetB.textContent = "MEET";
         meetB.onclick = () => {
           this.cb.onSfx("ui");
@@ -1929,6 +2023,16 @@ export class GtaHud {
     ctx.arc(lx, ly, 12, 0, Math.PI * 2);
     ctx.fill();
 
+    // The Lantern Mega-Yacht (Star Island — Walkable Luxury Yacht!)
+    const [ynx, yny] = toM(world.lanternCenter.x, world.lanternCenter.y);
+    ctx.fillStyle = "#ff5c8a";
+    ctx.beginPath();
+    ctx.arc(ynx, yny, 13, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#35e2f5";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
     // Cruising Mega-Yachts
     for (const y of world.cruisingYachts) {
       const [yx, yy] = toM(y.x, y.z);
@@ -1966,20 +2070,22 @@ export class GtaHud {
       drawStar(ctx, stX, stY, 17, 7.5, "#ffd15c", "#08101c");
     }
 
-    // Labels for all 4 Landmarks
-    ctx.font = "800 15px Inter, sans-serif";
+    // Labels for all 5 Walkable Destinations
+    ctx.font = "800 13px Inter, sans-serif";
     ctx.textAlign = "center";
     const drawTag = (tx: number, ty: number, txt: string, col: string) => {
-      ctx.fillStyle = "rgba(6, 14, 24, 0.88)";
-      const w = ctx.measureText(txt).width + 14;
-      ctx.fillRect(tx - w / 2, ty - 12, w, 21);
+      const w = ctx.measureText(txt).width + 12;
+      const cx = Math.max(w / 2 + 8, Math.min(W - w / 2 - 8, tx));
+      ctx.fillStyle = "rgba(6, 14, 24, 0.9)";
+      ctx.fillRect(cx - w / 2, ty - 11, w, 19);
       ctx.fillStyle = col;
-      ctx.fillText(txt, tx, ty + 3);
+      ctx.fillText(txt, cx, ty + 3);
     };
     drawTag(mx, my + 24, "BAYFRONT MARINA", "#ffffff");
-    drawTag(sx, sy - 24, "SANDBAR ISLAND", "#ffd15c");
-    drawTag(stx, sty - 28, "STILTSVILLE REEF", "#42e88b");
-    drawTag(lx - 26, ly - 20, "CAPE FLORIDA LIGHT", "#ff9d8f");
+    drawTag(ynx, yny + 22, "THE LANTERN YACHT", "#ff8dc4");
+    drawTag(sx, sy - 24, "SANDBAR CLUB", "#ffd15c");
+    drawTag(stx, sty - 28, "STILTSVILLE DECK", "#42e88b");
+    drawTag(lx, ly - 20, "LIGHTHOUSE OVERLOOK", "#2dd4bf");
 
     // Player live marker
     const px = this.currentMode === "ski" ? ski.x : chars.player.x;

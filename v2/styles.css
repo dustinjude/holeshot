@@ -222,15 +222,17 @@ html, body {
   top: 22%;
   left: 50%;
   transform: translateX(-50%);
-  padding: 12px 24px;
-  border-radius: 18px;
-  background: rgba(7, 12, 22, 0.86);
+  max-width: calc(100vw - 24px);
+  padding: 10px 18px;
+  border-radius: 16px;
+  background: rgba(7, 12, 22, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.18);
   font-family: 'Archivo Black', sans-serif;
-  font-size: 24px;
-  letter-spacing: 0.08em;
+  font-size: clamp(15px, 4.2vw, 22px);
+  letter-spacing: 0.06em;
   text-align: center;
-  white-space: nowrap;
+  white-space: normal;
+  line-height: 1.25;
   color: var(--gold);
   text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
   box-shadow: 0 14px 42px rgba(0, 0, 0, 0.55);
@@ -2141,4 +2143,105 @@ html, body {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   GRAND MIAMI OVERHAUL: LIVE PULSE, HOT TONIGHT & CHEMISTRY
+   ========================================================= */
+.chip-btn.pulse {
+  border-color: rgba(255, 79, 163, 0.8);
+  background: linear-gradient(135deg, rgba(84, 18, 52, 0.96), rgba(36, 16, 60, 0.96));
+  color: #ffd6ec;
+  max-width: 210px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hot-pulse-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: #101726;
+  border: 1px solid rgba(255, 79, 163, 0.36);
+}
+.hot-pulse-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.hot-pulse-who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hot-pulse-who img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.hot-pulse-who b {
+  font-size: 13px;
+  color: #ffffff;
+}
+.hot-pulse-tag {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 3px 7px;
+  border-radius: 99px;
+  background: rgba(255, 79, 163, 0.18);
+  color: #ff8dc4;
+  white-space: nowrap;
+}
+.hot-pulse-dm {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.38;
+  color: #d6e4f2;
+  font-style: italic;
+}
+.hot-pulse-btn {
+  min-height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ff4fa3, #ff863b);
+  color: #0b0812;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
+.crew-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+.chem-badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: rgba(255, 79, 163, 0.16);
+  color: #ff94c8;
+}
+.loc-badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: rgba(255, 209, 92, 0.14);
+  color: #ffd15c;
+}
+
 

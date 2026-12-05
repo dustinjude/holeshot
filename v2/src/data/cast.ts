@@ -255,5 +255,158 @@ export const CAST: CastDef[] = [
       "Water's waist-deep right here—patrol cruisers can't follow you onto the shoal.",
       "Ran this channel before half these kids were born."
     ]
+  },
+  // ── 6 NEWLY ACTIVATED RIGGED 3D MIAMI CAST (STAR ISLAND, STILTSVILLE, LIGHTHOUSE & MARINA) ──
+  {
+    id: "marlo",
+    name: "Marlo",
+    pack: "mia",
+    role: "Your Ex · First Officer, The Lantern",
+    color: "#ff5c8a",
+    rom: true,
+    racer: false,
+    ex: true,
+    pitch: 1.03,
+    rate: 0.99,
+    home: [88.6, 135.8, -0.55], // Aboard The Lantern Mega-Yacht off Star Island!
+    zone: "yacht",
+    defaultAct: "lookout",
+    greet: "Copy. You still pull into a yacht slip way too hot. Don't tell me you came out to Star Island just for the view.",
+    flirt: "Don't start with that voice. Your old helmet sticker is still under my chart table—don't make me regret keeping it.",
+    taunt: "You asked me to trade my ticket for a broken season. Show me you're actually winning this time.",
+    banter: [
+      "Charter guests leave half-drunk champagne and full confessions on this aft deck.",
+      "Boyd's people come aboard after midnight. Keep your head down if you stay late."
+    ],
+    quickPrompts: [
+      { label: "⚓ Unfinished Business", line: "You kept my helmet sticker under your chart table. Tell me we're actually done.", style: "rom" },
+      { label: "🥂 Aft Deck Champagne", line: "Clock out for twenty minutes. Pour two glasses by the Jacuzzi and forget the guest log.", style: "hot" }
+    ]
+  },
+  {
+    id: "nour",
+    name: "Nour",
+    pack: "tr",
+    role: "Pro Tour Live Host · Off-Air Trouble",
+    color: "#f472b6",
+    rom: true,
+    racer: false,
+    pitch: 1.09,
+    rate: 1.05,
+    home: [4.8, 5.8, -2.35], // Bayfront Marina Promenade (also meets you at Cape Florida Overlook!)
+    zone: "marina",
+    defaultAct: "lookout",
+    greet: "Mic's off, trouble. You looked dangerous out past the gantry—want to tell me the version I can't put on air?",
+    flirt: "Yeah, nah—keep leaning in like that while the cameras are down and I'm blowing off the late rundown.",
+    taunt: "Give me a real headline on the water or I'm giving Camille the whole cold open.",
+    banter: [
+      "I call every moto back in my hotel room after midnight—yours are the ones worth watching.",
+      "Free freight is the most expensive favour on this tour. Don't ask me how I know."
+    ],
+    quickPrompts: [
+      { label: "🎙 Off-Air Confession", line: "Turn the belt pack off. Tell me what you really think when the red light dies.", style: "rom" },
+      { label: "🌙 Lighthouse Escape", line: "Ditch the broadcast truck with me—let's run out to Cape Florida Overlook before midnight.", style: "hot" }
+    ]
+  },
+  {
+    id: "ari",
+    name: "Ari",
+    pack: "mia",
+    role: "Virginia Key Bay Scientist · Reef Guard",
+    color: "#2dd4bf",
+    rom: true,
+    racer: false,
+    pitch: 0.96,
+    rate: 1.0,
+    home: [172.0, 248.5, 0.45], // Cape Florida Lighthouse Headland!
+    zone: "lighthouse",
+    defaultAct: "lookout",
+    greet: "Honestly? Every time I hear a supercharger whine near this seagrass bed I want to revoke y'all's permits. Why'd you dock here?",
+    flirt: "Don't try to charm your way out of a reef violation—it's annoying how close it is to working.",
+    taunt: "Cut your throttle fifty yards earlier next time. Biscuit and Lupe feed right past that shoal.",
+    banter: [
+      "Best view of Miami's whole neon skyline is right off this lighthouse pier.",
+      "Most racers never stop long enough to hear the water when the engines die."
+    ],
+    quickPrompts: [
+      { label: "🌊 Prove Me Wrong", line: "Engine's off. Show me this reef at sunset—I'm actually listening tonight.", style: "rom" },
+      { label: "🔥 Enemies to Heat", line: "You glare at me like you want to throw me off the pier—or pull me closer.", style: "hot" }
+    ]
+  },
+  {
+    id: "yoyi",
+    name: "Yoyi",
+    pack: "mia",
+    role: "Hialeah Beatmaker · River Yard Studio",
+    color: "#c084fc",
+    rom: true,
+    racer: false,
+    pitch: 1.01,
+    rate: 1.04,
+    home: [8.4, -7.8, -1.15], // East Sound Stage VIP back-deck
+    zone: "stage",
+    defaultAct: "stage",
+    greet: "Pez! Wait—run that back, did you just walk up looking like you own half of Biscayne? I saved a new bassline for you.",
+    flirt: "Stop looking at me like that or I'm gonna double-text you at 2 a.m. and pretend I didn't.",
+    taunt: "Win me enough purse to get Boyd's $41K shadow off my studio door, yeah?",
+    banter: [
+      "I still got every voice memo you sent since we were fourteen. Don't make me play 'em on Jali's subs.",
+      "Lux's first big hook? My four bars in a hot container studio off the river."
+    ],
+    quickPrompts: [
+      { label: "🎧 Late-Night Studio", line: "After this crowd clears, let's disappear to the dock and play what you wouldn't send me.", style: "rom" },
+      { label: "💸 Clear Boyd's Debt", line: "Tell me the real number Boyd's holding over your studio—I'll race for it tonight.", style: "hot" }
+    ]
+  },
+  {
+    id: "marisa",
+    name: "Marisa",
+    pack: "tr",
+    role: "Northwake Factory Team Principal",
+    color: "#fbbf24",
+    rom: false,
+    racer: true,
+    pitch: 0.97,
+    rate: 1.01,
+    home: [6.4, -14.2, -0.55], // Bayfront Pit Row Factory Tent
+    zone: "pits",
+    defaultAct: "wrench",
+    greet: "Two tenths off apex speed in sector two. Impress my stopwatch and we can discuss a factory wildcard bonus.",
+    flirt: "Save charm for the VIP lounge. Numbers are the only language I speak.",
+    taunt: "Camille delivers titles. You deliver headlines. Let's see which holds up in rough chop.",
+    banter: [
+      "I read water like Finnish gravel notes—every swell has a line.",
+      "Two seasons without a championship and the Northwake board clears the paddock."
+    ],
+    quickPrompts: [
+      { label: "🏁 Factory Trial", line: "Put $2,500 on the stopwatch—let's run a grudge heat right now and see my numbers.", style: "hot" },
+      { label: "🔎 Ask About Camille", line: "Everyone sees Camille favoring her back off the ski. How long before you need a new #1?", style: "go" }
+    ]
+  },
+  {
+    id: "teo",
+    name: "Teo",
+    pack: "tr",
+    role: "Port Fixer · Boyd's Shadow Routes",
+    color: "#fb7185",
+    rom: false,
+    racer: false,
+    underworld: true,
+    pitch: 0.83,
+    rate: 0.95,
+    home: [-153.2, 166.5, 2.35], // Stiltsville Velvet Reef Boardwalk!
+    zone: "stiltsville",
+    defaultAct: "bar",
+    greet: "Ah, my friend. Few riders find the Stiltsville boardwalk without scraping a piling. Care for rum—or a very profitable evening?",
+    flirt: "Flattering, my friend, truly. But tonight let us discuss paperwork and fast hulls.",
+    taunt: "Boyd grows careless. Soon his routes will need a rider with cleaner nerves.",
+    banter: [
+      "Out on these wooden pilings, Marine Patrol cruisers sit three feet too deep to follow.",
+      "Paperwork is like Miami weather—quiet until it swallows your boat."
+    ],
+    quickPrompts: [
+      { label: "💼 Shadow Bay Run", line: "Skip Boyd. Give me your highest-paying midnight bay run tonight.", style: "hot" },
+      { label: "🎲 Reef High Stakes", line: "Tell me who's really on Marlo's guest log aboard The Lantern.", style: "go" }
+    ]
   }
 ];

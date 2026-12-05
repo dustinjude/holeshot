@@ -158,6 +158,7 @@ export class MiamiWorld {
   public readonly bridgePylons: { x: number; z: number; r: number }[] = [];
   public readonly sandbarCenter = new THREE.Vector2(148, 128);
   public readonly sandbarRadius = 21;
+  public readonly lanternCenter = new THREE.Vector2(86, 136);
   public readonly stiltsvilleCenter = new THREE.Vector2(-155, 165);
   public readonly lighthouseCenter = new THREE.Vector2(175, 255);
   public readonly slipPos = new THREE.Vector3(0, 0, 14.5);
@@ -166,10 +167,15 @@ export class MiamiWorld {
   public readonly photoPasses: { id: string; x: number; z: number; mesh: THREE.Mesh; cd: number }[] = [];
   public readonly cruisingYachts: { group: THREE.Group; x: number; z: number; dir: number; speed: number; minX: number; maxX: number }[] = [];
   public readonly worldSpots: WorldSpot[] = [
-    { id: "bar", title: "BUY ROUND", sub: "Vice Bar · $150 (+6 Bond)", x: -10.3, z: -2.5, rad: 3.8 },
+    { id: "bar", title: "BUY ROUND", sub: "Vice Bar · $150 (+6 Bond)", x: -10.3, z: -2.5, rad: 3.6 },
+    { id: "vip_lounge", title: "CHAMPAGNE TOAST", sub: "Velvet VIP · $350 (+12 Spark)", x: -11.6, z: 3.8, rad: 3.6 },
     { id: "stage", title: "HYPE CROWD", sub: "Sound Stage · +15 Rep", x: 9.6, z: -4.4, rad: 3.8 },
     { id: "bay7", title: "BAY 7 PATCH", sub: "Tool Chest · Repair Hull", x: -4.4, z: -7.6, rad: 3.4 },
-    { id: "campfire", title: "CHILL BY FIRE", sub: "Sandbar · Clear Heat", x: 148, z: 128, rad: 5.2 }
+    { id: "campfire", title: "CHILL BY FIRE", sub: "Sandbar · Clear Heat", x: 148, z: 128, rad: 4.5 },
+    { id: "tiki_bar", title: "TIKI RUM TOAST", sub: "Sandbar Club · $180 (+10 Spark)", x: 154.5, z: 125.5, rad: 4.2 },
+    { id: "jacuzzi", title: "VIP JACUZZI", sub: "The Lantern · $600 (+16 Spark)", x: 86.0, z: 132.2, rad: 4.6 },
+    { id: "reef_dice", title: "HIGH-STAKES DICE", sub: "Stiltsville · $500 Bet", x: -155.0, z: 164.0, rad: 4.8 },
+    { id: "overlook", title: "MOONLIT OVERLOOK", sub: "Lighthouse · +15 Spark & Trust", x: 175.0, z: 241.0, rad: 5.2 }
   ];
   public pulseStageBoost = 0;
 
@@ -195,8 +201,10 @@ export class MiamiWorld {
 
   constructor(scene: THREE.Scene) {
     this.buildMarina();
+    this.buildVelvetLounge();
     this.buildSkyline();
     this.buildSandbarIsland();
+    this.buildTheLanternYacht();
     this.buildStiltsville();
     this.buildCapeFloridaLighthouse();
     this.buildCruisingMegaYachts();
@@ -678,13 +686,88 @@ export class MiamiWorld {
     }
   }
 
+  private buildVelvetLounge() {
+    // Alluring Velvet VIP Champagne Lounge on Bayfront Marina's southwest waterfront deck
+    const vg = new THREE.Group();
+    vg.position.set(-11.8, 0, 3.8);
+
+    const rug = new THREE.Mesh(
+      new THREE.BoxGeometry(4.4, 0.05, 3.8),
+      new THREE.MeshStandardMaterial({ color: "#3b102c", roughness: 0.92 })
+    );
+    rug.position.y = 0.03;
+    vg.add(rug);
+
+    // Neon magenta perimeter glow strip
+    const neonM = new THREE.MeshBasicMaterial({ color: 0xff4fa3 });
+    const strip = new THREE.Mesh(new THREE.BoxGeometry(4.5, 0.06, 0.08), neonM);
+    strip.position.set(0, 0.06, 1.9);
+    vg.add(strip);
+
+    // Plush cream-and-velvet U-lounge sofa
+    const sofaM = new THREE.MeshStandardMaterial({ color: "#f2dce8", roughness: 0.72 });
+    const baseM = new THREE.MeshStandardMaterial({ color: "#1c1324", roughness: 0.45, metalness: 0.25 });
+    const seat1 = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.44, 0.9), sofaM);
+    seat1.position.set(0, 0.24, -1.25);
+    const back1 = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.55, 0.24), sofaM);
+    back1.position.set(0, 0.62, -1.6);
+    const seat2 = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.44, 2.3), sofaM);
+    seat2.position.set(-1.35, 0.24, 0.15);
+    vg.add(this.cast(seat1), this.cast(back1), this.cast(seat2));
+
+    // Glowing onyx cocktail table + silver champagne bucket
+    const tbl = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.55, 0.48, 16), baseM);
+    tbl.position.set(0.25, 0.24, 0.2);
+    const bucket = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.18, 0.12, 0.26, 12),
+      new THREE.MeshStandardMaterial({ color: "#e6edf5", roughness: 0.18, metalness: 0.9 })
+    );
+    bucket.position.set(0.25, 0.6, 0.2);
+    const bottle = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.045, 0.06, 0.34, 8),
+      new THREE.MeshStandardMaterial({ color: "#1c4d2e", roughness: 0.2, metalness: 0.25 })
+    );
+    bottle.position.set(0.29, 0.72, 0.18);
+    bottle.rotation.z = -0.25;
+    vg.add(this.cast(tbl), bucket, bottle);
+
+    // Gold velvet rope stanchions
+    const goldM = new THREE.MeshStandardMaterial({ color: "#ffd15c", roughness: 0.22, metalness: 0.88 });
+    for (const [sx, sz] of [[2.1, -1.5], [2.1, 1.5]]) {
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.95, 8), goldM);
+      post.position.set(sx, 0.48, sz);
+      vg.add(post);
+    }
+
+    // Floating illuminated VELVET VIP sign
+    const sign = new THREE.Mesh(
+      new THREE.BoxGeometry(2.6, 0.58, 0.1),
+      new THREE.MeshStandardMaterial({
+        map: makeBannerTex("VELVET VIP", "CHAMPAGNE LOUNGE · BAYFRONT", "#ff4fa3"),
+        roughness: 0.35,
+        emissive: new THREE.Color("#451030"),
+        emissiveIntensity: 0.85
+      })
+    );
+    sign.position.set(-1.95, 1.65, -0.4);
+    sign.rotation.y = Math.PI / 2;
+    vg.add(sign);
+
+    const vipLight = new THREE.PointLight(0xff5ca8, 0, 14, 1.6);
+    vipLight.position.set(0.2, 2.2, 0.2);
+    vg.add(vipLight);
+    this.nightLights.push(vipLight);
+
+    this.group.add(vg);
+  }
+
   private buildSandbarIsland() {
-    // Walkable Offshore Sandbar Party Island at (148, 128)
+    // Walkable Offshore Sandbar Party Island & Tiki Rum Club at (148, 128)
     const sg = new THREE.Group();
     sg.position.set(this.sandbarCenter.x, 0, this.sandbarCenter.y);
 
     const mound = new THREE.Mesh(
-      new THREE.CylinderGeometry(16, 26, 2.2, 28),
+      new THREE.CylinderGeometry(16.8, 27, 2.2, 28),
       new THREE.MeshStandardMaterial({ color: "#ebd3a7", roughness: 0.92 })
     );
     mound.position.y = -1.08;
@@ -692,13 +775,13 @@ export class MiamiWorld {
     sg.add(mound);
 
     // Palms + Beach Umbrellas + Glowing Campfire
-    for (const [ox, oz, s] of [[-5, -4, 0.95], [6, -6, 1.1], [2, 6, 0.85]]) {
+    for (const [ox, oz, s] of [[-5, -4, 0.95], [6, -6, 1.1], [2, 6, 0.85], [-8, 6, 0.9]]) {
       const p = this.makePalm(50 + ox, s);
       p.position.set(ox, -0.1, oz);
       sg.add(p);
     }
     const poleM = new THREE.MeshStandardMaterial({ color: "#d4dce4", roughness: 0.3, metalness: 0.7 });
-    for (const [ux, uz, col] of [[-6, 4, "#ff4fa3"], [7, 2, "#35e2f5"]] as [number, number, string][]) {
+    for (const [ux, uz, col] of [[-6, 4, "#ff4fa3"], [7, 2, "#35e2f5"], [-2, 8, "#ffd15c"]] as [number, number, string][]) {
       const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 2.6, 8), poleM);
       pole.position.set(ux, 1.3, uz);
       const top = new THREE.Mesh(new THREE.ConeGeometry(1.85, 0.55, 8), new THREE.MeshStandardMaterial({ color: col, roughness: 0.75 }));
@@ -706,12 +789,43 @@ export class MiamiWorld {
       sg.add(this.cast(pole), this.cast(top));
     }
 
-    const fire = new THREE.Mesh(new THREE.ConeGeometry(0.45, 0.95, 7), new THREE.MeshBasicMaterial({ color: 0xff9b38 }));
-    fire.position.set(0, 0.45, 0);
+    // Thatched Tiki Rum Bar at local (+6.5, -2.5)
+    const bambooM = new THREE.MeshStandardMaterial({ color: "#9c7244", roughness: 0.85 });
+    const thatchM = new THREE.MeshStandardMaterial({ color: "#c49a52", roughness: 0.95 });
+    const tikiG = new THREE.Group();
+    tikiG.position.set(6.5, 0, -2.5);
+    const barCnt = new THREE.Mesh(new THREE.BoxGeometry(3.6, 1.12, 1.25), bambooM);
+    barCnt.position.y = 0.56;
+    tikiG.add(this.cast(barCnt));
+    for (const px of [-1.6, 1.6]) {
+      for (const pz of [-0.5, 0.5]) {
+        const bp = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 2.8, 7), bambooM);
+        bp.position.set(px, 1.4, pz);
+        tikiG.add(bp);
+      }
+    }
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(2.8, 1.2, 6), thatchM);
+    roof.position.y = 3.2;
+    tikiG.add(this.cast(roof));
+    const tikiSign = new THREE.Mesh(
+      new THREE.BoxGeometry(2.8, 0.52, 0.1),
+      new THREE.MeshStandardMaterial({
+        map: makeBannerTex("TIKI RUM CLUB", "SANDBAR AFTERPARTY", "#ff863b"),
+        roughness: 0.35,
+        emissive: new THREE.Color("#4a2208"),
+        emissiveIntensity: 0.8
+      })
+    );
+    tikiSign.position.set(0, 2.55, 0.7);
+    tikiG.add(tikiSign);
+    sg.add(tikiG);
+
+    const fire = new THREE.Mesh(new THREE.ConeGeometry(0.48, 1.0, 7), new THREE.MeshBasicMaterial({ color: 0xff9b38 }));
+    fire.position.set(0, 0.48, 0);
     sg.add(fire);
     this.torches.push({ flame: fire, phase: 1.4 });
-    const fireL = new THREE.PointLight(0xff9c42, 0, 28, 1.5);
-    fireL.position.set(0, 2.2, 0);
+    const fireL = new THREE.PointLight(0xff9c42, 0, 30, 1.5);
+    fireL.position.set(0, 2.4, 0);
     sg.add(fireL);
     this.nightLights.push(fireL);
 
@@ -725,7 +839,7 @@ export class MiamiWorld {
     const archSign = new THREE.Mesh(
       new THREE.BoxGeometry(7.6, 1.15, 0.24),
       new THREE.MeshStandardMaterial({
-        map: makeBannerTex("SANDBAR PARTY", "BISCAYNE BAY · FREE ROAM ISLAND", "#35e2f5"),
+        map: makeBannerTex("SANDBAR BEACH CLUB", "TIKI BAR · SUNSET BONFIRE", "#35e2f5"),
         roughness: 0.35,
         emissive: new THREE.Color("#103242"),
         emissiveIntensity: 0.7
@@ -736,6 +850,95 @@ export class MiamiWorld {
     sg.add(this.cast(archSign));
 
     this.group.add(sg);
+  }
+
+  private buildTheLanternYacht() {
+    // Walkable 38m Luxury Charter Mega-Yacht ("THE LANTERN") moored off Star Island at (86, 136)!
+    // Marlo's home deck — steaming Jacuzzi, backlit onyx bar, underwater cyan glow, teak boarding tender!
+    const yg = new THREE.Group();
+    yg.position.set(this.lanternCenter.x, 0, this.lanternCenter.y);
+
+    const hullM = new THREE.MeshStandardMaterial({ color: "#f6f9fc", roughness: 0.2, metalness: 0.18 });
+    const teakM = new THREE.MeshStandardMaterial({ map: makeWoodTex(4, 6), roughness: 0.62, metalness: 0.08 });
+    const glassM = new THREE.MeshStandardMaterial({ color: "#0b1a2e", roughness: 0.12, metalness: 0.88 });
+    const goldM = new THREE.MeshStandardMaterial({ color: "#ffd15c", roughness: 0.22, metalness: 0.86 });
+    const pinkNeon = new THREE.MeshBasicMaterial({ color: 0xff4fa3 });
+    const cyanNeon = new THREE.MeshBasicMaterial({ color: 0x35e2f5 });
+
+    // Wide walkable aft teak sun-deck & floating tender swim platform at y = 0
+    const swimDeck = new THREE.Mesh(new THREE.BoxGeometry(16.0, 0.42, 22.0), teakM);
+    swimDeck.position.set(0, -0.21, 0);
+    swimDeck.receiveShadow = true;
+    yg.add(swimDeck);
+
+    // Gleaming white hull skirt & underwater cyan LED glow
+    const hull = new THREE.Mesh(new THREE.BoxGeometry(16.6, 1.9, 23.0), hullM);
+    hull.position.set(0, -1.15, 0);
+    yg.add(hull);
+    const ledRing = new THREE.Mesh(new THREE.BoxGeometry(17.1, 0.18, 23.6), cyanNeon);
+    ledRing.position.set(0, -0.35, 0);
+    yg.add(ledRing);
+
+    // Forward luxury yacht cabin & smoked-glass bridge rising on north end (local z = -10..-18)
+    const cabin = new THREE.Mesh(new THREE.BoxGeometry(11.5, 4.2, 11.5), hullM);
+    cabin.position.set(0, 2.0, -12.5);
+    const bridge = new THREE.Mesh(new THREE.BoxGeometry(8.6, 2.8, 7.6), glassM);
+    bridge.position.set(0, 5.2, -13.2);
+    const bow = new THREE.Mesh(new THREE.ConeGeometry(6.8, 12.0, 4), hullM);
+    bow.rotation.set(-Math.PI / 2, Math.PI / 4, 0);
+    bow.position.set(0, 0.8, -23.5);
+    const arch = new THREE.Mesh(new THREE.TorusGeometry(4.2, 0.24, 8, 20, Math.PI), hullM);
+    arch.position.set(0, 6.4, -12.0);
+    yg.add(this.cast(cabin), this.cast(bridge), this.cast(bow), arch);
+
+    // Illuminated Steaming Aft-Deck Jacuzzi at local (0, 0, -3.8) -> world (86, 132.2)
+    const tubRim = new THREE.Mesh(new THREE.CylinderGeometry(2.45, 2.6, 0.82, 22), hullM);
+    tubRim.position.set(0, 0.41, -3.8);
+    const tubWater = new THREE.Mesh(
+      new THREE.CylinderGeometry(2.12, 2.12, 0.12, 20),
+      new THREE.MeshBasicMaterial({ color: 0x38f2ff })
+    );
+    tubWater.position.set(0, 0.78, -3.8);
+    yg.add(this.cast(tubRim), tubWater);
+
+    // Backlit Onyx Champagne Bar on starboard + white leather sun-loungers on port
+    const onyxBar = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.08, 4.8), glassM);
+    onyxBar.position.set(5.4, 0.54, 1.5);
+    const barTrim = new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.08, 4.86), pinkNeon);
+    barTrim.position.set(5.4, 1.08, 1.5);
+    yg.add(this.cast(onyxBar), barTrim);
+
+    const cushionM = new THREE.MeshStandardMaterial({ color: "#fdf7f2", roughness: 0.72 });
+    for (const lz of [-1.2, 2.4, 5.8]) {
+      const lounger = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.36, 1.25), cushionM);
+      lounger.position.set(-5.2, 0.22, lz);
+      yg.add(this.cast(lounger));
+    }
+
+    // Illuminated Boarding Arch facing Bayfront Marina
+    for (const ax of [-4.2, 4.2]) {
+      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 4.6, 8), goldM);
+      p.position.set(ax, 2.3, 9.8);
+      yg.add(p);
+    }
+    const ySign = new THREE.Mesh(
+      new THREE.BoxGeometry(9.2, 1.25, 0.24),
+      new THREE.MeshStandardMaterial({
+        map: makeBannerTex("THE LANTERN", "STAR ISLAND · PRIVATE YACHT CLUB", "#ff5c8a"),
+        roughness: 0.3,
+        emissive: new THREE.Color("#4a1228"),
+        emissiveIntensity: 0.85
+      })
+    );
+    ySign.position.set(0, 4.3, 9.8);
+    yg.add(this.cast(ySign));
+
+    const yLight = new THREE.PointLight(0xff6ba8, 0, 34, 1.4);
+    yLight.position.set(0, 3.8, -1.5);
+    yg.add(yLight);
+    this.nightLights.push(yLight);
+
+    this.group.add(yg);
   }
 
   private buildCausewayBridge() {
@@ -1270,41 +1473,147 @@ export class MiamiWorld {
       sg.add(cg);
       this.stiltCaches.push({ id, x, z, mesh: cg, found: false });
     }
+
+    // Walkable Teak Floating Velvet Club Boardwalk & Candlelit Dice Lounge at (-155, 165)
+    const clubG = new THREE.Group();
+    clubG.position.set(cx, 0, cz);
+    const boardDeck = new THREE.Mesh(
+      new THREE.BoxGeometry(20.0, 0.36, 20.0),
+      new THREE.MeshStandardMaterial({ map: makeWoodTex(4, 4), roughness: 0.72 })
+    );
+    boardDeck.position.y = -0.18;
+    boardDeck.receiveShadow = true;
+    clubG.add(boardDeck);
+
+    // Velvet crimson canopy + warm mahogany high-stakes dice & rum table
+    const canopyM = new THREE.MeshStandardMaterial({ color: "#6b122a", roughness: 0.8 });
+    const diceTbl = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.35, 1.1, 0.92, 16),
+      new THREE.MeshStandardMaterial({ color: "#2d1a14", roughness: 0.42 })
+    );
+    diceTbl.position.set(0, 0.46, -1.0);
+    const felt = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.18, 1.18, 0.04, 16),
+      new THREE.MeshStandardMaterial({ color: "#0f5e3e", roughness: 0.9 })
+    );
+    felt.position.set(0, 0.93, -1.0);
+    clubG.add(this.cast(diceTbl), felt);
+
+    for (const [px, pz] of [[-4.2, -4.2], [4.2, -4.2], [-4.2, 2.2], [4.2, 2.2]]) {
+      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 3.4, 7), pilingM);
+      p.position.set(px, 1.7, pz);
+      const fl = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.34, 6), new THREE.MeshBasicMaterial({ color: 0xffa83c }));
+      fl.position.set(px, 3.55, pz);
+      this.torches.push({ flame: fl, phase: px + pz });
+      clubG.add(p, fl);
+    }
+    const canopy = new THREE.Mesh(new THREE.BoxGeometry(8.8, 0.16, 6.8), canopyM);
+    canopy.position.set(0, 3.35, -1.0);
+    clubG.add(canopy);
+
+    const clubSign = new THREE.Mesh(
+      new THREE.BoxGeometry(7.2, 1.1, 0.2),
+      new THREE.MeshStandardMaterial({
+        map: makeBannerTex("STILTSVILLE VELVET", "REEF BOARDWALK · HIGH-STAKES DICE", "#fb7185"),
+        roughness: 0.35,
+        emissive: new THREE.Color("#4a1222"),
+        emissiveIntensity: 0.85
+      })
+    );
+    clubSign.position.set(0, 4.4, -4.6);
+    clubG.add(this.cast(clubSign));
+
+    const clubL = new THREE.PointLight(0xff8a4c, 0, 28, 1.5);
+    clubL.position.set(0, 2.8, -1.0);
+    clubG.add(clubL);
+    this.nightLights.push(clubL);
+
+    sg.add(clubG);
     this.group.add(sg);
   }
 
   private buildCapeFloridaLighthouse() {
-    // Cape Florida Lighthouse on Key Biscayne reef point (175, 255) with rotating volumetric spotlight beam!
+    // Cape Florida Lighthouse & Walkable Biscayne Overlook Pier on Key Biscayne point (175, 255)
     const lg = new THREE.Group();
     const cx = this.lighthouseCenter.x, cz = this.lighthouseCenter.y;
     lg.position.set(cx, 0, cz);
 
     const island = new THREE.Mesh(
-      new THREE.CylinderGeometry(18, 28, 2.8, 22),
-      new THREE.MeshStandardMaterial({ color: "#d8c39b", roughness: 0.92 })
+      new THREE.CylinderGeometry(18.5, 29, 2.4, 24),
+      new THREE.MeshStandardMaterial({ color: "#dfc8a0", roughness: 0.92 })
     );
     island.position.y = -1.2;
+    island.receiveShadow = true;
     lg.add(island);
+
+    // Coastal palms framing the headland
+    for (const [px, pz, sc] of [[-11, -3, 1.05], [10, -4, 0.95], [-9, 8, 0.9]]) {
+      const palm = this.makePalm(90 + px, sc);
+      palm.position.set(px, -0.05, pz);
+      lg.add(palm);
+    }
+
+    // Walkable Sunset / Moonlit Observation Pier extending south toward the Miami skyline (local z = -19..+1)
+    const pierDeck = new THREE.Mesh(
+      new THREE.BoxGeometry(10.6, 0.36, 20.5),
+      new THREE.MeshStandardMaterial({ map: makeWoodTex(3, 6), roughness: 0.72 })
+    );
+    pierDeck.position.set(0, -0.18, -10.0);
+    pierDeck.receiveShadow = true;
+    lg.add(pierDeck);
+
+    // Romantic cedar overlook benches facing the Miami neon skyline + warm pier lanterns
+    const benchM = new THREE.MeshStandardMaterial({ color: "#7c5234", roughness: 0.78 });
+    for (const bx of [-3.0, 3.0]) {
+      const bSeat = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.42, 0.72), benchM);
+      bSeat.position.set(bx, 0.24, -15.5);
+      lg.add(this.cast(bSeat));
+    }
+    for (const [lx, lz] of [[-4.8, -18.5], [4.8, -18.5], [-4.8, -9.5], [4.8, -9.5]]) {
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 2.2, 7), benchM);
+      post.position.set(lx, 1.1, lz);
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffd782 }));
+      bulb.position.set(lx, 2.25, lz);
+      lg.add(post, bulb);
+    }
+
+    const overlookSign = new THREE.Mesh(
+      new THREE.BoxGeometry(7.2, 1.05, 0.2),
+      new THREE.MeshStandardMaterial({
+        map: makeBannerTex("BISCAYNE OVERLOOK", "CAPE FLORIDA LIGHT · MOONLIT PIER", "#2dd4bf"),
+        roughness: 0.35,
+        emissive: new THREE.Color("#0c3834"),
+        emissiveIntensity: 0.8
+      })
+    );
+    overlookSign.position.set(0, 3.5, -18.8);
+    overlookSign.rotation.y = Math.PI;
+    lg.add(this.cast(overlookSign));
+
+    const pierL = new THREE.PointLight(0xffe0a6, 0, 28, 1.5);
+    pierL.position.set(0, 3.0, -14.5);
+    lg.add(pierL);
+    this.nightLights.push(pierL);
 
     const whiteM = new THREE.MeshStandardMaterial({ color: "#f6f8fa", roughness: 0.42 });
     const redM = new THREE.MeshStandardMaterial({ color: "#d93b3b", roughness: 0.48 });
     const tower = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 3.9, 26, 16), whiteM);
-    tower.position.y = 13.0;
+    tower.position.set(0, 13.0, 4.5);
     lg.add(tower);
     for (const ry of [6, 13, 20]) {
       const band = new THREE.Mesh(new THREE.CylinderGeometry(2.9 - ry * 0.03, 3.1 - ry * 0.03, 2.8, 16), redM);
-      band.position.y = ry;
+      band.position.set(0, ry, 4.5);
       lg.add(band);
     }
     const lantern = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 2.0, 2.8, 12), new THREE.MeshBasicMaterial({ color: 0xfff0b8 }));
-    lantern.position.y = 27.2;
+    lantern.position.set(0, 27.2, 4.5);
     lg.add(lantern);
     const cap = new THREE.Mesh(new THREE.ConeGeometry(2.5, 2.4, 12), redM);
-    cap.position.y = 29.8;
+    cap.position.set(0, 29.8, 4.5);
     lg.add(cap);
 
     const beamPivot = new THREE.Group();
-    beamPivot.position.y = 27.2;
+    beamPivot.position.set(0, 27.2, 4.5);
     const cone = new THREE.Mesh(
       new THREE.ConeGeometry(9.5, 95, 16, 1, true),
       new THREE.MeshBasicMaterial({
@@ -1375,7 +1684,7 @@ export class MiamiWorld {
 
     // 3 Sponsor Photo Pass rings along Mega-Yacht Row & Lighthouse
     const passPts: [string, number, number][] = [
-      ["photo-1", 82, 138],
+      ["photo-1", 114, 140],
       ["photo-2", 132, 196],
       ["photo-3", 156, 232]
     ];
@@ -1637,18 +1946,32 @@ export class MiamiWorld {
     return false;
   }
 
-  // Walkable surface check: Marina 4-wing pier OR offshore Sandbar Party Island!
+  // Walkable surface check across all 5 Grand Miami Destinations:
+  // 1) Bayfront Marina & Velvet VIP  2) Sandbar Beach Club  3) The Lantern Mega-Yacht
+  // 4) Stiltsville Velvet Reef Deck  5) Cape Florida Lighthouse & Biscayne Overlook Pier
   public isWalkable(x: number, z: number): boolean {
     const inMain = Math.abs(x) <= 6.55 && z >= -9.8 && z <= 11.3;
     const inApron = Math.abs(x) <= 14.8 && z >= -21.2 && z <= -9.2;
-    const inWest = x >= -14.5 && x <= -6.2 && z >= -9.8 && z <= 6.2;
+    const inWest = x >= -14.5 && x <= -6.2 && z >= -9.8 && z <= 6.4;
     const inEast = x >= 6.2 && x <= 13.5 && z >= -9.8 && z <= 3.0;
-    const inSandbar = Math.hypot(x - this.sandbarCenter.x, z - this.sandbarCenter.y) <= 15.2;
-    return inMain || inApron || inWest || inEast || inSandbar;
+    const inSandbar = Math.hypot(x - this.sandbarCenter.x, z - this.sandbarCenter.y) <= 16.0;
+    const inLantern =
+      Math.abs(x - this.lanternCenter.x) <= 7.4 &&
+      z >= this.lanternCenter.y - 6.8 &&
+      z <= this.lanternCenter.y + 10.4;
+    const inStiltsville =
+      Math.abs(x - this.stiltsvilleCenter.x) <= 9.4 &&
+      Math.abs(z - this.stiltsvilleCenter.y) <= 9.4;
+    const inLighthouseIsland = Math.hypot(x - this.lighthouseCenter.x, z - this.lighthouseCenter.y) <= 16.8;
+    const inLighthousePier =
+      Math.abs(x - this.lighthouseCenter.x) <= 4.9 &&
+      z >= this.lighthouseCenter.y - 19.6 &&
+      z <= this.lighthouseCenter.y + 1.0;
+    return inMain || inApron || inWest || inEast || inSandbar || inLantern || inStiltsville || inLighthouseIsland || inLighthousePier;
   }
 
   public clampWalk(oldX: number, oldZ: number, tryX: number, tryZ: number): [number, number] {
-    // Keep clear of bar counter & speaker stack
+    // Keep clear of bar counter, speaker stack, Jacuzzi rim, dice table & lighthouse tower
     const clean = (x: number, z: number): [number, number] => {
       let nx = x, nz = z;
       if (nx < -10.4 && nx > -14.2 && nz > -5.5 && nz < 0.5) nx = -10.4;
@@ -1656,6 +1979,27 @@ export class MiamiWorld {
         const a = Math.atan2(nz - -5.6, nx - 11.6);
         nx = 11.6 + Math.cos(a) * 1.35;
         nz = -5.6 + Math.sin(a) * 1.35;
+      }
+      // The Lantern Jacuzzi rim at (86, 132.2)
+      const jd = Math.hypot(nx - this.lanternCenter.x, nz - (this.lanternCenter.y - 3.8));
+      if (jd < 2.7 && jd > 0.001) {
+        const a = Math.atan2(nz - (this.lanternCenter.y - 3.8), nx - this.lanternCenter.x);
+        nx = this.lanternCenter.x + Math.cos(a) * 2.7;
+        nz = this.lanternCenter.y - 3.8 + Math.sin(a) * 2.7;
+      }
+      // Stiltsville Dice Table at (-155, 164)
+      const dd = Math.hypot(nx - this.stiltsvilleCenter.x, nz - (this.stiltsvilleCenter.y - 1.0));
+      if (dd < 1.65 && dd > 0.001) {
+        const a = Math.atan2(nz - (this.stiltsvilleCenter.y - 1.0), nx - this.stiltsvilleCenter.x);
+        nx = this.stiltsvilleCenter.x + Math.cos(a) * 1.65;
+        nz = this.stiltsvilleCenter.y - 1.0 + Math.sin(a) * 1.65;
+      }
+      // Cape Florida Lighthouse Tower base at (175, 259.5)
+      const td = Math.hypot(nx - this.lighthouseCenter.x, nz - (this.lighthouseCenter.y + 4.5));
+      if (td < 4.4 && td > 0.001) {
+        const a = Math.atan2(nz - (this.lighthouseCenter.y + 4.5), nx - this.lighthouseCenter.x);
+        nx = this.lighthouseCenter.x + Math.cos(a) * 4.4;
+        nz = this.lighthouseCenter.y + 4.5 + Math.sin(a) * 4.4;
       }
       return [nx, nz];
     };
@@ -1668,13 +2012,64 @@ export class MiamiWorld {
     return [oldX, oldZ];
   }
 
+  public getDockingDestination(x: number, z: number): {
+    id: "marina" | "sandbar" | "yacht" | "stiltsville" | "lighthouse";
+    name: string;
+    footPos: [number, number];
+    skiPos: [number, number];
+    skiYaw: number;
+  } | null {
+    if (Math.hypot(x - 0, z - 12) < 28) {
+      return { id: "marina", name: "Bayfront Marina", footPos: [0, 9.2], skiPos: [0, 14.5], skiYaw: 0 };
+    }
+    if (Math.hypot(x - this.sandbarCenter.x, z - this.sandbarCenter.y) < 34) {
+      return {
+        id: "sandbar",
+        name: "Sandbar Beach Club",
+        footPos: [this.sandbarCenter.x - 4, this.sandbarCenter.y + 4],
+        skiPos: [this.sandbarCenter.x - 18, this.sandbarCenter.y + 12],
+        skiYaw: -0.8
+      };
+    }
+    if (Math.hypot(x - this.lanternCenter.x, z - this.lanternCenter.y) < 34) {
+      return {
+        id: "yacht",
+        name: "Board The Lantern",
+        footPos: [this.lanternCenter.x, this.lanternCenter.y + 5.5],
+        skiPos: [this.lanternCenter.x, this.lanternCenter.y + 14.5],
+        skiYaw: Math.PI
+      };
+    }
+    if (Math.hypot(x - this.stiltsvilleCenter.x, z - this.stiltsvilleCenter.y) < 34) {
+      return {
+        id: "stiltsville",
+        name: "Stiltsville Velvet Deck",
+        footPos: [this.stiltsvilleCenter.x, this.stiltsvilleCenter.y + 5.5],
+        skiPos: [this.stiltsvilleCenter.x, this.stiltsvilleCenter.y + 14.5],
+        skiYaw: Math.PI
+      };
+    }
+    if (Math.hypot(x - this.lighthouseCenter.x, z - (this.lighthouseCenter.y - 6)) < 38) {
+      return {
+        id: "lighthouse",
+        name: "Cape Florida Overlook",
+        footPos: [this.lighthouseCenter.x, this.lighthouseCenter.y - 11.5],
+        skiPos: [this.lighthouseCenter.x - 9.5, this.lighthouseCenter.y - 22.5],
+        skiYaw: 0.3
+      };
+    }
+    return null;
+  }
+
   public zoneNameAt(x: number, z: number, riding: boolean): string {
-    if (Math.hypot(x - this.sandbarCenter.x, z - this.sandbarCenter.y) < 34) return "SANDBAR ISLAND";
-    if (Math.hypot(x - this.stiltsvilleCenter.x, z - this.stiltsvilleCenter.y) < 52) return "STILTSVILLE REEF";
-    if (Math.hypot(x - this.lighthouseCenter.x, z - this.lighthouseCenter.y) < 56) return "CAPE FLORIDA LIGHT";
+    if (Math.hypot(x - this.lanternCenter.x, z - this.lanternCenter.y) < 32) return "THE LANTERN YACHT";
+    if (Math.hypot(x - this.sandbarCenter.x, z - this.sandbarCenter.y) < 34) return "SANDBAR BEACH CLUB";
+    if (Math.hypot(x - this.stiltsvilleCenter.x, z - this.stiltsvilleCenter.y) < 42) return "STILTSVILLE VELVET";
+    if (Math.hypot(x - this.lighthouseCenter.x, z - this.lighthouseCenter.y) < 46) return "CAPE FLORIDA OVERLOOK";
     if (Math.abs(z - 225) < 26) return "VENETIAN CAUSEWAY";
     if (riding && z > 22) return "BISCAYNE BAY";
     if (z < -9.8) return "PADDOCK GARAGE";
+    if (x < -9.2 && z > 1.0) return "VELVET VIP LOUNGE";
     if (x < -6.6) return "VICE WATERFRONT BAR";
     if (x > 6.6) return "EAST SOUND STAGE";
     return "BAYFRONT MARINA";

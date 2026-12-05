@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import type { ActionKind, CamMode, CharacterWardrobe, DailyEvent, MissionState, PlayMode, TalkCamAngle, WeatherMode, WorldSpot } from "./types";
+import type { ActionKind, CamMode, CharacterWardrobe, DailyEvent, MissionState, PlayMode, PulseEncounter, TalkCamAngle, WeatherMode, WorldSpot } from "./types";
 import { CAST } from "./data/cast";
 import { HERO_OUTFITS, SKIS } from "./data/skis";
 import {
@@ -14,6 +14,7 @@ import {
   recordRaceStandings,
   STORY_MISSIONS
 } from "./data/campaign";
+import { getHotTonightEncounters } from "./data/pulse";
 import { EngineRenderer } from "./engine/renderer";
 import { MiamiWorld } from "./engine/world";
 import { CharacterSystem } from "./engine/characters";
@@ -72,6 +73,8 @@ class HoleshotV2 {
   private clock = 0;
   private lastTs = performance.now();
   private clockSyncCd = 0;
+  private pulseCd = 26;
+  private pulseSeq = 0;
   private lightningCd = 7;
   private pierRoarCd = 0;
   private floats: FloatBadge[] = [];
@@ -159,6 +162,8 @@ class HoleshotV2 {
       onStartStoryMission: () => this.startStoryMission(),
       onStartDailyEvent: ev => this.startDailyEvent(ev),
       onSkipToNextEvent: () => this.skipToNextEvent(),
+      onAcceptPulse: p => this.acceptPulse(p),
+      onPrivateDate: (npcId, dest) => this.startPrivateDate(npcId, dest),
       onEndMission: () => this.endMission("Event ended"),
       onSelectSki: skiId => this.selectOrBuySki(skiId),
       onSelectSkiPaint: paintId => this.selectSkiPaint(paintId),
@@ -232,7 +237,8 @@ class HoleshotV2 {
     }
 
     // Priority cast (Rory, Mateo, Camille, Nico) spawns immediately for Ch.1 flow; rest stream in background!
-    await this.chars.spawnCast(undefined, ["rory", "mateo", "camille", "nico"]);
+    // Priority cast spawns immediately for Ch.1 + Bayfront nightlife; remaining 12 stream seamlessly in background!
+    await this.chars.spawnCast(undefined, ["rory", "mateo", "camille", "nico", "vale", "nour"]);
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     }
@@ -245,7 +251,7 @@ class HoleshotV2 {
     this.world.setTimeOfDay(tod, this.save.weather === "squall");
   }
 
-  // Real-time Miami clock (1 in-game hour ≈ 50 real seconds) + automatic daily event alerts & sponsor stipends
+  // Real-time Miami clock (1 in-game hour ≈ 50 real seconds) + live daily alerts & spontaneous Miami Pulse DMs
   private updateMiamiClock(dt: number) {
     if (this.hud.phoneOpen || this.hud.dialogueNpc || this.hud.podiumOpen) return;
     this.save.clockHour += dt * GAME_HOURS_PER_REAL_SEC;
@@ -287,6 +293,22 @@ class HoleshotV2 {
           : ev.alertText;
         this.pushAlert(ev.hostId, ev.hostName, hostDef?.color || "#ffd15c", msg, ev.id);
         persistSave(this.save);
+      }
+    }
+
+    // Spontaneous Live Miami Pulse DM Invites during free roam (never interrupts active missions!)
+    if (this.mission.kind === "none") {
+      this.pulseCd -= dt;
+      if (this.pulseCd <= 0) {
+        this.pulseCd = 58 + Math.random() * 22;
+        const pool = getHotTonightEncounters(this.save, this.pulseSeq++);
+        const pick = pool[0];
+        if (pick) {
+          this.hud.showPulseInvite(pick, 26);
+          this.pushAlert(pick.fromId, pick.fromName, pick.color, pick.dm);
+          this.audio.sfx("ui");
+          persistSave(this.save);
+        }
       }
     }
   }
@@ -458,7 +480,7 @@ class HoleshotV2 {
     if (!active) return;
     if (active.id === "ch1_rory_brief" && npcId === "rory") {
       this.completeStoryMission("ch1_rory_brief");
-    } else if (active.id === "ch3_marina_clash" && ["sienna", "vale", "dalia", "lux", "jali", "camille"].includes(npcId)) {
+    } else if (active.id === "ch3_marina_clash" && ["sienna", "vale", "dalia", "lux", "jali", "camille", "marlo", "nour", "ari", "yoyi"].includes(npcId)) {
       this.completeStoryMission("ch3_marina_clash");
     }
   }
@@ -489,6 +511,24 @@ class HoleshotV2 {
   }
 
   private handleWorldSpot(spot: WorldSpot) {
+    const boostNearbyRomance = (sparkGain: number, bondGain: number, trustGain = 0) => {
+      const targetIds = new Set<string>();
+      if (this.chars.followId) targetIds.add(this.chars.followId);
+      for (const n of this.chars.npcs) {
+        if (Math.hypot(n.x - spot.x, n.z - spot.z) < 22) targetIds.add(n.id);
+      }
+      for (const id of targetIds) {
+        const rel = this.save.rels[id];
+        const def = CAST.find(c => c.id === id);
+        if (!rel) continue;
+        rel.bond = Math.min(100, rel.bond + bondGain);
+        if (trustGain) rel.trust = Math.min(100, rel.trust + trustGain);
+        if (def?.rom) rel.spark = Math.min(100, rel.spark + sparkGain);
+        if (rel.spark >= 68 && def?.rom) rel.mood = "up";
+      }
+      return targetIds.size;
+    };
+
     if (spot.id === "bar") {
       if (this.save.cash < 150) {
         this.audio.sfx("alert");
@@ -500,6 +540,20 @@ class HoleshotV2 {
       this.pushFloat(spot.x, 2.25, spot.z, "🍸 ROUND BOUGHT!", "#ff4fa3");
       this.audio.sfx("cash");
       this.hud.showToast(`Bought a round at Vice Bar! +6 Bond with ${cnt || "nearby"} crew`, 2.8);
+      persistSave(this.save);
+    } else if (spot.id === "vip_lounge") {
+      if (this.save.cash < 350) {
+        this.audio.sfx("alert");
+        this.hud.showToast("Need $350 for Velvet VIP Champagne!", 2.4);
+        return;
+      }
+      this.save.cash -= 350;
+      this.save.rep += 40;
+      const cnt = boostNearbyRomance(12, 10, 4);
+      this.chars.triggerCrowdReaction(spot.x, spot.z, "bar_round", this.save.rels);
+      this.pushFloat(spot.x, 2.25, spot.z, "🥂 VELVET VIP! +12 SPARK", "#ff4fa3");
+      this.audio.sfx("cash");
+      this.hud.showToast(`Popped champagne in Velvet VIP! +12 Spark & +40 Rep (${cnt || "crew"} hooked)`, 3.0);
       persistSave(this.save);
     } else if (spot.id === "stage") {
       this.world.pulseStageBoost = 5.0;
@@ -517,14 +571,141 @@ class HoleshotV2 {
       this.repairHull((this.save.rels["mateo"]?.bond || 0) >= 40 || this.save.weather === "squall");
     } else if (spot.id === "campfire") {
       this.save.heat = 0;
-      if (this.chars.followId && this.save.rels[this.chars.followId]) {
-        const rel = this.save.rels[this.chars.followId];
-        rel.bond = Math.min(100, rel.bond + 4);
-        rel.spark = Math.min(100, rel.spark + 4);
-      }
+      boostNearbyRomance(6, 5, 2);
       this.pushFloat(spot.x, 2.25, spot.z, "🔥 HEAT CLEARED", "#ffd15c");
       this.audio.sfx("ui");
       this.hud.showToast("Chilled by the Sandbar fire! Wanted heat cleared.", 2.6);
+      persistSave(this.save);
+    } else if (spot.id === "tiki_bar") {
+      if (this.save.cash < 180) {
+        this.audio.sfx("alert");
+        this.hud.showToast("Need $180 for a Sandbar Tiki Rum round!", 2.4);
+        return;
+      }
+      this.save.cash -= 180;
+      this.save.rep += 25;
+      this.save.heat = Math.max(0, this.save.heat - 1.5);
+      boostNearbyRomance(10, 8, 2);
+      this.pushFloat(spot.x, 2.25, spot.z, "🍹 TIKI RUM! +10 SPARK", "#ff863b");
+      this.audio.sfx("cash");
+      this.hud.showToast("Sunset Tiki Rum toast at Sandbar Club! +10 Spark & +25 Rep", 2.8);
+      persistSave(this.save);
+    } else if (spot.id === "jacuzzi") {
+      if (this.save.cash < 600) {
+        this.audio.sfx("alert");
+        this.hud.showToast("Need $600 for The Lantern VIP Jacuzzi & Bottle Service!", 2.4);
+        return;
+      }
+      this.save.cash -= 600;
+      this.save.rep += 80;
+      this.save.heat = 0;
+      boostNearbyRomance(16, 12, 6);
+      this.pushFloat(spot.x, 2.25, spot.z, "🫧 THE LANTERN VIP! +16 SPARK", "#ff5c8a");
+      this.audio.sfx("cash");
+      this.hud.showBanner("THE LANTERN JACUZZI · +16 SPARK · +80 REP", 2.8);
+      persistSave(this.save);
+    } else if (spot.id === "reef_dice") {
+      if (this.save.cash < 500) {
+        this.audio.sfx("alert");
+        this.hud.showToast("Need $500 stake for Stiltsville High-Stakes Dice!", 2.4);
+        return;
+      }
+      this.save.cash -= 500;
+      const win = Math.random() < 0.56;
+      if (win) {
+        this.save.cash += 1100;
+        this.save.rep += 55;
+        this.save.heat = Math.max(0, this.save.heat - 1);
+        this.pushFloat(spot.x, 2.25, spot.z, "🎲 WON $1,100!", "#42e88b");
+        this.audio.sfx("cash");
+        this.hud.showBanner("HOT DICE AT STILTSVILLE · +$600 NET!", 2.6);
+      } else {
+        this.save.rep += 15;
+        this.pushFloat(spot.x, 2.25, spot.z, "🎲 HOUSE TOOK $500", "#ff495c");
+        this.audio.sfx("alert");
+        this.hud.showToast("Stiltsville house took $500—roll again to win it back!", 2.6);
+      }
+      persistSave(this.save);
+    } else if (spot.id === "overlook") {
+      this.save.heat = 0;
+      this.save.rep += 35;
+      boostNearbyRomance(15, 10, 12);
+      this.pushFloat(spot.x, 2.25, spot.z, "🌙 +15 SPARK · +12 TRUST", "#2dd4bf");
+      this.audio.sfx("go");
+      this.hud.showBanner("CAPE FLORIDA OVERLOOK · ELECTRIC CHEMISTRY", 2.8);
+      persistSave(this.save);
+    }
+  }
+
+  private acceptPulse(p: PulseEncounter) {
+    if (typeof p.clockHint === "number") this.save.clockHour = p.clockHint;
+    if (p.weatherHint) this.save.weather = p.weatherHint;
+    this.applyClockLighting();
+
+    if (p.kind === "grudge_race") {
+      void this.startRace(p.fromId, p.stake || 2800, {
+        title: p.title.toUpperCase(),
+        laps: p.stake >= 3000 ? 2 : 1
+      });
+    } else if (p.kind === "midnight_run") {
+      this.startMidnightRun(p.stake || 4800);
+    } else if (p.kind === "photo_shoot") {
+      this.startPhotoShoot(p.stake || 2900, p.title.toUpperCase());
+    } else if (p.kind === "stunt_jam") {
+      void this.startRace(p.fromId, p.stake || 3000, {
+        title: p.title.toUpperCase(),
+        laps: 1,
+        stuntGoal: 2
+      });
+    } else {
+      // Romantic rendezvous or hot VIP meet-up! Bring the inviting character right to the destination with you!
+      const npc = this.chars.npcs.find(n => n.id === p.fromId);
+      this.teleport(p.destPos[0], p.destPos[1], p.destLabel);
+      if (npc) {
+        npc.x = p.destPos[0] + 1.5;
+        npc.z = p.destPos[1] - 1.6;
+        npc.group.position.set(npc.x, 0, npc.z);
+        npc.group.visible = true;
+        this.chars.followId = npc.id;
+        const rel = this.save.rels[npc.id];
+        if (rel) {
+          rel.bond = Math.min(100, rel.bond + 6);
+          if (CAST.find(c => c.id === npc.id)?.rom) rel.spark = Math.min(100, rel.spark + 8);
+        }
+        this.hud.showBanner(`🔥 ${p.title.toUpperCase()}`, 2.6);
+        this.hud.openDialogue(npc, this.save, this.chars);
+      }
+      persistSave(this.save);
+    }
+  }
+
+  private startPrivateDate(npcId: string, dest: "yacht" | "overlook") {
+    const npc = this.chars.npcs.find(n => n.id === npcId);
+    const def = CAST.find(c => c.id === npcId);
+    this.save.weather = "neon_night";
+    this.save.clockHour = 21.5;
+    this.applyClockLighting();
+
+    const pos: [number, number] = dest === "yacht" ? [86.0, 136.0] : [175.0, 243.0];
+    const label = dest === "yacht" ? "The Lantern Private Yacht Date" : "Cape Florida Moonlit Overlook";
+    this.teleport(pos[0], pos[1], label);
+
+    if (npc) {
+      this.chars.followId = npc.id;
+      npc.x = pos[0] + 1.35;
+      npc.z = pos[1] - 1.45;
+      npc.group.position.set(npc.x, 0, npc.z);
+      npc.group.visible = true;
+      const rel = this.save.rels[npc.id];
+      if (rel) {
+        rel.bond = Math.min(100, rel.bond + 8);
+        rel.trust = Math.min(100, rel.trust + 6);
+        rel.spark = Math.min(100, rel.spark + 12);
+        rel.mood = "up";
+      }
+      this.audio.sfx("go");
+      this.hud.showBanner(`♥ PRIVATE DATE W/ ${(def?.name || npcId).toUpperCase()} · +12 SPARK`, 3.0);
+      this.hud.openDialogue(npc, this.save, this.chars);
       persistSave(this.save);
     }
   }
@@ -550,28 +731,30 @@ class HoleshotV2 {
       const comp = this.chars.npcs.find(n => n.id === fid);
       this.hud.showToast(`${comp?.def?.name || fid} hopped on back! Hold & drag Ride Pad to carve & boost.`, 3.2);
     } else {
-      this.hud.showToast("Open water! Hold & drag the Ride Pad to carve, slide UP to Boost.", 3.0);
+      this.hud.showToast("Open water! Ride to The Lantern, Sandbar, Stiltsville, or Lighthouse to step off!", 3.2);
     }
   }
 
   private stepOffSki() {
-    const onSandbar = Math.hypot(this.ski.x - this.world.sandbarCenter.x, this.ski.z - this.world.sandbarCenter.y) < 34;
+    const dest = this.world.getDockingDestination(this.ski.x, this.ski.z) || {
+      id: "marina",
+      name: "Bayfront Marina",
+      footPos: [0, 9.2] as [number, number],
+      skiPos: [0, 14.5] as [number, number],
+      skiYaw: 0
+    };
     this.mode = "foot";
     this.ski.speed = 0;
     this.ski.setRiderVisible(false);
     void this.ski.setPassenger(null);
     this.chars.player.group.visible = true;
-    if (onSandbar) {
-      this.chars.player.x = this.world.sandbarCenter.x - 4;
-      this.chars.player.z = this.world.sandbarCenter.y + 4;
-    } else {
-      this.chars.player.x = 0;
-      this.chars.player.z = 9.2;
-      this.ski.x = 0;
-      this.ski.z = 14.5;
-      this.ski.yaw = 0;
-    }
+    this.chars.player.x = dest.footPos[0];
+    this.chars.player.z = dest.footPos[1];
+    this.ski.x = dest.skiPos[0];
+    this.ski.z = dest.skiPos[1];
+    this.ski.yaw = dest.skiYaw;
     this.chars.player.group.position.set(this.chars.player.x, 0, this.chars.player.z);
+    this.snapFootCamera(this.chars.player.x, this.chars.player.z, dest.id);
 
     if (this.chars.followId) {
       const comp = this.chars.npcs.find(n => n.id === this.chars.followId);
@@ -580,34 +763,64 @@ class HoleshotV2 {
         comp.z = this.chars.player.z - 0.8;
         comp.group.position.set(comp.x, 0, comp.z);
         comp.group.visible = true;
-        this.hud.showToast(
-          onSandbar ? `Arrived at Sandbar Island with ${comp.def?.name || comp.id}!` : `Docked at Bayfront Marina with ${comp.def?.name || comp.id}`,
-          2.6
-        );
+        this.hud.showToast(`Stepped onto ${dest.name} with ${comp.def?.name || comp.id}!`, 2.6);
         return;
       }
     }
-    this.hud.showToast(onSandbar ? "Stepped onto Sandbar Party Island" : "Docked at Bayfront Marina", 2.2);
+    this.hud.showToast(`Stepped onto ${dest.name}`, 2.4);
+  }
+
+  private snapFootCamera(x: number, z: number, destId?: string) {
+    // Orient player & camera toward the iconic focal point of each walkable destination!
+    let lookX = x;
+    let lookZ = z - 6;
+    if (destId === "yacht") { lookX = this.world.lanternCenter.x; lookZ = this.world.lanternCenter.y - 4.0; }
+    else if (destId === "stiltsville") { lookX = this.world.stiltsvilleCenter.x; lookZ = this.world.stiltsvilleCenter.y - 1.5; }
+    else if (destId === "lighthouse") { lookX = this.world.lighthouseCenter.x; lookZ = this.world.lighthouseCenter.y + 4.0; }
+    else if (destId === "sandbar") { lookX = this.world.sandbarCenter.x; lookZ = this.world.sandbarCenter.y; }
+    else if (destId === "marina") { lookX = 0; lookZ = -8; }
+
+    const toFocusYaw = Math.atan2(lookX - x, lookZ - z);
+    this.chars.player.yaw = toFocusYaw;
+    this.chars.player.group.rotation.y = toFocusYaw;
+    this.camYaw = toFocusYaw + Math.PI;
+    this.camPitch = 0.24;
+    const dist = window.innerWidth < window.innerHeight ? 5.8 : 5.0;
+    const horiz = Math.cos(this.camPitch) * dist;
+    const h = 1.55 + Math.sin(this.camPitch) * dist * 1.35;
+    this.camPos.set(x + Math.sin(this.camYaw) * horiz, h, z + Math.cos(this.camYaw) * horiz);
+    this.camLook.set(x - Math.sin(this.camYaw) * 1.1, 1.42, z - Math.cos(this.camYaw) * 1.1);
   }
 
   private teleport(x: number, z: number, label: string) {
     this.endMission("");
     this.mode = "foot";
     this.ski.setRiderVisible(false);
+    void this.ski.setPassenger(null);
     this.chars.player.group.visible = true;
     this.chars.player.x = x;
     this.chars.player.z = z;
     this.chars.player.group.position.set(x, 0, z);
-    // Bring your ski to the nearest water slip so you're never stranded!
-    const onSandbar = Math.hypot(x - this.world.sandbarCenter.x, z - this.world.sandbarCenter.y) < 34;
-    if (onSandbar) {
-      this.ski.x = this.world.sandbarCenter.x - 18;
-      this.ski.z = this.world.sandbarCenter.y + 12;
-      this.ski.yaw = -0.8;
+    // Bring your ski to the nearest walkable destination's mooring slip so you're never stranded!
+    const dest = this.world.getDockingDestination(x, z);
+    if (dest) {
+      this.ski.x = dest.skiPos[0];
+      this.ski.z = dest.skiPos[1];
+      this.ski.yaw = dest.skiYaw;
     } else {
       this.ski.x = 0;
       this.ski.z = 14.5;
       this.ski.yaw = 0;
+    }
+    this.snapFootCamera(x, z, dest?.id);
+    if (this.chars.followId) {
+      const comp = this.chars.npcs.find(n => n.id === this.chars.followId);
+      if (comp) {
+        comp.x = x + 1.4;
+        comp.z = z - 0.8;
+        comp.group.position.set(comp.x, 0, comp.z);
+        comp.group.visible = true;
+      }
     }
     this.hud.showToast(`Arrived at ${label}`, 2.2);
   }
@@ -1374,11 +1587,10 @@ class HoleshotV2 {
     // 7. Render 2D World Overlay (3D Nameplates, Sims Activity Icons, Speech Bubbles, Floating Badges, Rain/Droplets)
     this.render2DOverlay(dt, storyTarget);
 
-    // 8. Sync Portrait GTA HUD & Mini-Map
-    const nearSlip = Math.hypot(pl.x - this.ski.x, pl.z - this.ski.z) < 9.5 || (Math.abs(pl.x) < 4.5 && pl.z > 7.5);
-    const nearMarinaDock = Math.hypot(this.ski.x, this.ski.z - 14.5) < 16;
-    const nearSandbarDock = Math.hypot(this.ski.x - this.world.sandbarCenter.x, this.ski.z - this.world.sandbarCenter.y) < 34;
-    const canDock = nearMarinaDock ? "Bayfront Pier" : nearSandbarDock ? "Sandbar Island" : null;
+    // 8. Sync Portrait GTA HUD & Mini-Map across all 5 Walkable Destinations
+    const nearSlip = Math.hypot(pl.x - this.ski.x, pl.z - this.ski.z) < 16.5 || (Math.abs(pl.x) < 4.5 && pl.z > 7.5);
+    const dockDest = this.world.getDockingDestination(this.ski.x, this.ski.z);
+    const canDock = dockDest ? dockDest.name : null;
     const zone = this.world.zoneNameAt(activeX, activeZ, this.mode === "ski");
 
     let nearSpot: WorldSpot | null = null;

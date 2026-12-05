@@ -17,13 +17,13 @@ export function defaultSave(): SaveState {
   const rels: Record<string, RelState> = {};
   for (const c of CAST) {
     rels[c.id] = {
-      bond: c.id === "rory" ? 45 : c.id === "mateo" ? 26 : 22,
-      trust: c.id === "rory" ? 42 : c.id === "mateo" ? 22 : 18,
-      spark: c.rom ? 18 : 0,
+      bond: c.id === "rory" ? 45 : c.id === "yoyi" ? 42 : c.id === "marlo" ? 34 : c.id === "mateo" ? 26 : 22,
+      trust: c.id === "rory" ? 42 : c.id === "yoyi" ? 40 : c.id === "marlo" ? 22 : c.id === "mateo" ? 22 : 18,
+      spark: c.id === "marlo" ? 32 : c.rom ? 18 : 0,
       grudge: c.id === "nico" ? 32 : c.id === "camille" ? 20 : 0,
       mood: "flat",
       claim: false,
-      mem: [],
+      mem: c.id === "marlo" ? ["Left two seasons ago, still keeps your helmet sticker under the chart table."] : [],
       hist: []
     };
   }
@@ -274,7 +274,16 @@ export async function sendLiveTalk(def: CastDef, save: SaveState, playerLine: st
     c: def.pack,
     who: def.id,
     town: "mia",
-    at: def.zone === "sandbar" ? "sandbar" : "bayfront",
+    at:
+      def.zone === "yacht"
+        ? "the lantern"
+        : def.zone === "stiltsville"
+          ? "stiltsville"
+          : def.zone === "lighthouse"
+            ? "lighthouse"
+            : def.zone === "sandbar"
+              ? "sandbar"
+              : "bayfront",
     say: playerLine.slice(0, 200),
     remote,
     day: save.day,

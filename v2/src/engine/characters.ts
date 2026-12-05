@@ -336,19 +336,26 @@ interface SmartSlot {
   inspectSki?: boolean;
 }
 
+const isOffshoreZone = (z?: string): boolean =>
+  z === "sandbar" || z === "yacht" || z === "stiltsville" || z === "lighthouse";
+
 const MARINA_SLOTS: SmartSlot[] = [
   { id: "bar-1", x: -10.3, z: -4.1, yaw: -1.55, act: "bar", icon: "🍸", shelter: true },
   { id: "bar-2", x: -10.3, z: -2.5, yaw: -1.55, act: "bar", icon: "🍸", shelter: true },
   { id: "bar-3", x: -10.3, z: -0.9, yaw: -1.55, act: "bar", icon: "🍸", shelter: true },
   { id: "bar-lounge", x: -9.0, z: 2.2, yaw: 0.85, act: "bar", icon: "🍸", shelter: true },
+  { id: "vip-1", x: -10.2, z: 4.1, yaw: -1.2, act: "bar", icon: "🥂", shelter: true },
+  { id: "vip-2", x: -11.5, z: 5.1, yaw: 2.4, act: "bar", icon: "🥂", shelter: true },
   { id: "bay7-1", x: -4.2, z: -7.5, yaw: 0.25, act: "wrench", icon: "🔧", shelter: true },
   { id: "bay7-2", x: 4.1, z: -7.4, yaw: -0.35, act: "wrench", icon: "🔧", shelter: true },
+  { id: "pit-factory", x: 6.4, z: -14.2, yaw: -0.55, act: "wrench", icon: "🏁", shelter: true },
   { id: "stage-1", x: 9.6, z: -5.4, yaw: 1.55, act: "stage", icon: "🎵", shelter: false },
   { id: "stage-2", x: 9.8, z: -3.2, yaw: 1.25, act: "stage", icon: "🎵", shelter: false },
   { id: "stage-3", x: 8.6, z: -1.4, yaw: 1.05, act: "stage", icon: "🎵", shelter: false },
+  { id: "stage-vip", x: 8.4, z: -7.8, yaw: -1.15, act: "stage", icon: "🎧", shelter: false },
   { id: "ski-check-1", x: -2.4, z: 9.6, yaw: 0.45, act: "lookout", icon: "🚤", shelter: false, inspectSki: true },
   { id: "ski-check-2", x: 2.6, z: 9.4, yaw: -0.45, act: "lookout", icon: "🚤", shelter: false, inspectSki: true },
-  { id: "lookout-1", x: 4.2, z: 3.4, yaw: 0.35, act: "lookout", icon: "🌊", shelter: false },
+  { id: "lookout-1", x: 4.8, z: 5.6, yaw: -2.1, act: "lookout", icon: "🌊", shelter: false },
   { id: "lookout-2", x: -4.5, z: 4.2, yaw: -0.35, act: "lookout", icon: "🌊", shelter: false }
 ];
 
@@ -360,14 +367,19 @@ const PAIR_BANTER: Record<string, [string, string, string]> = {
   "sienna:lux": ["Did you see who pulled up on the Vice ski?", "Half the pier noticed. Buy them a drink first.", "🍸"],
   "boyd:quinn": ["Patrol chopper's sweeping north of the Causeway.", "Keep the drops low near Stiltsville pilings.", "🚤"],
   "mateo:rory": ["That supercharger whine sounds lean on top.", "Tell our rookie to swing by Bay 7 before the heat.", "🔧"],
-  "dalia:camille": ["Sponsors are watching the yacht-row photo passes.", "Let them watch—I'm taking the whole purse.", "🔥"]
+  "dalia:camille": ["Your lower back looked tight coming off turn four.", "Keep your voice down—Marisa's standing ten feet away.", "🔥"],
+  "marisa:camille": ["Two tenths off sector two. Do I need to call the board?", "Watch my sunset qualifier and keep your stopwatch ready.", "🏁"],
+  "nour:vale": ["Off the record—who's actually leaving Velvet VIP with our wildcard?", "Depends who buys the next bottle of champagne.", "🥂"],
+  "yoyi:lux": ["You never credited my four-bar hook on that track, Lux.", "Keep it smooth, Yoyi—tonight's set puts us both on the map.", "🎧"],
+  "vale:dalia": ["Heard Marlo's moored aboard The Lantern off Star Island.", "Now that's going to start fireworks on this dock.", "💋"]
 };
 
 const GENERIC_DUO: [string, string, string][] = [
-  ["Water's looking fast past the Causeway tonight.", "Wait till the mega-yacht wakes roll in.", "💬"],
-  ["Who's buying the next round at the Vice Bar?", "Whoever takes first on the buoy circuit.", "🍸"],
-  ["Heard Boyd's running three midnight drops tonight.", "Keep your voice down—Marine Patrol's idling out there.", "⚡"],
-  ["Sandbar Party's gonna pop off after sunset.", "I'm grabbing a cold drink and heading out.", "🔥"]
+  ["The Lantern's anchored off Star Island—Jacuzzi's glowing already.", "Heard Marlo's running the aft deck tonight.", "🥂"],
+  ["Who's buying the next champagne round in Velvet VIP?", "Whoever takes first on the Biscayne buoy circuit.", "🍸"],
+  ["Teo's running a high-stakes dice table out at Stiltsville.", "Patrol boats can't reach those pilings—easy money.", "🎲"],
+  ["Sandbar Tiki Club's going off after sunset.", "I'm grabbing a cold drink and riding out there.", "🔥"],
+  ["Best skyline view in Miami is from Cape Florida Overlook.", "Just watch out for Ari if you roar in too loud.", "🌙"]
 ];
 
 export class CharacterSystem {
@@ -470,7 +482,7 @@ export class CharacterSystem {
     const hypeLines = ["Turn it up!!", "Biscayne's feeling that bass!", "South Beach energy!", "Let's gooo!!"];
     const skiLines = ["Hear that supercharger!", "Clean launch!", "Show-off—love it!", "Rip it past buoy one!"];
     for (const n of this.npcs) {
-      if (n.def?.zone === "sandbar" && originZ < 60) continue;
+      if (isOffshoreZone(n.def?.zone) && originZ < 60) continue;
       const dist = Math.hypot(n.x - originX, n.z - originZ);
       if (dist > 22) continue;
       reacted++;
@@ -834,7 +846,7 @@ export class CharacterSystem {
     if (this.pairChatCd <= 0 && !this.focusId) {
       this.pairChatCd = 11 + Math.random() * 6;
       const avail = this.npcs.filter(
-        n => n.def?.zone !== "sandbar" && n.id !== this.followId && !n.chatPartnerId && !n.targetPos && n.sayT <= 0
+        n => !isOffshoreZone(n.def?.zone) && n.id !== this.followId && !n.chatPartnerId && !n.targetPos && n.sayT <= 0
       );
       if (avail.length >= 2) {
         const a = avail[Math.floor(Math.random() * avail.length)];
@@ -971,7 +983,7 @@ export class CharacterSystem {
         } else {
           n.baseYaw = Math.atan2(cdx, cdz);
         }
-      } else if (def.zone !== "sandbar" && !close && this.focusId !== n.id) {
+      } else if (!isOffshoreZone(def.zone) && !close && this.focusId !== n.id) {
         // Weather Shelter Reaction: during Tropical Squall, sprint under Bar Roof or Bay 7 Canopies!
         const curSlot = n.slotId ? MARINA_SLOTS.find(s => s.id === n.slotId) : null;
         if (stormy && (!curSlot || !curSlot.shelter) && !n.targetPos) {
