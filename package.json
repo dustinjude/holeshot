@@ -5,8 +5,9 @@
   "description": "Jet ski closed-course racing from behind your ski. A static web app that installs to a phone's home screen.",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "node build.mjs",
     "build:v1": "node build.mjs",
+    "build:v2": "tsc && vite build",
     "start": "npm run build && node serve.mjs",
     "sim": "node tools/sim.mjs",
     "sim:pro": "node tools/sim.mjs --pro",

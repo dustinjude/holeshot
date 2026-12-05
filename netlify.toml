@@ -32,3 +32,7 @@
   for = "/sw.js"
   [headers.values]
     Cache-Control = "no-cache"
+
+# Read-only photograph serving from Netlify Blobs (zero background generation / zero credit spend).
+[functions."tour-art"]
+  included_files = ["netlify/lib/catalog/**", "netlify/lib/refs/**"]

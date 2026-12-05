@@ -739,6 +739,42 @@ function hubExtractRigData(root,walkClip){
   return {bones,allBones,idleQuats};
 }
 
+// Loads a Blender-authored architectural hero prop from models/hub/<name>/ (cached per session, shared GPU buffers)
+const HUB_PROP_CACHE={};
+function hubLoadProp(name){
+  if(!name||!(window.THREE&&THREE.GLTFLoader)) return Promise.reject();
+  if(HUB_PROP_CACHE[name]) return HUB_PROP_CACHE[name];
+  const p=g3Load('models/hub/'+name+'/').then(gl=>{
+    const root=gl.scene;
+    const maxAniso=G.r&&G.r.capabilities?Math.min(4,G.r.capabilities.getMaxAnisotropy()):1;
+    root.traverse(o=>{
+      if(o.isMesh){
+        o.castShadow=true;
+        o.receiveShadow=true;
+        const mats=Array.isArray(o.material)?o.material:[o.material];
+        for(const M of mats){
+          if(!M) continue;
+          for(const t of [M.map,M.emissiveMap]) if(t){t.encoding=T3.LinearEncoding; if(maxAniso>1) t.anisotropy=maxAniso;}
+          if(G.env){M.envMap=G.env; M.envMapIntensity=.68;}
+          M.needsUpdate=true;
+        }
+      }
+    });
+    return root;
+  }).catch(err=>{delete HUB_PROP_CACHE[name]; throw err;});
+  HUB_PROP_CACHE[name]=p;
+  return p;
+}
+function hubAttachProp(hostGroup,fallbackGroup,propName,onReady){
+  hubLoadProp(propName).then(src=>{
+    if(!HUB.on||!hostGroup||!hostGroup.parent) return;
+    const clone=src.clone(true);
+    hostGroup.add(clone);
+    if(fallbackGroup) fallbackGroup.visible=false;
+    if(typeof onReady==='function') onReady(clone);
+  }).catch(()=>{});
+}
+
 // Loads a rigged GLTF person from models/people/<name>/ (cached for the session)
 function hubLoadPerson(name){
   if(!name||!(window.THREE&&THREE.GLTFLoader)) return Promise.reject();
@@ -749,14 +785,14 @@ function hubLoadPerson(name){
     root.traverse(o=>{
       if(o.isMesh||o.isSkinnedMesh){
         o.frustumCulled=false;
-        o.castShadow=true;
+        o.castShadow=false;
         o.receiveShadow=true;
         const mats=Array.isArray(o.material)?o.material:[o.material];
         for(const M of mats){
           if(!M) continue;
           for(const t of [M.map,M.emissiveMap]) if(t){t.encoding=T3.LinearEncoding; if(maxAniso>1) t.anisotropy=maxAniso;}
-          if(G.env){M.envMap=G.env; M.envMapIntensity=.40;}
-          if(typeof M.roughness==='number') M.roughness=clamp(M.roughness,.48,.74);
+          if(G.env){M.envMap=G.env; M.envMapIntensity=.45;}
+          if(typeof M.roughness==='number') M.roughness=clamp(M.roughness,.46,.74);
           if(typeof M.metalness==='number'&&M.metalness>.24) M.metalness=.24;
           if(o.isSkinnedMesh) M.skinning=true;
           M.needsUpdate=true;
@@ -1218,12 +1254,12 @@ function hubAddSpot(scene,spec){
 
 // Venue-specific 3D skyline, architecture, moored boats, moored jet skis, bay racer, buoys & seabirds
 function hubBuildVenueLandmarks(scene,pal,night,evening,morning,townCode,accentHex){
-  const shoreY=-1.05;
+  const shoreY=-1.68;
   const litM=hubTrack(new T3.MeshBasicMaterial({color:night||evening?0xffd788:0xbcd6e8}));
   const cyanLitM=hubTrack(new T3.MeshBasicMaterial({color:night||evening?0x66e8ff:0x9ad4e4}));
 
   const sandM=hubTrack(new T3.MeshLambertMaterial({color:night?0x1b222c:hubColor(pal.sand)}));
-  const shore=new T3.Mesh(hubTrack(new T3.BoxGeometry(190,2.4,34)),sandM);
+  const shore=new T3.Mesh(hubTrack(new T3.BoxGeometry(190,1.4,34)),sandM);
   shore.position.set(0,shoreY,-39); scene.add(shore);
 
   if(townCode==='mia'){
@@ -1348,9 +1384,18 @@ function hubBuildVenueLandmarks(scene,pal,night,evening,morning,townCode,accentH
   for(let i=0;i<9;i++){
     const px=-32+i*8.0+(hubHash('tx'+i)-.5)*2.2, pz=-25.0-hubHash('tz'+i)*7.5;
     if(usePalms){
-      const palm=hubBuildPalm(trunkM,leafM,i+1,.88+hubHash('ps'+i)*.32);
-      palm.position.set(px,-.2,pz);
-      scene.add(palm);
+      const sc=.90+hubHash('ps'+i)*.34;
+      const host=new T3.Group();
+      host.position.set(px,-.2,pz);
+      host.rotation.y=hubHash('pr'+i)*TAU;
+      const palmFb=hubBuildPalm(trunkM,leafM,i+1,sc);
+      host.add(palmFb);
+      scene.add(host);
+      hubAttachProp(host,palmFb,'coastal-palm',clone=>{
+        clone.scale.setScalar(sc);
+        clone.traverse(m=>{if(m.isMesh) m.castShadow=false;});
+        HUB.palms.push({crown:clone,phase:(i+1)*1.7});
+      });
     }else if(townCode==='hav'){
       const sg=new T3.Group(); sg.position.set(px,-.2,pz);
       const col=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.22,.28,3.6,7)),leafM); col.position.y=1.8; sg.add(col);
@@ -1494,7 +1539,8 @@ void main(){
   const sun=new T3.DirectionalLight(night?0x9ac0f8:evening?0xffa460:morning?0xffd8b2:0xfff6e2,night?.66:evening?1.12:1.05);
   sun.position.copy(sunDir).multiplyScalar(42);
   sun.castShadow=true;
-  sun.shadow.mapSize.set(1024,1024);
+  const smSize=W<H?512:1024;
+  sun.shadow.mapSize.set(smSize,smSize);
   sun.shadow.camera.left=-22; sun.shadow.camera.right=22;
   sun.shadow.camera.top=22; sun.shadow.camera.bottom=-22;
   sun.shadow.camera.near=5; sun.shadow.camera.far=95;
@@ -1698,18 +1744,21 @@ void main(){
     HUB.embers=ePts; HUB.emberPos=eAttr;
   }
 
-  // Paddock entrance gantry arch + animated fluttering race feather flags
-  const gantry=new T3.Group(); gantry.position.set(0,0,-9.3);
+  // Paddock entrance gantry arch (Blender aluminum box-truss + Nine Waters World Tour backlit sign) + animated feather flags
+  const gantryHost=new T3.Group(); gantryHost.position.set(0,0,-9.3);
+  const gantryFb=new T3.Group();
   const gPoleM=hubStd({color:'#c5cfd6',roughness:.30,metalness:.75,envMapIntensity:.65});
   for(const gx of [-4.6,4.6]){
-    const leg=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.11,.13,4.2,8)),gPoleM); leg.position.set(gx,2.1,0); gantry.add(leg);
+    const leg=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.11,.13,4.2,8)),gPoleM); leg.position.set(gx,2.1,0); gantryFb.add(leg);
   }
   const board=new T3.Mesh(
     hubTrack(new T3.BoxGeometry(9.6,1.15,.22)),
     hubStd({map:hubBannerTex(HUB_TOWN_TITLE[townCode]||'PRO TOUR PADDOCK',accentHex,HUB.opts&&HUB.opts.placeName),roughness:.44,metalness:.08})
   );
-  board.position.set(0,3.85,0); gantry.add(board);
-  scene.add(hubCast(gantry));
+  board.position.set(0,3.85,0); gantryFb.add(board);
+  gantryHost.add(hubCast(gantryFb));
+  scene.add(gantryHost);
+  hubAttachProp(gantryHost,gantryFb,'marina-arch');
 
   // 4 fluttering race feather flags across the waterfront
   const flagCoords=[[-6.6,-9.4,accentHex,0],[6.6,-9.4,'#35d6e8',1.6],[-13.4,-9.4,'#ffd048',3.1],[12.8,-9.4,accentHex,4.5]];
@@ -1717,11 +1766,15 @@ void main(){
     const fl=hubBuildFeatherFlag(fc,ph); fl.position.set(fx,0,fz); scene.add(fl);
   });
 
-  // Two paddock canopy tents flanking the gantry
+  // Two paddock canopy bays flanking the gantry: West bay upgraded to sculpted Blender Bay 7 Factory Pit + Wrench Station!
   const tentColors=[hubColor(accentHex,'#ff8a3d'),new T3.Color('#1f6fd1')];
   const poleMat=hubStd({color:'#c8d2d8',roughness:.30,metalness:.72});
+  const redM=hubStd({color:'#c9362b',roughness:.34,metalness:.48,envMapIntensity:.55});
+  const darkM=hubStd({color:'#1d232a',roughness:.68,metalness:.14});
+  let westPitFb=null;
   [-4.1,3.9].forEach((tx,i)=>{
-    const tz=-7.0, tg=new T3.Group(); tg.position.set(tx,0,tz);
+    const tz=-7.0, host=new T3.Group(); host.position.set(tx,0,tz);
+    const tg=new T3.Group();
     const roofM=hubStd({color:tentColors[i],roughness:.76,metalness:.04});
     const roof=new T3.Mesh(hubTrack(new T3.ConeGeometry(2.7,.95,4)),roofM);
     roof.rotation.y=Math.PI/4; roof.position.y=3.15; tg.add(roof);
@@ -1731,17 +1784,22 @@ void main(){
       const leg=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.045,.045,2.6,6)),poleMat);
       leg.position.set(lx,1.3,lz); tg.add(leg);
     }
-    scene.add(hubCast(tg));
+    host.add(hubCast(tg));
+    scene.add(host);
+    if(i===0){
+      westPitFb=tg;
+      hubAttachProp(host,tg,'pit-bay');
+    }
   });
 
-  // ZONE A/B PROP: Interactive rolling red tool chest (Wrench Bench)
-  const redM=hubStd({color:'#c9362b',roughness:.34,metalness:.48,envMapIntensity:.55});
-  const darkM=hubStd({color:'#1d232a',roughness:.68,metalness:.14});
-  const chest=new T3.Mesh(hubTrack(new T3.BoxGeometry(1.1,.95,.55)),redM); chest.position.set(-4.6,.48,-7.8); chest.castShadow=true; chest.receiveShadow=true; scene.add(chest);
+  // ZONE A/B PROP: Interactive Wrench Bench hotspot (fallback tool chest hidden once Blender pit-bay loads)
+  const chest=new T3.Mesh(hubTrack(new T3.BoxGeometry(1.1,.95,.55)),redM); chest.position.set(-4.6+4.1,.48,-7.8+7.0); chest.castShadow=true; chest.receiveShadow=true;
+  if(westPitFb) westPitFb.add(chest); else scene.add(chest);
   hubAddSpot(scene,{kind:'bench',id:'bench',name:'Wrench Bench · Tune & Repair',x:-4.6,z:-7.4,r0:.85,r1:1.02,rad:2.5,color:accentHex,zone:'pier'});
   for(let k=0;k<3;k++){
     const jug=new T3.Mesh(hubTrack(new T3.BoxGeometry(.26,.42,.26)),k===1?hubStd({color:'#e8b828',roughness:.44,metalness:.10}):redM);
-    jug.position.set(-3.4+k*.34,.21,-7.9); jug.castShadow=true; scene.add(jug);
+    jug.position.set(-3.4+4.1+k*.34,.21,-7.9+7.0); jug.castShadow=true;
+    if(westPitFb) westPitFb.add(jug); else scene.add(jug);
   }
   const tireGeo=hubTrack(new T3.TorusGeometry(.32,.12,8,14));
   for(let k=0;k<2;k++){const tr=new T3.Mesh(tireGeo,darkM); tr.rotation.x=Math.PI/2; tr.position.set(5.4,.12+k*.22,-6.8); tr.castShadow=true; scene.add(tr);}
@@ -1779,12 +1837,17 @@ void main(){
     hubAddSpot(scene,{kind:'travel',id:'travel',name:'Walk to Another Spot in Town',x:12.0,z:-14.8,r0:1.05,r1:1.25,rad:2.8,color:accentHex,zone:'apron'});
   }
 
-  // ZONE C: West Waterfront Bar / Doha Lounge Deck + Bistro Tables + Marina Torches
+  // ZONE C: West Waterfront Bar / Velvet Tide Lounge Pavilion (Blender hero asset!) + Bistro Tables + Marina Torches
   const isDry=townCode==='doh';
-  const bar=hubBuildWaterfrontBar(accentHex,night,evening);
-  bar.position.set(-12.4,0,-2.5);
-  scene.add(bar);
-  hubAddSpot(scene,{kind:'bar',id:'bar',name:isDry?'Waterfront Lounge · Work the Room':'Waterfront Bar · Work the Room',x:-10.0,z:-2.5,r0:.95,r1:1.12,rad:2.7,color:accentHex,zone:'bar'});
+  const barHost=new T3.Group(); barHost.position.set(-12.4,0,-2.5);
+  const barFb=hubBuildWaterfrontBar(accentHex,night,evening);
+  barHost.add(barFb);
+  if(night||evening){
+    const barLight=new T3.PointLight(0xffb45c,night?1.65:.95,18,1.5); barLight.position.set(1.8,2.6,0); barHost.add(barLight);
+  }
+  scene.add(barHost);
+  if(!isDry) hubAttachProp(barHost,barFb,'velvet-bar');
+  hubAddSpot(scene,{kind:'bar',id:'bar',name:isDry?'Waterfront Lounge · Work the Room':'Velvet Tide Bar · Work the Room',x:-10.0,z:-2.5,r0:.95,r1:1.12,rad:2.7,color:accentHex,zone:'bar'});
   const b1=hubBuildBistro(accentHex,night,evening,isDry); b1.position.set(-8.2,0,2.8); scene.add(b1);
   const b2=hubBuildBistro(accentHex,night,evening,isDry); b2.position.set(-10.6,0,3.6); scene.add(b2);
   const umbPole=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.045,.055,2.5,6)),gPoleM); umbPole.position.set(-12.6,1.25,4.6); umbPole.castShadow=true; scene.add(umbPole);
@@ -1920,7 +1983,7 @@ function hub3Set(on,opts){
   const heroRig=av&&/^(f1|m2|f2)$/.test(av)?'hero-'+av:HUB.opts.raceDay?'hero-race':(night||evening)?'hero-club':'hero-casual';
   hubAttachRig(HUB.pl,heroRig,false);
 
-  // Present NPCs distributed across all 4 zones — attach dedicated GLB rig when casting/gender matches
+  // Present NPCs distributed across all 4 zones — every NPC gets a distinct gender-matched photorealistic 2K PBR GLB rig!
   const HUB_RIGS={
     camille:{rig:'camille',g:'w'},nico:{rig:'nico',g:'m'},vale:{rig:'vale',g:'w'},
     dalia:{rig:'dalia',g:'w'},jali:{rig:'jali',g:'w'},lux:{rig:'lux',g:'w'},
@@ -1929,8 +1992,29 @@ function hub3Set(on,opts){
     marisa:{rig:'marisa',g:'w'},teo:{rig:'teo',g:'m'},ari:{rig:'ari',g:'m'},
     marlo:{rig:'marlo',g:'w'},boyd:{rig:'boyd',g:'m'},hap:{rig:'hap',g:'m'}
   };
+  const RIG_POOL_W=['vale','camille','sienna','dalia','jali','lux','nour','quinn','marisa','marlo'];
+  const RIG_POOL_M=['nico','mateo','rory','yoyi','teo','ari','boyd','hap'];
   const people=Array.isArray(HUB.opts.people)?HUB.opts.people.slice(0,10):[];
+  // Reserve exact personal rigs first so named cast present here always keep their signature 2K model
   const usedRig=new Set();
+  const exactMap=new Map();
+  for(const p of people){
+    const entry=HUB_RIGS[p.id];
+    const pGen=p.gender||(p.g==='she'?'w':p.g==='he'?'m':'');
+    if(entry&&(!pGen||pGen===entry.g)&&!usedRig.has(entry.rig)){
+      usedRig.add(entry.rig);
+      exactMap.set(p.id,entry.rig);
+    }
+  }
+  const pickFallbackRig=(id,pGen)=>{
+    const pool=pGen==='w'?RIG_POOL_W:pGen==='m'?RIG_POOL_M:RIG_POOL_W.concat(RIG_POOL_M);
+    const start=Math.floor(hubHash('rig'+id)*pool.length);
+    for(let k=0;k<pool.length;k++){
+      const cand=pool[(start+k)%pool.length];
+      if(!usedRig.has(cand)){usedRig.add(cand); return cand;}
+    }
+    return null;
+  };
   const beaconGeo=hubTrack(new T3.OctahedronGeometry(.13,0));
   HUB.npcs=[];
   people.forEach((p,i)=>{
@@ -1986,10 +2070,9 @@ function hub3Set(on,opts){
       sayTxt:'',sayT:0,sayCd:0,
       mixer:null,acts:null,rigWrap:null,rigRoot:null,rigData:null,rigHandProps:null,mode:'idle'
     };
-    const entry=HUB_RIGS[p.id];
     const pGen=p.gender||(p.g==='she'?'w':p.g==='he'?'m':'');
-    const rigName=entry&&!usedRig.has(entry.rig)&&(!pGen||pGen===entry.g)?entry.rig:null;
-    if(rigName){usedRig.add(rigName); hubAttachRig(npc,rigName,false);}
+    const rigName=exactMap.get(p.id)||pickFallbackRig(p.id,pGen);
+    if(rigName) hubAttachRig(npc,rigName,false);
     HUB.npcs.push(npc);
   });
 

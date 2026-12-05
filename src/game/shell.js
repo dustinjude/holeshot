@@ -1570,7 +1570,8 @@ let last=0;
 function frame(ts){
   if(window.CITYON){last=ts; requestAnimationFrame(frame); return;}          // nothing runs or draws while the city is on screen
   const dt=(ts-last)/1000, raw=Math.min(.1,dt||.016); last=ts;
-  if(typeof HUB!=='undefined'&&HUB.on){hub3Frame(raw); requestAnimationFrame(frame); return;}
+  if(typeof PIN!=='undefined'&&PIN.open){requestAnimationFrame(frame); return;}
+  if(typeof HUB!=='undefined'&&HUB.on){hub3Frame(raw); if(typeof pinTick==='function') pinTick(raw); requestAnimationFrame(frame); return;}
   // A device that cannot hold the frame rate loses the moving shimmer and some sharpness, a step at a time, if a step helps.
   // This is watched from the setup screen on, so the picture has usually settled before the first race.
   govern(raw,Math.min(5,dt||.016));
@@ -1586,6 +1587,7 @@ function frame(ts){
   if(gmode==='drag'&&mode!=='idle') dragOverlay();
   if(isArc()&&mode!=='idle') arcadeOverlay();
   if(gmode==='run'&&mode!=='idle') runOverlay();
+  if(typeof pinTick==='function') pinTick(raw);
   requestAnimationFrame(frame);
 }
 function key(e,d){

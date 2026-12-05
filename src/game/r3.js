@@ -9,18 +9,18 @@ const CAM_AIM=.2;
 // The least space between two 'rider right behind you' markers at the foot of the screen, in CSS pixels.
 const MARK_GAP=26;
 const PAL3={
-  havasu:{zen:'#2a74c6',hor:'#cfe2e8',deep:'#0d4868',shal:'#3aa3b0',sand:'#dcc797',wet:'#b9a06c',top:'#bfa76f',tree:'#7d8c4c',rock:'#a8835c',far:'#a98468',fog:.00024,cloud:.45,sun:[-.5,.5,-.7]},
-  pattaya:{zen:'#1a6ad0',hor:'#d5eef2',deep:'#083f78',shal:'#2fb0c6',sand:'#efe1b6',wet:'#cbb886',top:'#4a9150',tree:'#2f7d3f',rock:'#7d8a70',far:'#5f9280',fog:.00022,cloud:.75,sun:[.3,.6,-.74]},
-  bayou:{zen:'#7fb0c8',hor:'#e9dfc6',deep:'#1a2c22',shal:'#4e6448',sand:'#6d5b3b',wet:'#4b3f29',top:'#417d3d',tree:'#2a5a30',rock:'#5a5140',far:'#3e5a42',fog:.00042,cloud:.9,sun:[.6,.36,.71]},
-  daytona:{zen:'#3d83c4',hor:'#dbe8e6',deep:'#0a4658',shal:'#3aa39c',sand:'#e6d6b0',wet:'#c2b08a',top:'#6f9a5a',tree:'#3f7d45',rock:'#7d8a70',far:'#6f9488',fog:.00026,cloud:.6,sun:[.45,.5,-.74]},
-  stormhead:{zen:'#5f7f96',hor:'#cfd6d6',deep:'#0c3447',shal:'#2f7f86',sand:'#6a6f70',wet:'#4a4f52',top:'#5f7a4f',tree:'#4a6a44',rock:'#4d5257',far:'#5c6a70',fog:.00034,cloud:1,sun:[-.4,.42,-.81]},
-  redrock:{zen:'#2a6cc0',hor:'#f1dcc6',deep:'#0c5f6c',shal:'#45bcae',sand:'#cf7c54',wet:'#a35b3c',top:'#c9764c',tree:'#72834a',rock:'#b6633d',far:'#b96f4e',fog:.00024,cloud:.35,sun:[-.6,.42,.68]}};
-PAL3.arena={zen:'#2b2f63',hor:'#f3a66b',deep:'#123a52',shal:'#2f7f8f',sand:'#7a7f86',wet:'#5a5f66',top:'#6b8f4a',tree:'#3f6b3a',rock:'#6a6f76',far:'#4a3f5a',fog:.00032,cloud:.5,sun:[.7,.1,.7],sunCol:'#ffab66',sunI:.5,hemiI:.62};
-PAL3.glacier={zen:'#2f6fb8',hor:'#dfe8ee',deep:'#0b3a4c',shal:'#3e8e9c',sand:'#8b8f8c',wet:'#545b5a',top:'#3f5f3c',tree:'#24452e',rock:'#7f8584',far:'#6f8296',fog:.00022,cloud:.4,sun:[-.4,.55,-.73],snow:[1100,760]};
-PAL3.lagoon={zen:'#1d7fd6',hor:'#d8f2f4',deep:'#0a6f8a',shal:'#46d6cf',sand:'#f4ecd2',wet:'#d9c99a',top:'#5aa35a',tree:'#2f8a45',rock:'#9a9a8a',far:'#4f8f6a',fog:.0002,cloud:.55,sun:[.35,.62,-.7]};
+  havasu:{zen:'#1f68c4',hor:'#d4e8ef',deep:'#083f62',shal:'#22a9b8',sand:'#e2cc98',wet:'#be9f68',top:'#c4aa6e',tree:'#768c46',rock:'#b08256',far:'#ae8464',fog:.00022,cloud:.45,sun:[-.5,.5,-.7]},
+  pattaya:{zen:'#125ec9',hor:'#d8f2f6',deep:'#063872',shal:'#1eb8cf',sand:'#f3e4b8',wet:'#cfb984',top:'#43924c',tree:'#297d3b',rock:'#7a896e',far:'#589180',fog:.00020,cloud:.72,sun:[.3,.6,-.74]},
+  bayou:{zen:'#72a8c4',hor:'#ece0c6',deep:'#152920',shal:'#456348',sand:'#6d5b3b',wet:'#4b3f29',top:'#3c7c39',tree:'#26582c',rock:'#5a5140',far:'#3c5941',fog:.00038,cloud:.88,sun:[.6,.36,.71]},
+  daytona:{zen:'#2474c4',hor:'#dcecf0',deep:'#073e56',shal:'#24aca6',sand:'#ebdbb4',wet:'#c4b086',top:'#689854',tree:'#387b40',rock:'#7a896f',far:'#679388',fog:.00024,cloud:.58,sun:[.45,.5,-.74]},
+  stormhead:{zen:'#4f728c',hor:'#cbd5d8',deep:'#092d40',shal:'#267984',sand:'#6a7072',wet:'#484f53',top:'#5a784c',tree:'#44663f',rock:'#4b5258',far:'#576870',fog:.00032,cloud:.96,sun:[-.4,.42,-.81]},
+  redrock:{zen:'#1f62bc',hor:'#f5dec6',deep:'#085468',shal:'#2ec4b4',sand:'#d67a4e',wet:'#a65838',top:'#cf7448',tree:'#6e8446',rock:'#bc6038',far:'#bf6c4a',fog:.00022,cloud:.35,sun:[-.6,.42,.68]}};
+PAL3.arena={zen:'#23285e',hor:'#f7a464',deep:'#0c324c',shal:'#247c90',sand:'#7a7f86',wet:'#5a5f66',top:'#6b8f4a',tree:'#3f6b3a',rock:'#6a6f76',far:'#4a3f5a',fog:.00030,cloud:.5,sun:[.7,.14,.7],sunCol:'#ffb266',sunI:.62,hemiI:.68};
+PAL3.glacier={zen:'#2264b4',hor:'#e2ecf2',deep:'#083448',shal:'#2e92a4',sand:'#8b8f8c',wet:'#545b5a',top:'#3a5e39',tree:'#20442c',rock:'#7f8686',far:'#6a8198',fog:.00020,cloud:.4,sun:[-.4,.55,-.73],snow:[1100,760]};
+PAL3.lagoon={zen:'#1274d4',hor:'#daf5f8',deep:'#076484',shal:'#2de0d6',sand:'#f7efd6',wet:'#dccb98',top:'#52a354',tree:'#298a42',rock:'#9a9a8a',far:'#4a8f6a',fog:.00018,cloud:.52,sun:[.35,.62,-.7]};
 // Grand Cayman: clear Caribbean water, white sand, a flat green island and a high sun
-PAL3.cayman={zen:'#1874d2',hor:'#d6f0f4',deep:'#0a5d86',shal:'#38c9cf',sand:'#f6efd8',wet:'#dccb9c',top:'#5d9e4f',tree:'#2f8a45',rock:'#a29d8a',far:'#5f9a72',fog:.00018,cloud:.5,sun:[.25,.7,-.66]};
-PAL3.river={zen:'#4c8cc8',hor:'#dde4e6',deep:'#1c4a56',shal:'#3f7f83',sand:'#b8b4aa',wet:'#8c8a84',top:'#5c8f48',tree:'#3d7440',rock:'#8a8780',far:'#8f9aa3',fog:.0003,cloud:.6,sun:[.5,.5,.7]};
+PAL3.cayman={zen:'#106bd2',hor:'#d8f3f8',deep:'#075482',shal:'#28d4da',sand:'#f8f1dc',wet:'#dfcd9a',top:'#569e4a',tree:'#288a42',rock:'#a29d8a',far:'#589a72',fog:.00016,cloud:.48,sun:[.25,.7,-.66]};
+PAL3.river={zen:'#3b80c4',hor:'#e0e8ec',deep:'#164454',shal:'#32838a',sand:'#bcb8ae',wet:'#8c8a84',top:'#568e44',tree:'#38723c',rock:'#8a8780',far:'#8b9aa4',fog:.00028,cloud:.58,sun:[.5,.5,.7]};
 const CARS=['#e8e8e4','#30363a','#a8322c','#2b5d9c','#c8c2b0','#5a6066'];
 const WAVE_GLSL=`
 uniform vec3 uWk[4]; uniform vec2 uWa[4]; uniform vec4 uZ[3]; uniform float uT;
@@ -158,65 +158,78 @@ function g3Init(){
   if(!T3) return false;
   let r=null;
   try{r=new T3.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'});}catch(e){return false;}
+  r.toneMapping=T3.ACESFilmicToneMapping; r.toneMappingExposure=1.08;
   G.r=r; G.scene=new T3.Scene(); G.cam=new T3.PerspectiveCamera(70,1,2,17000);
   G.fog=new T3.FogExp2(0xffffff,.00024); G.scene.fog=G.fog;
-  G.hemi=new T3.HemisphereLight(0xffffff,0x7fa0aa,.66); G.sunL=new T3.DirectionalLight(0xfff2d8,.6); G.scene.add(G.hemi,G.sunL);
+  G.hemi=new T3.HemisphereLight(0xf6fbff,0x5aa6b4,.72); G.sunL=new T3.DirectionalLight(0xfff4de,.88); G.rimL=new T3.DirectionalLight(0xa8e4ff,.36); G.scene.add(G.hemi,G.sunL,G.rimL);
   G.mat=new T3.MeshLambertMaterial({vertexColors:true,side:T3.DoubleSide});
-  G.matSki=new T3.MeshPhongMaterial({vertexColors:true,side:T3.DoubleSide,shininess:70,specular:0x4a4a4a});   // gelcoat
+  G.matSki=new T3.MeshPhongMaterial({vertexColors:true,side:T3.DoubleSide,shininess:140,specular:0x9ab4c4});   // glossy clear-coat gelcoat
   G.matI=new T3.MeshLambertMaterial({vertexColors:true,side:T3.DoubleSide});          // for instanced props tinted one by one
-  G.matF=new T3.MeshLambertMaterial({emissive:0x4a4a4a});                                                // floats
-  G.matR=new T3.MeshLambertMaterial({vertexColors:true,emissive:0x4a0f0a}); G.matY=new T3.MeshLambertMaterial({vertexColors:true,emissive:0x4a3a05});
+  G.matF=new T3.MeshLambertMaterial({emissive:0x545454});                                                // floats
+  G.matR=new T3.MeshPhongMaterial({vertexColors:true,emissive:0x66150c,shininess:95,specular:0x888888}); G.matY=new T3.MeshPhongMaterial({vertexColors:true,emissive:0x624c08,shininess:95,specular:0x888888});
   G.matBack=new T3.MeshBasicMaterial({vertexColors:true,fog:false,side:T3.DoubleSide});
   const V3=()=>new T3.Vector3(), V2=()=>new T3.Vector2();
   const u=G.u={uT:{value:0},uWk:{value:[V3(),V3(),V3(),V3()]},uWa:{value:[V2(),V2(),V2(),V2()]},uZ:{value:[new T3.Vector4(0,0,1,0),new T3.Vector4(0,0,1,0),new T3.Vector4(0,0,1,0)]},uAmp:{value:1},uChop:{value:.2},uCloud:{value:.5},
-    uDeep:{value:C3('#0d4868')},uShal:{value:C3('#3aa3b0')},uZen:{value:C3('#2a74c6')},uHor:{value:C3('#cfe2e8')},uSun:{value:V3()},uSunCol:{value:C3('#fff2d8')},
-    uFogD:{value:.00024},uDet:{value:g3Detail()},uShore:{value:V2()},uPx:{value:600}};
-  // water
+    uDeep:{value:C3('#083f62')},uShal:{value:C3('#22a9b8')},uZen:{value:C3('#1f68c4')},uHor:{value:C3('#d4e8ef')},uSun:{value:V3()},uSunCol:{value:C3('#fff4de')},
+    uFogD:{value:.00022},uDet:{value:g3Detail()},uShore:{value:V2()},uPx:{value:600}};
+  // water: subsurface turquoise wave crests, tri-layer sparkling ripples, Fresnel sky mirror, frothy whitecaps & ACES filmic rolloff
   G.water=new T3.Mesh(g3WaterGeo(),new T3.ShaderMaterial({uniforms:u,side:T3.DoubleSide,
     vertexShader:WAVE_GLSL+`varying vec3 vW; varying float vH;
 void main(){vec4 w=modelMatrix*vec4(position,1.); vH=waveY(w.xz); w.y=vH*waveF(w.xz); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w;}`,
     fragmentShader:WAVE_GLSL+FOG_GLSL+`uniform vec3 uDeep,uShal,uZen,uSun,uSunCol; uniform sampler2D uDet; uniform vec2 uShore; uniform float uChop,uAmp;
 varying vec3 vW; varying float vH;
+vec3 filmic(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
 void main(){
-  vec3 V=cameraPosition-vW; float d=length(V); V/=d;
+  vec3 V=cameraPosition-vW; float d=length(V); V/=max(d,.001);
   float fd=waveF(vW.xz);
   vec2 g=waveG(vW.xz)*fd;
-  vec3 t1=texture2D(uDet,vW.xz*.0125+vec2(uT*.045,uT*.03)).rgb;
-  vec3 t2=texture2D(uDet,vW.zx*.0041+vec2(-uT*.02,uT*.013)).rgb;
-  g+=((t1.rg-.5)*.5+(t2.rg-.5)*.75)*(.45+uChop);
+  vec3 t1=texture2D(uDet,vW.xz*.0135+vec2(uT*.048,uT*.032)).rgb;
+  vec3 t2=texture2D(uDet,vW.zx*.0044+vec2(-uT*.022,uT*.015)).rgb;
+  vec3 t3=texture2D(uDet,vW.xz*.0310+vec2(uT*.075,-uT*.045)).rgb;
+  float nearM=1.-smoothstep(220.,1150.,d);
+  g+=((t1.rg-.5)*.54+(t2.rg-.5)*.78+(t3.rg-.5)*.34*nearM)*(.46+uChop);
   vec3 n=normalize(vec3(-g.x,1.,-g.y));
   float nv=max(dot(n,V),0.);
-  float fres=.025+.975*pow(1.-nv,5.);
+  float fres=.03+.97*pow(1.-nv,4.6);
   vec3 R=reflect(-V,n); R.y=abs(R.y);
-  vec3 sky=mix(uHor,uZen,pow(R.y,.5));
+  vec3 sky=mix(uHor,uZen,pow(R.y,.52));
   float sh=uShore.y*smoothstep(560.,40.,vW.x-uShore.x);
-  vec3 body=mix(uDeep,uShal,clamp(.14+.55*nv*nv+.6*sh+.03*vH*fd,0.,1.));
-  vec3 col=mix(body,sky,fres*.86);
+  float crest=clamp(vH/max(uAmp,1.),-1.,1.);
+  vec3 body=mix(uDeep,uShal,clamp(.12+.52*nv*nv+.58*sh+.16*max(0.,crest)*fd,0.,1.));
+  // Subsurface turquoise scattering when sunlight catches the back of a rising wave crest
+  float sss=pow(max(dot(V,-uSun),0.),3.)*.35+max(0.,crest)*.55;
+  body+=mix(uShal,vec3(.22,.94,.92),.45)*clamp(sss*fd*(.26+.35*uChop),0.,.42);
+  vec3 col=mix(body,sky,fres*.88);
   float sd=max(dot(R,uSun),0.);
-  col+=uSunCol*(pow(sd,420.)*1.+pow(sd,24.)*.08);
-  float foam=smoothstep(.45,.95,vH/uAmp)*smoothstep(.5,.66,t1.b*.6+t2.b*.4)*uChop*fd;
-  col=mix(col,vec3(.94,.97,.98),clamp(foam,0.,.75));
-  gl_FragColor=vec4(fogged(col,d),1.);
+  col+=uSunCol*(pow(sd,560.)*1.95+pow(sd,64.)*.26+pow(sd,14.)*.08);
+  float lace=t1.b*.52+t2.b*.30+t3.b*.18;
+  float foam=(smoothstep(.38,.92,crest)*smoothstep(.46,.66,lace)*(.35+uChop*1.15)+smoothstep(.64,.82,lace)*uChop*.32)*fd;
+  col=mix(col,vec3(.95,.985,1.),clamp(foam,0.,.84));
+  gl_FragColor=vec4(filmic(fogged(col,d)*1.08),1.);
 }`}));
   G.water.frustumCulled=false; G.water.renderOrder=-5; G.scene.add(G.water);
-  // sky
+  // sky: sun-warmed coastal haze + sunlit silver-gold cloud rims
   G.sky=new T3.Mesh(new T3.SphereGeometry(5000,24,12),new T3.ShaderMaterial({uniforms:u,side:T3.BackSide,depthWrite:false,depthTest:false,
     vertexShader:`varying vec3 vD; void main(){vD=position; gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}`,
     fragmentShader:`uniform vec3 uZen,uHor,uSun,uSunCol; uniform float uT,uCloud; varying vec3 vD;
 float hsh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hsh(i),hsh(i+vec2(1.,0.)),f.x),mix(hsh(i+vec2(0.,1.)),hsh(i+vec2(1.,1.)),f.x),f.y);}
+vec3 filmic(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
 void main(){
   vec3 d=normalize(vD); float y=max(d.y,0.);
-  vec3 col=mix(uHor,uZen,pow(y,.5));
+  vec3 col=mix(uHor,uZen,pow(y,.48));
   float s=max(dot(d,uSun),0.);
-  col+=uSunCol*(pow(s,3000.)*2.+pow(s,220.)*.3+pow(s,14.)*.1);
+  col+=uSunCol*(pow(s,6.)*.18*exp(-y*3.2));
+  col+=uSunCol*(pow(s,2600.)*2.4+pow(s,180.)*.36+pow(s,14.)*.11);
   vec2 p=d.xz/(d.y+.16)*1.5+vec2(uT*.005,0.);
   float c=vn(p)*.55+vn(p*2.1+3.)*.28+vn(p*4.3+7.)*.17, th=.74-.24*uCloud;
-  col=mix(col,vec3(1.,.99,.97),smoothstep(th,th+.16,c)*smoothstep(.01,.17,d.y)*.82);
-  gl_FragColor=vec4(col,1.);
+  float cm=smoothstep(th,th+.16,c)*smoothstep(.01,.17,d.y);
+  vec3 cCol=mix(mix(uHor,vec3(.96,.98,1.),.72),mix(vec3(1.,.99,.97),uSunCol,.32),clamp(.45+.55*pow(s,3.),0.,1.));
+  col=mix(col,cCol,cm*.84);
+  gl_FragColor=vec4(filmic(col*1.06),1.);
 }`}));
   G.sky.frustumCulled=false; G.sky.renderOrder=-10; G.scene.add(G.sky);
-  // wakes: foam ribbons laid along each ski's track, riding the same waves
+  // wakes: frothy aerated foam ribbons laid along each ski's track, riding the same waves
   G.WMAX=10*40*12;
   {const g=new T3.BufferGeometry();
    G.wp=new Float32Array(G.WMAX*3); G.wa=new Float32Array(G.WMAX*2);
@@ -228,17 +241,20 @@ void main(){
      vertexShader:WAVE_GLSL+`attribute vec2 aA; varying vec2 vA; varying vec3 vW;
 void main(){vec4 w=vec4(position,1.); w.y=waveY(w.xz)*waveF(w.xz)+.45; vA=aA; vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w;}`,
      fragmentShader:FOG_GLSL+`uniform sampler2D uDet; varying vec2 vA; varying vec3 vW;
-void main(){float n=texture2D(uDet,vW.xz*.023).b*.6+texture2D(uDet,vW.zx*.071).b*.4; float e=smoothstep(1.,.35,abs(vA.y));
-  float a=vA.x*e*(.16+.84*smoothstep(.4,.62,n+.12*vA.x)); gl_FragColor=vec4(fogged(vec3(.95,.985,1.),distance(cameraPosition,vW)),a*.7);}`}));
+void main(){float n=texture2D(uDet,vW.xz*.025).b*.58+texture2D(uDet,vW.zx*.074).b*.42; float e=smoothstep(1.,.28,abs(vA.y));
+  float rail=smoothstep(.45,.88,abs(vA.y))*.35;
+  float a=vA.x*e*(.22+.78*smoothstep(.36,.60,n+.14*vA.x+rail));
+  vec3 c=mix(vec3(.82,.97,1.),vec3(.98,.995,1.),clamp(vA.x*.75+n*.35,0.,1.));
+  gl_FragColor=vec4(fogged(c,distance(cameraPosition,vW)),a*.82);}`}));
    G.wake.frustumCulled=false; G.wake.renderOrder=-4; G.scene.add(G.wake);}
-  // the way ahead: chevrons lying on the water along the racing line (g3Guide), part of the rider aids
+  // the way ahead: luminous glowing chevrons lying on the water along the racing line (g3Guide), part of the rider aids
   {const g=new T3.BufferGeometry(); G.GN=16;
    G.gp=new Float32Array(G.GN*12*3); G.gc=new Float32Array(G.GN*12*4);
    g.setAttribute('position',new T3.BufferAttribute(G.gp,3).setUsage(T3.DynamicDrawUsage));
    g.setAttribute('aC',new T3.BufferAttribute(G.gc,4).setUsage(T3.DynamicDrawUsage));
    G.guide=new T3.Mesh(g,new T3.ShaderMaterial({uniforms:u,side:T3.DoubleSide,blending:T3.CustomBlending,depthTest:false,depthWrite:false,
      vertexShader:WAVE_GLSL+`attribute vec4 aC; varying vec4 vC;
-void main(){vec4 w=vec4(position,1.); w.y=waveY(w.xz)*waveF(w.xz)+.4; vC=aC; gl_Position=projectionMatrix*viewMatrix*w;}`,
+void main(){vec4 w=vec4(position,1.); w.y=waveY(w.xz)*waveF(w.xz)+.45; vC=aC; gl_Position=projectionMatrix*viewMatrix*w;}`,
      fragmentShader:`varying vec4 vC; void main(){gl_FragColor=vC;}`}));
    G.guide.frustumCulled=false; G.guide.renderOrder=-4; G.scene.add(G.guide);}
   // spray
@@ -543,7 +559,8 @@ function g3Site(){
   u.uSun.value.set(P.sun[0],P.sun[1],P.sun[2]).normalize(); u.uFogD.value=P.fog; u.uCloud.value=P.cloud; u.uChop.value=.15+site.chop;
   u.uShore.value.set(site.shore?site.shore.x+250:0,site.shore?1:0);
   G.fog.color.set(P.hor); G.fog.density=P.fog; G.r.setClearColor(G.fog.color,1);
-  G.sunL.position.copy(u.uSun.value); u.uSunCol.value.set(P.sunCol||'#fff2d8'); G.sunL.color.set(P.sunCol||'#fff2d8'); G.sunL.intensity=P.sunI||.6; G.hemi.intensity=P.hemiI||.66; G.hemi.groundColor.set(P.shal).lerp(C3('#ffffff'),.35);
+  G.sunL.position.copy(u.uSun.value); u.uSunCol.value.set(P.sunCol||'#fff4de'); G.sunL.color.set(P.sunCol||'#fff4de'); G.sunL.intensity=(P.sunI||.6)*1.42; G.hemi.intensity=(P.hemiI||.66)*1.08; G.hemi.groundColor.set(P.shal).lerp(C3('#ffffff'),.32);
+  if(G.rimL){G.rimL.position.set(-u.uSun.value.x,.48,-u.uSun.value.z).normalize(); G.rimL.color.set('#a8e4ff'); G.rimL.intensity=.36;}
   const wv=wd.env.waves; let amp=0;
   for(let i=0;i<4;i++){const w=wv[i]; if(w){u.uWk.value[i].set(w[0],w[1],w[2]); u.uWa.value[i].set(w[3],w[4]); amp+=w[3];}else{u.uWk.value[i].set(0,0,0); u.uWa.value[i].set(0,0);}}
   u.uAmp.value=Math.max(1,amp);
@@ -884,10 +901,11 @@ function g3Guide(){
   if(!G.guide.visible) return;
   const go=guideOffs();
   for(let k=0;k<G.GN;k++){
-    const j=(pl.idx+5+k*3)%N, p0=PATH[j], a=.5*Math.min(1,k/2)*Math.min(1,(G.GN-k)/5), col=p0.c>0?[1,.78,.16]:p0.c<0?[.95,.25,.2]:[1,1,1], w=Math.min(30,p0.w*.2);
-    const p=guidePt(go,j), T=[p.x+p.tx*16,p.y+p.ty*16], T2=[p.x+p.tx*4,p.y+p.ty*4];
+    const j=(pl.idx+5+k*3)%N, p0=PATH[j], pulse=.78+.22*Math.sin(clock*6.5-k*.65);
+    const a=.72*pulse*Math.min(1,k/1.8)*Math.min(1,(G.GN-k)/4.5), col=p0.c>0?[1,.82,.18]:p0.c<0?[1,.28,.22]:[.58,.96,1], w=Math.min(34,p0.w*.22);
+    const p=guidePt(go,j), T=[p.x+p.tx*18,p.y+p.ty*18], T2=[p.x+p.tx*4,p.y+p.ty*4];
     for(const sd of [-1,1]){
-      const L=[p.x-p.ty*sd*w-p.tx*12,p.y+p.tx*sd*w-p.ty*12], L1=[L[0]+p.tx*12,L[1]+p.ty*12];
+      const L=[p.x-p.ty*sd*w-p.tx*13,p.y+p.tx*sd*w-p.ty*13], L1=[L[0]+p.tx*13,L[1]+p.ty*13];
       for(const q of [T,L1,L,T,L,T2]){P[n*3]=q[0]; P[n*3+1]=0; P[n*3+2]=q[1]; C[n*4]=col[0]; C[n*4+1]=col[1]; C[n*4+2]=col[2]; C[n*4+3]=a; n++;}
     }
   }
@@ -1471,12 +1489,13 @@ function g3Models(){
   if(G.mdl) return; G.mdl={};
   const L=window.THREE&&THREE.GLTFLoader; if(!L) return;
   g3Bases();
-  // a soft sky above and dark water below for the paint and chrome to reflect
+  // a crisp sunlit coastal sky, bright horizon glint, and turquoise-to-deep marine bounce for wet clear-coat gelcoat & chrome
   let env=null;
   try{
     const c=mk(256,128), x=c.getContext('2d'), g=x.createLinearGradient(0,0,0,128);
-    g.addColorStop(0,'#3d7fc4'); g.addColorStop(.42,'#cfe2e8'); g.addColorStop(.5,'#f4f6ee'); g.addColorStop(.56,'#3aa3b0'); g.addColorStop(1,'#0d3848');
+    g.addColorStop(0,'#1f66c4'); g.addColorStop(.38,'#cfe8f4'); g.addColorStop(.48,'#fffdf2'); g.addColorStop(.52,'#c4f0f4'); g.addColorStop(.60,'#1caab8'); g.addColorStop(1,'#062d42');
     x.fillStyle=g; x.fillRect(0,0,256,128);
+    x.fillStyle='rgba(255,252,235,0.92)'; x.beginPath(); x.ellipse(128,44,24,10,0,0,Math.PI*2); x.fill();
     const t=new T3.CanvasTexture(c); t.mapping=T3.EquirectangularReflectionMapping;
     const pm=new T3.PMREMGenerator(G.r); env=pm.fromEquirectangular(t).texture; pm.dispose(); t.dispose();
   }catch(e){env=null;}
@@ -1653,7 +1672,7 @@ function skinDo(m,P){
 function g3PutBase(s,B,tex,key){
   if(s.skinMesh&&s.skinMesh.parent) s.skinMesh.parent.remove(s.skinMesh);
   const b=s.hullBox, len=b.max.x-b.min.x, cx=(b.max.x+b.min.x)/2, y0=b.min.y+.4;
-  const mat=new T3.MeshStandardMaterial({map:tex,roughness:.42,metalness:0,envMap:G.env||null,envMapIntensity:.6,side:T3.DoubleSide}); mat.userData.own=true; mat.userData.cached=true;
+  const mat=new T3.MeshStandardMaterial({map:tex,roughness:.24,metalness:.08,envMap:G.env||null,envMapIntensity:1.0,side:T3.DoubleSide}); mat.userData.own=true; mat.userData.cached=true;
   //<R6 miami: the model's own relief, and under a stamp its own gloss>
   if(B.own&&B.own.normalMap) mat.normalMap=B.own.normalMap;
   if(B.own&&B.own.roughnessMap&&s.stamp){mat.roughnessMap=B.own.roughnessMap; mat.roughness=1;}
@@ -2051,7 +2070,7 @@ function g3Preview(on,me,at){
   if(G.tt){
     // undo: the course's own light (the same lines g3Site sets it with), and the picture centred again
     const P=G.P;
-    if(P){G.sunL.position.copy(G.u.uSun.value); G.sunL.color.set(P.sunCol||'#fff2d8'); G.sunL.intensity=P.sunI||.6; G.hemi.intensity=P.hemiI||.66; G.hemi.color.set(0xffffff); G.hemi.groundColor.set(P.shal).lerp(C3('#ffffff'),.35);}
+    if(P){G.sunL.position.copy(G.u.uSun.value); G.sunL.color.set(P.sunCol||'#fff4de'); G.sunL.intensity=(P.sunI||.6)*1.42; G.hemi.intensity=(P.hemiI||.66)*1.08; G.hemi.color.set(0xf6fbff); G.hemi.groundColor.set(P.shal).lerp(C3('#ffffff'),.32); if(G.rimL){G.rimL.position.set(-G.u.uSun.value.x,.48,-G.u.uSun.value.z).normalize(); G.rimL.color.set('#a8e4ff'); G.rimL.intensity=.36;}}
     if(G.night&&typeof g3Night==='function') g3Night(true);
     G.cam.clearViewOffset(); G.cam.updateProjectionMatrix();
     G.tt=null;
@@ -2061,7 +2080,8 @@ function g3Preview(on,me,at){
   G.tt={x:a.x!=null?+a.x:land?.8:.5,y:a.y!=null?+a.y:land?.56:.25,size:a.size>0?+a.size:land?.3:.6,w:0,h:0,t0};
   // even light from above and a soft key from over the camera's shoulder (render3 keeps it there), white, so the colours
   // on the form are the colours on the ski
-  G.hemi.color.set(0xffffff); G.hemi.groundColor.set(0xb8c4c8); G.hemi.intensity=.82; G.sunL.color.set(0xffffff); G.sunL.intensity=.5;
+  G.hemi.color.set(0xffffff); G.hemi.groundColor.set(0xb8c4c8); G.hemi.intensity=.86; G.sunL.color.set(0xffffff); G.sunL.intensity=.68;
+  if(G.rimL){G.rimL.color.set('#d4eeff'); G.rimL.intensity=.28;}
   return true;
 }
 // where the turntable's camera stands this frame: [x, y, z, the height it looks at]

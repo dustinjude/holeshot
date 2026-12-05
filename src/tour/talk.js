@@ -128,17 +128,19 @@ function sayRunPlan(pl,opts){
   return false;
 }
 
-// Apply structured gameplay outcome from /api/tour-talk (`action` + `actionNote`) and return {badges, plan, cta}.
+// Apply structured gameplay outcome from /api/tour-talk (`action` + `actionTitle`/`actionNote`) and return {badges, plan, cta}.
 function sayApplyAction(k,o,opts){
   const res={badges:[],plan:null,cta:null,didFollow:false};
   if(!S||!P[k]||!o)return res;
-  const rawAct=String(o.action||"none").toLowerCase().trim();
+  const rawIn=String(o.action||"none").toLowerCase().trim();
+  const ACT_MAP={grudge_race:"race",side_bet:"race",walk_with_me:"walk",tune_boost:"tune",free_repair:"tune",midnight_run:"hangout",stunt_challenge:"race",sponsor_deal:"plan"};
+  const rawAct=ACT_MAP[rawIn]||rawIn;
   if(!rawAct||rawAct==="none")return res;
   const q=P[k], p=pp(k), love=typeof romOk==="function"&&romOk(k), dk=saidK(k);
   const noNew=typeof limitNow==="function"&&!!limitNow().noNew;
   if(!Array.isArray(dk.acts))dk.acts=[];
   const firstAct=!dk.acts.includes(rawAct);
-  const note=String(o.actionNote||"").replace(/[\u0000-\u001f\u007f<>]/g," ").trim().slice(0,45);
+  const note=String(o.actionTitle||o.actionNote||"").replace(/[\u0000-\u001f\u007f<>]/g," ").trim().slice(0,45);
   const in3d=!!(opts&&opts.in3d);
 
   if(rawAct==="date"){
@@ -303,16 +305,17 @@ function sayPrompts(k,in3d){
   const canDrink=!(typeof youngK==="function"&&youngK(k))&&(typeof wDrinkOk!=="function"||wDrinkOk(k))&&!(typeof shieldK==="function"&&shieldK(k,"nightlife"));
   const list=[], push=(t,cls="")=>{if(t&&!list.some(x=>x.t===t))list.push({t,cls});};
   if(love){
-    if((p.jl||0)>=20||p.mood==="cold"||p.st===8)push("Can we talk and clear the air?","rom");
-    else if(typeof HOOK.heartOk==="function"&&HOOK.heartOk(k,{heart:true,gate:"ask"}))push("Want to go out together later?","rom");
-    else push("Got a quiet minute away from the crowd?","rom");
+    if((p.jl||0)>=20||p.mood==="cold"||p.st===8)push("Stop dodging me — let's clear the air.","rom");
+    else if(typeof HOOK.heartOk==="function"&&HOOK.heartOk(k,{heart:true,gate:"ask"}))push("Skip this crowd. Slip away with me tonight?","rom");
+    else if((p.sp||0)>=25||(p.b||0)>=35)push("You've been looking at me all night — say it.","rom");
+    else push("Meet me by the quiet end of the pier?","rom");
   }
-  if(typeof wIsGrudgeRacer==="function"&&wIsGrudgeRacer(k))push("Line up on the water for a run?","hot");
-  if(/mechanic|wrench|fabricator|hull|shop/.test(role)||(S&&(S.wear||0)>=18))push("Any tips to dial in my ski setup?","hot");
-  if(/music|rapper|dj|producer|singer|club|artist/.test(role)||k==="lux")push("Want to jam at the sound stage?","hot");
-  if(canDrink)push("Want to grab a drink together?");
-  if(!in3d&&(typeof walk3Ok!=="function"||walk3Ok(S.at)))push("Walk the marina dock with me?");
-  push("How's the paddock feeling this week?");
+  if(typeof wIsGrudgeRacer==="function"&&wIsGrudgeRacer(k))push("Put money on the buoys — line up against me.","hot");
+  if(/mechanic|wrench|fabricator|hull|shop/.test(role)||(S&&(S.wear||0)>=18))push("Dial in my ski — what's hiding half a second?","hot");
+  if(/music|rapper|dj|producer|singer|club|artist/.test(role)||k==="lux")push("Drop a late set at the east stage with me?","hot");
+  if(canDrink)push("Let me buy you a strong drink at Velvet Tide.");
+  if(!in3d&&(typeof walk3Ok!=="function"||walk3Ok(S.at)))push("Walk the dark end of the marina with me.");
+  push("Who's talking big in the paddock this week?");
   push("Watch the water with me for a minute?");
   return list.slice(0,3);
 }

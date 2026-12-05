@@ -1196,10 +1196,11 @@ root.addEventListener("click",e=>{
     return;
   }
 
-  const b=tg.closest("#hub-back,#hub-act,#hub-map,#hub-dir-x,#hub-comp,#hub-plan");
+  const b=tg.closest("#hub-back,#hub-act,#hub-map,#hub-dir-x,#hub-comp,#hub-plan,#hub-pin");
   if(!b) return;
   e.stopPropagation();
   if(b.id==="hub-back") walk3Close();
+  else if(b.id==="hub-pin"){if(HS&&typeof HS.pinOpen==="function") HS.pinOpen();}
   else if(b.id==="hub-map") walk3DirToggle();
   else if(b.id==="hub-dir-x") walk3DirToggle(false);
   else if(b.id==="hub-comp") walk3Follow(null);

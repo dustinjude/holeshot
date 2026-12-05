@@ -132,9 +132,42 @@
   <h1>Paused</h1>
   <div class="opts" id="optsPause"></div>
   <button class="go" id="resume" type="button">Resume</button>
+  <button class="alt" id="pinBtn" type="button">Pin feedback (30s replay)</button>
   <button class="alt" id="restart" type="button">Restart</button>
   <button class="alt" id="toSetup" type="button">Back to setup</button>
 </section>
+
+<!-- Backwave-style Spatial Tap-to-Pin & 30s Gameplay Replay Debugger -->
+<div class="pin-ov" id="pinOv" hidden role="dialog" aria-modal="true" aria-label="Pin spatial feedback">
+  <img class="pin-img" id="pinImg" alt="Captured gameplay frame">
+  <div class="pin-top">
+    <span id="pinHint">Tap the exact spot to drop a pin</span>
+    <button type="button" class="pin-x" id="pinCancel">Cancel</button>
+  </div>
+  <div class="pin-dot" id="pinDot" hidden><i></i></div>
+  <form class="pin-bar" id="pinForm" hidden autocomplete="off">
+    <div class="pin-meta" id="pinMeta"></div>
+    <div class="pin-tags" id="pinTags">
+      <button type="button" data-ptag="Visuals">Visuals</button>
+      <button type="button" data-ptag="Controls">Controls</button>
+      <button type="button" data-ptag="UI">UI</button>
+      <button type="button" data-ptag="Bug">Bug</button>
+    </div>
+    <div class="pin-row">
+      <input id="pinNote" type="text" maxlength="320" placeholder="What feels off right here?" enterkeyhint="send">
+      <button type="submit" id="pinSend">Save &amp; Copy</button>
+    </div>
+  </form>
+  <div class="pin-done" id="pinDone" hidden>
+    <div class="pin-done-lbl">Spatial Pin Saved</div>
+    <b id="pinDoneId">HS-0000</b>
+    <p id="pinDoneMsg">Copied to clipboard — paste this ID in chat to inspect the exact frame, 3D spot &amp; 30s replay.</p>
+    <div class="pin-done-btns">
+      <button type="button" id="pinCopy">Copy ID</button>
+      <button type="button" class="go" id="pinClose">Back to game</button>
+    </div>
+  </div>
+</div>
 
 <!-- Plate One, the story. It sits over the race in a shadow root, so its styles and the race's cannot meet. -->
 <div id="tour" hidden></div>
