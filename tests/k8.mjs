@@ -1,7 +1,8 @@
 // Live lines and the cloud backup, client side (docs/tour/tech.md §7 K8; 4.15; 1.6), played in jsdom over the real packs
-// with a fake fetch: nothing reaches the network or a model. Live lines: the happy path and the fields sent, the clamps,
-// a hostile reply escaped, the visit, day and person caps, offline, 429, switched off, the young, the 18+ gate, the crisis
-// message, and leaving after live lines spending the slot. The cloud: nothing before 18+, the keys sent, no PUT without a
+// with a fake fetch: nothing reaches the network or a model. Live lines: the happy path and the fields sent, the clamps
+// (a fall steeper than a rise, the day's cap on gains only, the walk-out a day's losses bring), a hostile reply escaped,
+// the visit, day and person caps, offline, 429, switched off, the young, the 18+ gate, the crisis message, and leaving
+// after live lines spending the slot. What a reply can do against you is checked in tests/conseq.mjs. The cloud: nothing before 18+, the keys sent, no PUT without a
 // change, a lost browser restored, a conflict at start and a 409 on a PUT with both answers, offline, no route, the switch.
 // One line per check; exits 1 on any failure.
 //   node tests/k8.mjs
@@ -120,7 +121,8 @@ const lifeCalls = (sv, m) => sv.calls.filter(c => c.url === '/api/tour-life' && 
   ok(!U.btn(/^Say it$/).disabled, 'typing turns Say it on');
   U.btn(/^Say it$/).click(); await settle();
   const c = talkCalls(sv)[0], b = c && c.body;
-  const ALLOWED = new Set(['c', 'who', 'say', 'at', 'hour', 'day', 'mood', 'stage', 'know', 'bond', 'trust', 'wo', 'mem', 'hist', 'remote', 'cast', 'state', 'spark', 'jl', 'town', 'race', 'rv', 'rel']);
+  const ALLOWED = new Set(['c', 'who', 'say', 'at', 'hour', 'day', 'mood', 'stage', 'know', 'bond', 'trust', 'wo', 'mem', 'hist', 'remote', 'cast', 'state', 'spark', 'jl', 'town', 'race', 'rv', 'rel',
+    'rum', 'fac', 'ults', 'push', 'gate', 'caps']);
   ok(b && Object.keys(b).every(k => ALLOWED.has(k)), 'only the short fields tour-talk.mts reads are sent', b && Object.keys(b).join(','));
   ok(b && b.c === 'mia' && b.who === 'ari' && b.say === 'I am going to win this thing' && /^[mw]$/.test(b.cast) && b.at.length <= 12 &&
     [8, 13, 18, 22].includes(b.hour) && b.day >= 1 && typeof b.remote === 'boolean', 'pack, person, line, casting, place (12), hour, day and remote', JSON.stringify(b));
@@ -156,9 +158,12 @@ const lifeCalls = (sv, m) => sv.calls.filter(c => c.url === '/api/tour-life' && 
   sv.talk = () => ({status: 200, json: {say: 'Ha.', bond: 99, trust: -99, mood: 'furious', note: ''}});
   A.k.SAY.v = null; U.shut(); A.k.sayOpen('marlo');
   await say(A, 'marlo', 'one');
-  ok(q.b === 43 && q.t === 47 && q.mood !== 'furious', 'a line moves bond and trust by 3 at most, and an unknown mood is ignored', `${q.b} ${q.t} ${q.mood}`);
-  await say(A, 'marlo', 'two'); await say(A, 'marlo', 'three');
-  ok(q.b === 46 && q.t === 44, 'a day of talk moves one person by 6 at most', `${q.b} ${q.t}`);
+  ok(q.b === 44 && q.t === 42 && q.mood !== 'furious', 'a line lifts bond by 4 at most and drops trust by 8 at most, and an unknown mood is ignored', `${q.b} ${q.t} ${q.mood}`);
+  await say(A, 'marlo', 'two');
+  ok(q.b === 46 && q.t === 34, 'a day of talk lifts one person by 6 at most, and what it costs is never capped', `${q.b} ${q.t}`);
+  ok(!!t.lockOf('marlo') && !U.input() && /done talking to you/.test(U.text()) && U.labels().join() === 'Go on',
+    'at a day\'s losses of trust 16 Marlo walks out: locked, the box gone, one panel to leave by', U.text() + ' | ' + U.labels().join(' | '));
+  ok(A.k.sayLeft('marlo') === 0, 'and takes no more lines');
 
   // ---------- a hostile reply ----------
   sv.talk = () => ({status: 200, json: {say: '<img src=x onerror="window.__pwn=1"><b>bold</b>', bond: 0, trust: 0, mood: 'flat', note: '<script>x</script>'}});

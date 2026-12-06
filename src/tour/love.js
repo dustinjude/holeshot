@@ -327,7 +327,12 @@ EV.nag=a=>{
 };
 EV.end=k=>{
   const q=P[k];if(!q)return;const p=pp(k);p.endq=0;if(!partnerK(k))return;
-  cut(q.n,[{kind:"phone",who:[[k,"cold"]],say:[[k,"I can't keep waiting on a phone that never rings."]]}],
+  // An ending that began in a live line (talk.js sets endLive to that slot) has already been said: the scene opens on
+  // the choice, face to face if they are where you are, without the line about the phone that never rings. The mark is
+  // used once, and only within two days of the line.
+  const live=p.endLive!=null&&now()-p.endLive<=2*SL().length;p.endLive=null;
+  cut(q.n,[live?Object.assign({who:[[k,"cold"]],cap:q.n+" means it. Say something, or let it end."},HOOK.where(k)===S.at?{bg:S.at}:{kind:"phone"})
+      :{kind:"phone",who:[[k,"cold"]],say:[[k,"I can't keep waiting on a phone that never rings."]]}],
     // Asking gets a break at trust 50, never from someone who cannot stand begging (people.json dealbreaker).
     [["Ask for one more chance",()=>{p.cx=S.dn;if(p.t>=50&&!arr(q.dealbreaker).includes("begging")){setSt(k,8);log(q.n+" agrees to a break, not an ending.")}else{scar(k,10,5);setSt(k,4);log(q.n+" ends it.")}}],
      ["Let it end",()=>{setSt(k,4);log(q.n+" ends it.")}]],{src:"end:"+k,k});

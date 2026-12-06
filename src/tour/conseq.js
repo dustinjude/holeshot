@@ -248,11 +248,16 @@ function venueOf(k){
     if(row[2]-row[1]>=16&&Object.keys(ru).every(x=>x==="leg"||x==="wear")&&(ru.leg==null||legIn(ru.leg))){const at=HOOK.resolve(row[0]);if(at&&L[at])return at}}
   return null;
 }
+// Whether a place can be closed to you now: one that may be closed at all, and no more than two closed in a town.
+function banCan(at){
+  at=HOOK.resolve(at)||at;if(!banOk(at))return false;
+  const pre=S.c+":",B=cqBans();
+  return !!B[banKey(at)]||Object.keys(B).filter(x=>x.startsWith(pre)&&banAt(x.slice(pre.length))).length<2;
+}
 // Closes a place to you. If you are standing there, you are walked to where you stay.
 function banSet(at,o={}){
-  at=HOOK.resolve(at)||at;if(!banOk(at))return false;
-  const key=banKey(at),pre=S.c+":",B=cqBans();
-  if(!B[key]&&Object.keys(B).filter(x=>x.startsWith(pre)&&banAt(x.slice(pre.length))).length>=2)return false;
+  at=HOOK.resolve(at)||at;if(!banCan(at))return false;
+  const key=banKey(at),B=cqBans();
   B[key]={by:o.by||"",until:S.dn+(o.days!=null?o.days:3),why:o.why||""};
   rumorLog({tag:"ban",target:o.by&&P[o.by]?o.by:null,actor:o.by&&P[o.by]?o.by:"you"});
   if(S.at===at){const home=placeOf("stay");if(home&&home!==at){S.at=home;log("You're walked out of "+L[at].n+".")}}
@@ -371,9 +376,10 @@ function ultTick(epi){
 // Days that pass off the calendar (a gap between legs, time served) do not count against a demand.
 GAP_HOOKS.push(days=>{for(const u of cqDemands())u.due+=days});
 // A tip to the patrol: heat, but never past one under the fourth bar, and no conduct tag, so never a raid or a warrant.
+// tipRoom is how much heat a tip could still add.
+const tipRoom=()=>{const bars=arr(((T.rules||{}).heat||{}).bars||[20,40,60,80,95]);return crimeOk()?Math.max(0,(bars[3]!=null?bars[3]:80)-1-heatNow()):0};
 function tipHeat(n){
-  if(!crimeOk())return 0;
-  const bars=arr(((T.rules||{}).heat||{}).bars||[20,40,60,80,95]),d=Math.min(n,(bars[3]!=null?bars[3]:80)-1-heatNow());
+  const d=Math.min(n,tipRoom());
   if(d<=0)return 0;heatAdd(d);return d;
 }
 

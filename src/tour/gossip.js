@@ -212,9 +212,10 @@ function rumorTick(){
   rumPrune();
 }
 // Somebody burns you (the spread effect, or a live line): the heaviest secret they know gets out, else word with no
-// name on it. Either way the Feed carries a blind item.
-function rumorSpread(k,tag){
-  const c=arr(S.rumors).filter(f=>!f.dead&&f.secret&&!f.leaked&&(!tag||f.tag===tag)&&(!k||f.target===k||f.knownBy.includes(k)))
+// name on it. Either way the Feed carries a blind item. ok, when given, says which facts this person would ever pass on
+// (a live line keeps romance from the young and the shielded, and crime from those shielded from it).
+function rumorSpread(k,tag,ok){
+  const c=arr(S.rumors).filter(f=>!f.dead&&f.secret&&!f.leaked&&(!tag||f.tag===tag)&&(!k||f.target===k||f.knownBy.includes(k))&&(!ok||ok(f)))
     .sort((a,b)=>b.w-a.w||a.at0-b.at0)[0];
   if(c)rumLeak(c,"rumor");else rumorLog({tag:tag||"blind",actor:k&&P[k]?k:"you",feed:1});
   const t=c?c.tag:tag||"blind";
@@ -223,15 +224,21 @@ function rumorSpread(k,tag){
 }
 
 // ---------- what people bring up ----------
-// The two unread facts that matter most to k, as lines, marked read. Never a fact k did or is the subject of; nobody
-// young or shielded from romance talks romance, and nobody shielded from crime, or in a town without it, talks crime.
-HOOK.rumorSay=k=>{
+// What k will speak of: nobody young or shielded from romance talks romance, and nobody shielded from crime, or in a town
+// without it, talks crime.
+const rumTalks=(k,f)=>(!ROMTAG.has(f.tag)||(!youngK(k)&&!shieldK(k,"romance")))&&(!CRIMETAG.has(f.tag)||(!shieldK(k,"crime")&&crimeOk()));
+// The two unread facts that matter most to k. Never a fact k did or is the subject of. It only reads: a written greeting
+// (HOOK.rumorSay) and a live line (talk.js) mark them read once they have been said.
+function rumPick(k){
   if(!S||!P[k])return [];
-  const rom=!youngK(k)&&!shieldK(k,"romance"),crim=!shieldK(k,"crime")&&crimeOk();
   const score=f=>f.w+(ROMTAG.has(f.tag)&&claimK(k)?4:0)+(f.target&&rumTie(k,f.target)?2:0)+Math.max(0,3-(S.dn-f.day));
+  return arr(S.rumors).filter(f=>!f.dead&&f.knownBy.includes(k)&&!f.read.includes(k)&&f.actor!==k&&f.target!==k&&rumTalks(k,f))
+    .sort((a,b)=>score(b)-score(a)||a.at0-b.at0||(a.id<b.id?-1:1)).slice(0,2);
+}
+// The same two as lines for a greeting, marked read.
+HOOK.rumorSay=k=>{
   const line=f=>f.x?HOOK.tok(f.x,k):rumFill(ROMTAG.has(f.tag)&&claimK(k)?RUM_CLAIM:RUM_SAY[f.tag]||RUM_SAY.blind,f)||RUM_SAY.blind;
-  const pick2=arr(S.rumors).filter(f=>!f.dead&&f.knownBy.includes(k)&&!f.read.includes(k)&&f.actor!==k&&f.target!==k
-    &&(!ROMTAG.has(f.tag)||rom)&&(!CRIMETAG.has(f.tag)||crim)).sort((a,b)=>score(b)-score(a)||a.at0-b.at0||(a.id<b.id?-1:1)).slice(0,2);
+  const pick2=rumPick(k);
   for(const f of pick2)f.read.push(k);
   return pick2.map(line);
 };

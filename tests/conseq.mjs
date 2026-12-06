@@ -75,6 +75,8 @@ const ZZ = {
   zliar: who('Lyle', {g: 'he', dealbreaker: ['lying']}),
   zbeg: who('Bea', {age: 30, rom: 1, style: 'secure', dealbreaker: ['begging']}),
   ztreat: who('Tess', {treat: ['a cold soda', 3]}),
+  // for the live lines: someone who keeps no place of their own (no long row in the schedule)
+  zrov: who('Rove', {sched: [['dock', 0, 12, {}], ['club', 12, 24, {}], ['dock', 24, 36, {}], ['club', 36, 48, {}]]}),
 };
 // Lines for a test person: the three reaction pools, so their menu has Listen, Joke and Flirt.
 const REACT = {react: {listen: {flat: ['Hm.']}, joke: {flat: ['Ha.']}, flirt: {flat: ['Oh?']}}};
@@ -911,6 +913,269 @@ const push = (A, k, re) => { A.closeAll(); A.api.talkTo(k); A.close(re); if (A.a
   ok(g.sp === sp0 + 2 && last().em === 'flirt', 'with the gate passed it lands as it did', J([g.sp, sp0, last()]));
   H.walk3Close();
   ok(A.errors.length === 0, 'no page errors (the 3D dock)', A.errors.join(' | '));
+}
+
+// ---------- live lines: what a reply can do against you ----------
+// Every reply here is a fake handed straight to the landing (talk.js sayLand): no network, no model. The model only asks;
+// these check that the game decides, with each action's precondition and without it.
+{
+  const A = await start(['zann', 'zstr', 'zal', 'zven', 'zriv', 'zcla', 'zgia', 'zshr', 'zshc', 'zgate', 'zrov', 'boyd', 'vos', 'rory']), {t, api} = A, S = () => t.S, K = A.w.__k8;
+  const reply = o => Object.assign({say: 'A line.', bond: 0, trust: 0, spark: 0, grudge: 0, mood: 'flat', note: '', action: 'none', stake: 0, actionTitle: ''}, o);
+  // A reply lands in the visit that is open; fresh starts a new visit first, as walking up again would.
+  const land = (k, o, fresh = true) => { if (fresh) { A.tap(() => t.HOOK.shut()); K.SAY.v = null; } K.sayLand(k, 'words', reply(o)); };
+  const set = (k, o) => Object.assign(t.pp(k), o);
+  const box = () => !!A.R.getElementById('say');
+  const panel = () => api.scene() ? api.scene().choices.map(c => c.label).join('|') : '';
+  ok(at(t) === 'L0 wd1 e' && typeof K.sayLand === 'function', 'the landing is reachable in the fixture, on an Evening', at(t));
+
+  // walk_out
+  set('zann', {b: 30, t: 50, mood: 'down'});
+  land('zann', {say: 'We are done here.', mood: 'cold', action: 'walk_out'});
+  let p = t.pp('zann');
+  ok(!t.lockOf('zann') && p.mood === 'cold' && p.coldDn === S().dn && p.b === 30 && p.t === 50 && box(),
+    'a reply that turns cold and walks out in one breath has not earned it: the mood drops, nobody walks, the box stays', J([t.lockOf('zann'), p.mood, p.b, p.t]));
+  ok(K.sayNeg('zann').includes('walk_out') && !K.sayNeg('zann').includes('spread_rumor'), 'but a second line that lands badly would earn it, and the next request says so', J(K.sayNeg('zann')));
+  land('zann', {say: 'Get off my dock.', bond: -6, trust: -8, mood: 'cold', action: 'walk_out'}, false);
+  ok(!!t.lockOf('zann') && t.lockOf('zann').until === S().dn + 2 && p.b === 26 && p.t === 46 && t.lockOf('zann').why === 'walkout',
+    'the second line that lands badly earns the walk-out: two days, at its own price (bond 4, trust 4) in place of the line\'s', J([t.lockOf('zann'), p.b, p.t]));
+  ok(!box() && panel() === 'Go on' && /Get off my dock\./.test(A.R.getElementById('sheet').textContent) && /done talking to you/.test(A.R.getElementById('sheet').textContent),
+    'it plays as one panel: what they said, what it did, and one way out', panel());
+  ok(K.sayLeft('zann') === 0 && !!fact(t, 'walkout', 'zann'), 'no more lines go through, and the town hears of it');
+  const sl0 = at(t); A.close();
+  ok(at(t) !== sl0, 'leaving the panel spends the slot', sl0 + ' -> ' + at(t));
+  A.closeAll();
+  set('zstr', {b: 30, t: 15});
+  land('zstr', {say: 'No.', action: 'walk_out'});
+  ok(!!t.lockOf('zstr'), 'someone already done with you when you walked up walks out on the first line');
+  set('zal', {b: 30, t: 50, shut: S().dn});
+  land('zal', {say: 'No.', action: 'walk_out'});
+  ok(!!t.lockOf('zal'), 'so does someone who shut you down earlier today');
+
+  // the forced walk-out
+  set('zgate', {b: 40, t: 60, mood: 'up'});
+  land('zgate', {say: 'Liar.', trust: -99});
+  p = t.pp('zgate');
+  ok(p.t === 52 && !t.lockOf('zgate') && box(), 'one bad line costs trust 8 at most, and the conversation goes on', J([p.t, t.lockOf('zgate')]));
+  land('zgate', {say: 'Liar.', trust: -8, bond: 3}, false);
+  ok(p.t === 44 && p.b === 43 && !!t.lockOf('zgate') && panel() === 'Go on', 'at a day\'s losses of trust 16 they walk out by themselves: the line is kept and costs nothing more', J([p.t, p.b, t.lockOf('zgate')]));
+  ok(S().said.pp.zgate.lt === -16 && S().said.pp.zgate.t === 0 && S().said.pp.zgate.b === 3 && S().said.pp.zgate.neg === 2, 'the day keeps gains and losses apart', J(S().said.pp.zgate));
+
+  // revoke_access
+  A.tap(() => t.HOOK.shut());
+  set('zven', {b: 30, t: 50, mood: 'flat'});
+  K.SAY.v = null;
+  ok(t.venueOf('zven') === 'club' && !K.sayNeg('zven').includes('revoke_access'), 'Ven has a place of her own, and no cause to close it');
+  land('zven', {say: 'Out.', action: 'revoke_access'});
+  ok(!t.banAt('club') && !t.lockOf('zven') && box(), 'revoke_access without cause is dropped, and so is the walk-out it falls back to');
+  A.tap(() => t.HOOK.shut());
+  S().said = null; set('zven', {t: 20}); K.SAY.v = null;
+  ok(K.sayNeg('zven').includes('revoke_access') && K.sayBody('zven', 'x', false).caps.neg.includes('revoke_access'), 'at trust under 25 the request says she could');
+  land('zven', {say: 'You are not coming back in.', action: 'revoke_access'});
+  p = t.pp('zven');
+  ok(!!t.banAt('club') && t.banAt('club').by === 'zven' && p.t === 17 && panel() === 'Go on' && /not welcome at/.test(A.R.getElementById('sheet').textContent),
+    'with cause her place is closed to you and trust drops 3', J([t.banAt('club'), p.t]));
+  A.tap(() => t.HOOK.shut());
+  ok(api.go('club') === false, 'and the door really is shut');
+  A.closeAll();
+  S().said = null; set('zrov', {b: 30, t: 50, shut: S().dn});
+  land('zrov', {say: 'Out.', action: 'revoke_access'});
+  ok(t.venueOf('zrov') === null && !!t.lockOf('zrov') && Object.keys(S().bans).length === 1, 'someone with no place of their own who has cause walks out instead', J([t.venueOf('zrov'), t.lockOf('zrov'), S().bans]));
+
+  // spread_rumor
+  A.tap(() => t.HOOK.shut());
+  S().said = null; set('zriv', {b: 20, t: 50, mood: 'flat'});
+  const press0 = S().press.length;
+  land('zshr', {say: 'I will tell everyone.', bond: -2, action: 'spread_rumor'});
+  ok(S().press.length === press0 && !fact(t, 'blind'), 'someone who is no rival, partner, ex or head of a lane spreads nothing', J(S().press.length));
+  land('zriv', {say: 'People should know.', action: 'spread_rumor'});
+  ok(S().press.length === press0 && box(), 'a rival with no cause spreads nothing');
+  A.tap(() => t.rumorLog({tag: 'kiss', target: 'zcla', secret: 1, witness: 'zriv'}));
+  const kiss = fact(t, 'kiss', 'zcla');
+  S().said = null;
+  land('zriv', {say: 'People should know what you are.', bond: -2, action: 'spread_rumor'});
+  ok(kiss.leaked === 1 && kiss.via === 'rumor' && S().press.length === press0 + 1 && /^Blind item/.test(S().press[0].x) && t.pp('zriv').sprDn === S().dn && panel() === 'Go on',
+    'on a line that landed badly a rival burns you: the secret they know is out, and the Feed has a blind item', J([kiss.leaked, kiss.via, S().press[0]]));
+  ok(!/Clara|zcla/.test(S().press[0].x) && !/People should know/.test(J(S().press)) && !/People should know/.test(J(S().rumors)), 'the item names nobody, and none of the model\'s words are kept in it');
+  S().said = null;
+  land('zriv', {say: 'Again.', bond: -2, action: 'spread_rumor'});
+  ok(S().press.length === press0 + 1, 'once a person in three days');
+
+  // issue_ultimatum
+  A.tap(() => t.HOOK.shut());
+  S().said = null; set('boyd', {b: 30, t: 50, mood: 'flat'});
+  land('boyd', {say: 'Friday.', action: 'issue_ultimatum', demand: 'pay'});
+  ok(api.ultimatums().length === 0 && box(), 'nobody you owe nothing sets a deadline to pay');
+  A.tap(() => { S().debt.boyd = 3000; S().debt.since = S().dn; });
+  ok(J(K.sayDems('boyd')) === '["pay"]' && J(K.sayBody('boyd', 'x', false).caps.dem) === '["pay"]', 'a creditor can, and the request says which kind');
+  land('boyd', {say: 'Friday. Every dollar.', action: 'issue_ultimatum', demand: 'none'});
+  ok(api.ultimatums().length === 0, 'a deadline with no kind is dropped');
+  land('boyd', {say: 'Friday. Every dollar.', action: 'issue_ultimatum', demand: 'pay', stake: 99999});
+  let u = S().ult.find(x => x.k === 'boyd' && x.kind === 'demand');
+  ok(!!u && u.tpl === 'pay' && u.n === 3000 && u.shown === 1 && u.stake === 'heat' && api.ultimatums().length === 1 && /^Pay Boyd \$3,000 by /.test(u.label) && panel() === 'Go on'
+    && A.R.getElementById('sheet').textContent.includes(u.label), 'a real demand is made, for what is owed and not the model\'s number, and its panel shows it', J(u));
+  S().said = null;
+  land('boyd', {say: 'And another.', action: 'issue_ultimatum', demand: 'pay'});
+  ok(S().ult.filter(x => x.k === 'boyd').length === 1, 'one open demand a person');
+  A.tap(() => { t.HOOK.shut(); set('zcla', {b: 60, t: 60, sp: 60, st: 2, mood: 'up'}); set('zgia', {b: 50, t: 60, sp: 40, st: 2}); });
+  S().said = null;
+  ok(J(K.sayDems('zcla')) === '["drop"]', 'someone with a claim on you who knows of another can demand you end it');
+  land('zcla', {say: 'Her or me.', action: 'issue_ultimatum', demand: 'drop'});
+  u = S().ult.find(x => x.k === 'zcla' && x.kind === 'demand');
+  ok(!!u && u.tpl === 'drop' && u.o === 'zgia' && /^End it with Gia by /.test(u.label), 'and the demand names her', J(u));
+  S().said = null;
+  land('zriv', {say: 'Beat me. Saturday.', action: 'issue_ultimatum', demand: 'beat'});
+  u = S().ult.find(x => x.k === 'zriv' && x.kind === 'demand');
+  ok(!!u && u.tpl === 'beat' && u.o === 'zriv' && api.ultimatums().length === 3, 'a racer sets a date to be beaten by', J(u));
+  S().said = null;
+  land('zann', {say: 'x', action: 'issue_ultimatum', demand: 'beat'});
+  ok(api.ultimatums().length === 3, 'and three open demands is the most there can be');
+  A.tap(() => { for (const x of S().ult) x.done = 1; });
+
+  // tip_heat
+  A.tap(() => t.HOOK.shut());
+  S().said = null; set('zriv', {b: 20, t: 50}); S().dirty = 500;
+  const heat0 = S().heat;
+  land('zriv', {say: 'I made a call.', action: 'tip_heat', heat: 20});
+  ok(S().heat === heat0 && box(), 'a rival who still half trusts you tips nobody', J([heat0, S().heat]));
+  set('zriv', {t: 20}); S().said = null; S().dirty = 0; S().debt.boyd = 0;
+  land('zriv', {say: 'I made a call.', action: 'tip_heat', heat: 20});
+  ok(S().heat === heat0, 'nor one with nothing to tell', J([heat0, S().heat]));
+  S().dirty = 500; S().said = null; K.SAY.v = null;
+  ok(K.sayNeg('zriv').includes('tip_heat'), 'with dirty money in your pocket and no trust left, the request says a tip could land');
+  land('zriv', {say: 'I made a call.', action: 'tip_heat', heat: 99});
+  ok(S().heat === heat0 + 25 && t.CQ().tipLeg === S().leg && panel() === 'Go on', 'the tip lands, held to 25 heat', J([heat0, S().heat, t.CQ().tipLeg]));
+  S().said = null; set('zriv', {sprDn: null});
+  land('zriv', {say: 'And again.', action: 'tip_heat', heat: 25});
+  ok(S().heat === heat0 + 25, 'one tip a leg, whoever makes it');
+  A.tap(() => { t.CQ().tipLeg = ''; S().heat = 70; S().desc = null; });
+  S().said = null;
+  land('zriv', {say: 'And again.', action: 'tip_heat', heat: 25});
+  const bars = t.T().rules && t.T().rules.heat && t.T().rules.heat.bars || [20, 40, 60, 80, 95];
+  ok(S().heat === bars[3] - 1 && !!S().desc && S().desc.seen.includes('zriv') && !S().pend.includes('raid'), 'a tip stops one under the fourth bar, and with two bars showing your hull is described', J([S().heat, S().desc]));
+  A.tap(() => { t.CQ().tipLeg = ''; S().heat = 0; });
+  S().said = null; set('zshc', {t: 20, lockUntil: null, banned: 0}); t.P.zshc.acts = ['tip_heat'];
+  land('zshc', {say: 'I made a call.', action: 'tip_heat', heat: 25});
+  ok(S().heat === 0, 'someone shielded from crime never tips the patrol, whatever their pack lists');
+  delete t.P.zshc.acts;
+
+  // defect_or_betray
+  A.tap(() => { t.HOOK.shut(); S().dirty = 0; S().heat = 0; });
+  S().said = null; set('zcla', {b: 60, t: 60, sp: 60, st: 2, mood: 'up', lied: 0});
+  land('zcla', {say: 'I am finished.', action: 'defect_or_betray'});
+  ok(t.pp('zcla').st === 2 && !S().pend.includes('end:zcla') && !t.lockOf('zcla') && box(), 'a partner with no cause ends nothing');
+  S().said = null; set('zcla', {lied: 2});
+  land('zcla', {say: 'Two lies. I am finished.', action: 'defect_or_betray'});
+  ok(S().pend.includes('end:zcla') && t.pp('zcla').defDn === S().dn && t.pp('zcla').st === 2 && panel() === 'Go on', 'two lies on record are cause: love\'s own ending is on its way', J(S().pend));
+  A.close();
+  ok(A.until(/^Clara$/) && /means it/.test(A.R.getElementById('sheet').textContent) && A.labels().join('|') === 'Ask for one more chance|Let it end', 'it comes as a scene with its choice, opening on what was said', A.title() + ' ' + A.labels().join('|'));
+  A.close(/Let it end/);
+  ok(t.pp('zcla').st === 4, 'and letting it end ends it');
+  A.closeAll();
+  S().said = null; set('zcla', {st: 2, lied: 2});
+  land('zcla', {say: 'Again.', action: 'defect_or_betray'});
+  ok(!S().pend.includes('end:zcla') && t.pp('zcla').st === 2, 'once a person');
+  A.tap(() => t.HOOK.shut());
+  S().said = null; set('rory', {b: 70, t: 30, nb: S().dn - 8, mood: 'flat'});
+  land('rory', {say: 'I am taking the other offer.', action: 'defect_or_betray'});
+  ok(!!t.lockOf('rory') && t.lockOf('rory').why === 'defect' && !!fact(t, 'defect', 'rory'), 'someone close and neglected defects: three days gone, and the town hears', J(t.lockOf('rory')));
+
+  // moods, the day's cap on gains, and a date the written game would refuse
+  A.tap(() => t.HOOK.shut());
+  S().said = null; set('zann', {b: 30, t: 50, mood: 'up', lockUntil: null, coldDn: null, shut: null});
+  land('zann', {say: 'Hm.', mood: 'cold'});
+  ok(t.pp('zann').mood === 'flat' && t.pp('zann').coldDn == null, 'a reply lowers a mood one step, and never to cold on a line that did not land badly', t.pp('zann').mood);
+  set('zann', {mood: 'cold', coldDn: S().dn});
+  land('zann', {say: 'Fine.', mood: 'up', bond: 2}, false);
+  ok(t.pp('zann').mood === 'down', 'a cold you earned thaws one step, not all the way', t.pp('zann').mood);
+  set('zann', {mood: 'cold', coldDn: null});
+  land('zann', {say: 'Fine.', mood: 'up', bond: 4}, false);
+  ok(t.pp('zann').mood === 'up' && t.pp('zann').b === 36 && S().said.pp.zann.b === 6, 'a cold that was only the day\'s weather lifts freely, and a day\'s gains stop at 6', J([t.pp('zann').mood, t.pp('zann').b, S().said.pp.zann]));
+  land('zann', {say: 'Fine.', bond: 4, trust: -3}, false);
+  ok(t.pp('zann').b === 36 && t.pp('zann').t === 47 && S().said.pp.zann.lt === -3, 'after the cap a gain gives nothing more, while a loss still lands', J([t.pp('zann').b, t.pp('zann').t]));
+  A.tap(() => t.HOOK.shut());
+  S().said = null; set('zgia', {b: 50, t: 60, sp: 40, st: 0, mood: 'up'});
+  const gsp0 = t.pp('zgia').sp;
+  land('zgia', {say: 'Pick me up at eight.', action: 'date', actionTitle: 'Dinner'});
+  ok(K.aiPlans().every(x => x.k !== 'zgia') && t.pp('zgia').sp === gsp0 && t.pp('zgia').st === 0, 'a date said yes to in a live line gives nothing while you are under her gate', J([K.aiPlans(), t.pp('zgia').sp]));
+
+  // what the request carries
+  A.tap(() => { t.HOOK.shut(); t.rumorLog({tag: 'win', feed: 1}); t.S.rumors.find(f => f.tag === 'win').knownBy.push('vos'); t.factionSet('vos'); });
+  K.SAY.v = null;
+  const b1 = K.sayBody('vos', 'hello', false), b2 = K.sayBody('boyd', 'hello', false), b3 = K.sayBody('zgate', 'hello', false);
+  ok(b1.rum && b1.rum.some(r => r.t === 'win') && b1.rum.every(r => Object.keys(r).sort().join() === 'o,t') && b1.fac.f === 'vos' && b1.fac.own === 1 && b2.fac.own === -1 && b3.fac.own === 0,
+    'the request carries word that has reached them as a tag and an id, and your lane and whose it is', J([b1.rum, b1.fac, b2.fac, b3.fac]));
+  ok(b3.gate === 1 && !('gate' in b1), 'and whether you are under their gate', J(b3));
+  K.SAY.v = null; S().said = null; set('vos', {b: 30, t: 50});
+  const win = t.S.rumors.find(f => f.tag === 'win');
+  K.sayBody('vos', 'hello', false);
+  land('vos', {say: 'Heard you took it.'}, false);
+  ok(win.read.includes('vos') && !t.HOOK.rumorSay('vos').some(x => /took it/.test(x)), 'once a live line has gone out with it, the greeting does not bring it up again');
+  ok(A.errors.length === 0, 'no page errors (live actions)', A.errors.join(' | '));
+}
+
+// ---------- live lines: a private invitation ----------
+{
+  const A = await start(['zcla', 'zshr', 'zann']), {t, api} = A, S = () => t.S, K = A.w.__k8;
+  const reply = o => Object.assign({say: 'A line.', bond: 0, trust: 0, spark: 0, grudge: 0, mood: 'flat', note: '', action: 'none', stake: 0, actionTitle: ''}, o);
+  const land = (k, o) => { A.tap(() => t.HOOK.shut()); K.SAY.v = null; K.sayLand(k, 'words', reply(o)); };
+  Object.assign(t.pp('zcla'), {b: 60, t: 60, sp: 60, st: 1, mood: 'up'});
+  ok(at(t) === 'L0 wd1 e' && K.sayInvOk('zcla', null) && K.sayBody('zcla', 'x', false).caps.inv === 1, 'on an Evening, with the gates met, the request says an invitation could land');
+  land('zcla', {say: 'Slip nine. Midnight.', spark: 1, action: 'secret_invite'});
+  ok(K.aiPlans().length === 0, 'a line with no spark in it earns no invitation');
+  const sp0 = t.pp('zcla').sp;
+  land('zcla', {say: 'Slip nine. Midnight. Come alone.', spark: 3, action: 'secret_invite', actionTitle: '<b>model words</b>'});
+  const plan = K.aiPlans()[0];
+  ok(!!plan && plan.kind === 'invite' && plan.k === 'zcla' && plan.label === 'Find Clara later, alone' && t.pp('zcla').sp >= sp0 + 6, 'with spark in the line the invitation is a plan, in the game\'s own words, and spark rises 3 more', J([plan, sp0, t.pp('zcla').sp]));
+  const lab = api.scene().choices.map(c => c.label);
+  ok(lab.includes('♥ Slip away with Clara') && !/model words/.test(A.R.getElementById('sheet').innerHTML), 'the panel offers the way there, and nothing the model titled', lab.join('|'));
+  A.close(/Slip away/);
+  ok(!!api.scene() && api.scene().choices.some(c => /Head back to the paddock/.test(c.label)) && K.aiPlans().length === 0, 'its button opens the same slip-away scene the written game has, and the plan is used', api.scene() && api.scene().choices.map(c => c.label).join('|'));
+  A.close(/Head back/); A.closeAll();
+  land('zcla', {say: 'Again.', spark: 3, action: 'secret_invite'});
+  ok(S().said.pp.zcla.acts.filter(x => x === 'secret_invite').length === 1 && K.aiPlans().length === 0, 'once a day');
+  land('zshr', {say: 'Find me later.', spark: 3, action: 'secret_invite'});
+  land('zann', {say: 'Find me later.', spark: 3, action: 'secret_invite'});
+  ok(K.aiPlans().every(x => x.k === 'zcla') && !K.sayInvOk('zshr', 3) && !K.sayInvOk('zann', 3), 'never from someone shielded from romance or who cannot be romanced');
+  A.tap(() => { t.HOOK.shut(); S().drunk = 1; });
+  ok(!K.sayInvOk('zcla', 3), 'never while you are drunk');
+  S().drunk = 0;
+  A.day2();
+  ok(t.slotId(S().sl) === 'a' && !K.sayInvOk('zcla', 3), 'and only in the Evening or at Night', at(t));
+  ok(A.errors.length === 0, 'no page errors (the invitation)', A.errors.join(' | '));
+}
+
+// ---------- live lines on the 3D dock ----------
+{
+  const A = await start(['zann', 'zstr']), {t, api} = A, S = () => t.S, H = A.w.__hub3, K = A.w.__k8, E = [];
+  Object.assign(A.w.HS, {hub: () => true, hubEmote: (id, em, line, badge) => E.push({id, em, line, badge}), hubFocus() {}, hubFollow() {}, hubActivity() {}, hubStopActivity() {}, hubPlans() {}});
+  // The fake server: one canned reply for the next line, and every body it was sent.
+  const sent = []; let next = null; const packs = A.w.fetch;
+  A.w.fetch = async (u, o) => { if (String(u) !== '/api/tour-talk') return packs(u, o); sent.push(JSON.parse(o.body)); return {ok: true, status: 200, json: async () => next}; };
+  const reply = o => Object.assign({say: 'A line.', bond: 0, trust: 0, spark: 0, grudge: 0, mood: 'flat', note: '', action: 'none', stake: 0, actionTitle: ''}, o);
+  const p = Object.assign(t.pp('zann'), {b: 30, t: 50, mood: 'flat'});
+  H.walk3Open();
+  H.walk3BanterOpen('zann', 'live3d');
+  next = reply({say: 'Big talk.', bond: 99, trust: -99});
+  const sl0 = t.now();
+  H.walk3Live3dSend('I am the fastest thing on this water'); await settle(8);
+  ok(sent.length === 1 && sent[0].who === 'zann' && p.b === 34 && p.t === 42 && H.isOn() && t.now() === sl0 && S().said.pp.zann.lt === -8,
+    'a live line on the dock lands through the same scoring: bond 4 at most, trust 8 at most, the dock stays up', J([sent.length, p.b, p.t, H.isOn(), S().said.pp.zann]));
+  ok(E.length > 0 && E[E.length - 1].line === 'Big talk.', 'and their line shows over their head', J(E[E.length - 1]));
+  next = reply({say: 'Get off my dock.', trust: -8});
+  H.walk3Live3dSend('Make me'); await settle(8);
+  ok(p.t === 34 && !!t.lockOf('zann') && H.isOn() === false && !!api.scene() && api.scene().choices.map(c => c.label).join() === 'Go on' && /Get off my dock\./.test(A.R.getElementById('sheet').textContent),
+    'at a day\'s losses of trust 16 they walk out: the dock steps aside for the one panel', J([p.t, t.lockOf('zann'), H.isOn(), api.scene()]));
+  A.close();
+  ok(t.now() === sl0 + 1, 'and leaving it spends the slot', t.now() - sl0);
+  A.closeAll();
+  // an earned walk-out asked for by the reply
+  Object.assign(t.pp('zstr'), {b: 30, t: 15, mood: 'flat'});
+  H.walk3Open(); H.walk3BanterOpen('zstr', 'live3d');
+  next = reply({say: 'We are done.', bond: -6, trust: -8, action: 'walk_out'});
+  H.walk3Live3dSend('Hey'); await settle(8);
+  ok(!!t.lockOf('zstr') && t.pp('zstr').b === 26 && t.pp('zstr').t === 11 && H.isOn() === false && sent[2].caps && sent[2].caps.neg.includes('walk_out'),
+    'someone done with you walks out when the reply asks, at the walk-out\'s own price, and the request had said they could', J([t.lockOf('zstr'), t.pp('zstr').b, t.pp('zstr').t, sent[2] && sent[2].caps]));
+  ok(A.errors.length === 0, 'no page errors (live lines on the dock)', A.errors.join(' | '));
 }
 
 // ---------- the rest of the vocabulary ----------

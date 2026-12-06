@@ -1,24 +1,36 @@
 // ---------- in your own words ----------
 // Joined into tour.js at //@talk (docs/tour/tech.md 4.15, §7 K8). "Say something in your own words" in a conversation: the
 // line goes to /api/tour-talk (netlify/functions/tour-talk.mts), Gemini 4 Neon writes the reply in character, and it comes
-// back as {say, bond, trust, mood, note}, which lands through the kernel's FX (b, t, mood, mem), clamped again here. The
-// written choices stay one tap away, and are all there is when live lines cannot be had.
+// back as {say, bond, trust, spark, mood, note, action}, which lands through the kernel's FX (b, t, sp, mood, mem), clamped
+// again here (sayScore). The written choices stay one tap away, and are all there is when live lines cannot be had.
 //
 // What is sent: the pack and the person, the line typed, the casting met, the place (12 characters), the current town (for
 // travellers), the hour and day, the person's mood, stage, bond, trust, how much they have told you, what they remember, the
 // last few lines of this conversation, optional compact race/rivalry/relationship signals once active, and—only for someone
-// who can be romanced (romOk: 25 or older, not young, not shielded)—romance state, spark as a tell and jealousy. Nothing
-// about the player: no name, no number. Nothing is sent before the 18+ answer.
+// who can be romanced (romOk: 25 or older, not young, not shielded)—romance state, spark as a tell and jealousy. From the
+// consequence spine: the two things that have reached this person about you (a tag and an id each, never words), the lane
+// you committed to, the deadlines in play, whether you have already pushed them today or are under their gate, and which
+// actions against you the game could carry out now (caps.neg, caps.dem, caps.inv). Nothing about the player: no name, no
+// number. Nothing is sent before the 18+ answer.
 //
-// Caps: a visit (one person, one slot) takes 6 lines, a day 30, one person 10 a day; what a day of talk can move one person's
-// bond or trust is ±6 in all, so flattery cannot be farmed. The day's counts live in S.said.
+// The person is not there to please you (docs/tour/STORY_REHAUL_V2.md 3.2). A line moves bond by -6 to 4, trust by -8 to
+// 4 and spark by -5 to 5. Gains are capped at 6 a person a day, so flattery cannot be farmed; losses are never capped, and
+// when a day's losses with one person reach trust 16 or bond 12 they walk out. A reply can also act against you (walk
+// out, close their place to you, spread a rumour, set a deadline, tip the patrol, end it) or, from someone who can be
+// romanced, say where to find them later. The model only asks: whether an action may be taken and has been earned is
+// decided here, by the same functions the written game uses (lockSet, banSet, rumorSpread, demandAdd, tipHeat), inside
+// did1 like any tap. Nothing the model writes is kept but the line and its note, both shown escaped; every caption, label,
+// rumour and demand is the game's own text.
+//
+// Caps: a visit (one person, one slot) takes 6 lines, a day 30, one person 10 a day. The day's counts live in S.said.
 // When it cannot be had: offline, or switched off on the server (503 "off", or 403/404: no such function here) for the rest
 // of the session, or after a 429 for a minute. The option is then not offered at all (HOOK.talk is null).
 const SAY={url:"/api/tour-talk",visit:6,day:30,person:10,cap:6,wait:15000,off:0,until:0,seq:0,v:null,now:()=>Date.now()};
 const sayOn=()=>!SAY.off&&SAY.now()>=SAY.until&&adult()&&typeof fetch==="function"&&globalThis.navigator?.onLine!==false;
 Object.defineProperty(HOOK,"talk",{configurable:true,enumerable:true,get:()=>sayOn()?sayOpen:null,set:()=>{}});
 
-// Today's counts: {dn, n (lines today), pp:{k:{n, b, t, sp, acts}}}.
+// Today's counts: {dn, n (lines today), pp:{k:{n, b, t, sp (the day's gains), lb, lt (its losses, below zero), neg (lines
+// that landed badly), acts (what has been done today)}}}.
 function said(){if(!S.said||S.said.dn!==S.dn)S.said={dn:S.dn,n:0,pp:{}};return S.said}
 const saidK=k=>{const d=said();return d.pp[k]||(d.pp[k]={n:0,b:0,t:0,sp:0,acts:[]})};
 // Active plans / invites agreed to inside AI chat (persisted on S.aiPlans across scenes, Here & 3D).
@@ -69,6 +81,8 @@ function sayActLabel(act,name){
 function sayRunPlan(pl,opts){
   if(!pl||!P[pl.k])return false;
   const k=pl.k, q=P[k], p=pp(k), in3d=!!(opts&&opts.in3d);
+  // A private invitation taken up from the dock: the dock steps aside, and it runs the way a tap on the plan does.
+  if(in3d&&pl.kind==="invite"){if(typeof walk3Close==="function")walk3Close(true);did1(()=>sayRunPlan(pl,{in3d:false}));return true}
   aiPlanDone(pl.id);
   meet(k); p.cx=S.dn;
   if(typeof fxDo==="function")fxDo(k,{b:2,t:2});
@@ -85,6 +99,11 @@ function sayRunPlan(pl,opts){
     });
     if(match&&typeof playDate==="function"){playDate(k,match,DATES[match.plan]); return true;}
     if((typeof wRelDateOk!=="function"||wRelDateOk(k))&&typeof runRelDate==="function"){runRelDate(k); return true;}
+  }
+  // A private invitation is kept only while slipping away is still possible (the gates, the hour, the town's limit);
+  // otherwise it is a conversation.
+  if(pl.kind==="invite"){
+    if(typeof wRelDateOk==="function"&&wRelDateOk(k)&&typeof runRelDate==="function"){runRelDate(k); return true;}
   }
   if(pl.kind==="commit"){
     if(in3d&&typeof walk3Close==="function")walk3Close(true);
@@ -141,11 +160,14 @@ function sayApplyAction(k,o,opts){
   const noNew=typeof limitNow==="function"&&!!limitNow().noNew;
   if(!Array.isArray(dk.acts))dk.acts=[];
   const firstAct=!dk.acts.includes(rawAct);
-  const note=String(o.actionTitle||o.actionNote||"").replace(/[\u0000-\u001f\u007f<>]/g," ").trim().slice(0,45);
+  const note=String(o.actionTitle||o.actionNote||"").replace(/[\u0000-\u001f\u007f<>{}]/g," ").trim().slice(0,45);
   const in3d=!!(opts&&opts.in3d);
 
   if(rawAct==="date"){
     if(!love)return res;
+    // A date said yes to in a live line lands only where the written game would not refuse the same ask (conseq.js:
+    // done with you, a cold mood, an unmet gate, conduct they will not stand, a third ask today). It only looks.
+    if(HOOK.resist(k,"date",1))return res;
     if(firstAct){
       dk.acts.push(rawAct);
       if(p.st===0&&!noNew){if(typeof setSt==="function")setSt(k,1);else p.st=1; res.badges.push("Flirting");}
@@ -158,6 +180,21 @@ function sayApplyAction(k,o,opts){
       res.cta={kind:"date",heart:true,label:"♥ Go on date with "+q.n+" now",run:()=>sayRunPlan(plan,{in3d})};
     }
     log("You and "+q.n+" agreed to go out"+(note?" ("+note+")":"")+".");
+    return res;
+  }
+
+  // "Find me later, alone." Only from someone who can be romanced, in the Evening or at Night, sober, where the town
+  // allows it, when the line itself had spark and slipping away could happen now; once a day. The button runs the same
+  // scene the written game does, which checks again and fades at the door.
+  if(rawAct==="secret_invite"){
+    if(!sayInvOk(k,opts&&opts.sp1!=null?opts.sp1:0))return res;
+    dk.acts.push(rawAct);
+    fxDo(k,{sp:3});
+    const plan=aiPlanAdd({k,kind:"invite",label:"Find "+q.n+" later, alone"});
+    res.plan=plan;
+    res.badges.push("♥ Private Invite");
+    res.cta={kind:"invite",heart:true,label:"♥ Slip away with "+q.n,run:()=>sayRunPlan(plan,{in3d})};
+    log(q.n+" told you where to find "+HOOK.tok("{him:"+k+"}",k)+" later.");
     return res;
   }
 
@@ -291,8 +328,176 @@ function sayApplyAction(k,o,opts){
   return res;
 }
 
-// The visit: the same person in the same slot. Leaving and coming back in the slot continues it.
-function visit(k){const id=k+":"+now();if(!SAY.v||SAY.v.id!==id)SAY.v={id,k,hist:[],n:0,lastImpact:null};return SAY.v}
+// The visit: the same person in the same slot. Leaving and coming back in the slot continues it. pre is how things stood
+// when it opened (their trust, where you stood with them, a cold mood you had earned, a shut-down earlier today): what an
+// action against you has to rest on, so nothing the model says inside the visit can earn it by itself.
+function visit(k){
+  const id=k+":"+now();
+  if(!SAY.v||SAY.v.id!==id){const p=pp(k);SAY.v={id,k,hist:[],n:0,lastImpact:null,pre:{t:p.t,st:stage(k),cold:coldEarned(k),shut:p.shut===S.dn}}}
+  return SAY.v;
+}
+
+// ---------- what a reply can do on the person's own account ----------
+// Six actions against you, and one invitation (secret_invite, in sayApplyAction). The model only asks. Whether an action
+// may be taken, and whether it has been earned, is decided here, twice: sayNeg lists what could land now and goes out with
+// the line, so the prompt offers nothing else; the landing (sayScore) asks again. Who takes which: people.json acts when a
+// pack has it, otherwise what the person is to you.
+//   walk_out          anyone. Earned by how the visit opened (a cold mood you earned, done with you, a shut-down today, a
+//                     lie on record with trust under 35, a broken promise, a missed demand) or by the second line today
+//                     that landed badly. Two days of not speaking; once a person a day.
+//   revoke_access     someone with a place of their own, at trust under 25 or when walking out is earned. Their place is
+//                     closed to you and trust drops 3; once a day.
+//   spread_rumor      a rival, a partner or an ex, the head of a lane, at trust under 35, a grudge of 50 or a line that
+//                     landed badly. A secret they know gets out, else a blind item; once a person in three days.
+//   issue_ultimatum   a creditor (pay), someone with a claim on you who knows of another (drop), a racer (beat), with no
+//                     demand of theirs open. A demand, as the written game makes them.
+//   tip_heat          a rival, an ex or the head of another lane, at trust under 25, where crime exists, with something
+//                     to tell (dirty money, a run this leg, a bar showing, money owed on the river). Once a leg in all.
+//   defect_or_betray  a partner with cause (a leaked secret kept from them, word of you with someone else, two lies, a
+//                     missed demand): love's own ending, with its choice. Or someone close and neglected on your crew:
+//                     three days gone, and the town hears. Once a person.
+// A request that has not been earned is dropped; revoke_access and defect_or_betray then fall back to walking out.
+const SAY_NEG=["walk_out","revoke_access","spread_rumor","issue_ultimatum","tip_heat","defect_or_betray"];
+const SAY_MOOD=["up","flat","down","cold"];
+const sayWho=(k,act,def)=>Array.isArray(P[k].acts)?P[k].acts.includes(act):!!def;
+const sayRival=k=>P[k].ri!=null||!!P[k].guest;
+const sayHead=k=>{const F=FAC();return Object.keys(F).find(f=>F[f].head===k)||""};
+// Money owed to k: Boyd's, or a debt kept under their id.
+const sayOwed=k=>k==="boyd"?S.debt.boyd||0:k!=="fav"&&k!=="since"&&typeof S.debt[k]==="number"?S.debt[k]:0;
+// Someone else you are with that k knows of: not hidden, or word of the two of you has reached k. The one with most spark.
+const sayOther=k=>Object.keys(S.pp).filter(o=>o!==k&&P[o]&&romOk(o)&&partnerK(o)
+    &&(!S.pp[o].hid||arr(S.rumors).some(f=>!f.dead&&ROMTAG.has(f.tag)&&f.target===o&&f.knownBy.includes(k))))
+  .sort((a,b)=>(S.pp[b].sp||0)-(S.pp[a].sp||0)||(a<b?-1:1))[0]||null;
+// The kinds of deadline k could set now, inside the caps demands have (one open a person, three in all, two a person a leg).
+function sayDems(k){
+  if(!S||!P[k])return [];
+  const g=leg(),live=cqDemands();
+  if((g&&g.kind==="epi")||live.some(u=>u.k===k)||live.length>=3||arr(S.ult).filter(u=>u.kind==="demand"&&u.k===k&&u.leg===S.leg).length>=2)return [];
+  const out=[];
+  if(sayOwed(k)>=500)out.push("pay");
+  if(romOk(k)&&claimK(k)&&sayOther(k))out.push("drop");
+  if((sayRival(k)||wTags(k).includes("racer"))&&HOOK.inTown(k))out.push("beat");
+  return out;
+}
+// c is {v (the visit), low (this line landed badly), n (lines today that landed badly, this one counted), dem (the kind of
+// deadline asked for)}.
+function sayWalkOk(k,c){
+  const p=pp(k),pre=c.v.pre||{};
+  return !!(pre.cold||pre.st<0||pre.shut||(p.lied>0&&pre.t<35)||(p.prom&&p.prom.ok===false)||(CQR().miss||{})[k]===S.leg||c.n>=2);
+}
+function sayNegOk(k,act,c){
+  const q=P[k],g=leg();if(!S||!q||HOOK.lockOf(k)||(g&&g.kind==="epi"))return false;
+  const p=pp(k),pre=c.v.pre||{},did=arr(saidK(k).acts).includes(act);
+  switch(act){
+    case "walk_out":return sayWho(k,act,true)&&!did&&sayWalkOk(k,c);
+    case "revoke_access":{const at=venueOf(k);
+      return sayWho(k,act,true)&&!did&&!!at&&!banAt(at)&&banCan(at)&&(pre.t<25||sayWalkOk(k,c))}
+    case "spread_rumor":return sayWho(k,act,sayRival(k)||partnerK(k)||p.st===4||!!sayHead(k))&&!(p.sprDn!=null&&S.dn-p.sprDn<3)
+      &&(pre.t<35||((S.rv[k]||{}).g||0)>=50||!!c.low||c.n>=2);
+    case "issue_ultimatum":{const d=sayDems(k);return sayWho(k,act,true)&&(c.dem?d.includes(c.dem):d.length>0)}
+    case "tip_heat":{const head=sayHead(k);
+      return sayWho(k,act,sayRival(k)||p.st===4||(!!S.faction&&!!head&&head!==S.faction))&&!shieldK(k,"crime")&&crimeOk()&&pre.t<25
+        &&CQR().tipLeg!==S.leg&&tipRoom()>0&&(S.dirty>0||lightBars()>=1||S.debt.boyd>0||arr(S.runs).some(x=>g&&x.dn>=legStart(g)))}
+    case "defect_or_betray":
+      if(p.defDn!=null||!sayWho(k,act,true))return false;
+      if(partnerK(k))return S.sec.some(x=>!x.done&&x.out&&x.k!==k&&rumKept(x).includes(k))
+        ||arr(S.rumors).some(f=>!f.dead&&ROMTAG.has(f.tag)&&f.target&&f.target!==k&&f.knownBy.includes(k))||p.lied>=2||(CQR().miss||{})[k]===S.leg;
+      return betrayers().includes(k);
+  }
+  return false;
+}
+// What could land now, for the request: each action as if this line were to land badly.
+function sayNeg(k){const v=visit(k),c={v,low:true,n:(saidK(k).neg||0)+1};return SAY_NEG.filter(a=>sayNegOk(k,a,c))}
+// Whether a private invitation could land: sp1 is the line's own spark (null when only asking whether one could).
+function sayInvOk(k,sp1){
+  return romOk(k)&&sayWho(k,"secret_invite",true)&&!HOOK.lockOf(k)&&!arr(saidK(k).acts).includes("secret_invite")
+    &&["e","n"].includes(slotId(S.sl))&&!S.drunk&&!limitNow().restraint&&wRelDateOk(k)&&(sp1==null||sp1>=2);
+}
+// Carries out an action against you through the written game's own functions, and returns the caption its panel shows:
+// "" if the game could not carry it out after all, and then nothing has changed. forced is the walk-out that a day's
+// losses bring by themselves: it costs nothing more than the line already did.
+function sayNegDo(k,act,o,forced){
+  const q=P[k],p=pp(k),dk=saidK(k),n=q.n;let cap="";
+  if(act==="walk_out"){
+    if(lockSet(k,forced?{days:2,why:"walkout",cost:{b:0,t:0}}:{days:2,why:"walkout"}))cap=n+" is done talking to you. Give it days, not hours.";
+  }else if(act==="revoke_access"){
+    const at=venueOf(k);
+    if(at&&banSet(at,{by:k,why:"revoked"})){trust(k,-3);cap="You're not welcome at "+L[at].n+". "+n+"'s word."}
+  }else if(act==="spread_rumor"){
+    // What k would pass on: never romance from the young or the shielded, never crime from someone shielded from it.
+    p.sprDn=S.dn;rumorSpread(k,null,f=>rumTalks(k,f));cap=n+" is already talking. The town will hear it.";
+  }else if(act==="issue_ultimatum"){
+    const tpl=String(o.demand||""),owed=sayOwed(k);
+    const u=sayDems(k).includes(tpl)?demandAdd(k,{tpl,o:tpl==="drop"?sayOther(k):tpl==="beat"?k:null,n:tpl==="pay"?cl(owed,500,8000):0,slots:6,shown:1,
+      stake:tpl==="pay"&&k==="boyd"&&crimeOk()?"heat":undefined}):null;
+    if(u)cap=u.label+".";
+  }else if(act==="tip_heat"){
+    if(tipHeat(cl(Math.round(+o.heat)||15,15,25))>0){CQ().tipLeg=S.leg;if(lightBars()>=2)descWrite(k);cap=n+" makes a call. The patrol has your hull."}
+  }else if(act==="defect_or_betray"){
+    if(partnerK(k)){p.defDn=S.dn;p.endLive=now();pq("end:"+k);cap=n+" is ending it."}
+    else if(lockSet(k,{days:3,why:"defect"})){p.defDn=S.dn;rumorLog({tag:"defect",target:k});cap=n+" is taking other calls now."}
+  }
+  if(cap){if(!Array.isArray(dk.acts))dk.acts=[];dk.acts.push(act)}
+  return cap;
+}
+// One reply lands, the same in the dialog and on the dock: the line is counted, its numbers are clamped and applied, the
+// mood moves, the note is remembered, and what the reply does is carried out. Gains stop at SAY.cap a person a day; losses
+// are never capped. A reply lifts a mood freely (a cold you earned thaws one step only, to down, as listening does),
+// lowers it one step, and reaches cold only when the line landed badly, which makes it a cold you earned. Returns
+// {gb, gt, gsp, neg, res}: neg is {act, cap} when an action against you landed, and then the conversation is over; res is
+// what a deal gave (sayApplyAction).
+function sayScore(k,o,in3d){
+  const p=pp(k),v=visit(k),d=said(),dk=saidK(k),love=romOk(k);
+  d.n++;dk.n++;v.n++;
+  meet(k);p.cx=S.dn;
+  const int=(x,lo,hi)=>cl(Math.round(+x)||0,lo,hi),room=sum=>Math.max(0,SAY.cap-Math.max(0,sum||0));
+  let gb=int(o.bond,-6,4),gt=int(o.trust,-8,4),gsp=love?int(o.spark,-5,5):0;
+  const sp1=gsp;
+  if(gb>0)gb=Math.min(gb,room(dk.b));if(gt>0)gt=Math.min(gt,room(dk.t));if(gsp>0)gsp=Math.min(gsp,room(dk.sp));
+  // A line that landed badly: a falling number, or a reply that asks to act against you.
+  const raw=String(o.action||"none").toLowerCase().trim(),asked=SAY_NEG.includes(raw),low=gb<0||gt<0||gsp<0;
+  if(low||asked)dk.neg=(dk.neg||0)+1;
+  const c={v,low,n:dk.neg||0,dem:raw==="issue_ultimatum"?String(o.demand||"none"):""};
+  let act=null,forced=false;
+  if(asked){
+    if(sayNegOk(k,raw,c))act=raw;
+    else if((raw==="revoke_access"||raw==="defect_or_betray")&&sayNegOk(k,"walk_out",c))act="walk_out";
+  }
+  // Walking out has its own price (lockSet), in place of the line's bond and trust.
+  if(act==="walk_out"){gb=0;gt=0}
+  if(gb>0)dk.b=Math.max(0,dk.b||0)+gb;else dk.lb=(dk.lb||0)+gb;
+  if(gt>0)dk.t=Math.max(0,dk.t||0)+gt;else dk.lt=(dk.lt||0)+gt;
+  if(gsp>0)dk.sp=Math.max(0,dk.sp||0)+gsp;
+  const fx={};if(gb)fx.b=gb;if(gt)fx.t=gt;if(gsp)fx.sp=gsp;
+  const at=Math.max(0,SAY_MOOD.indexOf(p.mood)),to=SAY_MOOD.indexOf(o.mood);
+  let cold=false;
+  if(to>=0){
+    let i=to<=at?to:at+1;
+    if(i<at&&coldEarned(k))i=2;
+    if(i===3&&at<3&&!(low||asked))i=2;
+    if(i!==at){fx.mood=SAY_MOOD[i];cold=i===3}
+  }
+  const note=String(o.note||"").replace(/[\u0000-\u001f\u007f<>{}]/g," ").replace(/\s+/g," ").trim().slice(0,90);
+  if(note&&!arr(p.mem).some(m=>String(m).toLowerCase()===note.toLowerCase()))fx.mem=note;
+  fxDo(k,fx);
+  if(cold)p.coldDn=S.dn;
+  // A day's losses with one person reaching trust 16 or bond 12: they walk out, whatever the reply asked for.
+  const g=leg();
+  if(!act&&low&&((dk.lt||0)<=-16||(dk.lb||0)<=-12)&&!HOOK.lockOf(k)&&!(g&&g.kind==="epi")&&!arr(dk.acts).includes("walk_out")){act="walk_out";forced=true}
+  let neg=null,res={badges:[],plan:null,cta:null,didFollow:false};
+  if(act){const cap=sayNegDo(k,act,o,forced);if(cap)neg={act,cap,forced}}
+  if(!neg)res=sayApplyAction(k,o,{in3d:!!in3d,sp1});
+  // The word that went out with this line (sayRum) has now been said to your face: the greeting will not repeat it.
+  for(const id of arr(v.rum)){const f=arr(S.rumors).find(x=>x.id===id);if(f&&!f.read.includes(k))f.read.push(k)}
+  return {gb,gt,gsp,neg,res};
+}
+// An action against you plays as one panel: what they said, then what it did, in the game's own words. The conversation
+// is over, and leaving the panel spends the slot, as leaving any conversation does.
+function sayNegScene(k,say,cap){
+  const q=P[k],v=visit(k);
+  sayVoiceStop();v.lastImpact=null;HOOK.shut();
+  modal(q.n,`<p class="say"><b>${esc(q.n)}</b> ${esc(say)}</p><p class="cap">${esc(cap)}</p>`,[["Go on",()=>sayBye(k)]],0,sayPanel(k,!!v.remote));
+}
 // The lines left to say to k now. Someone who is not speaking to you (a lockout, conseq.js) takes none, which also takes
 // "in your own words" off every menu that offers it.
 const sayLeft=k=>{if(HOOK.lockOf(k))return 0;const id=k+":"+now(),vn=SAY.v&&SAY.v.id===id?SAY.v.n:0;return Math.min(SAY.visit-vn,SAY.day-said().n,SAY.person-saidK(k).n)};
@@ -433,7 +638,7 @@ function sayOpen(k,o){
     x+=`<label class="sayl" for="say">${remote?"On the phone with ":"Say something to "}${esc(q.n)}</label>`+
       `<div class="say-in-row"><input id="say" class="sayin" type="text" maxlength="200" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" aria-describedby="say-note">${micBtn}${spkBtn}</div>`+
       chipHtml+
-      `<p class="fine" id="say-note">An AI model reads what you type and replies in character — plans, dates, and tips you agree to carry into the game.</p>`;
+      `<p class="fine" id="say-note">An AI model reads what you type and replies in character. Deals you make carry into the game. So does a line that lands badly.</p>`;
     // Say it waits for words: a tap with nothing typed would only redraw this.
     ch.push(["Say it",()=>saySend(k),true]);
   // Not speaking to you: no words go through. Leaving closes the panel, and spends the slot only if one was owed.
@@ -553,14 +758,37 @@ function sayRel(k,p,love){
   if(bars>=2&&!(CITY0&&CITY0.crime===false)&&!(q&&arr(q.shield).includes("crime")))o.heat=bars;
   return Object.keys(o).length?o:null;
 }
-// Compact capability flags so Gemini knows what real game outcomes are possible right now.
+// Compact capability flags so Gemini knows what real game outcomes are possible right now: the deals, and what this
+// person could do against you (neg), the kinds of deadline (dem) and a private invitation (inv).
 function sayCaps(k,love,remote){
   const o={};
   if(love&&typeof HOOK.heartOk==="function"&&HOOK.heartOk(k,{heart:true,gate:"ask"}))o.date=1;
   if(love&&typeof wRelDefineStep==="function"&&wRelDefineStep(k))o.commit=1;
   if(typeof wIsGrudgeRacer==="function"&&wIsGrudgeRacer(k))o.race=1;
   if(!remote&&(typeof walk3Ok!=="function"||walk3Ok(S.at)))o.walk=1;
+  const neg=sayNeg(k);if(neg.length)o.neg=neg;
+  if(neg.includes("issue_ultimatum"))o.dem=sayDems(k);
+  if(love&&sayInvOk(k,null))o.inv=1;
   return Object.keys(o).length?o:null;
+}
+// The two things that have reached k about you and have not been said yet, as a tag and the id of whoever each is about:
+// the server writes the sentence. They are chosen once a visit, so the scene stays the same from line to line.
+function sayRum(k,v){
+  if(!v.rum)v.rum=rumPick(k).map(f=>f.id);
+  return v.rum.map(id=>arr(S.rumors).find(f=>f.id===id&&!f.dead)).filter(Boolean).map(f=>({t:f.tag,o:f.target||""}));
+}
+// The deadlines k would know of: their own demands and ultimatums, and anyone's demand for money or a race.
+function sayUlts(k){
+  const n4=SL().length,out=[];
+  for(const u of arr(S.ult)){
+    if(u.done||out.length>=3)continue;
+    const own=u.k===k,t=u.kind==="demand"?u.tpl:"ult";
+    if(!own&&t!=="pay"&&t!=="beat")continue;
+    const row={t,left:Math.max(0,(u.dueSl!=null?u.due*n4+u.dueSl:(u.due+1)*n4)-now())};
+    if(own)row.own=1;if(u.o)row.o=u.o;
+    out.push(row);
+  }
+  return out;
 }
 // The body: short fields only, as tour-talk.mts reads them.
 function sayBody(k,t,remote){
@@ -581,6 +809,14 @@ function sayBody(k,t,remote){
   const rv=sayRv(k);if(rv)b.rv=rv;
   const rl=sayRel(k,p,love);if(rl)b.rel=rl;
   const cp=sayCaps(k,love,remote);if(cp)b.caps=cp;
+  // The consequence spine: word that has reached them, your lane and whether it is theirs, deadlines, and whether you
+  // have already pushed today (a shut-down, or a second push of a kind) or are under their gate.
+  const rum=sayRum(k,v);if(rum.length)b.rum=rum;
+  if(S.faction){const F=FAC(),mine=F[S.faction],theirs=Object.keys(F).find(f=>F[f].head===k||arr(F[f].key).includes(k));
+    if(mine)b.fac={f:S.faction,own:theirs?(theirs===S.faction?1:-1):0}}
+  const ul=sayUlts(k);if(ul.length)b.ults=ul;
+  if(p.shut===S.dn||(p.rx&&p.rx.dn===S.dn&&Object.values(p.rx.n||{}).some(x=>x>=2)))b.push=1;
+  if(!gatePass(k))b.gate=1;
   return b;
 }
 function saySend(k){
@@ -597,39 +833,34 @@ function saySend(k){
       if(st===403||st===404||st===405||st===503)SAY.off=1;else if(st===429)SAY.until=SAY.now()+60000;
       sayFail(k,st)});
 }
-// The reply lands: shown escaped, its numbers clamped (−3 to 3 a line, ±6 a day per person), applied through FX + structured actions.
+// The reply lands: shown escaped, and everything it changes goes the way a tap's changes do (did1): the numbers and what
+// the reply does (sayScore), then either the box again for the next line, or, when the reply acted against you, one panel
+// that ends the conversation.
 function sayLand(k,t,o){
   const q=P[k],v=visit(k),say=String(o&&o.say||"").replace(/[\u0000-\u001f\u007f]/g," ").trim().slice(0,420);
   if(!say||S.over)return sayFail(k,0);
   if(o.crisis){HOOK.shut();modal("A moment out of the game",`<p>${esc(say)}</p>`,[["Back to the game",()=>sayOpen(k,{remote:v.remote})]]);return}
-  const d=said(),dk=saidK(k);d.n++;dk.n++;v.n++;
-  const lim=(x,sum,lo=-3,hi=3)=>cl(cl(Math.round(+x)||0,lo,hi),-SAY.cap-sum,SAY.cap-sum);
-  const gb=lim(o.bond,dk.b),gt=lim(o.trust,dk.t);
-  const love=typeof romOk==="function"&&romOk(k);
-  const gsp=love&&o.spark?lim(o.spark,dk.sp||0,-2,3):0;
-  dk.b+=gb;dk.t+=gt;dk.sp=(dk.sp||0)+gsp;
-  const fx={};if(gb)fx.b=gb;if(gt)fx.t=gt;if(gsp)fx.sp=gsp;
-  if(["up","flat","down","cold"].includes(o.mood))fx.mood=o.mood;
-  const note=String(o.note||"").replace(/[\u0000-\u001f\u007f<>]/g," ").replace(/\s+/g," ").trim().slice(0,90);
-  if(note&&!arr(pp(k).mem).some(m=>String(m).toLowerCase()===note.toLowerCase()))fx.mem=note;
-  const a=snap(),spBefore=typeof sparkTell==="function"?sparkTell(k):"";
-  pp(k).cx=S.dn;
-  fxDo(k,fx);
-  const actRes=sayApplyAction(k,o,{in3d:false});
-  if(v.n===1)xp("charm");
-  v.hist.push({r:"me",t},{r:"them",t:say});v.hist=v.hist.slice(-8);
-  log(q.n+": "+say);blog(q.n+": "+say);
-  const spAfter=love&&typeof sparkTell==="function"?sparkTell(k):"";
-  const ds=deltas(a,snap());
-  if(gsp>0&&spAfter&&spAfter!==spBefore)ds.push(q.n+": "+spAfter);
-  const impBadges=[];
-  if(gb)impBadges.push((gb>0?"+":"")+gb+" Bond");
-  if(gt)impBadges.push((gt>0?"+":"")+gt+" Trust");
-  if(gsp)impBadges.push(gsp>0?"♥ Spark up":"Spark cooled");
-  for(const b of actRes.badges){impBadges.push(b); ds.push(q.n+": "+b);}
-  v.lastImpact=(impBadges.length||actRes.cta)?{badges:impBadges,cta:actRes.cta}:null;
+  const love=typeof romOk==="function"&&romOk(k),more=[];
+  did1(()=>{
+    const spBefore=love&&typeof sparkTell==="function"?sparkTell(k):"";
+    const r=sayScore(k,o,false),gb=r.gb,gt=r.gt,gsp=r.gsp;
+    if(v.n===1)xp("charm");
+    v.hist.push({r:"me",t},{r:"them",t:say});v.hist=v.hist.slice(-8);
+    log(q.n+": "+say);blog(q.n+": "+say);
+    if(r.neg){sayNegScene(k,say,r.neg.cap);return}
+    const spAfter=love&&typeof sparkTell==="function"?sparkTell(k):"";
+    if(gsp>0&&spAfter&&spAfter!==spBefore)more.push(q.n+": "+spAfter);
+    const impBadges=[];
+    if(gb)impBadges.push((gb>0?"+":"")+gb+" Bond");
+    if(gt)impBadges.push((gt>0?"+":"")+gt+" Trust");
+    if(gsp)impBadges.push(gsp>0?"♥ Spark up":"Spark cooled");
+    for(const b of r.res.badges){impBadges.push(b);more.push(q.n+": "+b)}
+    v.lastImpact=(impBadges.length||r.res.cta)?{badges:impBadges,cta:r.res.cta}:null;
+    HOOK.shut();sayOpen(k,{remote:v.remote});
+  });
+  // What changed pops up from did1; the spark tell and what a deal gave are added to it.
+  if(more.length)HOOK.toast(more);
   if(sayVoiceOn())saySpeak(k,say);
-  HOOK.shut();sayOpen(k,{remote:v.remote});render();HOOK.toast(ds);
 }
 function sayFail(k,st){
   const v=visit(k);HOOK.shut();
@@ -649,4 +880,5 @@ function sayBack(k){
 }
 function sayBye(k){sayVoiceStop();const v=visit(k);if((v.n||v.owe)&&!v.spent){v.spent=1;afterScene(1)}}
 
-if(window.__tourTest)window.__k8=Object.assign(window.__k8||{},{SAY,sayBody,sayOpen,sayPrompts,said,visit,sayLeft,sayLand,sayApplyAction,aiPlans,sayRunPlan});
+if(window.__tourTest)window.__k8=Object.assign(window.__k8||{},{SAY,sayBody,sayOpen,sayPrompts,said,visit,sayLeft,sayLand,sayApplyAction,aiPlans,sayRunPlan,
+  sayScore,sayNeg,sayNegOk,sayDems,sayInvOk});

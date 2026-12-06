@@ -231,7 +231,7 @@ function hereView(){
     for(const pl of aiPlans()){
       if(!P[pl.k]||!HOOK.inTown(pl.k))continue;
       const q=P[pl.k], where=HOOK.where(pl.k);
-      const badge=pl.kind==="date"?"♥ Date Plan":pl.kind==="commit"?"♥ Talk For Real":pl.kind==="race"?"⚡ Water Challenge":pl.kind==="walk"?"Walk Together":"Active Plan";
+      const badge=pl.kind==="date"?"♥ Date Plan":pl.kind==="invite"?"♥ Private Invite":pl.kind==="commit"?"♥ Talk For Real":pl.kind==="race"?"⚡ Water Challenge":pl.kind==="walk"?"Walk Together":"Active Plan";
       const sub=(pl.label||q.n)+(where&&where!==S.at&&L[where]?" · At "+L[where].n:" · Ready now");
       wait.push(`<button type="button" class="row-b new plan-b" data-x="${xa(()=>sayRunPlan(pl))}" aria-label="${esc(badge+" with "+q.n)}">${faceStub(pl.k,pp(pl.k).mood,30)}<span><b>${esc(badge)} · ${esc(q.n)}</b>${esc(sub)}</span></button>`);
     }

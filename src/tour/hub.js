@@ -121,7 +121,7 @@ function walk3SyncPlans(){
   HUB_INV=null;
   const pl=list.find(x=>hereIds.has(x.k))||list.find(x=>HOOK&&HOOK.inTown&&HOOK.inTown(x.k));
   if(pl&&P&&P[pl.k]){
-    const icon=pl.kind==="date"||pl.kind==="commit"?"♥":pl.kind==="race"?"⚡":"★";
+    const icon=pl.kind==="date"||pl.kind==="commit"||pl.kind==="invite"?"♥":pl.kind==="race"?"⚡":"★";
     const hereNow=hereIds.has(pl.k);
     pill.hidden=false;
     pill.className="hub-plan";
@@ -835,24 +835,22 @@ function walk3Live3dSend(rawText){
         modal("A moment out of the game",`<p>${esc(say)}</p>`,[["Back to the game",()=>walk3Open()]]);
         return;
       }
-      const d=said(), dk=saidK(id);
-      d.n++; dk.n++; if(v) v.n++;
-      const lim=(x,sum,lo=-3,hi=3)=>cl(cl(Math.round(+x)||0,lo,hi),-SAY.cap-sum,SAY.cap-sum);
-      const gb=lim(o.bond,dk.b), gt=lim(o.trust,dk.t);
-      const love=typeof romOk==="function"&&romOk(id);
-      const gsp=love&&o.spark?lim(o.spark,dk.sp||0,-2,3):0;
-      dk.b+=gb; dk.t+=gt; dk.sp=(dk.sp||0)+gsp;
-      const fx={}; if(gb) fx.b=gb; if(gt) fx.t=gt; if(gsp) fx.sp=gsp;
-      if(["up","flat","down","cold"].includes(o.mood)) fx.mood=o.mood;
-      const note=String(o.note||"").replace(/[\u0000-\u001f\u007f<>]/g," ").replace(/\s+/g," ").trim().slice(0,90);
-      if(note&&!arr(pp(id).mem).some(m=>String(m).toLowerCase()===note.toLowerCase())) fx.mem=note;
-      pp(id).cx=S.dn;
-      if(typeof fxDo==="function") fxDo(id,fx);
-      const actRes=typeof sayApplyAction==="function"?sayApplyAction(id,o,{in3d:true}):{badges:[],cta:null};
-      if(v){
-        v.hist.push({r:"me",t:text},{r:"them",t:say});
-        v.hist=v.hist.slice(-8);
-      }
+      // The reply lands the way it does in the dialog (talk.js sayScore), through did1 like any tap: the same clamps,
+      // the same day's cap on gains, the same checks on what it may do.
+      let r=null;
+      did1(()=>{
+        r=sayScore(id,o,true);
+        if(v){
+          v.hist.push({r:"me",t:text},{r:"them",t:say});
+          v.hist=v.hist.slice(-8);
+        }
+        // An action against you ends the conversation: the dock steps aside for its one panel, as it does for any scene.
+        if(r.neg){walk3Close(true); sayNegScene(id,say,r.neg.cap);}
+      });
+      if(r.neg) return;
+      // Should anything the reply set off open a scene, the dock steps aside for it too.
+      if(HOOK.isOpen()){walk3Close(true); return;}
+      const gb=r.gb, gt=r.gt, gsp=r.gsp, actRes=r.res;
       const parts=[];
       if(gb) parts.push((gb>0?"+":"")+gb+" Bond");
       if(gt) parts.push((gt>0?"+":"")+gt+" Trust");
