@@ -23,6 +23,7 @@ export type PhoneTab = 'today' | 'map' | 'people' | 'style' | 'race';
 
 export interface WorldHudCallbacks {
   onOpenQuickRace: (siteId?: string) => void;
+  onStartCruise: () => void;
   onLaunchStoryRace: (cfg: NonNullable<StoryChoice['launchDuel']>) => void;
   onWalkTo: (x: number, z: number, npcId?: string) => void;
   onTeleportTo: (x: number, z: number) => void;
@@ -56,6 +57,7 @@ export class WorldHud {
   private elPhoneMeta = document.getElementById('wPhoneMeta')!;
   private elPhoneDot = document.getElementById('wPhoneDot')!;
   private elLocBtn = document.getElementById('wLocBtn')!;
+  private elCruiseBtn = document.getElementById('wCruiseBtn')!;
   private elRaceBtn = document.getElementById('wRaceBtn')!;
   private elToast = document.getElementById('wToast')!;
   private elWorldPerf = document.getElementById('wPerf')!;
@@ -109,9 +111,11 @@ export class WorldHud {
     this.elObjBtn.addEventListener('click', () => this.cb.onObjectiveTap());
     this.elPhoneBtn.addEventListener('click', () => this.openPhone('today'));
     this.elLocBtn.addEventListener('click', () => {
-      const next: WorldLocationId = this.cb.getLocation() === 'sandbar' ? 'basin' : 'sandbar';
+      const cur = this.cb.getLocation();
+      const next: WorldLocationId = cur === 'basin' ? 'sandbar' : cur === 'sandbar' ? 'stiltsville' : 'basin';
       this.cb.onSwitchLocation(next);
     });
+    this.elCruiseBtn.addEventListener('click', () => this.cb.onStartCruise());
     this.elRaceBtn.addEventListener('click', () => this.cb.onOpenQuickRace());
     this.elCtxBtn.addEventListener('click', () => {
       if (this.currentCtx) this.cb.onTriggerContext(this.currentCtx);
@@ -182,8 +186,8 @@ export class WorldHud {
     this.elPhoneMeta.textContent = `D${st.day} · ${sm.short} · $${st.cash.toLocaleString()}`;
     this.elPhoneDot.hidden = st.openingStep >= 4;
     this.elPhoneHeadMeta.textContent = `Day ${st.day} · ${sm.label} (${sm.hourLabel}) · $${st.cash.toLocaleString()} · ${st.energy}% EN`;
-    this.elLocBtn.textContent = loc === 'sandbar' ? 'BASIN' : 'SANDBAR';
-    this.elLocBtn.classList.toggle('is-sandbar', loc === 'sandbar');
+    this.elLocBtn.textContent = loc === 'basin' ? 'SANDBAR' : loc === 'sandbar' ? 'STILTS' : 'BASIN';
+    this.elLocBtn.classList.toggle('is-sandbar', loc !== 'basin');
   }
 
   public updateFrame(zone: string, ctx: NearbyContext | null, fps: number, draws: number): void {
@@ -529,20 +533,22 @@ export class WorldHud {
         sec.innerHTML = `<div class="ph-k">${g.title}</div>`;
         for (const d of MAP_DESTINATIONS.filter(x => x.group === g.k)) {
           const isStoryChela = d.id === 'casa' && st.openingStep === 2;
-          const isSandbarCard = d.location === 'sandbar';
+          const isFeatured3D = d.location === 'sandbar' || d.location === 'stiltsville' || d.location === 'cruise';
           const badge =
-            d.location === 'sandbar'
-              ? curLoc === 'sandbar'
-                ? 'HERE · 3D'
-                : 'RIDE 3D'
-              : d.group === 'waterfront'
-                ? 'WALK'
-                : d.group === 'landing'
-                  ? 'RIDE'
-                  : 'VISIT';
+            d.location === 'cruise'
+              ? 'RIDE 3D'
+              : d.location === 'sandbar' || d.location === 'stiltsville'
+                ? curLoc === d.location
+                  ? 'HERE · 3D'
+                  : 'GO 3D'
+                : d.group === 'waterfront'
+                  ? 'WALK'
+                  : d.group === 'landing'
+                    ? 'RIDE'
+                    : 'VISIT';
           const card = document.createElement('button');
           card.type = 'button';
-          card.className = `ph-dest ${isStoryChela || isSandbarCard ? 'is-obj' : ''}`;
+          card.className = `ph-dest ${isStoryChela || isFeatured3D ? 'is-obj' : ''}`;
           card.innerHTML = `
             <div class="pd-main">
               <b>${isStoryChela ? '★ ' : ''}${esc(d.name)}</b>
@@ -554,6 +560,8 @@ export class WorldHud {
             this.closePhone();
             if (d.id === 'casa' && st.openingStep === 2) {
               this.openStoryBeat('open_chela');
+            } else if (d.location === 'cruise') {
+              this.cb.onStartCruise();
             } else if (d.location) {
               this.cb.onSwitchLocation(d.location, d.walkSpot);
             } else if (d.walkSpot) {
@@ -580,9 +588,13 @@ export class WorldHud {
 
       const hereSec = document.createElement('div');
       hereSec.className = 'ph-sec';
-      hereSec.innerHTML = `<div class="ph-k">${
-        curLoc === 'sandbar' ? 'ON HAULOVER SANDBAR & YACHT RIGHT NOW' : 'ON THE WATERFRONT RIGHT NOW'
-      } (${present.length})</div>`;
+      const hereTitle =
+        curLoc === 'sandbar'
+          ? 'ON HAULOVER SANDBAR & YACHT RIGHT NOW'
+          : curLoc === 'stiltsville'
+            ? 'ON STILTSVILLE OFFSHORE DECK RIGHT NOW'
+            : 'ON THE WATERFRONT RIGHT NOW';
+      hereSec.innerHTML = `<div class="ph-k">${hereTitle} (${present.length})</div>`;
       for (const p of present) {
         const rel = this.bridge.getRel(p.cast.id);
         const btn = document.createElement('button');
@@ -609,7 +621,7 @@ export class WorldHud {
       const awaySec = document.createElement('div');
       awaySec.className = 'ph-sec';
       awaySec.innerHTML = `<div class="ph-k">${
-        curLoc === 'sandbar'
+        curLoc !== 'basin'
           ? 'AT THE BASIN & AROUND MIAMI (SWITCH LOCATION OR TIME)'
           : 'ELSEWHERE IN MIAMI (CHANGE TIME SLOT TO MEET)'
       }</div>`;

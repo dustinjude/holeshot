@@ -13,13 +13,21 @@ import {
   buildSandbarWorld,
   isInsideSandbarWalkable,
   SANDBAR_CAST_SPOTS,
-  SANDBAR_YACHT_Z,
   sandbarGroundY,
   sandbarZoneLabel,
   type SandbarRig,
 } from './sandbar.ts';
+import {
+  buildStiltsvilleWorld,
+  isInsideStiltsvilleWalkable,
+  STILTSVILLE_CAST_SPOTS,
+  STILT_Z,
+  stiltsvilleGroundY,
+  stiltsvilleZoneLabel,
+  type StiltsvilleRig,
+} from './stiltsville.ts';
 
-export type WorldLocationId = 'basin' | 'sandbar';
+export type WorldLocationId = 'basin' | 'sandbar' | 'stiltsville';
 
 interface TimePalette extends CoursePalette {
   glow: number;
@@ -437,10 +445,11 @@ export class WaterfrontWorld {
   private rimLight = new THREE.DirectionalLight(0x88dcff, 0.55);
   private fog = new THREE.FogExp2(0xcef2f8, 0.0022);
 
-  // Environment containers (shared sky + 3-light rig across The Basin & Haulover Sandbar!)
+  // Environment containers (shared sky + 3-light rig across The Basin, Haulover Sandbar & Stiltsville!)
   private location: WorldLocationId = 'basin';
   private basinGroup = new THREE.Group();
   private sandbarRig: SandbarRig | null = null;
+  private stiltsvilleRig: StiltsvilleRig | null = null;
   private skyMat!: THREE.ShaderMaterial;
   private waterMat!: THREE.ShaderMaterial;
   private deckMat!: THREE.MeshStandardMaterial;
@@ -1100,6 +1109,22 @@ export class WaterfrontWorld {
     this.envTex = buildCoastalEnv(this.renderer, pal);
     this.scene.environment = this.envTex;
     this.syncSandbarAtmosphere(slot);
+    this.syncStiltsvilleAtmosphere(slot);
+  }
+
+  private syncStiltsvilleAtmosphere(slot: SlotId): void {
+    if (!this.stiltsvilleRig) return;
+    const pal = SLOT_PALETTES[slot] || SLOT_PALETTES.e;
+    const wm = this.stiltsvilleRig.waterMat;
+    wm.uniforms.uDeep.value.set(pal.deep);
+    wm.uniforms.uShal.value.set(pal.shal);
+    wm.uniforms.uZen.value.set(pal.zen);
+    wm.uniforms.uHor.value.set(pal.hor);
+    wm.uniforms.uSun.value.set(pal.sun[0], pal.sun[1], pal.sun[2]).normalize();
+    wm.uniforms.uSunCol.value.set(pal.sunCol || '#fff4de');
+    wm.uniforms.uFogCol.value.set(pal.hor);
+    wm.uniforms.uFogD.value = pal.fog * 0.90;
+    wm.uniforms.uGlow.value = pal.glow;
   }
 
   private syncSandbarAtmosphere(slot: SlotId): void {
@@ -1137,11 +1162,15 @@ export class WaterfrontWorld {
   }
 
   private groundY(x: number, z: number): number {
-    return this.location === 'sandbar' ? sandbarGroundY(x, z) : 0;
+    if (this.location === 'sandbar') return sandbarGroundY(x, z);
+    if (this.location === 'stiltsville') return stiltsvilleGroundY(x, z);
+    return 0;
   }
 
   private canWalk(x: number, z: number): boolean {
-    return this.location === 'sandbar' ? isInsideSandbarWalkable(x, z) : isInsideWalkable(x, z);
+    if (this.location === 'sandbar') return isInsideSandbarWalkable(x, z);
+    if (this.location === 'stiltsville') return isInsideStiltsvilleWalkable(x, z);
+    return isInsideWalkable(x, z);
   }
 
   public setLocation(loc: WorldLocationId, spawn?: { x: number; z: number; yaw?: number }): void {
@@ -1155,10 +1184,21 @@ export class WaterfrontWorld {
       );
       this.scene.add(this.sandbarRig.group);
       this.syncSandbarAtmosphere(this.bridge.state.slot);
+    } else if (loc === 'stiltsville' && !this.stiltsvilleRig) {
+      this.stiltsvilleRig = buildStiltsvilleWorld(
+        this.loader,
+        this.waterNoiseTex,
+        this.maxAniso,
+        () => this.envTex,
+        name => this.loadHubProp(name)
+      );
+      this.scene.add(this.stiltsvilleRig.group);
+      this.syncStiltsvilleAtmosphere(this.bridge.state.slot);
     }
     this.location = loc;
     this.basinGroup.visible = loc === 'basin';
     if (this.sandbarRig) this.sandbarRig.group.visible = loc === 'sandbar';
+    if (this.stiltsvilleRig) this.stiltsvilleRig.group.visible = loc === 'stiltsville';
 
     this.talkTargetId = null;
     this.walkGoal = null;
@@ -1170,6 +1210,12 @@ export class WaterfrontWorld {
       this.heroYaw = spawn?.yaw ?? 0.0;
       this.camYaw = 0.05;
       this.camPitch = 0.21;
+    } else if (loc === 'stiltsville') {
+      this.heroX = spawn?.x ?? 0.0;
+      this.heroZ = spawn?.z ?? -1.6;
+      this.heroYaw = spawn?.yaw ?? 0.0;
+      this.camYaw = 0.04;
+      this.camPitch = 0.20;
     } else {
       this.heroX = spawn?.x ?? 0.0;
       this.heroZ = spawn?.z ?? 1.6;
@@ -1265,7 +1311,12 @@ export class WaterfrontWorld {
             const c = this.bridge.getCast(entry.id);
             return c ? [{ cast: c, spot: entry.spot, isObjective: entry.id === 'chloe' || entry.id === 'amara' }] : [];
           })
-        : this.bridge.presentOnWaterfront();
+        : this.location === 'stiltsville'
+          ? STILTSVILLE_CAST_SPOTS.flatMap(entry => {
+              const c = this.bridge.getCast(entry.id);
+              return c ? [{ cast: c, spot: entry.spot, isObjective: entry.id === 'boyd' || entry.id === 'camille' }] : [];
+            })
+          : this.bridge.presentOnWaterfront();
 
     const key = `${this.location}:${this.bridge.state.slot}:${this.bridge.state.openingStep}:${present.map(p => p.cast.id + (p.isObjective ? '*' : '')).join(',')}`;
     if (key === this.loadedSlotKey) return;
@@ -1473,7 +1524,11 @@ export class WaterfrontWorld {
 
     const activePicks = [
       ...this.npcPickTargets,
-      ...(this.location === 'sandbar' && this.sandbarRig ? this.sandbarRig.pickTargets : this.pickTargets),
+      ...(this.location === 'sandbar' && this.sandbarRig
+        ? this.sandbarRig.pickTargets
+        : this.location === 'stiltsville' && this.stiltsvilleRig
+          ? this.stiltsvilleRig.pickTargets
+          : this.pickTargets),
     ];
 
     // 1. Check NPCs & hotspots first
@@ -1498,8 +1553,13 @@ export class WaterfrontWorld {
       }
     }
 
-    // 2. Otherwise check walkable floor (Basin dock or Haulover Sandbar + Superyacht deck)
-    const floors = this.location === 'sandbar' && this.sandbarRig ? this.sandbarRig.walkFloors : this.walkFloorMeshes;
+    // 2. Otherwise check walkable floor (Basin dock, Haulover Sandbar + Superyacht, or Stiltsville Stilt-House)
+    const floors =
+      this.location === 'sandbar' && this.sandbarRig
+        ? this.sandbarRig.walkFloors
+        : this.location === 'stiltsville' && this.stiltsvilleRig
+          ? this.stiltsvilleRig.walkFloors
+          : this.walkFloorMeshes;
     const floorHits = this.raycaster.intersectObjects(floors, false);
     if (floorHits.length) {
       const pt = floorHits[0].point;
@@ -1530,7 +1590,11 @@ export class WaterfrontWorld {
     if (best) return best;
 
     const hotspots =
-      this.location === 'sandbar' && this.sandbarRig ? this.sandbarRig.hotspotRings : this.hotspotRings;
+      this.location === 'sandbar' && this.sandbarRig
+        ? this.sandbarRig.hotspotRings
+        : this.location === 'stiltsville' && this.stiltsvilleRig
+          ? this.stiltsvilleRig.hotspotRings
+          : this.hotspotRings;
     for (const { def } of hotspots) {
       const d = Math.hypot(def.x - this.heroX, def.z - this.heroZ);
       if (d <= def.radius && (!best || d < best.dist)) {
@@ -1548,6 +1612,7 @@ export class WaterfrontWorld {
 
   public currentZoneLabel(): string {
     if (this.location === 'sandbar') return sandbarZoneLabel(this.heroX, this.heroZ);
+    if (this.location === 'stiltsville') return stiltsvilleZoneLabel(this.heroX, this.heroZ);
     if (this.heroZ < -10.0) return 'BAY 7 · PADDOCK APRON';
     if (this.heroX < -6.6) return 'CAFÉ SERENO · VELVET DECK';
     if (this.heroX > 6.6) return 'EAST JETTY · SOUND STAGE';
@@ -1596,6 +1661,16 @@ export class WaterfrontWorld {
         beam.rotation.z = Math.sin(this.clock * 0.85 + idx * 1.4) * 0.24;
       });
       for (const h of sb.hotspotRings) {
+        h.ring.scale.setScalar(1 + 0.06 * Math.sin(this.clock * 3.2 + h.def.x));
+      }
+    } else if (this.location === 'stiltsville' && this.stiltsvilleRig) {
+      const st = this.stiltsvilleRig;
+      st.waterMat.uniforms.uT.value = this.clock;
+      for (const b of st.bobbers) {
+        b.obj.position.y = b.baseY + Math.sin(this.clock * b.freq + b.phase) * b.amp;
+        b.obj.rotation.z = Math.sin(this.clock * b.freq * 0.78 + b.phase) * (b.roll ?? 0.018);
+      }
+      for (const h of st.hotspotRings) {
         h.ring.scale.setScalar(1 + 0.06 * Math.sin(this.clock * 3.2 + h.def.x));
       }
     } else {
@@ -1924,7 +1999,12 @@ export class WaterfrontWorld {
     if (this.location === 'sandbar') {
       const skiDist = Math.hypot(0 - this.heroX, -14.6 - this.heroZ);
       if (skiDist < 24) {
-        drawBadge(0, 1.15, -14.6, 'MIAMI #40 · BASIN / RACE', 'rgba(36, 216, 230, 0.92)', '#071824');
+        drawBadge(0, 1.15, -14.6, 'MIAMI #40 · CRUISE / RACE', 'rgba(36, 216, 230, 0.92)', '#071824');
+      }
+    } else if (this.location === 'stiltsville') {
+      const skiDist = Math.hypot(-1.6 - this.heroX, STILT_Z - 11.4 - this.heroZ);
+      if (skiDist < 24) {
+        drawBadge(-1.6, 1.25, STILT_Z - 11.4, 'MIAMI #40 · CRUISE BAY', 'rgba(36, 216, 230, 0.92)', '#071824');
       }
     } else {
       // Project docked Miami #40 Ski label when looking south on Basin pier
@@ -1940,6 +2020,7 @@ export class WaterfrontWorld {
     this.apronTex.dispose();
     this.waterNoiseTex.dispose();
     this.sandbarRig?.dispose();
+    this.stiltsvilleRig?.dispose();
     if (this.envTex) this.envTex.dispose();
   }
 }

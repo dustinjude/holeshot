@@ -32,12 +32,12 @@ export const HERO_OUTFITS: readonly HeroOutfitMeta[] = [
   { id: 'hero-f7', label: 'Havana Curve', vibe: 'Voluptuous curls · Crimson cutout · Gold mesh', gender: 'female' },
   { id: 'hero-f8', label: 'Sunset Bombshell', vibe: 'Curvy copper redhead · Emerald bikini · Lace', gender: 'female' },
   { id: 'hero-f3', label: 'Velvet Lace Siren', vibe: 'Sheer black lace · Emerald bikini · Chain', gender: 'female' },
-  { id: 'hero-f6', label: 'Ocean Drive Crimson', vibe: 'Plunging crimson satin · Lace-up sides', gender: 'female' },
+  { id: 'hero-f6', label: 'South Beach Crimson', vibe: 'Plunging crimson satin · Lace-up sides', gender: 'female' },
   { id: 'hero-f4', label: 'Haulover Gold', vibe: 'White crochet ring monokini · Sheer sarong', gender: 'female' },
   { id: 'hero-f5', label: 'Neon South Beach', vibe: 'Unzipped magenta-black vest · Micro shorts', gender: 'female' },
   { id: 'hero-f1', label: 'Turquoise Racer', vibe: 'Racing bikini · Open vest · Chain', gender: 'female' },
   { id: 'hero-f2', label: 'Coral Crochet', vibe: 'Cutout lace beach mini · Heels', gender: 'female' },
-  { id: 'hero-yacht', label: 'Star Island Linen', vibe: 'Sheer white lace shirt · Cuban medallion', gender: 'male' },
+  { id: 'hero-yacht', label: 'Brickell Key Linen', vibe: 'Sheer white lace shirt · Cuban medallion', gender: 'male' },
   { id: 'hero-neon', label: 'Midnight Heat Rider', vibe: 'Holographic neon vest · Full ink sleeves', gender: 'male' },
   { id: 'hero-casual', label: 'South Beach Ombré', vibe: 'Open resort shirt · Teal trunks', gender: 'male' },
   { id: 'hero-race', label: 'Factory Cyan Vest', vibe: 'Unzipped race vest · Full sleeve', gender: 'male' },
@@ -110,7 +110,7 @@ export interface MapDestination {
   id: string;
   name: string;
   group: 'waterfront' | 'landing' | 'inland';
-  location?: 'basin' | 'sandbar';
+  location?: 'basin' | 'sandbar' | 'stiltsville' | 'cruise';
   subtitle: string;
   walkSpot?: { x: number; z: number };
   raceSite?: string;
@@ -200,13 +200,30 @@ export interface StoryState {
 
 export const MAP_DESTINATIONS: readonly MapDestination[] = [
   {
+    id: 'cruise_bay',
+    name: 'Cruise Biscayne Bay · Free-Roam (3D)',
+    group: 'waterfront',
+    location: 'cruise',
+    subtitle: 'Ride Miami #40 open-bay with a tandem passenger · Hit Big-Air wave ramps · Dock anywhere',
+    description: 'Take #40 out onto open sunlit Biscayne Bay with a crew member riding tandem behind you, hit floating freestyle ramps, and dock live at The Basin, Haulover Sandbar, or Stiltsville.',
+  },
+  {
     id: 'haulover_sandbar',
-    name: 'Haulover Sandbar & Party Yacht',
+    name: 'Haulover Sandbar & Party Yacht (3D)',
     group: 'waterfront',
     location: 'sandbar',
     subtitle: 'Walkable 3D turquoise sandbar · Gold Coast 115 DJ stern · Floating cabanas & tiki bar',
     walkSpot: { x: 0, z: -9.8 },
     description: 'Knee-deep crystal-clear Miami turquoise sandbar anchored with the walkable 115ft Gold Coast superyacht, live DJ booth, floating cabanas, tiki bar boat, and Swim Week cast.',
+  },
+  {
+    id: 'stiltsville_3d',
+    name: "Stiltsville · Boyd's Offshore Deck (3D)",
+    group: 'waterfront',
+    location: 'stiltsville',
+    subtitle: 'Walkable 3D historic stilt-house on pilings · High-roller poker lounge & offshore rum bar',
+    walkSpot: { x: 0, z: -1.6 },
+    description: 'Historic pastel-aqua Miami stilt-house hovering over turquoise seagrass flats with a floating launch dock, boarding stairs, emerald snook lights, and Boyd’s offshore poker deck.',
   },
   {
     id: 'basin',
@@ -265,12 +282,13 @@ export const MAP_DESTINATIONS: readonly MapDestination[] = [
   },
   {
     id: 'stilt',
-    name: 'Stiltsville Flats',
+    name: 'Ride to Stiltsville Stilt-House (3D)',
     group: 'landing',
-    subtitle: 'Boyd’s stilt house · High-stakes water & night runs',
+    location: 'stiltsville',
+    subtitle: 'Walkable 3D Offshore Stilt-House · Boyd’s High-Roller Table & Snook Lights',
+    walkSpot: { x: 0, z: -1.6 },
     raceSite: 'bayou',
-    storyBeatId: 'landing_stiltsville',
-    description: 'Weathered timber pilings standing in shallow green bay water a mile offshore — where Boyd keeps the tour book.',
+    description: 'Weathered timber pilings standing in shallow green bay water a mile offshore — climb aboard Boyd’s stilt-house deck in live 3D.',
   },
   {
     id: 'casa',
@@ -1077,7 +1095,7 @@ export const CAST_ROSTER: readonly CastDef[] = [
     id: 'vos',
     name: 'VOS',
     fullName: 'Elena "VOS" Vance',
-    role: 'Star Island Venture Shark · Clause 14',
+    role: 'Brickell Key Venture Shark · Clause 14',
     gender: 'female',
     romance: true,
     accent: '#e11d48',
@@ -1087,7 +1105,7 @@ export const CAST_ROSTER: readonly CastDef[] = [
       e: { x: 7.4, z: -0.6, yaw: -1.3, zone: 'stage', zoneLabel: 'East Yacht Overlook' },
       n: { x: -11.4, z: 4.0, yaw: 0.85, zone: 'bar', zoneLabel: 'Velvet Deck VIP' },
     },
-    offLocation: 'Star Island Glass Villa',
+    offLocation: 'Brickell Key Glass Villa',
     greetings: {
       m: 'I don’t wake up before ten unless a hull is breaking sixty knots.',
       a: 'You look even more dangerous off the ski. Still scared of Clause 14, or ready to see what my money buys?',
@@ -1096,7 +1114,7 @@ export const CAST_ROSTER: readonly CastDef[] = [
     },
     replies: [
       {
-        text: '"Forget Clause 14 — what’s the clause that gets me past the Star Island gate?"',
+        text: '"Forget Clause 14 — what’s the clause that gets me past the Brickell Key gate?"',
         tone: 'flirt',
         response: 'Elena’s crimson lips curve into a slow, predatory smile. "Win two heats and stop knocking on the front gate. I’ll leave the private dock lit."',
         bond: 4,
@@ -1251,7 +1269,7 @@ export const CAST_ROSTER: readonly CastDef[] = [
     id: 'dante',
     name: 'Dante',
     fullName: 'Dante Reyes',
-    role: 'Ocean Drive VIP Promoter · Boyd’s Fixer',
+    role: 'South Beach VIP Promoter · Boyd’s Fixer',
     gender: 'male',
     romance: true,
     accent: '#c026d3',
@@ -1261,7 +1279,7 @@ export const CAST_ROSTER: readonly CastDef[] = [
       e: { x: -7.8, z: -6.2, yaw: 0.6, zone: 'bar', zoneLabel: 'West Apron VIP' },
       n: { x: -6.8, z: -1.6, yaw: 1.1, zone: 'bar', zoneLabel: 'Velvet Entrance' },
     },
-    offLocation: 'Ocean Drive Penthouse Club',
+    offLocation: 'South Beach Penthouse Club',
     greetings: {
       m: 'If you see me before noon, somebody owes Boyd a lot of money.',
       a: 'Sheer mesh unbuttoned, espresso cold, whole South Beach guestlist in my back pocket. Looking for an upgrade?',
@@ -1285,7 +1303,7 @@ export const CAST_ROSTER: readonly CastDef[] = [
         spark: 5,
       },
       {
-        text: '"Put my name on the Ocean Drive VIP list — I need sponsors watching."',
+        text: '"Put my name on the South Beach VIP list — I need sponsors watching."',
         tone: 'cool',
         response: '"Done. Front booth, bottle sparklers, cameras aimed right at you," Dante winks. "Just save me the last dance."',
         bond: 5,
@@ -1298,7 +1316,7 @@ export const CAST_ROSTER: readonly CastDef[] = [
       sub: '1 slot · $45 · Spark +10 · Bond +7',
       cost: 45,
       energy: 6,
-      intro: 'Neon reflections over Ocean Drive, private balcony overlooking the beach, bass vibrating through the floorboards.',
+      intro: 'Neon reflections over South Beach, private balcony overlooking the ocean, bass vibrating through the floorboards.',
       response: 'Dante slides his hand smoothly along the railing beside yours, voice velvet-low. "Half this city chases clout. You actually live on the edge. Don’t go home yet."',
       bond: 7,
       trust: 5,
@@ -1384,7 +1402,7 @@ export const CAST_ROSTER: readonly CastDef[] = [
       m: 'Queens don’t clock in before noon, mi amor.',
       a: 'Leopard lace in broad daylight and nobody in this marina dares look away. Come talk to a real woman.',
       e: 'Golden hour brings out every pretender on Brickell. Good thing you’re the real deal.',
-      n: 'My booth’s already pouring aged rum and half of Ocean Drive wants my attention. Lucky for you I’m bored with them.',
+      n: 'My booth’s already pouring aged rum and half of South Beach wants my attention. Lucky for you I’m bored with them.',
     },
     replies: [
       {
@@ -2717,6 +2735,48 @@ export class StoryBridge {
       ok: true,
       msg: `Champagne round popped at the Floating Tiki Bar! Spark +5 with ${presentIds.length} crew · Energy +15%.`,
     };
+  }
+
+  public playStiltsvillePoker(presentIds: string[]): { ok: boolean; msg: string } {
+    const wager = 150;
+    if (this.state.cash < wager) {
+      return { ok: false, msg: `Need $${wager} cash to cut cards at Boyd's Stiltsville high-roller table.` };
+    }
+    this.state.cash -= wager;
+    const win = Math.random() < 0.62;
+    const payout = win ? 320 : 0;
+    if (win) this.state.cash += payout;
+    for (const id of presentIds) {
+      const r = this.getRel(id);
+      r.bond = Math.min(100, r.bond + (win ? 4 : 2));
+      if (id === 'boyd') r.trust = Math.min(100, r.trust + (win ? 5 : 3));
+    }
+    const msg = win
+      ? `Pulled an Ace at Boyd's Stiltsville table! Won +$${payout - wager} net · Bond +4 with ${presentIds.length} offshore crew.`
+      : `Boyd took the $${wager} pot with a quiet grin — still earned +2 Bond & +3 Trust for backing your nerve.`;
+    this.pushLog(msg);
+    this.save();
+    return { ok: true, msg };
+  }
+
+  public awardCruiseStunt(feet: number, cash: number): void {
+    this.state.cash += cash;
+    this.pushLog(`Biscayne Big Air (${feet} ft off the wave ramp) · +$${cash} crowd pot!`);
+    this.save();
+  }
+
+  public recordCruiseRide(passengerId: string | null, dockLabel: string): string | null {
+    if (!passengerId) return null;
+    const c = this.getCast(passengerId);
+    if (!c) return null;
+    const r = this.getRel(passengerId);
+    r.met = true;
+    r.bond = Math.min(100, r.bond + 4);
+    if (c.romance) r.spark = Math.min(100, r.spark + 5);
+    const msg = `Docked at ${dockLabel} with ${c.name}! Bond +4${c.romance ? ' · Spark +5' : ''}`;
+    this.pushLog(msg);
+    this.save();
+    return msg;
   }
 
   public applyChoice(choice: StoryChoice): void {
