@@ -1566,5 +1566,105 @@
     ]
    }
   }
+ ],
+ "enc": [
+  {
+   "id": "enc_betray_vos",
+   "k": "vos",
+   "on": "walk",
+   "at": "tower",
+   "leg": [
+    "L4",
+    "L7",
+    "R8"
+   ],
+   "when": {
+    "faction": [
+     "boyd",
+     "indie"
+    ],
+    "fol": 25000
+   },
+   "title": "The chrome offer",
+   "panels": [
+    {
+     "who": [
+      [
+       "vos",
+       "up"
+      ]
+     ],
+     "cap": "Vos waves you past the elevator rope, holding a fresh rider contract.",
+     "say": [
+      [
+       "vos",
+       "Twenty-five thousand eyes on your feed. You outgrew your corner."
+      ]
+     ]
+    },
+    {
+     "who": [
+      [
+       "vos",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "vos",
+       "Drop whoever carried you here. Sign chrome, take the roof."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "I'll sign with VOS. Give me the pen.",
+     "fx": {
+      "betray": "vos",
+      "flag": "tr_betray_vos",
+      "t": 6
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "vos",
+         "up"
+        ]
+       ],
+       "say": [
+        [
+         "vos",
+         "Welcome to The Thirty-Ninth. Forget where you parked last week."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Keep the chrome. I finish what I started.",
+     "fx": {
+      "t": -4
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "vos",
+         "cold"
+        ]
+       ],
+       "say": [
+        [
+         "vos",
+         "Loyalty doesn't trend. Call me when the bills hit."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

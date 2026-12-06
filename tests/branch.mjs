@@ -380,6 +380,219 @@ function step1Patch(rel, data) {
   ok(R.errors.length === 0, 'no page errors (real-pack Step 2 checks)', R.errors.join(' | '));
 }
 
+// ---------- 7. Step 3 acceptance: Run A (clean VOS + Vale) vs Run B (Boyd + Camille + Nico fight) ----------
+{
+  const e0 = Date.parse(TOUR.epoch + 'T00:00:00Z');
+  const legDn = id => {
+    const g = TOUR.legs.find(x => x.id === id);
+    return Math.round((Date.parse(g.from + 'T00:00:00Z') - e0) / 86400000);
+  };
+  const playOpening = async ({dawnWin, offerRe}) => {
+    const P = await bootPage({
+      rng: () => (dawnWin ? 0.1 : 0.9),
+      ride(c) {
+        const rep = c.mode === 'duel' ? {kind: 'duel', win: dawnWin} : {kind: c.mode || 'practice', ok: true, how: 'lost'};
+        if (c.done) c.done(rep);
+        if (c.exit) c.exit();
+      },
+    });
+    const {R, t} = P;
+    R.getElementById('begin').click();
+    // Lights off -> Four days earlier -> entry form
+    P.close(); P.close();
+    R.getElementById('mk-go').click();
+    await settle(6);
+    // Drive opening scenes: pick the duel choice in open_dawn and offerRe in open_offers
+    let g = 40, laneCard = '';
+    while (g-- && (P.open() || !t.S.made)) {
+      if (!P.open()) break;
+      while (P.nx()) P.nx().click();
+      const ttl = P.title(), labs = P.labels();
+      if (/Chrome on the hull|Boyd's freight|Bay 7's own name/.test(ttl)) laneCard = ttl;
+      const pick = labs.findIndex(l => offerRe.test(l));
+      const duel = labs.findIndex(l => /Bring cash|Take the bet|Race/.test(l));
+      const idx = pick >= 0 ? pick : duel >= 0 ? duel : 0;
+      const bs = P.btns();
+      if (!bs[idx]) break;
+      bs[idx].click();
+      await settle(2);
+    }
+    // Drain any queued lane card right after opening finishes
+    if (P.open()) {
+      const ttl = P.title();
+      if (/Chrome on the hull|Boyd's freight|Bay 7's own name/.test(ttl)) laneCard = ttl;
+      P.drain();
+    }
+    // Advance one slot if lane card hasn't queued yet (first slot after opening)
+    if (!laneCard) {
+      t.brTick();
+      t.render();
+      if (P.open()) { laneCard = P.title(); P.drain(); }
+    }
+    return {P, laneCard};
+  };
+
+  const runA = await playOpening({dawnWin: false, offerRe: /^Vos:/});
+  const runB = await playOpening({dawnWin: true, offerRe: /^Boyd:/});
+  const A = runA.P, B = runB.P;
+  const SA = () => A.t.S, SB = () => B.t.S;
+
+  ok(SA().faction === 'vos' && SB().faction === 'boyd', 'Run A vs Run B commit different factions through open_offers', J({A: SA().faction, B: SB().faction}));
+  ok(A.t.GR('g1') === 'vos' && B.t.GR('g1') === 'boyd' && SA().gates.g1.blood === 'lost' && SB().gates.g1.blood === 'won',
+    'Gate 1 records lane and dawn blood result deterministically', J({g1A: SA().gates.g1, g1B: SB().gates.g1}));
+  ok(runA.laneCard === 'Chrome on the hull' && runB.laneCard === "Boyd's freight" && runA.laneCard !== runB.laneCard,
+    'Run A and Run B play different queued lane cards', J({A: runA.laneCard, B: runB.laneCard}));
+  ok(A.t.whenOk(null, {route: 'g1:vos'}) && !A.t.whenOk(null, {route: 'g1:boyd'}) && B.t.whenOk(null, {route: 'g1:boyd'}) && !B.t.whenOk(null, {route: 'g1:vos'}),
+    'route conditions separate g1:vos and g1:boyd across runs');
+
+  // Locked districts at L0 wd2 m and Night (B won dawn duel -> stage invite through L2, so only penthouse is locked!)
+  const locked = X => X.api.districts().filter(d => d.locked).map(d => d.id).sort();
+  SA().sl = 0; SB().sl = 0;
+  ok(J(locked(A)) === J(['stage']) && J(locked(B)) === J(['penthouse']),
+    'L0 wd2 m lockedDistricts: A [stage], B [penthouse] (dawn win unlocked stage)', J({A: locked(A), B: locked(B)}));
+  SA().sl = 3; SB().sl = 3;
+  ok(J(locked(A)) === J(['river', 'sandbar', 'stage']) && J(locked(B)) === J(['penthouse']),
+    'L0 Night lockedDistricts: A adds sandbar & river, B keeps bay open', J({A: locked(A), B: locked(B)}));
+
+  // Tower walk test on L0: opens in A, blocked by door card in B (S.at unchanged)
+  SA().sl = 1; SA().at = 'bay7'; A.t.go('tower');
+  ok(SA().at === 'tower', 'Run A (vos) walks straight into Brickell tower on L0', SA().at);
+  A.drain();
+  SB().sl = 1; SB().at = 'bay7'; B.t.go('tower');
+  ok(SB().at === 'bay7' && B.open() && /elevator|list/i.test(B.body()), 'Run B (boyd) gets Brickell door card and S.at stays bay7', J({at: SB().at, body: B.body()}));
+  B.drain();
+
+  // Clientele at Bay 7 & Basin by lane on a Monday of L0
+  const l0Start = legDn('L0');
+  let monDn = l0Start;
+  while (new Date(e0 + monDn * 86400000).getUTCDay() !== 1) monDn++;
+  SA().dn = monDn; SB().dn = monDn;
+  SA().sl = 1; SB().sl = 1; // afternoon
+  ok(!A.t.HOOK.present('bay7').includes('kiko') && B.t.HOOK.present('bay7').includes('kiko'),
+    'Bay 7 afternoon: Kiko stays away in VOS (A) and shows in Boyd (B)', J({A: A.t.HOOK.present('bay7'), B: B.t.HOOK.present('bay7')}));
+  SA().sl = 2; SB().sl = 2; // evening
+  ok(!A.t.HOOK.present('bay7').includes('ronny') && B.t.HOOK.present('bay7').includes('ronny'),
+    'Bay 7 evening (Mon): Ronny drops by in Boyd (B) only', J({A: A.t.HOOK.present('bay7'), B: B.t.HOOK.present('bay7')}));
+  SA().sl = 0; SB().sl = 0; // morning (Mon)
+  ok(A.t.HOOK.present('basin').includes('nadege') && !B.t.HOOK.present('basin').includes('nadege'),
+    'Basin morning (Mon): Nadège appears in VOS (A) only', J({A: A.t.HOOK.present('basin'), B: B.t.HOOK.present('basin')}));
+
+  // Lane & blood headlines differ
+  const tagsA = SA().press.map(p => p.tag), tagsB = SB().press.map(p => p.tag);
+  ok(tagsA.includes('lane_vos') && tagsA.includes('blood_lost') && tagsB.includes('lane_boyd') && tagsB.includes('blood_won'),
+    'S.press carries deterministic lane and blood headlines per run', J({A: tagsA, B: tagsB}));
+
+  // Lane beats on L0: A sees vos_wrap (wd3 a tower) and ronny_case (wd5 n riveryard); B sees boyd_l0run (wd5 n riveryard)
+  SA().dn = l0Start + 2; SA().sl = 1; SA().at = 'tower'; // L0 wd3 a
+  const actsA = A.t.placeActs('tower').map(x => x.id).filter(Boolean);
+  SB().dn = l0Start + 2; SB().sl = 1; SB().at = 'tower';
+  const actsB = B.t.placeActs('tower').map(x => x.id).filter(Boolean);
+  ok(actsA.includes('vos_wrap') && !actsB.includes('vos_wrap'), 'L0 wd3 a tower offers vos_wrap in Run A only', J({A: actsA, B: actsB}));
+  SA().dn = l0Start + 4; SA().sl = 3; // L0 wd5 n
+  SB().dn = l0Start + 4; SB().sl = 3;
+  const fxA5 = A.t.fixedNow(), fxB5 = B.t.fixedNow();
+  ok(fxA5?.b?.id === 'ronny_case' && fxB5?.b?.id === 'boyd_l0run',
+    'L0 wd5 n plays ronny_case in Run A and boyd_l0run in Run B', J({A: fxA5?.b?.id, B: fxB5?.b?.id}));
+
+  // Romance & R1/R2 race forks: A pursues Vale, loses R1 to Nico and beats Nico in R2; B flirts Camille, beats Nico in R1 (gets penthouse invite through L2!)
+  const valeSp0 = A.t.pp('vale').sp, camSp0 = B.t.pp('camille').sp;
+  A.t.fxDo('vale', {sp: 8}); B.t.fxDo('camille', {sp: 8});
+  ok(A.t.pp('vale').sp > valeSp0 && B.t.pp('camille').sp > camSp0, 'Vale spark rises in Run A and Camille spark rises in Run B');
+
+  const r1Idx = TOUR.legs.findIndex(g => g.id === 'R1'), r2Idx = TOUR.legs.findIndex(g => g.id === 'R2'), l2Idx = TOUR.legs.findIndex(g => g.id === 'L2');
+  const gR1 = TOUR.legs[r1Idx], gR2 = TOUR.legs[r2Idx];
+  SA().li = r1Idx; SA().leg = 'R1'; SB().li = r1Idx; SB().leg = 'R1';
+  A.t.weekendBook(gR1, {kind: 'weekend', stop: gR1.stop, me: {place: 5}, rvp: {nico: 2, camille: 1}});
+  B.t.weekendBook(gR1, {kind: 'weekend', stop: gR1.stop, me: {place: 2}, rvp: {nico: 4, camille: 1}});
+  ok(SA().br.rv.nico.last === 'lost' && SB().br.rv.nico.last === 'won',
+    'R1 fork: Run A lost to Nico, Run B beat Nico', J({A: SA().br.rv.nico, B: SB().br.rv.nico}));
+  ok(SB().br.inv.penthouse >= l2Idx, 'Run B holds penthouse invite through L2 from beating Nico at R1', J(SB().br.inv));
+  // Run B walks into tower on L2 thanks to the penthouse invite!
+  SB().li = l2Idx; SB().leg = 'L2'; SB().c = 'mia'; SB().sl = 1; SB().at = 'bay7';
+  B.t.go('tower');
+  ok(SB().at === 'tower', 'Run B walks into Brickell tower on L2 using R1 Nico-win invite', SB().at);
+  B.drain();
+  // R2: Run A beats Nico
+  SA().li = r2Idx; SA().leg = 'R2';
+  A.t.weekendBook(gR2, {kind: 'weekend', stop: gR2.stop, me: {place: 2}, rvp: {nico: 5, camille: 1}});
+  ok(SA().br.rv.nico.last === 'won', 'R2 fork: Run A beats Nico', J(SA().br.rv.nico));
+
+  ok(A.errors.length === 0 && B.errors.length === 0, 'no page errors in Run A / Run B Act I acceptance', [...A.errors, ...B.errors].join(' | '));
+}
+
+// ---------- 8. Step 3 real-pack Gate 2 (all 5 culprit rules, discovery, Mateo aside, expose, ocean door) ----------
+{
+  const e0 = Date.parse(TOUR.epoch + 'T00:00:00Z');
+  const legDn = id => {
+    const g = TOUR.legs.find(x => x.id === id);
+    return Math.round((Date.parse(g.from + 'T00:00:00Z') - e0) / 86400000);
+  };
+  const R = await bootPage();
+  const {t, api} = R, S = () => t.S;
+  const r4Idx = TOUR.legs.findIndex(g => g.id === 'R4'), l7Idx = TOUR.legs.findIndex(g => g.id === 'L7');
+  const r4Start = legDn('R4'), l7Start = legDn('L7');
+  const resetR4 = () => {
+    t.S = Object.assign(t.fresh(), {made: 1, li: r4Idx, leg: 'R4', c: 'dab', dn: r4Start + 5, sl: 0, at: 'pits', faction: 'vos', gates: {}, br: {v: 1}});
+  };
+
+  // Rule 1: nico_exposed -> nico
+  resetR4(); S().f.nico_exposed = {d: r4Start + 4, r: 4}; t.brTick();
+  ok(S().gates.g2?.st === 'open' && S().gates.g2?.c === 'nico', 'Gate 2 rule 1: nico_exposed opens g2 with culprit nico', J(S().gates.g2));
+  // Rule 2: pat_throw_r2_dx -> boyd
+  resetR4(); S().f.pat_throw_r2_dx = {d: 50, r: 2}; t.brTick();
+  ok(S().gates.g2?.st === 'open' && S().gates.g2?.c === 'boyd', 'Gate 2 rule 2: pat_throw_r2_dx opens g2 with culprit boyd', J(S().gates.g2));
+  // Rule 3: aged Boyd debt (>= 7 days) -> boyd
+  resetR4(); S().debt = {boyd: 5000, fav: 0, since: r4Start - 10}; t.brTick();
+  ok(S().gates.g2?.st === 'open' && S().gates.g2?.c === 'boyd', 'Gate 2 rule 3: aged Boyd debt opens g2 with culprit boyd', J(S().gates.g2));
+  // Rule 4: dawn blood won + Nico grudge >= 80 -> nico
+  resetR4(); S().gates.g1 = {r: 'vos', blood: 'won', dn: 1, leg: 'L0'}; S().rv.nico = {g: 82, r: 0}; t.brTick();
+  ok(S().gates.g2?.st === 'open' && S().gates.g2?.c === 'nico', 'Gate 2 rule 4: dawn win + Nico grudge >= 80 opens g2 with culprit nico', J(S().gates.g2));
+  // Rule 5: none
+  resetR4(); t.brTick();
+  ok(t.GR('g2') === 'none', 'Gate 2 rule 5: no motive closes g2 with none', J(S().gates.g2));
+
+  // Full Gate 2 flow on real packs: Rule 4 (culprit nico, no evidence yet) -> L7 wd1 n bay7 -> enc_g2_line_nico -> Mateo aside -> expose -> ocean door shut
+  resetR4(); S().gates.g1 = {r: 'vos', blood: 'won', dn: 1, leg: 'L0'}; S().rv.nico = {g: 85, r: 0}; t.brTick();
+  ok(api.worldState().activeGate === 'g2', 'activeGate is g2 while Gate 2 is open', api.worldState().activeGate);
+  // Check exactly one discovery enc matches when Rory trust < 60 vs >= 60
+  t.pp('rory').t = 40;
+  const discLow = ['enc_g2_found_nico_a', 'enc_g2_found_nico_b', 'enc_g2_found_boyd_a', 'enc_g2_found_boyd_b']
+    .filter(id => { const it = t.encFind(id); return it && t.whenOk('rory', it.e.when); });
+  t.pp('rory').t = 65;
+  const discHigh = ['enc_g2_found_nico_a', 'enc_g2_found_nico_b', 'enc_g2_found_boyd_a', 'enc_g2_found_boyd_b']
+    .filter(id => { const it = t.encFind(id); return it && t.whenOk('rory', it.e.when); });
+  ok(J(discLow) === J(['enc_g2_found_nico_a']) && J(discHigh) === J(['enc_g2_found_nico_b']),
+    'exactly one R4 discovery enc matches per trust band for culprit nico', J({discLow, discHigh}));
+
+  // Jump to L7 wd1 n in Miami (keeping ev: 0)
+  S().li = l7Idx; S().leg = 'L7'; S().c = 'mia'; S().dn = l7Start; S().sl = 3; S().at = 'bay7'; S().cash = 2000;
+  t.pp('mateo').met = 1; t.pp('mateo').t = 50;
+  const fx = t.fixedNow();
+  ok(fx?.kind === 'enc' && fx.e?.id === 'enc_g2_line_nico', 'L7 wd1 n fixedNow returns real enc_g2_line_nico', J(fx?.e?.id));
+  t.slotStart();
+  while (R.nx()) R.nx().click();
+  const exp0 = R.btns().find(b => /Expose Altamar/.test(b.textContent));
+  const lev0 = R.btns().find(b => /Keep the proof/.test(b.textContent));
+  ok(!!exp0 && exp0.disabled && /You can't prove it yet/.test(exp0.textContent) && !!lev0 && lev0.disabled,
+    'without evidence, expose and leverage show disabled with why', R.labels().join(' | '));
+  // Take Mateo aside -> gives evidence -> reopens -> expose enabled
+  R.btns().find(b => /Ask Mateo/.test(b.textContent)).click();
+  R.btns()[0].click();
+  const exp1 = R.btns().find(b => /Expose Altamar/.test(b.textContent));
+  ok(S().gates.g2.ev === 1 && !!exp1 && !exp1.disabled, 'Mateo aside sets g2 evidence and enables Expose', J({ev: S().gates.g2.ev, dis: exp1?.disabled}));
+  exp1.click(); R.drain();
+  ok(t.GR('g2') === 'expose' && api.worldState().activeGate === null, 'Expose closes Gate 2 and clears activeGate', J({g2: S().gates.g2, ag: api.worldState().activeGate}));
+  // Irreversibility & unflag protection
+  t.fxDo(null, {route: {g2: 'leverage'}});
+  t.fxDo(null, {unflag: 'br_g2_expose'});
+  ok(t.GR('g2') === 'expose' && !!S().f.br_g2_expose, 'g2:expose is write-once and br_g2_expose survives unflag');
+  // Ocean door shuts outside boyd lane, stays open in boyd lane
+  ok(t.dGate('showroom')?.d === 'ocean', 'ocean door shuts in vos lane after exposing Nico');
+  S().faction = 'boyd';
+  ok(t.dGate('showroom') === null, 'ocean door stays open in boyd lane even after exposing Nico');
+  ok(R.errors.length === 0, 'no page errors (real-pack Step 3 Gate 2 checks)', R.errors.join(' | '));
+}
+
 rmSync(TMP, {recursive: true, force: true});
 console.log(`${n - fails}/${n} passed`);
 process.exit(fails ? 1 : 0);

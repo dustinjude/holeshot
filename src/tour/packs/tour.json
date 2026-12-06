@@ -1100,7 +1100,47 @@
     },
     "branch": {
       "on": true,
-      "gates": {},
+      "gates": {
+        "g1": {
+          "from": "L0",
+          "to": "L0",
+          "routes": [
+            "vos",
+            "boyd",
+            "indie"
+          ],
+          "def": "indie",
+          "scale": 0.5,
+          "blood": {
+            "invite": "stage",
+            "until": "L2"
+          }
+        },
+        "g2": {
+          "from": "R4",
+          "to": "L7",
+          "routes": [
+            "expose",
+            "leverage",
+            "water",
+            "swallow"
+          ],
+          "def": "swallow",
+          "open": {
+            "leg": "R4",
+            "wd": 6
+          },
+          "decide": {
+            "leg": "L7",
+            "wd": 1,
+            "slot": "n",
+            "at": "bay7"
+          },
+          "witness": "mateo",
+          "debtDays": 7,
+          "grudge": 80
+        }
+      },
       "fork": {
         "won": {
           "nico": {

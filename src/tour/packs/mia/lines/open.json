@@ -493,7 +493,10 @@
      "tone": "wild",
      "fx": {
       "spon": "vos",
-      "flag": "mia_vos_signed"
+      "flag": "mia_vos_signed",
+      "route": {
+       "g1": "vos"
+      }
      },
      "then": [
       {
@@ -520,7 +523,10 @@
      "tone": "honest",
      "fx": {
       "spon": "halyard",
-      "flag": "mia_halyard_signed"
+      "flag": "mia_halyard_signed",
+      "route": {
+       "g1": "indie"
+      }
      },
      "then": [
       {
@@ -556,6 +562,9 @@
       },
       "tk": {
        "rory": -5
+      },
+      "route": {
+       "g1": "boyd"
       }
      },
      "then": [

@@ -900,7 +900,305 @@
     "e": "Grills on the Basin seawall. At Bay 7, whoever's around brings ice.",
     "n": "One sodium light over the strip. Bay 7 is the only door still lit."
    },
-   "enc": []
+   "enc": [
+    {
+     "id": "enc_lane_vos",
+     "on": "queue",
+     "title": "Chrome on the hull",
+     "panels": [
+      {
+       "card": true,
+       "cap": "Brickell opens to you. Kiko stops coming to Bay 7, and the bay shuts at night."
+      }
+     ]
+    },
+    {
+     "id": "enc_lane_boyd",
+     "on": "queue",
+     "title": "Boyd's freight",
+     "panels": [
+      {
+       "card": true,
+       "cap": "The sandbar and river open at night. Ronny checks in; Brickell needs an invite."
+      }
+     ]
+    },
+    {
+     "id": "enc_lane_indie",
+     "on": "queue",
+     "title": "Bay 7's own name",
+     "panels": [
+      {
+       "card": true,
+       "cap": "The Lowlight opens its rope. Jali comes by Bay 7; Brickell waits on 25k."
+      }
+     ]
+    },
+    {
+     "id": "enc_basin_shots",
+     "k": "rory",
+     "on": "walk",
+     "at": "bay7",
+     "slot": [
+      "a",
+      "e"
+     ],
+     "leg": [
+      "L0",
+      "L2"
+     ],
+     "when": {
+      "faction": "vos",
+      "tx": 49
+     },
+     "title": "Chrome decals",
+     "panels": [
+      {
+       "who": [
+        [
+         "rory",
+         "cold"
+        ]
+       ],
+       "cap": "Rory has the chrome decal sheet flat on the bench, a utility knife beside it.",
+       "say": [
+        [
+         "rory",
+         "Their logo sits where Chela's prayer card sees it. Tell me whose shop this is."
+        ]
+       ]
+      }
+     ],
+     "ch": [
+      {
+       "t": "Ours. VOS rents the hull, not the door.",
+       "fx": {
+        "t": 6,
+        "flag": "mia_rory_shots"
+       },
+       "then": [
+        {
+         "who": [
+          [
+           "rory",
+           "flat"
+          ]
+         ],
+         "say": [
+          [
+           "rory",
+           "Good. Remember you said that when clause fourteen calls."
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "t": "VOS pays the rent, Rory.",
+       "fx": {
+        "t": -6,
+        "b": -3
+       },
+       "then": [
+        {
+         "who": [
+          [
+           "rory",
+           "cold"
+          ]
+         ],
+         "say": [
+          [
+           "rory",
+           "Then let VOS sweep the concrete too."
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Put Bay 7 back on the nose.",
+       "need": {
+        "spon": "vos"
+       },
+       "fx": {
+        "t": 8,
+        "spm": -5
+       },
+       "then": [
+        {
+         "who": [
+          [
+           "rory",
+           "up"
+          ]
+         ],
+         "say": [
+          [
+           "rory",
+           "Now that looks like a race ski."
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "enc_basin_mangoes",
+     "k": "yanet",
+     "on": "walk",
+     "at": "casa",
+     "slot": "e",
+     "leg": [
+      "L2",
+      "L4"
+     ],
+     "when": {
+      "faction": "boyd",
+      "flag": "mia_boyd_freight"
+     },
+     "title": "A crate on the carport",
+     "panels": [
+      {
+       "who": [
+        [
+         "yanet",
+         "cold"
+        ]
+       ],
+       "cap": "A wooden crate of mangoes sits on Chela's carport. No card, no receipt.",
+       "say": [
+        [
+         "yanet",
+         "Chela didn't order mangoes. Who sends a crate with no name?"
+        ]
+       ]
+      }
+     ],
+     "ch": [
+      {
+       "t": "Boyd's freight guy. I'll handle it.",
+       "fx": {
+        "t": 4
+       },
+       "then": [
+        {
+         "who": [
+          [
+           "yanet",
+           "cold"
+          ]
+         ],
+         "say": [
+          [
+           "yanet",
+           "Keep his name off Chela's porch. I mean it."
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Probably somebody from the strip. Don't worry.",
+       "fx": {
+        "t": -6
+       },
+       "then": [
+        {
+         "who": [
+          [
+           "yanet",
+           "cold"
+          ]
+         ],
+         "say": [
+          [
+           "yanet",
+           "I do your books. Don't lie to me over fruit."
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "enc_basin_loft",
+     "k": "jali",
+     "on": "walk",
+     "at": "bay7",
+     "slot": "n",
+     "when": {
+      "faction": "indie"
+     },
+     "title": "Loft speakers",
+     "panels": [
+      {
+       "who": [
+        [
+         "jali",
+         "up"
+        ]
+       ],
+       "cap": "Jali has two studio monitors braced on milk crates outside the roll-up door.",
+       "say": [
+        [
+         "jali",
+         "No agency handlers, no dress code. Hialeah sounds better at midnight."
+        ]
+       ]
+      }
+     ],
+     "ch": [
+      {
+       "t": "Turn it up. The strip won't mind.",
+       "fx": {
+        "b": 4,
+        "pmood": 4
+       },
+       "then": [
+        {
+         "who": [
+          [
+           "jali",
+           "up"
+          ]
+         ],
+         "say": [
+          [
+           "jali",
+           "That's why I brought the good cables."
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Keep it low. Rory sleeps upstairs.",
+       "fx": {
+        "t": 4
+       },
+       "then": [
+        {
+         "who": [
+          [
+           "jali",
+           "flat"
+          ]
+         ],
+         "say": [
+          [
+           "jali",
+           "Fair. Half volume until the sun comes up."
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "velvet": {
    "n": "Calle Ocho & the Grove",
@@ -911,7 +1209,84 @@
     "e": "Sunset at the marina rail. People who want to be seen stand where the light is.",
     "n": "The window's shutter is down. The last boats creak on their lines."
    },
-   "enc": []
+   "enc": [
+    {
+     "id": "enc_velvet_rope",
+     "k": "sunny",
+     "on": "walk",
+     "at": "window",
+     "slot": "m",
+     "when": {
+      "b": 30,
+      "shut": "stage"
+     },
+     "title": "Sunny's rope",
+     "panels": [
+      {
+       "who": [
+        [
+         "sunny",
+         "up"
+        ]
+       ],
+       "cap": "Sunny slides a second colada across the marble counter at Café Sereno.",
+       "say": [
+        [
+         "sunny",
+         "Heard you bounced off my rope at the Lowlight. Should've texted."
+        ]
+       ]
+      }
+     ],
+     "ch": [
+      {
+       "t": "Put me on the list for tonight.",
+       "fx": {
+        "invite": "stage",
+        "b": 3
+       },
+       "then": [
+        {
+         "who": [
+          [
+           "sunny",
+           "up"
+          ]
+         ],
+         "say": [
+          [
+           "sunny",
+           "You're on it. Tell Kiko I cleared the door."
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "t": "I'll earn the door with my own numbers.",
+       "fx": {
+        "t": 3
+       },
+       "then": [
+        {
+         "who": [
+          [
+           "sunny",
+           "up"
+          ]
+         ],
+         "say": [
+          [
+           "sunny",
+           "Bold. Come find me when you hit ten thousand."
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "stage": {
    "n": "The Lowlight",
@@ -939,7 +1314,90 @@
     "why": "Sunny's rope. Ten thousand followers, or somebody's word.",
     "whyShut": "Not with the patrol reading hulls tonight. Sunny won't let the heat in."
    },
-   "enc": []
+   "enc": [
+    {
+     "id": "enc_stage_rope",
+     "k": "kiko",
+     "on": "walk",
+     "at": "floodgate",
+     "slot": [
+      "e",
+      "n"
+     ],
+     "when": {
+      "invite": "stage",
+      "faction": [
+       "vos",
+       "boyd",
+       "none"
+      ]
+     },
+     "title": "At the rope",
+     "panels": [
+      {
+       "who": [
+        [
+         "kiko",
+         "flat"
+        ]
+       ],
+       "cap": "Kiko leans out of the taco truck window as the door guy unhooks the velvet cord.",
+       "say": [
+        [
+         "kiko",
+         "Look who got somebody's word. Step right in, big time."
+        ]
+       ]
+      }
+     ],
+     "ch": [
+      {
+       "t": "I earned my way past the rope.",
+       "fx": {
+        "b": 2
+       },
+       "then": [
+        {
+         "who": [
+          [
+           "kiko",
+           "flat"
+          ]
+         ],
+         "say": [
+          [
+           "kiko",
+           "Sure you did. Tacos are still six bucks cash."
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Two tacos. Hold the lecture.",
+       "fx": {
+        "t": 2
+       },
+       "then": [
+        {
+         "who": [
+          [
+           "kiko",
+           "up"
+          ]
+         ],
+         "say": [
+          [
+           "kiko",
+           "Fair enough. Green sauce is hot tonight."
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "sandbar": {
    "n": "Haulover & Stiltsville",
@@ -1035,6 +1493,20 @@
     "a": "Nico's crimson ski on a turntable. Buyers, a photographer, Rafael's handshake.",
     "e": "The strip's showrooms closing. Rafael counts the day on the floor.",
     "n": "Dark showrooms, alarm lights blinking. Nothing to see but your own reflection."
+   },
+   "gate": {
+    "shut": [
+     {
+      "route": "g2:expose",
+      "culprit": "nico",
+      "faction": [
+       "vos",
+       "indie",
+       "none"
+      ]
+     }
+    ],
+    "whyShut": "Rafael's floor won't have the rider who named Nico's crew."
    },
    "enc": []
   }

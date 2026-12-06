@@ -207,6 +207,37 @@
   "pinched": [
    "{mynum} got arrested. Visiting day is Saturday. We checked.",
    "Arrested: {mynum}. The comment section is already a jury."
+  ],
+  "lane_vos": [
+   "VOS Capital signs a Hialeah privateer. The agency promises chrome by Wednesday.",
+   "Chrome deal in Hialeah. VOS puts a fresh number on its Brickell board.",
+   "The agency signs a Bay 7 ski. Clause fourteen is printed in small type."
+  ],
+  "lane_indie": [
+   "Halyard puts one sticker on a Bay 7 ski. No real money, and no strings.",
+   "Lourdes backs a Hialeah privateer. Parts on credit, podium money if you win.",
+   "No agency chrome on Bay 7. One honest parts receipt on the wall."
+  ],
+  "lane_boyd": [
+   "A Hialeah shop pays its rent early. Nobody on the strip asks how.",
+   "Freight paid for a Bay 7 ski, no logo on the hull. The bay notices.",
+   "No sponsor on the cowling, fresh crates on the truck. Quiet money travels."
+  ],
+  "blood_won": [
+   "Nico Altamar loses a dawn match race on the lagoon to a ski with no sponsor.",
+   "First blood on the lagoon: Altamar's crimson ski finishes second at dawn."
+  ],
+  "blood_lost": [
+   "Nico Altamar takes a dawn match race on the lagoon, and two hundred dollars.",
+   "Dawn duel on the lagoon goes crimson. Altamar pockets two hundred cash."
+  ],
+  "g2_expose_nico": [
+   "Cut fuel line at Daytona points straight at Altamar's paddock. Stewards listen.",
+   "Crimson paint on a Hialeah bench. Altamar's crew declines to comment."
+  ],
+  "g2_expose_boyd": [
+   "Blind item: a bookmaker's man walked the Daytona pits at three in the morning.",
+   "Cut fuel line at Daytona traced to a river crew. Nobody names the boss."
   ]
  }
 }

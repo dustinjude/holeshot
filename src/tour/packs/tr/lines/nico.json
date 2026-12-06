@@ -2939,5 +2939,192 @@
     }
    ]
   }
+ ],
+ "enc": [
+  {
+   "id": "enc_g2_target_nico",
+   "k": "nico",
+   "on": "pre",
+   "leg": "R5",
+   "when": {
+    "route": "g2:expose",
+    "culprit": "nico"
+   },
+   "title": "Across your lane",
+   "panels": [
+    {
+     "who": [
+      [
+       "nico",
+       "cold"
+      ]
+     ],
+     "cap": "Race morning. Altamar's crimson hauler is parked straight across your pit lane.",
+     "say": [
+      [
+       "nico",
+       "Stewards read your statement. Rafael read it twice."
+      ]
+     ]
+    },
+    {
+     "who": [
+      [
+       "nico",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "nico",
+       "You want war in the paddock? Move your ski around my rig."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Move the rig before the stewards see this too.",
+     "fx": {
+      "grudge": {
+       "nico": 4
+      },
+      "respect": {
+       "nico": 2
+      }
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "nico",
+         "cold"
+        ]
+       ],
+       "say": [
+        [
+         "nico",
+         "See you at the first buoy. Don't blink."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "I'll push around you, and beat you on the water.",
+     "fx": {
+      "respect": {
+       "nico": 4
+      }
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "nico",
+         "flat"
+        ]
+       ],
+       "say": [
+        [
+         "nico",
+         "Big talk for a small truck. Prove it in moto one."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enc_g2_hold_nico",
+   "k": "nico",
+   "on": "pre",
+   "leg": "R5",
+   "when": {
+    "route": "g2:leverage",
+    "culprit": "nico"
+   },
+   "title": "Buy the proof back",
+   "panels": [
+    {
+     "who": [
+      [
+       "nico",
+       "cold"
+      ]
+     ],
+     "cap": "Nico corners you behind the fuel tent before the riders' meeting.",
+     "say": [
+      [
+       "nico",
+       "Ten thousand in cash. Delete the clip and burn the note."
+      ]
+     ]
+    },
+    {
+     "who": [
+      [
+       "nico",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "nico",
+       "Take it now, or carry a grudge all the way to Havasu."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Sell the proof back. ($10,000 dirty)",
+     "fx": {
+      "dirty": 10000
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "nico",
+         "flat"
+        ]
+       ],
+       "say": [
+        [
+         "nico",
+         "Count it. And stay out of my lane."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Keep the proof. You're not buying out of this.",
+     "fx": {
+      "grudge": {
+       "nico": 10
+      }
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "nico",
+         "cold"
+        ]
+       ],
+       "say": [
+        [
+         "nico",
+         "Fine. Hope you like looking over your shoulder."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

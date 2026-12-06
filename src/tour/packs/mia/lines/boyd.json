@@ -2218,5 +2218,285 @@
     ]
    }
   }
+ ],
+ "enc": [
+  {
+   "id": "enc_betray_boyd",
+   "k": "boyd",
+   "on": "walk",
+   "at": [
+    "stilt",
+    "marina"
+   ],
+   "leg": [
+    "L4",
+    "L7"
+   ],
+   "when": {
+    "faction": [
+     "vos",
+     "indie"
+    ],
+    "debt": true
+   },
+   "title": "Switch the ledger",
+   "panels": [
+    {
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ]
+     ],
+     "cap": "Boyd pours two fingers of rum and slides a clean ledger page across.",
+     "say": [
+      [
+       "boyd",
+       "Your sponsor can't float your freight. I already do."
+      ]
+     ]
+    },
+    {
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "boyd",
+       "Drop their name. Run out of my slip. We wipe the interest."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "I'm switching sides. I ride for Boyd.",
+     "fx": {
+      "betray": "boyd",
+      "flag": "tr_betray_boyd",
+      "t": 6
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "boyd",
+         "up"
+        ]
+       ],
+       "say": [
+        [
+         "boyd",
+         "Smartest thing you've said all year. The bay opens tonight."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Keep your slip. I pay what I owe.",
+     "fx": {
+      "t": -4
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "boyd",
+         "cold"
+        ]
+       ],
+       "say": [
+        [
+         "boyd",
+         "Suit yourself. Interest still runs every leg."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enc_g2_target_boyd",
+   "k": "boyd",
+   "on": "walk",
+   "leg": "R8",
+   "meet": true,
+   "when": {
+    "route": "g2:expose",
+    "culprit": "boyd"
+   },
+   "title": "Cost of a blind item",
+   "panels": [
+    {
+     "who": [
+      [
+       "boyd",
+       "cold"
+      ]
+     ],
+     "cap": "Boyd steps into the shade beside your trailer, two men idle by his truck.",
+     "say": [
+      [
+       "boyd",
+       "That blind item from Daytona cost me a crew on the river."
+      ]
+     ]
+    },
+    {
+     "who": [
+      [
+       "boyd",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "boyd",
+       "You didn't print my name. You still put heat on my water."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Don't send knives to my paddock next time.",
+     "fx": {
+      "t": -4
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "boyd",
+         "cold"
+        ]
+       ],
+       "say": [
+        [
+         "boyd",
+         "Next time you won't find the cut before the start."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "We're even. Keep your men off my ski.",
+     "fx": {
+      "b": -4
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "boyd",
+         "flat"
+        ]
+       ],
+       "say": [
+        [
+         "boyd",
+         "We're not even until I say we're even."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enc_g2_hold_boyd",
+   "k": "boyd",
+   "on": "walk",
+   "leg": "R8",
+   "meet": true,
+   "when": {
+    "route": "g2:leverage",
+    "culprit": "boyd"
+   },
+   "title": "Square",
+   "panels": [
+    {
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ]
+     ],
+     "cap": "Boyd leans on a piling, watching your hull dry. No crew with him today.",
+     "say": [
+      [
+       "boyd",
+       "Your book at the stilt house is zero. Paper burned."
+      ]
+     ]
+    },
+    {
+     "who": [
+      [
+       "boyd",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "boyd",
+       "We're square. Don't make me regret square."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Keep your distance and it stays quiet.",
+     "fx": {
+      "t": 2
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "boyd",
+         "flat"
+        ]
+       ],
+       "say": [
+        [
+         "boyd",
+         "Good. Race your weekend. Stay off my river."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Square means you never touch Bay 7 again.",
+     "fx": {
+      "b": -2
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "boyd",
+         "cold"
+        ]
+       ],
+       "say": [
+        [
+         "boyd",
+         "Careful how you talk when the bay still has ears."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

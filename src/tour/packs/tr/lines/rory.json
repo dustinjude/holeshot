@@ -2086,7 +2086,8 @@
      "tone": "sweet",
      "fx": {
       "b": 2,
-      "t": 2
+      "t": 2,
+      "clue": "g2"
      }
     }
    ]
@@ -2142,7 +2143,8 @@
      "tone": "sweet",
      "fx": {
       "b": 2,
-      "t": 2
+      "t": 2,
+      "clue": "g2"
      }
     }
    ]
@@ -2576,6 +2578,778 @@
        "rory",
        "Slept better than I have since March. Drink up, water moves early."
       ]
+     ]
+    }
+   ]
+  }
+ ],
+ "enc": [
+  {
+   "id": "enc_g2_found_boyd_a",
+   "k": "rory",
+   "on": "pre",
+   "leg": "R4",
+   "when": {
+    "culprit": "boyd",
+    "tx": 59
+   },
+   "title": "Cut clean",
+   "panels": [
+    {
+     "insert": "cutline",
+     "cap": "Daytona, race morning. A clean slice straight through your fuel line."
+    },
+    {
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "rory",
+       "New line's on. Somebody paid a visit after midnight. I'm not guessing out loud."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enc_g2_found_boyd_b",
+   "k": "rory",
+   "on": "pre",
+   "leg": "R4",
+   "when": {
+    "culprit": "boyd",
+    "t": 60,
+    "noflag": "pat_throw_r2_dx"
+   },
+   "title": "Boyd's warning",
+   "panels": [
+    {
+     "insert": "cutline",
+     "cap": "Daytona, race morning. A neat razor cut right beside the hose clamp."
+    },
+    {
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "rory",
+       "Fixed it at three. That's a river crew cut. Boyd's reminding you what you owe."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Keep the cut piece. I'm taking this back to Miami.",
+     "fx": {
+      "clue": "g2",
+      "t": 2
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "rory",
+         "cold"
+        ]
+       ],
+       "say": [
+        [
+         "rory",
+         "Bagged it already. Ride clean today."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Forget Boyd till after moto two.",
+     "fx": {
+      "clue": "g2",
+      "b": 2
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "rory",
+         "flat"
+        ]
+       ],
+       "say": [
+        [
+         "rory",
+         "Fine. Bagged the line anyway. You'll want it home."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enc_g2_found_nico_a",
+   "k": "rory",
+   "on": "pre",
+   "leg": "R4",
+   "when": {
+    "culprit": "nico",
+    "tx": 59
+   },
+   "title": "Cut before dawn",
+   "panels": [
+    {
+     "insert": "cutline",
+     "cap": "Daytona, race morning. A sharp cut through the fuel line, fresh as dawn."
+    },
+    {
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "rory",
+       "Replaced the line and flushed the tray. No proof who did it, not from me."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enc_g2_found_nico_b",
+   "k": "rory",
+   "on": "pre",
+   "leg": "R4",
+   "when": {
+    "culprit": "nico",
+    "t": 60,
+    "noflag": "nico_exposed"
+   },
+   "title": "Crimson on the bench",
+   "panels": [
+    {
+     "insert": "cutline",
+     "cap": "Daytona, race morning. A razor-cut fuel line and crimson paint on the bench."
+    },
+    {
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "rory",
+       "Altamar crimson on my toolbox. Bagged the hose. You know whose crew did this."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Save the hose and the paint scrapings.",
+     "fx": {
+      "clue": "g2",
+      "t": 2
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "rory",
+         "cold"
+        ]
+       ],
+       "say": [
+        [
+         "rory",
+         "Locked in my box till Miami. Now go win."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Don't say a word in the paddock yet.",
+     "fx": {
+      "clue": "g2",
+      "b": 2
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "rory",
+         "flat"
+        ]
+       ],
+       "say": [
+        [
+         "rory",
+         "My mouth is shut till we get back to Bay 7."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enc_g2_line_nico",
+   "k": "rory",
+   "on": "slot",
+   "gate": "g2",
+   "leg": "L7",
+   "wd": 1,
+   "slot": "n",
+   "at": "bay7",
+   "when": {
+    "route": "g2:-",
+    "culprit": "nico"
+   },
+   "title": "The cut line",
+   "panels": [
+    {
+     "insert": "cutline",
+     "cap": "Bay 7, past midnight. The cut Daytona fuel line sits under the shop lamp."
+    },
+    {
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "rory",
+       "Altamar's crew touched our ski in Daytona. Decide tonight what we do about it."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Expose Altamar to the stewards and the press.",
+     "need": {
+      "evidence": {
+       "g2": true
+      }
+     },
+     "why": "You can't prove it yet",
+     "fx": {
+      "route": {
+       "g2": "expose"
+      },
+      "grudge": {
+       "nico": 20
+      },
+      "rform": {
+       "nico": {
+        "launch": -0.01
+       }
+      },
+      "fol": 3000
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "rory",
+         "flat"
+        ]
+       ],
+       "say": [
+        [
+         "rory",
+         "Sent. Rafael's showroom won't open for you again, and Nico will hunt you."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Keep the proof. Make {him:nico} pay. (No way back to {him:nico}.)",
+     "need": {
+      "evidence": {
+       "g2": true
+      }
+     },
+     "why": "You can't prove it yet",
+     "fx": {
+      "route": {
+       "g2": "leverage"
+      },
+      "flag": "nico_leverage",
+      "dirty": 5000,
+      "grudge": {
+       "nico": -15
+      },
+      "respect": {
+       "nico": -10
+      }
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "rory",
+         "cold"
+        ]
+       ],
+       "say": [
+        [
+         "rory",
+         "Five grand dirty and a leash on Altamar. That door stays shut for good."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Settle it on the water tonight.",
+     "fx": {
+      "route": {
+       "g2": "water"
+      },
+      "ride": {
+       "mode": "duel",
+       "rival": "nico",
+       "site": "lagoon",
+       "laps": 1
+      },
+      "heat": 6
+     },
+     "win": {
+      "fx": {
+       "respect": {
+        "nico": 10
+       },
+       "grudge": {
+        "nico": -10
+       },
+       "fol": 3000
+      },
+      "then": [
+       {
+        "bg": "dock",
+        "light": "night",
+        "who": [
+         [
+          "nico",
+          "flat"
+         ]
+        ],
+        "say": [
+         [
+          "nico",
+          "Fair win in the dark. We call Daytona even."
+         ]
+        ]
+       }
+      ]
+     },
+     "lose": {
+      "fx": {
+       "grudge": {
+        "nico": 10
+       }
+      },
+      "then": [
+       {
+        "bg": "dock",
+        "light": "night",
+        "who": [
+         [
+          "nico",
+          "up"
+         ]
+        ],
+        "say": [
+         [
+          "nico",
+          "Bring a faster ski next time you wake me up."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "Swallow it and stay focused on the points.",
+     "fx": {
+      "route": {
+       "g2": "swallow"
+      },
+      "tk": {
+       "rory": -4
+      },
+      "pmood": -5
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "rory",
+         "down"
+        ]
+       ],
+       "say": [
+        [
+         "rory",
+         "Fine. I'll throw the bag in the trash. Just watch your own lines."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Ask Mateo what {he:mateo} saw",
+     "need": {
+      "tk": {
+       "mateo": 40
+      }
+     },
+     "why": "Mateo won't say it to someone {he:mateo} doesn't trust",
+     "fx": {
+      "clue": "g2"
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "mateo",
+         "cold"
+        ]
+       ],
+       "say": [
+        [
+         "mateo",
+         "Saw Altamar's mechanic slip under your canopy at two. Got the time stamp."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Pay Mateo for what {he:mateo} saw",
+     "cost": 500,
+     "fx": {
+      "clue": "g2"
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "mateo",
+         "flat"
+        ]
+       ],
+       "say": [
+        [
+         "mateo",
+         "Five hundred buys the time stamp. Altamar's crew was under your tarp at two."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enc_g2_line_boyd",
+   "k": "rory",
+   "on": "slot",
+   "gate": "g2",
+   "leg": "L7",
+   "wd": 1,
+   "slot": "n",
+   "at": "bay7",
+   "when": {
+    "route": "g2:-",
+    "culprit": "boyd"
+   },
+   "title": "The cut line",
+   "panels": [
+    {
+     "insert": "cutline",
+     "cap": "Bay 7, past midnight. The cut Daytona fuel line sits under the shop lamp."
+    },
+    {
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "rory",
+       "Boyd's crew reached all the way to Daytona. Tell me how we answer."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Leak a blind item on Boyd's paddock crew.",
+     "need": {
+      "evidence": {
+       "g2": true
+      }
+     },
+     "why": "You can't prove it yet",
+     "fx": {
+      "route": {
+       "g2": "expose"
+      },
+      "tk": {
+       "boyd": -15
+      }
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "rory",
+         "flat"
+        ]
+       ],
+       "say": [
+        [
+         "rory",
+         "Sent to Wake Line. Boyd won't see his name, and he'll still know who sent it."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Use the proof to wipe your debt with Boyd.",
+     "need": {
+      "evidence": {
+       "g2": true
+      }
+     },
+     "why": "You can't prove it yet",
+     "fx": {
+      "route": {
+       "g2": "leverage"
+      },
+      "debt": {
+       "boyd": "clear"
+      },
+      "tk": {
+       "boyd": -10
+      }
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "rory",
+         "flat"
+        ]
+       ],
+       "say": [
+        [
+         "rory",
+         "Boyd burned the slip to keep it quiet. Don't expect a handshake."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Cut Boyd's skiff loose off the stilt house.",
+     "fx": {
+      "route": {
+       "g2": "water"
+      },
+      "heat": 6,
+      "fol": 3000,
+      "tk": {
+       "boyd": -10
+      }
+     },
+     "then": [
+      {
+       "bg": "stilt",
+       "light": "night",
+       "who": [],
+       "cap": "No lights, flat water. His skiff drifts out while the stilt porch stays dark."
+      }
+     ]
+    },
+    {
+     "t": "Swallow it and stay focused on the points.",
+     "fx": {
+      "route": {
+       "g2": "swallow"
+      },
+      "tk": {
+       "rory": -4
+      },
+      "pmood": -5
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "rory",
+         "down"
+        ]
+       ],
+       "say": [
+        [
+         "rory",
+         "Fine. I'll bin the hose. Don't ask me to smile when his truck rolls by."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Ask Mateo what {he:mateo} saw",
+     "need": {
+      "tk": {
+       "mateo": 40
+      }
+     },
+     "why": "Mateo won't say it to someone {he:mateo} doesn't trust",
+     "fx": {
+      "clue": "g2"
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "mateo",
+         "cold"
+        ]
+       ],
+       "say": [
+        [
+         "mateo",
+         "River-yard jacket by your hauler at two in the morning. Got his plate too."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Pay Mateo for what {he:mateo} saw",
+     "cost": 500,
+     "fx": {
+      "clue": "g2"
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "mateo",
+         "flat"
+        ]
+       ],
+       "say": [
+        [
+         "mateo",
+         "Five hundred gets you the plate. Boyd's river crew was by your tarp at two."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enc_betray_indie_v",
+   "k": "rory",
+   "on": "walk",
+   "at": "bay7",
+   "leg": [
+    "L7",
+    "R8"
+   ],
+   "when": {
+    "faction": "vos",
+    "flag": "mia_vos_cut"
+   },
+   "title": "Peel the chrome",
+   "panels": [
+    {
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "cap": "Rory heats a corner of the chrome wrap with a heat gun, waiting on your nod.",
+     "say": [
+      [
+       "rory",
+       "VOS already cut your cheque in half. Peel the chrome and run Bay 7 straight."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Peel it. We finish the season independent.",
+     "fx": {
+      "betray": "indie",
+      "flag": "tr_betray_indie",
+      "t": 6
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "rory",
+         "up"
+        ]
+       ],
+       "say": [
+        [
+         "rory",
+         "About time. Grab the scraper and let's get our hull back."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Leave the wrap on. I'm riding out the deal.",
+     "fx": {
+      "t": -4
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "rory",
+         "cold"
+        ]
+       ],
+       "say": [
+        [
+         "rory",
+         "Your name on the contract, not mine."
+        ]
+       ]
+      }
      ]
     }
    ]

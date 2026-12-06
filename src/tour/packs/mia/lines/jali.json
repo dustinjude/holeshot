@@ -2281,5 +2281,99 @@
     ]
    }
   }
+ ],
+ "enc": [
+  {
+   "id": "enc_pent_list",
+   "k": "jali",
+   "on": "walk",
+   "at": [
+    "basin",
+    "window"
+   ],
+   "when": {
+    "b": 40,
+    "shut": "penthouse"
+   },
+   "title": "On the list",
+   "panels": [
+    {
+     "who": [
+      [
+       "jali",
+       "up"
+      ]
+     ],
+     "cap": "Jali catches your eye and taps a wrist stamp against {his:jali} phone.",
+     "say": [
+      [
+       "jali",
+       "Elevator at The Thirty-Ninth giving you trouble?"
+      ]
+     ]
+    },
+    {
+     "who": [
+      [
+       "jali",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "jali",
+       "My residency, my door. Tell me if you want your name on it."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Put me on the list.",
+     "fx": {
+      "invite": "penthouse",
+      "b": 3
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "jali",
+         "up"
+        ]
+       ],
+       "say": [
+        [
+         "jali",
+         "Done. Give my name at the rope. Don't make me regret it."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "I don't need Brickell's rope.",
+     "fx": {
+      "t": 3
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "jali",
+         "flat"
+        ]
+       ],
+       "say": [
+        [
+         "jali",
+         "Suit yourself. Offer stands if you change your mind."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

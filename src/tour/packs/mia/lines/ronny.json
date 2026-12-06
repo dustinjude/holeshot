@@ -1181,7 +1181,8 @@
      "fx": {
       "flag": "mia_ronny_false",
       "t": 5,
-      "b": 4
+      "b": 4,
+      "clue": "g2:boyd"
      },
      "r": "Ronny grins for the first time all morning. It isn't a nice grin."
     },
@@ -1190,7 +1191,8 @@
      "tone": "cool",
      "fx": {
       "b": -20,
-      "unflag": "mia_ronny_holder"
+      "unflag": "mia_ronny_holder",
+      "clue": "g2:boyd"
      },
      "r": "He nods, once. He goes back to the rentals and doesn't look up again."
     },
@@ -1200,7 +1202,8 @@
      "cost": 500,
      "fx": {
       "flag": "mia_ronny_paid",
-      "b": 10
+      "b": 10,
+      "clue": "g2:boyd"
      },
      "r": "He tries to say thank you three times and gets about halfway."
     }
