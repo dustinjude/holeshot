@@ -1,0 +1,1580 @@
+// HOLESHOT Next (Step 1) — Walkable 3D South Beach Waterfront (Three.js 0.187 ACES Filmic)
+// Combines all 9 Blender-authored Miami waterfront buildings (models/hub/*), your docked Miami #40 ski,
+// custom Biscayne Bay water shader with dynamic Dawn/Noon/Sunset/Night lighting, and our 24 newly rebuilt
+// photoreal 60k Mixamo-rigged South Beach characters (models/people/*) inside a strict 3-light phone budget.
+
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
+import { clamp } from '../race/core.generated.js';
+import { buildCoastalEnv, type CoursePalette } from '../render/palettes.ts';
+import type { CastDef, HeroOutfitId, SlotId, StoryBridge, WaterfrontSpot } from '../story/bridge.ts';
+
+interface TimePalette extends CoursePalette {
+  glow: number;
+  skyTop: string;
+  skyBot: string;
+  deckRough: number;
+  deckEnv: number;
+  ambientTint: string;
+}
+
+const SLOT_PALETTES: Record<SlotId, TimePalette> = {
+  m: {
+    zen: '#2570cc',
+    hor: '#ffd8ba',
+    deep: '#0a486e',
+    shal: '#22c8c8',
+    sand: '#f0dfbc',
+    wet: '#cbb486',
+    top: '#428e50',
+    tree: '#287a42',
+    rock: '#7a8a78',
+    far: '#688ea0',
+    fog: 0.0028,
+    cloud: 0.42,
+    sun: [0.68, 0.24, -0.68],
+    sunCol: '#ffd8a8',
+    sunI: 0.78,
+    hemiI: 0.85,
+    glow: 0.22,
+    skyTop: '#2466be',
+    skyBot: '#ffd6b4',
+    deckRough: 0.58,
+    deckEnv: 0.4,
+    ambientTint: '#fff2e4',
+  },
+  a: {
+    zen: '#0f66d4',
+    hor: '#cef2f8',
+    deep: '#064e78',
+    shal: '#26dcd4',
+    sand: '#f5ead0',
+    wet: '#d2be8e',
+    top: '#489a52',
+    tree: '#268440',
+    rock: '#829082',
+    far: '#5694a0',
+    fog: 0.0022,
+    cloud: 0.46,
+    sun: [0.32, 0.68, -0.64],
+    sunCol: '#fff8ea',
+    sunI: 0.92,
+    hemiI: 0.95,
+    glow: 0.0,
+    skyTop: '#0d60cc',
+    skyBot: '#d2f4fa',
+    deckRough: 0.64,
+    deckEnv: 0.34,
+    ambientTint: '#f5fbff',
+  },
+  e: {
+    zen: '#262b72',
+    hor: '#ff8a62',
+    deep: '#0b2d4c',
+    shal: '#207a8e',
+    sand: '#c89b78',
+    wet: '#946e54',
+    top: '#426046',
+    tree: '#2a4a36',
+    rock: '#6c5a5c',
+    far: '#583f66',
+    fog: 0.0032,
+    cloud: 0.52,
+    sun: [-0.72, 0.16, -0.66],
+    sunCol: '#ff9c5a',
+    sunI: 0.86,
+    hemiI: 0.72,
+    glow: 0.68,
+    skyTop: '#242568',
+    skyBot: '#ff8e64',
+    deckRough: 0.52,
+    deckEnv: 0.48,
+    ambientTint: '#ffd8bc',
+  },
+  n: {
+    zen: '#060c1f',
+    hor: '#162848',
+    deep: '#031222',
+    shal: '#0a3a52',
+    sand: '#222b38',
+    wet: '#161e28',
+    top: '#142422',
+    tree: '#0f1f1d',
+    rock: '#1e2632',
+    far: '#121c30',
+    fog: 0.0042,
+    cloud: 0.24,
+    sun: [-0.42, 0.48, -0.78],
+    sunCol: '#a8d4ff',
+    sunI: 0.68,
+    hemiI: 0.84,
+    glow: 1.0,
+    skyTop: '#050b1d',
+    skyBot: '#1b3158',
+    deckRough: 0.42,
+    deckEnv: 0.72,
+    ambientTint: '#bad8ff',
+  },
+};
+
+// Walkable dock rectangles [minX, maxX, minZ, maxZ]
+const WALK_RECTS: ReadonlyArray<readonly [number, number, number, number]> = [
+  [-6.4, 6.4, -9.8, 11.1], // Main Basin Pier
+  [-14.2, -6.2, -9.8, 5.9], // West Velvet Deck / Café Sereno
+  [6.2, 13.1, -9.8, 2.7], // East Sound Stage Jetty
+  [-14.4, 14.4, -20.8, -9.4], // Rear Concrete Paddock Apron (Bay 7 & Hauler)
+];
+
+// Solid building obstacle footprints [cx, cz, halfW, halfD]
+const OBSTACLES: ReadonlyArray<readonly [number, number, number, number]> = [
+  [-12.6, -2.5, 2.2, 3.3], // Velvet Bar pavilion
+  [11.8, -6.2, 2.0, 2.9], // East Sound Stage
+  [-4.1, -7.2, 1.5, 1.4], // Bay 7 inner workbench
+  [3.9, -7.2, 1.4, 1.4], // East pit canopy core
+];
+
+export interface HotspotDef {
+  id: string;
+  kind: 'launch' | 'bay7' | 'bar' | 'stage' | 'gate';
+  label: string;
+  sub: string;
+  x: number;
+  z: number;
+  color: string;
+  radius: number;
+}
+
+export const WATERFRONT_HOTSPOTS: readonly HotspotDef[] = [
+  {
+    id: 'launch',
+    kind: 'launch',
+    label: 'Board Miami #40 · Race',
+    sub: 'Drop straight onto the Biscayne race course',
+    x: 0,
+    z: 9.8,
+    color: '#24d8e6',
+    radius: 2.8,
+  },
+  {
+    id: 'bay7',
+    kind: 'bay7',
+    label: 'Bay 7 · Ski & Style',
+    sub: 'Swap South Beach outfits or tune #40',
+    x: -4.4,
+    z: -4.2,
+    color: '#ffc62a',
+    radius: 2.6,
+  },
+  {
+    id: 'bar',
+    kind: 'bar',
+    label: 'Velvet Deck · Café Sereno',
+    sub: 'Grab colada, work the room, or advance time',
+    x: -9.8,
+    z: -2.0,
+    color: '#ff5286',
+    radius: 2.7,
+  },
+  {
+    id: 'gate',
+    kind: 'gate',
+    label: 'Miami Map · Bay & Inland',
+    sub: "Chela's House · The Thirty-Ninth · Coconut Grove",
+    x: 11.4,
+    z: -14.8,
+    color: '#2de08b',
+    radius: 2.9,
+  },
+];
+
+interface LoadedPersonAsset {
+  scene: THREE.Group;
+  clips: THREE.AnimationClip[];
+  scale: number;
+  yOffset: number;
+}
+
+interface RigIdleData {
+  allBones: THREE.Bone[];
+  idleQuats: Map<THREE.Bone, THREE.Quaternion>;
+  spine: THREE.Bone | null;
+  spine1: THREE.Bone | null;
+  head: THREE.Bone | null;
+}
+
+interface ActiveNpc {
+  cast: CastDef;
+  spot: WaterfrontSpot;
+  isObjective: boolean;
+  group: THREE.Group;
+  rigRoot: THREE.Object3D | null;
+  rigData: RigIdleData | null;
+  isDancing: boolean;
+  mixer: THREE.AnimationMixer | null;
+  beacon: THREE.Mesh | null;
+  ring: THREE.Mesh;
+  proxy: THREE.Mesh;
+  yaw: number;
+  baseYaw: number;
+  phase: number;
+}
+
+export interface NearbyContext {
+  kind: 'npc' | 'hotspot';
+  id: string;
+  label: string;
+  sub: string;
+  isObjective?: boolean;
+  dist: number;
+}
+
+const _idleEuler = new THREE.Euler();
+const _idleDeltaQ = new THREE.Quaternion();
+
+/**
+ * Extracts a natural planted standing pose (arms relaxed at sides, feet planted) by slerping
+ * 50/50 between walk(0) and walk(duration * 0.5) so opposing stride & arm swing cancel cleanly.
+ * Eliminates the Mixamo bind A-pose across all 24 characters regardless of bone roll axes.
+ */
+function extractIdleRigData(root: THREE.Object3D, walkClip?: THREE.AnimationClip): RigIdleData {
+  const allBones: THREE.Bone[] = [];
+  root.traverse(o => {
+    if ((o as THREE.Bone).isBone) allBones.push(o as THREE.Bone);
+  });
+  const findBone = (rx: RegExp): THREE.Bone | null => allBones.find(b => rx.test(b.name || '')) || null;
+  const spine = findBone(/spine$/i);
+  const spine1 = findBone(/spine0?1$/i);
+  const head = findBone(/(?:^|:)head$/i);
+  const idleQuats = new Map<THREE.Bone, THREE.Quaternion>();
+
+  if (walkClip && allBones.length) {
+    const tmpMixer = new THREE.AnimationMixer(root);
+    const act = tmpMixer.clipAction(walkClip);
+    act.play();
+    act.setEffectiveWeight(1);
+    act.timeScale = 1;
+    const dur = walkClip.duration || 1;
+    const qA = new Map<THREE.Bone, THREE.Quaternion>();
+    tmpMixer.setTime(0);
+    for (const b of allBones) qA.set(b, b.quaternion.clone());
+    tmpMixer.setTime(dur * 0.5);
+    for (const b of allBones) {
+      const qa = qA.get(b);
+      if (qa) {
+        qa.slerp(b.quaternion, 0.5);
+        idleQuats.set(b, qa);
+      }
+    }
+    tmpMixer.stopAllAction();
+    tmpMixer.uncacheRoot(root);
+    for (const [b, q] of idleQuats) b.quaternion.copy(q);
+  }
+  return { allBones, idleQuats, spine, spine1, head };
+}
+
+/** Applies planted standing pose + gentle living breathing & head micro-sway with optional blend weight. */
+function applyIdlePoseWithLife(rig: RigIdleData, clock: number, phase: number, blendWeight: number): void {
+  if (blendWeight <= 0.001 || !rig.idleQuats.size) return;
+  if (blendWeight >= 0.999) {
+    for (const [b, q] of rig.idleQuats) b.quaternion.copy(q);
+  } else {
+    for (const [b, q] of rig.idleQuats) b.quaternion.slerp(q, blendWeight);
+  }
+
+  // Layer gentle living breathing & natural stance sway scaled by idle weight
+  const w = blendWeight;
+  if (rig.spine) {
+    _idleEuler.set(
+      Math.sin(clock * 1.45 + phase) * 0.014 * w,
+      Math.sin(clock * 0.65 + phase * 1.7) * 0.022 * w,
+      Math.sin(clock * 0.85 + phase) * 0.015 * w
+    );
+    _idleDeltaQ.setFromEuler(_idleEuler);
+    rig.spine.quaternion.multiply(_idleDeltaQ);
+  }
+  if (rig.spine1) {
+    _idleEuler.set(Math.sin(clock * 1.85 + phase + 0.6) * 0.024 * w, 0, 0);
+    _idleDeltaQ.setFromEuler(_idleEuler);
+    rig.spine1.quaternion.multiply(_idleDeltaQ);
+  }
+  if (rig.head) {
+    _idleEuler.set(
+      Math.sin(clock * 1.1 + phase * 0.9) * 0.022 * w,
+      Math.sin(clock * 0.52 + phase * 1.3) * 0.055 * w,
+      Math.sin(clock * 0.7 + phase) * 0.018 * w
+    );
+    _idleDeltaQ.setFromEuler(_idleEuler);
+    rig.head.quaternion.multiply(_idleDeltaQ);
+  }
+}
+
+function makeDeckTexture(isApron: boolean): THREE.CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 512;
+  const x = c.getContext('2d')!;
+  if (isApron) {
+    x.fillStyle = '#4e5862';
+    x.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 1800; i++) {
+      const px = (i * 97) % 512;
+      const py = (i * 193) % 512;
+      x.fillStyle = i % 2 ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.05)';
+      x.fillRect(px, py, 3, 3);
+    }
+    x.strokeStyle = 'rgba(24,32,38,0.34)';
+    x.lineWidth = 3;
+    for (let k = 0; k < 512; k += 128) {
+      x.beginPath();
+      x.moveTo(k, 0);
+      x.lineTo(k, 512);
+      x.stroke();
+      x.beginPath();
+      x.moveTo(0, k);
+      x.lineTo(512, k);
+      x.stroke();
+    }
+  } else {
+    x.fillStyle = '#7b5c42';
+    x.fillRect(0, 0, 512, 512);
+    const planks = 16;
+    const ph = 512 / planks;
+    for (let i = 0; i < planks; i++) {
+      const shade = ((i * 37) % 19) - 9;
+      x.fillStyle = `rgb(${124 + shade}, ${92 + Math.round(shade * 0.7)}, ${66 + Math.round(shade * 0.5)})`;
+      x.fillRect(0, i * ph + 1, 512, ph - 2);
+      x.fillStyle = 'rgba(22,14,8,0.45)';
+      x.fillRect(0, i * ph, 512, 2);
+      for (let g = 0; g < 6; g++) {
+        x.fillStyle = 'rgba(255,235,205,0.04)';
+        x.fillRect(((i * 89 + g * 97) % 440), i * ph + 4 + g * 4, 70, 1.5);
+      }
+    }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(isApron ? 6 : 4, isApron ? 3 : 6);
+  t.needsUpdate = true;
+  return t;
+}
+
+function makeWaterNoiseTex(): THREE.CanvasTexture {
+  const n = 128;
+  const c = document.createElement('canvas');
+  c.width = n;
+  c.height = n;
+  const ctx = c.getContext('2d')!;
+  const im = ctx.createImageData(n, n);
+  for (let y = 0; y < n; y++) {
+    for (let x = 0; x < n; x++) {
+      const u = (x / n) * Math.PI * 2;
+      const v = (y / n) * Math.PI * 2;
+      const gx = Math.cos(u * 2 + v) * 0.5 + Math.cos(u * 5 - v * 3) * 0.35 + Math.sin(u * 8 + v * 4) * 0.15;
+      const gy = Math.sin(v * 2 - u) * 0.5 + Math.sin(v * 4 + u * 3) * 0.35 + Math.cos(v * 7 - u * 5) * 0.15;
+      const h = 0.5 + 0.25 * Math.sin(u * 3 + v * 2) + 0.15 * Math.cos(u * 6 - v * 5) + 0.1 * Math.sin(u * 9 + v * 8);
+      const i = (y * n + x) * 4;
+      im.data[i] = Math.round(127.5 + gx * 120);
+      im.data[i + 1] = Math.round(127.5 + gy * 120);
+      im.data[i + 2] = Math.round(clamp(h, 0, 1) * 255);
+      im.data[i + 3] = 255;
+    }
+  }
+  ctx.putImageData(im, 0, 0);
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function isInsideWalkable(x: number, z: number): boolean {
+  let ok = false;
+  for (const [x0, x1, z0, z1] of WALK_RECTS) {
+    if (x >= x0 && x <= x1 && z >= z0 && z <= z1) {
+      ok = true;
+      break;
+    }
+  }
+  if (!ok) return false;
+  for (const [cx, cz, hw, hd] of OBSTACLES) {
+    if (Math.abs(x - cx) < hw && Math.abs(z - cz) < hd) return false;
+  }
+  return true;
+}
+
+export class WaterfrontWorld {
+  public readonly scene = new THREE.Scene();
+  public readonly camera = new THREE.PerspectiveCamera(46, 1, 0.1, 450);
+
+  private renderer: THREE.WebGLRenderer;
+  private bridge: StoryBridge;
+  private loader = new GLTFLoader();
+  private maxAniso = 4;
+
+  // Shared GPU asset caches across slot changes
+  private propCache = new Map<string, Promise<THREE.Group>>();
+  private personCache = new Map<string, Promise<LoadedPersonAsset>>();
+  private envTex: THREE.Texture | null = null;
+
+  // Strict 3-light phone rig
+  private hemiLight = new THREE.HemisphereLight(0xf2f8ff, 0x3b8ca0, 0.95);
+  private sunLight = new THREE.DirectionalLight(0xfff4de, 1.65);
+  private rimLight = new THREE.DirectionalLight(0x88dcff, 0.55);
+  private fog = new THREE.FogExp2(0xcef2f8, 0.0022);
+
+  // Environment meshes
+  private skyMat!: THREE.ShaderMaterial;
+  private waterMat!: THREE.ShaderMaterial;
+  private deckMat!: THREE.MeshStandardMaterial;
+  private apronMat!: THREE.MeshStandardMaterial;
+  private lampMat!: THREE.MeshBasicMaterial;
+  private eqBars: Array<{ mesh: THREE.Mesh; phase: number }> = [];
+  private yachts: Array<{ obj: THREE.Object3D; baseY: number; phase: number }> = [];
+  private palms: Array<{ obj: THREE.Object3D; phase: number }> = [];
+  private dockedSki = new THREE.Group();
+  private hotspotRings: Array<{ def: HotspotDef; ring: THREE.Mesh; proxy: THREE.Mesh }> = [];
+  private walkTargetRing: THREE.Mesh;
+  private pickTargets: THREE.Object3D[] = [];
+  private walkFloorMeshes: THREE.Object3D[] = [];
+
+  // Playable 3D Hero
+  private heroGroup = new THREE.Group();
+  private heroRig: THREE.Object3D | null = null;
+  private heroRigData: RigIdleData | null = null;
+  private heroMixer: THREE.AnimationMixer | null = null;
+  private heroWalkAct: THREE.AnimationAction | null = null;
+  private heroRunAct: THREE.AnimationAction | null = null;
+  private heroOutfitLoaded: HeroOutfitId | null = null;
+  public heroX = 0.0;
+  public heroZ = 1.6;
+  public heroYaw = 0.0; // 0 = facing +Z (toward south pier / Nico / bay)
+  private heroSpeed = 0;
+
+  // Active Waterfront NPCs
+  private npcContainer = new THREE.Group();
+  private npcs: ActiveNpc[] = [];
+  private loadedSlotKey = '';
+
+  // Navigation & Camera
+  private camYaw = 0.08;
+  private camPitch = 0.24;
+  private camDist = 4.65;
+  private camPos = new THREE.Vector3(0, 2.6, -3.5);
+  private camLook = new THREE.Vector3(0, 1.35, 1.6);
+  private walkGoal: { x: number; z: number; arriveNpcId?: string; arriveHotspotId?: string } | null = null;
+  private talkTargetId: string | null = null;
+
+  // Scratch vectors
+  private raycaster = new THREE.Raycaster();
+  private ndc = new THREE.Vector2();
+  private proj = new THREE.Vector3();
+  private clock = 0;
+  private deckTex: THREE.CanvasTexture;
+  private apronTex: THREE.CanvasTexture;
+  private waterNoiseTex: THREE.CanvasTexture;
+
+  constructor(renderer: THREE.WebGLRenderer, bridge: StoryBridge) {
+    this.renderer = renderer;
+    this.bridge = bridge;
+    this.maxAniso = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+    this.scene.fog = this.fog;
+
+    this.deckTex = makeDeckTexture(false);
+    this.apronTex = makeDeckTexture(true);
+    this.waterNoiseTex = makeWaterNoiseTex();
+
+    this.scene.add(this.hemiLight, this.sunLight, this.rimLight);
+    this.scene.add(this.npcContainer);
+    this.heroGroup.position.set(this.heroX, 0, this.heroZ);
+    this.scene.add(this.heroGroup);
+
+    // Tap-to-walk target ring
+    this.walkTargetRing = new THREE.Mesh(
+      new THREE.RingGeometry(0.32, 0.44, 24),
+      new THREE.MeshBasicMaterial({
+        color: 0x24d8e6,
+        transparent: true,
+        opacity: 0.72,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      })
+    );
+    this.walkTargetRing.rotation.x = -Math.PI / 2;
+    this.walkTargetRing.position.y = 0.03;
+    this.walkTargetRing.visible = false;
+    this.scene.add(this.walkTargetRing);
+
+    this.buildSkyAndWater();
+    this.buildDockAndArchitecture();
+    this.applySlotAtmosphere(bridge.state.slot);
+    this.syncHeroOutfit(bridge.state.heroOutfit);
+    this.syncCastForCurrentSlot();
+    this.snapCamera();
+  }
+
+  private buildSkyAndWater(): void {
+    // Smooth gradient coastal sky dome
+    this.skyMat = new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      depthWrite: false,
+      uniforms: {
+        uTop: { value: new THREE.Color('#0d60cc') },
+        uBot: { value: new THREE.Color('#d2f4fa') },
+        uSunDir: { value: new THREE.Vector3(0.3, 0.65, -0.65).normalize() },
+        uSunCol: { value: new THREE.Color('#fff4de') },
+        uNight: { value: 0 },
+      },
+      vertexShader: /* glsl */ `
+        varying vec3 vDir;
+        void main() {
+          vDir = normalize(position);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        uniform vec3 uTop;
+        uniform vec3 uBot;
+        uniform vec3 uSunDir;
+        uniform vec3 uSunCol;
+        uniform float uNight;
+        varying vec3 vDir;
+        void main() {
+          float h = clamp(vDir.y, 0.0, 1.0);
+          vec3 col = mix(uBot, uTop, pow(h, 0.56));
+          float sd = max(dot(normalize(vDir), normalize(uSunDir)), 0.0);
+          col += uSunCol * (pow(sd, 90.0) * 0.75 + pow(sd, 9.0) * 0.16) * (1.0 - uNight * 0.55);
+          if (uNight > 0.3 && h > 0.12) {
+            vec2 g = floor(vDir.xz / max(0.25, vDir.y) * 58.0);
+            float st = fract(sin(dot(g, vec2(127.1, 311.7))) * 43758.5453);
+            if (st > 0.992) col += vec3(0.85, 0.92, 1.0) * smoothstep(0.12, 0.45, h) * uNight;
+          }
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `,
+    });
+    const sky = new THREE.Mesh(new THREE.SphereGeometry(260, 24, 14), this.skyMat);
+    this.scene.add(sky);
+
+    // Biscayne Bay water shader (turquoise shallows + shoreline foam + neon night reflections!)
+    this.waterMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uT: { value: 0 },
+        uDeep: { value: new THREE.Color('#064e78') },
+        uShal: { value: new THREE.Color('#26dcd4') },
+        uZen: { value: new THREE.Color('#0f66d4') },
+        uHor: { value: new THREE.Color('#cef2f8') },
+        uSun: { value: new THREE.Vector3(0.32, 0.68, -0.64).normalize() },
+        uSunCol: { value: new THREE.Color('#fff8ea') },
+        uFogCol: { value: new THREE.Color('#cef2f8') },
+        uFogD: { value: 0.0022 },
+        uGlow: { value: 0.0 },
+        uDet: { value: this.waterNoiseTex },
+      },
+      vertexShader: /* glsl */ `
+        uniform float uT;
+        varying vec3 vW;
+        varying float vH;
+        void main() {
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          float w1 = sin(wp.x * 0.18 + wp.z * 0.14 - uT * 1.35) * 0.08;
+          float w2 = cos(wp.x * 0.11 - wp.z * 0.24 - uT * 0.95) * 0.05;
+          wp.y += w1 + w2;
+          vH = (w1 + w2) * 3.5 + 0.5;
+          vW = wp.xyz;
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        uniform float uT;
+        uniform vec3 uDeep;
+        uniform vec3 uShal;
+        uniform vec3 uZen;
+        uniform vec3 uHor;
+        uniform vec3 uSun;
+        uniform vec3 uSunCol;
+        uniform vec3 uFogCol;
+        uniform float uFogD;
+        uniform float uGlow;
+        uniform sampler2D uDet;
+        varying vec3 vW;
+        varying float vH;
+
+        float boxD(vec2 p, vec2 c, vec2 b) {
+          vec2 d = abs(p - c) - b;
+          return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0);
+        }
+
+        void main() {
+          vec2 uv1 = vW.xz * 0.048 + vec2(uT * 0.022, uT * 0.014);
+          vec2 uv2 = vW.xz * 0.085 - vec2(uT * 0.017, -uT * 0.021);
+          vec3 t1 = texture2D(uDet, uv1).rgb;
+          vec3 t2 = texture2D(uDet, uv2).rgb;
+          vec2 g = ((t1.rg - 0.5) * 0.22 + (t2.rg - 0.5) * 0.16);
+          vec3 N = normalize(vec3(g.x, 1.0, g.y));
+          vec3 V = normalize(cameraPosition - vW);
+          float d = length(cameraPosition - vW);
+          float nv = clamp(dot(N, V), 0.0, 1.0);
+          float fres = 0.04 + 0.96 * pow(1.0 - nv, 4.2);
+          vec3 R = reflect(-V, N);
+          R.y = max(R.y, 0.02);
+          vec3 sky = mix(uHor, uZen, pow(R.y, 0.52));
+
+          float dPier = min(
+            min(boxD(vW.xz, vec2(0.0, 1.0), vec2(7.0, 10.8)), boxD(vW.xz, vec2(-10.8, -1.6), vec2(4.1, 8.2))),
+            min(boxD(vW.xz, vec2(10.2, -3.2), vec2(3.6, 6.5)), boxD(vW.xz, vec2(0.0, -15.5), vec2(15.2, 6.1)))
+          );
+          float nearShore = smoothstep(20.0, 0.0, dPier);
+          vec3 body = mix(uDeep, uShal, clamp(0.18 + 0.42 * nv * nv + 0.40 * nearShore + 0.28 * vH, 0.0, 1.0));
+          vec3 col = mix(body, sky, fres * 0.80);
+
+          float sd = max(dot(R, normalize(uSun)), 0.0);
+          col += uSunCol * (pow(sd, 240.0) * 1.45 + pow(sd, 20.0) * 0.16);
+
+          if (uGlow > 0.01) {
+            float rip = 0.45 + 0.55 * pow(0.5 + 0.5 * sin(t1.b * 14.0 + uT * 3.0 + g.x * 6.0), 1.4);
+            float beat = 0.78 + 0.22 * sin(uT * 5.2);
+            float dBar = length((vW.xz - vec2(-13.8, -2.5)) * vec2(1.0, 0.68));
+            float dPierL = length(vW.xz - vec2(0.0, 2.5));
+            float dStg = length((vW.xz - vec2(13.2, -6.0)) * vec2(1.0, 0.72));
+            float dYachtE = length(vW.xz - vec2(21.5, 2.5));
+            float dYachtW = length(vW.xz - vec2(-21.5, 4.5));
+            col += vec3(1.0, 0.60, 0.30) * (exp(-dBar * 0.085) * 0.68 + exp(-dPierL * 0.07) * 0.36) * uGlow * rip;
+            col += vec3(1.0, 0.26, 0.58) * exp(-dBar * 0.13) * 0.34 * uGlow * rip;
+            col += vec3(0.20, 0.88, 1.0) * exp(-dStg * 0.082) * 0.70 * uGlow * rip * beat;
+            col += vec3(0.14, 0.86, 0.98) * (exp(-dYachtE * 0.14) + exp(-dYachtW * 0.14)) * 0.42 * uGlow * rip;
+          }
+
+          float foamNoise = t1.b * 0.6 + t2.b * 0.4;
+          float shoreWave = smoothstep(1.55, 0.0, abs(dPier - 0.25 - sin(uT * 1.8 + foamNoise * 5.0) * 0.2));
+          float foam = shoreWave * smoothstep(0.36, 0.68, foamNoise + 0.18) * 0.68;
+          col = mix(col, mix(vec3(0.92, 0.97, 0.99), uHor, 0.2), clamp(foam, 0.0, 0.75));
+
+          float fg = 1.0 - exp(-pow(d * uFogD, 2.0));
+          gl_FragColor = vec4(mix(col, uFogCol, clamp(fg, 0.0, 1.0)), 1.0);
+        }
+      `,
+    });
+    const water = new THREE.Mesh(new THREE.PlaneGeometry(420, 420, 48, 48), this.waterMat);
+    water.rotation.x = -Math.PI / 2;
+    water.position.y = -1.15;
+    this.scene.add(water);
+  }
+
+  private buildDockAndArchitecture(): void {
+    this.deckMat = new THREE.MeshStandardMaterial({
+      map: this.deckTex,
+      roughness: 0.58,
+      metalness: 0.04,
+      envMapIntensity: 0.4,
+    });
+    this.apronMat = new THREE.MeshStandardMaterial({
+      map: this.apronTex,
+      roughness: 0.72,
+      metalness: 0.04,
+      envMapIntensity: 0.28,
+    });
+
+    const addWalkDeck = (w: number, d: number, x: number, z: number, mat: THREE.Material) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.42, d), mat);
+      m.position.set(x, -0.21, z);
+      this.scene.add(m);
+      this.walkFloorMeshes.push(m);
+    };
+    addWalkDeck(14.0, 21.6, 0, 1.0, this.deckMat); // Main Basin Pier
+    addWalkDeck(8.2, 16.4, -10.8, -1.6, this.deckMat); // West Velvet Deck
+    addWalkDeck(7.2, 13.0, 10.2, -3.2, this.deckMat); // East Stage Jetty
+    addWalkDeck(30.4, 12.2, 0, -15.5, this.apronMat); // Rear Concrete Paddock Apron
+
+    // Seawall embankment behind the paddock
+    const wallMat = new THREE.MeshStandardMaterial({ color: '#4c5660', roughness: 0.85, metalness: 0.04 });
+    const shore = new THREE.Mesh(new THREE.BoxGeometry(78, 1.3, 18), wallMat);
+    shore.position.set(0, -0.78, -30.2);
+    this.scene.add(shore);
+
+    // Painted yellow safety stripe separating Bay 7 apron from Basin pier
+    const stripe = new THREE.Mesh(
+      new THREE.BoxGeometry(28, 0.02, 0.18),
+      new THREE.MeshBasicMaterial({ color: '#f0c438' })
+    );
+    stripe.position.set(0, 0.012, -9.8);
+    this.scene.add(stripe);
+
+    // Timber curbs along open water edges
+    const timberMat = new THREE.MeshStandardMaterial({ color: '#3b2b1e', roughness: 0.76, metalness: 0.04 });
+    const addCurb = (w: number, d: number, cx: number, cz: number) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.16, d), timberMat);
+      m.position.set(cx, 0.08, cz);
+      this.scene.add(m);
+    };
+    addCurb(0.28, 5.2, -6.86, 9.2);
+    addCurb(0.28, 8.4, 6.86, 7.5);
+    addCurb(4.6, 0.28, -4.5, 11.66);
+    addCurb(4.6, 0.28, 4.5, 11.66);
+    addCurb(0.28, 16.4, -14.76, -1.6);
+    addCurb(8.2, 0.28, -10.8, 6.46);
+    addCurb(0.28, 13.0, 13.66, -3.2);
+    addCurb(7.2, 0.28, 10.2, 3.16);
+
+    // South Launch Ramp sloping down to your docked Miami #40 ski
+    const ramp = new THREE.Mesh(
+      new THREE.BoxGeometry(4.4, 0.18, 3.4),
+      new THREE.MeshStandardMaterial({ color: '#4a5560', roughness: 0.62, metalness: 0.08 })
+    );
+    ramp.position.set(0, -0.5, 12.9);
+    ramp.rotation.x = 0.34;
+    this.scene.add(ramp);
+
+    // Pilings & perimeter dock lanterns
+    const pileGeo = new THREE.CylinderGeometry(0.2, 0.23, 2.5, 10);
+    const capGeo = new THREE.CylinderGeometry(0.22, 0.22, 0.08, 10);
+    const capMat = new THREE.MeshStandardMaterial({ color: '#221a14', roughness: 0.45, metalness: 0.45 });
+    this.lampMat = new THREE.MeshBasicMaterial({ color: '#ffcf7a' });
+    const pileCoords: Array<[number, number]> = [
+      [-14.9, -8.0], [-14.9, -2.0], [-14.9, 4.0], [-14.9, 6.6], [-10.8, 6.6], [-7.0, 11.4],
+      [7.0, 11.4], [7.0, 6.6], [13.8, 3.2], [13.8, -2.5], [13.8, -8.2],
+    ];
+    pileCoords.forEach(([px, pz], idx) => {
+      const p = new THREE.Mesh(pileGeo, timberMat);
+      p.position.set(px, -0.25, pz);
+      this.scene.add(p);
+      const cap = new THREE.Mesh(capGeo, capMat);
+      cap.position.set(px, 1.02, pz);
+      this.scene.add(cap);
+      if (idx % 2 === 0) {
+        const bulb = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.18, 8), this.lampMat);
+        bulb.position.set(px, 0.88, pz);
+        this.scene.add(bulb);
+      }
+    });
+
+    // Overhead catenary string lights across the main pier
+    const postMat = new THREE.MeshStandardMaterial({ color: '#262d34', roughness: 0.4, metalness: 0.6 });
+    const wireMat = new THREE.MeshBasicMaterial({ color: '#1b2026' });
+    const bulbGeo = new THREE.SphereGeometry(0.075, 6, 5);
+    for (const sz of [-3.5, 3.6]) {
+      for (const sx of [-6.8, 6.8]) {
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.07, 5.2, 6), postMat);
+        pole.position.set(sx, 2.6, sz);
+        this.scene.add(pole);
+      }
+      const pts: THREE.Vector3[] = [];
+      for (let s = 0; s <= 10; s++) {
+        const u = s / 10;
+        const bx = -6.8 + u * 13.6;
+        const by = 5.15 - Math.sin(u * Math.PI) * 0.58;
+        pts.push(new THREE.Vector3(bx, by, sz));
+        if (s > 0 && s < 10) {
+          const b = new THREE.Mesh(bulbGeo, this.lampMat);
+          b.position.set(bx, by - 0.09, sz);
+          this.scene.add(b);
+        }
+      }
+      const wire = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 14, 0.018, 4, false), wireMat);
+      this.scene.add(wire);
+    }
+
+    // Pulsing neon EQ bars for East Sound Stage
+    const eqCols = ['#24d8e6', '#5ce8ff', '#ff5294', '#ffc62a', '#24d8e6'];
+    for (let i = 0; i < 5; i++) {
+      const bar = new THREE.Mesh(
+        new THREE.BoxGeometry(0.06, 0.24, 0.1),
+        new THREE.MeshBasicMaterial({ color: eqCols[i] })
+      );
+      bar.position.set(11.15, 0.74, -6.2 + (i - 2) * 0.19);
+      this.scene.add(bar);
+      this.eqBars.push({ mesh: bar, phase: i * 1.15 + 0.4 });
+    }
+
+    // Interactive Waterfront Hotspot Rings
+    for (const def of WATERFRONT_HOTSPOTS) {
+      const ring = new THREE.Mesh(
+        new THREE.RingGeometry(0.95, 1.18, 28),
+        new THREE.MeshBasicMaterial({
+          color: def.color,
+          transparent: true,
+          opacity: 0.45,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+        })
+      );
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.set(def.x, 0.025, def.z);
+      this.scene.add(ring);
+
+      const proxy = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.3, 1.3, 2.0, 8),
+        new THREE.MeshBasicMaterial({ visible: false })
+      );
+      proxy.position.set(def.x, 1.0, def.z);
+      proxy.userData.pick = { kind: 'hotspot', id: def.id, x: def.x, z: def.z };
+      this.scene.add(proxy);
+      this.pickTargets.push(proxy);
+      this.hotspotRings.push({ def, ring, proxy });
+    }
+
+    // Load all 9 Blender-authored architectural hero assets from models/hub/*
+    this.attachHubProp('marina-arch', 0, 0, -9.3, 0, 1);
+    this.attachHubProp('pit-bay', -4.1, 0, -7.0, 0, 1);
+    this.attachHubProp('pit-east', 3.9, 0, -7.0, 0, 1);
+    this.attachHubProp('velvet-bar', -12.4, 0, -2.5, 0, 1);
+    this.attachHubProp('sound-stage', 11.6, 0, -6.2, 0, 1);
+    this.attachHubProp('team-hauler', 8.2, 0, -24.6, -0.16, 1);
+
+    // Dual Art-Deco Miami Bayfront Skyline clusters across the bay
+    this.loadHubProp('miami-skyline').then(src => {
+      for (const cfg of [
+        { x: -24, y: -1.4, z: -82, ry: -0.06, sx: 1.05, sy: 0.84 },
+        { x: 24, y: -1.4, z: -86, ry: 0.14, sx: 1.04, sy: 0.78 },
+      ]) {
+        const cl = src.clone(true);
+        cl.position.set(cfg.x, cfg.y, cfg.z);
+        cl.rotation.y = cfg.ry;
+        cl.scale.set(cfg.sx, cfg.sy, 1.0);
+        this.scene.add(cl);
+      }
+    }).catch(() => {});
+
+    // Moored Biscayne Bay luxury yachts bobbing gently off east & west slips
+    this.loadHubProp('marina-yacht').then(src => {
+      for (const cfg of [
+        { x: 21.5, z: 2.5, ry: -2.4, sc: 1.16, ph: 0.4 },
+        { x: -21.5, z: 4.5, ry: 2.3, sc: 0.92, ph: 2.2 },
+      ]) {
+        const cl = src.clone(true);
+        cl.position.set(cfg.x, -1.12, cfg.z);
+        cl.rotation.y = cfg.ry;
+        cl.scale.setScalar(cfg.sc);
+        this.scene.add(cl);
+        this.yachts.push({ obj: cl, baseY: -1.12, phase: cfg.ph });
+      }
+    }).catch(() => {});
+
+    // Swaying coastal palms lining the seawall and waterfront corners
+    this.loadHubProp('coastal-palm').then(src => {
+      const spots: Array<[number, number, number, number]> = [
+        [-15.8, -11.5, 1.05, 0.2],
+        [-15.4, -19.8, 1.15, 1.4],
+        [-9.2, -23.4, 1.1, 2.3],
+        [15.6, -11.2, 1.08, 0.9],
+        [15.2, -19.6, 1.18, 2.8],
+        [-14.2, 5.4, 0.92, 3.6],
+        [13.2, 2.2, 0.9, 4.4],
+      ];
+      for (const [x, z, sc, ry] of spots) {
+        const cl = src.clone(true);
+        cl.position.set(x, -0.05, z);
+        cl.rotation.y = ry;
+        cl.scale.setScalar(sc);
+        this.scene.add(cl);
+        this.palms.push({ obj: cl, phase: ry * 1.7 });
+      }
+    }).catch(() => {});
+
+    // Your docked Miami #40 Ski floating right beside the South Launch Slip!
+    this.dockedSki.position.set(0, -1.04, 14.0);
+    this.dockedSki.rotation.y = 0.28;
+    this.scene.add(this.dockedSki);
+    this.loader.load('/models/ski-miami/model.json', gl => {
+      const m = gl.scene;
+      m.traverse(o => {
+        if ((o as THREE.Mesh).isMesh) {
+          const mesh = o as THREE.Mesh;
+          const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+          for (const mat of mats) {
+            if (!mat) continue;
+            const std = mat as THREE.MeshStandardMaterial;
+            if (std.map) {
+              std.map.colorSpace = THREE.SRGBColorSpace;
+              std.map.anisotropy = this.maxAniso;
+            }
+            if (this.envTex) {
+              std.envMap = this.envTex;
+              std.envMapIntensity = 0.85;
+            }
+          }
+        }
+      });
+      const box = new THREE.Box3().setFromObject(m);
+      const sz = box.getSize(new THREE.Vector3());
+      const sc = 3.25 / Math.max(0.2, Math.max(sz.x, sz.z));
+      m.scale.setScalar(sc);
+      const box2 = new THREE.Box3().setFromObject(m);
+      const ctr = box2.getCenter(new THREE.Vector3());
+      m.position.set(-ctr.x, -box2.min.y, -ctr.z);
+      this.dockedSki.add(m);
+    });
+  }
+
+  private loadHubProp(name: string): Promise<THREE.Group> {
+    const cached = this.propCache.get(name);
+    if (cached) return cached;
+    const p = this.loader.loadAsync(`/models/hub/${name}/model.json`).then(gl => {
+      const root = gl.scene;
+      root.traverse(o => {
+        if ((o as THREE.Mesh).isMesh) {
+          const mesh = o as THREE.Mesh;
+          const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+          for (const mat of mats) {
+            if (!mat) continue;
+            const std = mat as THREE.MeshStandardMaterial;
+            if (std.map) {
+              std.map.colorSpace = THREE.SRGBColorSpace;
+              std.map.anisotropy = this.maxAniso;
+            }
+            if (std.emissiveMap) std.emissiveMap.colorSpace = THREE.SRGBColorSpace;
+            if (this.envTex) {
+              std.envMap = this.envTex;
+              std.envMapIntensity = 0.52;
+            }
+          }
+        }
+      });
+      return root;
+    });
+    this.propCache.set(name, p);
+    return p;
+  }
+
+  private attachHubProp(name: string, x: number, y: number, z: number, ry: number, scale: number): void {
+    this.loadHubProp(name)
+      .then(src => {
+        const cl = src.clone(true);
+        cl.position.set(x, y, z);
+        cl.rotation.y = ry;
+        cl.scale.setScalar(scale);
+        this.scene.add(cl);
+      })
+      .catch(() => {});
+  }
+
+  private loadPersonAsset(modelId: string, gender: 'male' | 'female'): Promise<LoadedPersonAsset> {
+    const key = `${modelId}:${gender}`;
+    const cached = this.personCache.get(key);
+    if (cached) return cached;
+    const p = this.loader.loadAsync(`/models/people/${modelId}/model.json`).then(gl => {
+      const root = gl.scene;
+      root.traverse(o => {
+        if ((o as THREE.Mesh).isMesh || (o as THREE.SkinnedMesh).isSkinnedMesh) {
+          o.frustumCulled = false;
+          const mesh = o as THREE.Mesh;
+          const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+          for (const mat of mats) {
+            if (!mat) continue;
+            const std = mat as THREE.MeshStandardMaterial;
+            if (std.map) {
+              std.map.colorSpace = THREE.SRGBColorSpace;
+              std.map.anisotropy = this.maxAniso;
+            }
+            if (typeof std.roughness === 'number') std.roughness = clamp(std.roughness, 0.46, 0.74);
+            if (typeof std.metalness === 'number' && std.metalness > 0.22) std.metalness = 0.22;
+            if (this.envTex) {
+              std.envMap = this.envTex;
+              std.envMapIntensity = 0.42;
+            }
+            std.needsUpdate = true;
+          }
+        }
+      });
+      root.updateMatrixWorld(true);
+      let bMinY = Infinity;
+      let bMaxY = -Infinity;
+      const bv = new THREE.Vector3();
+      root.traverse(o => {
+        if ((o as THREE.Bone).isBone) {
+          bv.setFromMatrixPosition(o.matrixWorld);
+          if (bv.y < bMinY) bMinY = bv.y;
+          if (bv.y > bMaxY) bMaxY = bv.y;
+        }
+      });
+      const targetH = gender === 'male' ? 1.84 : 1.74;
+      let sc = 1;
+      let yOff = 0;
+      if (Number.isFinite(bMinY) && bMaxY - bMinY > 0.4) {
+        const footPad = Math.max(0, bMinY);
+        const h = Math.max(0.5, bMaxY - bMinY + footPad);
+        sc = targetH / h;
+        yOff = -(bMinY - footPad) * sc;
+      }
+      return { scene: root, clips: gl.animations || [], scale: sc, yOffset: yOff };
+    });
+    this.personCache.set(key, p);
+    return p;
+  }
+
+  public applySlotAtmosphere(slot: SlotId): void {
+    const pal = SLOT_PALETTES[slot] || SLOT_PALETTES.a;
+    this.fog.color.set(pal.hor);
+    this.fog.density = pal.fog;
+
+    this.sunLight.position.set(pal.sun[0] * 40, pal.sun[1] * 40, pal.sun[2] * 40);
+    this.sunLight.color.set(pal.sunCol || '#fff4de');
+    this.sunLight.intensity = (pal.sunI ?? 0.85) * 2.15;
+    this.hemiLight.color.set(pal.ambientTint);
+    this.hemiLight.groundColor.set(pal.shal).lerp(new THREE.Color('#ffffff'), 0.22);
+    this.hemiLight.intensity = (pal.hemiI ?? 0.85) * 1.15;
+    this.rimLight.position.set(-pal.sun[0] * 30, 18, -pal.sun[2] * 30);
+    this.rimLight.color.set(slot === 'n' ? '#46e2ff' : slot === 'e' ? '#ff749c' : '#a8e6ff');
+    this.rimLight.intensity = slot === 'n' ? 1.24 : slot === 'e' ? 0.62 : 0.48;
+
+    this.skyMat.uniforms.uTop.value.set(pal.skyTop);
+    this.skyMat.uniforms.uBot.value.set(pal.skyBot);
+    this.skyMat.uniforms.uSunDir.value.set(pal.sun[0], pal.sun[1], pal.sun[2]).normalize();
+    this.skyMat.uniforms.uSunCol.value.set(pal.sunCol || '#fff4de');
+    this.skyMat.uniforms.uNight.value = slot === 'n' ? 1.0 : slot === 'e' ? 0.35 : 0.0;
+
+    this.waterMat.uniforms.uDeep.value.set(pal.deep);
+    this.waterMat.uniforms.uShal.value.set(pal.shal);
+    this.waterMat.uniforms.uZen.value.set(pal.zen);
+    this.waterMat.uniforms.uHor.value.set(pal.hor);
+    this.waterMat.uniforms.uSun.value.set(pal.sun[0], pal.sun[1], pal.sun[2]).normalize();
+    this.waterMat.uniforms.uSunCol.value.set(pal.sunCol || '#fff4de');
+    this.waterMat.uniforms.uFogCol.value.set(pal.hor);
+    this.waterMat.uniforms.uFogD.value = pal.fog;
+    this.waterMat.uniforms.uGlow.value = pal.glow;
+
+    this.deckMat.roughness = pal.deckRough;
+    this.deckMat.envMapIntensity = pal.deckEnv;
+    this.apronMat.roughness = pal.deckRough + 0.14;
+    this.lampMat.color.set(slot === 'n' || slot === 'e' ? '#ffd078' : '#e8eef2');
+
+    if (this.envTex) this.envTex.dispose();
+    this.envTex = buildCoastalEnv(this.renderer, pal);
+    this.scene.environment = this.envTex;
+  }
+
+  public syncHeroOutfit(outfit: HeroOutfitId): void {
+    if (this.heroOutfitLoaded === outfit) return;
+    this.heroOutfitLoaded = outfit;
+    const gender: 'male' | 'female' = outfit === 'hero-f1' || outfit === 'hero-f2' ? 'female' : 'male';
+    const want = outfit;
+    this.loadPersonAsset(outfit, gender)
+      .then(asset => {
+        if (this.heroOutfitLoaded !== want) return;
+        if (this.heroRig) {
+          this.heroGroup.remove(this.heroRig);
+          this.heroRig = null;
+          this.heroRigData = null;
+        }
+        const clone = SkeletonUtils.clone(asset.scene);
+        clone.scale.setScalar(asset.scale);
+        clone.position.y = asset.yOffset;
+        clone.userData.baseY = asset.yOffset;
+        this.heroGroup.add(clone);
+        this.heroRig = clone;
+
+        const walkClip = asset.clips.find(c => /walk/i.test(c.name)) || asset.clips[0];
+        const runClip = asset.clips.find(c => /run/i.test(c.name)) || walkClip;
+        // Extract natural planted standing pose with relaxed arms before attaching persistent mixer
+        this.heroRigData = extractIdleRigData(clone, walkClip);
+
+        const mixer = new THREE.AnimationMixer(clone);
+        this.heroMixer = mixer;
+        this.heroWalkAct = walkClip ? mixer.clipAction(walkClip) : null;
+        this.heroRunAct = runClip ? mixer.clipAction(runClip) : null;
+        if (this.heroWalkAct) {
+          this.heroWalkAct.play();
+          this.heroWalkAct.setEffectiveWeight(1.0);
+        }
+        if (this.heroRunAct && this.heroRunAct !== this.heroWalkAct) {
+          this.heroRunAct.play();
+          this.heroRunAct.setEffectiveWeight(0.0);
+        }
+      })
+      .catch(() => {});
+  }
+
+  public syncCastForCurrentSlot(): void {
+    const present = this.bridge.presentOnWaterfront();
+    const key = `${this.bridge.state.slot}:${this.bridge.state.openingStep}:${present.map(p => p.cast.id + (p.isObjective ? '*' : '')).join(',')}`;
+    if (key === this.loadedSlotKey) return;
+    this.loadedSlotKey = key;
+
+    // Clear previous NPC visual containers & proxies cleanly
+    for (const n of this.npcs) {
+      this.npcContainer.remove(n.group);
+      const pi = this.pickTargets.indexOf(n.proxy);
+      if (pi >= 0) this.pickTargets.splice(pi, 1);
+      n.ring.geometry.dispose();
+      (n.ring.material as THREE.Material).dispose();
+      n.proxy.geometry.dispose();
+      (n.proxy.material as THREE.Material).dispose();
+      if (n.beacon) {
+        n.beacon.geometry.dispose();
+        (n.beacon.material as THREE.Material).dispose();
+      }
+    }
+    this.npcs = [];
+
+    present.forEach(({ cast, spot, isObjective }, idx) => {
+      const g = new THREE.Group();
+      g.position.set(spot.x, 0, spot.z);
+      g.rotation.y = spot.yaw;
+
+      const ring = new THREE.Mesh(
+        new THREE.RingGeometry(0.58, 0.72, 24),
+        new THREE.MeshBasicMaterial({
+          color: isObjective ? '#ffc62a' : cast.accent,
+          transparent: true,
+          opacity: isObjective ? 0.78 : 0.42,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+        })
+      );
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.y = 0.025;
+      g.add(ring);
+
+      let beacon: THREE.Mesh | null = null;
+      if (isObjective) {
+        beacon = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.22, 0),
+          new THREE.MeshBasicMaterial({ color: '#ffc62a' })
+        );
+        beacon.position.y = 2.25;
+        g.add(beacon);
+      }
+
+      const proxy = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.55, 0.55, 1.9, 8),
+        new THREE.MeshBasicMaterial({ visible: false })
+      );
+      proxy.position.set(spot.x, 0.95, spot.z);
+      proxy.userData.pick = { kind: 'npc', id: cast.id, x: spot.x, z: spot.z };
+      this.scene.add(proxy);
+      this.pickTargets.push(proxy);
+      this.npcContainer.add(g);
+
+      const rec: ActiveNpc = {
+        cast,
+        spot,
+        isObjective,
+        group: g,
+        rigRoot: null,
+        rigData: null,
+        isDancing: false,
+        mixer: null,
+        beacon,
+        ring,
+        proxy,
+        yaw: spot.yaw,
+        baseYaw: spot.yaw,
+        phase: idx * 1.37,
+      };
+      this.npcs.push(rec);
+
+      const snapKey = key;
+      this.loadPersonAsset(cast.model3d, cast.gender)
+        .then(asset => {
+          if (this.loadedSlotKey !== snapKey) return;
+          const cl = SkeletonUtils.clone(asset.scene);
+          cl.scale.setScalar(asset.scale);
+          cl.position.y = asset.yOffset;
+          cl.userData.baseY = asset.yOffset;
+          g.add(cl);
+          rec.rigRoot = cl;
+          const danceClip = asset.clips.find(c => /dance/i.test(c.name));
+          const walkClip = asset.clips.find(c => /walk/i.test(c.name)) || asset.clips[0];
+          rec.rigData = extractIdleRigData(cl, walkClip);
+          if (spot.preferDance && danceClip) {
+            const mixer = new THREE.AnimationMixer(cl);
+            rec.mixer = mixer;
+            rec.isDancing = true;
+            const act = mixer.clipAction(danceClip);
+            act.play();
+            act.setEffectiveTimeScale(0.76);
+            act.setEffectiveWeight(1.0);
+            mixer.update((idx * 0.67) % 2.4);
+          }
+        })
+        .catch(() => {});
+    });
+  }
+
+  public setTalkTarget(npcId: string | null): void {
+    this.talkTargetId = npcId;
+    if (npcId) this.walkGoal = null;
+  }
+
+  public walkToPoint(x: number, z: number, arriveNpcId?: string, arriveHotspotId?: string): void {
+    this.walkGoal = { x, z, arriveNpcId, arriveHotspotId };
+    this.walkTargetRing.position.set(x, 0.03, z);
+    this.walkTargetRing.visible = true;
+  }
+
+  public teleportHero(x: number, z: number, yaw = 0): void {
+    this.heroX = x;
+    this.heroZ = z;
+    this.heroYaw = yaw;
+    this.heroGroup.position.set(x, 0, z);
+    this.heroGroup.rotation.y = yaw;
+    this.walkGoal = null;
+    this.walkTargetRing.visible = false;
+    this.snapCamera();
+  }
+
+  public setCameraYaw(yaw: number, pitch?: number): void {
+    this.camYaw = yaw;
+    if (typeof pitch === 'number') this.camPitch = clamp(pitch, 0.08, 0.58);
+    this.snapCamera();
+  }
+
+  public orbitBy(dx: number, dy: number): void {
+    if (this.talkTargetId) return;
+    this.camYaw -= dx * 0.0062;
+    this.camPitch = clamp(this.camPitch + dy * 0.004, 0.08, 0.58);
+  }
+
+  public handleTap(nx: number, ny: number): { kind: 'npc' | 'hotspot' | 'walk' | 'none'; id?: string } {
+    if (this.talkTargetId) return { kind: 'none' };
+    this.ndc.set(nx * 2 - 1, -(ny * 2 - 1));
+    this.raycaster.setFromCamera(this.ndc, this.camera);
+
+    // 1. Check NPCs & hotspots first
+    const hits = this.raycaster.intersectObjects(this.pickTargets, false);
+    if (hits.length) {
+      const pick = hits[0].object.userData.pick as { kind: 'npc' | 'hotspot'; id: string; x: number; z: number } | undefined;
+      if (pick) {
+        const d = Math.hypot(pick.x - this.heroX, pick.z - this.heroZ);
+        if (d <= 3.1) {
+          return { kind: pick.kind, id: pick.id };
+        }
+        // Walk cleanly up to 1.6m in front of them
+        const ang = Math.atan2(this.heroX - pick.x, this.heroZ - pick.z);
+        const tx = pick.x + Math.sin(ang) * 1.55;
+        const tz = pick.z + Math.cos(ang) * 1.55;
+        this.walkToPoint(
+          isInsideWalkable(tx, tz) ? tx : pick.x,
+          isInsideWalkable(tx, tz) ? tz : pick.z,
+          pick.kind === 'npc' ? pick.id : undefined,
+          pick.kind === 'hotspot' ? pick.id : undefined
+        );
+        return { kind: 'walk' };
+      }
+    }
+
+    // 2. Otherwise check walkable dock floor
+    const floorHits = this.raycaster.intersectObjects(this.walkFloorMeshes, false);
+    if (floorHits.length) {
+      const pt = floorHits[0].point;
+      if (isInsideWalkable(pt.x, pt.z)) {
+        this.walkToPoint(pt.x, pt.z);
+        return { kind: 'walk' };
+      }
+    }
+    return { kind: 'none' };
+  }
+
+  public getNearbyContext(): NearbyContext | null {
+    let best: NearbyContext | null = null;
+    for (const n of this.npcs) {
+      const d = Math.hypot(n.spot.x - this.heroX, n.spot.z - this.heroZ);
+      if (d <= 3.2 && (!best || (n.isObjective && !best.isObjective) || d < best.dist)) {
+        const storyBeat = this.bridge.storyBeatForNpc(n.cast.id);
+        best = {
+          kind: 'npc',
+          id: n.cast.id,
+          label: storyBeat ? `${n.cast.name} ★ · ${storyBeat.title}` : `Talk to ${n.cast.name}`,
+          sub: n.cast.role,
+          isObjective: n.isObjective,
+          dist: d,
+        };
+      }
+    }
+    if (best) return best;
+
+    for (const { def } of this.hotspotRings) {
+      const d = Math.hypot(def.x - this.heroX, def.z - this.heroZ);
+      if (d <= def.radius && (!best || d < best.dist)) {
+        best = {
+          kind: 'hotspot',
+          id: def.id,
+          label: def.label,
+          sub: def.sub,
+          dist: d,
+        };
+      }
+    }
+    return best;
+  }
+
+  public currentZoneLabel(): string {
+    if (this.heroZ < -10.0) return 'BAY 7 · PADDOCK APRON';
+    if (this.heroX < -6.6) return 'CAFÉ SERENO · VELVET DECK';
+    if (this.heroX > 6.6) return 'EAST JETTY · SOUND STAGE';
+    return 'THE BASIN · HOME PIER';
+  }
+
+  public snapCamera(): void {
+    const sy = Math.sin(this.camYaw);
+    const cy = Math.cos(this.camYaw);
+    const sp = Math.sin(this.camPitch);
+    const cp = Math.cos(this.camPitch);
+    this.camPos.set(
+      this.heroX - sy * cp * this.camDist,
+      1.35 + sp * this.camDist,
+      this.heroZ - cy * cp * this.camDist
+    );
+    this.camLook.set(this.heroX, 1.32, this.heroZ);
+    this.camera.position.copy(this.camPos);
+    this.camera.lookAt(this.camLook);
+  }
+
+  public update(
+    dt: number,
+    moveX: number,
+    moveY: number,
+    width: number,
+    height: number
+  ): { arrived?: { kind: 'npc' | 'hotspot'; id: string } } {
+    this.clock += dt;
+    this.waterMat.uniforms.uT.value = this.clock;
+    this.camera.aspect = width / Math.max(1, height);
+    this.camera.fov = width < height ? 50 : 44;
+    this.camera.updateProjectionMatrix();
+
+    // Animate yachts, palms, docked ski, and sound-stage EQ bars
+    for (const y of this.yachts) {
+      y.obj.position.y = y.baseY + Math.sin(this.clock * 1.15 + y.phase) * 0.09;
+      y.obj.rotation.z = Math.sin(this.clock * 0.85 + y.phase) * 0.025;
+      y.obj.rotation.x = Math.cos(this.clock * 0.72 + y.phase) * 0.018;
+    }
+    for (const p of this.palms) {
+      p.obj.rotation.z = Math.sin(this.clock * 1.1 + p.phase) * 0.024;
+    }
+    this.dockedSki.position.y = -1.04 + Math.sin(this.clock * 1.9) * 0.06;
+    this.dockedSki.rotation.z = Math.sin(this.clock * 1.35) * 0.04;
+    for (const eq of this.eqBars) {
+      const s = 0.45 + 1.15 * Math.pow(0.5 + 0.5 * Math.sin(this.clock * 6.5 + eq.phase), 1.6);
+      eq.mesh.scale.y = s;
+    }
+    for (const h of this.hotspotRings) {
+      const pulse = 1 + 0.06 * Math.sin(this.clock * 3.2 + h.def.x);
+      h.ring.scale.setScalar(pulse);
+    }
+
+    // Hero movement (joystick / keyboard overrides tap-to-walk)
+    let arrived: { kind: 'npc' | 'hotspot'; id: string } | undefined;
+    let vx = 0;
+    let vz = 0;
+    const mag = Math.hypot(moveX, moveY);
+
+    if (!this.talkTargetId) {
+      if (mag > 0.08) {
+        this.walkGoal = null;
+        this.walkTargetRing.visible = false;
+        // Camera-relative movement: moveY > 0 is forward (away from camera)
+        const fwdX = Math.sin(this.camYaw);
+        const fwdZ = Math.cos(this.camYaw);
+        const rightX = -fwdZ;
+        const rightZ = fwdX;
+        const speed = mag > 0.76 ? 4.4 : 2.35;
+        vx = (fwdX * moveY + rightX * moveX) * speed;
+        vz = (fwdZ * moveY + rightZ * moveX) * speed;
+      } else if (this.walkGoal) {
+        const dx = this.walkGoal.x - this.heroX;
+        const dz = this.walkGoal.z - this.heroZ;
+        const dist = Math.hypot(dx, dz);
+        if (dist < 0.42) {
+          const g = this.walkGoal;
+          this.walkGoal = null;
+          this.walkTargetRing.visible = false;
+          if (g.arriveNpcId) arrived = { kind: 'npc', id: g.arriveNpcId };
+          else if (g.arriveHotspotId) arrived = { kind: 'hotspot', id: g.arriveHotspotId };
+        } else {
+          const spd = dist > 2.8 ? 3.8 : 2.25;
+          vx = (dx / dist) * spd;
+          vz = (dz / dist) * spd;
+          this.walkTargetRing.scale.setScalar(1 + 0.14 * Math.sin(this.clock * 6.0));
+        }
+      }
+    }
+
+    const spdNow = Math.hypot(vx, vz);
+    this.heroSpeed += (spdNow - this.heroSpeed) * Math.min(1, dt * 11);
+
+    if (spdNow > 0.05) {
+      const nx = this.heroX + vx * dt;
+      const nz = this.heroZ + vz * dt;
+      if (isInsideWalkable(nx, nz)) {
+        this.heroX = nx;
+        this.heroZ = nz;
+      } else if (isInsideWalkable(nx, this.heroZ)) {
+        this.heroX = nx;
+      } else if (isInsideWalkable(this.heroX, nz)) {
+        this.heroZ = nz;
+      } else if (this.walkGoal) {
+        this.walkGoal = null;
+        this.walkTargetRing.visible = false;
+      }
+      const targetYaw = Math.atan2(vx, vz);
+      let dYaw = targetYaw - this.heroYaw;
+      while (dYaw > Math.PI) dYaw -= Math.PI * 2;
+      while (dYaw < -Math.PI) dYaw += Math.PI * 2;
+      this.heroYaw += dYaw * Math.min(1, dt * 10);
+    }
+
+    this.heroGroup.position.set(this.heroX, 0, this.heroZ);
+    this.heroGroup.rotation.y = this.heroYaw;
+
+    // Smooth Hero Idle ⇄ Walk ⇄ Run blending (weights always sum to 1.0 so Mixamo A-pose never bleeds through)
+    const moveBlend = clamp(this.heroSpeed / 1.9, 0, 1);
+    if (this.heroMixer && moveBlend > 0.015) {
+      const runW = clamp((this.heroSpeed - 2.6) / 1.5, 0, 1);
+      if (this.heroWalkAct) {
+        this.heroWalkAct.setEffectiveWeight(this.heroRunAct && this.heroRunAct !== this.heroWalkAct ? 1 - runW : 1);
+        this.heroWalkAct.setEffectiveTimeScale(0.75 + moveBlend * 0.42);
+      }
+      if (this.heroRunAct && this.heroRunAct !== this.heroWalkAct) {
+        this.heroRunAct.setEffectiveWeight(runW);
+        this.heroRunAct.setEffectiveTimeScale(0.86 + runW * 0.25);
+      }
+      this.heroMixer.update(dt);
+      if (this.heroRigData && moveBlend < 0.999) {
+        applyIdlePoseWithLife(this.heroRigData, this.clock, 0, 1 - moveBlend);
+      }
+    } else if (this.heroRigData) {
+      applyIdlePoseWithLife(this.heroRigData, this.clock, 0, 1.0);
+    }
+    if (this.heroRig) {
+      this.heroRig.position.y =
+        (moveBlend < 0.1 ? Math.sin(this.clock * 1.85) * 0.006 : 0) +
+        (this.heroRig.userData.baseY ?? 0);
+    }
+
+    // Animate NPCs + turn cleanly toward player when nearby or talking
+    let talkNpc: ActiveNpc | null = null;
+    for (const n of this.npcs) {
+      const isTalking = this.talkTargetId === n.cast.id;
+      if (n.isDancing && n.mixer && !isTalking) {
+        n.mixer.update(dt);
+      } else if (n.rigData) {
+        applyIdlePoseWithLife(n.rigData, this.clock, n.phase, 1.0);
+        if (n.rigRoot) {
+          n.rigRoot.position.y =
+            Math.sin(this.clock * 1.85 + n.phase) * 0.005 + (n.rigRoot.userData.baseY ?? 0);
+        }
+      }
+      if (n.beacon) {
+        n.beacon.rotation.y = this.clock * 2.2;
+        n.beacon.position.y = 2.22 + Math.sin(this.clock * 3.4) * 0.12;
+      }
+      const d = Math.hypot(n.spot.x - this.heroX, n.spot.z - this.heroZ);
+      const wantYaw =
+        d < 4.5 || isTalking
+          ? Math.atan2(this.heroX - n.spot.x, this.heroZ - n.spot.z)
+          : n.baseYaw;
+      let dy = wantYaw - n.yaw;
+      while (dy > Math.PI) dy -= Math.PI * 2;
+      while (dy < -Math.PI) dy += Math.PI * 2;
+      n.yaw += dy * Math.min(1, dt * 4.5);
+      n.group.rotation.y = n.yaw;
+      if (isTalking) talkNpc = n;
+    }
+
+    // Smooth camera (cinematic Ultra-HD portrait close-up during 3D dialogue vs third-person follow)
+    this.heroGroup.visible = !talkNpc;
+    const desiredPos = new THREE.Vector3();
+    const desiredLook = new THREE.Vector3();
+    if (talkNpc) {
+      // Frame the NPC's 60k Ultra-HD face & upper torso cleanly above the bottom dialogue card!
+      const fwdX = Math.sin(talkNpc.yaw);
+      const fwdZ = Math.cos(talkNpc.yaw);
+      const rightX = -fwdZ;
+      const rightZ = fwdX;
+      desiredPos.set(
+        talkNpc.spot.x + fwdX * 1.48 + rightX * 0.24,
+        1.52,
+        talkNpc.spot.z + fwdZ * 1.48 + rightZ * 0.24
+      );
+      desiredLook.set(talkNpc.spot.x, 1.32, talkNpc.spot.z);
+    } else {
+      const sy = Math.sin(this.camYaw);
+      const cy = Math.cos(this.camYaw);
+      const sp = Math.sin(this.camPitch);
+      const cp = Math.cos(this.camPitch);
+      desiredPos.set(
+        this.heroX - sy * cp * this.camDist,
+        Math.max(0.85, 1.38 + sp * this.camDist),
+        this.heroZ - cy * cp * this.camDist
+      );
+      desiredLook.set(this.heroX, 1.28, this.heroZ);
+    }
+    const camAlpha = Math.min(1, dt * (talkNpc ? 6.5 : 8.0));
+    this.camPos.lerp(desiredPos, camAlpha);
+    this.camLook.lerp(desiredLook, camAlpha);
+    this.camera.position.copy(this.camPos);
+    this.camera.lookAt(this.camLook);
+
+    return { arrived };
+  }
+
+  /** Draws crisp zero-DOM projected NPC nameplates & story beacons onto #ov canvas. */
+  public drawOverlay(ctx: CanvasRenderingContext2D, width: number, height: number, dpr: number): void {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    if (this.talkTargetId) return;
+
+    this.camera.updateMatrixWorld();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    for (const n of this.npcs) {
+      const dist = Math.hypot(n.spot.x - this.heroX, n.spot.z - this.heroZ);
+      if (dist > 22 && !n.isObjective) continue;
+      this.proj.set(n.spot.x, n.isObjective ? 2.55 : 2.08, n.spot.z);
+      this.proj.project(this.camera);
+      if (this.proj.z < -1 || this.proj.z > 1) continue;
+      const sx = (this.proj.x * 0.5 + 0.5) * width;
+      const sy = (-this.proj.y * 0.5 + 0.5) * height;
+      if (sx < -40 || sx > width + 40 || sy < 48 || sy > height - 60) continue;
+
+      const label = n.isObjective ? `★ ${n.cast.name.toUpperCase()}` : n.cast.name.toUpperCase();
+      ctx.font = n.isObjective ? '800 12px Inter, sans-serif' : '700 11px Inter, sans-serif';
+      const tw = ctx.measureText(label).width;
+      const pw = tw + 16;
+      const ph = 22;
+
+      ctx.fillStyle = n.isObjective ? 'rgba(255, 198, 42, 0.94)' : 'rgba(7, 22, 32, 0.82)';
+      ctx.beginPath();
+      ctx.roundRect(sx - pw / 2, sy - ph / 2, pw, ph, 11);
+      ctx.fill();
+
+      ctx.strokeStyle = n.isObjective ? '#ffffff' : 'rgba(164, 224, 240, 0.35)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.fillStyle = n.isObjective ? '#071824' : '#f2fbfc';
+      ctx.fillText(label, sx, sy + 0.5);
+    }
+
+    // Project docked Miami #40 Ski label when looking south
+    const skiDist = Math.hypot(0 - this.heroX, 11.5 - this.heroZ);
+    if (skiDist < 22) {
+      this.proj.set(0, 1.35, 11.8);
+      this.proj.project(this.camera);
+      if (this.proj.z >= -1 && this.proj.z <= 1) {
+        const sx = (this.proj.x * 0.5 + 0.5) * width;
+        const sy = (-this.proj.y * 0.5 + 0.5) * height;
+        if (sx > 30 && sx < width - 30 && sy > 60 && sy < height - 70) {
+          const txt = 'MIAMI #40 · BOARD SKI';
+          ctx.font = '800 11px Inter, sans-serif';
+          const pw = ctx.measureText(txt).width + 16;
+          ctx.fillStyle = 'rgba(36, 216, 230, 0.92)';
+          ctx.beginPath();
+          ctx.roundRect(sx - pw / 2, sy - 11, pw, 22, 11);
+          ctx.fill();
+          ctx.fillStyle = '#071824';
+          ctx.fillText(txt, sx, sy + 0.5);
+        }
+      }
+    }
+  }
+
+  public dispose(): void {
+    this.deckTex.dispose();
+    this.apronTex.dispose();
+    this.waterNoiseTex.dispose();
+    if (this.envTex) this.envTex.dispose();
+  }
+}

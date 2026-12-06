@@ -177,7 +177,8 @@ export class RaceHud {
 
     if (session.mode === 'count' && !pinning) {
       this.elBanner.hidden = false;
-      this.setText(this.elBanTitle, `${session.site.name.toUpperCase()} · ${session.wd.laps} LAPS`);
+      const lapLbl = `${session.wd.laps} ${session.wd.laps === 1 ? 'LAP' : 'LAPS'}`;
+      this.setText(this.elBanTitle, `${session.site.name.toUpperCase()} · ${lapLbl}`);
       this.setText(
         this.elBanHint,
         session.cfg.ctrl === 'hold'
@@ -191,7 +192,8 @@ export class RaceHud {
 
   public showResults(session: RaceSession, autoDelta: number): void {
     const p = session.place();
-    this.elResEyebrow.textContent = `${session.site.name.toUpperCase()} · ${session.wd.laps} LAPS`;
+    const lapLbl = `${session.wd.laps} ${session.wd.laps === 1 ? 'LAP' : 'LAPS'}`;
+    this.elResEyebrow.textContent = `${session.site.name.toUpperCase()} · ${lapLbl}`;
     this.elResTitle.textContent = p === 1 ? '1st PLACE · VICTORY' : `${ordinal(p).toUpperCase()} PLACE`;
 
     const st = session.stats;
