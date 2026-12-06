@@ -93,7 +93,7 @@ export const SANDBAR_CAST_SPOTS: readonly SandbarCastPlacement[] = [
 
   // Sunlit Coral Sandbar & Ankle-Deep Turquoise Shallows!
   { id: 'chloe',  spot: { x: -1.3, z: -5.2,  yaw:  2.85,   zone: 'basin', zoneLabel: 'Haulover Sandbar · Center Bank' } },
-  { id: 'zara',   spot: { x: -4.4, z: -2.2,  yaw:  2.0,    zone: 'basin', zoneLabel: 'Floating Cabana Shallows', preferDance: true } },
+  { id: 'zara',   spot: { x: -3.4, z: -3.2,  yaw:  2.35,   zone: 'basin', zoneLabel: 'Floating Cabana Shallows', preferDance: true } },
   { id: 'camille',spot: { x: -5.4, z: -7.4,  yaw:  1.4,    zone: 'basin', zoneLabel: 'West Sandbar Shallows' } },
   { id: 'dante',  spot: { x:  4.6, z: -2.4,  yaw: -2.0,    zone: 'basin', zoneLabel: 'Haulover Tiki Bar Boat' } },
   { id: 'hector', spot: { x:  4.8, z: -7.6,  yaw: -1.5,    zone: 'basin', zoneLabel: 'East Sandbar Ski Raft-Up' } },

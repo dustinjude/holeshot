@@ -12,6 +12,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { clamp } from '../race/core.generated.js';
 import { buildCoastalEnv, type CoursePalette } from '../render/palettes.ts';
+import { characterGroundBounceHex, prepCharacterMaterials } from '../render/skinMaterial.ts';
 import type { HeroOutfitId, SlotId, StoryBridge } from '../story/bridge.ts';
 import type { WorldLocationId } from './waterfront.ts';
 
@@ -664,7 +665,7 @@ export class BayCruiseWorld {
       .catch(() => this.loader.loadAsync(fallbackUrl))
       .then(gl => {
         const root = gl.scene;
-        this.prepMaterials(root, 0.56);
+        prepCharacterMaterials(root, this.envTex, this.maxAniso);
         const targetH = targetHeight ?? (gender === 'male' ? 1.84 : 1.73);
         let bMinY = Infinity;
         let bMaxY = -Infinity;
@@ -1002,13 +1003,13 @@ export class BayCruiseWorld {
 
     this.sunLight.position.set(pal.sun[0] * 60, pal.sun[1] * 60, pal.sun[2] * 60);
     this.sunLight.color.set(pal.sunCol || '#fff8ea');
-    this.sunLight.intensity = (pal.sunI ?? 0.9) * 2.1;
+    this.sunLight.intensity = (pal.sunI ?? 0.9) * 1.95;
     this.hemiLight.color.set(pal.ambientTint);
-    this.hemiLight.groundColor.set(pal.shal).lerp(new THREE.Color('#ffffff'), 0.2);
-    this.hemiLight.intensity = (pal.hemiI ?? 0.9) * 1.15;
+    this.hemiLight.groundColor.set(characterGroundBounceHex(slot));
+    this.hemiLight.intensity = (pal.hemiI ?? 0.9) * 1.18;
     this.rimLight.position.set(-pal.sun[0] * 40, 22, -pal.sun[2] * 40);
-    this.rimLight.color.set(slot === 'n' ? '#46e2ff' : slot === 'e' ? '#ff749c' : '#a8e6ff');
-    this.rimLight.intensity = slot === 'n' ? 1.25 : 0.55;
+    this.rimLight.color.set(slot === 'n' ? '#46e2ff' : slot === 'e' ? '#ff8498' : '#b4e4ff');
+    this.rimLight.intensity = slot === 'n' ? 1.12 : 0.42;
 
     if (this.skyMat) {
       this.skyMat.uniforms.uTop.value.set(pal.skyTop);

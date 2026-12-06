@@ -8,6 +8,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { clamp } from '../race/core.generated.js';
 import { buildCoastalEnv, type CoursePalette } from '../render/palettes.ts';
+import { characterGroundBounceHex, prepCharacterMaterials } from '../render/skinMaterial.ts';
 import type { CastDef, HeroOutfitId, SlotId, StoryBridge, WaterfrontSpot } from '../story/bridge.ts';
 import {
   buildSandbarWorld,
@@ -1022,28 +1023,7 @@ export class WaterfrontWorld {
 
     const p = this.loadGlbWithFallback(urls).then(({ gl }) => {
       const root = gl.scene;
-      root.traverse(o => {
-        if ((o as THREE.Mesh).isMesh || (o as THREE.SkinnedMesh).isSkinnedMesh) {
-          o.frustumCulled = false;
-          const mesh = o as THREE.Mesh;
-          const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-          for (const mat of mats) {
-            if (!mat) continue;
-            const std = mat as THREE.MeshStandardMaterial;
-            if (std.map) {
-              std.map.colorSpace = THREE.SRGBColorSpace;
-              std.map.anisotropy = this.maxAniso;
-            }
-            if (typeof std.roughness === 'number') std.roughness = clamp(std.roughness, 0.46, 0.74);
-            if (typeof std.metalness === 'number' && std.metalness > 0.22) std.metalness = 0.22;
-            if (this.envTex) {
-              std.envMap = this.envTex;
-              std.envMapIntensity = 0.42;
-            }
-            std.needsUpdate = true;
-          }
-        }
-      });
+      prepCharacterMaterials(root, this.envTex, this.maxAniso);
       root.updateMatrixWorld(true);
       let bMinY = Infinity;
       let bMaxY = -Infinity;
@@ -1076,13 +1056,13 @@ export class WaterfrontWorld {
 
     this.sunLight.position.set(pal.sun[0] * 40, pal.sun[1] * 40, pal.sun[2] * 40);
     this.sunLight.color.set(pal.sunCol || '#fff4de');
-    this.sunLight.intensity = (pal.sunI ?? 0.85) * 2.15;
+    this.sunLight.intensity = (pal.sunI ?? 0.85) * 1.95;
     this.hemiLight.color.set(pal.ambientTint);
-    this.hemiLight.groundColor.set(pal.shal).lerp(new THREE.Color('#ffffff'), 0.22);
-    this.hemiLight.intensity = (pal.hemiI ?? 0.85) * 1.15;
+    this.hemiLight.groundColor.set(characterGroundBounceHex(slot));
+    this.hemiLight.intensity = (pal.hemiI ?? 0.85) * 1.18;
     this.rimLight.position.set(-pal.sun[0] * 30, 18, -pal.sun[2] * 30);
-    this.rimLight.color.set(slot === 'n' ? '#46e2ff' : slot === 'e' ? '#ff749c' : '#a8e6ff');
-    this.rimLight.intensity = slot === 'n' ? 1.24 : slot === 'e' ? 0.62 : 0.48;
+    this.rimLight.color.set(slot === 'n' ? '#46e2ff' : slot === 'e' ? '#ff8498' : '#b4e4ff');
+    this.rimLight.intensity = slot === 'n' ? 1.12 : slot === 'e' ? 0.50 : 0.36;
 
     this.skyMat.uniforms.uTop.value.set(pal.skyTop);
     this.skyMat.uniforms.uBot.value.set(pal.skyBot);
