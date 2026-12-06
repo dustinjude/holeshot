@@ -1424,7 +1424,86 @@
     ],
     "whyNight": "After dark the raft-up is Boyd's water, and you're not his."
    },
-   "enc": []
+   "enc": [
+    {
+     "id": "enc_sandbar_console",
+     "k": "boyd",
+     "on": "walk",
+     "at": "dock",
+     "slot": "n",
+     "meet": true,
+     "when": {
+      "faction": "boyd",
+      "flag": "mia_boyd_freight"
+     },
+     "title": "Idle on the flat",
+     "panels": [
+      {
+       "who": [
+        [
+         "boyd",
+         "up"
+        ]
+       ],
+       "cap": "A matte center-console idles against the rental dock with no deck lights on.",
+       "say": [
+        [
+         "boyd",
+         "Yard's moving freight Thursday night. Take a grand for fuel and keep clear."
+        ]
+       ]
+      }
+     ],
+     "ch": [
+      {
+       "t": "Pocket the envelope and nod.",
+       "fx": {
+        "dirty": 1000,
+        "t": 3
+       },
+       "then": [
+        {
+         "who": [
+          [
+           "boyd",
+           "up"
+          ]
+         ],
+         "say": [
+          [
+           "boyd",
+           "Easy work. Stay off the north cut after eleven."
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Keep the cash. Just tell me where the patrol is.",
+       "fx": {
+        "heat": -3,
+        "t": 4
+       },
+       "then": [
+        {
+         "who": [
+          [
+           "boyd",
+           "flat"
+          ]
+         ],
+         "say": [
+          [
+           "boyd",
+           "Smart. Two boats south of Key Biscayne all night."
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "penthouse": {
    "n": "Brickell",
@@ -1451,6 +1530,81 @@
     "why": "The Thirty-Ninth has a list at the elevator. You're not on it."
    },
    "enc": [
+    {
+     "id": "enc_pent_c14",
+     "k": "vos",
+     "on": "walk",
+     "at": "tower",
+     "when": {
+      "faction": "vos",
+      "bars": 2
+     },
+     "title": "Clause fourteen",
+     "panels": [
+      {
+       "who": [
+        [
+         "vos",
+         "cold"
+        ]
+       ],
+       "cap": "Vos taps a tablet glowing with a patrol blotter beside the lobby glass.",
+       "say": [
+        [
+         "vos",
+         "Two light bars on a VOS hull. Clause fourteen says you stay inside this week."
+        ]
+       ]
+      }
+     ],
+     "ch": [
+      {
+       "t": "Fine. I'll lie low till the blotter cools.",
+       "fx": {
+        "heat": -4,
+        "pmood": -5
+       },
+       "then": [
+        {
+         "who": [
+          [
+           "vos",
+           "flat"
+          ]
+         ],
+         "say": [
+          [
+           "vos",
+           "Good. Smile for the lobby camera on your way out."
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "t": "\"My nights are mine, Vos.\"",
+       "fx": {
+        "spm": -8
+       },
+       "then": [
+        {
+         "who": [
+          [
+           "vos",
+           "cold"
+          ]
+         ],
+         "say": [
+          [
+           "vos",
+           "Then my board reviews your cheque on Friday."
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
     {
      "id": "enc_pent_shove",
      "k": "nico",
@@ -1609,7 +1763,113 @@
     "whyNight": "After dark the yard works for Boyd. You don't, tonight.",
     "whyShut": "Boyd's men are on the gate. Not for you, not anymore."
    },
-   "enc": []
+   "enc": [
+    {
+     "id": "enc_river_crew",
+     "on": "walk",
+     "at": "riveryard",
+     "slot": "e",
+     "when": {
+      "faction": [
+       "vos",
+       "indie"
+      ],
+      "debt": true
+     },
+     "title": "At the chain gate",
+     "panels": [
+      {
+       "card": true,
+       "cap": "Two of Boyd's yard hands block the chain gate as the tugboats horn downriver."
+      },
+      {
+       "card": true,
+       "cap": "\"The man says hello. Don't forget what's written in his book.\""
+      }
+     ],
+     "ch": [
+      {
+       "t": "\"Tell Boyd he gets paid on my schedule.\"",
+       "fx": {
+        "heat": 2,
+        "tk": {
+         "boyd": -2
+        }
+       },
+       "then": [
+        {
+         "card": true,
+         "cap": "They step aside a half-foot and watch you cross the gravel."
+        }
+       ]
+      },
+      {
+       "t": "Say nothing and keep walking.",
+       "fx": {
+        "pmood": -3
+       },
+       "then": [
+        {
+         "card": true,
+         "cap": "The chain clanks shut behind you before you reach the dock."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "enc_river_tune",
+     "on": "walk",
+     "at": "riveryard",
+     "slot": "n",
+     "when": {
+      "faction": "boyd"
+     },
+     "title": "Off-books tune",
+     "panels": [
+      {
+       "card": true,
+       "cap": "Under sodium light, a river-yard machinist taps an unmarked impeller crate."
+      },
+      {
+       "card": true,
+       "cap": "\"Two grand dirty buys a night tune off the books. Extra top end for one leg.\""
+      }
+     ],
+     "ch": [
+      {
+       "t": "Take the night tune.",
+       "dcost": 2000,
+       "fx": {
+        "edge": {
+         "top": 0.008
+        },
+        "heat": 2
+       },
+       "then": [
+        {
+         "card": true,
+         "cap": "Forty minutes of quiet wrenches under the tarp. No invoice, no serial number."
+        }
+       ]
+      },
+      {
+       "t": "Pass. Rory touches this pump, nobody else.",
+       "fx": {
+        "tk": {
+         "rory": 2
+        }
+       },
+       "then": [
+        {
+         "card": true,
+         "cap": "The machinist shrugs and slides the crate back into the dark."
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "ocean": {
    "n": "The Speedboat Strip",

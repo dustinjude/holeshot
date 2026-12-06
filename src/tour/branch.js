@@ -467,7 +467,7 @@ function brTick(){
       if(arr(gs.g4.clean).some(f=>S.f[f]&&S.f[f].d>=d0))gateSet("g4","clean");
     }
   }
-  if(S.made&&!BRR().lc){
+  if(S.made&&!BRR().lc&&(!leg()||leg().kind!=="epi")){
     const r1=GR("g1");
     if(r1&&r1!=="none"){
       const id="enc_lane_"+r1;

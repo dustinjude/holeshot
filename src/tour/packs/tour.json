@@ -1164,6 +1164,16 @@
             "mia_sunday_no"
           ],
           "crossPay": 5000
+        },
+        "g5": {
+          "from": "EPI",
+          "to": "EPI",
+          "routes": [
+            "crown",
+            "phantom",
+            "fall",
+            "burn"
+          ]
         }
       },
       "fork": {

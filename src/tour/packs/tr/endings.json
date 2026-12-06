@@ -1022,5 +1022,198 @@
     }
    ]
   }
- ]
+ ],
+ "ends": {
+  "crown": {
+   "n": "Crown of Biscayne Bay",
+   "champ": {
+    "t": "Champion",
+    "panels": [
+     {
+      "insert": "plate",
+      "cap": "Plate One hangs over Bay 7's bench, salt still dried in the screw heads."
+     },
+     {
+      "insert": "trophy",
+      "cap": "No river debt, no leash, no favours owed. Every Brickell tower knows the number."
+     },
+     {
+      "card": true,
+      "cap": "You took Miami's water straight and kept your own name on the hull."
+     }
+    ]
+   },
+   "witness": {
+    "t": "Witness",
+    "panels": [
+     {
+      "insert": "wheelplate",
+      "cap": "You stood up when the task force came knocking and watched the old deals fold."
+     },
+     {
+      "insert": "twocoffees",
+      "cap": "Half the river stopped waving. The people worth keeping still pull up a chair."
+     },
+     {
+      "card": true,
+      "cap": "Clean paper, open water, and a season nobody can buy back."
+     }
+    ]
+   },
+   "long": {
+    "t": "The Long Way",
+    "panels": [
+     {
+      "insert": "rollup",
+      "cap": "Bay 7's roll-up opens at seven. No banner yet, and no man holding a marker."
+     },
+     {
+      "insert": "twocoffees",
+      "cap": "Two mugs on the bench, next year's calendar pinned behind the grinder."
+     },
+     {
+      "card": true,
+      "cap": "You rode the whole tour clean and came home owing nobody your name."
+     }
+    ]
+   }
+  },
+  "phantom": {
+   "n": "Phantom of the Cut",
+   "owned": {
+    "t": "Owned",
+    "panels": [
+     {
+      "insert": "goldchain",
+      "cap": "The bay opens after dark whenever your hull idles past the stilt house."
+     },
+     {
+      "insert": "sternlight",
+      "cap": "The bills are paid and the slips are quiet. You know whose porch owns the tide."
+     },
+     {
+      "card": true,
+      "cap": "You survived Miami by stepping onto Boyd's side of the water."
+     }
+    ]
+   },
+   "freight": {
+    "t": "Freight",
+    "panels": [
+     {
+      "insert": "ledger",
+      "cap": "Your crates clear customs before dawn. Nobody asks what rides beneath the hull."
+     },
+     {
+      "insert": "keys",
+      "cap": "Teo sends a quiet wire every month, and the river yard never sends a bill."
+     },
+     {
+      "card": true,
+      "cap": "Fast money on dark water. Next season's freight is already booked."
+     }
+    ]
+   },
+   "book": {
+    "t": "The Book",
+    "panels": [
+     {
+      "insert": "cash",
+      "cap": "Every weekend has two scoreboards now, and you read the real one first."
+     },
+     {
+      "insert": "ledger",
+      "cap": "Boyd's book pays on Monday morning, crisp bills in a plain shop envelope."
+     },
+     {
+      "card": true,
+      "cap": "You stopped racing for trophies alone and started running the numbers behind them."
+     }
+    ]
+   },
+   "envelope": {
+    "t": "One Envelope",
+    "panels": [
+     {
+      "insert": "cash",
+      "cap": "One moto eased off, one envelope in the toolbox, and the rent stayed paid."
+     },
+     {
+      "card": true,
+      "cap": "Nobody proved a thing. Every time you roll past Bay 7, you check the trace."
+     }
+    ]
+   }
+  },
+  "fall": {
+   "n": "The Fall",
+   "indicted": {
+    "t": "Indicted",
+    "panels": [
+     {
+      "insert": "bailslip",
+      "cap": "They met you at the ramp with a warrant. A bail slip sits on Chela's table."
+     },
+     {
+      "card": true,
+      "cap": "Headlines fade in a week. The case file lasts longer, and you're still standing."
+     }
+    ]
+   },
+   "baylost": {
+    "t": "Bay 7 Lost",
+    "panels": [
+     {
+      "insert": "rollup",
+      "cap": "A new padlock hangs on Bay 7's roll-up. The landlord painted over your number."
+     },
+     {
+      "insert": "keys",
+      "cap": "Two boxes of wrenches in the back of the truck, and a long winter to rebuild."
+     },
+     {
+      "card": true,
+      "cap": "The shop is gone, the season is over, and the water is still out there."
+     }
+    ]
+   },
+   "sold": {
+    "t": "Sold Off",
+    "panels": [
+     {
+      "insert": "billboard",
+      "cap": "Your race hull left on someone else's trailer before the bank cleared the books."
+     },
+     {
+      "insert": "keys",
+      "cap": "Bay 7's floor looks too wide with an empty stand under the fluorescent tubes."
+     },
+     {
+      "card": true,
+      "cap": "You kept the lease by selling the ski. Next year starts from bare fiberglass."
+     }
+    ]
+   }
+  },
+  "burn": {
+   "n": "Burn the Boats",
+   "gone": {
+    "t": "Gone",
+    "panels": [
+     {
+      "insert": "ticket",
+      "cap": "One ferry ticket in your pocket, one spare envelope taped inside a locker."
+     },
+     {
+      "insert": "postcard",
+      "cap": "You left alone at dawn. If anyone follows, they follow on their own ticket."
+     },
+     {
+      "card": true,
+      "cap": "No number, no phone, no return address. Miami wakes up without you."
+     }
+    ]
+   }
+  }
+ }
 }

@@ -715,6 +715,136 @@ function step1Patch(rel, data) {
   ok(R.errors.length === 0, 'no page errors (real-pack Step 4 Gate 4 & Forks)', R.errors.join(' | '));
 }
 
+// ---------- 11. Step 5 real-pack Gate 5: 12 endingOf lane×ending cases + 4 full epilogues ----------
+{
+  const R = await bootPage();
+  const {t} = R, S = () => t.S;
+  const epiLi = TOUR.legs.length - 1;
+  const checkEnd = (name, setup, want) => {
+    t.S = Object.assign(t.fresh(), {made: 1, li: epiLi, leg: 'EPI', c: 'mia', dn: 418, sl: 0});
+    setup(S());
+    const got = t.endingOf();
+    ok(got.id === want.id && got.sub === want.sub, `endingOf (${name}) -> ${want.id}/${want.sub}`, J(got));
+  };
+  // 12 lane × ending cases across vos, boyd, indie
+  checkEnd('vos + champ', s => { s.faction = 'vos'; s.tab = {champ: 1}; }, {id: 'crown', sub: 'champ'});
+  checkEnd('indie + default side', s => { s.faction = 'indie'; }, {id: 'crown', sub: 'long'});
+  checkEnd('boyd + tr_boyd_fell + witness beats phantom', s => { s.faction = 'boyd'; s.side = 'brito'; s.f.tr_boyd_fell = {d: 1}; s.f.mia_boyd_book = {d: 1}; }, {id: 'crown', sub: 'witness'});
+  checkEnd('boyd + owned beats ruin', s => { s.faction = 'boyd'; s.side = 'boyd'; s.skiSold = 1; }, {id: 'phantom', sub: 'owned'});
+  checkEnd('vos + teo freight', s => { s.faction = 'vos'; s.side = 'teo'; }, {id: 'phantom', sub: 'freight'});
+  checkEnd('indie + boyd book', s => { s.faction = 'indie'; s.f.mia_boyd_book = {d: 1}; }, {id: 'phantom', sub: 'book'});
+  checkEnd('vos + g4 fix envelope', s => { s.faction = 'vos'; s.gates = {g4: {r: 'fix'}}; }, {id: 'phantom', sub: 'envelope'});
+  checkEnd('vos + landing warrant', s => { s.faction = 'vos'; s.br = {epiPinch: 1}; s.tab = {champ: 1}; }, {id: 'fall', sub: 'indicted'});
+  checkEnd('indie + bay7Lost', s => { s.faction = 'indie'; s.bay7Lost = 1; }, {id: 'fall', sub: 'baylost'});
+  checkEnd('boyd + skiSold', s => { s.faction = 'boyd'; s.f.tr_boyd_fell = {d: 1}; s.skiSold = 1; }, {id: 'fall', sub: 'sold'});
+  checkEnd('indie + gone beats ruin', s => { s.faction = 'indie'; s.f.tr_gone = {d: 1}; s.skiSold = 1; s.bay7Lost = 1; }, {id: 'burn', sub: 'gone'});
+  checkEnd('boyd + gone', s => { s.faction = 'boyd'; s.f.tr_gone = {d: 1}; }, {id: 'burn', sub: 'gone'});
+
+  // Four full epilogues: fall (landing warrant from vos), burn (from indie), phantom (from boyd), crown (from vos)
+  const runEpi = async (label, setup, {wantFamily, wantEndTitle, wantFrame, landingPinch = false}) => {
+    const P = await bootPage();
+    const {t: pt} = P, PS = () => pt.S;
+    PS().made = 1; PS().li = epiLi; PS().leg = 'EPI'; PS().c = 'mia'; PS().dn = 418; PS().sl = 0; PS().sst = -1;
+    PS().fin = {love: '', did: []};
+    setup(PS(), pt);
+    if (landingPinch) pt.EV.pinch();
+    pt.slotStart(); pt.render();
+    const seq = [], seen = [];
+    let g = 600;
+    while (g-- && P.open() && !PS().fin.done) {
+      const card = P.R.querySelector('#sheet [data-epi]');
+      const ttl = P.title(), x = P.body(), ch = P.labels().join('|');
+      seq.push(card ? 'card' : ttl);
+      seen.push({t: ttl, x, ch});
+      const b = P.nx(); if (b) b.click(); else P.btns()[0].click();
+    }
+    const dedup = seq.filter((x, i) => x !== seq[i - 1]);
+    const endIdx = dedup.indexOf(wantEndTitle), verdIdx = dedup.lastIndexOf(wantFrame);
+    const v = P.w.__k7.verdict();
+    const endCardBody = P.body(), endCardLabs = P.labels().join('|');
+    ok(pt.GR('g5') === wantFamily && endIdx >= 0 && verdIdx > endIdx,
+      `full epilogue (${label}): plays "${wantEndTitle}" before verdict "${wantFrame}" and records g5:${wantFamily}`,
+      J({g5: PS().gates.g5, seq: dedup}));
+    ok(v.frame === wantFrame && v.rows.length === 4 && v.ending?.id === wantFamily && PS().over === 'season' &&
+      /Ending/.test(endCardBody) && endCardBody.includes(wantEndTitle) && endCardLabs === 'New season|Free play|Look back at the season',
+      `full epilogue (${label}): verdict keeps 4 rows, end card adds Ending row with same 3 labels, over===season`,
+      J({frame: v.frame, rows: v.rows.length, over: PS().over, labs: endCardLabs}));
+    ok(P.errors.length === 0, `no page errors in full epilogue (${label})`, P.errors.join(' | '));
+    return {P, saved: P.w.localStorage.getItem('tour1')};
+  };
+
+  await runEpi('fall/indicted via landing warrant', s => { s.faction = 'vos'; s.tab = {champ: 1, pos: 1}; }, {wantFamily: 'fall', wantEndTitle: 'The Fall', wantFrame: 'Pinched', landingPinch: true});
+  await runEpi('burn/gone from indie', s => { s.faction = 'indie'; s.f.tr_gone = {d: 1}; }, {wantFamily: 'burn', wantEndTitle: 'Burn the Boats', wantFrame: 'Gone'});
+  await runEpi('phantom/owned from boyd', s => { s.faction = 'boyd'; s.side = 'boyd'; s.tab = {champ: 1, pos: 1}; }, {wantFamily: 'phantom', wantEndTitle: 'Phantom of the Cut', wantFrame: 'Bought and Paid'});
+  const epiCrown = await runEpi('crown/champ from vos', s => { s.faction = 'vos'; s.tab = {champ: 1, pos: 1}; }, {wantFamily: 'crown', wantEndTitle: 'Crown of Biscayne Bay', wantFrame: 'Plate One'});
+
+  // ---------- 12. Step 5 real-pack old-save matrix (a)-(d) & rules.branch.on:false ----------
+  // (a) pre-Phase A mid-season at L4 with mia_vos_signed
+  const preA = t.fresh();
+  preA.made = 1; preA.li = TOUR.legs.findIndex(g => g.id === 'L4'); preA.leg = 'L4'; preA.c = 'mia'; preA.dn = 105;
+  preA.faction = ''; preA.f.mia_vos_signed = {d: 1, r: 0}; preA.gates = {}; preA.br = {};
+  const SA_old = await bootPage({saved: {'tour.adult': '1', tour1: JSON.stringify(preA)}});
+  ok(SA_old.t.S.faction === 'vos' && SA_old.t.GR('g1') === 'vos' && SA_old.t.S.gates.g1.inf === 1 && SA_old.t.S.rumors.length === 0,
+    'old save (a): L4 mia_vos_signed infers vos + g1.inf with no rumors', J({fac: SA_old.t.S.faction, g1: SA_old.t.S.gates.g1}));
+
+  // (b) post-Phase A at L0 with mia_boyd_freight -> boyd + lane card queued/shown on next slot
+  const postA = t.fresh();
+  postA.made = 1; postA.li = 0; postA.leg = 'L0'; postA.c = 'mia'; postA.dn = 2; postA.sl = 1;
+  postA.faction = ''; postA.f.mia_boyd_freight = {d: 1, r: 0}; postA.gates = {}; postA.br = {};
+  const SB_old = await bootPage({saved: {'tour.adult': '1', tour1: JSON.stringify(postA)}});
+  SB_old.t.brTick(); SB_old.t.render();
+  ok(SB_old.t.S.faction === 'boyd' && SB_old.t.GR('g1') === 'boyd' && (SB_old.t.S.pend.includes('enc:enc_lane_boyd') || SB_old.title() === "Boyd's freight"),
+    'old save (b): L0 mia_boyd_freight infers boyd and queues/shows enc_lane_boyd', J({fac: SB_old.t.S.faction, pend: SB_old.t.S.pend, ttl: SB_old.title()}));
+
+  // (c1) at R4 wd7 having seen rory_sabotage_nico -> g2 open culprit nico with ev:1
+  const e0 = Date.parse(TOUR.epoch + 'T00:00:00Z');
+  const legDn = id => Math.round((Date.parse(TOUR.legs.find(x => x.id === id).from + 'T00:00:00Z') - e0) / 86400000);
+  const saveC1 = t.fresh();
+  saveC1.made = 1; saveC1.li = TOUR.legs.findIndex(g => g.id === 'R4'); saveC1.leg = 'R4'; saveC1.c = 'dab'; saveC1.dn = legDn('R4') + 6;
+  saveC1.f.nico_exposed = {d: legDn('R4') + 4, r: 4}; saveC1.bt.rory_sabotage_nico = {d: legDn('R4') + 5, l: 'R4'}; saveC1.gates = {}; saveC1.br = {};
+  const SC1 = await bootPage({saved: {'tour.adult': '1', tour1: JSON.stringify(saveC1)}});
+  ok(SC1.t.S.gates.g2?.st === 'open' && SC1.t.S.gates.g2?.c === 'nico' && SC1.t.S.gates.g2?.ev === 1,
+    'old save (c1): R4 wd7 with rory_sabotage_nico infers g2 open culprit nico ev:1', J(SC1.t.S.gates.g2));
+
+  // (c2) at R6 -> g2 none, g3 undecided
+  const saveC2 = t.fresh();
+  saveC2.made = 1; saveC2.li = TOUR.legs.findIndex(g => g.id === 'R6'); saveC2.leg = 'R6'; saveC2.c = 'gyr'; saveC2.dn = legDn('R6') + 1;
+  saveC2.gates = {}; saveC2.br = {};
+  const SC2 = await bootPage({saved: {'tour.adult': '1', tour1: JSON.stringify(saveC2)}});
+  ok(SC2.t.GR('g2') === 'none' && !SC2.t.GR('g3'), 'old save (c2): R6 infers g2 none and leaves g3 undecided', J(SC2.t.S.gates));
+
+  // (d) mid-epilogue with "verdict" in did (no "ending" in did yet) -> ending plays once, then end card
+  const midEpi = JSON.parse(epiCrown.saved);
+  midEpi.over = 0; midEpi.fin.done = undefined;
+  midEpi.fin.did = midEpi.fin.did.filter(x => x !== 'ending' && x !== 'end');
+  midEpi.gates = {}; midEpi.br = {};
+  const SD_old = await bootPage({saved: {'tour.adult': '1', tour1: JSON.stringify(midEpi)}});
+  ok(SD_old.open() && SD_old.title() === 'Crown of Biscayne Bay',
+    'old save (d): mid-epilogue with verdict in did plays ending once first', SD_old.title());
+  while (SD_old.open() && !SD_old.t.S.fin.done) {
+    const b = SD_old.nx(); if (b) b.click(); else SD_old.btns()[0].click();
+  }
+  ok(SD_old.t.S.over === 'season' && SD_old.open() && /Credits/.test(SD_old.body()),
+    'old save (d): after ending plays once, reaches end card cleanly', SD_old.title());
+
+  // rules.branch.on:false -> opening plays cleanly with no lane card and no gate written
+  const Off = await bootPage({patch: (rel, data) => { if (rel === 'packs/tour.json') data.rules.branch.on = false; }});
+  Off.R.getElementById('begin').click();
+  const offTitles = [];
+  Off.close(); Off.close();
+  Off.R.getElementById('mk-go').click(); await settle(6);
+  let og = 40;
+  while (og-- && Off.open()) {
+    const ttl = Off.title();
+    if (!offTitles.includes(ttl)) offTitles.push(ttl);
+    Off.close();
+  }
+  ok(!offTitles.some(x => /Chrome on the hull|Boyd's freight|Bay 7's own name/.test(x)) && Object.keys(Off.t.S.gates || {}).length === 0,
+    'rules.branch.on:false leaves opening untouched with no lane card or gate written', J({titles: offTitles, gates: Off.t.S.gates}));
+  ok(R.errors.length === 0 && SA_old.errors.length === 0 && SB_old.errors.length === 0 && SC1.errors.length === 0 && SC2.errors.length === 0 && SD_old.errors.length === 0 && Off.errors.length === 0,
+    'no page errors (Step 5 endings, old saves, branch.on:false)');
+}
+
 rmSync(TMP, {recursive: true, force: true});
 console.log(`${n - fails}/${n} passed`);
 process.exit(fails ? 1 : 0);
