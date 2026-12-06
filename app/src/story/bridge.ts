@@ -34,7 +34,7 @@ export const HERO_OUTFITS: readonly HeroOutfitMeta[] = [
   { id: 'hero-f3', label: 'Velvet Lace Siren', vibe: 'Sheer black lace · Emerald bikini · Chain', gender: 'female' },
   { id: 'hero-f6', label: 'Ocean Drive Crimson', vibe: 'Plunging crimson satin · Lace-up sides', gender: 'female' },
   { id: 'hero-f4', label: 'Haulover Gold', vibe: 'White crochet ring monokini · Sheer sarong', gender: 'female' },
-  { id: 'hero-f5', label: 'Neon Vice Racer', vibe: 'Unzipped magenta-black vest · Micro shorts', gender: 'female' },
+  { id: 'hero-f5', label: 'Neon South Beach', vibe: 'Unzipped magenta-black vest · Micro shorts', gender: 'female' },
   { id: 'hero-f1', label: 'Turquoise Racer', vibe: 'Racing bikini · Open vest · Chain', gender: 'female' },
   { id: 'hero-f2', label: 'Coral Crochet', vibe: 'Cutout lace beach mini · Heels', gender: 'female' },
   { id: 'hero-yacht', label: 'Star Island Linen', vibe: 'Sheer white lace shirt · Cuban medallion', gender: 'male' },
@@ -1426,7 +1426,7 @@ export const CAST_ROSTER: readonly CastDef[] = [
     id: 'amara',
     name: 'Amara',
     fullName: 'Amara Okafor',
-    role: 'Biscayne Jet-Ski Stunt Queen & DJ',
+    role: 'Biscayne PWC Stunt Queen & DJ',
     gender: 'female',
     height: 1.75,
     romance: true,
@@ -2400,7 +2400,14 @@ export class StoryBridge {
           hist: hist.slice(-6),
           rv: rel.grudge > 0 ? { g: rel.grudge, r: rel.trust } : undefined,
           race: this.state.racesRun > 0 ? { wins: this.state.racesWon } : undefined,
-          caps: { date: cast.romance, race: true, walk: true },
+          caps: {
+            date: cast.romance,
+            race: true,
+            walk: true,
+            inv: cast.romance,
+            neg: ['walk_out', 'spread_rumor', 'issue_ultimatum', 'defect_or_betray'],
+            dem: ['beat'],
+          },
         }),
       });
       if (!resp.ok) {
@@ -2416,6 +2423,7 @@ export class StoryBridge {
         action?: string;
         stake?: number;
         actionTitle?: string;
+        demand?: string;
       };
       const say = (data.say || '').trim();
       if (!say) return { ok: false, offline: true, say: 'No reply came through — try a quick choice.' };
@@ -2434,14 +2442,16 @@ export class StoryBridge {
       this.talkHistory.set(npcId, hist);
 
       let walkedOut = false;
-      if (data.action === 'walk_out' || data.action === 'defect_or_betray') {
+      if (data.action === 'walk_out' || data.action === 'defect_or_betray' || data.action === 'revoke_access') {
         walkedOut = true;
         this.state.flags[`lockout_${npcId}_d${this.state.day}`] = true;
-        this.pushLog(`${cast.name} walked out on you.`);
+        this.pushLog(`${cast.name} shut you out and walked off.`);
       } else if (data.action === 'spread_rumor') {
         this.pushLog(`Feed Blind Item: Word from ${cast.name} is spreading across the Basin.`);
-      } else if (data.action === 'issue_ultimatum' && data.actionTitle) {
-        this.pushLog(`Ultimatum from ${cast.name}: ${data.actionTitle}`);
+      } else if (data.action === 'issue_ultimatum') {
+        this.pushLog(`Ultimatum from ${cast.name}: ${data.actionTitle || data.demand || 'prove it on the water'}`);
+      } else if (data.action === 'secret_invite') {
+        this.pushLog(`Private Invite from ${cast.name} — find them later tonight.`);
       }
       this.save();
 

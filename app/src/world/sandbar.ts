@@ -96,7 +96,7 @@ export const SANDBAR_CAST_SPOTS: readonly SandbarCastPlacement[] = [
   { id: 'zara',   spot: { x: -4.4, z: -2.2,  yaw:  2.0,    zone: 'basin', zoneLabel: 'Floating Cabana Shallows', preferDance: true } },
   { id: 'camille',spot: { x: -5.4, z: -7.4,  yaw:  1.4,    zone: 'basin', zoneLabel: 'West Sandbar Shallows' } },
   { id: 'dante',  spot: { x:  4.6, z: -2.4,  yaw: -2.0,    zone: 'basin', zoneLabel: 'Haulover Tiki Bar Boat' } },
-  { id: 'hector', spot: { x:  4.8, z: -7.6,  yaw: -1.5,    zone: 'basin', zoneLabel: 'East Sandbar Jet-Ski Raft-Up' } },
+  { id: 'hector', spot: { x:  4.8, z: -7.6,  yaw: -1.5,    zone: 'basin', zoneLabel: 'East Sandbar Ski Raft-Up' } },
 ];
 
 /** Exact terrain elevation for the sculpted coral sandbank + submerged turquoise shelf (water surface = 0.0). */
