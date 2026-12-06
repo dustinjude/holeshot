@@ -238,7 +238,9 @@ function deltas(a,b){
   for(const k in b.pp){const x=a.pp[k]||[b.pp[k][0],b.pp[k][1]];d(P[k].n+" bond",x[0],b.pp[k][0]);d(P[k].n+" trust",x[1],b.pp[k][1])}
   return o;
 }
-const did1=fn=>{const a=snap();fn();render();HOOK.toast(deltas(a,snap()))};
+// apiPing is the public seam's (api.js): it is told after everything a tap does, so it can say when a scene has closed.
+let apiPing=()=>{};
+const did1=fn=>{const a=snap();fn();render();HOOK.toast(deltas(a,snap()));apiPing()};
 
 // ---------- taps ----------
 root.addEventListener("click",e=>{
@@ -332,6 +334,7 @@ const CITY=window.CITY={
 //@cloud
 //@world
 //@hub
+//@api
 
 // Test hooks for tests/kernel.mjs, only when the page asked for them before this script ran.
 if(window.__tourTest)CITY.t={get S(){return S},set S(v){S=v},T:()=>T,P,LN,PK,BEAT,WHEN,FX,EV,HOOK,SEAM,DAY_HOOKS,SLOT_HOOKS,
