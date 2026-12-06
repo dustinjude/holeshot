@@ -905,6 +905,8 @@ declare global {
       enterRace: (siteId?: string) => void;
       enterWaterfront: () => void;
       perf: () => { fps: number; draws: number; zone: string };
+      lodSummary: () => { hero: string; npcs: Array<{ id: string; lod: string }> };
+      cityApi: () => { attached: boolean; live: boolean };
     };
   }
 }
@@ -949,6 +951,8 @@ window.__nextWorld = {
     enterWaterfrontMode();
   },
   perf: () => ({ fps: Math.round(fpsAvg), draws: lastDraws, zone: waterfront.currentZoneLabel() }),
+  lodSummary: () => waterfront.lodSummary(),
+  cityApi: () => ({ attached: story.attachCityApi(), live: story.isCityApiLive() }),
 };
 
 window.__nextRace = {

@@ -1603,19 +1603,252 @@ export interface ExternalTourSeam {
   advanceSlot?: () => void;
 }
 
+export interface CityApiState {
+  town: string;
+  at: string;
+  day: number;
+  slot: SlotId;
+  cash: number;
+  energy: number;
+  open: boolean;
+  over: boolean;
+}
+
+export interface CityApi {
+  ready(): boolean;
+  state(): CityApiState | null;
+  present(at?: string): string[];
+  person(k: string): { id: string; name: string; mood: string; at: string; met: boolean } | null;
+  places(): Array<{ id: string; name: string }>;
+  talkMenu(k: string): Array<{ i: number; label: string; disabled: boolean }>;
+  chatsFor(k: string): Array<{ id: string; ask: string }>;
+  placeActs(at?: string): Array<{ i: number; label: string; sub: string; ok: boolean; hot: number; id: string | null }>;
+  doAct(i: number, at?: string): boolean;
+  talkTo(k: string): boolean;
+  playBeat(id: string): boolean;
+  go(x: string): boolean;
+  scene(): { title: string; more: boolean; choices: Array<{ i: number; label: string; disabled: boolean }> } | null;
+  next(): boolean;
+  hasNext(): boolean;
+  pickChoice(i: number): boolean;
+  onSceneClosed(fn: (state: CityApiState | null) => void): () => void;
+  onChange(fn: (state: CityApiState | null) => void): () => void;
+  headless(on?: boolean): boolean;
+  isHeadless(): boolean;
+  // Phase A Story Rehaul v2 forward-compatible hooks (docs/tour/STORY_REHAUL_V2.md)
+  worldState?: () => {
+    faction?: string | null;
+    heatBars?: number;
+    wantedDesc?: string;
+    activeGate?: string;
+    lockedDistricts?: string[];
+  } | null;
+  rumors?: (limit?: number) => Array<{ id: string; text?: string; tag?: string; who?: string }>;
+  ultimatums?: () => Array<{ id: string; who: string; label: string; dueDay: number; dueSlot: SlotId; stakes?: string }>;
+  lockouts?: () => Record<string, { untilDay: number; reason?: string; banned?: boolean }>;
+  districts?: () => Array<{ id: string; name: string; locked?: boolean; lockReason?: string; heatRisk?: number; present?: string[] }>;
+}
+
+export interface LiveTalkReply {
+  ok: boolean;
+  say: string;
+  bond?: number;
+  trust?: number;
+  spark?: number;
+  mood?: string;
+  action?: string;
+  stake?: number;
+  actionTitle?: string;
+  walkedOut?: boolean;
+  offline?: boolean;
+}
+
 declare global {
   interface Window {
     TOUR_BRIDGE?: ExternalTourSeam;
+    CITY?: { api?: CityApi };
   }
 }
+
+const TOUR_PACK_IDS = new Set(['nico', 'camille', 'rory', 'sienna', 'quinn', 'mateo', 'nour', 'lux', 'marisa', 'teo']);
 
 export class StoryBridge {
   public state: StoryState;
   private listeners = new Set<() => void>();
   private sceneCloseListeners = new Set<(beatId: string) => void>();
+  private cityUnsubChange: (() => void) | null = null;
+  private cityUnsubClose: (() => void) | null = null;
+  private talkHistory = new Map<string, Array<{ r: 'me' | 'npc'; t: string }>>();
 
   constructor() {
     this.state = this.load();
+    this.attachCityApi();
+  }
+
+  public getCityApi(): CityApi | null {
+    const api = window.CITY?.api;
+    return api && typeof api.present === 'function' ? api : null;
+  }
+
+  public isCityApiLive(): boolean {
+    const api = this.getCityApi();
+    return Boolean(api && api.ready());
+  }
+
+  /** Attaches headless mode + live state listeners to Claude's window.CITY.api seam when present. */
+  public attachCityApi(): boolean {
+    const api = this.getCityApi();
+    if (!api) return false;
+    if (!this.cityUnsubChange) {
+      this.cityUnsubChange = api.onChange(st => {
+        if (st) this.syncFromCityState(st);
+      });
+    }
+    if (!this.cityUnsubClose) {
+      this.cityUnsubClose = api.onSceneClosed(st => {
+        if (st) this.syncFromCityState(st);
+        this.notifySceneClosed('city_api_scene');
+      });
+    }
+    if (api.ready()) {
+      try {
+        api.headless(true);
+      } catch {}
+      const st = api.state();
+      if (st) this.syncFromCityState(st);
+    }
+    return true;
+  }
+
+  private syncFromCityState(st: CityApiState): void {
+    let changed = false;
+    if (typeof st.day === 'number' && st.day + 1 !== this.state.day) {
+      this.state.day = Math.max(1, st.day + 1);
+      changed = true;
+    }
+    if (st.slot && st.slot !== this.state.slot) {
+      this.state.slot = st.slot;
+      changed = true;
+    }
+    if (typeof st.cash === 'number' && st.cash !== this.state.cash) {
+      this.state.cash = Math.max(0, Math.round(st.cash));
+      changed = true;
+    }
+    if (typeof st.energy === 'number' && st.energy !== this.state.energy) {
+      this.state.energy = Math.max(0, Math.min(100, Math.round(st.energy)));
+      changed = true;
+    }
+    if (changed) this.save();
+  }
+
+  public isLockedOut(npcId: string): { locked: boolean; reason?: string } {
+    const api = this.getCityApi();
+    const lockMap = api?.ready() && api.lockouts ? api.lockouts() : null;
+    const entry = lockMap?.[npcId];
+    if (entry && (entry.banned || entry.untilDay >= this.state.day)) {
+      return { locked: true, reason: entry.reason || 'Cold shoulder — give them space.' };
+    }
+    if (this.state.flags[`lockout_${npcId}_d${this.state.day}`]) {
+      return { locked: true, reason: 'Walked out on you today.' };
+    }
+    return { locked: false };
+  }
+
+  /** Sends a player-typed line to /api/tour-talk (live Gemini character dialogue + Phase A consequence actions). */
+  public async sendLiveTalk(npcId: string, playerLine: string, placeLabel = 'The Basin'): Promise<LiveTalkReply> {
+    const text = playerLine.trim().slice(0, 240);
+    if (!text) return { ok: false, say: '' };
+    const cast = this.getCast(npcId);
+    if (!cast) return { ok: false, say: '' };
+
+    const rel = this.getRel(npcId);
+    const hist = this.talkHistory.get(npcId) || [];
+    const pack = TOUR_PACK_IDS.has(npcId) ? 'tr' : 'mia';
+    const stage = rel.grudge >= 55 ? -1 : rel.bond >= 65 ? 3 : rel.bond >= 38 ? 2 : rel.bond >= 16 ? 1 : 0;
+    const sm = this.slotMeta();
+    const hourMap: Record<SlotId, number> = { m: 7, a: 13, e: 18, n: 23 };
+
+    try {
+      const resp = await fetch('/api/tour-talk', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          c: pack,
+          who: npcId,
+          say: text,
+          at: placeLabel.slice(0, 12),
+          town: 'mia',
+          day: this.state.day,
+          hour: hourMap[this.state.slot],
+          clock: sm.hourLabel,
+          stage,
+          bond: rel.bond,
+          trust: rel.trust,
+          spark: cast.romance ? rel.spark : 0,
+          mood: rel.grudge >= 50 ? 'cold' : rel.bond >= 40 ? 'up' : 'flat',
+          hist: hist.slice(-6),
+          rv: rel.grudge > 0 ? { g: rel.grudge, r: rel.trust } : undefined,
+          race: this.state.racesRun > 0 ? { wins: this.state.racesWon } : undefined,
+          caps: { date: cast.romance, race: true, walk: true },
+        }),
+      });
+      if (!resp.ok) {
+        return { ok: false, offline: true, say: 'Live AI chat unavailable right now — use the quick choices above.' };
+      }
+      const data = (await resp.json()) as {
+        say?: string;
+        bond?: number;
+        trust?: number;
+        spark?: number;
+        mood?: string;
+        note?: string;
+        action?: string;
+        stake?: number;
+        actionTitle?: string;
+      };
+      const say = (data.say || '').trim();
+      if (!say) return { ok: false, offline: true, say: 'No reply came through — try a quick choice.' };
+
+      rel.met = true;
+      if (typeof data.bond === 'number') rel.bond = Math.max(0, Math.min(100, rel.bond + data.bond));
+      if (typeof data.trust === 'number') rel.trust = Math.max(0, Math.min(100, rel.trust + data.trust));
+      if (cast.romance && typeof data.spark === 'number') rel.spark = Math.max(0, Math.min(100, rel.spark + data.spark));
+      if (typeof data.bond === 'number' && data.bond < 0) {
+        rel.grudge = Math.min(100, rel.grudge + Math.abs(data.bond) * 3);
+      }
+      if (data.note) this.pushLog(`${cast.name}: ${data.note}`);
+
+      hist.push({ r: 'me', t: text }, { r: 'npc', t: say });
+      if (hist.length > 8) hist.splice(0, hist.length - 8);
+      this.talkHistory.set(npcId, hist);
+
+      let walkedOut = false;
+      if (data.action === 'walk_out' || data.action === 'defect_or_betray') {
+        walkedOut = true;
+        this.state.flags[`lockout_${npcId}_d${this.state.day}`] = true;
+        this.pushLog(`${cast.name} walked out on you.`);
+      } else if (data.action === 'spread_rumor') {
+        this.pushLog(`Feed Blind Item: Word from ${cast.name} is spreading across the Basin.`);
+      } else if (data.action === 'issue_ultimatum' && data.actionTitle) {
+        this.pushLog(`Ultimatum from ${cast.name}: ${data.actionTitle}`);
+      }
+      this.save();
+
+      return {
+        ok: true,
+        say,
+        bond: data.bond,
+        trust: data.trust,
+        spark: data.spark,
+        mood: data.mood,
+        action: data.action,
+        stake: data.stake,
+        actionTitle: data.actionTitle,
+        walkedOut,
+      };
+    } catch {
+      return { ok: false, offline: true, say: 'Live AI chat offline — use the quick choices above.' };
+    }
   }
 
   private load(): StoryState {
@@ -1695,6 +1928,23 @@ export class StoryBridge {
     beatId?: string;
     actionLabel?: string;
   } {
+    // If Claude's Phase A ultimatums are live on window.CITY.api, surface the urgent deadline first!
+    const api = this.getCityApi();
+    if (api?.ready() && api.ultimatums) {
+      const ults = api.ultimatums();
+      if (Array.isArray(ults) && ults.length > 0) {
+        const u = ults[0];
+        const c = this.getCast(u.who);
+        const sp = c?.slots[this.state.slot] || c?.slots.m || c?.slots.e;
+        return {
+          label: `ULTIMATUM · ${u.label}`,
+          targetNpcId: u.who,
+          targetSpot: sp ? { x: sp.x, z: sp.z } : { x: 0, z: 3.5 },
+          actionLabel: c ? `Face ${c.name} ★` : 'Respond ★',
+        };
+      }
+    }
+
     const step = this.state.openingStep;
     if (step === 0) {
       return {
@@ -1740,11 +1990,28 @@ export class StoryBridge {
   public presentOnWaterfront(): Array<{ cast: CastDef; spot: WaterfrontSpot; isObjective: boolean }> {
     const slot = this.state.slot;
     const obj = this.getObjective();
+    const api = this.getCityApi();
+    const cityPresentIds = api?.ready() ? new Set(api.present()) : null;
     const out: Array<{ cast: CastDef; spot: WaterfrontSpot; isObjective: boolean }> = [];
+
     for (const cast of CAST_ROSTER) {
       const spot = cast.slots[slot];
-      if (spot) {
-        out.push({ cast, spot, isObjective: obj.targetNpcId === cast.id });
+      if (!spot) continue;
+      // When CITY.api is attached & live, prioritize who the story engine places here right now
+      if (cityPresentIds && cityPresentIds.size > 0 && !cityPresentIds.has(cast.id) && obj.targetNpcId !== cast.id) {
+        continue;
+      }
+      out.push({ cast, spot, isObjective: obj.targetNpcId === cast.id });
+    }
+    // If CITY.api placed cast here who weren't in default slot map, assign them their nearest landmark spot
+    if (cityPresentIds && out.length < 4) {
+      for (const id of cityPresentIds) {
+        if (out.some(x => x.cast.id === id)) continue;
+        const c = this.getCast(id);
+        if (!c) continue;
+        const fallbackSpot =
+          c.slots.m || c.slots.a || c.slots.e || c.slots.n || { x: 0, z: 3, yaw: 0, zone: 'basin' as const, zoneLabel: 'The Basin' };
+        out.push({ cast: c, spot: fallbackSpot, isObjective: obj.targetNpcId === c.id });
       }
     }
     // Guarantee the active objective NPC is ALWAYS present at their landmark spot
@@ -1756,7 +2023,7 @@ export class StoryBridge {
         out.unshift({ cast: c, spot: fallbackSpot, isObjective: true });
       }
     }
-    // Cap active simultaneous 60k characters to 7 on phone for locked 60 FPS
+    // Cap active simultaneous waterfront characters to 7 on phone (25k objective + 12k ambient LODs)
     return out.slice(0, 7);
   }
 

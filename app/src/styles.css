@@ -1045,6 +1045,50 @@ html, body {
   width: 100%;
 }
 
+.talk-status {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255, 198, 42, 0.14);
+  border: 1px solid rgba(255, 198, 42, 0.42);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.talk-live-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.talk-live-in {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(5, 14, 22, 0.94);
+  color: var(--foam);
+  font: inherit;
+  font-size: 13px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.talk-live-btn {
+  flex-shrink: 0;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(36, 216, 230, 0.55);
+  background: rgba(36, 216, 230, 0.22);
+  color: var(--cyan);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
 /* Story Cutscene Modal */
 .story-card {
   max-width: 460px;

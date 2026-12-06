@@ -203,10 +203,13 @@ interface RigIdleData {
   head: THREE.Bone | null;
 }
 
+type PersonLod = '25k' | '12k' | 'full';
+
 interface ActiveNpc {
   cast: CastDef;
   spot: WaterfrontSpot;
   isObjective: boolean;
+  lod: PersonLod;
   group: THREE.Group;
   rigRoot: THREE.Object3D | null;
   rigData: RigIdleData | null;
@@ -948,11 +951,35 @@ export class WaterfrontWorld {
       .catch(() => {});
   }
 
-  private loadPersonAsset(modelId: string, gender: 'male' | 'female'): Promise<LoadedPersonAsset> {
-    const key = `${modelId}:${gender}`;
+  private async loadGlbWithFallback(urls: string[]): Promise<{ gl: Awaited<ReturnType<GLTFLoader['loadAsync']>>; usedUrl: string }> {
+    let lastErr: unknown;
+    for (const u of urls) {
+      try {
+        const gl = await this.loader.loadAsync(u);
+        return { gl, usedUrl: u };
+      } catch (e) {
+        lastErr = e;
+      }
+    }
+    throw lastErr || new Error('Failed to load model');
+  }
+
+  private loadPersonAsset(modelId: string, gender: 'male' | 'female', lod: PersonLod = '25k'): Promise<LoadedPersonAsset> {
+    const key = `${modelId}:${gender}:${lod}`;
     const cached = this.personCache.get(key);
     if (cached) return cached;
-    const p = this.loader.loadAsync(`/models/people/${modelId}/model.json`).then(gl => {
+    const urls =
+      lod === '12k'
+        ? [
+            `/models/people-lod/${modelId}/12k/model.json`,
+            `/models/people-lod/${modelId}/25k/model.json`,
+            `/models/people/${modelId}/model.json`,
+          ]
+        : lod === '25k'
+          ? [`/models/people-lod/${modelId}/25k/model.json`, `/models/people/${modelId}/model.json`]
+          : [`/models/people/${modelId}/model.json`];
+
+    const p = this.loadGlbWithFallback(urls).then(({ gl }) => {
       const root = gl.scene;
       root.traverse(o => {
         if ((o as THREE.Mesh).isMesh || (o as THREE.SkinnedMesh).isSkinnedMesh) {
@@ -1048,7 +1075,7 @@ export class WaterfrontWorld {
     this.heroOutfitLoaded = outfit;
     const gender: 'male' | 'female' = outfit === 'hero-f1' || outfit === 'hero-f2' ? 'female' : 'male';
     const want = outfit;
-    this.loadPersonAsset(outfit, gender)
+    this.loadPersonAsset(outfit, gender, '25k')
       .then(asset => {
         if (this.heroOutfitLoaded !== want) return;
         if (this.heroRig) {
@@ -1082,6 +1109,34 @@ export class WaterfrontWorld {
         }
       })
       .catch(() => {});
+  }
+
+  private attachNpcRig(rec: ActiveNpc, asset: LoadedPersonAsset, idx: number): void {
+    if (rec.rigRoot) {
+      rec.group.remove(rec.rigRoot);
+      rec.rigRoot = null;
+    }
+    const cl = SkeletonUtils.clone(asset.scene);
+    cl.scale.setScalar(asset.scale);
+    cl.position.y = asset.yOffset;
+    cl.userData.baseY = asset.yOffset;
+    rec.group.add(cl);
+    rec.rigRoot = cl;
+    const danceClip = asset.clips.find(c => /dance/i.test(c.name));
+    const walkClip = asset.clips.find(c => /walk/i.test(c.name)) || asset.clips[0];
+    rec.rigData = extractIdleRigData(cl, walkClip);
+    rec.mixer = null;
+    rec.isDancing = false;
+    if (rec.spot.preferDance && danceClip) {
+      const mixer = new THREE.AnimationMixer(cl);
+      rec.mixer = mixer;
+      rec.isDancing = true;
+      const act = mixer.clipAction(danceClip);
+      act.play();
+      act.setEffectiveTimeScale(0.76);
+      act.setEffectiveWeight(1.0);
+      mixer.update((idx * 0.67) % 2.4);
+    }
   }
 
   public syncCastForCurrentSlot(): void {
@@ -1145,10 +1200,13 @@ export class WaterfrontWorld {
       this.pickTargets.push(proxy);
       this.npcContainer.add(g);
 
+      // Objective characters load crisp 25k immediately; ambient waterfront cast loads phone-fast 12k
+      const initialLod: PersonLod = isObjective ? '25k' : '12k';
       const rec: ActiveNpc = {
         cast,
         spot,
         isObjective,
+        lod: initialLod,
         group: g,
         rigRoot: null,
         rigData: null,
@@ -1164,28 +1222,12 @@ export class WaterfrontWorld {
       this.npcs.push(rec);
 
       const snapKey = key;
-      this.loadPersonAsset(cast.model3d, cast.gender)
+      this.loadPersonAsset(cast.model3d, cast.gender, initialLod)
         .then(asset => {
           if (this.loadedSlotKey !== snapKey) return;
-          const cl = SkeletonUtils.clone(asset.scene);
-          cl.scale.setScalar(asset.scale);
-          cl.position.y = asset.yOffset;
-          cl.userData.baseY = asset.yOffset;
-          g.add(cl);
-          rec.rigRoot = cl;
-          const danceClip = asset.clips.find(c => /dance/i.test(c.name));
-          const walkClip = asset.clips.find(c => /walk/i.test(c.name)) || asset.clips[0];
-          rec.rigData = extractIdleRigData(cl, walkClip);
-          if (spot.preferDance && danceClip) {
-            const mixer = new THREE.AnimationMixer(cl);
-            rec.mixer = mixer;
-            rec.isDancing = true;
-            const act = mixer.clipAction(danceClip);
-            act.play();
-            act.setEffectiveTimeScale(0.76);
-            act.setEffectiveWeight(1.0);
-            mixer.update((idx * 0.67) % 2.4);
-          }
+          // If already promoted to 25k by talk camera while 12k was in-flight, keep the higher LOD
+          if (rec.lod !== initialLod && rec.rigRoot) return;
+          this.attachNpcRig(rec, asset, idx);
         })
         .catch(() => {});
     });
@@ -1193,7 +1235,29 @@ export class WaterfrontWorld {
 
   public setTalkTarget(npcId: string | null): void {
     this.talkTargetId = npcId;
-    if (npcId) this.walkGoal = null;
+    if (npcId) {
+      this.walkGoal = null;
+      // Smoothly promote ambient 12k NPC to 25k Ultra-HD head for 3D portrait close-up!
+      const idx = this.npcs.findIndex(n => n.cast.id === npcId);
+      const rec = idx >= 0 ? this.npcs[idx] : null;
+      if (rec && rec.lod === '12k') {
+        rec.lod = '25k';
+        const snapKey = this.loadedSlotKey;
+        this.loadPersonAsset(rec.cast.model3d, rec.cast.gender, '25k')
+          .then(asset => {
+            if (this.loadedSlotKey !== snapKey) return;
+            this.attachNpcRig(rec, asset, idx);
+          })
+          .catch(() => {});
+      }
+    }
+  }
+
+  public lodSummary(): { hero: PersonLod; npcs: Array<{ id: string; lod: PersonLod }> } {
+    return {
+      hero: '25k',
+      npcs: this.npcs.map(n => ({ id: n.cast.id, lod: n.lod })),
+    };
   }
 
   public walkToPoint(x: number, z: number, arriveNpcId?: string, arriveHotspotId?: string): void {

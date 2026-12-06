@@ -183,16 +183,34 @@ export class WorldHud {
     if (!cast) return;
     this.closePhone();
     this.closeStory();
+
+    // If Claude's window.CITY.api is attached & ready and owns this speaker, drive the live story engine directly!
+    const api = this.bridge.getCityApi();
+    if (api?.ready() && api.person(npcId)) {
+      api.headless(true);
+      if (api.talkTo(npcId)) {
+        this.activeNpcId = npcId;
+        this.cb.onTalkStart(npcId);
+        return;
+      }
+    }
+
     this.activeNpcId = npcId;
     this.cb.onTalkStart(npcId);
     const rel = this.bridge.getRel(npcId);
     rel.met = true;
     this.bridge.save();
-    this.renderTalk(cast, cast.greetings[this.bridge.state.slot] || cast.greetings.a);
+
+    const lock = this.bridge.isLockedOut(npcId);
+    if (lock.locked) {
+      this.renderTalk(cast, lock.reason || "Not right now. Walk away.", true);
+    } else {
+      this.renderTalk(cast, cast.greetings[this.bridge.state.slot] || cast.greetings.a, false);
+    }
     this.elTalkSheet.hidden = false;
   }
 
-  private renderTalk(cast: CastDef, line: string, afterReply = false): void {
+  private renderTalk(cast: CastDef, line: string, afterReply = false, statusNote = ''): void {
     const rel = this.bridge.getRel(cast.id);
     this.elTalkName.textContent = cast.fullName;
     this.elTalkRole.textContent = cast.role;
@@ -202,6 +220,13 @@ export class WorldHud {
     this.elTalkLine.textContent = line;
 
     this.elTalkOpts.innerHTML = '';
+    if (statusNote) {
+      const noteEl = document.createElement('div');
+      noteEl.className = 'talk-status';
+      noteEl.textContent = statusNote;
+      this.elTalkOpts.appendChild(noteEl);
+    }
+
     if (!afterReply) {
       for (const r of cast.replies) {
         const b = document.createElement('button');
@@ -230,6 +255,36 @@ export class WorldHud {
         });
         this.elTalkOpts.appendChild(hb);
       }
+
+      // Live "Say it in your own words" AI input wired straight to /api/tour-talk
+      const form = document.createElement('form');
+      form.className = 'talk-live-row';
+      form.innerHTML =
+        `<input type="text" class="talk-live-in" maxlength="220" placeholder="Say something in your own words…" autocomplete="off" />` +
+        `<button type="submit" class="talk-live-btn">Say</button>`;
+      const inp = form.querySelector('input') as HTMLInputElement;
+      const btn = form.querySelector('button') as HTMLButtonElement;
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const txt = inp.value.trim();
+        if (!txt) return;
+        inp.disabled = true;
+        btn.disabled = true;
+        btn.textContent = '…';
+        const res = await this.bridge.sendLiveTalk(cast.id, txt, this.lastZone || 'The Basin');
+        if (this.activeNpcId !== cast.id) return;
+        if (res.walkedOut) {
+          this.renderTalk(cast, res.say, true, `${cast.name} shut the conversation down and walked off.`);
+          return;
+        }
+        const deltaParts: string[] = [];
+        if (res.bond) deltaParts.push(`Bond ${res.bond > 0 ? '+' : ''}${res.bond}`);
+        if (res.trust) deltaParts.push(`Trust ${res.trust > 0 ? '+' : ''}${res.trust}`);
+        if (res.spark) deltaParts.push(`Spark ${res.spark > 0 ? '+' : ''}${res.spark}`);
+        if (res.action && res.action !== 'none') deltaParts.push(res.actionTitle || res.action.replace(/_/g, ' '));
+        this.renderTalk(cast, res.say, false, deltaParts.join(' · '));
+      });
+      this.elTalkOpts.appendChild(form);
     } else {
       const done = document.createElement('button');
       done.type = 'button';
