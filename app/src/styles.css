@@ -1468,3 +1468,46 @@ html, body {
   font-size: 11px;
   color: var(--muted);
 }
+
+/* Live 3D Wardrobe Mirror dock (unobstructed upper 56% 3D Hero stage, zero backdrop-filter) */
+#worldHud.is-style-mirror .w-top,
+#worldHud.is-style-mirror .w-perf {
+  display: none;
+}
+
+.phone-backdrop.is-style-dock {
+  background: transparent;
+  pointer-events: none;
+  padding-top: 0;
+}
+
+.phone-backdrop.is-style-dock .phone-card {
+  pointer-events: auto;
+  height: min(42dvh, 368px);
+  background: rgba(7, 20, 30, 0.92);
+  border-color: rgba(36, 216, 230, 0.55);
+  box-shadow: 0 -10px 34px rgba(0, 0, 0, 0.55);
+}
+
+.phone-backdrop.is-style-dock .phone-head {
+  padding: 8px 12px;
+}
+
+.phone-backdrop.is-style-dock .phone-body {
+  padding: 9px 12px;
+  gap: 8px;
+}
+
+.ph-pose-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.ph-pose-row .chip {
+  flex: 1;
+  padding: 6px 6px;
+  font-size: 11.5px;
+  text-align: center;
+}
+

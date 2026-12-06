@@ -41,6 +41,7 @@ def parse_args():
     p.add_argument("--keep-body-hair", action="store_true", default=False, help="Keep body long flowing hair behind ears/back")
     p.add_argument("--no-skin-match", action="store_true", default=False, help="Disable automatic neck skin-tone matching")
     p.add_argument("--neck-offset", type=float, default=0.0, help="Optional vertical meters offset for mid-neck cut height")
+    p.add_argument("--scale-mult", type=float, default=1.0, help="Optional multiplier on computed HD head scale")
     return p.parse_args(argv)
 
 
@@ -82,19 +83,26 @@ def analyze_head_landmarks(verts):
         upper = slices
     nose_s = min(upper, key=lambda s: s[2])
     nose_z, nose_y = nose_s[0], nose_s[2]
+    cn = max(0.05, zmax - nose_z)
 
-    below_nose = [s for s in slices if s[0] < nose_z - h * 0.08]
+    # Anatomically, the narrowest neck sits ~0.60x..1.20x crown-to-nose below the nose tip
+    # (prevents wide bare bust shoulders or long hanging hair from pulling chin_z down onto the chest!)
+    below_nose = [s for s in slices if nose_z - cn * 1.25 <= s[0] <= nose_z - cn * 0.48]
+    if not below_nose:
+        below_nose = [s for s in slices if s[0] < nose_z - h * 0.08]
     neck_s = min(below_nose, key=lambda s: s[1]) if below_nose else slices[0]
     neck_z = neck_s[0]
     neck_w = neck_s[1]
 
-    low_neck_cands = [s for s in slices if s[0] <= neck_z and s[0] >= neck_z - h * 0.12]
+    low_neck_cands = [s for s in slices if s[0] <= neck_z and s[0] >= neck_z - cn * 0.25]
     neck_front_y = max(s[2] for s in low_neck_cands) if low_neck_cands else neck_s[2]
-    chin_z = neck_z + h * 0.05
+    chin_z = neck_z + cn * 0.18
     for s in slices:
-        if s[0] > neck_z - h * 0.05 and s[2] < neck_front_y - neck_w * 0.22:
+        if s[0] > neck_z - cn * 0.10 and s[0] < nose_z - cn * 0.25 and s[2] < neck_front_y - neck_w * 0.22:
             chin_z = s[0]
             break
+    # Strict anatomical clamp: nose-to-chin cannot exceed 0.85x crown-to-nose or be less than 0.38x
+    chin_z = max(nose_z - cn * 0.85, min(nose_z - cn * 0.38, chin_z))
 
     neck_slice_verts = [
         v for v in verts
@@ -311,7 +319,7 @@ def main():
     h_head_h = max(0.18, hl["crown_z"] - hl["chin_z"])
 
     # Match HD head scale & position precisely to body head
-    sc = (b_head_h / h_head_h) * (0.985 if args.keep_body_hair else 1.00)
+    sc = (b_head_h / h_head_h) * (0.985 if args.keep_body_hair else 1.00) * args.scale_mult
     dx = b_neck_cx - hl["neck_cx"] * sc
     dz = (b_crown_z - 0.002) - hl["crown_z"] * sc
     dy = (b_nose_v.y + 0.003) - hl["nose_y"] * sc

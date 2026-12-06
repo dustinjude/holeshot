@@ -10,8 +10,16 @@ export type HeroOutfitId =
   | 'hero-race'
   | 'hero-club'
   | 'hero-m2'
+  | 'hero-yacht'
+  | 'hero-neon'
   | 'hero-f1'
-  | 'hero-f2';
+  | 'hero-f2'
+  | 'hero-f3'
+  | 'hero-f4'
+  | 'hero-f5'
+  | 'hero-f6'
+  | 'hero-f7'
+  | 'hero-f8';
 
 export interface HeroOutfitMeta {
   id: HeroOutfitId;
@@ -21,12 +29,20 @@ export interface HeroOutfitMeta {
 }
 
 export const HERO_OUTFITS: readonly HeroOutfitMeta[] = [
+  { id: 'hero-f7', label: 'Havana Curve', vibe: 'Voluptuous curls · Crimson cutout · Gold mesh', gender: 'female' },
+  { id: 'hero-f8', label: 'Sunset Bombshell', vibe: 'Curvy copper redhead · Emerald bikini · Lace', gender: 'female' },
+  { id: 'hero-f3', label: 'Velvet Lace Siren', vibe: 'Sheer black lace · Emerald bikini · Chain', gender: 'female' },
+  { id: 'hero-f6', label: 'Ocean Drive Crimson', vibe: 'Plunging crimson satin · Lace-up sides', gender: 'female' },
+  { id: 'hero-f4', label: 'Haulover Gold', vibe: 'White crochet ring monokini · Sheer sarong', gender: 'female' },
+  { id: 'hero-f5', label: 'Neon Vice Racer', vibe: 'Unzipped magenta-black vest · Micro shorts', gender: 'female' },
+  { id: 'hero-f1', label: 'Turquoise Racer', vibe: 'Racing bikini · Open vest · Chain', gender: 'female' },
+  { id: 'hero-f2', label: 'Coral Crochet', vibe: 'Cutout lace beach mini · Heels', gender: 'female' },
+  { id: 'hero-yacht', label: 'Star Island Linen', vibe: 'Sheer white lace shirt · Cuban medallion', gender: 'male' },
+  { id: 'hero-neon', label: 'Midnight Heat Rider', vibe: 'Holographic neon vest · Full ink sleeves', gender: 'male' },
   { id: 'hero-casual', label: 'South Beach Ombré', vibe: 'Open resort shirt · Teal trunks', gender: 'male' },
   { id: 'hero-race', label: 'Factory Cyan Vest', vibe: 'Unzipped race vest · Full sleeve', gender: 'male' },
   { id: 'hero-club', label: 'Velvet Midnight', vibe: 'Sheer black silk · Tailored shorts', gender: 'male' },
   { id: 'hero-m2', label: 'Gold Trim Pro', vibe: 'Black/red vest · Gold shorts', gender: 'male' },
-  { id: 'hero-f1', label: 'Turquoise Racer', vibe: 'Racing bikini · Open vest · Chain', gender: 'female' },
-  { id: 'hero-f2', label: 'Coral Crochet', vibe: 'Cutout lace beach mini · Heels', gender: 'female' },
 ] as const;
 
 export interface SlotMeta {
@@ -58,6 +74,7 @@ export interface CastDef {
   fullName: string;
   role: string;
   gender: 'male' | 'female';
+  height?: number;
   romance: boolean;
   accent: string;
   model3d: string;
@@ -986,6 +1003,585 @@ export const CAST_ROSTER: readonly CastDef[] = [
         trust: 5,
       },
     ],
+  },
+  {
+    id: 'yanet',
+    name: 'Yanet',
+    fullName: 'Yanet Morales',
+    role: 'Sister · Bay 7 Ops & Ledger Boss',
+    gender: 'female',
+    romance: false,
+    accent: '#ff7a8a',
+    model3d: 'yanet',
+    slots: {
+      m: { x: -0.6, z: -6.4, yaw: -0.15, zone: 'bay7', zoneLabel: 'Bay 7 Apron' },
+      a: { x: -5.8, z: -5.8, yaw: 0.7, zone: 'bay7', zoneLabel: 'Bay 7 Shop' },
+      e: { x: -7.4, z: 0.4, yaw: 1.4, zone: 'bar', zoneLabel: 'Café Sereno' },
+    },
+    offLocation: 'Westchester & Bay 7 Books',
+    greetings: {
+      m: 'Don’t look at the checkered grid-girl fit — I can out-audit Vos Capital and still beat you to the colada window before eight.',
+      a: 'I circled Clause 14 in red ink twice. If you sign something stupid because Elena showed up in black vinyl and lace, I’m telling Chela.',
+      e: 'Golden hour, cold mojito, and half the marina staring at our pit bay. Tell me we actually made rent today.',
+      n: 'Lock the toolbox before you go chasing trouble on Velvet Deck, hermanito.',
+    },
+    replies: [
+      {
+        text: '"Nobody reads a contract sharper than you, Yanet."',
+        tone: 'honest',
+        response: 'Yanet smirks, tapping her phone against your shoulder. "Damn right. Somebody in this family has to keep our hull out of repossession."',
+        bond: 5,
+        trust: 6,
+      },
+      {
+        text: '"Quit worrying — I’ll clear the whole entry tab on the water."',
+        tone: 'bold',
+        response: 'She raises an eyebrow, half-smiling. "Put the purse on my desk first, hotshot. Then you can brag."',
+        bond: 4,
+        trust: 4,
+      },
+      {
+        text: '"Bay 7 looks like a Swim Week pit grid when you show up."',
+        tone: 'playful',
+        response: 'Yanet spins her sunglasses on one finger. "South Beach rule number one: never look broke when negotiating with sharks."',
+        bond: 6,
+      },
+    ],
+    hangout: {
+      label: 'Audit sponsor traps over colada with Yanet',
+      sub: '1 slot · Trust +8 · +$150 fee rebate found',
+      energy: 6,
+      intro: 'Yanet spreads the Bay 7 invoices across a sunlit Sereno table and shreds every hidden marina surcharge with a red pen.',
+      response: '"Found a hundred-fifty bucks in duplicate dock fees," she grins, sliding the cash across. "You race, I’ll keep the wolves fed."',
+      bond: 6,
+      trust: 8,
+      cash: 150,
+    },
+  },
+  {
+    id: 'vos',
+    name: 'VOS',
+    fullName: 'Elena "VOS" Vance',
+    role: 'Star Island Venture Shark · Clause 14',
+    gender: 'female',
+    romance: true,
+    accent: '#e11d48',
+    model3d: 'vos',
+    slots: {
+      a: { x: -9.2, z: 3.4, yaw: 1.2, zone: 'bar', zoneLabel: 'Velvet VIP Deck' },
+      e: { x: 7.4, z: -0.6, yaw: -1.3, zone: 'stage', zoneLabel: 'East Yacht Overlook' },
+      n: { x: -11.4, z: 4.0, yaw: 0.85, zone: 'bar', zoneLabel: 'Velvet Deck VIP' },
+    },
+    offLocation: 'Star Island Glass Villa',
+    greetings: {
+      m: 'I don’t wake up before ten unless a hull is breaking sixty knots.',
+      a: 'You look even more dangerous off the ski. Still scared of Clause 14, or ready to see what my money buys?',
+      e: 'Sunset on Biscayne makes everyone honest. Step closer — I only negotiate in whispers after six.',
+      n: 'Black vinyl, French lace, and a fifteen-thousand-dollar wire waiting on one signature. Tempted yet?',
+    },
+    replies: [
+      {
+        text: '"Forget Clause 14 — what’s the clause that gets me past the Star Island gate?"',
+        tone: 'flirt',
+        response: 'Elena’s crimson lips curve into a slow, predatory smile. "Win two heats and stop knocking on the front gate. I’ll leave the private dock lit."',
+        bond: 4,
+        spark: 9,
+      },
+      {
+        text: '"You buy racers like racehorses. I don’t wear anyone’s bridle."',
+        tone: 'bold',
+        response: 'Her eyes flash with genuine heat. "Good. Obedient riders bore me to tears. Keep fighting me — it’s half the thrill."',
+        bond: 5,
+        trust: 4,
+        spark: 6,
+      },
+      {
+        text: '"Tell me straight — what do you really want out of this tour?"',
+        tone: 'honest',
+        response: '"A champion who makes Altamar sweat," she murmurs, brushing a stray hair back. "And someone bold enough to match my pulse."',
+        bond: 4,
+        trust: 6,
+        spark: 5,
+      },
+    ],
+    hangout: {
+      label: 'Private penthouse martini with Elena "VOS"',
+      sub: '1 slot · $60 · Spark +11 · High-stakes',
+      cost: 60,
+      energy: 6,
+      intro: 'Velvet booth in the back corner of the deck — top-shelf gin, ice clinking, and zero witnesses within earshot.',
+      response: 'She traces the rim of her glass, leaning close enough for you to catch jasmine and smoke. "Careful," she breathes. "Most people who play my game never want out."',
+      bond: 7,
+      trust: 5,
+      spark: 11,
+    },
+  },
+  {
+    id: 'soraya',
+    name: 'Soraya',
+    fullName: 'Soraya Del Mar',
+    role: 'Haulover Superyacht Hostess · VIP Queen',
+    gender: 'female',
+    romance: true,
+    accent: '#06d6d6',
+    model3d: 'soraya',
+    slots: {
+      m: { x: 8.4, z: 0.8, yaw: -1.6, zone: 'stage', zoneLabel: 'East Jetty Overlook' },
+      a: { x: 7.6, z: 1.6, yaw: -2.0, zone: 'stage', zoneLabel: 'East Jetty Overlook' },
+      e: { x: -2.8, z: 6.2, yaw: 0.6, zone: 'basin', zoneLabel: 'South Yacht Slip' },
+      n: { x: 7.4, z: 1.2, yaw: -1.7, zone: 'stage', zoneLabel: 'East Stage', preferDance: true },
+    },
+    offLocation: 'Haulover Sandbar Charter',
+    greetings: {
+      m: 'Salt air, liquid chrome, and the only racer in Miami who makes my heart race faster than twin-turbo yacht engines.',
+      a: 'Haulover Sandbar party starts at three, but I’d skip the whole charter if you’ve got room behind you on #40.',
+      e: 'Look at that sunset hitting the bay. Tell me you aren’t spending tonight alone in a grease pit.',
+      n: 'Don’t just stand there watching me dance — come closer before the DJ drops the next track.',
+    },
+    replies: [
+      {
+        text: '"Chrome gold string bikini and diamond body chains? You’re wrecking the whole fleet."',
+        tone: 'flirt',
+        response: 'Soraya laughs low, stepping right into your space with amber-green eyes gleaming. "Not the whole fleet, baby. Just you."',
+        bond: 5,
+        spark: 10,
+      },
+      {
+        text: '"Hop on #40 — I’ll beat the charter yacht back to Haulover."',
+        tone: 'bold',
+        response: 'She bites her glossy lip, thrilled. "Hold on tight? Please. I’m grabbing your waist and never letting go."',
+        bond: 5,
+        spark: 8,
+      },
+      {
+        text: '"Who’s really dropping big money on the sandbar this week?"',
+        tone: 'cool',
+        response: '"Half of Brickell and two scouts watching your lap times," she whispers against your ear. "Stick close to me and I’ll introduce you to the right tables."',
+        bond: 4,
+        trust: 6,
+        spark: 4,
+      },
+    ],
+    hangout: {
+      label: 'Midnight aft-deck swim & champagne with Soraya',
+      sub: '1 slot · $50 · Spark +12',
+      cost: 50,
+      energy: 6,
+      intro: 'Warm turquoise under-hull lights glow off the stern while Miami’s skyline shimmers across black glass water.',
+      response: 'Soraya pulls you by the wrist into the warm salt breeze, laughing softly against your collarbone. "Best night on Biscayne all season — and we’re barely started."',
+      bond: 8,
+      trust: 4,
+      spark: 12,
+    },
+  },
+  {
+    id: 'kendra',
+    name: 'Kendra',
+    fullName: 'Kendra "Viper" Cruz',
+    role: 'Midnight Outlaw Racer · Nico’s Fiery Ex',
+    gender: 'female',
+    romance: true,
+    accent: '#00f5d4',
+    model3d: 'kendra',
+    slots: {
+      m: { x: -5.2, z: 7.8, yaw: 0.9, zone: 'basin', zoneLabel: 'West Launch Pier' },
+      e: { x: 5.2, z: -3.2, yaw: -1.1, zone: 'basin', zoneLabel: 'East Pit Apron' },
+      n: { x: -1.6, z: 7.4, yaw: 0.5, zone: 'basin', zoneLabel: 'Midnight Launch Slip' },
+    },
+    offLocation: 'Port Channel Outlaw Runs',
+    greetings: {
+      m: 'Heard you’re gunning for Nico’s crown. Good — someone needs to bruise that pretty ego.',
+      a: 'Daylight’s for tourists. Come find me when the channel lights flicker on.',
+      e: 'Crimson lace, cyan harness, fresh race gas in the tank. Ready to do something reckless tonight?',
+      n: 'No buoys, no officials, just moonlight and throttle down the cut. You fast enough to keep up with me?',
+    },
+    replies: [
+      {
+        text: '"Nico’s loss is my favorite plot twist in Miami."',
+        tone: 'flirt',
+        response: 'Kendra grins like a razor, tracing a finger lightly down your sleeve. "Careful. Kissing Nico’s ex makes you public enemy number one — and I love an audience."',
+        bond: 5,
+        spark: 10,
+      },
+      {
+        text: '"Give me the midnight buoy line — I’ll race you nose to nose."',
+        tone: 'bold',
+        response: 'Her cyan-lined eyes blaze. "Loser buys tequila and does whatever the winner dares. Deal?"',
+        bond: 6,
+        trust: 4,
+        spark: 8,
+      },
+      {
+        text: '"Why’d you really walk out on Altamar Racing?"',
+        tone: 'honest',
+        response: '"Because Nico wanted a trophy on the bow, not a rider who beat his split times," Kendra says quietly, softening when you don’t flinch.',
+        bond: 5,
+        trust: 7,
+        spark: 5,
+      },
+    ],
+    hangout: {
+      label: 'Illegal moonlit channel blast with Kendra',
+      sub: '1 slot · Energy -10 · Spark +11 · +$200 side pot',
+      energy: 10,
+      intro: 'Kill switches clipped, running lights dark, two supercharged hulls tearing past the causeway pilings at midnight.',
+      response: 'Chest heaving and drenched in spray, Kendra laughs wildly and leans her forehead against yours on the dock. "God, I missed racing someone with actual nerve."',
+      bond: 7,
+      trust: 6,
+      spark: 11,
+      cash: 200,
+    },
+  },
+  {
+    id: 'dante',
+    name: 'Dante',
+    fullName: 'Dante Reyes',
+    role: 'Ocean Drive VIP Promoter · Boyd’s Fixer',
+    gender: 'male',
+    romance: true,
+    accent: '#c026d3',
+    model3d: 'dante',
+    slots: {
+      a: { x: -11.4, z: 1.8, yaw: 1.0, zone: 'bar', zoneLabel: 'Velvet Deck' },
+      e: { x: -7.8, z: -6.2, yaw: 0.6, zone: 'bar', zoneLabel: 'West Apron VIP' },
+      n: { x: -6.8, z: -1.6, yaw: 1.1, zone: 'bar', zoneLabel: 'Velvet Entrance' },
+    },
+    offLocation: 'Ocean Drive Penthouse Club',
+    greetings: {
+      m: 'If you see me before noon, somebody owes Boyd a lot of money.',
+      a: 'Sheer mesh unbuttoned, espresso cold, whole South Beach guestlist in my back pocket. Looking for an upgrade?',
+      e: 'Velvet rope opens at nine, but for you there isn’t a rope in Miami that stays closed.',
+      n: 'Tonight’s electric. Stay close to me and you’ll leave with a table, a purse, or my hotel key.',
+    },
+    replies: [
+      {
+        text: '"Unbuttoned sheer mesh and baroque gold at the docks — showing off for me?"',
+        tone: 'flirt',
+        response: 'Dante’s dark eyes drop slowly and lift with a wicked grin. "It’s ninety degrees in Miami, cariño. And you’re making it a hundred."',
+        bond: 5,
+        spark: 9,
+      },
+      {
+        text: '"Tell Boyd I pay my debts on the water, not in back rooms."',
+        tone: 'bold',
+        response: 'He lets out a low, appreciative laugh. "I like fire. Makes my job way more entertaining when the racer bites back."',
+        bond: 4,
+        trust: 5,
+        spark: 5,
+      },
+      {
+        text: '"Put my name on the Ocean Drive VIP list — I need sponsors watching."',
+        tone: 'cool',
+        response: '"Done. Front booth, bottle sparklers, cameras aimed right at you," Dante winks. "Just save me the last dance."',
+        bond: 5,
+        trust: 5,
+        spark: 6,
+      },
+    ],
+    hangout: {
+      label: 'VIP rooftop bottle service & after-hours with Dante',
+      sub: '1 slot · $45 · Spark +10 · Bond +7',
+      cost: 45,
+      energy: 6,
+      intro: 'Neon reflections over Ocean Drive, private balcony overlooking the beach, bass vibrating through the floorboards.',
+      response: 'Dante slides his hand smoothly along the railing beside yours, voice velvet-low. "Half this city chases clout. You actually live on the edge. Don’t go home yet."',
+      bond: 7,
+      trust: 5,
+      spark: 10,
+    },
+  },
+  {
+    id: 'zara',
+    name: 'Zara',
+    fullName: 'Zara Solis',
+    role: 'Swim Week Cover Star · Vale’s Rival',
+    gender: 'female',
+    romance: true,
+    accent: '#c084fc',
+    model3d: 'zara',
+    slots: {
+      m: { x: -8.2, z: -4.4, yaw: 1.0, zone: 'bar', zoneLabel: 'Café Sereno' },
+      a: { x: -3.4, z: 5.6, yaw: 0.8, zone: 'basin', zoneLabel: 'Sun Pier' },
+      e: { x: 0.8, z: 4.8, yaw: -0.4, zone: 'basin', zoneLabel: 'Basin Promenade' },
+      n: { x: 10.6, z: -0.2, yaw: -1.8, zone: 'stage', zoneLabel: 'East Stage VIP', preferDance: true },
+    },
+    offLocation: 'Faena Beach Swim Week',
+    greetings: {
+      m: 'Don’t tell Valentina I’m drinking colada on her pier — actually, please do. She hates when I look better in sunrise light.',
+      a: 'Holographic pink chrome, diamond chains, and zero shade on the pier. Come closer — photographers love a fast racer next to me.',
+      e: 'Every guy on Brickell offers me yachts. You’re the only one who smells like race fuel and ocean spray.',
+      n: 'The lights on East Stage hit just right. Dance with me so Vale sees who owns tonight.',
+    },
+    replies: [
+      {
+        text: '"Forget the Swim Week runway — you just stopped traffic on the Basin."',
+        tone: 'flirt',
+        response: 'Zara’s icy-blue eyes melt into pure allure, leaning in with a teasing smile. "Careful, babe. Talk like that and I’ll cancel my Milan flight."',
+        bond: 5,
+        spark: 10,
+      },
+      {
+        text: '"You and Vale always this competitive?"',
+        tone: 'playful',
+        response: 'She tosses her platinum waves back, laughing. "Oh, honey, we compete over covers, yachts, and apparently… you."',
+        bond: 5,
+        spark: 8,
+      },
+      {
+        text: '"Put your brand on my cowling — I’ll get you front-page spray shots."',
+        tone: 'bold',
+        response: '"Now you’re speaking my language," Zara purrs. "Win the next heat and I’ll shoot my cover spread right on your ski."',
+        bond: 5,
+        trust: 6,
+        spark: 6,
+      },
+    ],
+    hangout: {
+      label: 'Sunset Swim Week private yacht shoot with Zara',
+      sub: '1 slot · $40 · Spark +11 · +$180 promo bonus',
+      cost: 40,
+      energy: 6,
+      intro: 'Golden light across Biscayne, crystal chains glittering in the sea wind, cameras clicking until Zara waves the whole crew off the deck.',
+      response: 'Once it’s just the two of you on the sunpad, Zara smiles up at you through her lashes. "Way better without the cameras. Kiss me before sunset fades."',
+      bond: 7,
+      trust: 4,
+      spark: 11,
+      cash: 180,
+    },
+  },
+  {
+    id: 'paloma',
+    name: 'Paloma',
+    fullName: 'Paloma "La Jefa" Castillo',
+    role: 'Little Havana Rum-Runner & VIP Queen',
+    gender: 'female',
+    height: 1.76,
+    romance: true,
+    accent: '#f59e0b',
+    model3d: 'paloma',
+    slots: {
+      a: { x: -8.6, z: -6.2, yaw: 0.8, zone: 'bar', zoneLabel: 'Sereno VIP Lounge' },
+      e: { x: -3.6, z: -1.8, yaw: 0.5, zone: 'basin', zoneLabel: 'Basin Promenade' },
+      n: { x: -6.8, z: 4.8, yaw: 1.2, zone: 'bar', zoneLabel: 'Velvet Deck VIP' },
+    },
+    offLocation: 'Calle Ocho Private Lounge',
+    greetings: {
+      m: 'Queens don’t clock in before noon, mi amor.',
+      a: 'Leopard lace in broad daylight and nobody in this marina dares look away. Come talk to a real woman.',
+      e: 'Golden hour brings out every pretender on Brickell. Good thing you’re the real deal.',
+      n: 'My booth’s already pouring aged rum and half of Ocean Drive wants my attention. Lucky for you I’m bored with them.',
+    },
+    replies: [
+      {
+        text: '"You walk onto this pier like you own Biscayne Bay."',
+        tone: 'flirt',
+        response: 'Paloma’s smoky dark eyes lock onto yours, ruby lips curving slowly. "I own half of it, cariño. Come closer and maybe I’ll share the rest."',
+        bond: 5,
+        spark: 10,
+      },
+      {
+        text: '"Boyd thinks he runs the docks. What’s your move?"',
+        tone: 'bold',
+        response: 'She lets out a rich, velvet laugh. "Boyd counts crates. I know who drinks with who after midnight. Win Saturday and I’ll back your freight."',
+        bond: 5,
+        trust: 6,
+        spark: 6,
+      },
+      {
+        text: '"Pour me a glass of the good stuff — I’ve earned it."',
+        tone: 'cool',
+        response: '"Bold. I like that," Paloma purrs, brushing gold-cuffed hair off her shoulder. "Let’s see if you can handle my pace."',
+        bond: 5,
+        spark: 7,
+      },
+    ],
+    hangout: {
+      label: 'Midnight Calle Ocho rum & salsa with Paloma',
+      sub: '1 slot · $55 · Spark +12 · Trust +5',
+      cost: 55,
+      energy: 7,
+      intro: 'Warm Cuban brass spilling out of a back-room terrace, velvet cushions, and Paloma pulling you straight onto the floor.',
+      response: 'Her hands linger at the back of your neck as the song slows, breathless and smiling. "Finally someone in Miami who doesn’t flinch when the heat climbs."',
+      bond: 8,
+      trust: 5,
+      spark: 12,
+    },
+  },
+  {
+    id: 'amara',
+    name: 'Amara',
+    fullName: 'Amara Okafor',
+    role: 'Biscayne Jet-Ski Stunt Queen & DJ',
+    gender: 'female',
+    height: 1.75,
+    romance: true,
+    accent: '#facc15',
+    model3d: 'amara',
+    slots: {
+      a: { x: 0.6, z: 8.6, yaw: -3.0, zone: 'basin', zoneLabel: 'Basin Launch Pier' },
+      e: { x: 10.6, z: 1.2, yaw: -1.5, zone: 'stage', zoneLabel: 'East Sound Stage', preferDance: true },
+      n: { x: 8.4, z: -3.2, yaw: -1.5, zone: 'stage', zoneLabel: 'East Stage Booth', preferDance: true },
+    },
+    offLocation: 'Wynwood Bass & Wave Park',
+    greetings: {
+      m: 'Wait till noon — I’m still spinning the sunrise after-party in Wynwood.',
+      a: 'Flat water’s boring. Wait till the yacht wakes roll in — I’m throwing a full backflip off the pier swell.',
+      e: 'Bassline’s live, neon’s popping, and the crowd’s already electric. Come dance by the speakers.',
+      n: 'Checkered bikini, full volume, zero chill. You riding my wave tonight or watching from shore?',
+    },
+    replies: [
+      {
+        text: '"Neon eyeliner, gold braids, and backflips — nobody touches your energy."',
+        tone: 'flirt',
+        response: 'Amara flashes a dazzling, fearless grin and bumps her shoulder into yours. "Keep hyping me like that and you’re coming backstage after my set."',
+        bond: 5,
+        spark: 10,
+      },
+      {
+        text: '"Show me that wake-launch trick on #40 — I’ll match it."',
+        tone: 'bold',
+        response: 'Her laugh rings across the dock. "Oh, you’ve got guts! If you land it dry, first three rounds at Velvet are mine."',
+        bond: 6,
+        trust: 5,
+        spark: 7,
+      },
+      {
+        text: '"Spin my walkout track before the Basin heat."',
+        tone: 'playful',
+        response: '"Deal! I’ll drop a bassline so loud Nico’s mirrors rattle on the starting line."',
+        bond: 6,
+        trust: 5,
+      },
+    ],
+    hangout: {
+      label: 'Freestyle wake jumps & sunset DJ booth with Amara',
+      sub: '1 slot · Energy -9 · Spark +11 · +$160 crowd tip pot',
+      energy: 9,
+      intro: 'Big air off a passing yacht wake, salt spray glittering in the sunset, then straight up to the East Stage decks.',
+      response: 'Amara slips her headphones over one ear and pulls you close behind the mixer, grinning wildly. "Best partner on water AND on the decks."',
+      bond: 7,
+      trust: 6,
+      spark: 11,
+      cash: 160,
+    },
+  },
+  {
+    id: 'chloe',
+    name: 'Chloe',
+    fullName: 'Chloe "Peaches" Delacroix',
+    role: 'Haulover Bikini Legend · Sandbar Siren',
+    gender: 'female',
+    height: 1.61,
+    romance: true,
+    accent: '#f472b6',
+    model3d: 'chloe',
+    slots: {
+      m: { x: 4.4, z: 8.2, yaw: -2.4, zone: 'basin', zoneLabel: 'South Sun Pier' },
+      a: { x: -5.2, z: 2.8, yaw: 1.0, zone: 'basin', zoneLabel: 'West Sun Pier' },
+      e: { x: 2.8, z: 8.4, yaw: -2.6, zone: 'basin', zoneLabel: 'South Yacht Slip' },
+      n: { x: 1.6, z: 1.8, yaw: -0.6, zone: 'basin', zoneLabel: 'Neon Pier' },
+    },
+    offLocation: 'Haulover Sandbar Floating Bar',
+    greetings: {
+      m: 'Morning sunshine! Tell me you’re taking #40 out so I can hitch a ride to the sandbar before the yachts crowd it.',
+      a: 'Pink lace, pearl chains, and ninety-two degrees — if I melt on this pier, you’re carrying me into the water.',
+      e: 'Look at the sky matching my hair! Come hang out with me — I’m way more fun than engine specs.',
+      n: 'Midnight swim? Don’t say no — my dimples always win eventually.',
+    },
+    replies: [
+      {
+        text: '"Those dimples and pink waves are a hazard to navigation."',
+        tone: 'flirt',
+        response: 'Chloe giggles, stepping right up on tiptoe in her lucite heels. "Good! Crash straight into me then, fast stuff."',
+        bond: 5,
+        spark: 10,
+      },
+      {
+        text: '"Hop on #40 — I’ll drop you right in the middle of Haulover Sandbar."',
+        tone: 'playful',
+        response: 'She claps excitedly, leaning in close. "Yes!! Drive fast so I have an excuse to hold on really tight."',
+        bond: 6,
+        spark: 9,
+      },
+      {
+        text: '"You really won Haulover’s crown three summers straight?"',
+        tone: 'honest',
+        response: '"Undefeated, baby," Chloe winks, twirling a pink curl. "Real curves and zero fake attitude win Miami every single time."',
+        bond: 5,
+        trust: 6,
+        spark: 6,
+      },
+    ],
+    hangout: {
+      label: 'Sandbar rum punches & floating cabana with Chloe',
+      sub: '1 slot · $35 · Spark +12 · Energy +8',
+      cost: 35,
+      energy: 0,
+      intro: 'Waist-deep crystal turquoise water, pastel sunset reflecting off the bay, and Chloe laughing as she splashes you from a floating lounger.',
+      response: 'Wrapped in a warm towel on the bow, Chloe rests her chin on your chest with a wicked dimpled smile. "Best day off the clock all year. Same time tomorrow?"',
+      bond: 8,
+      trust: 5,
+      spark: 12,
+    },
+  },
+  {
+    id: 'hector',
+    name: 'Hector',
+    fullName: 'Hector "El Toro" Vargas',
+    role: 'Outlaw Turbo Engine Builder · Bay Heavyweight',
+    gender: 'male',
+    height: 1.90,
+    romance: true,
+    accent: '#10b981',
+    model3d: 'hector',
+    slots: {
+      m: { x: -2.4, z: -12.4, yaw: 0.3, zone: 'bay7', zoneLabel: 'Rear Paddock Rig' },
+      a: { x: 2.2, z: -13.2, yaw: -0.4, zone: 'bay7', zoneLabel: 'Rear Paddock Rig' },
+      e: { x: -4.4, z: -12.6, yaw: 0.4, zone: 'bay7', zoneLabel: 'Bay 7 Engine Bench' },
+      n: { x: 4.6, z: -2.4, yaw: -1.0, zone: 'basin', zoneLabel: 'East Pit Apron' },
+    },
+    offLocation: 'Hialeah Supercharger Foundry',
+    greetings: {
+      m: 'Hear that supercharger whine? That’s forty more horsepower than Altamar’s shiny factory boys know how to tune.',
+      a: 'Too hot for sleeves. Grab a wrench or a cold beer and tell me how #40 pulled off the beach.',
+      e: 'Sun’s going down, engine blocks are cooling, and I smell cafecito. Come talk torque with El Toro.',
+      n: 'Everybody’s flexing at Velvet Deck, and here you are smelling like race fuel. My kind of trouble.',
+    },
+    replies: [
+      {
+        text: '"Big arms, bigger boost pressure — teach me your secret."',
+        tone: 'flirt',
+        response: 'Hector rumbles a deep, warm laugh, broad tattooed chest shaking. "Careful, kid. Stick around my shop after dark and I’ll teach you a few things."',
+        bond: 5,
+        spark: 9,
+      },
+      {
+        text: '"Can you squeeze five extra knots out of #40 before the next heat?"',
+        tone: 'bold',
+        response: 'He taps his scarred brow and grins wide. "Five? Give me an hour with your ECU and you’ll leave Nico choking on salt."',
+        bond: 6,
+        trust: 7,
+      },
+      {
+        text: '"Respect, Hector — half the outlaw fleet runs your impellers."',
+        tone: 'honest',
+        response: '"Twenty years of busted knuckles and loud water," Hector nods warmly, clamping a massive hand on your shoulder. "You’ve got heart."',
+        bond: 6,
+        trust: 6,
+        spark: 4,
+      },
+    ],
+    hangout: {
+      label: 'Midnight supercharger port & backyard grill with Hector',
+      sub: '1 slot · Trust +8 · Spark +9 · +$150 spare parts bonus',
+      energy: 6,
+      intro: 'Sparks off a grinding wheel, Cuban pork sizzling on charcoal behind the paddock, and Hector laughing over cold lagers.',
+      response: 'He wipes oil off his knuckles and flashes that dangerous warm grin. "Nobody messes with my favorite racer on this waterfront. You’re family — or more, whenever you say the word."',
+      bond: 7,
+      trust: 8,
+      spark: 9,
+      cash: 150,
+    },
   },
 ] as const;
 
@@ -2023,8 +2619,25 @@ export class StoryBridge {
         out.unshift({ cast: c, spot: fallbackSpot, isObjective: true });
       }
     }
-    // Cap active simultaneous waterfront characters to 7 on phone (25k objective + 12k ambient LODs)
-    return out.slice(0, 7);
+    // Prioritize objective NPC + curated slot headliners (ensuring all new Swim Week & Curvy cast appear live in 3D!)
+    const FEATURED_BY_SLOT: Record<SlotId, string[]> = {
+      m: ['nico', 'rory', 'vale', 'yanet', 'kendra', 'hector', 'chloe', 'camille', 'dalia', 'soraya', 'marisa'],
+      a: ['nico', 'chloe', 'soraya', 'paloma', 'zara', 'dante', 'amara', 'yanet', 'camille', 'jali', 'lux'],
+      e: ['nico', 'paloma', 'chloe', 'zara', 'vos', 'kendra', 'soraya', 'dante', 'amara', 'vale', 'camille'],
+      n: ['nico', 'amara', 'hector', 'vos', 'kendra', 'paloma', 'dante', 'zara', 'soraya', 'chloe', 'lux'],
+    };
+    const rank = FEATURED_BY_SLOT[slot] || [];
+    out.sort((a, b) => {
+      if (a.isObjective !== b.isObjective) return a.isObjective ? -1 : 1;
+      const ra = rank.indexOf(a.cast.id);
+      const rb = rank.indexOf(b.cast.id);
+      const pa = ra >= 0 ? ra : 999;
+      const pb = rb >= 0 ? rb : 999;
+      return pa - pb;
+    });
+
+    // Cap active simultaneous waterfront characters to 11 on phone (25k objective/focus + 12k ambient LODs)
+    return out.slice(0, 11);
   }
 
   /** Returns an active story beat if talking to this NPC triggers one right now. */

@@ -26,6 +26,8 @@ export interface WorldHudCallbacks {
   onWalkTo: (x: number, z: number, npcId?: string) => void;
   onTeleportTo: (x: number, z: number) => void;
   onSelectHeroOutfit: (outfit: HeroOutfitId) => void;
+  onStylePreviewChange: (active: boolean, pose?: 'stand' | 'strut' | 'dance') => void;
+  onStyleSpinToggle: () => boolean;
   onTalkStart: (npcId: string) => void;
   onTalkEnd: () => void;
   onSlotChanged: (slot: SlotId) => void;
@@ -83,6 +85,9 @@ export class WorldHud {
   private elPhoneClose = document.getElementById('phoneClose')!;
 
   private activeTab: PhoneTab = 'today';
+  private styleFilter: 'all' | 'female' | 'male' = 'all';
+  private stylePose: 'stand' | 'strut' | 'dance' = 'stand';
+  private styleSpinning = false;
   private activeNpcId: string | null = null;
   private activeBeat: StoryBeat | null = null;
   private currentCtx: NearbyContext | null = null;
@@ -108,6 +113,7 @@ export class WorldHud {
       const btn = (e.target as HTMLElement).closest('button[data-tab]') as HTMLButtonElement | null;
       if (!btn) return;
       this.activeTab = (btn.dataset.tab as PhoneTab) || 'today';
+      this.syncStylePreviewState();
       this.renderPhone();
     });
 
@@ -122,6 +128,18 @@ export class WorldHud {
     return !this.elTalkSheet.hidden || !this.elStorySheet.hidden || !this.elPhoneSheet.hidden;
   }
 
+  public isStylePreviewOpen(): boolean {
+    return !this.elPhoneSheet.hidden && this.activeTab === 'style';
+  }
+
+  private syncStylePreviewState(): void {
+    const active = this.isStylePreviewOpen();
+    this.elPhoneSheet.classList.toggle('is-style-dock', active);
+    this.elWorldHud.classList.toggle('is-style-mirror', active);
+    if (!active) this.styleSpinning = false;
+    this.cb.onStylePreviewChange(active, this.stylePose);
+  }
+
   public setVisible(visible: boolean): void {
     this.elWorldHud.hidden = !visible;
     if (!visible) {
@@ -129,6 +147,7 @@ export class WorldHud {
       this.elStorySheet.hidden = true;
       this.elPhoneSheet.hidden = true;
       this.elJoy.hidden = true;
+      this.syncStylePreviewState();
     }
   }
 
@@ -387,12 +406,14 @@ export class WorldHud {
     this.closeStory();
     this.activeTab = tab;
     this.syncTopBar();
-    this.renderPhone();
     this.elPhoneSheet.hidden = false;
+    this.syncStylePreviewState();
+    this.renderPhone();
   }
 
   public closePhone(): void {
     this.elPhoneSheet.hidden = true;
+    this.syncStylePreviewState();
   }
 
   private renderPhone(): void {
@@ -563,10 +584,47 @@ export class WorldHud {
     if (this.activeTab === 'style') {
       const sec = document.createElement('div');
       sec.className = 'ph-sec';
-      sec.innerHTML = `<div class="ph-k">SOUTH BEACH 3D HERO WARDROBE (INSTANT SWAP)</div>`;
+      const womenCount = HERO_OUTFITS.filter(o => o.gender === 'female').length;
+      const menCount = HERO_OUTFITS.filter(o => o.gender === 'male').length;
+      const filtered =
+        this.styleFilter === 'all'
+          ? HERO_OUTFITS
+          : HERO_OUTFITS.filter(o => o.gender === this.styleFilter);
+      sec.innerHTML = `
+        <div class="ph-k">LIVE 3D MIRROR · ${HERO_OUTFITS.length} LOOKS (DRAG ABOVE TO ROTATE)</div>
+        <div class="ph-pose-row" id="phStylePose">
+          <button type="button" class="chip ${this.stylePose === 'stand' ? 'on' : ''}" data-pose="stand">Stand</button>
+          <button type="button" class="chip ${this.stylePose === 'strut' ? 'on' : ''}" data-pose="strut">Strut</button>
+          <button type="button" class="chip ${this.stylePose === 'dance' ? 'on' : ''}" data-pose="dance">Dance</button>
+          <button type="button" class="chip ${this.styleSpinning ? 'on' : ''}" data-spin="1">360° Spin ↺</button>
+        </div>
+        <div class="chip-row" id="phStyleFilter" style="margin-bottom:6px">
+          <button type="button" class="chip ${this.styleFilter === 'all' ? 'on' : ''}" data-sf="all">ALL (${HERO_OUTFITS.length})</button>
+          <button type="button" class="chip ${this.styleFilter === 'female' ? 'on' : ''}" data-sf="female">WOMEN (${womenCount})</button>
+          <button type="button" class="chip ${this.styleFilter === 'male' ? 'on' : ''}" data-sf="male">MEN (${menCount})</button>
+        </div>
+      `;
+      sec.querySelector('#phStylePose')?.addEventListener('click', e => {
+        const b = (e.target as HTMLElement).closest('button') as HTMLButtonElement | null;
+        if (!b) return;
+        if (b.dataset.pose) {
+          this.stylePose = b.dataset.pose as 'stand' | 'strut' | 'dance';
+          this.cb.onStylePreviewChange(true, this.stylePose);
+          this.renderPhone();
+        } else if (b.dataset.spin) {
+          this.styleSpinning = this.cb.onStyleSpinToggle();
+          this.renderPhone();
+        }
+      });
+      sec.querySelector('#phStyleFilter')?.addEventListener('click', e => {
+        const b = (e.target as HTMLElement).closest('button[data-sf]') as HTMLButtonElement | null;
+        if (!b) return;
+        this.styleFilter = (b.dataset.sf as 'all' | 'female' | 'male') || 'all';
+        this.renderPhone();
+      });
       const grid = document.createElement('div');
       grid.className = 'ph-style-grid';
-      for (const o of HERO_OUTFITS) {
+      for (const o of filtered) {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = `ph-outfit ${st.heroOutfit === o.id ? 'on' : ''}`;

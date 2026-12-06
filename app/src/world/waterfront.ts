@@ -448,11 +448,19 @@ export class WaterfrontWorld {
   private heroMixer: THREE.AnimationMixer | null = null;
   private heroWalkAct: THREE.AnimationAction | null = null;
   private heroRunAct: THREE.AnimationAction | null = null;
+  private heroDanceAct: THREE.AnimationAction | null = null;
   private heroOutfitLoaded: HeroOutfitId | null = null;
   public heroX = 0.0;
   public heroZ = 1.6;
   public heroYaw = 0.0; // 0 = facing +Z (toward south pier / Nico / bay)
   private heroSpeed = 0;
+
+  // Live 3D Wardrobe Mirror & Pose Studio state
+  private stylePreviewActive = false;
+  private stylePose: 'stand' | 'strut' | 'dance' = 'stand';
+  private styleSpinYaw = 0;
+  private styleAutoSpin = false;
+  private styleCamYaw = 0;
 
   // Active Waterfront NPCs
   private npcContainer = new THREE.Group();
@@ -964,8 +972,14 @@ export class WaterfrontWorld {
     throw lastErr || new Error('Failed to load model');
   }
 
-  private loadPersonAsset(modelId: string, gender: 'male' | 'female', lod: PersonLod = '25k'): Promise<LoadedPersonAsset> {
-    const key = `${modelId}:${gender}:${lod}`;
+  private loadPersonAsset(
+    modelId: string,
+    gender: 'male' | 'female',
+    lod: PersonLod = '25k',
+    heightOverride?: number
+  ): Promise<LoadedPersonAsset> {
+    const targetH = heightOverride ?? (gender === 'male' ? 1.84 : 1.74);
+    const key = `${modelId}:${gender}:${lod}:${targetH.toFixed(2)}`;
     const cached = this.personCache.get(key);
     if (cached) return cached;
     const urls =
@@ -1014,7 +1028,6 @@ export class WaterfrontWorld {
           if (bv.y > bMaxY) bMaxY = bv.y;
         }
       });
-      const targetH = gender === 'male' ? 1.84 : 1.74;
       let sc = 1;
       let yOff = 0;
       if (Number.isFinite(bMinY) && bMaxY - bMinY > 0.4) {
@@ -1073,7 +1086,7 @@ export class WaterfrontWorld {
   public syncHeroOutfit(outfit: HeroOutfitId): void {
     if (this.heroOutfitLoaded === outfit) return;
     this.heroOutfitLoaded = outfit;
-    const gender: 'male' | 'female' = outfit === 'hero-f1' || outfit === 'hero-f2' ? 'female' : 'male';
+    const gender: 'male' | 'female' = outfit.startsWith('hero-f') ? 'female' : 'male';
     const want = outfit;
     this.loadPersonAsset(outfit, gender, '25k')
       .then(asset => {
@@ -1092,6 +1105,7 @@ export class WaterfrontWorld {
 
         const walkClip = asset.clips.find(c => /walk/i.test(c.name)) || asset.clips[0];
         const runClip = asset.clips.find(c => /run/i.test(c.name)) || walkClip;
+        const danceClip = asset.clips.find(c => /dance/i.test(c.name)) || null;
         // Extract natural planted standing pose with relaxed arms before attaching persistent mixer
         this.heroRigData = extractIdleRigData(clone, walkClip);
 
@@ -1099,6 +1113,7 @@ export class WaterfrontWorld {
         this.heroMixer = mixer;
         this.heroWalkAct = walkClip ? mixer.clipAction(walkClip) : null;
         this.heroRunAct = runClip ? mixer.clipAction(runClip) : null;
+        this.heroDanceAct = danceClip ? mixer.clipAction(danceClip) : null;
         if (this.heroWalkAct) {
           this.heroWalkAct.play();
           this.heroWalkAct.setEffectiveWeight(1.0);
@@ -1106,6 +1121,10 @@ export class WaterfrontWorld {
         if (this.heroRunAct && this.heroRunAct !== this.heroWalkAct) {
           this.heroRunAct.play();
           this.heroRunAct.setEffectiveWeight(0.0);
+        }
+        if (this.heroDanceAct) {
+          this.heroDanceAct.play();
+          this.heroDanceAct.setEffectiveWeight(0.0);
         }
       })
       .catch(() => {});
@@ -1222,7 +1241,7 @@ export class WaterfrontWorld {
       this.npcs.push(rec);
 
       const snapKey = key;
-      this.loadPersonAsset(cast.model3d, cast.gender, initialLod)
+      this.loadPersonAsset(cast.model3d, cast.gender, initialLod, cast.height)
         .then(asset => {
           if (this.loadedSlotKey !== snapKey) return;
           // If already promoted to 25k by talk camera while 12k was in-flight, keep the higher LOD
@@ -1237,20 +1256,71 @@ export class WaterfrontWorld {
     this.talkTargetId = npcId;
     if (npcId) {
       this.walkGoal = null;
-      // Smoothly promote ambient 12k NPC to 25k Ultra-HD head for 3D portrait close-up!
       const idx = this.npcs.findIndex(n => n.cast.id === npcId);
       const rec = idx >= 0 ? this.npcs[idx] : null;
-      if (rec && rec.lod === '12k') {
-        rec.lod = '25k';
-        const snapKey = this.loadedSlotKey;
-        this.loadPersonAsset(rec.cast.model3d, rec.cast.gender, '25k')
-          .then(asset => {
-            if (this.loadedSlotKey !== snapKey) return;
-            this.attachNpcRig(rec, asset, idx);
-          })
-          .catch(() => {});
+      if (rec) {
+        // Turn speaker cleanly toward player (or default outward facing if player is far away)
+        const dHero = Math.hypot(rec.spot.x - this.heroX, rec.spot.z - this.heroZ);
+        if (dHero > 0.4 && dHero < 6.5) {
+          rec.yaw = Math.atan2(this.heroX - rec.spot.x, this.heroZ - rec.spot.z);
+        } else {
+          rec.yaw = rec.baseYaw;
+        }
+        rec.group.rotation.y = rec.yaw;
+        // If camera is far away (>3.5m), cut cleanly to portrait framing instead of flying through props/deck
+        const dCam = Math.hypot(rec.spot.x - this.camPos.x, rec.spot.z - this.camPos.z);
+        if (dCam > 3.5) {
+          const h = rec.cast.height ?? (rec.cast.gender === 'male' ? 1.84 : 1.74);
+          const fwdX = Math.sin(rec.yaw);
+          const fwdZ = Math.cos(rec.yaw);
+          const rightX = -fwdZ;
+          const rightZ = fwdX;
+          this.camPos.set(rec.spot.x + fwdX * 1.56 + rightX * 0.18, h * 0.87, rec.spot.z + fwdZ * 1.56 + rightZ * 0.18);
+          this.camLook.set(rec.spot.x, h * 0.75, rec.spot.z);
+          this.camera.position.copy(this.camPos);
+          this.camera.lookAt(this.camLook);
+        }
+        // Smoothly promote ambient 12k NPC to 25k Ultra-HD head for 3D portrait close-up!
+        if (rec.lod === '12k') {
+          rec.lod = '25k';
+          const snapKey = this.loadedSlotKey;
+          this.loadPersonAsset(rec.cast.model3d, rec.cast.gender, '25k', rec.cast.height)
+            .then(asset => {
+              if (this.loadedSlotKey !== snapKey) return;
+              this.attachNpcRig(rec, asset, idx);
+            })
+            .catch(() => {});
+        }
       }
     }
+  }
+
+  public setStylePreview(active: boolean, pose?: 'stand' | 'strut' | 'dance'): void {
+    const wasActive = this.stylePreviewActive;
+    this.stylePreviewActive = active;
+    if (pose) this.stylePose = pose;
+    if (active && !wasActive) {
+      this.walkGoal = null;
+      this.walkTargetRing.visible = false;
+      this.styleCamYaw = this.heroYaw;
+      this.styleSpinYaw = 0;
+      this.styleAutoSpin = false;
+    } else if (!active) {
+      this.styleAutoSpin = false;
+      this.styleSpinYaw = 0;
+    }
+  }
+
+  public nudgeStyleSpin(deltaRad: number): void {
+    if (!this.stylePreviewActive) return;
+    this.styleAutoSpin = false;
+    this.styleSpinYaw += deltaRad;
+  }
+
+  public toggleStyleSpin(): boolean {
+    if (!this.stylePreviewActive) return false;
+    this.styleAutoSpin = !this.styleAutoSpin;
+    return this.styleAutoSpin;
   }
 
   public lodSummary(): { hero: PersonLod; npcs: Array<{ id: string; lod: PersonLod }> } {
@@ -1423,7 +1493,7 @@ export class WaterfrontWorld {
     let vz = 0;
     const mag = Math.hypot(moveX, moveY);
 
-    if (!this.talkTargetId) {
+    if (!this.talkTargetId && !this.stylePreviewActive) {
       if (mag > 0.08) {
         this.walkGoal = null;
         this.walkTargetRing.visible = false;
@@ -1478,32 +1548,61 @@ export class WaterfrontWorld {
       this.heroYaw += dYaw * Math.min(1, dt * 10);
     }
 
-    this.heroGroup.position.set(this.heroX, 0, this.heroZ);
-    this.heroGroup.rotation.y = this.heroYaw;
-
-    // Smooth Hero Idle ⇄ Walk ⇄ Run blending (weights always sum to 1.0 so Mixamo A-pose never bleeds through)
-    const moveBlend = clamp(this.heroSpeed / 1.9, 0, 1);
-    if (this.heroMixer && moveBlend > 0.015) {
-      const runW = clamp((this.heroSpeed - 2.6) / 1.5, 0, 1);
-      if (this.heroWalkAct) {
-        this.heroWalkAct.setEffectiveWeight(this.heroRunAct && this.heroRunAct !== this.heroWalkAct ? 1 - runW : 1);
-        this.heroWalkAct.setEffectiveTimeScale(0.75 + moveBlend * 0.42);
-      }
-      if (this.heroRunAct && this.heroRunAct !== this.heroWalkAct) {
-        this.heroRunAct.setEffectiveWeight(runW);
-        this.heroRunAct.setEffectiveTimeScale(0.86 + runW * 0.25);
-      }
-      this.heroMixer.update(dt);
-      if (this.heroRigData && moveBlend < 0.999) {
-        applyIdlePoseWithLife(this.heroRigData, this.clock, 0, 1 - moveBlend);
-      }
-    } else if (this.heroRigData) {
-      applyIdlePoseWithLife(this.heroRigData, this.clock, 0, 1.0);
+    if (this.stylePreviewActive && this.styleAutoSpin) {
+      this.styleSpinYaw += dt * 0.92;
     }
-    if (this.heroRig) {
-      this.heroRig.position.y =
-        (moveBlend < 0.1 ? Math.sin(this.clock * 1.85) * 0.006 : 0) +
-        (this.heroRig.userData.baseY ?? 0);
+
+    this.heroGroup.position.set(this.heroX, 0, this.heroZ);
+    this.heroGroup.rotation.y = this.stylePreviewActive ? this.heroYaw + this.styleSpinYaw : this.heroYaw;
+
+    // Smooth Hero Idle ⇄ Walk ⇄ Run (or Live 3D Wardrobe Mirror Stand / Strut / Dance)
+    const moveBlend = clamp(this.heroSpeed / 1.9, 0, 1);
+    if (this.stylePreviewActive) {
+      if (this.stylePose === 'dance' && this.heroMixer && this.heroDanceAct) {
+        if (this.heroWalkAct) this.heroWalkAct.setEffectiveWeight(0);
+        if (this.heroRunAct && this.heroRunAct !== this.heroWalkAct) this.heroRunAct.setEffectiveWeight(0);
+        this.heroDanceAct.setEffectiveWeight(1.0);
+        this.heroDanceAct.setEffectiveTimeScale(0.84);
+        this.heroMixer.update(dt);
+      } else if (this.stylePose === 'strut' && this.heroMixer && this.heroWalkAct) {
+        if (this.heroDanceAct) this.heroDanceAct.setEffectiveWeight(0);
+        if (this.heroRunAct && this.heroRunAct !== this.heroWalkAct) this.heroRunAct.setEffectiveWeight(0);
+        this.heroWalkAct.setEffectiveWeight(1.0);
+        this.heroWalkAct.setEffectiveTimeScale(0.95);
+        this.heroMixer.update(dt);
+      } else if (this.heroRigData) {
+        if (this.heroDanceAct) this.heroDanceAct.setEffectiveWeight(0);
+        applyIdlePoseWithLife(this.heroRigData, this.clock, 0, 1.0);
+      }
+      if (this.heroRig) {
+        this.heroRig.position.y =
+          (this.stylePose === 'stand' ? Math.sin(this.clock * 1.85) * 0.006 : 0) +
+          (this.heroRig.userData.baseY ?? 0);
+      }
+    } else {
+      if (this.heroDanceAct) this.heroDanceAct.setEffectiveWeight(0);
+      if (this.heroMixer && moveBlend > 0.015) {
+        const runW = clamp((this.heroSpeed - 2.6) / 1.5, 0, 1);
+        if (this.heroWalkAct) {
+          this.heroWalkAct.setEffectiveWeight(this.heroRunAct && this.heroRunAct !== this.heroWalkAct ? 1 - runW : 1);
+          this.heroWalkAct.setEffectiveTimeScale(0.75 + moveBlend * 0.42);
+        }
+        if (this.heroRunAct && this.heroRunAct !== this.heroWalkAct) {
+          this.heroRunAct.setEffectiveWeight(runW);
+          this.heroRunAct.setEffectiveTimeScale(0.86 + runW * 0.25);
+        }
+        this.heroMixer.update(dt);
+        if (this.heroRigData && moveBlend < 0.999) {
+          applyIdlePoseWithLife(this.heroRigData, this.clock, 0, 1 - moveBlend);
+        }
+      } else if (this.heroRigData) {
+        applyIdlePoseWithLife(this.heroRigData, this.clock, 0, 1.0);
+      }
+      if (this.heroRig) {
+        this.heroRig.position.y =
+          (moveBlend < 0.1 ? Math.sin(this.clock * 1.85) * 0.006 : 0) +
+          (this.heroRig.userData.baseY ?? 0);
+      }
     }
 
     // Animate NPCs + turn cleanly toward player when nearby or talking
@@ -1525,9 +1624,13 @@ export class WaterfrontWorld {
       }
       const d = Math.hypot(n.spot.x - this.heroX, n.spot.z - this.heroZ);
       const wantYaw =
-        d < 4.5 || isTalking
-          ? Math.atan2(this.heroX - n.spot.x, this.heroZ - n.spot.z)
-          : n.baseYaw;
+        isTalking
+          ? d > 0.4 && d < 6.5
+            ? Math.atan2(this.heroX - n.spot.x, this.heroZ - n.spot.z)
+            : n.baseYaw
+          : d < 4.5
+            ? Math.atan2(this.heroX - n.spot.x, this.heroZ - n.spot.z)
+            : n.baseYaw;
       let dy = wantYaw - n.yaw;
       while (dy > Math.PI) dy -= Math.PI * 2;
       while (dy < -Math.PI) dy += Math.PI * 2;
@@ -1536,22 +1639,43 @@ export class WaterfrontWorld {
       if (isTalking) talkNpc = n;
     }
 
-    // Smooth camera (cinematic Ultra-HD portrait close-up during 3D dialogue vs third-person follow)
+    // Hide any bystander NPC within 4.5m of the speaker during 3D portrait talk so nobody photobombs the close-up!
+    for (const n of this.npcs) {
+      n.group.visible =
+        !talkNpc ||
+        n === talkNpc ||
+        Math.hypot(n.spot.x - talkNpc.spot.x, n.spot.z - talkNpc.spot.z) > 4.5;
+    }
+
+    // Smooth camera (cinematic portrait during 3D dialogue, full-body Live Wardrobe Mirror in Style tab, else third-person follow)
     this.heroGroup.visible = !talkNpc;
     const desiredPos = new THREE.Vector3();
     const desiredLook = new THREE.Vector3();
     if (talkNpc) {
-      // Frame the NPC's 60k Ultra-HD face & upper torso cleanly above the bottom dialogue card!
+      // Frame the speaker's 25k Ultra-HD face & upper torso cleanly above the bottom dialogue card, scaled to true height!
+      const h = talkNpc.cast.height ?? (talkNpc.cast.gender === 'male' ? 1.84 : 1.74);
       const fwdX = Math.sin(talkNpc.yaw);
       const fwdZ = Math.cos(talkNpc.yaw);
       const rightX = -fwdZ;
       const rightZ = fwdX;
       desiredPos.set(
-        talkNpc.spot.x + fwdX * 1.48 + rightX * 0.24,
-        1.52,
-        talkNpc.spot.z + fwdZ * 1.48 + rightZ * 0.24
+        talkNpc.spot.x + fwdX * 1.56 + rightX * 0.18,
+        h * 0.87,
+        talkNpc.spot.z + fwdZ * 1.56 + rightZ * 0.18
       );
-      desiredLook.set(talkNpc.spot.x, 1.32, talkNpc.spot.z);
+      desiredLook.set(talkNpc.spot.x, h * 0.75, talkNpc.spot.z);
+    } else if (this.stylePreviewActive) {
+      // Live 3D Wardrobe Mirror: frame full Hero cleanly in upper 56% above the bottom Style dock!
+      const isPortrait = height > width;
+      const dist = isPortrait ? 4.25 : 3.15;
+      const fx = Math.sin(this.styleCamYaw);
+      const fz = Math.cos(this.styleCamYaw);
+      desiredPos.set(
+        this.heroX + fx * dist,
+        isPortrait ? 1.12 : 1.12,
+        this.heroZ + fz * dist
+      );
+      desiredLook.set(this.heroX, isPortrait ? 0.34 : 0.62, this.heroZ);
     } else {
       const sy = Math.sin(this.camYaw);
       const cy = Math.cos(this.camYaw);
@@ -1564,7 +1688,7 @@ export class WaterfrontWorld {
       );
       desiredLook.set(this.heroX, 1.28, this.heroZ);
     }
-    const camAlpha = Math.min(1, dt * (talkNpc ? 6.5 : 8.0));
+    const camAlpha = Math.min(1, dt * (talkNpc || this.stylePreviewActive ? 7.0 : 8.0));
     this.camPos.lerp(desiredPos, camAlpha);
     this.camLook.lerp(desiredLook, camAlpha);
     this.camera.position.copy(this.camPos);
@@ -1575,9 +1699,11 @@ export class WaterfrontWorld {
 
   /** Draws crisp zero-DOM projected NPC nameplates & story beacons onto #ov canvas. */
   public drawOverlay(ctx: CanvasRenderingContext2D, width: number, height: number, dpr: number): void {
+    const hideLabels = Boolean(this.talkTargetId || this.stylePreviewActive);
+    if (ctx.canvas.hidden !== hideLabels) ctx.canvas.hidden = hideLabels;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, width, height);
-    if (this.talkTargetId) return;
+    if (hideLabels) return;
 
     this.camera.updateMatrixWorld();
     ctx.textAlign = 'center';

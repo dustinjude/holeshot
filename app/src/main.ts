@@ -159,6 +159,7 @@ function enterRaceSetupMode(siteId?: string): void {
   session.paused = false;
   clearInputs();
   worldHud.setVisible(false);
+  ovCanvas.hidden = false;
 
   if (siteId) {
     session.configure({ siteId }, true);
@@ -179,6 +180,7 @@ function launchStoryDuelRace(duel: ActiveStoryDuel): void {
   session.paused = false;
   clearInputs();
   worldHud.setVisible(false);
+  ovCanvas.hidden = false;
 
   session.configure({ siteId: duel.siteId }, true);
   // Set exact written lap count (e.g. 1-lap Dawn Duel vs Nico) before HUD banner sync without touching core.js
@@ -434,6 +436,13 @@ const worldHud = new WorldHud(story, {
   onSelectHeroOutfit(outfit: HeroOutfitId) {
     waterfront.syncHeroOutfit(outfit);
   },
+  onStylePreviewChange(active, pose) {
+    waterfront.setStylePreview(active, pose);
+    if (active) clearInputs();
+  },
+  onStyleSpinToggle() {
+    return waterfront.toggleStyleSpin();
+  },
   onTalkStart(npcId) {
     waterfront.setTalkTarget(npcId);
     clearInputs();
@@ -577,6 +586,20 @@ glCanvas.addEventListener('pointerdown', e => {
   if (!elPinOverlay.hidden) return;
 
   if (appMode === 'waterfront') {
+    if (worldHud.isStylePreviewOpen()) {
+      if (!wOrbitPtr) {
+        wOrbitPtr = {
+          id: e.pointerId,
+          x0: e.clientX,
+          y0: e.clientY,
+          x: e.clientX,
+          y: e.clientY,
+          t0: performance.now(),
+          moved: 0,
+        };
+      }
+      return;
+    }
     if (worldHud.isOverlayOpen()) return;
     // Left-lower thumb activates floating virtual joystick; right/upper drags camera or taps to walk/talk
     const isJoyZone = e.clientX < width * 0.45 && e.clientY > height * 0.45 && !wJoyPtr;
@@ -617,7 +640,11 @@ window.addEventListener('pointermove', e => {
       wOrbitPtr.moved += Math.hypot(dx, dy);
       wOrbitPtr.x = e.clientX;
       wOrbitPtr.y = e.clientY;
-      if (wOrbitPtr.moved > 8) waterfront.orbitBy(dx, dy);
+      if (worldHud.isStylePreviewOpen()) {
+        waterfront.nudgeStyleSpin(dx * 0.012);
+      } else if (wOrbitPtr.moved > 8) {
+        waterfront.orbitBy(dx, dy);
+      }
     }
     return;
   }
