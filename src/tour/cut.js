@@ -161,6 +161,20 @@ function chBtn(c,i){
   return `<button type="button" class="ch${/♥/.test(lab)?" heart":""}${lab.length>30?" long":""}" data-ch="${i}"${c[2]?" disabled":""}>`+
     `<span class="ct">${esc(main)}</span>${tail?`<span class="tl">${esc(tail)}</span>`:""}</button>`;
 }
+// Whether lines (each its own paragraph) fit the caption band at its smallest size (fitWords' f2: 14px on 17px lines,
+// three lines in 52px) on the narrowest phone the game is laid out for (390 wide, so 358px of text), without being
+// clamped. Letters are measured by kind (narrow, light, wide, capital or figure, the rest) at Archivo's 14px widths
+// rounded up, so the count is never short of what the phone draws: checked against every greeting in the packs.
+const BAND_W=358,BAND_N=3;
+const bandCh=c=>/[ilj'’.,!:;|`I]/.test(c)?3.3:/[ftr()\[\]{}\- ]/.test(c)?4.6:/[mwMW%@—…]/.test(c)?12.5:/[A-Z0-9&?#~<>=+^]/.test(c)?10:7.9;
+function bandLines(t){
+  const sp=bandCh(" ");let n=1,cur=0;
+  for(const wd of String(t).split(" ")){let w=0;for(const c of wd)w+=bandCh(c);
+    if(cur&&cur+sp+w<=BAND_W){cur+=sp+w;continue}
+    if(cur)n++;cur=w;while(cur>BAND_W){n++;cur-=BAND_W}}
+  return n;
+}
+HOOK.fits=lines=>arr(lines).reduce((a,l)=>a+bandLines(l),0)<=BAND_N;
 // The caption band has a fixed height (two lines at 17 pt). Words that do not fit there take a smaller size, then a
 // smaller one that fits three short lines, and only then are clamped; the backlog keeps every word.
 function fitWords(b){

@@ -147,7 +147,9 @@ const fact = (t, tag, target) => t.S.rumors.find(f => f.tag === tag && (target =
   ok(t.HOOK.amends('marin').length === 0, 'on the day itself there is no way back yet');
   A.rest(1);
   ok(fact(t, 'walkout', 'marin').knownBy.includes('zal') && t.pp('zal').t === 46 && t.pp('zstr').t === 50, 'one slot on, their ally has heard and trusts you four less; a stranger does not care', J([fact(t, 'walkout', 'marin').knownBy, t.pp('zal').t]));
-  A.rest(1);
+  // The night's own weather would lift a cold mood on these dice (clock.js: a cold mood is re-rolled under .3): only the
+  // lock keeps it cold.
+  A.w.Math.random = () => 0.1; A.rest(1); A.w.Math.random = () => 0.42;
   ok(S().dn === d0 + 1 && p.mood === 'cold' && !!t.lockOf('marin') && t.pp('zal').t === 46, 'the next morning they are still cold and still locked, and the ally\'s price was paid once', at(t) + ' ' + p.mood);
   A.closeAll();
   // From here the days are moved by hand and the hook run as it would at that slot, so the short home leg is not outrun.
@@ -201,9 +203,27 @@ const fact = (t, tag, target) => t.S.rumors.find(f => f.tag === tag && (target =
   A.tap(() => t.lockLift('marin'));
   // a partner who bans you is on a break, and love's clocks wait while they are not speaking to you
   const k3 = A.w.__k3;
-  A.tap(() => { k3.setSt('marin', 3); p.cx = S().dn - 6; t.lockSet('marin', {days: 2}); t.conseqTick(); });
+  A.tap(() => { k3.setSt('marin', 3); p.cx = S().dn - 6; p.jl = 20; t.lockSet('marin', {days: 2}); t.conseqTick(); });
   S().pend = S().pend.filter(e => !/^nag/.test(e)); t.DAY_HOOKS.find(h => h.name === 'contact').f();
-  ok(p.cx === S().dn && !S().pend.some(e => /^nag:marin/.test(e)), 'a locked partner does not nag: the contact clock waits', J(S().pend));
+  ok(p.cx === S().dn - 6 && !S().pend.some(e => /^nag:marin/.test(e)), 'a locked partner does not nag: the contact clock waits, and the day of last contact is never rewritten', J([p.cx, S().pend]));
+  const jf = t.P.marin.style === 'anxious' ? .5 : 1;
+  A.tap(() => t.DAY_HOOKS.find(h => h.name === 'jealousy').f());
+  ok(p.jl === 20 - jf, 'while they are not speaking to you their jealousy eases at the rate of silence, not of contact', String(p.jl));
+  // The lock ends when its days are served: those days are given back to the contact clock, the six before it are not.
+  const lu = p.lockUntil - S().dn;
+  S().dn += lu; A.tap(() => t.conseqTick());
+  ok(lu >= 2 && !t.lockOf('marin') && p.cx === S().dn - 6 - lu && t.HOOK.cxOff('marin') === lu, 'when the lock ends the days it lasted are given back, and only those', J([lu, p.cx, p.cxLk, t.HOOK.cxOff('marin')]));
+  S().pend = S().pend.filter(e => !/^(nag|end)/.test(e)); p.nagd = null;
+  A.tap(() => t.DAY_HOOKS.find(h => h.name === 'contact').f());
+  const C = k3.LR().contact;
+  ok(C.nag <= 6 && C.end > 6 && p.nagd === S().dn && !p.endq, 'after it, the contact clock counts the six days of silence before the lock, not the days of it', J([C, p.nagd, p.endq]));
+  A.closeAll();
+  A.tap(() => { p.cx = S().dn - 3; p.nagd = null; });
+  A.tap(() => t.DAY_HOOKS.find(h => h.name === 'contact').f());
+  ok(p.nagd == null, 'three days of silence since, and no nag yet', J(p.nagd));
+  A.closeAll();
+  A.tap(() => { p.cx = S().dn; });
+  ok(t.HOOK.cxOff('marin') === 0, 'and a new contact starts the clock clean');
   A.tap(() => { t.lockLift('marin'); t.lockSet('marin', {ban: 1}); });
   p.cx = S().dn - 12; S().pend = []; t.DAY_HOOKS.find(h => h.name === 'contact').f();
   ok(p.st === 8 && !S().pend.some(e => /^(nag|end):marin/.test(e)), 'a partner who bans you is on a break, and never nags or ends it by the clock', p.st + J(S().pend));
@@ -225,6 +245,24 @@ const fact = (t, tag, target) => t.S.rumors.find(f => f.tag === tag && (target =
   api.talkTo('marin');
   ok(panel().say.length === 1, 'and each thing is brought up once', J(panel().say));
   A.close(/^Leave$/);
+  // Only what fits the caption band with the greeting is said (three short lines at its smallest size on a 390 phone);
+  // what is not said is not marked heard, and comes up next time.
+  ok(t.HOOK.fits(['Busy day. Make it quick.', "Heard you took it. Don't get comfortable.", 'Saw the result. You\'ve had better days.'])
+    && !t.HOOK.fits(['Busy day out on the ramp, and the coffee at this place is somehow worse than it was yesterday.', "Heard you took it. Don't get comfortable.", 'Saw the result. You\'ve had better days.']),
+    'three short lines fit the band; a long greeting and two more do not');
+  {
+    const st = t.stage('marin'), G = t.LN.marin.greet, keep = J(G[st]), long = 'Busy day out on the ramp, and the coffee at this place is somehow worse than it was yesterday.';
+    G[st] = {flat: [long], up: [long], down: [long]}; p.mood = 'flat';
+    A.tap(() => { for (const tag of ['podium', 'loss']) t.rumorLog({tag}).knownBy.push('marin'); });
+    api.talkTo('marin');
+    const said1 = panel().say.slice(1).map(x => x[1]), unsaid = t.S.rumors.filter(f => ['podium', 'loss'].includes(f.tag) && !f.read.includes('marin'));
+    ok(panel().say[0][1] === long && said1.length === 1 && unsaid.length === 1 && t.HOOK.fits([long, ...said1]), 'after a long greeting only one more line fits, and the other is kept for later', J([said1, unsaid.map(f => f.tag)]));
+    A.close(/^Leave$/);
+    api.talkTo('marin');
+    ok(panel().say.length === 2 && unsaid[0].read.includes('marin'), 'the next greeting brings it up', J(panel().say));
+    A.close(/^Leave$/);
+    G[st] = JSON.parse(keep);
+  }
   // not speaking to you
   S().inbox.length = 0;
   A.tap(() => t.morning());
@@ -359,6 +397,19 @@ const fact = (t, tag, target) => t.S.rumors.find(f => f.tag === tag && (target =
   A.close(/Walk out/); A.closeAll();
   A.rest(2); A.closeAll();
   ok(!f.leaked, 'and is no gossip: it goes no further by them');
+  // With nobody in the panel the jealous one is the witness: someone it is kept from, with a claim on you and jealousy
+  // of 60 or more, standing where you are.
+  S().rumors.length = 0; S().sec.length = 0; A.closeAll();
+  A.tap(() => { t.pp('zcla').jl = 50; t.ovSet('zcla', S().at); });
+  A.tap(() => t.fxDo('marin', {secret: ['zcla', 30, 'love']}));
+  f = fact(t, 'kiss', 'marin');
+  ok(t.where('zcla') === S().at && f.witness === null && !f.knownBy.includes('zcla') && !api.scene(), 'beside you under jealousy 60, they see nothing', J(f));
+  S().rumors.length = 0; S().sec.length = 0;
+  A.tap(() => { t.pp('zcla').jl = 70; });
+  A.tap(() => t.fxDo('marin', {secret: ['zcla', 30, 'love']}));
+  f = fact(t, 'kiss', 'marin');
+  ok(f.witness === 'zcla' && J(f.cf) === '["zcla"]' && /Clara/.test(A.title()) && A.labels().includes('Tell the truth'), 'at 60 or more, where you are, they are its witness and confront you with it at once', A.title() + J(f));
+  A.close(/Walk out/); A.closeAll();
   ok(A.errors.length === 0, 'no page errors (gossip, witnesses)', A.errors.join(' | '));
 }
 {
@@ -453,6 +504,22 @@ const fact = (t, tag, target) => t.S.rumors.find(f => f.tag === tag && (target =
   ok(A.errors.length === 0, 'no page errors (gossip, sources)', A.errors.join(' | '));
 }
 
+{
+  // What the world does at the turn of a slot is not seen by the people of the scene whose choice passed the slot.
+  const A = await start(['zann', 'zstr']), {t, api} = A, S = () => t.S;
+  A.day2();
+  const hook = {name: 'zprobe', f: () => t.rumorLog({tag: 'probe', target: 'zann'})};
+  t.SLOT_HOOKS.push(hook);
+  A.tap(() => t.cut('A table', [{bg: S().at, who: [['zstr', 'flat']], cap: 'Stranger is right there.'}], [['Sit a while', () => { t.rumorLog({tag: 'said', target: 'zann'}); t.rest(); }]]));
+  A.close(/^Sit a while$/);
+  t.SLOT_HOOKS.splice(t.SLOT_HOOKS.indexOf(hook), 1);
+  const said = fact(t, 'said', 'zann'), probe = fact(t, 'probe', 'zann');
+  ok(!!said && said.knownBy.includes('zstr'), 'what the choice itself makes public, the panel\'s people know', J(said));
+  ok(!!probe && !probe.knownBy.includes('zstr') && probe.witness === null, 'what the turn of the slot it passed brings, they do not', J(probe));
+  A.closeAll();
+  ok(A.errors.length === 0, 'no page errors (gossip, the turn of a slot)', A.errors.join(' | '));
+}
+
 // ---------- demands ----------
 {
   const A = await start(['zann', 'zcla', 'zstr', 'boyd']), {t, api} = A, S = () => t.S, k3 = A.w.__k3, p = t.pp('marin');
@@ -510,9 +577,12 @@ const fact = (t, tag, target) => t.S.rumors.find(f => f.tag === tag && (target =
   A.tap(() => { t.demandAdd('zstr', {tpl: 'pay', n: 10, shown: 1}); t.demandAdd('zann', {tpl: 'pay', n: 10, shown: 1}); });
   ok(S().ult.filter(x => x.kind && !x.done).length === 3 && t.demandAdd('zcla', {tpl: 'pay', n: 10, shown: 1}) === null, 'three open demands at most');
   // a gone pack and the gap
-  const open = S().ult.filter(x => x.kind && !x.done), due0 = open.map(x => x.due);
+  const open = S().ult.filter(x => x.kind && !x.done), due0 = open.map(x => x.due), lab0 = open.map(x => x.label);
   for (const f of t.GAP_HOOKS) f(5);
   ok(J(open.map(x => x.due)) === J(due0.map(d => d + 5)), 'days off the calendar (a gap, time served) move a demand\'s day with them');
+  const W7 = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], when = l => / by (\w+) (\w+)$/.exec(l) || [];
+  ok(open.every((x, i) => W7.indexOf(when(x.label)[1]) === (W7.indexOf(when(lab0[i])[1]) + 5) % 7 && when(x.label)[2] === when(lab0[i])[2]),
+    'and its label names the day it now falls due', J([lab0, open.map(x => x.label)]));
   const gone = open.find(x => x.k === 'zstr'), tz = t.pp('zstr').t;
   delete t.P.zstr; A.tick();
   ok(gone.done === 1 && gone.void === 1 && t.S.pp.zstr.t === tz, 'a demand whose person is gone is void, with no penalty');
@@ -532,7 +602,27 @@ const fact = (t, tag, target) => t.S.rumors.find(f => f.tag === tag && (target =
   A.tap(() => t.fxDo(null, {debt: {boyd: -1000}}));
   A.tick();
   ok(u.done === 1 && u.met === 1, 'Boyd\'s demand is met by paying his debt down by that much', J(u));
+  // A pack's own words for a demand are kept as written when its day moves.
+  A.tap(() => { S().ult.length = 0; u = t.demandAdd('zann', {tpl: 'pay', n: 10, slots: 6, label: 'Square up with Ann', shown: 1}); });
+  for (const f of t.GAP_HOOKS) f(2);
+  ok(u.label === 'Square up with Ann' && u.own === 1, 'a demand a pack worded keeps its words when its day moves', J(u));
   ok(A.errors.length === 0, 'no page errors (demands, met)', A.errors.join(' | '));
+}
+{
+  // A demand nobody has heard yet: "Skip to …" stops for it, and its window starts when it is first said.
+  const A = await start(['zann']), {t, api} = A, S = () => t.S;
+  A.day2();
+  const nf = t.nextFixed(), n0 = t.now();
+  // Made outside a tap, as one made inside the skip is: its scene waits for the next render.
+  const u = t.demandAdd('zann', {tpl: 'pay', n: 10, slots: 2}), lab0 = u.label;
+  ok(!!u && !u.shown && !!nf && nf.abs > n0 + 2 && u.due * 4 + u.dueSl === n0 + 2, 'an unheard demand due in two slots, and something fixed further on to skip to', J([u, nf && nf.abs, n0]));
+  t.skipTo();
+  ok(t.now() === n0 + 1 && !u.shown, 'skipping stops a slot on, since someone wants a word', J([t.now(), n0]));
+  A.tap(() => {});
+  ok(A.title() === 'Ann' && u.shown === 1 && u.due * 4 + u.dueSl === t.now() + 2 && u.label !== lab0 && /^Pay Ann \$10 by \w+ \w+$/.test(u.label),
+    'heard a slot late, it gets its whole window from then, and its label names the new day', J([u, t.now(), lab0]));
+  A.closeAll();
+  ok(A.errors.length === 0, 'no page errors (demands, heard late)', A.errors.join(' | '));
 }
 
 // ---------- factions ----------
@@ -633,8 +723,9 @@ const fact = (t, tag, target) => t.S.rumors.find(f => f.tag === tag && (target =
   ok(u.due === S().dn + 1 && t.where('zann') === 'dock', 'a demand due tomorrow: today its maker keeps her hours');
   A.tap(() => t.rest());
   ok(t.where('zcla') === 'dock', 'by the Afternoon the jealous one is back to her own hours');
-  g = 8; while (g-- && at(t) !== 'L0 wd4 m') { A.closeAll(); A.tap(() => t.rest()); }
-  ok(at(t) === 'L0 wd4 m' && t.where('zann') === 'casa' && u.ovd === 1 && t.where('zcla') === 'dock', 'on the day it falls due she comes to where you stay; the jealous one, once in three days', at(t) + ' ' + t.where('zann') + ' ' + t.where('zcla'));
+  // Her jealousy is held at 75 the whole way, so only the once-in-three-days rule can keep her from the door.
+  g = 8; while (g-- && at(t) !== 'L0 wd4 m') { A.closeAll(); A.tap(() => { t.pp('zcla').jl = 75; t.rest(); }); }
+  ok(at(t) === 'L0 wd4 m' && t.where('zann') === 'casa' && u.ovd === 1 && t.pp('zcla').jl >= 60 && t.where('zcla') === 'dock', 'on the day it falls due she comes to where you stay; the jealous one, at 60 or more, only once in three days', at(t) + ' ' + t.where('zann') + ' ' + t.where('zcla') + ' ' + t.pp('zcla').jl);
   A.closeAll();
   ok(A.errors.length === 0, 'no page errors (overrides)', A.errors.join(' | '));
 }
@@ -665,6 +756,23 @@ const fact = (t, tag, target) => t.S.rumors.find(f => f.tag === tag && (target =
   // poach
   A.tap(() => { const p = t.pp('rory'); p.b = 70; p.t = 30; p.nb = S().dn - 8; c.dn = -1; t.conseqTick(); });
   ok(!!t.lockOf('rory') && J(api.lockouts().rory.amend) === '{"pay":1500}' && t.pp('rory').lockUntil === S().dn + 3 && !!fact(t, 'defect', 'rory'), 'someone close, neglected and on your crew takes another team\'s calls until you pay to keep them', J(api.lockouts()));
+  // Days the calendar jumps over (time served, a gap between legs) are not days untouched.
+  A.closeAll();
+  A.tap(() => { delete c.clk['drift:zcla']; S().tab = {last: 5}; Object.assign(pm, {cx: S().dn - 1, sp: 40, mood: 'up'}); c.dn = -1; t.conseqTick(); });
+  ok(pm.sp === 40, 'one day untouched is not four');
+  const dn0 = S().dn;
+  A.tap(() => { t.serve(3); t.conseqTick(); });
+  A.closeAll();
+  ok(S().dn === dn0 + 3 && pm.sp === 40 && !c.clk['drift:zcla'] && J(c.off.slice(-1)) === J([[S().dn - 1, 2]]), 'three days served do not make someone you are seeing feel untouched', J([S().dn - dn0, pm.sp, c.off]));
+  A.tap(() => { S().dn += 2; c.dn = -1; t.conseqTick(); });
+  ok(pm.sp === 32 && c.clk['drift:zcla'] === S().leg, 'two ordinary days after it make four, and then they cool', J([pm.sp, c.off]));
+  A.closeAll(); pm.sp = 40;
+  const n0 = c.off.length;
+  A.tap(() => { c.lg = 'L9'; S().dn += 5; t.conseqTick(); });
+  ok(c.off.length === n0 + 1 && J(c.off[n0]) === J([S().dn - 1, 4]) && c.lg === S().leg, 'the days a new leg jumped over are kept the same way', J(c.off));
+  A.tap(() => { S().dn += 3; t.conseqTick(); });
+  ok(c.off.length === n0 + 1, 'days that pass within a leg are not', J(c.off));
+  A.closeAll();
   t.T().rules.conseq = {clocks: false};
   A.tap(() => { delete c.clk['drift:zcla']; S().tab = {last: 9}; c.dn = -1; t.conseqTick(); });
   ok(pm.sp === 40, 'rules.conseq.clocks off stops the clocks');
@@ -679,7 +787,10 @@ const fact = (t, tag, target) => t.S.rumors.find(f => f.tag === tag && (target =
   ok(api.go('dock') === true && A.title() === 'Marine patrol', 'two bars showing, and walking onto the water meets the patrol', A.title());
   const sl = t.now(); A.close(/Back out/);
   ok(S().at === 'casa' && S().heat === 47 && t.now() === sl, 'backing out puts you back where you were, for two heat and no slot', S().at + ' ' + S().heat);
+  // With the sweep's own three days cleared, only the day's limit can stop a second one.
+  const col0 = c.col; c.col = {};
   ok(api.go('dock') === true && !api.scene(), 'one collision a day');
+  c.col = col0;
   c.colDn = -1; A.tap(() => { S().at = 'casa'; });
   ok(api.go('dock') === true && !api.scene(), 'and each kind once in three days');
   // a rival with a grudge
@@ -697,7 +808,19 @@ const fact = (t, tag, target) => t.S.rumors.find(f => f.tag === tag && (target =
   A.tap(() => { c.ov.marin = {at: 'dock', abs: t.now()}; c.ov.zcla = {at: 'casa', abs: t.now()}; });
   ok(t.where('marin') === 'dock' && t.where('zcla') === 'casa', 'Marin is at the dock, Clara at home');
   ok(api.go('dock') === true && A.title() === 'Clara' && t.pp('zcla').jlt === 65, 'someone jealous with a claim walks in while you stand with someone else; the jealousy ladder is left as it was', A.title() + ' ' + t.pp('zcla').jlt);
+  ok(!A.labels().includes('Tell the truth'), 'with nothing kept from them about Marin, it is jealousy with nothing to find', A.labels().join('|'));
   A.closeAll();
+  // An open secret about the one you stand with, kept from them, is what they walk in on: they confront you with it,
+  // and word of it reaching them later does not bring a second confrontation.
+  A.tap(() => { S().at = 'casa'; t.pp('zcla').jl = 50; t.fxDo('marin', {secret: ['zcla', 30, 'love']}); c.colDn = -1; c.col = {}; t.pp('zcla').jl = 70; });
+  A.closeAll();
+  const kf = fact(t, 'kiss', 'marin');
+  A.tap(() => { c.ov.marin = {at: 'dock', abs: t.now()}; c.ov.zcla = {at: 'casa', abs: t.now()}; });
+  ok(!!kf && !kf.knownBy.includes('zcla'), 'a kiss with Marin that Clara has not heard of', J(kf));
+  ok(api.go('dock') === true && A.title() === 'Clara' && A.labels().includes('Tell the truth') && J(kf.cf) === '["zcla"]' && kf.knownBy.includes('zcla'),
+    'walking in on you with Marin, Clara confronts you with the secret, and the bus marks it confronted', A.title() + ' ' + A.labels().join('|') + J(kf));
+  A.close(/Walk out/); A.closeAll();
+  ok(!S().pend.some(e => /^conf:/.test(e)), 'nothing queues a second confrontation', J(S().pend));
   // the paparazzi
   A.tap(() => { S().at = 'casa'; t.pp('zcla').jl = 0; S().fol = 200000; k3.setSt('marin', 1); c.ov.marin = {at: 'club', abs: t.now()}; c.colDn = -1; S().clip = null; });
   ok(api.go('club') === true && A.title() === 'Flash' && !!fact(t, 'seen', 'marin') && S().clip && S().clip.who === 'marin', 'known, in a bar, beside someone you are flirting with: a phone comes up', A.title());
@@ -853,6 +976,21 @@ const push = (A, k, re) => { A.closeAll(); A.api.talkTo(k); A.close(re); if (A.a
   ok(A.labels().some(x => /^Take Marin out: The sandbar raft-up/.test(x)), 'asking someone out stays on the menu', A.labels().join(' | '));
   A.close(/^Take Marin out: The sandbar/); A.close();
   ok(S().cash === cash0 && (p.dc || 0) === dc0 && S().at === at0 && p.b === 38 && p.t === 49 && p.sp === 37, 'asked of someone you made cold it is refused: nothing paid, no date, bond two, trust one and spark three down', J([S().cash, cash0, p.dc, S().at, p.b, p.t, p.sp]));
+  // A date at a place closed to you is not offered, since the date would walk you in. (The dock yields to the story here,
+  // since a beat waits there, so it is closed by standing in for HOOK.closed, which the plan check below covers itself.)
+  A.closeAll();
+  const dockDate = () => A.labels().filter(x => /^Take Marin out: (Stilt houses|The sandbar)/.test(x));
+  const closed0 = t.HOOK.closed;
+  A.tap(() => Object.assign(p, {mood: 'flat', coldDn: null}));
+  t.HOOK.closed = at => at === 'dock';
+  api.talkTo('marin');
+  ok(dockDate().length === 0, 'a date at a place closed to you is not on the menu', at(t) + ' ' + A.labels().join(' | '));
+  A.close(/^Leave$/);
+  t.HOOK.closed = closed0;
+  api.talkTo('marin');
+  ok(dockDate().length === 1, 'with the door open it is', at(t) + ' ' + A.labels().join(' | '));
+  A.close(/^Leave$/);
+  A.tap(() => Object.assign(p, {mood: 'cold', coldDn: S().dn}));
   // a text
   A.closeAll();
   const a = t.pp('zann'); Object.assign(a, {b: 20, t: 50, mood: 'cold', coldDn: S().dn, cx: -5});
@@ -913,6 +1051,61 @@ const push = (A, k, re) => { A.closeAll(); A.api.talkTo(k); A.close(re); if (A.a
   ok(g.sp === sp0 + 2 && last().em === 'flirt', 'with the gate passed it lands as it did', J([g.sp, sp0, last()]));
   H.walk3Close();
   ok(A.errors.length === 0, 'no page errors (the 3D dock)', A.errors.join(' | '));
+}
+{
+  // Friendly rounds ask too: a wave, banter and a round together on the dock, a round at the bar with the one walking with
+  // you, a hangout, and a live line's plan for one. Lyle will not stand a liar: a lie on record at trust under 50.
+  const A = await start(RZ), {t, api} = A, S = () => t.S, H = A.w.__hub3, K = A.w.__k8, E = [];
+  Object.assign(A.w.HS, {hub: () => true, hubEmote: (id, em, line, badge) => E.push({id, em, line, badge}), hubFocus() {}, hubFollow() {}, hubActivity() {}, hubStopActivity() {}});
+  const last = () => E[E.length - 1] || {};
+  const l = t.pp('zliar'), ws = () => S().w || {};
+  Object.assign(l, {b: 40, t: 40, lied: 1, mood: 'flat'});
+  const sl0 = t.now();
+  H.walk3Open();
+  H.walk3Quick('zliar', 'emote');
+  ok(last().id === 'zliar' && last().badge === 'Shut down' && l.b === 38 && l.t === 39 && l.shut === S().dn && t.now() === sl0,
+    'a wave at someone who will not stand your conduct is shut down, at a shut-down\'s price and no slot', J([last(), l.b, l.t, l.shut]));
+  H.walk3BanterOpen('zliar', 'banter'); H.walk3BanterReply('warm');
+  ok(l.b === 38 && l.t === 39 && last().badge === 'Shut down', 'banter the same day is refused at no further cost', J([l.b, l.t, last()]));
+  H.walk3DlgClose();
+  ok(H.walk3DoActivity('zliar', 'lookout') === true, 'a round together can still be started');
+  H.walk3ActivityChoice('watch');
+  ok(l.b === 38 && l.t === 39 && last().badge === 'Shut down' && !(ws().hubCoop || {})['zliar:lookout'] && H.isOn(), 'and is refused at no further cost, and not used up for the day', J([l.b, l.t, last(), ws().hubCoop]));
+  H.walk3DlgClose();
+  H.walk3Follow('zliar');
+  ok(H.comp() === 'zliar', 'he will still walk with you');
+  H.walk3Spot('bar');
+  A.close(/^Grab a round with Lyle/);
+  ok(l.b === 38 && l.t === 39 && ws().hubBarDay !== S().dn, 'a round at the bar with him is refused too, and the bar is not used up', J([l.b, l.t, ws().hubBarDay]));
+  H.walk3Close(); A.closeAll();
+  // a hangout, asked for in a live line: refused, the plan's own bond and trust do not come with it
+  A.tap(() => { l.shut = null; l.rx = null; });
+  const b1 = l.b, t1 = l.t;
+  A.tap(() => K.sayRunPlan({k: 'zliar', kind: 'hangout', id: 'pz1', act: 'lookout'}));
+  ok(A.title() === 'Lyle' && J(A.labels()) === J(['Go on']) && l.b === b1 - 2 && l.t === t1 - 1 && l.shut === S().dn, 'a hangout he is asked to is shut down in its place, and the plan gives nothing', J([A.title(), A.labels(), l.b, l.t]));
+  A.close(/^Go on$/); A.closeAll();
+  // the same with nothing against you lands as before: the plan's bond and trust, then the hangout itself
+  A.tap(() => { l.lied = 0; l.shut = null; l.rx = null; l.mood = 'flat'; });
+  const b2 = l.b, t2 = l.t;
+  A.tap(() => K.sayRunPlan({k: 'zliar', kind: 'hangout', id: 'pz2', act: 'lookout'}));
+  ok(l.b === b2 + 2 && l.t === t2 + 2 && A.title() === 'Lyle' && A.labels().length > 1, 'with nothing held against you the hangout plays as it did', J([l.b, l.t, A.labels()]));
+  A.closeAll();
+  // A flirt asked on the dock that sets off a scene (here a confrontation already waiting) closes the dock for it, and
+  // the reply stops there instead of writing to a dialog that is gone.
+  const g = t.pp('zgia');
+  Object.assign(g, {b: 40, t: 50, sp: 40, mood: 'flat', shut: null, rx: null}); S().tab = {wins: 1};
+  H.walk3Open(); H.walk3BanterOpen('zgia', 'banter');
+  S().pend.push('conf:-1:zcla');
+  const e0 = A.errors.length;
+  H.walk3BanterReply('flirt');
+  ok(A.errors.length === e0 && !H.isOn() && A.title() === 'Clara', 'a flirt on the dock that sets off a scene: the dock steps aside for it, and nothing breaks', J([A.errors.slice(e0), H.isOn(), A.title()]));
+  A.closeAll();
+  H.walk3Open(); H.walk3DoActivity('zgia', 'bar');
+  S().pend.push('conf:-1:zcla');
+  H.walk3ActivityChoice('flirt');
+  ok(A.errors.length === e0 && !H.isOn() && A.title() === 'Clara', 'and the same for leaning in over a drink together', J([A.errors.slice(e0), H.isOn(), A.title()]));
+  A.closeAll();
+  ok(A.errors.length === 0, 'no page errors (friendly rounds)', A.errors.join(' | '));
 }
 
 // ---------- live lines: what a reply can do against you ----------
@@ -987,14 +1180,15 @@ const push = (A, k, re) => { A.closeAll(); A.api.talkTo(k); A.close(re); if (A.a
   const press0 = S().press.length;
   land('zshr', {say: 'I will tell everyone.', bond: -2, action: 'spread_rumor'});
   ok(S().press.length === press0 && !fact(t, 'blind'), 'someone who is no rival, partner, ex or head of a lane spreads nothing', J(S().press.length));
-  land('zriv', {say: 'People should know.', action: 'spread_rumor'});
-  ok(S().press.length === press0 && box(), 'a rival with no cause spreads nothing');
+  land('zriv', {say: 'People should know.'});
+  ok(S().press.length === press0 && box() && !t.pp('zriv').sprDn && !S().said.pp.zriv.neg, 'a rival who asks for nothing, on a line that lands well enough, spreads nothing', J(S().said.pp.zriv));
   A.tap(() => t.rumorLog({tag: 'kiss', target: 'zcla', secret: 1, witness: 'zriv'}));
   const kiss = fact(t, 'kiss', 'zcla');
   S().said = null;
-  land('zriv', {say: 'People should know what you are.', bond: -2, action: 'spread_rumor'});
-  ok(kiss.leaked === 1 && kiss.via === 'rumor' && S().press.length === press0 + 1 && /^Blind item/.test(S().press[0].x) && t.pp('zriv').sprDn === S().dn && panel() === 'Go on',
-    'on a line that landed badly a rival burns you: the secret they know is out, and the Feed has a blind item', J([kiss.leaked, kiss.via, S().press[0]]));
+  // Asking to burn you is a line that landed badly, even with no number falling: it is counted as one and judged as one.
+  land('zriv', {say: 'People should know what you are.', action: 'spread_rumor'});
+  ok(kiss.leaked === 1 && kiss.via === 'rumor' && S().press.length === press0 + 1 && /^Blind item/.test(S().press[0].x) && t.pp('zriv').sprDn === S().dn && panel() === 'Go on' && S().said.pp.zriv.neg === 1,
+    'a rival who asks to burn you, with no number falling, burns you: the secret they know is out, and the Feed has a blind item', J([kiss.leaked, kiss.via, S().press[0], S().said.pp.zriv]));
   ok(!/Clara|zcla/.test(S().press[0].x) && !/People should know/.test(J(S().press)) && !/People should know/.test(J(S().rumors)), 'the item names nobody, and none of the model\'s words are kept in it');
   S().said = null;
   land('zriv', {say: 'Again.', bond: -2, action: 'spread_rumor'});
@@ -1023,6 +1217,14 @@ const push = (A, k, re) => { A.closeAll(); A.api.talkTo(k); A.close(re); if (A.a
   u = S().ult.find(x => x.k === 'zcla' && x.kind === 'demand');
   ok(!!u && u.tpl === 'drop' && u.o === 'zgia' && /^End it with Gia by /.test(u.label), 'and the demand names her', J(u));
   S().said = null;
+  // A race has to be possible: not while your ski is impounded, and not from someone done with you.
+  S().impound = {why: 'test'};
+  ok(!K.sayDems('zriv').includes('beat'), 'no date to be beaten by while your ski is impounded', J(K.sayDems('zriv')));
+  S().impound = null;
+  {const b0 = t.pp('zriv').b, t0 = t.pp('zriv').t; set('zriv', {b: -60, t: 0});
+    ok(t.stage('zriv') < 0 && !K.sayDems('zriv').includes('beat'), 'nor from a racer who is done with you', J([t.stage('zriv'), K.sayDems('zriv')]));
+    set('zriv', {b: b0, t: t0});}
+  ok(K.sayDems('zriv').includes('beat'), 'otherwise a racer can', J(K.sayDems('zriv')));
   land('zriv', {say: 'Beat me. Saturday.', action: 'issue_ultimatum', demand: 'beat'});
   u = S().ult.find(x => x.k === 'zriv' && x.kind === 'demand');
   ok(!!u && u.tpl === 'beat' && u.o === 'zriv' && api.ultimatums().length === 3, 'a racer sets a date to be beaten by', J(u));
@@ -1068,14 +1270,48 @@ const push = (A, k, re) => { A.closeAll(); A.api.talkTo(k); A.close(re); if (A.a
   ok(S().pend.includes('end:zcla') && t.pp('zcla').defDn === S().dn && t.pp('zcla').st === 2 && panel() === 'Go on', 'two lies on record are cause: love\'s own ending is on its way', J(S().pend));
   A.close();
   ok(A.until(/^Clara$/) && /means it/.test(A.R.getElementById('sheet').textContent) && A.labels().join('|') === 'Ask for one more chance|Let it end', 'it comes as a scene with its choice, opening on what was said', A.title() + ' ' + A.labels().join('|'));
-  A.close(/Let it end/);
-  ok(t.pp('zcla').st === 4, 'and letting it end ends it');
+  // Their decision, made with cause in a live line, is final: asking for one more chance at trust 60 gets no break.
+  const sc0 = t.pp('zcla').scar || 0, t60 = t.pp('zcla').t;
+  A.close(/one more chance/);
+  ok(t.pp('zcla').st === 4 && t.pp('zcla').scar === sc0 + 1 && t.pp('zcla').t === t60 - 10, 'and asking for one more chance at trust 60 changes nothing: it ends, and leaves a scar', J([t.pp('zcla').st, t.pp('zcla').scar, t.pp('zcla').t]));
   A.closeAll();
   S().said = null; set('zcla', {st: 2, lied: 2});
   land('zcla', {say: 'Again.', action: 'defect_or_betray'});
   ok(!S().pend.includes('end:zcla') && t.pp('zcla').st === 2, 'once a person');
+  // Letting it end is final too, and scars the same.
+  A.tap(() => t.HOOK.shut());
+  S().said = null; set('zcla', {st: 2, lied: 2, defDn: null, t: 60});
+  land('zcla', {say: 'Done.', action: 'defect_or_betray'});
+  A.close(); A.until(/^Clara$/);
+  const sc1 = t.pp('zcla').scar;
+  A.close(/Let it end/);
+  ok(t.pp('zcla').st === 4 && t.pp('zcla').scar === sc1 + 1, 'letting it end ends it, with the same scar', J([t.pp('zcla').st, t.pp('zcla').scar]));
+  A.closeAll();
+  // An ending love's own clock started keeps its choice: at trust 50, asking gets a break.
+  A.tap(() => { set('zcla', {st: 2, t: 60, endLive: null}); S().pend.push('end:zcla'); });
+  A.until(/^Clara$/); A.close(/one more chance/);
+  ok(t.pp('zcla').st === 8, 'an ending that did not begin in a live line still gives a break at trust 50', String(t.pp('zcla').st));
+  A.closeAll();
+  // The cause is word since they became your partner of you with someone else: a split, a drift or older word is not.
+  A.tap(() => { t.HOOK.shut(); S().rumors.length = 0; Object.assign(t.pp('zcla'), {st: 0, lied: 0, defDn: null, t: 60, clAt: null}); });
+  A.tap(() => { for (const tag of ['kiss', 'split']) t.rumorLog({tag, target: 'marin'}).knownBy.push('zcla'); });
+  A.rest(1);
+  const ck = () => K.sayNegOk('zcla', 'defect_or_betray', {v: K.visit('zcla'), low: true, n: 1});
+  A.tap(() => A.w.__k3.setSt('zcla', 2));
+  ok(t.pp('zcla').st === 2 && t.pp('zcla').clAt === t.now() && t.S.rumors.filter(f => f.knownBy.includes('zcla')).length === 2, 'becoming partners keeps the slot it happened', J([t.pp('zcla').st, t.pp('zcla').clAt]));
+  ok(!ck(), 'word from before they were your partner, and of a split, is no cause');
+  A.tap(() => t.rumorLog({tag: 'drift', target: 'marin'}).knownBy.push('zcla'));
+  ok(!ck(), 'nor is word that someone else drifted off', J(t.S.rumors.map(f => f.tag)));
+  A.tap(() => t.rumorLog({tag: 'date', target: 'marin'}).knownBy.push('zcla'));
+  ok(ck(), 'word since of a date with someone else is');
   A.tap(() => t.HOOK.shut());
   S().said = null; set('rory', {b: 70, t: 30, nb: S().dn - 8, mood: 'flat'});
+  // Only someone on your crew, or travelling with you, has a team to leave: the same people the poach clock takes.
+  {const tv = t.P.rory.trav, ptv = t.pp('rory').trav; t.P.rory.trav = false; t.pp('rory').trav = false;
+    ok(!J(t.leg().crew || []).includes('rory') && !K.sayNegOk('rory', 'defect_or_betray', {v: K.visit('rory'), low: true, n: 1}),
+      'someone close and neglected who is neither on your crew nor travelling with you does not defect');
+    t.P.rory.trav = tv; t.pp('rory').trav = ptv;}
+  ok(K.sayNegOk('rory', 'defect_or_betray', {v: K.visit('rory'), low: true, n: 1}), 'travelling with you, they can');
   land('rory', {say: 'I am taking the other offer.', action: 'defect_or_betray'});
   ok(!!t.lockOf('rory') && t.lockOf('rory').why === 'defect' && !!fact(t, 'defect', 'rory'), 'someone close and neglected defects: three days gone, and the town hears', J(t.lockOf('rory')));
 
@@ -1105,11 +1341,27 @@ const push = (A, k, re) => { A.closeAll(); A.api.talkTo(k); A.close(re); if (A.a
   ok(b1.rum && b1.rum.some(r => r.t === 'win') && b1.rum.every(r => Object.keys(r).sort().join() === 'o,t') && b1.fac.f === 'vos' && b1.fac.own === 1 && b2.fac.own === -1 && b3.fac.own === 0,
     'the request carries word that has reached them as a tag and an id, and your lane and whose it is', J([b1.rum, b1.fac, b2.fac, b3.fac]));
   ok(b3.gate === 1 && !('gate' in b1), 'and whether you are under their gate', J(b3));
+  // Listening twice is no push; a second push of a kind today, or a shut-down, is.
+  set('vos', {rx: {dn: S().dn, n: {listen: 2}}, shut: null}); K.SAY.v = null;
+  ok(!('push' in K.sayBody('vos', 'hello', false)), 'listening twice today is not pushing', J(t.pp('vos').rx));
+  set('vos', {rx: {dn: S().dn, n: {listen: 2, joke: 2}}}); K.SAY.v = null;
+  ok(K.sayBody('vos', 'hello', false).push === 1, 'a second joke today is', J(t.pp('vos').rx));
+  set('vos', {rx: null}); K.SAY.v = null;
   K.SAY.v = null; S().said = null; set('vos', {b: 30, t: 50});
   const win = t.S.rumors.find(f => f.tag === 'win');
   K.sayBody('vos', 'hello', false);
   land('vos', {say: 'Heard you took it.'}, false);
   ok(win.read.includes('vos') && !t.HOOK.rumorSay('vos').some(x => /took it/.test(x)), 'once a live line has gone out with it, the greeting does not bring it up again');
+  // A plan from a live line never walks you through a door that is closed to you.
+  A.tap(() => { t.HOOK.shut(); S().at = 'casa'; S().bans = {}; t.banSet('club', {by: '', why: 'test'}); });
+  ok(t.where('zven') === 'club' && t.HOOK.closed('club'), 'Ven is at the club, and it is closed to you');
+  A.tap(() => K.sayRunPlan({k: 'zven', kind: 'hangout', id: 'pban1', act: 'lookout'}));
+  ok(S().at === 'casa', 'a plan to meet her there leaves you where you are', S().at);
+  A.closeAll();
+  A.tap(() => { S().bans = {}; S().at = 'casa'; });
+  A.tap(() => K.sayRunPlan({k: 'zven', kind: 'hangout', id: 'pban2', act: 'lookout'}));
+  ok(S().at === 'club', 'with the door open it takes you to her', S().at);
+  A.closeAll();
   ok(A.errors.length === 0, 'no page errors (live actions)', A.errors.join(' | '));
 }
 
@@ -1136,7 +1388,10 @@ const push = (A, k, re) => { A.closeAll(); A.api.talkTo(k); A.close(re); if (A.a
   land('zshr', {say: 'Find me later.', spark: 3, action: 'secret_invite'});
   land('zann', {say: 'Find me later.', spark: 3, action: 'secret_invite'});
   ok(K.aiPlans().every(x => x.k === 'zcla') && !K.sayInvOk('zshr', 3) && !K.sayInvOk('zann', 3), 'never from someone shielded from romance or who cannot be romanced');
-  A.tap(() => { t.HOOK.shut(); S().drunk = 1; });
+  // With today's invitation forgotten one could land again, so only being drunk can stop it.
+  A.tap(() => { t.HOOK.shut(); S().said = null; });
+  ok(K.sayInvOk('zcla', 3), 'sober, with the day\'s invitation not yet used, one could land');
+  A.tap(() => { S().drunk = 1; });
   ok(!K.sayInvOk('zcla', 3), 'never while you are drunk');
   S().drunk = 0;
   A.day2();

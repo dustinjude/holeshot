@@ -372,8 +372,9 @@ function talkTo(k){
     const pn=g!=="…"?{say:[[k,g]]}:{cap:q.cold||q.n+" looks straight through you."};
     cut(q.n,[Object.assign({bg:S.at,who:[[k,"cold"]]},pn)],talkMenu(k),{src:"greet:"+k,k});return}
   p.cx=S.dn;
-  // After the greeting they bring up what has reached them about you: two things at most, each said once (gossip.js).
-  cut(q.n,[{bg:S.at,who:[[k,p.mood]],say:[[k,g],...HOOK.rumorSay(k).map(x=>[k,x])]}],talkMenu(k),{src:"greet:"+k,k});
+  // After the greeting they bring up what has reached them about you: two things at most, each said once (gossip.js),
+  // and only as many as fit the caption band with the greeting (cut.js HOOK.fits); the rest wait for the next greeting.
+  cut(q.n,[{bg:S.at,who:[[k,p.mood]],say:[[k,g],...HOOK.rumorSay(k,ls=>HOOK.fits([g,...ls])).map(x=>[k,x])]}],talkMenu(k),{src:"greet:"+k,k});
 }
 function talkMenu(k){
   const p=pp(k),q=P[k],m=[],re=linesOf(k).react||{};
@@ -623,6 +624,8 @@ function resolve0(x){
 function dateOpts(k){
   const p=pp(k),out=[];if(!HOOK.heartOk(k,{heart:true,gate:"ask"}))return out;
   for(const d of arr(linesOf(k).dates)){const pl=DATES[d.plan];if(!pl||(pl.slot&&!inr(slotId(S.sl),pl.slot))||!whenOk(k,d.when))continue;
+    // A date at a place that is closed to you (conseq.js venue bans) is not offered: the date would walk you in.
+    if(pl.at&&HOOK.closed(HOOK.resolve(pl.at)||pl.at))continue;
     // Asking can be refused: then nothing is paid and no date is had.
     out.push(["Take "+P[k].n+" out: "+pl.label+(pl.cost?" · "+$$(pl.cost):"")+" ♥",()=>{if(HOOK.resist(k,"date"))return;playDate(k,d,pl)},S.cash<(pl.cost||0)])}
   return out;

@@ -140,13 +140,43 @@ function hubTurnAway(id){
   if(HS&&HS.hubEmote) HS.hubEmote(id,"wave",hubColdLine(id),"Not speaking to you");
 }
 // A flirt on the dock can be refused like any other (HOOK.resist, applied the way a tap is, through did1). Returns the
-// shut-down's caption when it was refused, "" when it goes ahead and lands nothing, null when it lands.
+// shut-down's caption when it was refused, "" when it goes ahead and lands nothing, null when it lands, and false when
+// the dock has closed: anything it set off that opens a scene (a lockout's own events) makes the dock step aside, as it
+// does for every scene, and then the caller stops at once.
 function hubFlirtAsk(id){
   let res=null;
   did1(()=>{res=HOOK.resist(id,"flirt",2)});
-  // Should anything it set off open a scene, the dock steps aside for it, as it does for every scene.
   if(HOOK.isOpen()) walk3Close(true);
-  return res;
+  return HUB_ON?res:false;
+}
+// A friendly round off the dock (banter, a wave, a drink, the bench, the stage, the rail, a round at the bar) is banter
+// to resistance: refused while someone is done with you, has told you no today, is cold on you, or will not stand your
+// conduct. Its cost is charged once a day a person (wState().hubRx); after that, and for a round that would land
+// nothing anyway, the refusal shows at no cost. It writes the save, so it runs inside a tap. Returns the refusal's
+// caption, or null when the round lands.
+function hubSoftNo(id){
+  if(!HOOK.resist(id,"banter",1)) return null;
+  const ws=wState(), rx=ws.hubRx||(ws.hubRx={});
+  if(rx[id]===S.dn) return hubColdLine(id);
+  rx[id]=S.dn;
+  return HOOK.resist(id,"banter",2)||hubColdLine(id);
+}
+// The same from the dock itself: fresh says whether the round would land anything. Returns the caption, null when it
+// lands, or false when the dock has closed and the caller must stop.
+function hubAsk(id,fresh){
+  if(!HOOK.resist(id,"banter",1)) return null;
+  if(!fresh) return hubColdLine(id);
+  let res=null;
+  did1(()=>{res=hubSoftNo(id)});
+  if(HOOK.isOpen()) walk3Close(true);
+  return HUB_ON?res:false;
+}
+// A refusal on the dock: the caption in the dialog (when one is open) and over their head, and nothing of the round.
+function hubRefused(id,cap){
+  if(HUB_DLG){HUB_DLG.line=cap; HUB_DLG.imp=["Shut down"]; HUB_DLG.done=true;}
+  if(HUB_COOP) HUB_COOP.done=true;
+  if(HS&&HS.hubEmote) HS.hubEmote(id,"wave",cap,"Shut down");
+  if(HUB_DLG) walk3DlgRender();
 }
 
 // Fired by hub3.js when an autonomous NPC proactively walks over and invites the player!
@@ -498,7 +528,6 @@ function walk3ActivityChoice(choice){
   const cMap=ws?(ws.hubCoop||(ws.hubCoop={})):null;
   const cKey=`${id}:${act}`;
   const fresh=!cMap||cMap[cKey]!==S.dn;
-  if(fresh&&cMap) cMap[cKey]=S.dn;
 
   let reply="", badges=[], emote="wave", mem="";
   if(hubLocked(id)){
@@ -508,15 +537,12 @@ function walk3ActivityChoice(choice){
     return;
   }
   p.cx=S.dn;
-  // Leaning in is a flirt: it can be shut down, and then nothing of the round lands.
-  const flirtRes=act==="bar"&&choice==="flirt"&&romSafe?hubFlirtAsk(id):null;
-  if(flirtRes){
-    HUB_DLG.line=flirtRes; HUB_DLG.imp=["Shut down"]; HUB_DLG.done=true;
-    if(HUB_COOP) HUB_COOP.done=true;
-    if(HS&&HS.hubEmote) HS.hubEmote(id,"wave",flirtRes,"Shut down");
-    walk3DlgRender();
-    return;
-  }
+  // Leaning in is a flirt, and every other round is banter: either can be shut down, and then nothing of the round
+  // lands and it is not used up for the day.
+  const flirtRes=act==="bar"&&choice==="flirt"&&romSafe?hubFlirtAsk(id):hubAsk(id,fresh);
+  if(flirtRes===false) return;
+  if(flirtRes){hubRefused(id,flirtRes); return;}
+  if(fresh&&cMap) cMap[cKey]=S.dn;
 
   if(act==="bar"){
     if(choice==="flirt"&&romSafe){
@@ -768,22 +794,19 @@ function walk3BanterReply(tone){
     hubTurnAway(id); walk3DlgRender();
     return;
   }
-  // Turning up the heat is a flirt: it can be shut down, and then nothing lands.
-  const flirtRes=isFlirt?hubFlirtAsk(id):null;
-  if(flirtRes){
-    HUB_DLG.line=flirtRes; HUB_DLG.imp=["Shut down"]; HUB_DLG.done=true;
-    if(HS&&HS.hubEmote) HS.hubEmote(id,"wave",flirtRes,"Shut down");
-    walk3DlgRender();
-    return;
-  }
+  const ws=typeof wState==="function"?wState():null;
+  const bMap=ws?(ws.hubBanter||(ws.hubBanter={})):null;
+  const fresh=!bMap||bMap[id]!==S.dn;
+  // Turning up the heat is a flirt, and any other reply is banter: either can be shut down, and then nothing lands.
+  const flirtRes=isFlirt?hubFlirtAsk(id):hubAsk(id,fresh);
+  if(flirtRes===false) return;
+  if(flirtRes){hubRefused(id,flirtRes); return;}
   const voiceKind=isFlirt?"flirt":tone==="bold"?"rival":"warm";
   const reply=typeof wVoiceLine==="function"
     ? wVoiceLine(id,voiceKind)
     : (isFlirt?`"Careful talking like that on the open dock."`:`"Always good energy when you roll through."`);
   let badge="";
-  const ws=typeof wState==="function"?wState():null;
-  const bMap=ws?(ws.hubBanter||(ws.hubBanter={})):null;
-  if((!bMap||bMap[id]!==S.dn)&&flirtRes===null){
+  if(fresh&&flirtRes===null){
     if(bMap) bMap[id]=S.dn;
     const p=pp(id);
     p.cx=S.dn;
@@ -927,15 +950,16 @@ function walk3Quick(id,act){
   const romSafe=typeof wRomSafe==="function"&&wRomSafe(id);
   const isFlirt=act==="flirt"&&romSafe;
   if(hubLocked(id)){hubTurnAway(id); return;}
-  // A flirt can be shut down, and then nothing lands.
-  const flirtRes=isFlirt?hubFlirtAsk(id):null;
+  const ws=typeof wState==="function"?wState():null;
+  const emMap=ws?(ws.hubEmote||(ws.hubEmote={})):null;
+  // A flirt can be shut down, and so can a wave: then nothing lands.
+  const flirtRes=isFlirt?hubFlirtAsk(id):hubAsk(id,!emMap||emMap[id]!==S.dn);
+  if(flirtRes===false) return;
   if(flirtRes){if(HS&&HS.hubEmote) HS.hubEmote(id,"wave",flirtRes,"Shut down"); return;}
   const line=typeof wVoiceLine==="function"
     ? wVoiceLine(id,isFlirt?"flirt":"listen")
     : (isFlirt?`"You always walk up like you own the dock."`:`"Good to see you out here."`);
   let badge="";
-  const ws=typeof wState==="function"?wState():null;
-  const emMap=ws?(ws.hubEmote||(ws.hubEmote={})):null;
   const fresh=(!emMap||emMap[id]!==S.dn)&&flirtRes===null;
   if(fresh){
     if(emMap) emMap[id]=S.dn;
@@ -971,6 +995,8 @@ function walk3Spot(kind){
         const ch=[];
         if(!barUsed&&canDrink){
           ch.push([`Grab a round with ${q.n} (+2 Bond · Free)`,()=>{
+            // A round is banter to resistance (hubSoftNo): refused, nothing of it lands and the bar is not used up.
+            if(hubSoftNo(comp)){walk3Open(comp); return;}
             if(ws) ws.hubBarDay=S.dn;
             pp(comp).cx=S.dn;
             const rom=typeof wRomSafe==="function"&&wRomSafe(comp);

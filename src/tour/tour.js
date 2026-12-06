@@ -62,8 +62,11 @@ const HOOK={
   title:null,                                   // K7 open.js: what the title screen offers beside the season button
   // conseq.js and gossip.js (the consequence spine): whether a person is not speaking to you, whether a place is closed to
   // you, whether a push (a joke, a flirt, a date, a text, a treat) is refused (null: it lands; "": it goes ahead and lands
-  // nothing; anything else: refused), what word has reached a person, and the ways back from a lockout.
-  lockOf:k=>null,banAt:at=>null,resist:()=>null,rumorSay:k=>[],amends:()=>[],
+  // nothing; anything else: refused), what word has reached a person, and the ways back from a lockout. closed says
+  // whether a place is closed to you now (a ban the story does not override); cxOff gives love's contact clock back the
+  // days someone was not speaking to you; skipStop says why "Skip to …" should stop here (a demand nobody has heard yet),
+  // or "" to go on; fits says whether lines fit the caption band (cut.js).
+  lockOf:k=>null,banAt:at=>null,resist:()=>null,rumorSay:k=>[],amends:()=>[],closed:at=>false,cxOff:k=>0,skipStop:()=>"",fits:()=>true,
 };
 
 // ---------- the save ----------

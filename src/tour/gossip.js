@@ -72,8 +72,12 @@ function pressAdd(x,tag){S.press.unshift({x:String(x),src:"blind",tag:tag||"blin
 // day is one fact. A fact about romance is only ever about someone who can be romanced (25 or older, not shielded).
 // A secret's witness is someone the tapped panel showed, other than the person it is about: first anyone the secret is
 // kept from (o.from), else whoever is most tied to one of them, else the lowest id. A pack may name the witness itself.
+// With nobody in the panel, the jealous one is the witness: someone it is kept from, with a claim on you and jealousy of
+// 60 or more, who is where you are when it happens (the most jealous, then the lowest id).
+const rumStalker=from=>from.filter(o=>P[o]&&rumMet(o)&&claimK(o)&&S.pp[o].jl>=60&&HOOK.inTown(o)&&!HOOK.lockOf(o)&&HOOK.where(o)===S.at)
+  .sort((a,b)=>S.pp[b].jl-S.pp[a].jl||(a<b?-1:1))[0]||null;
 function rumWitness(who,from){
-  const c=who.slice().sort();if(!c.length)return null;
+  const c=who.slice().sort();if(!c.length)return rumStalker(from);
   const hit=c.find(k=>from.includes(k));if(hit)return hit;
   let best=null,bw=0;for(const k of c)for(const o of from){const w=rumTie(k,o);if(w>bw){bw=w;best=k}}
   return best||c[0];
@@ -235,12 +239,14 @@ function rumPick(k){
   return arr(S.rumors).filter(f=>!f.dead&&f.knownBy.includes(k)&&!f.read.includes(k)&&f.actor!==k&&f.target!==k&&rumTalks(k,f))
     .sort((a,b)=>score(b)-score(a)||a.at0-b.at0||(a.id<b.id?-1:1)).slice(0,2);
 }
-// The same two as lines for a greeting, marked read.
-HOOK.rumorSay=k=>{
+// The same two as lines for a greeting, marked read. fit, when given, says whether a list of lines still fits where they
+// will be shown (the caption band, cut.js HOOK.fits): lines are added in order while it holds, and only the lines that
+// are said are marked read, so one that would not fit waits for the next greeting.
+HOOK.rumorSay=(k,fit)=>{
   const line=f=>f.x?HOOK.tok(f.x,k):rumFill(ROMTAG.has(f.tag)&&claimK(k)?RUM_CLAIM:RUM_SAY[f.tag]||RUM_SAY.blind,f)||RUM_SAY.blind;
-  const pick2=rumPick(k);
-  for(const f of pick2)f.read.push(k);
-  return pick2.map(line);
+  const out=[];
+  for(const f of rumPick(k)){const l=line(f);if(fit&&!fit([...out,l]))break;out.push(l);f.read.push(k)}
+  return out;
 };
 // The Feed's view of a fact, for the public seam.
 const rumText=f=>rumFill(RUM_TEXT[f.tag]||RUM_TEXT.blind,f)||RUM_TEXT.blind;
@@ -261,8 +267,12 @@ const rumText=f=>rumFill(RUM_TEXT[f.tag]||RUM_TEXT.blind,f)||RUM_TEXT.blind;
   if(!was&&S.debt.boyd>0){rumorLog({tag:"debt",target:P.boyd?"boyd":null,secret:1});if(CR().factionAuto&&!S.faction)factionSet("boyd")}}}
 // A date is seen unless the two of you are hidden; going official and splitting up likewise.
 HOOK.onDate=k=>{if(P[k])rumorLog({tag:"date",target:k,secret:pp(k).hid?1:0})};
+// clAt is the slot someone became your partner (any of love's partner states, from none of them): only word that came
+// after it gives a partner cause to end it (talk.js defect_or_betray).
+const RUM_PARTNER=[2,3,5,6,7,8];
 HOOK.onSt=(k,old,s)=>{
   if(!P[k])return;const hid=pp(k).hid?1:0;
+  if(RUM_PARTNER.includes(s)&&!RUM_PARTNER.includes(old))pp(k).clAt=now();
   if((s===3||s===5)&&old!==3&&old!==5)rumorLog({tag:"official",target:k,secret:hid});
   else if(s===4&&(CLAIMST.includes(old)||old===8))rumorLog({tag:"split",target:k,secret:hid});
 };

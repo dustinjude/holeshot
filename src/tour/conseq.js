@@ -63,6 +63,8 @@ function lockSet(k,o={}){
   if(!P[k])return false;const p=pp(k);
   if(!p.met&&!o.force)return false;
   const days=o.days!=null?o.days:2,cost=o.cost||{b:4,t:4},n=p.lockN||0;
+  // The day this spell of not speaking began (lk0), kept through any lockout added on top of it, for love's contact clock.
+  if(!lockOf(k))p.lk0=S.dn;
   if(o.ban){p.banned=1;p.lockUntil=null}
   else if(!p.banned)p.lockUntil=Math.max(p.lockUntil||0,S.dn+Math.min(5,days+n));
   p.lockN=n+1;p.lockDn=S.dn;p.lockCs=cqSorry(k);
@@ -76,23 +78,32 @@ function lockSet(k,o={}){
   if(!o.quiet)log(P[k].n+(o.ban?" is done with you.":" isn't speaking to you."));
   return true;
 }
+// Love's contact clock (love.js contactDay) does not run while someone with a claim is not speaking to you, and the days
+// they were not do not count against you afterwards. The day of last contact (cx) is never rewritten, since jealousy,
+// spark and a "call me" promise read it as the day you really were in touch: instead, when a lockout ends, the days it
+// held after that contact are kept beside it (cxLk, [the cx they belong to, days]), and HOOK.cxOff gives them back for as
+// long as cx has not moved on.
+function cqLockEnd(p){
+  const d0=p.lk0!=null?p.lk0:p.lockDn;
+  if(d0!=null&&p.cx!=null&&p.cx!==-1){const days=Math.max(0,S.dn-Math.max(d0,p.cx)),o=p.cxLk&&p.cxLk[0]===p.cx?p.cxLk[1]:0;if(days)p.cxLk=[p.cx,o+days]}
+  p.lk0=null;
+}
+HOOK.cxOff=k=>{const p=S&&S.pp[k];return p&&Array.isArray(p.cxLk)&&p.cxLk[0]===p.cx?p.cxLk[1]:0};
 // Ends a lockout: trust +4, the cold thaws to down, and any doors they closed open again.
 function lockLift(k){
   const p=S.pp[k];if(!p||(!p.banned&&p.lockUntil==null))return false;
-  p.banned=0;p.lockUntil=null;p.lockWhy="";p.amend=null;
+  p.banned=0;p.lockUntil=null;p.lockWhy="";p.amend=null;cqLockEnd(p);
   if(P[k]){trust(k,4);p.mood="down"}
   const B=cqBans();for(const key in B)if(B[key].by===k)delete B[key];
   return true;
 }
-// Every slot: a lock whose days are served ends (cold thaws to down), a locked person stays cold, love's contact clock
-// waits for someone with a claim who is not speaking to you, a "done with you" chat had while locked is the apology, and
-// a closed door whose days are up opens.
+// Every slot: a lock whose days are served ends (cold thaws to down), a locked person stays cold, a "done with you" chat
+// had while locked is the apology, and a closed door whose days are up opens.
 function lockTick(){
   for(const k of Object.keys(S.pp).sort()){const p=S.pp[k];
-    if(p.lockUntil!=null&&!p.banned&&S.dn>=p.lockUntil){p.lockUntil=null;p.lockWhy="";p.amend=null;if(p.mood==="cold")p.mood="down"}
+    if(p.lockUntil!=null&&!p.banned&&S.dn>=p.lockUntil){p.lockUntil=null;p.lockWhy="";p.amend=null;cqLockEnd(p);if(p.mood==="cold")p.mood="down"}
     if(!(p.banned||p.lockUntil!=null)||!P[k])continue;
     p.mood="cold";
-    if(claimK(k))p.cx=S.dn;
     if(cqSorry(k)>(p.lockCs||0)){lockLift(k);rumorLog({tag:"amend",target:k})}
   }
   const B=cqBans();for(const key in B)if(B[key].until!=null&&S.dn>=B[key].until)delete B[key];
@@ -120,28 +131,33 @@ HOOK.onGrudge=(k,won)=>{
 };
 
 // ---------- resistance ----------
-// A push is something you ask of a person: a joke, a flirt, a date, a text, a treat, banter, or a deep move (a kiss, a
-// night, saying what the two of you are). HOOK.resist(k, kind, mode) says whether it is refused. The first rule that holds
-// refuses it:
+// A push is something you ask of a person: a joke, a flirt, a date, a text, a treat, banter (a round on the 3D dock: a
+// word, a wave, something done together), a favour (a hangout: laps, setup help, a coffee), or a deep move (a kiss, a
+// night, saying what the two of you are). HOOK.resist(k, kind, mode) says whether it is refused. The first rule that
+// holds refuses it:
 //   1. they are done with you (trust under 20);
 //   2. their mood is cold (a deep move is only stopped by a cold you earned);
-//   3. you are under their gate (people.json gate): a flirt, a date, a treat, a deep move;
+//   3. you are under their gate (people.json gate): a flirt, a date, a treat, a favour, a deep move;
 //   4. the tone is one they hate: a joke is funny, a flirt is bold;
 //   5. conduct they will not stand, from their dealbreaker list (losing_face: your last finish was at the back or a DNF;
 //      lying: you have lied to them and their trust is under 50; snitching: the informant flag; begging: the second push
 //      of a kind in a day). Without a list, someone whose danger stance is cold will not stand a bad finish;
 //   6. the third push of the same kind in a day. The second goes ahead and lands nothing. A deep move is never counted.
+// Banter and a favour are never counted either (the dock and the hangouts keep their own once-a-day limits): instead,
+// after a shut-down today they are refused straight after rule 1, at no further cost, so a refusal is never bought back
+// with a friendly round the same day.
 // Listening is never a push: it lands once a day and thaws a cold mood to down.
 //
 // mode 1 only looks (the reason, or null) and writes nothing. mode 2 applies the shut-down and returns its caption, for
 // a text or the 3D dock, where no panel plays and no slot is spent. Otherwise it applies it, plays one panel, spends the
 // slot and returns true. Any mode returns null when the push lands and "" when it goes ahead and lands nothing.
-const RX_TONE={joke:"funny",flirt:"bold"},RX_GATED=["flirt","date","treat","deep"],RX_ROM=["flirt","date","deep"];
+const RX_TONE={joke:"funny",flirt:"bold"},RX_GATED=["flirt","date","treat","favour","deep"],RX_ROM=["flirt","date","deep"],RX_SOFT=["banter","favour"];
 const RX_STEP=["up","flat","down","cold"];
 // What the log says of a shut-down, so the reason can be read ({n} is the person).
 const RX_LOG={low:"{n} is done with you. Words won't fix it.",cold:"{n} is cold on you. Listen, or call.",gate:"{n} won't give you the time. Not yet.",
   tone:"Wrong note. {n} hates that tone.",losing_face:"{n} has no time for a bad finish.",lying:"{n} doesn't believe a word. You lied.",
-  snitching:"{n} knows who talked.",begging:"{n} can't stand begging.",again:"You pushed {n} too far today.",locked:"{n} isn't speaking to you."};
+  snitching:"{n} knows who talked.",begging:"{n} can't stand begging.",again:"You pushed {n} too far today.",locked:"{n} isn't speaking to you.",
+  shut:"{n} already told you no today."};
 // A cold mood you earned: one a lockout or a shut-down put there today or yesterday, not the day's own weather.
 const coldEarned=k=>{const p=S.pp[k];return !!p&&p.mood==="cold"&&p.coldDn!=null&&S.dn-p.coldDn<=1};
 const rxAdd=(k,kind)=>{const p=pp(k);if(!p.rx||p.rx.dn!==S.dn)p.rx={dn:S.dn,n:{}};return p.rx.n[kind]=(p.rx.n[kind]||0)+1};
@@ -157,12 +173,13 @@ function conductBad(k,n){
 // Why a push would be refused now, or "": the six rules in order. It only reads.
 function resistWhy(k,kind,n){
   const q=P[k];if(!q)return "";
-  const p=pp(k),deep=kind==="deep",tone=RX_TONE[kind];
+  const p=pp(k),deep=kind==="deep",soft=RX_SOFT.includes(kind),tone=RX_TONE[kind];
   if(stage(k)<0)return "low";
+  if(soft&&p.shut===S.dn)return "shut";
   if(p.mood==="cold"&&(!deep||coldEarned(k)))return "cold";
   if(RX_GATED.includes(kind)&&!gatePass(k))return "gate";
   if(tone&&(arr(q.tones&&q.tones.hate).includes(tone)||arr(q.dealbreaker).includes(tone)))return "tone";
-  return conductBad(k,deep?0:n)||(!deep&&n>=3?"again":"");
+  return conductBad(k,deep||soft?0:n)||(!deep&&!soft&&n>=3?"again":"");
 }
 // What a refusal shows: the gate's own line as theirs, else how they are when cold (people.json cold), as a caption.
 function shutPanel(k,why){
@@ -174,11 +191,12 @@ function shutPanel(k,why){
 // The shut-down itself. Nothing the push would have done happens and nothing is charged. It costs bond 2 and trust 1
 // (and spark 3 for a flirt, a date or a deep move) and their mood drops a step; reaching cold this way is a cold you
 // earned. A second shut-down inside two days is a lockout of two days instead. A cold mood you did not earn costs bond 1
-// and is held against nothing: it never counts toward a lockout.
+// and is held against nothing: it never counts toward a lockout. Being told no again the same day (banter or a favour
+// after a shut-down) costs nothing more.
 function shutDown(k,kind,why){
   const p=pp(k);
   log(RX_LOG[why].replace("{n}",P[k].n));
-  if(why==="locked")return;
+  if(why==="locked"||why==="shut")return;
   if(why==="cold"&&!coldEarned(k)){bond(k,-1);return}
   if(RX_ROM.includes(kind))spAdd(k,-3);
   if(p.shut!=null&&S.dn-p.shut<2){p.shut=S.dn;lockSet(k,{days:2,why:"shutdown"});return}
@@ -192,18 +210,19 @@ HOOK.resist=(k,kind,mode)=>{
     const p=pp(k);if(p.mood==="cold"&&!lockOf(k))p.mood="down";
     return rxAdd(k,"listen")>1?"":null;
   }
-  const deep=kind==="deep",n=deep?0:rxN(k,kind)+1,why=lockOf(k)?"locked":resistWhy(k,kind,n);
+  const deep=kind==="deep",uncounted=deep||RX_SOFT.includes(kind),n=uncounted?0:rxN(k,kind)+1,why=lockOf(k)?"locked":resistWhy(k,kind,n);
   if(mode===1)return why||null;
   // A push made is a meeting, whatever comes of it.
   meet(k);
-  if(!deep)rxAdd(k,kind);
+  if(!uncounted)rxAdd(k,kind);
   if(!why)return n===2?"":null;
   const pn=shutPanel(k,why);
   shutDown(k,kind,why);
   if(mode===2)return pn.text;
   const o={bg:S.at,who:[[k,pp(k).mood]]};if(pn.say)o.say=pn.say;else o.cap=pn.cap;
-  // Pressing someone who already is not speaking to you costs nothing more, not even the slot.
-  cut(P[k].n,[o],[["Go on",why==="locked"?0:()=>afterScene(1)]],{src:"shut:"+k,k});
+  // Pressing someone who already is not speaking to you, or who already told you no today, costs nothing more, not even
+  // the slot.
+  cut(P[k].n,[o],[["Go on",why==="locked"||why==="shut"?0:()=>afterScene(1)]],{src:"shut:"+k,k});
   return true;
 };
 // A ♥ choice never shows for someone who is not speaking to you. A deep move (a kiss, a night, saying what you are, a ♥
@@ -271,6 +290,9 @@ function banYield(at,b){
     ||S.prom.some(p=>!p.kept&&p.at&&(p.at===at||HOOK.resolve(p.at)===at)&&Math.floor(p.due/SL().length)===S.dn)
     ||(!!b.by&&cqDemands().some(u=>u.k===b.by));
 }
+// Whether a place is closed to you now (a ban the story does not override), for the code that would put you there
+// without walking (a plan from a live line, a date).
+HOOK.closed=at=>{at=HOOK.resolve(at)||at;const b=L[at]?banAt(at):null;return !!b&&!banYield(at,b)};
 // At a closed place only the story beats waiting there are offered.
 placeActs=function(at){const out=placeActsCq0(at);return banAt(at)?out.filter(a=>a.id):out};
 // Walking to a closed place: you stay where you are, with one panel a place a slot saying whose word it is. No slot is
@@ -297,6 +319,12 @@ go=function(x){
 const DOWL=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const cqWhen=abs=>{const n=SL().length;return DOWL[dow(Math.floor(abs/n))]+" "+slotName(abs%n).toLowerCase()};
 const cqDueAbs=u=>u.due*SL().length+u.dueSl;
+// What a demand asks, without its day ("Pay Boyd $2,000"); the engine's own label is this, then " by " and the day.
+const demandStem=u=>u.tpl==="pay"?"Pay "+(P[u.k]?P[u.k].n:"")+" "+$$(u.n):u.tpl==="drop"?"End it with "+(P[u.o]?P[u.o].n:""):"Beat "+(P[u.o]?P[u.o].n:"")+" on the water";
+// A pack's own label (own) is left as written. A row from before own was kept is the engine's when it reads like one.
+const demandOwn=u=>u.own!=null?!!u.own:!String(u.label||"").startsWith(demandStem(u)+" by ");
+// A demand's day has moved (a gap, time served, or a late first hearing): the engine's label names the new day.
+function demandRelabel(u){if(!demandOwn(u))u.label=demandStem(u)+" by "+cqWhen(cqDueAbs(u))}
 function demandAdd(k,d={}){
   if(!S||!P[k])return null;const g=leg();if(g&&g.kind==="epi")return null;
   const tpl=d.tpl,o=d.o&&P[d.o]?d.o:null,n=tpl==="pay"?Math.max(0,Math.round(d.n||0)):0,live=cqDemands();
@@ -304,14 +332,14 @@ function demandAdd(k,d={}){
   // Only a lover demands that you drop someone, and only someone who is your partner can be dropped.
   if(tpl==="drop"&&(!romOk(k)||!partnerK(o)))return null;
   if(live.some(u=>u.k===k)||live.length>=3||S.ult.filter(u=>u.kind==="demand"&&u.k===k&&u.leg===S.leg).length>=2)return null;
-  const n4=SL().length,abs=now()+Math.max(1,d.slots!=null?d.slots:6);
+  const n4=SL().length,sl=Math.max(1,d.slots!=null?d.slots:6),abs=now()+sl;
   // Beating someone needs water to do it on: an Evening or a Night before the demand falls due.
   if(tpl==="beat"){let ok=false;for(let a=now();a<=abs;a++)if(["e","n"].includes(slotId(a%n4)))ok=true;if(!ok)return null}
-  const on=o?P[o].n:"",when=cqWhen(abs);
+  // sl is the window it gives and at0 the slot it was made, so one heard late still gets its whole window.
   const u={k,id:d.id||"cq_"+tpl+"_"+k+"_"+(++CQ().seq),due:Math.floor(abs/n4),dueSl:abs%n4,done:0,shown:d.shown?1:0,kind:"demand",tpl,o,n,
     stake:["lock","ban","heat","rumor","break"].includes(d.stake)?d.stake:partnerK(k)?"break":"lock",
-    label:d.label?HOOK.tok(d.label,k):tpl==="pay"?"Pay "+P[k].n+" "+$$(n)+" by "+when:tpl==="drop"?"End it with "+on+" by "+when:"Beat "+on+" on the water by "+when,
-    leg:S.leg};
+    label:d.label?HOOK.tok(d.label,k):"",own:d.label?1:0,sl,at0:now(),leg:S.leg};
+  if(!u.own)demandRelabel(u);
   if(tpl==="pay"&&k==="boyd")u.d0=S.debt.boyd;
   S.ult.push(u);pp(k).ult=u.id;
   if(!u.shown)pq("ult:"+k);
@@ -324,6 +352,13 @@ const DEMAND_SAY={pay:"Don't make me come looking.",drop:"Them, or me. Pick.",be
 function demandPlay(u){
   const k=u.k,q=P[k];if(!q)return;
   if(!u.shown){u.shown=1;
+    // A demand nobody heard when it was made (it came during "Skip to …", or waited behind a chain of scenes) starts its
+    // clock when it is first said: the whole window it was given, counted from now. A row from before at0 was kept
+    // counts its window back from its day.
+    const late=now()-(u.at0!=null?u.at0:cqDueAbs(u)-(u.sl||6));
+    if(late>0){const n4=SL().length;let abs=cqDueAbs(u)+late;
+      if(u.tpl==="beat"){let ok=false;for(let a=now();a<=abs;a++)if(["e","n"].includes(slotId(a%n4)))ok=true;while(!ok&&!["e","n"].includes(slotId(abs%n4)))abs++}
+      u.due=Math.floor(abs/n4);u.dueSl=abs%n4;u.at0=now();u.ovd=0;demandRelabel(u)}
     cut(q.n,[Object.assign({bg:S.at,who:[[k,"cold"]],cap:u.label+".",say:[[k,DEMAND_SAY[u.tpl]]]},HOOK.where(k)===S.at?{}:{kind:"phone"})],[["Go on",0]],{src:"ult:"+u.id,k});return}
   demandEnd(u,demandMet(u));
 }
@@ -373,8 +408,16 @@ function ultTick(epi){
     if(demandMet(u)||ultDue(u))pq("ult:"+u.k);
   }
 }
-// Days that pass off the calendar (a gap between legs, time served) do not count against a demand.
-GAP_HOOKS.push(days=>{for(const u of cqDemands())u.due+=days});
+// Days that pass off the calendar (a gap between legs, time served) do not count against a demand, and its label names
+// the day it now falls due.
+GAP_HOOKS.push(days=>{
+  const n4=SL().length;
+  for(const u of cqDemands()){u.due+=days;if(u.at0!=null)u.at0+=days*n4;demandRelabel(u)}
+  if(days>0)CQ().gj=1;
+});
+// "Skip to …" stops for a demand made on the way that nobody has heard yet, so it is heard in time to meet it. Its scene
+// is queued again in case it was lost, so the stop always ends in it being said.
+HOOK.skipStop=()=>{const u=cqDemands().find(x=>!x.shown&&P[x.k]);if(!u)return "";pq("ult:"+u.k);return P[u.k].n+" wants a word."};
 // A tip to the patrol: heat, but never past one under the fourth bar, and no conduct tag, so never a raid or a warrant.
 // tipRoom is how much heat a tip could still add.
 const tipRoom=()=>{const bars=arr(((T.rules||{}).heat||{}).bars||[20,40,60,80,95]);return crimeOk()?Math.max(0,(bars[3]!=null?bars[3]:80)-1-heatNow()):0};
@@ -417,27 +460,34 @@ function ovTick(){
 }
 
 // ---------- people's own clocks ----------
-// Run once a day, each at most once a person a leg, and never on a day the spine did not see (ages count from the day it
-// first saw this save). drift: someone you are flirting with or seeing, in town and untouched for four days while your
-// last result was fourth or worse, cools and is at a rival's side tonight. collect: Boyd's money, a week old, becomes a
-// demand (never in a town without crime). poach: someone close and neglected on your crew takes another team's calls
-// until you pay to keep them.
+// How many days since day d the spine has seen. The calendar jumps over a gap between legs and over time served, and
+// conseqTick keeps each jump in CQ().off as [the last day it skipped, how many], so those days never count here.
+function cqAge(d){
+  const c=CQ(),b=Math.max(d==null?c.d0:d,c.d0);let a=S.dn-b;
+  for(const [e,n] of arr(c.off))if(e>b)a-=Math.min(n,e-b);
+  return Math.max(0,a);
+}
+// Run once a day, each at most once a person a leg, and never on a day the spine did not see (ages are cqAge: from the
+// day it first saw this save, skipping the days the calendar jumped over). drift: someone you are flirting with or
+// seeing, in town and untouched for four days while your last result was fourth or worse, cools and is at a rival's side
+// tonight. collect: Boyd's money, a week old, becomes a demand (never in a town without crime). poach: someone close and
+// neglected on your crew takes another team's calls until you pay to keep them.
 function clocksDay(){
   if(!CR().clocks)return;const c=CQ(),g=leg();if(!g)return;
   const fired=(id,k)=>c.clk[id+":"+k]===S.leg,mark=(id,k)=>{c.clk[id+":"+k]=S.leg};
   const n4=SL().length,eve=S.dn*n4+Math.max(0,slotIdx("e")),bad=(tab().last!=null&&tab().last>=4)||tab().lastBand==="dnf";
   if(bad)for(const k of Object.keys(S.pp).sort()){const p=S.pp[k];
-    if(!P[k]||!p.met||!romOk(k)||(p.st!==1&&p.st!==2)||!HOOK.inTown(k)||lockOf(k)||fired("drift",k)||S.dn-Math.max(p.cx,c.d0)<4)continue;
+    if(!P[k]||!p.met||!romOk(k)||(p.st!==1&&p.st!==2)||!HOOK.inTown(k)||lockOf(k)||fired("drift",k)||cqAge(p.cx)<4)continue;
     const rv=rivalIds().filter(o=>o!==k&&HOOK.inTown(o)&&((S.rv[o]||{}).g||0)>=40).sort((a,b)=>S.rv[b].g-S.rv[a].g||(a<b?-1:1))[0];
     if(!rv)continue;
     mark("drift",k);spAdd(k,-8);p.mood="down";
     const at=schedOf(rv,slotHour(Math.max(0,slotIdx("e"))));if(at&&eve>=now())ovSet(k,at,eve);
     rumorLog({tag:"drift",target:k});
   }
-  if(crimeOk()&&P.boyd&&S.pp.boyd&&S.pp.boyd.met&&S.debt.boyd>0&&S.debt.since!=null&&S.dn-Math.max(S.debt.since,c.d0)>=7&&!fired("collect","boyd")
+  if(crimeOk()&&P.boyd&&S.pp.boyd&&S.pp.boyd.met&&S.debt.boyd>0&&S.debt.since!=null&&cqAge(S.debt.since)>=7&&!fired("collect","boyd")
     &&!cqDemands().some(u=>u.k==="boyd")&&demandAdd("boyd",{tpl:"pay",n:Math.min(S.debt.boyd,2000),slots:8,stake:"heat"}))mark("collect","boyd");
   for(const k of betrayers()){const p=S.pp[k];
-    if(!P[k]||!p.met||lockOf(k)||fired("poach",k)||S.dn-Math.max(p.nb,c.d0)<LR().neglect.days)continue;
+    if(!P[k]||!p.met||lockOf(k)||fired("poach",k)||cqAge(p.nb)<LR().neglect.days)continue;
     if(!(arr(g.crew).includes(k)||P[k].trav||p.trav))continue;
     mark("poach",k);lockSet(k,{days:3,amend:{pay:1500},why:"poached"});rumorLog({tag:"defect",target:k});
   }
@@ -448,14 +498,19 @@ function clocksDay(){
 // at most one a day and each kind once in three days. None uses the slot.
 const COLL=[
   // Someone with a claim on you, jealous and elsewhere in town, walks in while you stand with someone you have spark with.
+  // What they walk in on is evidence: an open secret about that person, kept from them, is what they confront you with
+  // (and, learnt this way, it is not confronted again when word reaches them); with none, it is jealousy with nothing
+  // to find.
   ["jealous",()=>{
     const here=HOOK.present(S.at).filter(k=>romOk(k)&&rumMet(k)&&S.pp[k].sp>=30).sort()[0];if(!here)return null;
     const o=claimsK().filter(o=>o!==here&&P[o]&&S.pp[o].jl>=60&&HOOK.inTown(o)&&HOOK.where(o)!==S.at&&!lockOf(o))
       .sort((a,b)=>S.pp[b].jl-S.pp[a].jl||(a<b?-1:1))[0];
-    return o?{o}:null},
-   x=>{const p=pp(x.o),j=p.jlt;confront(-1,x.o);p.jlt=j}],
+    return o?{o,here}:null},
+   x=>{const p=pp(x.o),j=p.jlt,i=arr(S.sec).findIndex(s=>!s.done&&s.k===x.here&&rumKept(s).includes(x.o));
+     if(i>=0){const f=arr(S.rumors).find(f=>f.id===S.sec[i].fid);if(f){if(!f.cf.includes(x.o))f.cf.push(x.o);rumLearn(f,x.o)}}
+     confront(i,x.o);p.jlt=j}],
   // Boyd's money is a week old and nobody has set a date: his man does.
-  ["collector",()=>crimeOk()&&P.boyd&&S.pp.boyd&&S.pp.boyd.met&&S.debt.boyd>0&&S.debt.since!=null&&S.dn-Math.max(S.debt.since,CQ().d0)>=7
+  ["collector",()=>crimeOk()&&P.boyd&&S.pp.boyd&&S.pp.boyd.met&&S.debt.boyd>0&&S.debt.since!=null&&cqAge(S.debt.since)>=7
       &&(S.c==="mia"||HOOK.inTown("boyd"))&&!cqDemands().some(u=>u.k==="boyd")?{}:null,
    ()=>{const n=Math.min(S.debt.boyd,S.cash,1500),due=DOWL[dow(Math.floor((now()+8)/SL().length))];
      cut("Boyd's man",[{bg:S.at,who:[],cap:"A man off Boyd's dock is waiting by your ski. He knows the number to the dollar."}],
@@ -495,6 +550,10 @@ function rollCollision(from){
 function conseqTick(){
   if(!S||S.over||BUSY)return;
   const g=leg(),c=CQ();
+  // Days the calendar jumped over (a gap between legs, time served: the gap hooks set gj, or the leg changed) are kept
+  // for cqAge. sd and lg are the day and leg this last ran on.
+  if(c.sd!=null&&S.dn-c.sd>1&&(c.gj||c.lg!==S.leg)){const o=c.off||(c.off=[]);o.push([S.dn-1,S.dn-c.sd-1]);while(o.length>12)o.shift()}
+  c.sd=S.dn;c.lg=S.leg;c.gj=0;
   lockTick();
   if(g&&g.kind==="epi"){ultTick(true);return}
   rumRace();rumorTick();ultTick(false);

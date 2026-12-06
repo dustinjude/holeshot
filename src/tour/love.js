@@ -313,8 +313,10 @@ function contactDay(){
   const C=LR().contact;
   for(const k of claimsK()){const p=S.pp[k];if(!P[k])continue;
     if(p.cx==null||p.cx===-1)p.cx=p.stDn!=null?p.stDn:S.dn;
+    // Someone who is not speaking to you (conseq.js) does not count the days, and the days they were not are given back.
+    if(HOOK.lockOf(k))continue;
     if(p.nagd!=null&&p.cx>=p.nagd)p.nagd=null;
-    const d=S.dn-p.cx;
+    const d=S.dn-p.cx-HOOK.cxOff(k);
     if(d>=C.nag&&p.nagd==null){p.nagd=S.dn;pq("nag:"+k)}
     if(d>=C.end&&!p.endq&&r()<Math.min(.5,(ENDP[P[k].style]||.15)+.02*(d-C.end))){p.endq=1;pq("end:"+k)}
   }
@@ -333,8 +335,12 @@ EV.end=k=>{
   const live=p.endLive!=null&&now()-p.endLive<=2*SL().length;p.endLive=null;
   cut(q.n,[live?Object.assign({who:[[k,"cold"]],cap:q.n+" means it. Say something, or let it end."},HOOK.where(k)===S.at?{bg:S.at}:{kind:"phone"})
       :{kind:"phone",who:[[k,"cold"]],say:[[k,"I can't keep waiting on a phone that never rings."]]}],
-    // Asking gets a break at trust 50, never from someone who cannot stand begging (people.json dealbreaker).
-    [["Ask for one more chance",()=>{p.cx=S.dn;if(p.t>=50&&!arr(q.dealbreaker).includes("begging")){setSt(k,8);log(q.n+" agrees to a break, not an ending.")}else{scar(k,10,5);setSt(k,4);log(q.n+" ends it.")}}],
+    // Asking gets a break at trust 50, never from someone who cannot stand begging (people.json dealbreaker). An ending
+    // that began in a live line was their decision, made with cause (talk.js defect_or_betray): it is final either way,
+    // and it leaves a scar.
+    live?[["Ask for one more chance",()=>{p.cx=S.dn;scar(k,10,5);setSt(k,4);log("Asking doesn't change it. "+q.n+" ends it.")}],
+          ["Let it end",()=>{scar(k,10,5);setSt(k,4);log(q.n+" ends it.")}]]
+    :[["Ask for one more chance",()=>{p.cx=S.dn;if(p.t>=50&&!arr(q.dealbreaker).includes("begging")){setSt(k,8);log(q.n+" agrees to a break, not an ending.")}else{scar(k,10,5);setSt(k,4);log(q.n+" ends it.")}}],
      ["Let it end",()=>{setSt(k,4);log(q.n+" ends it.")}]],{src:"end:"+k,k});
 };
 

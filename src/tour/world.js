@@ -332,6 +332,9 @@ function wHangoutsFor(k){
 }
 
 function runHangout(k,h){
+  // Asking someone to spend time with you is a favour, and can be refused as any push can (conseq.js HOOK.resist): the
+  // refusal plays in place of the hangout.
+  if(HOOK.resist(k,"favour"))return;
   const ws=wState(),seen=ws.h[k]||(ws.h[k]=[]);
   const idx=seen.indexOf(h.id);if(idx>=0)seen.splice(idx,1);
   seen.unshift(h.id);if(seen.length>6)seen.length=6;

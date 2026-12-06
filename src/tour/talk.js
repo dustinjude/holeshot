@@ -85,17 +85,21 @@ function sayRunPlan(pl,opts){
   if(in3d&&pl.kind==="invite"){if(typeof walk3Close==="function")walk3Close(true);did1(()=>sayRunPlan(pl,{in3d:false}));return true}
   aiPlanDone(pl.id);
   meet(k); p.cx=S.dn;
-  if(typeof fxDo==="function")fxDo(k,{b:2,t:2});
-  // If we're in 2D and the character is somewhere else in town, move there smoothly before starting.
+  // A hangout is a favour asked (on the dock, a friendly round), so it can be refused as the written ones are
+  // (conseq.js HOOK.resist): then the plan's own bond and trust do not come with it, and the hangout plays the refusal.
+  const soft=pl.kind==="hangout"||pl.kind==="plan";
+  if(!(soft&&HOOK.resist(k,in3d?"banter":"favour",1))&&typeof fxDo==="function")fxDo(k,{b:2,t:2});
+  // If we're in 2D and the character is somewhere else in town, move there smoothly before starting, unless that place
+  // is closed to you (conseq.js venue bans): then it happens where you are.
   const where=HOOK.where(k);
-  if(!in3d&&where&&where!==S.at&&L[where]&&pl.kind!=="walk"){S.at=where;}
+  if(!in3d&&where&&where!==S.at&&L[where]&&pl.kind!=="walk"&&!HOOK.closed(where)){S.at=where;}
   if(pl.kind==="date"){
     if(in3d&&typeof walk3Close==="function")walk3Close(true);
     // Prefer a written date for this character if one is available right now, otherwise launch Slip Away if eligible.
     const dList=typeof linesOf==="function"?arr(linesOf(k).dates):[];
     const match=dList.find(d=>{
       const dp=typeof DATES==="object"&&DATES[d.plan];
-      return dp&&(!dp.cost||S.cash>=dp.cost)&&(!d.when||typeof whenOk!=="function"||whenOk(k,d.when));
+      return dp&&(!dp.cost||S.cash>=dp.cost)&&!(dp.at&&HOOK.closed(HOOK.resolve(dp.at)||dp.at))&&(!d.when||typeof whenOk!=="function"||whenOk(k,d.when));
     });
     if(match&&typeof playDate==="function"){playDate(k,match,DATES[match.plan]); return true;}
     if((typeof wRelDateOk!=="function"||wRelDateOk(k))&&typeof runRelDate==="function"){runRelDate(k); return true;}
@@ -353,9 +357,9 @@ function visit(k){
 //                     demand of theirs open. A demand, as the written game makes them.
 //   tip_heat          a rival, an ex or the head of another lane, at trust under 25, where crime exists, with something
 //                     to tell (dirty money, a run this leg, a bar showing, money owed on the river). Once a leg in all.
-//   defect_or_betray  a partner with cause (a leaked secret kept from them, word of you with someone else, two lies, a
-//                     missed demand): love's own ending, with its choice. Or someone close and neglected on your crew:
-//                     three days gone, and the town hears. Once a person.
+//   defect_or_betray  a partner with cause (a leaked secret kept from them, word since they became your partner of you
+//                     with someone else, two lies, a missed demand): love's own ending, and it is final. Or someone close
+//                     and neglected on your crew: three days gone, and the town hears. Once a person.
 // A request that has not been earned is dropped; revoke_access and defect_or_betray then fall back to walking out.
 const SAY_NEG=["walk_out","revoke_access","spread_rumor","issue_ultimatum","tip_heat","defect_or_betray"];
 const SAY_MOOD=["up","flat","down","cold"];
@@ -376,8 +380,17 @@ function sayDems(k){
   const out=[];
   if(sayOwed(k)>=500)out.push("pay");
   if(romOk(k)&&claimK(k)&&sayOther(k))out.push("drop");
-  if((sayRival(k)||wTags(k).includes("racer"))&&HOOK.inTown(k))out.push("beat");
+  // Beating someone on the water needs a race you could run: a racer who will still race you (world.js wIsGrudgeRacer:
+  // not done with you), in town, and your ski not impounded.
+  if(wIsGrudgeRacer(k)&&!S.impound&&HOOK.inTown(k))out.push("beat");
   return out;
+}
+// Word that has reached partner k of you with someone else since k became your partner (gossip.js clAt): a kiss, a night,
+// a date, a photo, a clip or going official. A split, a drift, word from before, or word about k never counts.
+const SAY_WORD=["kiss","tryst","date","seen","clip","official"];
+function sayWord(k){
+  const p=pp(k),t0=p.clAt!=null?p.clAt:(p.stDn!=null?p.stDn:S.dn)*SL().length;
+  return arr(S.rumors).some(f=>!f.dead&&SAY_WORD.includes(f.tag)&&f.target&&f.target!==k&&f.at0>=t0&&f.knownBy.includes(k));
 }
 // c is {v (the visit), low (this line landed badly), n (lines today that landed badly, this one counted), dem (the kind of
 // deadline asked for)}.
@@ -400,9 +413,9 @@ function sayNegOk(k,act,c){
         &&CQR().tipLeg!==S.leg&&tipRoom()>0&&(S.dirty>0||lightBars()>=1||S.debt.boyd>0||arr(S.runs).some(x=>g&&x.dn>=legStart(g)))}
     case "defect_or_betray":
       if(p.defDn!=null||!sayWho(k,act,true))return false;
-      if(partnerK(k))return S.sec.some(x=>!x.done&&x.out&&x.k!==k&&rumKept(x).includes(k))
-        ||arr(S.rumors).some(f=>!f.dead&&ROMTAG.has(f.tag)&&f.target&&f.target!==k&&f.knownBy.includes(k))||p.lied>=2||(CQR().miss||{})[k]===S.leg;
-      return betrayers().includes(k);
+      if(partnerK(k))return S.sec.some(x=>!x.done&&x.out&&x.k!==k&&rumKept(x).includes(k))||sayWord(k)||p.lied>=2||(CQR().miss||{})[k]===S.leg;
+      // Someone on your crew (or travelling with you) who is close and neglected: the same people the poach clock takes.
+      return betrayers().includes(k)&&(arr((g||{}).crew).includes(k)||!!q.trav||!!p.trav);
   }
   return false;
 }
@@ -457,7 +470,9 @@ function sayScore(k,o,in3d){
   // A line that landed badly: a falling number, or a reply that asks to act against you.
   const raw=String(o.action||"none").toLowerCase().trim(),asked=SAY_NEG.includes(raw),low=gb<0||gt<0||gsp<0;
   if(low||asked)dk.neg=(dk.neg||0)+1;
-  const c={v,low,n:dk.neg||0,dem:raw==="issue_ultimatum"?String(o.demand||"none"):""};
+  // A reply that asks to act against you is a line that landed badly even when its numbers do not fall, so it is judged
+  // as one here, as it was counted as one above.
+  const c={v,low:low||asked,n:dk.neg||0,dem:raw==="issue_ultimatum"?String(o.demand||"none"):""};
   let act=null,forced=false;
   if(asked){
     if(sayNegOk(k,raw,c))act=raw;
@@ -815,7 +830,8 @@ function sayBody(k,t,remote){
   if(S.faction){const F=FAC(),mine=F[S.faction],theirs=Object.keys(F).find(f=>F[f].head===k||arr(F[f].key).includes(k));
     if(mine)b.fac={f:S.faction,own:theirs?(theirs===S.faction?1:-1):0}}
   const ul=sayUlts(k);if(ul.length)b.ults=ul;
-  if(p.shut===S.dn||(p.rx&&p.rx.dn===S.dn&&Object.values(p.rx.n||{}).some(x=>x>=2)))b.push=1;
+  // Listening twice is not pushing: only the pushes resistance counts (conseq.js rxAdd) are read here.
+  if(p.shut===S.dn||(p.rx&&p.rx.dn===S.dn&&Object.entries(p.rx.n||{}).some(([kind,x])=>kind!=="listen"&&x>=2)))b.push=1;
   if(!gatePass(k))b.gate=1;
   return b;
 }
