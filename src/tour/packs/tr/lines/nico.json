@@ -3125,6 +3125,125 @@
      ]
     }
    ]
+  },
+  {
+   "id": "enc_nico_revenge",
+   "k": "nico",
+   "on": "walk",
+   "leg": "road",
+   "at": [
+    "@bar",
+    "@party"
+   ],
+   "when": {
+    "fork": {
+     "nico": "lost"
+    }
+   },
+   "title": "Double down",
+   "panels": [
+    {
+     "who": [
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "cap": "Nico holds up a key fob over the noise and smirks across the bar.",
+     "say": [
+      [
+       "nico",
+       "Still tasting my roost from Sunday? One lap at sunrise, no cameras."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Meet me on the water. One lap.",
+     "fx": {
+      "ride": {
+       "mode": "duel",
+       "rival": "nico",
+       "laps": 1
+      }
+     },
+     "win": {
+      "fx": {
+       "respect": {
+        "nico": 6
+       },
+       "grudge": {
+        "nico": -4
+       },
+       "fol": 1500
+      },
+      "then": [
+       {
+        "who": [
+         [
+          "nico",
+          "cold"
+         ]
+        ],
+        "say": [
+         [
+          "nico",
+          "Lucky start. Next stop I won't leave the door open."
+         ]
+        ]
+       }
+      ]
+     },
+     "lose": {
+      "fx": {
+       "grudge": {
+        "nico": 4
+       }
+      },
+      "then": [
+       {
+        "who": [
+         [
+          "nico",
+          "up"
+         ]
+        ],
+        "say": [
+         [
+          "nico",
+          "Twice in a row. Keep my number out of your mouth."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "Save the fuel for points.",
+     "fx": {
+      "grudge": {
+       "nico": 2
+      }
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "nico",
+         "up"
+        ]
+       ],
+       "say": [
+        [
+         "nico",
+         "Thought so. Smart to stay dry."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

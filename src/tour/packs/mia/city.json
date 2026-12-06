@@ -1450,7 +1450,129 @@
     ],
     "why": "The Thirty-Ninth has a list at the elevator. You're not on it."
    },
-   "enc": []
+   "enc": [
+    {
+     "id": "enc_pent_shove",
+     "k": "nico",
+     "on": "walk",
+     "at": "tower",
+     "slot": "n",
+     "when": {
+      "fork": {
+       "nico": "won"
+      },
+      "invite": "penthouse"
+     },
+     "title": "The bottle table",
+     "panels": [
+      {
+       "who": [
+        [
+         "nico",
+         "cold"
+        ]
+       ],
+       "cap": "Nico catches your shoulder at the rooftop bar, {his:nico} bottle table behind {him:nico}.",
+       "say": [
+        [
+         "nico",
+         "My table, my roof. One lucky weekend doesn't buy you a pass up here."
+        ]
+       ]
+      }
+     ],
+     "ch": [
+      {
+       "t": "Take it down to the water right now.",
+       "fx": {
+        "ride": {
+         "mode": "duel",
+         "rival": "nico",
+         "site": "lagoon",
+         "laps": 1
+        },
+        "heat": 4
+       },
+       "win": {
+        "fx": {
+         "respect": {
+          "nico": 6
+         },
+         "fol": 2000
+        },
+        "then": [
+         {
+          "bg": "dock",
+          "light": "night",
+          "who": [
+           [
+            "nico",
+            "cold"
+           ]
+          ],
+          "say": [
+           [
+            "nico",
+            "Fine. Keep the invite. Stay off my rail."
+           ]
+          ]
+         }
+        ]
+       },
+       "lose": {
+        "fx": {
+         "grudge": {
+          "nico": 6
+         }
+        },
+        "then": [
+         {
+          "bg": "dock",
+          "light": "night",
+          "who": [
+           [
+            "nico",
+            "up"
+           ]
+          ],
+          "say": [
+           [
+            "nico",
+            "Go home dry. Brickell isn't your deck."
+           ]
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "t": "Step around {him:nico} and let the room watch.",
+       "fx": {
+        "respect": {
+         "nico": -2
+        },
+        "fol": 500
+       },
+       "then": [
+        {
+         "who": [
+          [
+           "nico",
+           "cold"
+          ]
+         ],
+         "say": [
+          [
+           "nico",
+           "Walk away. That's all you do off the course."
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "river": {
    "n": "The Miami River",
@@ -1477,6 +1599,10 @@
     "shut": [
      {
       "flag": "tr_boyd_cross",
+      "slot": "n"
+     },
+     {
+      "route": "g4:cross",
       "slot": "n"
      }
     ],
@@ -1508,7 +1634,209 @@
     ],
     "whyShut": "Rafael's floor won't have the rider who named Nico's crew."
    },
-   "enc": []
+   "enc": [
+    {
+     "id": "enc_ocean_floor",
+     "k": "rafael",
+     "on": "walk",
+     "at": "showroom",
+     "when": {
+      "fork": {
+       "nico": "won"
+      }
+     },
+     "title": "On the showroom floor",
+     "panels": [
+      {
+       "who": [
+        [
+         "rafael",
+         "flat"
+        ]
+       ],
+       "cap": "Rafael wipes a smudge off the crimson cowl and looks you up and down.",
+       "say": [
+        [
+         "rafael",
+         "My {son:nico} says the water was lucky. I watched the start. It wasn't luck."
+        ]
+       ]
+      }
+     ],
+     "ch": [
+      {
+       "t": "\"Nico pushed me hard. Good motor.\"",
+       "fx": {
+        "respect": {
+         "nico": 4
+        },
+        "t": 4
+       },
+       "then": [
+        {
+         "who": [
+          [
+           "rafael",
+           "up"
+          ]
+         ],
+         "say": [
+          [
+           "rafael",
+           "Grace after a win. Rare on this strip. Tell Rory hello."
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "t": "\"Tell Nico to check the split times.\"",
+       "fx": {
+        "grudge": {
+         "nico": 6
+        },
+        "t": -4
+       },
+       "then": [
+        {
+         "who": [
+          [
+           "rafael",
+           "cold"
+          ]
+         ],
+         "say": [
+          [
+           "rafael",
+           "I already did. Don't mistake one weekend for a title."
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "enc_ocean_mock",
+     "k": "nico",
+     "on": "walk",
+     "at": "showroom",
+     "when": {
+      "fork": {
+       "nico": "lost"
+      }
+     },
+     "title": "On the turntable",
+     "panels": [
+      {
+       "who": [
+        [
+         "nico",
+         "up"
+        ]
+       ],
+       "cap": "Nico hops down off the display plinth, spinning a fresh lanyard on one finger.",
+       "say": [
+        [
+         "nico",
+         "Shopping for a real hull? Come back to the lagoon and try to stay close."
+        ]
+       ]
+      }
+     ],
+     "ch": [
+      {
+       "t": "Drop it in the lagoon right now.",
+       "fx": {
+        "ride": {
+         "mode": "duel",
+         "rival": "nico",
+         "site": "lagoon",
+         "laps": 1
+        }
+       },
+       "win": {
+        "fx": {
+         "respect": {
+          "nico": 6
+         },
+         "grudge": {
+          "nico": -4
+         },
+         "fol": 1500
+        },
+        "then": [
+         {
+          "bg": "basin",
+          "light": "day",
+          "who": [
+           [
+            "nico",
+            "cold"
+           ]
+          ],
+          "say": [
+           [
+            "nico",
+            "Alright. That one was clean. Don't get used to it."
+           ]
+          ]
+         }
+        ]
+       },
+       "lose": {
+        "fx": {
+         "grudge": {
+          "nico": 4
+         }
+        },
+        "then": [
+         {
+          "bg": "basin",
+          "light": "day",
+          "who": [
+           [
+            "nico",
+            "up"
+           ]
+          ],
+          "say": [
+           [
+            "nico",
+            "Same result as Sunday. Tell Bay 7 to check the jetting."
+           ]
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "t": "Save the show for race weekend.",
+       "fx": {
+        "grudge": {
+         "nico": 4
+        }
+       },
+       "then": [
+        {
+         "who": [
+          [
+           "nico",
+           "up"
+          ]
+         ],
+         "say": [
+          [
+           "nico",
+           "Suit yourself. Showroom closes at seven."
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

@@ -1115,6 +1115,14 @@
     {
      "t": "\"Consider it done.\"",
      "tone": "cool",
+     "need": {
+      "route": [
+       "g4:-",
+       "g4:fix",
+       "g4:miss"
+      ]
+     },
+     "why": "The book doesn't deal with you anymore.",
      "remember": "boyd",
      "fx": {
       "flag": "mia_boyd_deal",
@@ -1333,6 +1341,14 @@
     {
      "t": "\"Consider it done.\"",
      "tone": "cool",
+     "need": {
+      "route": [
+       "g4:-",
+       "g4:fix",
+       "g4:miss"
+      ]
+     },
+     "why": "The book doesn't deal with you anymore.",
      "remember": "boyd",
      "fx": {
       "flag": [

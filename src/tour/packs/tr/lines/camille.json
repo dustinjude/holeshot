@@ -3058,5 +3058,126 @@
     }
    ]
   }
+ ],
+ "enc": [
+  {
+   "id": "enc_camille_revenge",
+   "k": "camille",
+   "on": "walk",
+   "leg": "road",
+   "at": [
+    "@bar",
+    "@beach"
+   ],
+   "when": {
+    "fork": {
+     "camille": "lost"
+    }
+   },
+   "title": "Run it back",
+   "panels": [
+    {
+     "who": [
+      [
+       "camille",
+       "up"
+      ]
+     ],
+     "cap": "Camille sets two glasses down and nods toward the empty channel outside.",
+     "say": [
+      [
+       "camille",
+       "You chased my wake all weekend. Want one clean lap with nobody watching?"
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Meet me at the ramp. One lap.",
+     "fx": {
+      "ride": {
+       "mode": "duel",
+       "rival": "camille",
+       "laps": 1
+      }
+     },
+     "win": {
+      "fx": {
+       "respect": {
+        "camille": 6
+       },
+       "grudge": {
+        "camille": -4
+       },
+       "fol": 1500
+      },
+      "then": [
+       {
+        "who": [
+         [
+          "camille",
+          "up"
+         ]
+        ],
+        "say": [
+         [
+          "camille",
+          "Better line. Bring that on Sunday and we'll have a race."
+         ]
+        ]
+       }
+      ]
+     },
+     "lose": {
+      "fx": {
+       "grudge": {
+        "camille": 4
+       }
+      },
+      "then": [
+       {
+        "who": [
+         [
+          "camille",
+          "flat"
+         ]
+        ],
+        "say": [
+         [
+          "camille",
+          "Still my water. Keep practising."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "Save it for moto one.",
+     "fx": {
+      "respect": {
+       "camille": 2
+      }
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "camille",
+         "flat"
+        ]
+       ],
+       "say": [
+        [
+         "camille",
+         "Smart. See you on the pontoon."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

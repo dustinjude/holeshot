@@ -516,6 +516,9 @@ function step1Patch(rel, data) {
   SA().li = r2Idx; SA().leg = 'R2';
   A.t.weekendBook(gR2, {kind: 'weekend', stop: gR2.stop, me: {place: 2}, rvp: {nico: 5, camille: 1}});
   ok(SA().br.rv.nico.last === 'won', 'R2 fork: Run A beats Nico', J(SA().br.rv.nico));
+  const ftagsA = SA().press.map(p => p.tag), ftagsB = SB().press.map(p => p.tag);
+  ok(ftagsA.includes('lost_nico') && ftagsA.includes('won_nico') && ftagsB.includes('won_nico') && !ftagsB.includes('lost_nico'),
+    'R1/R2 fork headlines differ cleanly between Run A and Run B', J({A: ftagsA, B: ftagsB}));
 
   ok(A.errors.length === 0 && B.errors.length === 0, 'no page errors in Run A / Run B Act I acceptance', [...A.errors, ...B.errors].join(' | '));
 }
@@ -591,6 +594,125 @@ function step1Patch(rel, data) {
   S().faction = 'boyd';
   ok(t.dGate('showroom') === null, 'ocean door stays open in boyd lane even after exposing Nico');
   ok(R.errors.length === 0, 'no page errors (real-pack Step 3 Gate 2 checks)', R.errors.join(' | '));
+}
+
+// ---------- 9. Step 4 real-pack Gate 3 (deterministic no-dice with rng=0 and rng=0.99, leak & ult) ----------
+{
+  const runG3 = async (rngVal, pickRe) => {
+    const P = await bootPage({rng: () => rngVal});
+    const {t} = P, S = () => t.S;
+    const l4 = TOUR.legs.findIndex(g => g.id === 'L4');
+    S().made = 1; S().li = l4; S().leg = 'L4'; S().c = 'mia'; S().dn = 105; S().sl = 1; S().at = 'bay7';
+    t.pp('vale').met = 1; t.pp('vale').st = 3; t.pp('vale').t = 80; t.pp('vale').b = 70;
+    t.pp('jali').met = 1;
+    t.fxDo('jali', {secret: ['vale', 60, 'love']});
+    const secI = S().sec.length - 1, fact = S().rumors.find(f => f.id === S().sec[secI].fid);
+    fact.cf.push('vale');
+    t.confront(secI, 'vale');
+    const evBody = P.body();
+    P.btns()[0].click();
+    while (P.nx()) P.nx().click();
+    const labs = P.labels();
+    P.close(pickRe); P.drain();
+    return {P, evBody, labs, g3: S().gates.g3, heart: t.HOOK.heartOk('vale', {heart: true}), tags: S().press.map(p => p.tag), g3w: S().br.g3w};
+  };
+  const r0 = await runG3(0.0, /Lie to their face/);
+  const r99 = await runG3(0.99, /Lie to their face/);
+  ok(r0.g3?.r === 'leak' && r99.g3?.r === 'leak' && r0.heart === false && r99.heart === false && r0.tags.includes('g3_leak'),
+    'real-pack Gate 3 leak is identical for rng=0 and rng=0.99, posts g3_leak, and blocks ♥', J({r0: r0.g3, r99: r99.g3, tags: r0.tags}));
+
+  // Walk out with evidence -> ult + race morning mood penalty (-10) and ultimatum card
+  const ru = await runG3(0.5, /Walk out|Leave|Say nothing/i);
+  ok(ru.g3?.r === 'ult' && !!ru.g3w && ru.g3w.k === 'vale', 'real-pack Gate 3 walk-out against evidence records ult and queues race morning weight', J({g3: ru.g3, g3w: ru.g3w}));
+  const {t} = ru.P, S = () => t.S;
+  const nr = ru.g3w.li;
+  S().li = nr; S().leg = TOUR.legs[nr].id; S().mood = 60;
+  const m0 = S().mood;
+  t.SEAM.pre({g: TOUR.legs[nr], wd: 6, slot: 'm', done: () => {}});
+  ok(ru.P.open() && /ultimatum sits unanswered/i.test(ru.P.body()) && S().mood === m0 - 10,
+    'Gate 3 ult race morning shows ultimatum card and costs mood -10', J({body: ru.P.body(), before: m0, after: S().mood}));
+  ru.P.drain();
+  ok(r0.P.errors.length === 0 && r99.P.errors.length === 0 && ru.P.errors.length === 0, 'no page errors (real-pack Gate 3)');
+}
+
+// ---------- 10. Step 4 real-pack Gate 4 (ok/dx/outside/clean, disabled offers, telemetry) & Race Forks ----------
+{
+  const e0 = Date.parse(TOUR.epoch + 'T00:00:00Z');
+  const legDn = id => {
+    const g = TOUR.legs.find(x => x.id === id);
+    return Math.round((Date.parse(g.from + 'T00:00:00Z') - e0) / 86400000);
+  };
+  const R = await bootPage();
+  const {t} = R, S = () => t.S;
+  const r5 = TOUR.legs.findIndex(g => g.id === 'R5'), r8 = TOUR.legs.findIndex(g => g.id === 'R8');
+  const r5Dn = legDn('R5'), r8Dn = legDn('R8');
+
+  // Case A: ok -> g4:fix, and enc_g4_telemetry matches in post (with Rory trust <= 69)
+  t.S = Object.assign(t.fresh(), {made: 1, li: r5, leg: 'R5', c: 'olb', dn: r5Dn + 5, sl: 2, at: 'pits', faction: 'indie', gates: {}, br: {v: 1}});
+  S().band = {leg: 'R5', lo: 6, hi: 9, fee: 20000, dn: r5Dn + 5, verdict: null};
+  t.bandJudge(t.throwVerdict({p: 7, rv: {camille: 2}, lost: 0, inc: false}, S().band));
+  t.pp('rory').t = 55;
+  const tele = t.encFind('enc_g4_telemetry');
+  ok(t.GR('g4') === 'fix' && !!tele && t.whenOk('rory', tele.e.when),
+    'Gate 4 ok records g4:fix and enables enc_g4_telemetry in post', J(S().gates.g4));
+
+  // Case B: dx -> g4:cross, Boyd demand (no new debt), river Night door shut, boyd_sunday choice disabled with why
+  t.S = Object.assign(t.fresh(), {made: 1, li: r5, leg: 'R5', c: 'olb', dn: r5Dn + 5, sl: 2, at: 'pits', faction: 'boyd', gates: {}, br: {v: 1}});
+  S().band = {leg: 'R5', lo: 6, hi: 9, fee: 20000, dn: r5Dn + 5, verdict: null};
+  t.bandJudge('dx');
+  ok(t.GR('g4') === 'cross' && S().debt.boyd === 0 && S().ult.some(u => u.k === 'boyd' && u.kind === 'demand'),
+    'Gate 4 dx records g4:cross and creates Boyd demand without adding debt', J({g4: S().gates.g4, debt: S().debt, ult: S().ult}));
+  // Check river Night door shut in Miami and boyd_sunday choice disabled with why
+  S().li = r8; S().leg = 'R8'; S().c = 'mia'; S().dn = r8Dn + 2; S().sl = 3; S().at = 'bay7';
+  ok(t.dGate('riveryard')?.d === 'river', 'g4:cross shuts Miami river door at Night');
+  const bSun = t.BEAT.boyd_sunday;
+  t.playBeat(bSun);
+  while (R.nx()) R.nx().click();
+  const c0 = R.btns().find(b => /Consider it done/.test(b.textContent));
+  ok(!!c0 && c0.disabled && /The book doesn't deal with you anymore/.test(c0.textContent),
+    'boyd_sunday band choice shows disabled with why after g4:cross', R.labels().join(' | '));
+  R.drain();
+
+  // Case C: outside ahead -> cross; outside behind -> miss
+  t.S = Object.assign(t.fresh(), {made: 1, li: r5, leg: 'R5', c: 'olb', dn: r5Dn + 5, sl: 2, at: 'pits', gates: {}, br: {v: 1}});
+  S().band = {leg: 'R5', lo: 6, hi: 9, fee: 20000, dn: r5Dn + 5, verdict: null};
+  t.bandJudge(t.throwVerdict({p: 3, rv: {camille: 2}, lost: 0, inc: false}, S().band));
+  ok(t.GR('g4') === 'cross', 'Gate 4 outside ahead of band records g4:cross', J(S().gates.g4));
+  t.S = Object.assign(t.fresh(), {made: 1, li: r5, leg: 'R5', c: 'olb', dn: r5Dn + 5, sl: 2, at: 'pits', gates: {}, br: {v: 1}});
+  S().band = {leg: 'R5', lo: 6, hi: 9, fee: 20000, dn: r5Dn + 5, verdict: null};
+  t.bandJudge(t.throwVerdict({p: 11, rv: {camille: 2}, lost: 0, inc: false}, S().band));
+  ok(t.GR('g4') === 'miss', 'Gate 4 outside behind band records g4:miss', J(S().gates.g4));
+
+  // Case D: refusal flag set BEFORE R5 does not trigger clean; set AT R5 triggers clean (+4 Rory trust)
+  t.S = Object.assign(t.fresh(), {made: 1, li: r5, leg: 'R5', c: 'olb', dn: r5Dn + 2, sl: 1, at: 'pits', gates: {}, br: {v: 1}});
+  S().f.olb_refused = {d: r5Dn - 10, r: 2};
+  t.brTick();
+  ok(!t.GR('g4'), 'Gate 4 ignores refusal flag set before R5', J(S().gates.g4));
+  const rt0 = t.pp('rory').t;
+  S().f.olb_refused = {d: r5Dn + 1, r: 5};
+  t.brTick();
+  ok(t.GR('g4') === 'clean' && t.pp('rory').t === rt0 + 4, 'Gate 4 refusal flag on R5 records clean and gives Rory +4 trust', J({g4: S().gates.g4, t: t.pp('rory').t}));
+
+  // Case E: Race Forks — DNF by band only gives bill + worry once; crash in finished weekend is NOT DNF; lost enables revenge enc
+  t.S = Object.assign(t.fresh(), {made: 1, li: r5, leg: 'R5', c: 'olb', dn: r5Dn + 6, sl: 2, at: 'pits', cash: 5000, gates: {}, br: {v: 1}});
+  t.pp('vale').met = 1; t.pp('vale').st = 3; t.pp('vale').wo = 20;
+  const gR5 = TOUR.legs[r5];
+  // Crash in finished weekend (place 4, not DNF)
+  t.weekendBook(gR5, {kind: 'weekend', stop: gR5.stop, me: {place: 4, crash: true}, rvp: {nico: 2, camille: 1}});
+  ok(S().br.rv.nico.last === 'lost' && S().br.rv.nico.d === 0 && S().cash === 5000,
+    'crash in finished weekend is not a DNF (no $800 repair bill), and lost opens revenge', J({rv: S().br.rv, cash: S().cash}));
+  const revN = t.encFind('enc_nico_revenge'), revC = t.encFind('enc_camille_revenge');
+  ok(!!revN && t.whenOk('nico', revN.e.when) && !!revC && t.whenOk('camille', revC.e.when),
+    'losing to Nico and Camille satisfies real revenge encounters enc_nico_revenge and enc_camille_revenge');
+  // True DNF weekend on R6 -> bill $800 + worry +20 once
+  const r6 = TOUR.legs.findIndex(g => g.id === 'R6'), gR6 = TOUR.legs[r6];
+  S().li = r6; S().leg = 'R6'; S().cash = 5000; S().res.R6 = {mo: [{m: 1, crown: false, p: null, out: true, ff: false}]};
+  const wo0 = t.pp('vale').wo;
+  t.weekendBook(gR6, {kind: 'weekend', stop: gR6.stop, me: {place: 12}, rvp: {nico: 2, camille: 1}});
+  t.weekendBook(gR6, {kind: 'weekend', stop: gR6.stop, me: {place: 12}, rvp: {nico: 2, camille: 1}});
+  ok(S().br.rv.nico.last === 'dnf' && S().br.rv.nico.d === 1 && S().cash === 4200 && t.pp('vale').wo >= wo0 + 20,
+    'DNF weekend applies $800 bill and +20 claim-holder worry once even if weekendBook repeats', J({rv: S().br.rv, cash: S().cash, wo: t.pp('vale').wo}));
+  ok(R.errors.length === 0, 'no page errors (real-pack Step 4 Gate 4 & Forks)', R.errors.join(' | '));
 }
 
 rmSync(TMP, {recursive: true, force: true});

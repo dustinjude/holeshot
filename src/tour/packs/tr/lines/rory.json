@@ -3353,6 +3353,342 @@
      ]
     }
    ]
+  },
+  {
+   "id": "enc_g4_book_r5",
+   "k": "rory",
+   "on": "pre",
+   "leg": "R5",
+   "meet": true,
+   "when": {
+    "flag": "tr_throw_r5"
+   },
+   "title": "The Olbia band",
+   "panels": [
+    {
+     "card": true,
+     "cap": "Moto two is on the book: finish behind Camille for forty thousand, or cross it."
+    },
+    {
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "rory",
+       "Ride straight and Boyd collects on the river. Throw it and I'll read the trace."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enc_g4_book_r7",
+   "k": "rory",
+   "on": "pre",
+   "leg": "R7",
+   "meet": true,
+   "when": {
+    "flag": "tob_band"
+   },
+   "title": "The Toba band",
+   "panels": [
+    {
+     "card": true,
+     "cap": "Teo's band sits on moto two: sixth to ninth pays out; beating it crosses Boyd."
+    },
+    {
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "rory",
+       "Every number on your dash stays in the box. Don't pretend it's mechanical."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enc_g4_book_r8",
+   "k": "rory",
+   "on": "pre",
+   "leg": "R8",
+   "meet": true,
+   "when": {
+    "flag": "mia_boyd_deal"
+   },
+   "title": "Boyd's Sunday",
+   "panels": [
+    {
+     "card": true,
+     "cap": "Home round on the book: keep Camille off the top step, or face the river crew."
+    },
+    {
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "rory",
+       "All of Bay 7 is watching this water. Cross Boyd and the yard shuts tonight."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enc_g4_telemetry",
+   "k": "rory",
+   "on": "post",
+   "leg": [
+    "R5",
+    "R7",
+    "R8"
+   ],
+   "when": {
+    "route": "g4:fix",
+    "tx": 69
+   },
+   "title": "Throttle trace",
+   "panels": [
+    {
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "cap": "Rory turns the laptop around. Your throttle drops twenty percent on lap two.",
+     "say": [
+      [
+       "rory",
+       "Pump was fine. Fuel was fine. Tell me straight why you lifted on the back leg."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "I took the book's band. I needed the money.",
+     "fx": {
+      "t": -8
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "rory",
+         "down"
+        ]
+       ],
+       "say": [
+        [
+         "rory",
+         "At least you didn't lie to my face. Don't ask me to cheer for it."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "The ski bogged down. Check the impeller again.",
+     "fx": {
+      "t": -15
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "rory",
+         "cold"
+        ]
+       ],
+       "say": [
+        [
+         "rory",
+         "I built that motor. Never blame my wrench for your deal."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enc_g4_cut",
+   "k": "rory",
+   "on": "pre",
+   "after": "g4",
+   "leg": [
+    "R6",
+    "R7",
+    "R8",
+    "R9"
+   ],
+   "when": {
+    "route": "g4:cross"
+   },
+   "title": "Nicked cable",
+   "panels": [
+    {
+     "insert": "cutline",
+     "cap": "Race morning. Half the strands on your steering cable are parted cleanly."
+    },
+    {
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "rory",
+       "Boyd's crew doesn't write letters. Spliced a spare, but the bar runs heavy."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Tape it and put me on the line.",
+     "fx": {
+      "wear": 10,
+      "t": 2
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "rory",
+         "flat"
+        ]
+       ],
+       "say": [
+        [
+         "rory",
+         "Keep both hands on the bar in the chop."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Check every line on the hull before launch.",
+     "fx": {
+      "wear": 10,
+      "en": -5
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "rory",
+         "flat"
+        ]
+       ],
+       "say": [
+        [
+         "rory",
+         "Rest is clean. Just heavy on the arms today."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enc_betray_indie_b",
+   "k": "rory",
+   "on": "walk",
+   "leg": [
+    "R5",
+    "R6",
+    "R7",
+    "R8"
+   ],
+   "when": {
+    "faction": "boyd",
+    "route": "g4:cross"
+   },
+   "title": "Cut the cord",
+   "panels": [
+    {
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "cap": "Rory pulls the river-yard freight tags off your crate and drops them in the bin.",
+     "say": [
+      [
+       "rory",
+       "You already crossed Boyd's book. Walk away from his lane before he sinks us."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Done with Boyd. We run Bay 7 independent.",
+     "fx": {
+      "betray": "indie",
+      "flag": "tr_betray_indie",
+      "t": 6
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "rory",
+         "up"
+        ]
+       ],
+       "say": [
+        [
+         "rory",
+         "Good. Hard money beats dead water every day of the week."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Too late to leave Boyd's lane now.",
+     "fx": {
+      "t": -4
+     },
+     "then": [
+      {
+       "who": [
+        [
+         "rory",
+         "down"
+        ]
+       ],
+       "say": [
+        [
+         "rory",
+         "Then sleep with one eye on the trailer lock."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

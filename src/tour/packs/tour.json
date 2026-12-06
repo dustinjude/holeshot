@@ -1139,6 +1139,31 @@
           "witness": "mateo",
           "debtDays": 7,
           "grudge": 80
+        },
+        "g3": {
+          "from": "L4",
+          "to": "R7",
+          "routes": [
+            "leak",
+            "ult",
+            "honest"
+          ]
+        },
+        "g4": {
+          "from": "R5",
+          "to": "R8",
+          "routes": [
+            "fix",
+            "cross",
+            "miss",
+            "clean"
+          ],
+          "clean": [
+            "olb_refused",
+            "tob_teo_no",
+            "mia_sunday_no"
+          ],
+          "crossPay": 5000
         }
       },
       "fork": {

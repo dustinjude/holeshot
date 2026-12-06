@@ -238,6 +238,26 @@
   "g2_expose_boyd": [
    "Blind item: a bookmaker's man walked the Daytona pits at three in the morning.",
    "Cut fuel line at Daytona traced to a river crew. Nobody names the boss."
+  ],
+  "won_nico": [
+   "{me} finishes ahead of Nico Altamar. Rafael leaves the fence early.",
+   "Altamar's crimson ski trails {me} to the flag. The feed is ruthless."
+  ],
+  "lost_nico": [
+   "Nico Altamar beats {me} home and waves at the sponsor lens.",
+   "{me} eats Altamar's roost. Nico doesn't bother hiding the grin."
+  ],
+  "won_camille": [
+   "{me} outrides Camille across the chop. The paddock goes quiet.",
+   "The champion finishes behind {me}. Nobody calls it a fluke twice."
+  ],
+  "lost_camille": [
+   "Camille schools {me} on the inside buoy and makes it look easy.",
+   "{me} chases Camille's wake all weekend. Close still pays second."
+  ],
+  "g3_leak": [
+   "A late-night clip hits the paddock chat. Somebody's story fell apart.",
+   "Caught lying with the clip already up. The tour chat never forgets."
   ]
  }
 }
