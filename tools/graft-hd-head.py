@@ -1,22 +1,26 @@
 #!/usr/bin/env python3
 """
-HOLESHOT Ultra-HD Head Grafter (Blender 4.x Headless)
------------------------------------------------------
+HOLESHOT Ultra-HD Head Grafter v2 (Blender 4.0+ Headless — Seamless Neck Edition)
+---------------------------------------------------------------------------------
 Grafts a dedicated 30k-tri / 4K-PBR Meshy 7.1 Ultra-HD Head onto a rigged
-Meshy 7.1 Mixamo Body while:
+Meshy 7.1 Mixamo Body (~35k tris) -> ~60-65k total tris while:
 1. Preserving ALL Mixamo skeleton bones & animations (Walking, Running, Dance).
-2. Preserving the body's long flowing hair draping down behind the ears & back!
-3. Keeping TWO dedicated PBR materials (BodyMaterial + HDHeadMaterial) so the
-   face retains 100% of its own dedicated 2K PBR texture (10x face resolution!).
-4. Smoothly matching the lower neck edge onto the body neck with blended
-   Spine2 -> Neck -> Head bone weights (zero gap during talking/head-tracking).
-5. Anchoring mixamorig:HeadTop_End at true crown height so HOLESHOT normalizes
-   character height to exact 1.78m and frames the dialogue avatar dead-on the face!
+2. Dynamically choosing a collar-safe mid-neck cut height (works on open necks,
+   shirts, blazers, vests, and beards).
+3. Supporting both long shoulder-draping hair (--keep-body-hair) and clean full
+   head replacement (default for short hair / ponytails / men).
+4. Transferring EXACT custom normals from intact BodyMesh onto the lower 2.4cm
+   neck skirt of HDHeadMesh via Blender DATA_TRANSFER (eliminates dark collar seam!).
+5. Automatically matching HD head neck skin-tone & exposure to the body neck
+   albedo texture (eliminates skin color step at the neck!).
+6. Copying exact BodyMesh neck bone weights and smoothly blending to 100% Head
+   above the jaw, plus anchoring mixamorig:HeadTop_End to true crown height.
 """
 
 import argparse
 import math
 import os
+import statistics
 import sys
 
 import bmesh
@@ -34,7 +38,9 @@ def parse_args():
     p.add_argument("--body", required=True, help="Rigged animated body .glb")
     p.add_argument("--head", required=True, help="Dedicated Ultra-HD head bust .glb")
     p.add_argument("--output", required=True, help="Output grafted rigged .glb")
-    p.add_argument("--keep-body-hair", action="store_true", default=True, help="Keep body long flowing hair behind ears/back")
+    p.add_argument("--keep-body-hair", action="store_true", default=False, help="Keep body long flowing hair behind ears/back")
+    p.add_argument("--no-skin-match", action="store_true", default=False, help="Disable automatic neck skin-tone matching")
+    p.add_argument("--neck-offset", type=float, default=0.0, help="Optional vertical meters offset for mid-neck cut height")
     return p.parse_args(argv)
 
 
@@ -52,17 +58,16 @@ def find_bone(arm, *patterns):
 
 def analyze_head_landmarks(verts):
     """
-    Detect chin_z, nose_z, nose_y, crown_z, and narrowest neck_z / neck_center_y / neck_half_w
+    Detect chin_z, nose_z, nose_y, crown_z, and narrowest neck_z / neck_center
     on a front-facing (-Y front, +Z up) head or bust mesh.
     """
     zmin = min(v.z for v in verts)
     zmax = max(v.z for v in verts)
     h = max(0.05, zmax - zmin)
 
-    # Scan upper 75% in 40 slices
     slices = []
-    for k in range(45):
-        z = zmin + h * (0.25 + 0.74 * k / 44.0)
+    for k in range(48):
+        z = zmin + h * (0.20 + 0.78 * k / 47.0)
         sl = [v for v in verts if abs(v.z - z) < h * 0.018]
         if len(sl) < 10:
             continue
@@ -72,29 +77,29 @@ def analyze_head_landmarks(verts):
         max_y = max(v.y for v in sl)
         slices.append((z, max_x - min_x, min_y, max_y, 0.5 * (min_x + max_x)))
 
-    # Nose tip = most forward point (minimum Y) in upper half
-    upper = [s for s in slices if s[0] > zmin + h * 0.52 and s[0] < zmax - h * 0.15]
+    upper = [s for s in slices if s[0] > zmin + h * 0.48 and s[0] < zmax - h * 0.14]
+    if not upper:
+        upper = slices
     nose_s = min(upper, key=lambda s: s[2])
     nose_z, nose_y = nose_s[0], nose_s[2]
 
-    # Narrowest neck = minimum X width below nose_z
     below_nose = [s for s in slices if s[0] < nose_z - h * 0.08]
-    neck_s = min(below_nose, key=lambda s: s[1])
+    neck_s = min(below_nose, key=lambda s: s[1]) if below_nose else slices[0]
     neck_z = neck_s[0]
     neck_w = neck_s[1]
 
-    # Chin = lowest Z above/near neck where front Y jumps forward past neck front by > 25% of neck width
-    # First get front Y of the lower neck just below neck_s
     low_neck_cands = [s for s in slices if s[0] <= neck_z and s[0] >= neck_z - h * 0.12]
     neck_front_y = max(s[2] for s in low_neck_cands) if low_neck_cands else neck_s[2]
-    chin_z = neck_z + h * 0.04
+    chin_z = neck_z + h * 0.05
     for s in slices:
-        if s[0] > neck_z - h * 0.06 and s[2] < neck_front_y - neck_w * 0.25:
+        if s[0] > neck_z - h * 0.05 and s[2] < neck_front_y - neck_w * 0.22:
             chin_z = s[0]
             break
 
-    # Neck center Y from pure neck slice just below chin
-    neck_slice_verts = [v for v in verts if abs(v.z - (chin_z - h * 0.06)) < h * 0.025 and abs(v.x) < neck_w * 0.6]
+    neck_slice_verts = [
+        v for v in verts
+        if abs(v.z - (chin_z - h * 0.07)) < h * 0.025 and abs(v.x) < max(0.05, neck_w * 0.6)
+    ]
     if neck_slice_verts:
         neck_cy = 0.5 * (min(v.y for v in neck_slice_verts) + max(v.y for v in neck_slice_verts))
         neck_cx = 0.5 * (min(v.x for v in neck_slice_verts) + max(v.x for v in neck_slice_verts))
@@ -114,6 +119,102 @@ def analyze_head_landmarks(verts):
         "neck_cx": neck_cx,
         "neck_cy": neck_cy,
     }
+
+
+def get_base_color_image(mesh_obj):
+    for mat in mesh_obj.data.materials:
+        if not mat or not mat.use_nodes:
+            continue
+        for node in mat.node_tree.nodes:
+            if node.type == "BSDF_PRINCIPLED":
+                bc = node.inputs.get("Base Color")
+                if bc and bc.is_linked:
+                    src = bc.links[0].from_node
+                    if src.type == "TEX_IMAGE" and src.image:
+                        return src.image
+        for node in mat.node_tree.nodes:
+            if node.type == "TEX_IMAGE" and node.image:
+                return node.image
+    return None
+
+
+def sample_front_neck_rgb(mesh_obj, img, z_lo, z_hi, cx, cy, max_dx=0.055):
+    """Sample median RGB from front-neck vertices via active UV layer."""
+    uv_layer = mesh_obj.data.uv_layers.active
+    if not uv_layer or not img:
+        return None
+    w, h = img.size[0], img.size[1]
+    if w < 16 or h < 16:
+        return None
+    px = img.pixels[:]
+    mw = mesh_obj.matrix_world
+    rs, gs, bs = [], [], []
+    verts = mesh_obj.data.vertices
+    uv_data = uv_layer.data
+    for poly in mesh_obj.data.polygons:
+        for li in poly.loop_indices:
+            v = verts[mesh_obj.data.loops[li].vertex_index]
+            p = mw @ v.co
+            if z_lo <= p.z <= z_hi and abs(p.x - cx) < max_dx and p.y < cy - 0.004:
+                uv = uv_data[li].uv
+                u = uv.x % 1.0
+                vv = uv.y % 1.0
+                ix = min(w - 1, max(0, int(u * (w - 1))))
+                iy = min(h - 1, max(0, int(vv * (h - 1))))
+                idx = (iy * w + ix) * 4
+                r, g, b = px[idx], px[idx + 1], px[idx + 2]
+                # Skip very dark hair/shadow or collar fabric outliers
+                if r > 0.10 and g > 0.06 and b > 0.04 and (r >= b * 0.92):
+                    rs.append(r)
+                    gs.append(g)
+                    bs.append(b)
+    if len(rs) < 25:
+        return None
+    return (statistics.median(rs), statistics.median(gs), statistics.median(bs))
+
+
+def match_head_skin_to_body(body_mesh, head_mesh, z_seam, cx, cy):
+    """Gently match HDHeadMaterial base color exposure & warmth to BodyMaterial neck."""
+    try:
+        b_img = get_base_color_image(body_mesh)
+        h_img = get_base_color_image(head_mesh)
+        if not b_img or not h_img:
+            return
+        b_rgb = sample_front_neck_rgb(body_mesh, b_img, z_seam - 0.022, z_seam + 0.004, cx, cy)
+        h_rgb = sample_front_neck_rgb(head_mesh, h_img, z_seam + 0.001, z_seam + 0.024, cx, cy)
+        if not b_rgb or not h_rgb:
+            print("[graft] Skin match skipped (insufficient clean neck samples)")
+            return
+        gains = []
+        for bc, hc in zip(b_rgb, h_rgb):
+            raw = bc / max(0.05, hc)
+            # Blend 75% toward exact match, conservatively clamped so hair/eyes never shift harshly
+            g = 1.0 + (raw - 1.0) * 0.78
+            gains.append(max(0.82, min(1.22, g)))
+        if all(abs(g - 1.0) < 0.015 for g in gains):
+            print(f"[graft] Skin tone already matched (body={[round(x,3) for x in b_rgb]}, head={[round(x,3) for x in h_rgb]})")
+            return
+        import numpy as np
+        gr, gg, gb = gains
+        arr = np.empty(len(h_img.pixels), dtype=np.float32)
+        h_img.pixels.foreach_get(arr)
+        rgba = arr.reshape((-1, 4))
+        r, g, b = rgba[:, 0], rgba[:, 1], rgba[:, 2]
+        lum = 0.299 * r + 0.587 * g + 0.114 * b
+        skin_w = np.clip((lum - 0.08) / 0.18, 0.0, 1.0)
+        skin_w = np.where(r < b * 0.90, skin_w * 0.35, skin_w)
+        rgba[:, 0] = np.clip(r * (1.0 + (gr - 1.0) * skin_w), 0.0, 1.0)
+        rgba[:, 1] = np.clip(g * (1.0 + (gg - 1.0) * skin_w), 0.0, 1.0)
+        rgba[:, 2] = np.clip(b * (1.0 + (gb - 1.0) * skin_w), 0.0, 1.0)
+        h_img.pixels.foreach_set(arr)
+        h_img.update()
+        h_img.pack()
+        print(
+            f"[graft] Matched HD head skin tone to body neck: gains=({gr:.3f},{gg:.3f},{gb:.3f}) "
+            f"body={[round(x,3) for x in b_rgb]} head={[round(x,3) for x in h_rgb]}"
+        )
+    except Exception as e:
+        print(f"[graft] Skin match warning (non-fatal): {e}")
 
 
 def main():
@@ -137,7 +238,6 @@ def main():
             bpy.data.objects.remove(o, do_unlink=True)
     body_mesh.name = "BodyMesh"
 
-    b_spine2 = find_bone(arm, "Spine2")
     b_neck = find_bone(arm, "Neck")
     b_head = find_bone(arm, "Head")
     b_headtop = find_bone(arm, "HeadTop_End")
@@ -148,31 +248,36 @@ def main():
     # Measure body head & neck landmarks in REST world space
     b_verts = [body_mesh.matrix_world @ v.co for v in body_mesh.data.vertices]
     b_crown_z = max(v.z for v in b_verts)
-    # Body head region (above shoulder top ~ neck_h.z - 0.03)
-    b_head_region = [v for v in b_verts if v.z > neck_h.z - 0.03 and abs(v.x - neck_h.x) < 0.14]
-    b_nose_v = min([v for v in b_head_region if v.z > head_h.z + 0.02 and v.z < b_crown_z - 0.05], key=lambda v: v.y)
-    # Detect body chin (lowest front-protruding point near head_h.z)
-    b_neck_sl = [v for v in b_head_region if abs(v.z - (neck_h.z + 0.03)) < 0.015 and abs(v.x - neck_h.x) < 0.055]
+    b_head_region = [v for v in b_verts if v.z > neck_h.z - 0.03 and abs(v.x - neck_h.x) < 0.15]
+    nose_cands = [v for v in b_head_region if v.z > head_h.z + 0.015 and v.z < b_crown_z - 0.045]
+    b_nose_v = min(nose_cands or b_head_region, key=lambda v: v.y)
+
+    b_neck_sl = [v for v in b_head_region if abs(v.z - (neck_h.z + 0.03)) < 0.016 and abs(v.x - neck_h.x) < 0.06]
     b_neck_front_y = min(v.y for v in b_neck_sl) if b_neck_sl else (b_nose_v.y + 0.08)
     b_chin_z = head_h.z + 0.01
-    for step in range(30):
-        zt = neck_h.z + 0.04 + step * 0.005
-        sl = [v for v in b_head_region if abs(v.z - zt) < 0.008 and abs(v.x - neck_h.x) < 0.05]
-        if sl and min(v.y for v in sl) < b_neck_front_y - 0.028:
+    for step in range(32):
+        zt = neck_h.z + 0.035 + step * 0.005
+        sl = [v for v in b_head_region if abs(v.z - zt) < 0.008 and abs(v.x - neck_h.x) < 0.055]
+        if sl and min(v.y for v in sl) < b_neck_front_y - 0.025:
             b_chin_z = zt
             break
 
-    # Body neck radius & center at mid-neck (just above neck_h.z + 0.03)
-    neck_cut_z = neck_h.z + 0.038  # ~1.429m (cleanly above halter straps, below chin!)
-    b_neck_ring = [v for v in b_verts if abs(v.z - neck_cut_z) < 0.012 and abs(v.x - neck_h.x) < 0.055 and v.y < b_neck_front_y + 0.11]
+    # Dynamic collar-safe mid-neck cut height (smooth mid-neck cylinder cleanly above open collars/vests, below chin/beard)
+    neck_span = max(0.060, b_chin_z - neck_h.z)
+    neck_cut_z = max(neck_h.z + max(0.036, min(0.062, neck_span * 0.52)), b_chin_z - 0.044) + args.neck_offset
+
+    b_neck_ring = [
+        v for v in b_verts
+        if abs(v.z - neck_cut_z) < 0.014 and abs(v.x - neck_h.x) < 0.068 and v.y < b_neck_front_y + 0.12
+    ]
     b_neck_cx = 0.5 * (min(v.x for v in b_neck_ring) + max(v.x for v in b_neck_ring)) if b_neck_ring else neck_h.x
-    b_neck_cy = 0.5 * (min(v.y for v in b_neck_ring) + max(v.y for v in b_neck_ring)) if b_neck_ring else (b_neck_front_y + 0.048)
-    b_head_h = max(0.20, b_crown_z - b_chin_z)
+    b_neck_cy = 0.5 * (min(v.y for v in b_neck_ring) + max(v.y for v in b_neck_ring)) if b_neck_ring else (b_neck_front_y + 0.05)
+    b_head_h = max(0.19, b_crown_z - b_chin_z)
 
     print(
         f"[graft] Body landmarks: crown_z={b_crown_z:.3f} chin_z={b_chin_z:.3f} head_h={b_head_h:.3f} "
         f"nose=({b_nose_v.x:+.3f},{b_nose_v.y:+.3f},{b_nose_v.z:.3f}) neck_cut_z={neck_cut_z:.3f} "
-        f"neck_c=({b_neck_cx:+.3f},{b_neck_cy:+.3f})"
+        f"neck_c=({b_neck_cx:+.3f},{b_neck_cy:+.3f}) keep_hair={args.keep_body_hair}"
     )
 
     # 2. Import dedicated Ultra-HD Head GLB
@@ -194,7 +299,6 @@ def main():
     bpy.ops.object.parent_clear(type="CLEAR_KEEP_TRANSFORM")
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 
-    # Rename HD head material clearly so glTF preserves both Body and HD Head 2K PBR textures!
     for mat in head_mesh.data.materials:
         if mat:
             mat.name = "HDHeadMaterial"
@@ -204,15 +308,13 @@ def main():
 
     h_verts = [head_mesh.matrix_world @ v.co for v in head_mesh.data.vertices]
     hl = analyze_head_landmarks(h_verts)
-    h_head_h = max(0.2, hl["crown_z"] - hl["chin_z"])
+    h_head_h = max(0.18, hl["crown_z"] - hl["chin_z"])
 
-    # Match HD head scale & position precisely to body head (chin-to-crown, nose-to-nose, X-centered)!
-    # Slightly match natural head proportion (0.985x so it sits gracefully inside long hair!)
-    sc = (b_head_h / h_head_h) * 0.985
-    # Align X to body neck_cx, Z so crown lands at b_crown_z - 0.003, Y so nose tip matches body nose tip!
+    # Match HD head scale & position precisely to body head
+    sc = (b_head_h / h_head_h) * (0.985 if args.keep_body_hair else 1.00)
     dx = b_neck_cx - hl["neck_cx"] * sc
     dz = (b_crown_z - 0.002) - hl["crown_z"] * sc
-    dy = (b_nose_v.y + 0.004) - hl["nose_y"] * sc
+    dy = (b_nose_v.y + 0.003) - hl["nose_y"] * sc
 
     for v in head_mesh.data.vertices:
         v.co.x = v.co.x * sc + dx
@@ -220,7 +322,6 @@ def main():
         v.co.z = v.co.z * sc + dz
     head_mesh.data.update()
 
-    # Recompute transformed HD head landmarks
     hd_chin_z = hl["chin_z"] * sc + dz
     hd_crown_z = hl["crown_z"] * sc + dz
     hd_nose_y = hl["nose_y"] * sc + dy
@@ -230,9 +331,8 @@ def main():
         f"nose_y={hd_nose_y:+.3f} neck_cy={hd_neck_cy:+.3f}"
     )
 
-    # 3. Trim HD Head with a LASER-STRAIGHT bisect_plane cut cleanly on the cylindrical mid-neck
-    #    (above the collarbone flare!) so the seam sits flush on the cylinder with ZERO flare!
-    hd_trim_z = neck_cut_z + 0.008
+    # 3. Laser-straight bisect_plane trim of HD Head at mid-neck
+    hd_trim_z = neck_cut_z + 0.005
     bm_h = bmesh.new()
     bm_h.from_mesh(head_mesh.data)
     geom_all = list(bm_h.verts) + list(bm_h.edges) + list(bm_h.faces)
@@ -249,14 +349,14 @@ def main():
     bm_h.free()
     head_mesh.data.update()
 
-    # Build KDTree of intact BodyMesh neck/head vertices & their exact bone weights BEFORE trimming BodyMesh!
+    # Build KDTree of intact BodyMesh neck/head vertices & bone weights BEFORE trimming BodyMesh
     b_vgn = {g.index: g.name for g in body_mesh.vertex_groups}
     b_neck_kdt_pts = []
     b_neck_kdt_weights = []
     mw_b0 = body_mesh.matrix_world
     for v in body_mesh.data.vertices:
         p = mw_b0 @ v.co
-        if (hd_trim_z - 0.035) <= p.z <= (hd_chin_z + 0.030) and abs(p.x - b_neck_cx) < 0.075 and p.y < b_neck_cy + 0.065:
+        if (hd_trim_z - 0.035) <= p.z <= (hd_chin_z + 0.030) and abs(p.x - b_neck_cx) < 0.080 and p.y < b_neck_cy + 0.075:
             ws = [(b_vgn[g.group], g.weight) for g in v.groups if g.weight > 1e-4]
             if ws:
                 b_neck_kdt_pts.append(p)
@@ -266,17 +366,27 @@ def main():
         kd.insert(p, i)
     kd.balance()
 
-    # Snap the bottom 2.2cm skirt of the HD head neck radially onto the intact body neck surface
-    body_neck_pts = [p for p in b_neck_kdt_pts if abs(p.z - hd_trim_z) < 0.020]
+    # Snap bottom 2.4cm skirt of HD head flush onto intact body neck cylinder (strict 6mm slice avoids shirt collars/traps!)
+    body_neck_pts = [p for p in b_neck_kdt_pts if abs(p.z - hd_trim_z) < 0.006]
+    if len(body_neck_pts) < 24:
+        body_neck_pts = [p for p in b_neck_kdt_pts if abs(p.z - hd_trim_z) < 0.012]
     if body_neck_pts:
-        bins = 36
+        bins = 48
         bin_r = [[] for _ in range(bins)]
+        all_r = []
         for p in body_neck_pts:
             ang = math.atan2(p.y - b_neck_cy, p.x - b_neck_cx)
             bi = int(((ang + math.pi) / (2.0 * math.pi)) * bins) % bins
-            bin_r[bi].append(math.hypot(p.x - b_neck_cx, p.y - b_neck_cy))
-        mean_r = sum(sum(b) for b in bin_r) / max(1, sum(len(b) for b in bin_r))
-        target_r = [sum(b) / len(b) if b else mean_r for b in bin_r]
+            r_pt = math.hypot(p.x - b_neck_cx, p.y - b_neck_cy)
+            bin_r[bi].append(r_pt)
+            all_r.append(r_pt)
+        med_r = statistics.median(all_r) if all_r else 0.055
+        # Use median per angular bin and clamp to 1.14x overall neck median so shirt collars/traps never cause cobra flare!
+        raw_r = [min(statistics.median(b), med_r * 1.14) if b else med_r for b in bin_r]
+        target_r = [
+            0.25 * raw_r[(i - 1) % bins] + 0.50 * raw_r[i] + 0.25 * raw_r[(i + 1) % bins]
+            for i in range(bins)
+        ]
 
         for v in head_mesh.data.vertices:
             if v.co.z < hd_trim_z + 0.024:
@@ -288,62 +398,147 @@ def main():
                 if r_cur > 0.01:
                     ang = math.atan2(ry, rx)
                     bi = int(((ang + math.pi) / (2.0 * math.pi)) * bins) % bins
-                    r_tgt = target_r[bi] + 0.0008
+                    # Clamp max outward pull (+6mm) so HD neck keeps crisp anatomical cylinder contour
+                    r_tgt = min(target_r[bi] + 0.0003, r_cur + 0.006)
                     r_new = r_cur * (1.0 - t_smooth) + r_tgt * t_smooth
                     scale_r = r_new / r_cur
                     v.co.x = b_neck_cx + rx * scale_r
                     v.co.y = b_neck_cy + ry * scale_r
         head_mesh.data.update()
 
-    # 4. Trim old low-res FACE & UPPER NECK off BodyMesh while KEEPING HER LONG FLOWING BLACK HAIR!
-    #    Leave body neck intact up to hd_trim_z + 0.006 (tucked 0.2mm inside HD neck) so zero gap ever opens!
-    hd_pts = [v.co.copy() for v in head_mesh.data.vertices]
-    hd_z_slices = {}
-    for p in hd_pts:
-        kz = int(round(p.z * 100.0))
-        if kz not in hd_z_slices:
-            hd_z_slices[kz] = [p.x, p.x, p.y, p.y]
-        else:
-            s = hd_z_slices[kz]
-            if p.x < s[0]: s[0] = p.x
-            if p.x > s[1]: s[1] = p.x
-            if p.y < s[2]: s[2] = p.y
-            if p.y > s[3]: s[3] = p.y
+    # 3b. SEAMLESS C1 NECK NORMALS via Blender DATA_TRANSFER (while BodyMesh neck is still intact!)
+    try:
+        if hasattr(head_mesh.data, "use_auto_smooth"):
+            head_mesh.data.use_auto_smooth = True
+        if hasattr(body_mesh.data, "use_auto_smooth"):
+            body_mesh.data.use_auto_smooth = True
+        for poly in head_mesh.data.polygons:
+            poly.use_smooth = True
+        for poly in body_mesh.data.polygons:
+            poly.use_smooth = True
 
+        vg_nb = head_mesh.vertex_groups.new(name="NeckNormalBlend")
+        nb_count = 0
+        for v in head_mesh.data.vertices:
+            if v.co.z < hd_trim_z + 0.030:
+                t = max(0.0, min(1.0, 1.0 - (v.co.z - hd_trim_z) / 0.030))
+                w_nb = t * t * (3.0 - 2.0 * t)
+                if w_nb > 1e-4:
+                    vg_nb.add([v.index], w_nb, "REPLACE")
+                    nb_count += 1
+
+        if nb_count > 0:
+            bpy.ops.object.select_all(action="DESELECT")
+            head_mesh.select_set(True)
+            bpy.context.view_layer.objects.active = head_mesh
+            dt_mod = head_mesh.modifiers.new(name="NeckNormalTransfer", type="DATA_TRANSFER")
+            dt_mod.object = body_mesh
+            dt_mod.use_loop_data = True
+            dt_mod.data_types_loops = {"CUSTOM_NORMAL"}
+            dt_mod.loop_mapping = "POLYINTERP_NEAREST"
+            dt_mod.vertex_group = vg_nb.name
+            bpy.context.view_layer.update()
+            bpy.ops.object.modifier_apply(modifier=dt_mod.name)
+            vg_rm = head_mesh.vertex_groups.get("NeckNormalBlend")
+            if vg_rm:
+                head_mesh.vertex_groups.remove(vg_rm)
+            print(f"[graft] Applied C1 DATA_TRANSFER custom normals across {nb_count} neck verts!")
+    except Exception as e:
+        print(f"[graft] DATA_TRANSFER normal blend warning (non-fatal): {e}")
+
+    # 3c. AUTOMATIC NECK SKIN-TONE COLOR MATCH (while BodyMesh neck is still intact!)
+    if not args.no_skin_match:
+        match_head_skin_to_body(body_mesh, head_mesh, hd_trim_z, b_neck_cx, b_neck_cy)
+
+    # 4. Trim old low-res head off BodyMesh with a 1.4cm tucked internal neck collar (ZERO gap, ZERO z-fighting!)
     bm_b = bmesh.new()
     bm_b.from_mesh(body_mesh.data)
     mw_b = body_mesh.matrix_world
-    del_verts_b = []
+    mw_b_inv = mw_b.inverted()
     hair_kept = 0
-    for v in bm_b.verts:
-        p = mw_b @ v.co
-        if p.z <= hd_trim_z + 0.005:
-            continue
-        if not args.keep_body_hair:
-            del_verts_b.append(v)
-            continue
-        if p.z > hd_crown_z - 0.032:
-            del_verts_b.append(v)
-            continue
-        kz = int(round(p.z * 100.0))
-        s = hd_z_slices.get(kz)
-        in_hd_x = (s is not None and (s[0] - 0.005) <= p.x <= (s[1] + 0.005))
-        if p.y < hd_neck_cy + 0.022:
-            del_verts_b.append(v)
-        else:
-            if s is not None and p.z > hd_chin_z + 0.035 and p.y < s[3] - 0.006 and in_hd_x:
+    trimmed_count = 0
+
+    if not args.keep_body_hair:
+        # Clean horizontal bisect 1.2cm ABOVE hd_trim_z -> solid 1.2cm internal overlap!
+        cut_z = hd_trim_z + 0.012
+        local_co = mw_b_inv @ mathutils.Vector((b_neck_cx, b_neck_cy, cut_z))
+        local_no = (mw_b_inv.to_3x3() @ mathutils.Vector((0.0, 0.0, 1.0))).normalized()
+        geom_b = list(bm_b.verts) + list(bm_b.edges) + list(bm_b.faces)
+        bmesh.ops.bisect_plane(
+            bm_b,
+            geom=geom_b,
+            dist=0.0001,
+            plane_co=local_co,
+            plane_no=local_no,
+            clear_inner=False,
+            clear_outer=True,
+        )
+        # Gently tuck the overlapping 1.2cm internal body collar inward by up to 2.2mm so it NEVER pokes through HD skin
+        for v in bm_b.verts:
+            p = mw_b @ v.co
+            if p.z > hd_trim_z - 0.001 and abs(p.x - b_neck_cx) < 0.080:
+                t = max(0.0, min(1.0, (p.z - (hd_trim_z - 0.001)) / 0.010))
+                rx = p.x - b_neck_cx
+                ry = p.y - b_neck_cy
+                r = math.hypot(rx, ry)
+                if r > 0.01:
+                    s_in = (r - 0.0022 * t) / r
+                    p_new = mathutils.Vector((b_neck_cx + rx * s_in, b_neck_cy + ry * s_in, p.z))
+                    v.co = mw_b_inv @ p_new
+        trimmed_count = len(body_mesh.data.vertices) - len(bm_b.verts)
+    else:
+        hd_pts = [v.co.copy() for v in head_mesh.data.vertices]
+        hd_z_slices = {}
+        for p in hd_pts:
+            kz = int(round(p.z * 100.0))
+            if kz not in hd_z_slices:
+                hd_z_slices[kz] = [p.x, p.x, p.y, p.y]
+            else:
+                s = hd_z_slices[kz]
+                if p.x < s[0]: s[0] = p.x
+                if p.x > s[1]: s[1] = p.x
+                if p.y < s[2]: s[2] = p.y
+                if p.y > s[3]: s[3] = p.y
+
+        # NEVER delete any vertex below hd_trim_z + 0.018 so no face touching the neck seam can ever rip open!
+        del_verts_b = []
+        for v in bm_b.verts:
+            p = mw_b @ v.co
+            if p.z <= hd_trim_z + 0.018:
+                # Tuck the overlapping neck cylinder (front/sides) slightly inward so it backs the seam cleanly
+                if p.z > hd_trim_z - 0.001 and abs(p.x - b_neck_cx) < 0.072 and p.y < hd_neck_cy + 0.042:
+                    t = max(0.0, min(1.0, (p.z - (hd_trim_z - 0.001)) / 0.010))
+                    rx = p.x - b_neck_cx
+                    ry = p.y - b_neck_cy
+                    r = math.hypot(rx, ry)
+                    if r > 0.01:
+                        s_in = (r - 0.0022 * t) / r
+                        p_new = mathutils.Vector((b_neck_cx + rx * s_in, b_neck_cy + ry * s_in, p.z))
+                        v.co = mw_b_inv @ p_new
+                continue
+            if p.z > hd_crown_z - 0.035:
+                del_verts_b.append(v)
+                continue
+            kz = int(round(p.z * 100.0))
+            s = hd_z_slices.get(kz)
+            in_hd_x = (s is not None and (s[0] - 0.008) <= p.x <= (s[1] + 0.008))
+            # Delete all front face/jaw/side-neck verts cleanly up to behind the ear line
+            if p.y < hd_neck_cy + 0.036:
                 del_verts_b.append(v)
             else:
-                hair_kept += 1
+                if s is not None and p.z > hd_chin_z + 0.020 and p.y < s[3] - 0.004 and in_hd_x:
+                    del_verts_b.append(v)
+                else:
+                    hair_kept += 1
+        trimmed_count = len(del_verts_b)
+        bmesh.ops.delete(bm_b, geom=del_verts_b, context="VERTS")
 
-    bmesh.ops.delete(bm_b, geom=del_verts_b, context="VERTS")
     bm_b.to_mesh(body_mesh.data)
     bm_b.free()
     body_mesh.data.update()
-    print(f"[graft] Trimmed {len(del_verts_b)} old body face/neck verts | preserved {hair_kept} long flowing hair verts!")
+    print(f"[graft] Trimmed {trimmed_count} old body face/neck verts | preserved {hair_kept} long hair verts")
 
-    # 5. Rig HDHeadMesh cleanly onto the existing Mixamo Armature by copying EXACT BodyMesh weights
-    #    at the lower neck seam and smoothly blending into 100% mixamorig:Head above the jaw!
+    # 5. Rig HDHeadMesh cleanly onto the existing Mixamo Armature with exact lower-neck weight continuity
     head_mesh.parent = arm
     head_mesh.matrix_parent_inverse = arm.matrix_world.inverted()
     mod = head_mesh.modifiers.new(name="Armature", type="ARMATURE")
@@ -363,7 +558,6 @@ def main():
         if z >= hd_chin_z - 0.005:
             get_vg(b_head).add([v.index], 1.0, "REPLACE")
         else:
-            # Blend from 100% exact BodyMesh nearest-vertex weights at hd_trim_z -> 100% Head at chin!
             t = max(0.0, min(1.0, (z - hd_trim_z) / max(0.015, (hd_chin_z - 0.005) - hd_trim_z)))
             t_head = t * t * (3.0 - 2.0 * t)
             w_acc = {}
@@ -382,7 +576,7 @@ def main():
                 if bw / tot > 1e-4:
                     get_vg(bn).add([v.index], bw / tot, "REPLACE")
 
-    # 6. Fix mixamorig:HeadTop_End bone height to TRUE CROWN HEIGHT (hd_crown_z)
+    # 6. Fix mixamorig:HeadTop_End bone height in TRUE WORLD Z (converting via armature inverse matrix!)
     if b_headtop:
         bpy.ops.object.select_all(action="DESELECT")
         arm.select_set(True)
@@ -391,13 +585,14 @@ def main():
         eb = arm.data.edit_bones[b_headtop]
         delta_top = hd_crown_z - (arm.matrix_world @ eb.head).z
         if abs(delta_top) > 0.01:
-            eb.head.z += delta_top
-            eb.tail.z += delta_top
-            print(f"[graft] Adjusted {b_headtop} by {delta_top:+.3f}m -> crown {hd_crown_z:.3f}m")
+            delta_local = arm.matrix_world.inverted().to_3x3() @ mathutils.Vector((0.0, 0.0, delta_top))
+            eb.head += delta_local
+            eb.tail += delta_local
+            print(f"[graft] Adjusted {b_headtop} by world_z={delta_top:+.3f}m (local={tuple(round(x,3) for x in delta_local)}) -> crown {hd_crown_z:.3f}m")
         bpy.ops.object.mode_set(mode="OBJECT")
         bpy.context.view_layer.update()
 
-    # CRITICAL: Restore POSE mode so glTF exporter writes animated keyframe tracks instead of static REST pose!
+    # CRITICAL: Restore POSE mode so glTF exporter writes animated keyframe tracks!
     arm.data.pose_position = "POSE"
     bpy.context.view_layer.update()
 
