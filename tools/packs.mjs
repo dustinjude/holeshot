@@ -773,6 +773,12 @@ export function compile({dir = DEFAULT_DIR, out = null, lib = null, stats = fals
     if (M.youngOf(id)) o.young = true;
     if (p.shield) o.shield = p.shield;
     if (p.town) o.town = p.town;
+    // The consequence spine's fields, for the live lines: what they want (agenda, else the older ambition), what earns
+    // their time, what draws them in and what ends a conversation.
+    if (p.agenda || p.ambition) o.agenda = p.agenda || p.ambition;
+    if (p.gate) o.gate = p.gate;
+    if (p.turnOn) o.turnOn = p.turnOn;
+    if (p.dealbreaker) o.dealbreaker = p.dealbreaker;
     (talkcast[c] ||= {})[id] = JSON.parse(JSON.stringify(o));
   }
   if (out) {

@@ -44,6 +44,20 @@ const STYLES = ['secure', 'anxious', 'avoidant', 'volatile'];
 const DZ = ['fear', 'thrill', 'proud', 'cold'];
 const SHIELDS = ['romance', 'nightlife', 'betting', 'crime'];
 const SLOTS = ['m', 'a', 'e', 'n'];
+// The consequence spine (docs/tour/STORY_REHAUL_V2.md; src/tour/gossip.js, conseq.js). The three power lanes; what a
+// person's gate measures; the conduct that ends a conversation; the gossip tags the engine prices and speaks (a pack may
+// add its own, which travel but are spoken with the plain line); the tags that are about romance, never used of anyone who
+// cannot be romanced; the clocks people run by themselves; what a demand asks and costs; and what a person may do to you
+// in a live line.
+const FACTIONS = ['vos', 'boyd', 'indie'];
+const GATE_STATS = ['wins', 'clout', 'cash', 'heat', 'bond'];
+const DEALBREAKERS = ['begging', 'snitching', 'lying', 'losing_face'];
+const ROM_TAGS = ['kiss', 'tryst', 'date', 'official', 'split', 'seen', 'clip', 'drift'];
+const CLOCKS = ['drift', 'collect', 'poach'];
+const DEMANDS = ['pay', 'drop', 'beat'];
+const STAKES = ['lock', 'ban', 'heat', 'rumor', 'break'];
+const NEG_ACTS = ['walk_out', 'revoke_access', 'spread_rumor', 'issue_ultimatum', 'tip_heat', 'secret_invite', 'defect_or_betray'];
+const TAG_RE = /^[a-z][a-z0-9_]{1,19}$/;
 // The core of GDD 8.5's never-in-a-prompt list, checked even if tour.json's ban.prompt leaves a word out.
 const PROMPT_CORE = ['sexy', 'sultry', 'seductive', 'lingerie', 'nude', 'gore', 'corpse', 'in the style of'];
 // The fence (bible 1.6), checked even if tour.json's ban.gta leaves a name out.
@@ -76,11 +90,14 @@ const KEYS = {
     'dates', 'haps', 'press', 'lang', 'shows'],
   // A show (music.js, K6): in a town's city.json shows, or tour.json rules.music.shows for tr's label shows.
   show: ['label', 'at', 'pay', 'window', 'wmod', 'great', 'ok', 'miss'],
-  place: ['n', 'kind', 'roles', 'o', 'venue', 'p', 'pn', 'acts', 'map', 'dim', 'lodge'],
+  place: ['n', 'kind', 'roles', 'o', 'venue', 'p', 'pn', 'acts', 'map', 'dim', 'lodge', 'district'],
   act: ['id', 'at', 'label', 'slot', 'cost', 'en', 'xp', 'ride', 'fx', 'when', 'need'],
   plan: ['label', 'at', 'slot', 'cost', 'en'],
   person: ['n', 'full', 'age', 'g', 'rom', 'town', 'dz', 'role', 'v', 'know', 'cold', 'mood', 'look', 'wear', 'sched', 'ties', 'treat', 'moods',
-    'guest', 'cast', 'style', 'tones', 'sp0', 'lock', 'tour', 'ri', 'gear', 'ski', 'trav', 'wait', 'ambition', 'young', 'shield', 'refs', 'start'],
+    'guest', 'cast', 'style', 'tones', 'sp0', 'lock', 'tour', 'ri', 'gear', 'ski', 'trav', 'wait', 'ambition', 'young', 'shield', 'refs', 'start',
+    // The consequence spine: what they want, what earns their time, what draws them and what ends a conversation, whose side
+    // they are on, the place that is theirs to close, and what they may do to you in a live line.
+    'agenda', 'gate', 'turnOn', 'dealbreaker', 'rivalOf', 'allyOf', 'venue', 'acts'],
   lines: ['greet', 'chats', 'react', 'race', 'beats', 'dates', 'calls', 'texts', 'home', 'morning', 'leak', 'ult', 'dock', 'epi', 'follow', 'seam'],
   seam: ['id', 'when', 'say', 'ch', 'v'],
   seamx: ['x', 'when'],
@@ -131,6 +148,11 @@ const WHEN = {
   dates: 'o',
   // Added 1 Dec 2026: you are ruined (GDD 10: the ski sold or Bay 7 lost).
   ruined: 'b',
+  // Added 6 Dec 2026, the consequence spine: the lane you committed to ("none" for no lane); the owner is not speaking to
+  // you, or is done with you for good; the owner has heard a fact with one of these tags; you have passed the owner's gate;
+  // a place is closed to you; a fact is alive (a tag, or {tag, target, leaked}); the owner has an open demand (true, false,
+  // its id, or pay, drop or beat); the district you are in; one of the owner's clocks has run this leg.
+  faction: 's', locked: 'b', banned: 'b', heard: 's', gate: 'b', ban: 's', rumor: 'x', ultopen: 'x', district: 's', clock: 's',
 };
 const RESULT_KEYS = ['res', 'ahead', 'behind', 'rres', 'raced', 'rr'];
 const MOTO1_KEYS = ['m1', 'contact', 'mahead', 'mbehind', 'rm1', 'rdnf1'];
@@ -140,7 +162,9 @@ const FX = new Set(['b', 't', 'scar', 'bk', 'tk', 'cash', 'mood', 'en', 'pmood',
   'fly', 'call', 'text', 'cx', 'promise', 'ult', 'adr', 'pair', 'epi', 'keep', 'slots', 'sleep', 'go', 'cue', 'skip', 'forfeit', 'dirty', 'debt',
   'roof', 'claim', 'lheat', 'case', 'desc', 'pinch', 'run', 'fol', 'clip', 'post', 'spm', 'spon', 'unspon', 'mrep', 'track', 'show', 'press',
   'edge', 'rform', 'fear', 'grudge', 'respect', 'wear', 'fix', 'part', 'holder', 'card', 'side', 'band', 'bet', 'qualdrop', 'rental', 'ride',
-  'jlall', 'know', 'sold']);
+  'jlall', 'know', 'sold',
+  // Added 6 Dec 2026, the consequence spine (gossip.js, conseq.js).
+  'rumor', 'hush', 'spread', 'faction', 'betray', 'lock', 'unlock', 'ban', 'unban', 'ov', 'offend']);
 const CRIME_FX = ['run', 'heat', 'lheat', 'desc', 'pinch', 'case'];
 const CRIME_WHEN = ['bars', 'barsx', 'heat', 'heatx', 'desc'];
 const BOOK_FX = ['bet', 'band', 'dirty'];
@@ -256,7 +280,8 @@ function bibleBeats() {
 // choice's own owner (the kernel reads a host's choices against the host and a part's against the part's owner), so they
 // clash only when both choices are about the same person (same false: different owners).
 const PERSON_WHEN = new Set(['st', 'stx', 'b', 'bx', 't', 'tx', 'know', 'mood', 'sp', 'spx', 'jl', 'jlx', 'wo', 'wox', 'rom', 'claim', 'excl', 'hid',
-  'trav', 'taken', 'here', 'saw', 'sec', 'secfrom', 'lied', 'told', 'bidr', 'cxa', 'ult', 'ultdue', 'style', 'dz', 'promise', 'cast']);
+  'trav', 'taken', 'here', 'saw', 'sec', 'secfrom', 'lied', 'told', 'bidr', 'cxa', 'ult', 'ultdue', 'style', 'dz', 'promise', 'cast',
+  'locked', 'banned', 'heard', 'gate', 'ultopen', 'clock']);
 function needsClash(a, b, same = true) {
   if (!isObj(a) || !isObj(b)) return false;
   if (!same) { const strip = o => Object.fromEntries(Object.entries(o).filter(([k]) => !PERSON_WHEN.has(k))); a = strip(a); b = strip(b); }
@@ -516,6 +541,23 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
         else if (x !== 'default') sideReads.push({x, file, path: p});
       }
       if (k === 'keep') for (const x of arr(v)) keepReads.push({x, file, path: p});
+      // The consequence spine.
+      if (k === 'faction') for (const x of arr(v)) if (!FACTIONS.includes(x) && x !== 'none') say('WHEN', file, p, `faction "${x}" is not one of ${FACTIONS.join(', ')} or none`);
+      if (k === 'heard') for (const x of arr(v)) if (typeof x !== 'string' || !TAG_RE.test(x)) say('WHEN', file, p, `heard takes gossip tags, not "${x}"`);
+      if (k === 'ban' && ctx.c) for (const x of arr(v)) if (!placeOK(x, ctx.c)) say('REF', file, p, `place "${x}" does not exist in ${ctx.c}`);
+      if (k === 'rumor') {
+        if (typeof v === 'string') { if (!TAG_RE.test(v)) say('WHEN', file, p, `rumor takes a gossip tag, not "${v}"`); }
+        else if (!isObj(v)) say('WHEN', file, p, 'rumor is a gossip tag, or {tag, target, leaked}');
+        else {
+          for (const x of Object.keys(v)) if (!['tag', 'target', 'leaked'].includes(x)) say('WHEN', file, p, `rumor takes tag, target, leaked, not "${x}"`);
+          for (const x of arr(v.tag)) if (typeof x !== 'string' || !TAG_RE.test(x)) say('WHEN', file, p, `rumor tag "${x}" is not a gossip tag`);
+          if (v.target != null) personRef(v.target, file, p);
+          if (v.leaked != null && typeof v.leaked !== 'boolean') say('WHEN', file, p, 'rumor leaked is true or false');
+        }
+      }
+      if (k === 'ultopen' && !(typeof v === 'boolean' || (typeof v === 'string' && /^[a-z0-9_]+$/.test(v)))) say('WHEN', file, p, 'ultopen takes true, false, a demand id, or pay, drop or beat');
+      if (k === 'district') for (const x of arr(v)) if (typeof x !== 'string' || !ID_RE.test(x)) say('WHEN', file, p, `district "${x}" is not a district or place id`);
+      if (k === 'clock') for (const x of arr(v)) if (!CLOCKS.includes(x)) say('WHEN', file, p, `clock "${x}" is not one of ${CLOCKS.join(', ')}`);
     }
   }
   const seenRefs = [], cueRefs = [], runRefs = [], showRefs = [];
@@ -596,6 +638,80 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
         if (w !== 'boyd' && w !== 'vos' && !people[w]) personRef(w, file, p);
       } }
       if (k === 'trav' || k === 'epi' || k === 'excl' || k === 'hid') {/* values are checked by the engine */}
+      // ---------- the consequence spine ----------
+      // rumor: a gossip tag, or {tag, x, secret, witness, about, w, feed}. x is the line people say (never the player's
+      // name: gossip may be about crime); about is who it is about (the owner unless given; null for nobody); witness is
+      // who saw a secret (a person, or false for nobody). A tag about romance is never about someone young.
+      if (k === 'rumor') {
+        const o = typeof v === 'string' ? {tag: v} : v;
+        if (!isObj(o) || typeof o.tag !== 'string' || !TAG_RE.test(o.tag)) say('FX', file, p, 'rumor is a gossip tag (lowercase, 2 to 20 letters), or {tag, x, secret, witness, about, w, feed}');
+        else {
+          for (const x of Object.keys(o)) if (!['tag', 'x', 'secret', 'witness', 'about', 'w', 'feed'].includes(x)) say('FX', file, `${p}.${x}`, `rumor takes tag, x, secret, witness, about, w, feed, not "${x}"`);
+          if (o.x != null && (typeof o.x !== 'string' || /\{(me|mylast)\}/.test(o.x))) say('CRIMEME', file, `${p}.x`, 'a rumour line is a string and never prints {me} or {mylast}');
+          if (o.about != null) personRef(o.about, file, `${p}.about`);
+          if (o.witness != null && o.witness !== false) personRef(o.witness, file, `${p}.witness`);
+          if (o.w != null && typeof o.w !== 'number') say('FX', file, `${p}.w`, 'rumor w (how much it matters) is a number');
+          const who = o.about !== undefined ? o.about : ctx.k;
+          if (ROM_TAGS.includes(o.tag) && typeof who === 'string' && people[who] && (M.youngOf(who) || people[who].p.rom !== 1 || arr(people[who].p.shield).includes('romance')))
+            say('YOUNG', file, p, `rumor "${o.tag}" is about romance, and ${who} is never romanced`);
+        }
+      }
+      if ((k === 'hush' || k === 'spread') && !(v === true || (typeof v === 'string' && TAG_RE.test(v)))) say('FX', file, p, `${k} is true or a gossip tag`);
+      if ((k === 'faction' || k === 'betray') && !FACTIONS.includes(v)) say('FX', file, p, `${k} is one of ${FACTIONS.join(', ')}`);
+      // lock: days (1 to 5), "ban", or {days, ban, why, amend}. amend is the way back: "none", or {pay: dollars},
+      // {race: 1} or {ditch: person} (several may be given).
+      if (k === 'lock') {
+        const okDays = n => Number.isInteger(n) && n >= 1 && n <= 5;
+        if (isObj(v)) {
+          for (const x of Object.keys(v)) if (!['days', 'ban', 'why', 'amend'].includes(x)) say('FX', file, `${p}.${x}`, `lock takes days, ban, why, amend, not "${x}"`);
+          if (v.days != null && !okDays(v.days)) say('FX', file, `${p}.days`, 'lock days is a whole number from 1 to 5');
+          if (v.why != null && (typeof v.why !== 'string' || !TAG_RE.test(v.why))) say('FX', file, `${p}.why`, 'lock why is a short lowercase code');
+          if (v.amend != null && v.amend !== 'none') {
+            if (!isObj(v.amend) || !Object.keys(v.amend).length) say('FX', file, `${p}.amend`, 'amend is "none", or {pay: dollars}, {race: 1} or {ditch: person}');
+            else for (const [a, x] of Object.entries(v.amend)) {
+              if (a === 'pay') { if (!(typeof x === 'number' && x > 0)) say('FX', file, `${p}.amend.pay`, 'amend pay is a number of dollars'); }
+              else if (a === 'race') { if (x !== 1 && x !== true) say('FX', file, `${p}.amend.race`, 'amend race is 1'); }
+              else if (a === 'ditch') personRef(x, file, `${p}.amend.ditch`);
+              else say('FX', file, `${p}.amend.${a}`, `amend takes pay, race, ditch, not "${a}"`);
+            }
+          }
+        } else if (!(v === 'ban' || okDays(v))) say('FX', file, p, 'lock is days (1 to 5), "ban", or {days, ban, why, amend}');
+      }
+      if (k === 'unlock' && v !== true) say('FX', file, p, 'unlock is true');
+      // ban closes a place: true (the owner's own), a place, or {at, days, why}. unban opens one: true or a place.
+      if (k === 'ban') {
+        const at = isObj(v) ? v.at : v;
+        if (isObj(v)) for (const x of Object.keys(v)) if (!['at', 'days', 'why'].includes(x)) say('FX', file, `${p}.${x}`, `ban takes at, days, why, not "${x}"`);
+        if (isObj(v) && v.days != null && !(Number.isInteger(v.days) && v.days >= 1 && v.days <= 7)) say('FX', file, `${p}.days`, 'ban days is a whole number from 1 to 7');
+        if (at !== true && typeof at !== 'string') say('FX', file, p, 'ban is true (the owner\'s own place), a place, or {at, days, why}');
+        else if (typeof at === 'string' && ctx.c && !placeOK(at, ctx.c, {setOK: false})) say('REF', file, p, `place "${at}" does not exist`);
+      }
+      if (k === 'unban') {
+        if (v !== true && typeof v !== 'string') say('FX', file, p, 'unban is true (every door the owner closed) or a place');
+        else if (typeof v === 'string' && ctx.c && !placeOK(v, ctx.c, {setOK: false})) say('REF', file, p, `place "${v}" does not exist`);
+      }
+      // ov: [place, slots]: the owner is at that place that many slots from now (the next slot unless given).
+      if (k === 'ov') {
+        if (!Array.isArray(v) || v.length < 1 || v.length > 2 || typeof v[0] !== 'string' || (v[1] != null && !(Number.isInteger(v[1]) && v[1] >= 0 && v[1] <= 8))) say('FX', file, p, 'ov is [place, slots]: slots a whole number from 0 to 8');
+        else if (ctx.c && !placeOK(v[0], ctx.c, {setOK: false})) say('REF', file, p, `place "${v[0]}" does not exist`);
+      }
+      if (k === 'offend' && !DEALBREAKERS.includes(v)) say('FX', file, p, `offend is one of ${DEALBREAKERS.join(', ')}`);
+      // ult with an object is a demand: {id, tpl, o, n, slots, stake, label, shown}. Its id is the flag the engine sets
+      // when a pay or beat demand is met, so it follows the flag rule.
+      if (k === 'ult' && isObj(v)) {
+        for (const x of Object.keys(v)) if (!['id', 'tpl', 'o', 'n', 'slots', 'stake', 'label', 'shown'].includes(x)) say('FX', file, `${p}.${x}`, `a demand takes id, tpl, o, n, slots, stake, label, shown, not "${x}"`);
+        if (!DEMANDS.includes(v.tpl)) say('FX', file, `${p}.tpl`, `a demand's tpl is one of ${DEMANDS.join(', ')}`);
+        if (v.tpl === 'pay' && !(typeof v.n === 'number' && v.n > 0)) say('FX', file, `${p}.n`, 'a pay demand has n, a number of dollars');
+        if (v.tpl === 'drop' || v.tpl === 'beat') personRef(v.o, file, `${p}.o`);
+        if (v.tpl === 'drop' && typeof ctx.k === 'string' && people[ctx.k] && (M.youngOf(ctx.k) || people[ctx.k].p.rom !== 1)) say('YOUNG', file, p, `a drop demand is a lover's: ${ctx.k} is never romanced`);
+        if (v.slots != null && !(Number.isInteger(v.slots) && v.slots >= 1 && v.slots <= 16)) say('FX', file, `${p}.slots`, 'a demand\'s slots is a whole number from 1 to 16');
+        if (v.stake != null && !STAKES.includes(v.stake)) say('FX', file, `${p}.stake`, `a demand's stake is one of ${STAKES.join(', ')}`);
+        if (v.label != null && typeof v.label !== 'string') say('FX', file, `${p}.label`, 'a demand\'s label is a string');
+        if (v.id != null) {
+          if (!flagNameOK(v.id)) pendOr(pendId(v.id), 'ID', file, `${p}.id`, `demand id "${v.id}" must start with a pack code or a tr person's id and _`);
+          else (flagSets[v.id] ||= []).push({file, path: p, ctx});
+        }
+      }
     }
   }
 
@@ -627,6 +743,7 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
           for (const r of arr(pl.roles)) { if (!roles.has(r)) say('REF', cf, `${pp}.roles`, `role "${r}" is not in tour.json roles`); declared.add(r); }
           if (pl.venue === true) { venues++; if (!arr(pl.roles).includes('pits')) say('SHAPE', cf, pp, 'the venue must carry the pits role'); }
           for (const a of arr(pl.acts)) if (!arr(city.acts).some(x => x?.id === a)) say('REF', cf, `${pp}.acts`, `act "${a}" is not in acts`);
+          if (pl.district != null && (typeof pl.district !== 'string' || !ID_RE.test(pl.district))) say('SHAPE', cf, `${pp}.district`, 'district is a lowercase id (2 to 10 letters and digits)');
         }
         const raceTown = M.legs.some(g => g.c === c && g.kind === 'race');
         if (raceTown) {
@@ -730,6 +847,22 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
         }
       }
       for (const k of Object.keys(p.ties || {})) personRef(k, pf, `${id}.ties`);
+      // The consequence spine's fields, all optional: the engine reads sensible behaviour from what is there without them.
+      if (p.agenda != null && typeof p.agenda !== 'string') say('SHAPE', pf, `${id}.agenda`, 'agenda is a string: what they want right now, with or without you');
+      if (p.gate != null) {
+        const g = p.gate;
+        if (!isObj(g) || Object.keys(g).some(x => !['stat', 'min', 'refusal'].includes(x)) || !GATE_STATS.includes(g.stat) || typeof g.min !== 'number' || typeof g.refusal !== 'string' || !g.refusal.trim())
+          say('SHAPE', pf, `${id}.gate`, `gate is {stat: ${GATE_STATS.join('|')}, min: a number, refusal: the line that brushes you off}`);
+      }
+      if (p.turnOn != null && !(Array.isArray(p.turnOn) && p.turnOn.every(x => typeof x === 'string' && TAG_RE.test(x)))) say('SHAPE', pf, `${id}.turnOn`, 'turnOn lists short lowercase words (danger, bold, status)');
+      if (p.dealbreaker != null && !(Array.isArray(p.dealbreaker) && p.dealbreaker.every(x => DEALBREAKERS.includes(x)))) say('SHAPE', pf, `${id}.dealbreaker`, `dealbreaker lists ${DEALBREAKERS.join(', ')}`);
+      for (const f of ['rivalOf', 'allyOf']) if (p[f] != null) {
+        if (!Array.isArray(p[f])) say('SHAPE', pf, `${id}.${f}`, `${f} is a list of person ids`);
+        else for (const k of p[f]) { if (k === id) say('SHAPE', pf, `${id}.${f}`, `${id} cannot be in their own ${f}`); else personRef(k, pf, `${id}.${f}`); }
+      }
+      if (p.venue != null && (c === 'tr' || !placeOK(p.venue, c, {roleOK: false, setOK: false, crossOK: false}))) say('REF', pf, `${id}.venue`, c === 'tr' ? 'venue is for town people: a place of their own town' : `venue "${p.venue}" is not a place in ${c}`);
+      if (p.acts != null && !(Array.isArray(p.acts) && p.acts.every(x => NEG_ACTS.includes(x)))) say('SHAPE', pf, `${id}.acts`, `acts lists ${NEG_ACTS.join(', ')}`);
+      if (arr(p.acts).includes('secret_invite') && (p.rom !== 1 || M.youngOf(id))) say('YOUNG', pf, `${id}.acts`, 'secret_invite is only for someone who can be romanced');
       if (p.sched != null) schedCheck(id, c, p.sched, pf, `${id}.sched`, false);
       if (p.guest) {
         const g = p.guest, s = (g.launch || 0) + (g.corner || 0) + (g.chopR || 0);
@@ -1445,7 +1578,8 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
       const at = o.at || panels[0]?.p?.bg;
       if (P[it.c]?.city && drinkAt.length && at && !drinkAt.includes(at)) say('DRINK', f, it.path, `drinks are served only at ${drinkAt.join(', ')}`);
     }
-    const romFx = fxOf(it).some(x => ROMANCE_FX.some(k => k in x.fx));
+    // A demand to pay or to beat someone (ult with an object) is not romance; a demand to drop someone is.
+    const romFx = fxOf(it).some(x => ROMANCE_FX.some(k => k in x.fx && !(k === 'ult' && isObj(x.fx.ult) && x.fx.ult.tpl !== 'drop')));
     const kissPanels = panels.filter(x => x.p.kind === 'kiss');
     for (const id of inFrame) {
       if (!people[id]) continue;
@@ -1804,9 +1938,16 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
       }
       if (['when', 'need', 'lock', 'sched', 'ties', 'refs', 'start', 'cast', 'guest', 'map', 'o', 'acts', 'ride', 'odds', 'remember', 'id', 'k', 'leg',
         'slot', 'wd', 'at', 'bg', 'kind', 'insert', 'var', 'in', 'hub', 'plan', 'photo', 'tag', 'ev', 'allow', 'deny', 'lang', 'drink', 'roles',
-        'lodge', 'accent', 'c', 'country', 'tones', 'style', 'dz', 'moods', 'shield', 'xp', 'who', 'pic', 'limit', 'arc', 'tone'].includes(k) && !(k === 'ev' && /city\.json$/.test(file) && !path)) return 'skip';
+        'lodge', 'accent', 'c', 'country', 'tones', 'style', 'dz', 'moods', 'shield', 'xp', 'who', 'pic', 'limit', 'arc', 'tone',
+        // the consequence spine's enum and reference fields
+        'turnOn', 'dealbreaker', 'rivalOf', 'allyOf', 'venue', 'district', 'stat'].includes(k) && !(k === 'ev' && /city\.json$/.test(file) && !path)) return 'skip';
+      // A gate's refusal is said to the player: it is held to the caption length like any line.
+      if (k === 'refusal' && /people\.json$/.test(file)) return 'len';
       if (k === 'site' && /runs\.json$/.test(file)) return 'skip';
-      if (parent === 'fx') return ['log', 'news', 'keep'].includes(k) ? 'text' : k === 'clip' ? 'clip' : 'skip';
+      // Inside an fx only a few values are words: a log or news line, a clip's caption, and (in a rumor or a demand) the
+      // line people say (x) and the demand's label, both held to the caption length.
+      if (parent === 'fx') return ['log', 'news', 'keep'].includes(k) ? 'text' : k === 'clip' ? 'clip' : k === 'rumor' || k === 'ult' ? 'fxo' : 'skip';
+      if (parent === 'fxo') return k === 'x' || k === 'label' ? 'len' : 'skip';
       if (k === 'fx') return 'fx';
       if (['shot', 'p', 'pn', 'look', 'wear', 'doing', 'world', 'gear', 'ski'].includes(k)) return 'prompt';
       if (/city\.json$/.test(file) && k === 'ev') return 'prompt';
@@ -1823,7 +1964,7 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
       return parent === 'say' ? 'say' : parent === 'clip' ? 'clip' : parent || 'walk';
     }
     function str(file, c, s, path, cls, x) {
-      if (cls === 'skip' || cls === 'fx' || cls === 'walk' || cls == null) return;
+      if (cls === 'skip' || cls === 'fx' || cls === 'fxo' || cls === 'walk' || cls == null) return;
       if (cls === 'say' && !/\]\[1\]$|\[\d+\]\[1\]$/.test(path)) return;
       if (cls === 'clip' && !/\[1\]$/.test(path)) return;
       const g = gtaRe(s); if (g) say('GTANAME', file, path, `"${g}" is fenced`);
@@ -1901,7 +2042,8 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
         if (!isObj(p)) continue;
         const ctx = {speaker: null, speakers: [], who: [id], prevNames: []};
         const one = (s, path) => { if (typeof s === 'string') pronounCheck(rel, `${id}.${path}`, s, ctx); };
-        for (const k of ['role', 'v', 'cold', 'ambition']) one(p[k], k);
+        for (const k of ['role', 'v', 'cold', 'ambition', 'agenda']) one(p[k], k);
+        if (isObj(p.gate)) one(p.gate.refusal, 'gate.refusal');
         if (isObj(p.mood)) for (const [m, s] of Object.entries(p.mood)) one(s, `mood.${m}`);
         arr(p.know).forEach((s, i) => one(s, `know[${i}]`));
       }

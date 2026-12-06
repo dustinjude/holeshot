@@ -50,6 +50,8 @@ const A = await page();
 const api = A.w.CITY.api, t = A.t;
 ok(!!api && typeof api.present === 'function', 'window.CITY.api exists without the test hooks being needed', A.errors.join(' | '));
 ok(api.ready() === false && api.talkTo('marin') === false && api.go('club') === false, 'before a season starts nothing can be done and nothing throws');
+ok(api.worldState() === null && api.rumors().length === 0 && api.ultimatums().length === 0 && Object.keys(api.lockouts()).length === 0 && api.districts().length === 0,
+  'before the packs are loaded the world getters are empty and nothing throws');
 A.R.getElementById('adult').click(); await settle();
 let closed = 0, changes = 0; const off = api.onSceneClosed(() => closed++); api.onChange(() => changes++);
 A.R.getElementById('begin').click();
@@ -95,6 +97,35 @@ ok(api.headless(true) === true && host.classList.contains('api-headless') && api
 ok(api.headless(false) === false && !host.classList.contains('api-headless'), 'headless(false) puts the story\'s own screen back');
 off(); const c1 = closed; api.talkTo('marin'); while (api.hasNext()) api.next(); sc = api.scene(); if (sc) api.pickChoice(sc.choices.findIndex(c => c.label === 'Leave'));
 ok(closed === c1, 'the function onSceneClosed returned stops the calls');
+// what the world is doing back: five read-only getters (gossip.js, conseq.js)
+{
+  const J = x => JSON.stringify(x), S = () => t.S;
+  S().rumors.length = 0; S().ult.length = 0;
+  const ws = api.worldState();
+  ok(J(Object.keys(ws)) === J(['faction', 'heatBars', 'wantedDesc', 'activeGate', 'lockedDistricts', 'endingReady']) && ws.faction === null && ws.heatBars === 0
+    && ws.wantedDesc === null && ws.activeGate === null && J(ws.lockedDistricts) === '[]' && ws.endingReady === false, 'worldState() on a fresh season: no lane, no bars, nothing closed', J(ws));
+  ok(J(api.rumors()) === '[]' && J(api.ultimatums()) === '[]' && J(api.lockouts()) === '{}', 'rumors(), ultimatums() and lockouts() are empty on a fresh season');
+  const ds = api.districts(), ids = api.places().map(p => p.id);
+  ok(ds.length === ids.length && ds.every(d => ids.includes(d.id) && J(d.places) === J([d.id]) && d.locked === false && d.lockReason === null && d.heatRisk === 0 && Array.isArray(d.present))
+    && J(Object.keys(ds[0])) === J(['id', 'name', 'locked', 'lockReason', 'heatRisk', 'present', 'places']), 'districts(): one a place until a pack names districts, each open and cold', J(ds));
+  ok(ds.find(d => d.id === S().at).present.includes('marin') === api.present().includes('marin'), 'a district names who is in it now');
+  // a lockout, a fact, a demand and heat show up
+  t.did1(() => { t.lockSet('marin'); t.demandAdd('marin', {tpl: 'pay', n: 100, slots: 4, shown: 1}); S().heat = 45; S().desc = {hull: S().me.liv.hull, trim: S().me.liv.trim, num: S().me.num, seen: [], dn: S().dn}; });
+  const lo = api.lockouts(), rs = api.rumors(), us = api.ultimatums(), w2 = api.worldState();
+  ok(J(Object.keys(lo)) === '["marin"]' && J(Object.keys(lo.marin)) === J(['untilDay', 'reason', 'banned', 'amend']) && lo.marin.untilDay === S().dn + 2 && lo.marin.banned === false, 'a lock shows in lockouts()', J(lo));
+  ok(rs.length === 1 && J(Object.keys(rs[0])) === J(['id', 'tag', 'text', 'actor', 'target', 'where', 'day', 'slot', 'leaked']) && rs[0].tag === 'walkout' && rs[0].target === 'marin' && rs[0].text === 'Marin is not speaking to you.',
+    'and as a fact in rumors(), with words for a feed', J(rs));
+  ok(us.length === 1 && J(Object.keys(us[0])) === J(['id', 'who', 'label', 'dueDay', 'dueSlot', 'stakes']) && us[0].who === 'marin' && /^Pay Marin \$100 by/.test(us[0].label), 'a demand shows in ultimatums()', J(us));
+  ok(w2.heatBars === 2 && typeof w2.wantedDesc === 'string' && /ski$/.test(w2.wantedDesc) && !/jet/i.test(w2.wantedDesc), 'worldState() shows the bars and the hull the patrol is after', J(w2));
+  ok(api.districts().find(d => d.id === 'dock').heatRisk === 3 && api.districts().find(d => d.id === 'club').heatRisk === 0, 'the patrol is likeliest on the water');
+  // copies, never the save
+  const before = J(S());
+  lo.marin.untilDay = 99; lo.nobody = {}; rs[0].tag = 'x'; rs.length = 0; us[0].label = 'x'; w2.lockedDistricts.push('club'); api.districts()[0].places.push('x'); api.districts()[0].present.push('x');
+  ok(J(S()) === before && api.lockouts().marin.untilDay === S().dn + 2 && api.rumors()[0].tag === 'walkout' && api.ultimatums()[0].label !== 'x' && J(api.worldState().lockedDistricts) === '[]',
+    'what the getters return is a copy: changing it changes nothing');
+  ok(api.rumors(0).length === 0 && api.rumors(1).length === 1, 'rumors(limit) keeps to its limit');
+  t.did1(() => { t.lockLift('marin'); S().ult.length = 0; S().heat = 0; S().desc = null; });
+}
 ok(A.errors.length === 0, 'no page errors', A.errors.join(' | '));
 rmSync(TMP, {recursive: true, force: true});
 console.log(`${n - fails}/${n} passed`);

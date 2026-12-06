@@ -21,6 +21,8 @@ function crime(n,o={}){
   if(!n)return;if(n<0)return heatAdd(n);
   const H=RK("heat");if(o.run&&S.fol>=H.fameFrom)n+=H.fame;
   heatAdd(n);conduct("heat");
+  // gossip.js hears of conduct through this: enough of it, and the patrol asking round is news.
+  if(HOOK.onCrime)HOOK.onCrime(n);
 }
 FX.heat=v=>{if(v>0)crime(v);else heatAdd(v)};
 FX.lheat=v=>{const g=leg();if(g&&g.heat==="local"){const a=lightBars();S.lheat[S.c]=cl((S.lheat[S.c]||0)+v);const b=lightBars();if(b>a)barsWake(a,b)}};

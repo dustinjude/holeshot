@@ -916,6 +916,8 @@ function wGrudgeFinish(k,cfg,rep){
   }
   ws.grDay=S.dn;
   const won=typeof rideWon==="function"?rideWon(rep):!!rep.win;
+  // conseq.js hears the result through this: a win can end a lockout or settle a demand.
+  if(HOOK.onGrudge)HOOK.onGrudge(k,won);
   const g=S.grudge||(S.grudge={w:0,l:0,streak:0,last:null});
   const enCost=lvl("fit")>=3?8:12;
   S.en=cl(S.en-enCost);

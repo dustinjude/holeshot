@@ -125,8 +125,9 @@ const WHEN={
   sec:(v,k)=>S.sec.some(s=>s.k===k&&!s.out&&s.w>=v), secfrom:(v,k)=>S.sec.some(s=>(s.o===k||s.o==="*")&&s.k!==k&&!s.out&&s.w>=v),
   lied:(v,k)=>pk_(k,p=>p.lied>=v), told:(v,k)=>pk_(k,p=>!!p.told===v),
   bidr:(v,k)=>pk_(k,p=>(p.bid[0]?p.bid[1]/p.bid[0]:1)>=v), cxa:(v,k)=>pk_(k,p=>p.cx<0||S.dn-p.cx>=v),
-  ult:(v,k)=>S.ult.some(u=>u.k===k&&!u.done&&(v===true||u.id===v))===(v!==false),
-  ultdue:(v,k)=>S.ult.some(u=>u.k===k&&!u.done&&u.due===S.dn)===v,
+  // Written ultimatums only: a demand (a row with kind, conseq.js) is read by ultopen.
+  ult:(v,k)=>S.ult.some(u=>u.k===k&&!u.kind&&!u.done&&(v===true||u.id===v))===(v!==false),
+  ultdue:(v,k)=>S.ult.some(u=>u.k===k&&!u.kind&&!u.done&&u.due===S.dn)===v,
   style:(v,k)=>!!P[k]&&inr(P[k].style,v), dz:(v,k)=>!!P[k]&&inr(P[k].dz,v),
   promise:(v,k)=>pk_(k,p=>!!p.prom&&p.prom.r===rnd()&&p.prom.ok===v),
   cast:(v,k)=>!!P[k]&&inr(HOOK.castOf(k),v),
@@ -610,6 +611,8 @@ function playDate(k,d,pl){
   // A played date is seen like a beat, so seen:"ari_d_colada" reads it.
   markB(d.id);
   fxDo(k,Object.assign({sp:first?6:2},d.fx||{}));if(p.st<2){if(typeof setSt==="function")setSt(k,2);else p.st=2}
+  // gossip.js hears of the date through this: seen, unless the two of you are hidden.
+  if(HOOK.onDate)HOOK.onDate(k);
   const ch=choices(k,d.ch,t,()=>afterScene(1));
   cut(t,arr(d.scene).map(pn=>Object.assign({_k:k},pn)),ch.length?ch:[["Walk home",()=>afterScene(1)]],{src:d.id,k});
 }

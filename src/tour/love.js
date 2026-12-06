@@ -37,6 +37,8 @@ function setSt(k,s){
   if(s===4){p.excl=0;p.nagd=null;p.endq=0;
     // A fling that ended badly holding a crime secret about you can reach the case (tech 6.1, tr_case_tip).
     if(P[k]&&P[k].town==="heart"&&S.sec.some(x=>x.k===k&&x.kind==="crime"&&!x.done))flagSet("tr_case_tip")}
+  // gossip.js hears a change of state (going official, a split) through this.
+  if(HOOK.onSt)HOOK.onSt(k,old,s);
 }
 // Flirting starts with spark 20+ and bond 28+, and falls back to none when spark drops under 15 (romance brief 2.3).
 function stateTick(k){
@@ -60,7 +62,8 @@ function spAdd(k,v){
 // Jealousy only for someone with a claim on you, or a crush (spark 50+), and scaled by their style.
 function jlAdd(k,v){
   const p=S.pp[k];if(!p||!P[k]||!v)return;
-  if(v>0){if(!(claimK(k)||p.sp>=50)||youngK(k))return;v*=styleX(k)}
+  // jlAt is the slot jealousy last rose, so the gossip bus does not charge again for a scene that already did.
+  if(v>0){if(!(claimK(k)||p.sp>=50)||youngK(k))return;v*=styleX(k);p.jlAt=now()}
   p.jl=cl(p.jl+v);
 }
 const woAdd=(k,v)=>{const p=S.pp[k];if(p&&P[k])p.wo=cl(p.wo+v)};
@@ -385,29 +388,37 @@ EV.morn=k=>{const b=arr(LN[k]&&LN[k].morning).find(x=>!seenB(x)&&whenOk(k,x.when
 // made (its scene, or a panel with the demand). The day after it is due it resolves: met when its when holds (heat under
 // 20, a forfeit flag, the other an ex, All in...), or, for an ult with no when, when the flag named by its id is set;
 // missed otherwise. Without written outcomes, met gives bond and trust +10 and missed is a break.
+//
+// S.ult also holds demands (conseq.js): rows with kind:"demand", made by an ult effect whose value is an object, timed
+// to a slot (dueSl) instead of a dawn, with their own caps and outcomes. The cap of two here counts written ones only.
+const ultDue=u=>u.dueSl!=null?now()>u.due*SL().length+u.dueSl:S.dn>u.due;
 FX.ult=(v,k,p)=>{
-  if(!p)return;v=arr(v);
-  if(S.ult.filter(u=>u.k===k).length>=2){note(whoName(k)+" has made two ultimatums already");return}
+  if(!p)return;
+  if(v&&typeof v==="object"&&!Array.isArray(v)){demandAdd(k,v);return}
+  v=arr(v);
+  if(S.ult.filter(u=>u.k===k&&!u.kind).length>=2){note(whoName(k)+" has made two ultimatums already");return}
   const rec=arr(LN[k]&&LN[k].ult).find(x=>x.id===v[0])||{};
   S.ult.push({k,id:v[0],due:S.dn+(v[1]||rec.days||3),done:0,shown:rec.scene||rec.demand?0:1});p.ult=v[0];
   if(rec.scene||rec.demand)pq("ult:"+k);
 };
 function ultStart(k){
-  if(S.ult.filter(u=>u.k===k).length>=2)return false;
+  if(S.ult.filter(u=>u.k===k&&!u.kind).length>=2)return false;
   const rec=arr(LN[k]&&LN[k].ult).find(x=>!S.ult.some(u=>u.k===k&&u.id===x.id));
   if(!rec)return false;FX.ult([rec.id,rec.days],k,pp(k));return true;
 }
 EV.ult=k=>{
-  const u=S.ult.find(x=>x.k===k&&!x.done&&(!x.shown||S.dn>x.due));if(!u||!P[k])return;
+  const u=S.ult.find(x=>x.k===k&&!x.done&&(!x.shown||ultDue(x)||(x.kind==="demand"&&demandMet(x))));if(!u||!P[k])return;
+  // A demand plays and ends by its own rules (conseq.js).
+  if(u.kind==="demand")return demandPlay(u);
   const rec=arr(LN[k]&&LN[k].ult).find(x=>x.id===u.id)||{},ps=x=>arr(x).map(pn=>Object.assign({_k:k},pn));
   if(!u.shown){u.shown=1;cut(P[k].n,rec.scene?ps(rec.scene):[{bg:S.at,who:[[k,"cold"]],cap:rec.demand||"An ultimatum."}],[["Go on",0]],{src:"ult:"+u.id,k});return}
   const met=rec.when?whenOk(k,rec.when):flagOn(u.id),x=met?rec.met:rec.missed;u.done=1;u.met=met;
   if(x&&x.fx)fxDo(k,x.fx);else if(met){bond(k,10);trust(k,10)}else if(partnerK(k))setSt(k,8);
   cut(P[k].n,x&&x.scene?ps(x.scene):[{bg:S.at,who:[[k,met?"up":"cold"]],cap:met?"You did what you said.":"The day came. You didn't."}],[["Go on",0]],{src:"ult:"+u.id,k});
   // Two can fall due together: the other resolves next.
-  if(S.ult.some(y=>y.k===k&&!y.done&&S.dn>y.due))pq("ult:"+k);
+  if(S.ult.some(y=>y.k===k&&!y.done&&ultDue(y)))pq("ult:"+k);
 };
-const ultDay=()=>{for(const u of S.ult)if(!u.done&&S.dn>u.due&&!S.pend.includes("ult:"+u.k))pq("ult:"+u.k)};
+const ultDay=()=>{for(const u of S.ult)if(!u.done&&ultDue(u)&&!S.pend.includes("ult:"+u.k))pq("ult:"+u.k)};
 
 // ---------- wait clocks ----------
 // wait {leg, sp, taken, unless}: by that leg, if your spark with them is under sp and nobody's claim holds them, they

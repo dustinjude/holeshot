@@ -45,12 +45,56 @@ CITY.api={
   // Picks a choice of the open scene, as a tap on its button does.
   pickChoice(i){
     if(!open())return false;const f=modal.ch[i];if(!f||f[2])return false;HOOK.shut();
-    did1(()=>{f[1]&&f[1]();if(!open()&&MQ.length&&!(S&&S.over))draw(...MQ.shift())});return true;
+    did1(()=>pickNow(f));return true;
   },
   // fn(state) each time a scene has closed with nothing following it; returns a function that stops the calls.
   onSceneClosed:fn=>apiSub("closed",fn),
   onChange:fn=>apiSub("change",fn),
   // Hides the story's own tabs and screen and leaves its scene sheet as an overlay; headless(false) puts them back.
   headless(on){API.headless=on!==false;host.classList.toggle("api-headless",API.headless);return API.headless},
-  isHeadless:()=>API.headless
+  isHeadless:()=>API.headless,
+  // ---------- what the world is doing back (gossip.js, conseq.js) ----------
+  // Read-only: each call builds a new copy, so nothing a caller does to the result reaches the save, and none of them
+  // writes to it. null or empty before the packs are loaded.
+  // The lane you committed to, the light bars, the hull description while it matches the ski, the story gate in play, the
+  // districts closed to you, and whether the season has reached its ending.
+  worldState(){
+    if(!READY||!S)return null;const g=leg();
+    return {faction:S.faction||null,heatBars:lightBars(),wantedDesc:S.desc&&descMatch()?descText():null,activeGate:((S.cq||{}).gate)||null,
+      lockedDistricts:apiDistricts().filter(d=>d.locked).map(d=>d.id),endingReady:!!S.over||!!(g&&g.kind==="epi")};
+  },
+  // The newest facts the town can see (public, or leaked), for a feed and ambient chatter. A town without crime shows
+  // none about it.
+  rumors(limit=10){
+    if(!READY||!S)return [];
+    const crim=crimeOk();
+    return arr(S.rumors).filter(f=>!f.dead&&(!f.secret||f.leaked)&&(crim||!CRIMETAG.has(f.tag))).sort((a,b)=>b.at0-a.at0).slice(0,Math.max(0,limit))
+      .map(f=>({id:f.id,tag:f.tag,text:rumText(f),actor:f.actor,target:f.target||null,where:f.where,day:f.day,slot:f.slot,leaked:!!f.leaked}));
+  },
+  // Open ultimatums and demands. A written ultimatum falls due at the end of its day and its price is a break.
+  ultimatums(){
+    if(!READY||!S)return [];
+    return arr(S.ult).filter(u=>!u.done).map(u=>{const rec=arr(LN[u.k]&&LN[u.k].ult).find(x=>x.id===u.id)||{};
+      return {id:u.id,who:u.k,label:u.kind==="demand"?u.label:rec.demand?HOOK.tok(rec.demand,u.k):"An ultimatum",dueDay:u.due,
+        dueSlot:u.dueSl!=null?slotId(u.dueSl):"n",stakes:u.kind==="demand"?u.stake:"break"}});
+  },
+  // Who is not speaking to you: until a day, or for good (untilDay null), why, and the way back.
+  lockouts(){
+    const out={};if(!READY||!S)return out;
+    for(const k in S.pp){const lk=lockOf(k);if(lk)out[k]={untilDay:lk.until,reason:lk.why,banned:!!lk.banned,amend:lk.amend&&typeof lk.amend==="object"?Object.assign({},lk.amend):lk.amend||null}}
+    return out;
+  },
+  // The town by district: closed when every place in it is closed to you, how likely the patrol is there (0 to 3), who is
+  // in it now, and its places. Until a pack names districts, each place is its own.
+  districts:()=>!READY||!S?[]:apiDistricts()
 };
+function apiDistricts(){
+  const m={},bars=lightBars(),hot=descMatch()?1:0;
+  for(const id in L){const d=districtOf(id);(m[d]||(m[d]=[])).push(id)}
+  return Object.keys(m).map(d=>{
+    const ps=m[d],bans=ps.map(banAt),locked=bans.every(Boolean),b=bans.find(Boolean),who=b&&b.by&&P[b.by]?P[b.by].n:"";
+    const wet=ps.some(id=>arr(L[id].roles).some(x=>x==="water"||x==="pits"));
+    return {id:d,name:((CITY0.districts||{})[d]||{}).n||(L[d]&&L[d].n)||d,locked,lockReason:locked?(who?who+"'s word":"House rules"):null,
+      heatRisk:wet?Math.min(3,bars+hot):Math.max(0,bars-2),present:[...new Set(ps.flatMap(id=>HOOK.present(id)))],places:ps.slice()};
+  });
+}

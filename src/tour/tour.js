@@ -60,6 +60,9 @@ const HOOK={
   talk:null,                                    // K8 talk.js: "Say something in your own words"
   opening:null,                                 // K7 open.js: the first ten minutes, before the clock starts
   title:null,                                   // K7 open.js: what the title screen offers beside the season button
+  // conseq.js and gossip.js (the consequence spine): whether a person is not speaking to you, whether a place is closed to
+  // you, whether a push is refused, what word has reached a person, and the ways back from a lockout.
+  lockOf:k=>null,banAt:at=>null,resist:()=>null,rumorSay:k=>[],amends:()=>[],
 };
 
 // ---------- the save ----------
@@ -79,7 +82,10 @@ const fresh=()=>{const R=(T&&T.rules)||{},st=R.start||{},g=legs()[0]||{id:"L0",c
   rv:{},res:{},tab:{},seq:0,edge:[],rform:{},fear:{},band:null,bets:[],
   pp:{},cast:{},f:{},bt:{},se:{},sec:[],ult:[],prom:[],inbox:[],calls:[],keeps:[],cards:[],side:"",
   adr:0,fly:{},trav:"",hv:[],visited:[],bl:[],log:[],pend:[],cut:null,irq:0,over:0,fin:null,seen1:{},
-  hub:null,owed:null,sst:-1,drunk:0,hap:null,d0:null,hearts:{dn:-1,n:0},holder:"",side1:{},qhold:0,runs:[],shows:0,news:[]}};
+  hub:null,owed:null,sst:-1,drunk:0,hap:null,d0:null,hearts:{dn:-1,n:0},holder:"",side1:{},qhold:0,runs:[],shows:0,news:[],
+  // The consequence spine (gossip.js, conseq.js): what the town knows, the power lane you committed to, and the places
+  // closed to you. An older save gets these empty, as a new season does.
+  rumors:[],faction:"",bans:{}}};
 let S=null;
 function loadSave(){
   try{const o=JSON.parse(load(KEY));if(o&&o.v===1){const f=fresh();for(const k in o)f[k]=o[k];return f}}catch(e){}
@@ -241,6 +247,10 @@ function deltas(a,b){
 // apiPing is the public seam's (api.js): it is told after everything a tap does, so it can say when a scene has closed.
 let apiPing=()=>{};
 const did1=fn=>{const a=snap();fn();render();HOOK.toast(deltas(a,snap()));apiPing()};
+// The panel whose choice is being carried out, only while that choice runs: gossip.js reads who was in it, so a witness
+// is someone the scene showed and never whoever a stale dialog held. pickNow runs a choice of the open dialog under it.
+let TAPPED=null;
+const pickNow=f=>{TAPPED=modal.cur;try{f[1]&&f[1]()}finally{TAPPED=null}if(!open()&&MQ.length&&!(S&&S.over))draw(...MQ.shift())};
 
 // ---------- taps ----------
 root.addEventListener("click",e=>{
@@ -248,7 +258,7 @@ root.addEventListener("click",e=>{
   if(t.id==="adult"){store("tour.adult","1");return boot()}
   if(t.id==="racing"||t.id==="free")return CITY.leave();
   if(t.dataset.ch!=null){const f=modal.ch[+t.dataset.ch];if(!f||f[2])return;HOOK.shut();
-    return did1(()=>{f[1]&&f[1]();if(!open()&&MQ.length&&!(S&&S.over))draw(...MQ.shift())})}
+    return did1(()=>pickNow(f))}
   if(open()||!READY||BUSY)return;
   if(t.id==="begin")return did1(begin);
   if(t.dataset.go!=null)return did1(()=>go(t.dataset.go));
@@ -333,13 +343,18 @@ const CITY=window.CITY={
 //@talk
 //@cloud
 //@world
+//@gossip
+//@conseq
 //@hub
 //@api
 
 // Test hooks for tests/kernel.mjs, only when the page asked for them before this script ran.
 if(window.__tourTest)CITY.t={get S(){return S},set S(v){S=v},T:()=>T,P,LN,PK,BEAT,WHEN,FX,EV,HOOK,SEAM,DAY_HOOKS,SLOT_HOOKS,
   boot,begin,render,slotStart,slotEnd,skipTo,nextFixed,fixedNow,talkTo,playBeat,go,rest,whenOk,fxDo,pq,dispatch,showText,morning,
-  packAdd,packGet,town,save,loadSave,fresh,leg,now,wdNow,slotId,open,modal,MQ:()=>MQ,cut,beatPick,placeActs,present:at=>HOOK.present(at),where:k=>HOOK.where(k),folkEpi,linesOf,pp};
+  packAdd,packGet,town,save,loadSave,fresh,leg,now,wdNow,slotId,open,modal,MQ:()=>MQ,cut,beatPick,placeActs,present:at=>HOOK.present(at),where:k=>HOOK.where(k),folkEpi,linesOf,pp,
+  // The consequence spine, for tests/conseq.mjs.
+  CQ,rumorLog,rumorTick,conseqTick,lockSet,lockOf,lockLift,banSet,banAt,rollCollision,factionSet,factionBetray,demandAdd,tipHeat,
+  did1,serve,stage,venueOf,rumorSpread,demandActs,ovSet,GAP_HOOKS};
 
 // The app opens in the story.
 CITY.enter();

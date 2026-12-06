@@ -60,6 +60,9 @@ const HOOK={
   talk:null,                                    // K8 talk.js: "Say something in your own words"
   opening:null,                                 // K7 open.js: the first ten minutes, before the clock starts
   title:null,                                   // K7 open.js: what the title screen offers beside the season button
+  // conseq.js and gossip.js (the consequence spine): whether a person is not speaking to you, whether a place is closed to
+  // you, whether a push is refused, what word has reached a person, and the ways back from a lockout.
+  lockOf:k=>null,banAt:at=>null,resist:()=>null,rumorSay:k=>[],amends:()=>[],
 };
 
 // ---------- the save ----------
@@ -79,7 +82,10 @@ const fresh=()=>{const R=(T&&T.rules)||{},st=R.start||{},g=legs()[0]||{id:"L0",c
   rv:{},res:{},tab:{},seq:0,edge:[],rform:{},fear:{},band:null,bets:[],
   pp:{},cast:{},f:{},bt:{},se:{},sec:[],ult:[],prom:[],inbox:[],calls:[],keeps:[],cards:[],side:"",
   adr:0,fly:{},trav:"",hv:[],visited:[],bl:[],log:[],pend:[],cut:null,irq:0,over:0,fin:null,seen1:{},
-  hub:null,owed:null,sst:-1,drunk:0,hap:null,d0:null,hearts:{dn:-1,n:0},holder:"",side1:{},qhold:0,runs:[],shows:0,news:[]}};
+  hub:null,owed:null,sst:-1,drunk:0,hap:null,d0:null,hearts:{dn:-1,n:0},holder:"",side1:{},qhold:0,runs:[],shows:0,news:[],
+  // The consequence spine (gossip.js, conseq.js): what the town knows, the power lane you committed to, and the places
+  // closed to you. An older save gets these empty, as a new season does.
+  rumors:[],faction:"",bans:{}}};
 let S=null;
 function loadSave(){
   try{const o=JSON.parse(load(KEY));if(o&&o.v===1){const f=fresh();for(const k in o)f[k]=o[k];return f}}catch(e){}
@@ -241,6 +247,10 @@ function deltas(a,b){
 // apiPing is the public seam's (api.js): it is told after everything a tap does, so it can say when a scene has closed.
 let apiPing=()=>{};
 const did1=fn=>{const a=snap();fn();render();HOOK.toast(deltas(a,snap()));apiPing()};
+// The panel whose choice is being carried out, only while that choice runs: gossip.js reads who was in it, so a witness
+// is someone the scene showed and never whoever a stale dialog held. pickNow runs a choice of the open dialog under it.
+let TAPPED=null;
+const pickNow=f=>{TAPPED=modal.cur;try{f[1]&&f[1]()}finally{TAPPED=null}if(!open()&&MQ.length&&!(S&&S.over))draw(...MQ.shift())};
 
 // ---------- taps ----------
 root.addEventListener("click",e=>{
@@ -248,7 +258,7 @@ root.addEventListener("click",e=>{
   if(t.id==="adult"){store("tour.adult","1");return boot()}
   if(t.id==="racing"||t.id==="free")return CITY.leave();
   if(t.dataset.ch!=null){const f=modal.ch[+t.dataset.ch];if(!f||f[2])return;HOOK.shut();
-    return did1(()=>{f[1]&&f[1]();if(!open()&&MQ.length&&!(S&&S.over))draw(...MQ.shift())})}
+    return did1(()=>pickNow(f))}
   if(open()||!READY||BUSY)return;
   if(t.id==="begin")return did1(begin);
   if(t.dataset.go!=null)return did1(()=>go(t.dataset.go));
@@ -701,8 +711,9 @@ const WHEN={
   sec:(v,k)=>S.sec.some(s=>s.k===k&&!s.out&&s.w>=v), secfrom:(v,k)=>S.sec.some(s=>(s.o===k||s.o==="*")&&s.k!==k&&!s.out&&s.w>=v),
   lied:(v,k)=>pk_(k,p=>p.lied>=v), told:(v,k)=>pk_(k,p=>!!p.told===v),
   bidr:(v,k)=>pk_(k,p=>(p.bid[0]?p.bid[1]/p.bid[0]:1)>=v), cxa:(v,k)=>pk_(k,p=>p.cx<0||S.dn-p.cx>=v),
-  ult:(v,k)=>S.ult.some(u=>u.k===k&&!u.done&&(v===true||u.id===v))===(v!==false),
-  ultdue:(v,k)=>S.ult.some(u=>u.k===k&&!u.done&&u.due===S.dn)===v,
+  // Written ultimatums only: a demand (a row with kind, conseq.js) is read by ultopen.
+  ult:(v,k)=>S.ult.some(u=>u.k===k&&!u.kind&&!u.done&&(v===true||u.id===v))===(v!==false),
+  ultdue:(v,k)=>S.ult.some(u=>u.k===k&&!u.kind&&!u.done&&u.due===S.dn)===v,
   style:(v,k)=>!!P[k]&&inr(P[k].style,v), dz:(v,k)=>!!P[k]&&inr(P[k].dz,v),
   promise:(v,k)=>pk_(k,p=>!!p.prom&&p.prom.r===rnd()&&p.prom.ok===v),
   cast:(v,k)=>!!P[k]&&inr(HOOK.castOf(k),v),
@@ -1186,6 +1197,8 @@ function playDate(k,d,pl){
   // A played date is seen like a beat, so seen:"ari_d_colada" reads it.
   markB(d.id);
   fxDo(k,Object.assign({sp:first?6:2},d.fx||{}));if(p.st<2){if(typeof setSt==="function")setSt(k,2);else p.st=2}
+  // gossip.js hears of the date through this: seen, unless the two of you are hidden.
+  if(HOOK.onDate)HOOK.onDate(k);
   const ch=choices(k,d.ch,t,()=>afterScene(1));
   cut(t,arr(d.scene).map(pn=>Object.assign({_k:k},pn)),ch.length?ch:[["Walk home",()=>afterScene(1)]],{src:d.id,k});
 }
@@ -1482,6 +1495,8 @@ function setSt(k,s){
   if(s===4){p.excl=0;p.nagd=null;p.endq=0;
     // A fling that ended badly holding a crime secret about you can reach the case (tech 6.1, tr_case_tip).
     if(P[k]&&P[k].town==="heart"&&S.sec.some(x=>x.k===k&&x.kind==="crime"&&!x.done))flagSet("tr_case_tip")}
+  // gossip.js hears a change of state (going official, a split) through this.
+  if(HOOK.onSt)HOOK.onSt(k,old,s);
 }
 // Flirting starts with spark 20+ and bond 28+, and falls back to none when spark drops under 15 (romance brief 2.3).
 function stateTick(k){
@@ -1505,7 +1520,8 @@ function spAdd(k,v){
 // Jealousy only for someone with a claim on you, or a crush (spark 50+), and scaled by their style.
 function jlAdd(k,v){
   const p=S.pp[k];if(!p||!P[k]||!v)return;
-  if(v>0){if(!(claimK(k)||p.sp>=50)||youngK(k))return;v*=styleX(k)}
+  // jlAt is the slot jealousy last rose, so the gossip bus does not charge again for a scene that already did.
+  if(v>0){if(!(claimK(k)||p.sp>=50)||youngK(k))return;v*=styleX(k);p.jlAt=now()}
   p.jl=cl(p.jl+v);
 }
 const woAdd=(k,v)=>{const p=S.pp[k];if(p&&P[k])p.wo=cl(p.wo+v)};
@@ -1830,29 +1846,37 @@ EV.morn=k=>{const b=arr(LN[k]&&LN[k].morning).find(x=>!seenB(x)&&whenOk(k,x.when
 // made (its scene, or a panel with the demand). The day after it is due it resolves: met when its when holds (heat under
 // 20, a forfeit flag, the other an ex, All in...), or, for an ult with no when, when the flag named by its id is set;
 // missed otherwise. Without written outcomes, met gives bond and trust +10 and missed is a break.
+//
+// S.ult also holds demands (conseq.js): rows with kind:"demand", made by an ult effect whose value is an object, timed
+// to a slot (dueSl) instead of a dawn, with their own caps and outcomes. The cap of two here counts written ones only.
+const ultDue=u=>u.dueSl!=null?now()>u.due*SL().length+u.dueSl:S.dn>u.due;
 FX.ult=(v,k,p)=>{
-  if(!p)return;v=arr(v);
-  if(S.ult.filter(u=>u.k===k).length>=2){note(whoName(k)+" has made two ultimatums already");return}
+  if(!p)return;
+  if(v&&typeof v==="object"&&!Array.isArray(v)){demandAdd(k,v);return}
+  v=arr(v);
+  if(S.ult.filter(u=>u.k===k&&!u.kind).length>=2){note(whoName(k)+" has made two ultimatums already");return}
   const rec=arr(LN[k]&&LN[k].ult).find(x=>x.id===v[0])||{};
   S.ult.push({k,id:v[0],due:S.dn+(v[1]||rec.days||3),done:0,shown:rec.scene||rec.demand?0:1});p.ult=v[0];
   if(rec.scene||rec.demand)pq("ult:"+k);
 };
 function ultStart(k){
-  if(S.ult.filter(u=>u.k===k).length>=2)return false;
+  if(S.ult.filter(u=>u.k===k&&!u.kind).length>=2)return false;
   const rec=arr(LN[k]&&LN[k].ult).find(x=>!S.ult.some(u=>u.k===k&&u.id===x.id));
   if(!rec)return false;FX.ult([rec.id,rec.days],k,pp(k));return true;
 }
 EV.ult=k=>{
-  const u=S.ult.find(x=>x.k===k&&!x.done&&(!x.shown||S.dn>x.due));if(!u||!P[k])return;
+  const u=S.ult.find(x=>x.k===k&&!x.done&&(!x.shown||ultDue(x)||(x.kind==="demand"&&demandMet(x))));if(!u||!P[k])return;
+  // A demand plays and ends by its own rules (conseq.js).
+  if(u.kind==="demand")return demandPlay(u);
   const rec=arr(LN[k]&&LN[k].ult).find(x=>x.id===u.id)||{},ps=x=>arr(x).map(pn=>Object.assign({_k:k},pn));
   if(!u.shown){u.shown=1;cut(P[k].n,rec.scene?ps(rec.scene):[{bg:S.at,who:[[k,"cold"]],cap:rec.demand||"An ultimatum."}],[["Go on",0]],{src:"ult:"+u.id,k});return}
   const met=rec.when?whenOk(k,rec.when):flagOn(u.id),x=met?rec.met:rec.missed;u.done=1;u.met=met;
   if(x&&x.fx)fxDo(k,x.fx);else if(met){bond(k,10);trust(k,10)}else if(partnerK(k))setSt(k,8);
   cut(P[k].n,x&&x.scene?ps(x.scene):[{bg:S.at,who:[[k,met?"up":"cold"]],cap:met?"You did what you said.":"The day came. You didn't."}],[["Go on",0]],{src:"ult:"+u.id,k});
   // Two can fall due together: the other resolves next.
-  if(S.ult.some(y=>y.k===k&&!y.done&&S.dn>y.due))pq("ult:"+k);
+  if(S.ult.some(y=>y.k===k&&!y.done&&ultDue(y)))pq("ult:"+k);
 };
-const ultDay=()=>{for(const u of S.ult)if(!u.done&&S.dn>u.due&&!S.pend.includes("ult:"+u.k))pq("ult:"+u.k)};
+const ultDay=()=>{for(const u of S.ult)if(!u.done&&ultDue(u)&&!S.pend.includes("ult:"+u.k))pq("ult:"+u.k)};
 
 // ---------- wait clocks ----------
 // wait {leg, sp, taken, unless}: by that leg, if your spark with them is under sp and nobody's claim holds them, they
@@ -3540,6 +3564,8 @@ function crime(n,o={}){
   if(!n)return;if(n<0)return heatAdd(n);
   const H=RK("heat");if(o.run&&S.fol>=H.fameFrom)n+=H.fame;
   heatAdd(n);conduct("heat");
+  // gossip.js hears of conduct through this: enough of it, and the patrol asking round is news.
+  if(HOOK.onCrime)HOOK.onCrime(n);
 }
 FX.heat=v=>{if(v>0)crime(v);else heatAdd(v)};
 FX.lheat=v=>{const g=leg();if(g&&g.heat==="local"){const a=lightBars();S.lheat[S.c]=cl((S.lheat[S.c]||0)+v);const b=lightBars();if(b>a)barsWake(a,b)}};
@@ -7858,6 +7884,8 @@ function wGrudgeFinish(k,cfg,rep){
   }
   ws.grDay=S.dn;
   const won=typeof rideWon==="function"?rideWon(rep):!!rep.win;
+  // conseq.js hears the result through this: a win can end a lockout or settle a demand.
+  if(HOOK.onGrudge)HOOK.onGrudge(k,won);
   const g=S.grudge||(S.grudge={w:0,l:0,streak:0,last:null});
   const enCost=lvl("fit")>=3?8:12;
   S.en=cl(S.en-enCost);
@@ -8483,6 +8511,707 @@ go=function(x){
 
 // Expose hooks for tests
 if(typeof window!=="undefined"&&window.__tourTest)window.__world={wHangoutsFor,wPickGroup,wTags,wVoiceLine,wTryArrival,wPickRemote,runRemoteCheckIn,wIsGrudgeRacer,wGrudgeOpp,runGrudgeRace,runExplore,wRelDateOk,runRelDate,wRelDefineStep,runRelDefine,wRelClearOk,runClearAir,wCanText,runSendText,wPersonDossier,wJlTell,wToneHint,wSkiMenu,runStudioTrack,wPickHomeTie,places:()=>Object.keys(L),HANGOUTS,GROUPS,EXPLORE,TOWN_EXPLORE};
+// ---------- the gossip and witness bus ----------
+// Joined into tour.js at //@gossip (docs/tour/STORY_REHAUL_V2.md 5.2). The town's memory of what you did: S.rumors holds
+// up to 40 facts, each {id, tag, actor, target, where, day, slot, at0, witness, secret, leaked, via, knownBy, read, x, w,
+// feed, hop, sec, cf, tri, dead}. A public fact travels through people's ties one slot after it happened, the Feed carries
+// a feed fact to everyone you have met a slot later, and a second ring follows at four slots. A secret fact goes nowhere
+// unless there is evidence: someone in the scene who saw it, a posted clip of the person it is about, or somebody who
+// decides to burn you. Nothing here rolls dice.
+//
+// It plugs in by assignment only: wrappers round FX.secret, FX.debt, post and sign (fame.js, sponsor.js), the hooks
+// HOOK.onDate, HOOK.onSt and HOOK.onCrime that love.js, folk.js and law.js call, HOOK.rumorSay for greetings, and the
+// effects rumor, hush and spread. conseq.js runs rumorTick from its slot hook.
+
+// The switches and numbers of the consequence spine (tour.json rules.conseq), with these under them.
+const CQDEF={factionAuto:false,clocks:true,collide:true,tri:true,banPay:1500,factions:true};
+const CR=()=>Object.assign({},CQDEF,(T&&T.rules&&T.rules.conseq)||{});
+// The spine's corner of the save, made on first use by whatever writes to it: the fact counter, the day the daily clocks
+// last ran, the day the spine first saw this save (so an old save's clocks start from now), the clocks fired per leg,
+// schedule overrides, collisions by day, the ban panels shown, the weekend already told, the story gate in play (Phase
+// B), the leg of the last tip to the patrol and the demands missed. A reader that must not write uses CQR.
+const CQ=()=>S.cq||(S.cq={seq:0,dn:-1,d0:S.dn,clk:{},ov:{},col:{},bp:{},race:"",gate:null,tipLeg:"",miss:{}});
+const CQR=()=>(S&&S.cq)||{};
+
+const RUM_MAX=40,RUM_DAYS=21;
+const ROMTAG=new Set(["kiss","tryst","date","official","split","seen","clip","drift"]);
+const CRIMETAG=new Set(["heat","debt","dirt"]);
+// How much a fact matters when a person chooses what to bring up.
+const RUM_W={tryst:5,betray:5,kiss:4,official:4,split:4,ban:4,dirt:4,date:3,seen:3,walkout:3,heat:3,debt:3,win:3,faction:3,defect:3,
+  podium:2,dnf:2,clip:2,sponsor:2,apology:2,drift:2,backdown:2,blind:2,loss:1,amend:1};
+// What someone who has heard says to your face, one line a tag ({X} is the person the fact is about).
+const RUM_SAY={win:"Heard you took it. Don't get comfortable.",podium:"A podium. People noticed. So did I.",
+  loss:"Saw the result. You've had better days.",dnf:"Heard you didn't finish. The dock's talking.",
+  kiss:"You and {X}. People talk.",tryst:"You and {X}. People talk.",date:"You and {X}. People talk.",seen:"You and {X}. People talk.",
+  clip:"You and {X}, all over the Feed. Cute.",drift:"{X} isn't waiting around for you. I saw.",
+  official:"So it's official with {X}. Bold.",split:"Heard you and {X} are done.",
+  sponsor:"New money on your hull, I hear.",heat:"Patrol's asking about a ski like yours.",debt:"Word is you owe the river.",
+  dirt:"Your name came up next to {X}'s. Not kindly.",walkout:"{X} isn't speaking to you. Everybody knows.",
+  ban:"{X} shut the door on you. I heard.",faction:"You picked a side. People keep count.",betray:"You turned on {X}. That gets around.",
+  apology:"Saw you eat it in public. Took nerve.",amend:"Heard you made it right with {X}.",defect:"{X} is taking calls from other teams.",
+  backdown:"Heard you walked past {X}. Noted.",blind:"People are saying things about you."};
+const RUM_CLAIM="{X}. I had to hear it from someone else.";
+// The same facts as the Feed prints them, for the public seam (CITY.api.rumors).
+const RUM_TEXT={win:"You took the win.",podium:"You made the podium.",loss:"A finish off the podium.",dnf:"You did not finish.",
+  kiss:"You and {X} were seen close.",tryst:"You and {X} left together.",date:"You and {X} were out together.",
+  seen:"You and {X}, caught in one frame.",clip:"A clip of you and {X} is going round.",official:"You and {X} are official.",
+  split:"You and {X} are over.",drift:"{X} was seen with someone else.",sponsor:"You signed a new sponsor.",
+  heat:"The patrol is asking about your ski.",debt:"You owe money on the river.",dirt:"Your name is tied to {X}'s business.",
+  walkout:"{X} is not speaking to you.",ban:"{X} has shut you out.",faction:"You picked your side.",betray:"You turned on {X}.",
+  apology:"You owned it in public.",amend:"You made it right with {X}.",defect:"{X} is talking to another team.",
+  backdown:"You walked past {X}'s challenge.",blind:"People are talking about you."};
+// A blind item for the Feed: it never names anyone, and a line about crime never prints the player's name.
+const RUM_BLIND={love:"Blind item: which rider left the party early, and who left with them?",
+  crime:"Blind item: the patrol has a hull colour and is asking round the docks.",
+  any:"Blind item: somebody on the tour has a secret, and it is getting loud."};
+
+const rumMet=k=>!!(k&&P[k]&&S.pp[k]&&S.pp[k].met);
+const rumName=k=>k&&k!=="you"?whoName(k):"";
+const rumFill=(line,f)=>{const n=rumName(f.target);return n?String(line).replace(/\{X\}/g,n):/\{X\}/.test(line)?"":String(line)};
+// The people in the panel whose choice is being carried out (tour.js TAPPED), never whoever happens to stand at the place.
+const rumScene=()=>{const pn=TAPPED&&TAPPED[3];return pn?[...new Set(arr(pn.who).map(w=>Array.isArray(w)?w[0]:w).filter(k=>typeof k==="string"&&P[k]))]:[]};
+const rumTie=(a,b)=>Math.max((P[a]&&P[a].ties&&P[a].ties[b])||0,(P[b]&&P[b].ties&&P[b].ties[a])||0);
+const rumAlly=(a,b)=>arr(P[a]&&P[a].allyOf).includes(b)||arr(P[b]&&P[b].allyOf).includes(a);
+const rumRival=(a,b)=>arr(P[a]&&P[a].rivalOf).includes(b)||arr(P[b]&&P[b].rivalOf).includes(a);
+// The love secrets a fact stands for (S.sec[i].fid is the only link), the first still open, and who each is kept from.
+const rumSecs=f=>{const out=[];if(f.sec)arr(S.sec).forEach((s,i)=>{if(s.fid===f.id)out.push(i)});return out};
+const rumSecI=f=>{const l=rumSecs(f),i=l.find(j=>!S.sec[j].done);return i!=null?i:l.length?l[0]:-1};
+const rumKept=s=>(s.o==="*"?claimsK().filter(o=>o!==s.k):[s.o]).filter(o=>P[o]);
+// The Feed's own headlines, kept to the newest forty like the press.
+function pressAdd(x,tag){S.press.unshift({x:String(x),src:"blind",tag:tag||"blind",leg:S.leg,dn:S.dn});S.press.length=Math.min(S.press.length,40)}
+
+// ---------- logging a fact ----------
+// o is {tag, target, actor, secret, witness, from, x, w, feed, sec, si, ref}. The same tag about the same person on the same
+// day is one fact. A fact about romance is only ever about someone who can be romanced (25 or older, not shielded).
+// A secret's witness is someone the tapped panel showed, other than the person it is about: first anyone the secret is
+// kept from (o.from), else whoever is most tied to one of them, else the lowest id. A pack may name the witness itself.
+function rumWitness(who,from){
+  const c=who.slice().sort();if(!c.length)return null;
+  const hit=c.find(k=>from.includes(k));if(hit)return hit;
+  let best=null,bw=0;for(const k of c)for(const o of from){const w=rumTie(k,o);if(w>bw){bw=w;best=k}}
+  return best||c[0];
+}
+function rumorLog(o){
+  if(!S||!o||!o.tag)return null;
+  const tag=String(o.tag),target=o.target&&P[o.target]?o.target:null;
+  if(ROMTAG.has(tag)&&!romOk(target))return null;
+  const list=S.rumors||(S.rumors=[]),who=rumScene().filter(k=>k!==target),from=arr(o.from);
+  const wit=!o.secret?null:o.witness===false?null:typeof o.witness==="string"?(P[o.witness]?o.witness:null):rumWitness(who,from);
+  let f=list.find(x=>!x.dead&&x.tag===tag&&(x.target||null)===target&&x.day===S.dn);
+  if(f){
+    if(!o.secret&&f.secret&&!f.leaked){f.secret=0;f.at0=now();f.hop=0}
+    if(!f.witness&&wit)f.witness=wit;
+    if(o.x&&!f.x)f.x=o.x;if(o.feed)f.feed=1;if(o.sec)f.sec=1;
+  }else{
+    f={id:"f"+(++CQ().seq),tag,actor:o.actor||"you",target,where:S.c+":"+S.at,day:S.dn,slot:slotId(S.sl),at0:now(),witness:wit||null,
+      secret:o.secret?1:0,leaked:0,via:null,knownBy:[],read:[],x:o.x||null,w:o.w!=null?o.w:RUM_W[tag]||2,feed:o.feed?1:0,hop:0,sec:o.sec?1:0,
+      cf:[],tri:[],dead:0};
+    if(o.ref)f.ref=o.ref;
+    list.push(f);
+  }
+  // The love secret this fact stands for is tied to it before anyone learns it, so a witness it is kept from confronts.
+  if(o.si!=null&&S.sec[o.si])S.sec[o.si].fid=f.id;
+  rumLearn(f,target);rumLearn(f,f.witness);
+  if(!f.secret)for(const k of who)rumLearn(f,k);
+  rumPrune();
+  return f;
+}
+// k learns a fact: only someone you have met. Learning prices the loyalty triangles once, and someone a love secret is
+// kept from confronts you about it, once.
+function rumLearn(f,k){
+  if(!rumMet(k)||f.knownBy.includes(k))return false;
+  f.knownBy.push(k);
+  if(k===f.target||k===f.actor)return true;
+  rumTri(f,k);
+  if(f.sec&&!f.cf.includes(k)){const i=rumSecI(f),s=i>=0?S.sec[i]:null;
+    if(s&&!s.done&&s.k!==k&&rumKept(s).includes(k)){f.cf.push(k);pq("conf:"+i+":"+k)}}
+  return true;
+}
+// Facts die three weeks on. Over forty, the dead go first, then the oldest.
+function rumPrune(){
+  const l=S.rumors;if(!l)return;
+  for(const f of l)if(!f.dead&&S.dn-f.day>=RUM_DAYS)f.dead=1;
+  while(l.length>RUM_MAX){const i=l.findIndex(f=>f.dead);l.splice(i<0?0:i,1)}
+}
+
+// ---------- loyalty triangles ----------
+// What a fact costs with a third person, priced once as they learn it (f.tri): signing VOS costs Rory's trust and raises
+// the rivals' grudge; being seen with someone makes everyone else with a claim or a crush jealous (unless the scene itself
+// already did), and a rival's grudge rises when the someone is a rival; being walked out on, banned or backing down costs
+// trust with that person's allies; going official or making up with someone costs trust with their rivals.
+function rumTri(f,k){
+  if(!CR().tri||f.tri.includes(k)||!P[k])return;
+  const p=S.pp[k],X=f.target,isRi=x=>!!P[x]&&P[x].tour&&P[x].ri!=null;let hit=0;
+  if(!p)return;
+  if(f.tag==="sponsor"&&f.ref==="vos"){
+    if(k==="rory"){trust(k,-8);hit=1}
+    else if(isRi(k)){const x=rvOf(k);x.g=cl(x.g+6);hit=1}
+  }
+  if(X&&k!==X&&!f.sec){
+    if(["kiss","date","seen"].includes(f.tag)&&(claimK(k)||p.sp>=50)){if(!(p.jlAt!=null&&p.jlAt>=f.at0))jlAdd(k,12);hit=1}
+    if(["kiss","date","seen","official"].includes(f.tag)&&isRi(X)&&isRi(k)){const x=rvOf(k);x.g=cl(x.g+8);hit=1}
+  }
+  if(X&&k!==X){
+    if(["walkout","betray","backdown","ban"].includes(f.tag)&&(rumAlly(k,X)||rumTie(k,X)>=3)){trust(k,-4);hit=1}
+    if(["official","amend","apology"].includes(f.tag)&&rumRival(k,X)){trust(k,-6);hit=1}
+  }
+  if(hit)f.tri.push(k);
+}
+
+// ---------- travelling ----------
+// One ring: everyone tied to someone who knows (a tie to someone out of town carries only at weight 3), their allies and
+// rivals, everyone with a claim on you, and the rivals on the water.
+function rumRing(f){
+  const add=new Set();
+  for(const a of f.knownBy.slice()){if(!P[a])continue;
+    for(const o in P){if(o===a)continue;const w=rumTie(a,o);
+      if((w>0&&(w>=3||HOOK.inTown(o)))||rumAlly(a,o)||rumRival(a,o))add.add(o)}}
+  for(const o of claimsK())add.add(o);
+  for(const o of rivalIds())add.add(o);
+  for(const o of [...add].sort())rumLearn(f,o);
+}
+// A fact gets out: a love secret through love.js (its confrontation and Vale's contract follow), anything else by mark.
+function rumLeak(f,via){
+  if(f.dead||(f.secret&&f.leaked)||!f.secret)return false;
+  const i=rumSecI(f),s=i>=0?S.sec[i]:null;
+  if(s&&!s.out&&!s.done)leakNow(i,via);
+  f.leaked=1;f.via=via;f.at1=now();f.hop=0;
+  if(s)for(const o of rumKept(s))if(!f.cf.includes(o))f.cf.push(o);
+  return true;
+}
+// A fact that stands for love secrets follows them: all confessed or settled, it is dead; one that got out through love's
+// own leaks is out here too (love.js confronts, so nobody confronts twice); and a leak that a lie then covered (love.js
+// clears out) is a secret again. A witness's word of mouth never sets out, so a lie does not unsay it.
+function rumSync(f){
+  const l=rumSecs(f);if(!l.length)return;
+  if(l.every(i=>S.sec[i].done)){f.dead=1;return}
+  const out=l.find(i=>S.sec[i].out&&S.sec[i].via&&!S.sec[i].done);
+  if(out!=null){
+    if(!f.leaked||f.via==="witness"){if(!f.leaked){f.at1=now();f.hop=0}f.leaked=1;f.via=S.sec[out].via}
+    for(const o of rumKept(S.sec[out]))if(!f.cf.includes(o))f.cf.push(o);
+  }else if(f.leaked&&f.via!=="witness"){f.leaked=0;f.via=null;f.hop=0}
+}
+// How a secret gets out by itself: a clip of the person it is about, posted since; or the witness talks after two slots
+// (one if they are done with you). A witness at trust 60 and bond 35 covers for you. Someone the secret is kept from is
+// no gossip: they came to you already. Love's own rule holds here too: a weightless secret and Quinn's never leak.
+function rumSecret(f,t){
+  const i=rumSecI(f),s=i>=0?S.sec[i]:null;
+  if(s&&(!s.w||s.k==="quinn"))return;
+  // Each clip leaks a secret once (f.cl is the slot of the last one that did), so a lie that held is not undone by the
+  // clip that was lied about; a clip from before the spine kept slots counts from the day after it was posted.
+  const X=f.target,n4=SL().length,cabs=c=>c.pabs!=null?c.pabs:c.posted*n4;
+  const clip=X&&!(X===VALE&&flagOn(VDEAL))?arr(S.clips).filter(c=>c.who===X&&c.posted!=null&&cabs(c)>=f.at0&&cabs(c)>(f.cl!=null?f.cl:-1)).sort((a,b)=>cabs(b)-cabs(a))[0]:null;
+  if(clip){f.cl=cabs(clip);rumLeak(f,"clip");return}
+  const w=f.witness;if(!w||!P[w])return;
+  if(s&&rumKept(s).includes(w))return;
+  const p=S.pp[w]||{},tr=p.t!=null?p.t:50,bd=p.b!=null?p.b:5;
+  if(tr>=60&&bd>=35)return;
+  if(t-f.at0>=(tr<20?1:2)){f.leaked=1;f.via="witness";f.at1=t;f.hop=0}
+}
+// Every slot: facts age, secrets look for their evidence, and what is public moves on a ring.
+function rumorTick(){
+  const l=arr(S.rumors);if(!l.length)return;const t=now();
+  for(const f of l){
+    if(f.dead)continue;
+    if(S.dn-f.day>=RUM_DAYS){f.dead=1;continue}
+    if(f.sec){rumSync(f);if(f.dead)continue}
+    if(f.secret&&!f.leaked)rumSecret(f,t);
+    if(f.secret&&!f.leaked)continue;
+    const age=t-(f.secret?f.at1!=null?f.at1:t:f.at0);
+    if(f.hop<1&&age>=1){rumRing(f);f.hop=1}
+    if(f.hop<2&&age>=2){if(f.feed)for(const k of Object.keys(S.pp).sort())rumLearn(f,k);f.hop=2}
+    if(f.hop<3&&age>=4){rumRing(f);f.hop=3}
+  }
+  rumPrune();
+}
+// Somebody burns you (the spread effect, or a live line): the heaviest secret they know gets out, else word with no
+// name on it. Either way the Feed carries a blind item.
+function rumorSpread(k,tag){
+  const c=arr(S.rumors).filter(f=>!f.dead&&f.secret&&!f.leaked&&(!tag||f.tag===tag)&&(!k||f.target===k||f.knownBy.includes(k)))
+    .sort((a,b)=>b.w-a.w||a.at0-b.at0)[0];
+  if(c)rumLeak(c,"rumor");else rumorLog({tag:tag||"blind",actor:k&&P[k]?k:"you",feed:1});
+  const t=c?c.tag:tag||"blind";
+  pressAdd(RUM_BLIND[ROMTAG.has(t)?"love":CRIMETAG.has(t)?"crime":"any"],"blind");
+  return c||null;
+}
+
+// ---------- what people bring up ----------
+// The two unread facts that matter most to k, as lines, marked read. Never a fact k did or is the subject of; nobody
+// young or shielded from romance talks romance, and nobody shielded from crime, or in a town without it, talks crime.
+HOOK.rumorSay=k=>{
+  if(!S||!P[k])return [];
+  const rom=!youngK(k)&&!shieldK(k,"romance"),crim=!shieldK(k,"crime")&&crimeOk();
+  const score=f=>f.w+(ROMTAG.has(f.tag)&&claimK(k)?4:0)+(f.target&&rumTie(k,f.target)?2:0)+Math.max(0,3-(S.dn-f.day));
+  const line=f=>f.x?HOOK.tok(f.x,k):rumFill(ROMTAG.has(f.tag)&&claimK(k)?RUM_CLAIM:RUM_SAY[f.tag]||RUM_SAY.blind,f)||RUM_SAY.blind;
+  const pick2=arr(S.rumors).filter(f=>!f.dead&&f.knownBy.includes(k)&&!f.read.includes(k)&&f.actor!==k&&f.target!==k
+    &&(!ROMTAG.has(f.tag)||rom)&&(!CRIMETAG.has(f.tag)||crim)).sort((a,b)=>score(b)-score(a)||a.at0-b.at0||(a.id<b.id?-1:1)).slice(0,2);
+  for(const f of pick2)f.read.push(k);
+  return pick2.map(line);
+};
+// The Feed's view of a fact, for the public seam.
+const rumText=f=>rumFill(RUM_TEXT[f.tag]||RUM_TEXT.blind,f)||RUM_TEXT.blind;
+
+// ---------- where facts come from ----------
+// A secret made in a scene: a night, a kiss, or dirt, with whoever the panel showed as its witness.
+{const sec0=FX.secret;FX.secret=(v,k,p)=>{const n=S.sec.length;sec0(v,k,p);if(S.sec.length<=n)return;
+  const s=S.sec[S.sec.length-1];rumorLog({tag:s.kind==="crime"?"dirt":s.night?"tryst":"kiss",target:s.k,secret:1,sec:1,si:S.sec.length-1,from:rumKept(s)})}}
+// A posted clip with someone in shot is on the Feed, and the slot it went up is kept, so "posted since" can be told.
+{const post0=post;post=function(){const c=S.clip,g=post0();
+  if(c&&c.posted!=null&&c.pabs==null){c.pabs=now();if(c.who)rumorLog({tag:"clip",target:c.who,feed:1})}return g}}
+// A new sponsor is news. With rules.conseq.factionAuto on, signing VOS commits you to that lane (an event, never a scan
+// of a loaded save).
+{const sign0=sign;sign=function(k){const had=!!(k&&S.spon[k]);sign0(k);
+  if(k&&!had&&S.spon[k]){rumorLog({tag:"sponsor",target:P[k]?k:null,ref:k,feed:1});if(k==="vos"&&CR().factionAuto&&!S.faction)factionSet("vos")}}}
+// The first dollars owed to Boyd are a secret of their own; with factionAuto on they commit you to the river.
+{const debt0=FX.debt;FX.debt=(v,k,p)=>{const was=S.debt.boyd>0;debt0(v,k,p);
+  if(!was&&S.debt.boyd>0){rumorLog({tag:"debt",target:P.boyd?"boyd":null,secret:1});if(CR().factionAuto&&!S.faction)factionSet("boyd")}}}
+// A date is seen unless the two of you are hidden; going official and splitting up likewise.
+HOOK.onDate=k=>{if(P[k])rumorLog({tag:"date",target:k,secret:pp(k).hid?1:0})};
+HOOK.onSt=(k,old,s)=>{
+  if(!P[k])return;const hid=pp(k).hid?1:0;
+  if((s===3||s===5)&&old!==3&&old!==5)rumorLog({tag:"official",target:k,secret:hid});
+  else if(s===4&&(CLAIMST.includes(old)||old===8))rumorLog({tag:"split",target:k,secret:hid});
+};
+// Conduct worth ten heat or more, with two bars showing after it, has the patrol asking round.
+HOOK.onCrime=n=>{if(n>=10&&crimeOk()&&lightBars()>=2)rumorLog({tag:"heat"})};
+// The weekend's result, told once when it is booked. It also settles a demand to beat someone they finished behind you.
+function rumRace(){
+  const x=S.res[S.leg];if(!x||!x.done||CQR().race===S.leg)return;
+  CQ().race=S.leg;
+  rumorLog({tag:x.band==="win"?"win":x.band==="pod"?"podium":x.band==="dnf"?"dnf":"loss",feed:1});
+  for(const u of arr(S.ult))if(u.kind==="demand"&&!u.done&&u.tpl==="beat"&&arr(x.ahead).includes(u.o))flagSet(u.id);
+}
+
+// ---------- the vocabulary ----------
+// rumor: a tag, or {tag, x, secret, witness, about, w, feed}; it is about the line's owner unless about names someone
+// (or nobody, with about:null). hush: the facts about the owner stop travelling (true: all of them; a tag: those).
+// spread: a secret about or known to the owner gets out (true: the heaviest; a tag: that one), with a blind item.
+FX.rumor=(v,k)=>{const o=typeof v==="string"?{tag:v}:v||{};
+  rumorLog({tag:o.tag,target:o.about!==undefined?o.about:P[k]?k:null,x:o.x,secret:o.secret?1:0,witness:o.witness,w:o.w,feed:o.feed?1:0})};
+FX.hush=(v,k)=>{if(v===true&&!P[k])return;for(const f of arr(S.rumors))if(!f.dead&&(!P[k]||f.target===k)&&(v===true||f.tag===v))f.dead=1};
+FX.spread=(v,k)=>{rumorSpread(P[k]?k:null,v===true?null:v)};
+// heard: the owner has heard a fact with one of these tags. rumor: such a fact is alive at all (a tag, or {tag, target,
+// leaked}: leaked true for one that is out, false for one still secret).
+WHEN.heard=(v,k)=>!!P[k]&&arr(S.rumors).some(f=>!f.dead&&arr(v).includes(f.tag)&&f.knownBy.includes(k));
+WHEN.rumor=v=>{const o=typeof v==="string"?{tag:v}:v||{};
+  return arr(S.rumors).some(f=>!f.dead&&(o.tag==null||inr(f.tag,o.tag))&&(o.target==null||f.target===o.target)&&(o.leaked==null||(!f.secret||!!f.leaked)===o.leaked))};
+// ---------- consequences ----------
+// Joined into tour.js at //@conseq (docs/tour/STORY_REHAUL_V2.md 3.1, 4.1, 5.3). What the world does back: the power lane
+// you commit to (S.faction), people who stop speaking to you (lockouts) and the ways back, places closed to you (S.bans),
+// timed demands (rows of S.ult with kind:"demand", beside love.js's written ultimatums), people's own clocks, schedule
+// overrides that bring someone to you, and collisions when you walk into a live tension. All of it is deterministic: no
+// dice of its own, and ties break by score, then id.
+//
+// Nothing here can stop the story: a fixed beat, an engine seam, a beat's own go effect, an arrival, a call and a beat
+// played by id never look at a lockout or a ban. A ban only refuses the player's own walk to a place, and yields to a
+// beat waiting there, a promise due there today, or a demand from whoever closed the door.
+//
+// It plugs in by assignment: HOOK.lockOf, HOOK.banAt, HOOK.amends, HOOK.onGrudge, a wrap of HOOK.where, wrappers round
+// go, placeActs and talkMenu, the effects and conditions at the foot of the file, and one slot hook (conseqTick).
+// HOOK.resist (whether a push is refused) keeps the kernel's stand-in until the resistance step replaces it.
+
+// ---------- factions ----------
+// Three lanes, each a head and its key people (people not loaded are passed over). rules.conseq.factions replaces the
+// table, or false turns factions off.
+const FAC0={vos:{head:"vos",key:["vale","nadege"]},boyd:{head:"boyd",key:["hap","teo"]},indie:{head:"rory",key:["jali","yanet","chela"]}};
+const FAC=()=>{const f=CR().factions;return f===false?{}:f&&typeof f==="object"?f:FAC0};
+// Committing is only possible from no lane at all: the other heads lose trust 10, their key people 6, your own gain 4.
+function factionSet(t){
+  const F=FAC();if(!F[t]||S.faction)return false;
+  S.faction=t;
+  for(const id in F){const own=id===t,x=F[id];
+    if(P[x.head])trust(x.head,own?4:-10);
+    for(const k of arr(x.key))if(P[k])trust(k,own?4:-6)}
+  rumorLog({tag:"faction",target:P[F[t].head]?F[t].head:null,feed:1});
+  log("You've picked your lane. The others keep count.");
+  return true;
+}
+// Switching lanes is a betrayal (the betray effect only): the old head is done with you and carries the scar, the old
+// key people lose trust 15, and then the lane changes.
+function factionBetray(t){
+  const F=FAC(),old=S.faction;if(!F[t]||!old||old===t||!F[old])return false;
+  const x=F[old];
+  if(P[x.head]){scar(x.head,15,10);lockSet(x.head,{ban:1,why:"betray",cost:{b:0,t:0},force:1,quiet:1})}
+  for(const k of arr(x.key))if(P[k])trust(k,-15);
+  S.faction=t;
+  rumorLog({tag:"betray",target:P[x.head]?x.head:null,feed:1});
+  log("You changed sides. Nobody on the old one forgets it.");
+  return true;
+}
+
+// ---------- lockouts ----------
+// A person who is not speaking to you: until a day (lockUntil), or for good (banned) until you make amends. The record
+// holds why, the way back (amend), how many times it has happened (lockN, which lengthens the next one) and the day it
+// began. lockOf reads without writing.
+const lockOf=k=>{
+  const p=S&&S.pp[k];if(!p)return null;
+  if(p.banned)return {until:null,banned:1,why:p.lockWhy||"",amend:p.amend||null};
+  if(p.lockUntil!=null&&S.dn<p.lockUntil)return {until:p.lockUntil,banned:0,why:p.lockWhy||"",amend:p.amend||null};
+  return null;
+};
+HOOK.lockOf=lockOf;
+// The chats written for coming back from "done with you" (st -1) that have been had with k.
+const cqSorry=k=>{const cs=(S.pp[k]&&S.pp[k].cs)||[];return arr(linesOf(k).chats).filter(c=>c.st===-1&&cs.includes(c.id)).length};
+// Locks someone you have met: days (2 unless given) plus one for each earlier lockout, five at most; ban for good. Their
+// mood goes cold, it costs bond and trust (4 each unless given), and the town hears. A ban's way back is paying
+// rules.conseq.banPay (and, for a racer, beating them on the water) unless amend says otherwise ("none": no way back by
+// a menu). Someone with a claim on you who bans you is on a break.
+function lockSet(k,o={}){
+  if(!P[k])return false;const p=pp(k);
+  if(!p.met&&!o.force)return false;
+  const days=o.days!=null?o.days:2,cost=o.cost||{b:4,t:4},n=p.lockN||0;
+  if(o.ban){p.banned=1;p.lockUntil=null}
+  else if(!p.banned)p.lockUntil=Math.max(p.lockUntil||0,S.dn+Math.min(5,days+n));
+  p.lockN=n+1;p.lockDn=S.dn;p.lockCs=cqSorry(k);
+  p.lockWhy=o.why||(o.ban?"ban":"walkout");
+  if(o.amend!==undefined||o.ban||!p.banned)
+    p.amend=o.amend==="none"?"none":o.amend||(o.ban?Object.assign({pay:CR().banPay},P[k].ri!=null||P[k].guest?{race:1}:{}):null);
+  p.mood="cold";p.coldDn=S.dn;
+  if(cost.b)bond(k,-cost.b);if(cost.t)trust(k,-cost.t);
+  if(o.ban&&claimK(k))setSt(k,8);
+  rumorLog({tag:o.ban?"ban":"walkout",target:k,actor:k});
+  if(!o.quiet)log(P[k].n+(o.ban?" is done with you.":" isn't speaking to you."));
+  return true;
+}
+// Ends a lockout: trust +4, the cold thaws to down, and any doors they closed open again.
+function lockLift(k){
+  const p=S.pp[k];if(!p||(!p.banned&&p.lockUntil==null))return false;
+  p.banned=0;p.lockUntil=null;p.lockWhy="";p.amend=null;
+  if(P[k]){trust(k,4);p.mood="down"}
+  const B=cqBans();for(const key in B)if(B[key].by===k)delete B[key];
+  return true;
+}
+// Every slot: a lock whose days are served ends (cold thaws to down), a locked person stays cold, love's contact clock
+// waits for someone with a claim who is not speaking to you, a "done with you" chat had while locked is the apology, and
+// a closed door whose days are up opens.
+function lockTick(){
+  for(const k of Object.keys(S.pp).sort()){const p=S.pp[k];
+    if(p.lockUntil!=null&&!p.banned&&S.dn>=p.lockUntil){p.lockUntil=null;p.lockWhy="";p.amend=null;if(p.mood==="cold")p.mood="down"}
+    if(!(p.banned||p.lockUntil!=null)||!P[k])continue;
+    p.mood="cold";
+    if(claimK(k))p.cx=S.dn;
+    if(cqSorry(k)>(p.lockCs||0)){lockLift(k);rumorLog({tag:"amend",target:k})}
+  }
+  const B=cqBans();for(const key in B)if(B[key].until!=null&&S.dn>=B[key].until)delete B[key];
+}
+const cqCard=(t,k,cap,remote,mood)=>cut(t,[Object.assign({bg:S.at,who:k&&P[k]?[[k,mood||pp(k).mood]]:[],cap},remote?{kind:"phone"}:{})],[["Go on",0]],{src:"cq:"+(k||t),k:k&&P[k]?k:null});
+// The ways back from a lockout, as dialog choices ([label, what it does, disabled]); remote is true on the phone, where
+// a race cannot be offered. A timed lock with no amend of its own can be owned out loud from the next day (followers
+// down 3%, your mood down 5, and the Feed sees it). Nothing here uses the slot but the race.
+HOOK.amends=(k,remote)=>{
+  const lk=lockOf(k),q=P[k];if(!lk||!q||lk.amend==="none")return [];
+  const am=lk.amend||{},p=pp(k),n=q.n,out=[];
+  const lift=(tag,cap)=>{lockLift(k);rumorLog({tag,target:k,feed:tag==="apology"?1:0});cqCard(n,k,cap,remote,"down")};
+  if(am.pay)out.push(["Pay "+n+" "+$$(am.pay),()=>{S.cash-=am.pay;lift("amend",n+" counts it and nods. You're square.")},S.cash<am.pay]);
+  if(am.race&&!remote)out.push(["Settle it on the water",()=>runGrudgeRace(k),!!S.impound||S.en<12||wState().grDay===S.dn]);
+  if(am.ditch&&P[am.ditch])out.push(["Cut "+P[am.ditch].n+" loose",()=>{lockSet(am.ditch,{days:3,why:"ditched"});lift("amend",n+" hears it's done. That buys you a word.")}]);
+  if(!lk.banned&&!am.pay&&!am.race&&!am.ditch&&S.dn>(p.lockDn!=null?p.lockDn:S.dn))
+    out.push(["Own it out loud",()=>{FX.fol(-Math.round(S.fol*.03));S.mood=cl(S.mood-5);lift("apology","You say it where everyone can read it. "+n+" lets it stand.")}]);
+  return out;
+};
+// A grudge race won over someone whose way back is the water ends their lockout, and settles a demand to beat them.
+HOOK.onGrudge=(k,won)=>{
+  if(!won||!P[k])return;
+  const lk=lockOf(k);if(lk&&lk.amend&&lk.amend!=="none"&&lk.amend.race){lockLift(k);rumorLog({tag:"amend",target:k})}
+  for(const u of arr(S.ult))if(u.kind==="demand"&&!u.done&&u.tpl==="beat"&&u.o===k)flagSet(u.id);
+};
+
+// ---------- venue bans ----------
+// S.bans["<town>:<place>"] = {by, until, why}: three days unless given, two a town at most. Never where you stay, the
+// pits, the venue, a lodging, a home or Bay 7, and nowhere at all in the epilogue. banAt reads without writing.
+const banKey=at=>S.c+":"+at;
+// The table itself, made if a save from before the spine reached here without it.
+const cqBans=()=>S.bans||(S.bans={});
+const banAt=at=>{const b=S&&S.bans&&S.bans[banKey(at)],g=b&&leg();return b&&(b.until==null||S.dn<b.until)&&!(g&&g.kind==="epi")?b:null};
+HOOK.banAt=banAt;
+const banOk=at=>{const pl=L[at];if(!pl)return false;const rs=arr(pl.roles);
+  return !(rs.includes("stay")||rs.includes("pits")||pl.lodge||pl.venue||pl.kind==="home"||at==="bay7"||at===HOOK.resolve("@shop"))};
+// The place that is a person's to close: people.json venue, else where a schedule row of 16 hours or more, with no rule
+// but its leg, puts them (a home, a yard).
+function venueOf(k){
+  const q=P[k];if(!q)return null;
+  if(q.venue){const at=HOOK.resolve(q.venue);return at&&L[at]?at:null}
+  for(const row of arr(q.sched)){const ru=row[3]||{};
+    if(row[2]-row[1]>=16&&Object.keys(ru).every(x=>x==="leg"||x==="wear")&&(ru.leg==null||legIn(ru.leg))){const at=HOOK.resolve(row[0]);if(at&&L[at])return at}}
+  return null;
+}
+// Closes a place to you. If you are standing there, you are walked to where you stay.
+function banSet(at,o={}){
+  at=HOOK.resolve(at)||at;if(!banOk(at))return false;
+  const key=banKey(at),pre=S.c+":",B=cqBans();
+  if(!B[key]&&Object.keys(B).filter(x=>x.startsWith(pre)&&banAt(x.slice(pre.length))).length>=2)return false;
+  B[key]={by:o.by||"",until:S.dn+(o.days!=null?o.days:3),why:o.why||""};
+  rumorLog({tag:"ban",target:o.by&&P[o.by]?o.by:null,actor:o.by&&P[o.by]?o.by:"you"});
+  if(S.at===at){const home=placeOf("stay");if(home&&home!==at){S.at=home;log("You're walked out of "+L[at].n+".")}}
+  return true;
+}
+// A closed door yields to the story: a beat waiting there, a promise due there today, a demand from whoever closed it.
+const cqDemands=()=>arr(S.ult).filter(u=>u.kind==="demand"&&!u.done);
+const placeActsCq0=placeActs;
+function banYield(at,b){
+  return beatPick(Object.values(BEAT).filter(x=>!x.fixed&&!x.ev&&!x.in&&x.at&&(x.at===at||HOOK.resolve(x.at)===at))).length>0
+    ||S.prom.some(p=>!p.kept&&p.at&&(p.at===at||HOOK.resolve(p.at)===at)&&Math.floor(p.due/SL().length)===S.dn)
+    ||(!!b.by&&cqDemands().some(u=>u.k===b.by));
+}
+// At a closed place only the story beats waiting there are offered.
+placeActs=function(at){const out=placeActsCq0(at);return banAt(at)?out.filter(a=>a.id):out};
+// Walking to a closed place: you stay where you are, with one panel a place a slot saying whose word it is. No slot is
+// used. A move that lands may walk you into something (rollCollision).
+const goCq0=go;
+go=function(x){
+  const to=HOOK.resolve(x)||x,b=L[to]&&to!==S.at?banAt(to):null;
+  if(b&&!banYield(to,b)){
+    const c=CQ();if(c.bp[to]===now())return;c.bp[to]=now();
+    const late=["e","n"].includes(slotId(S.sl));
+    cut(L[to].n,[{bg:to,who:[],cap:(late?"Not tonight. ":"Not today. ")+(b.by&&P[b.by]?P[b.by].n+"'s word.":"House rules.")}],[["Go on",0]],{src:"ban:"+to});
+    return;
+  }
+  const was=S.at;goCq0(x);
+  if(S.at!==was&&!open())rollCollision(was);
+};
+
+// ---------- demands ----------
+// A demand is a row of S.ult with kind:"demand": {k, id, due, dueSl, done, shown, tpl, o, n, stake, label, leg}. It is due
+// when its slot has passed (love.js ultDue), not at the next dawn. tpl says what meets it: pay (the flag named by its id,
+// set by paying; Boyd's is also met by paying his debt down by that much at the bank), drop (o is no longer your
+// partner) or beat (a grudge win over o, or o behind you in the weekend's result). One open a person, three open in
+// all, two a person a leg; the written ultimatums' own cap of two never counts these.
+const DOWL=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const cqWhen=abs=>{const n=SL().length;return DOWL[dow(Math.floor(abs/n))]+" "+slotName(abs%n).toLowerCase()};
+const cqDueAbs=u=>u.due*SL().length+u.dueSl;
+function demandAdd(k,d={}){
+  if(!S||!P[k])return null;const g=leg();if(g&&g.kind==="epi")return null;
+  const tpl=d.tpl,o=d.o&&P[d.o]?d.o:null,n=tpl==="pay"?Math.max(0,Math.round(d.n||0)):0,live=cqDemands();
+  if(!["pay","drop","beat"].includes(tpl)||(tpl==="pay"&&!n)||(tpl!=="pay"&&!o))return null;
+  // Only a lover demands that you drop someone, and only someone who is your partner can be dropped.
+  if(tpl==="drop"&&(!romOk(k)||!partnerK(o)))return null;
+  if(live.some(u=>u.k===k)||live.length>=3||S.ult.filter(u=>u.kind==="demand"&&u.k===k&&u.leg===S.leg).length>=2)return null;
+  const n4=SL().length,abs=now()+Math.max(1,d.slots!=null?d.slots:6);
+  // Beating someone needs water to do it on: an Evening or a Night before the demand falls due.
+  if(tpl==="beat"){let ok=false;for(let a=now();a<=abs;a++)if(["e","n"].includes(slotId(a%n4)))ok=true;if(!ok)return null}
+  const on=o?P[o].n:"",when=cqWhen(abs);
+  const u={k,id:d.id||"cq_"+tpl+"_"+k+"_"+(++CQ().seq),due:Math.floor(abs/n4),dueSl:abs%n4,done:0,shown:d.shown?1:0,kind:"demand",tpl,o,n,
+    stake:["lock","ban","heat","rumor","break"].includes(d.stake)?d.stake:partnerK(k)?"break":"lock",
+    label:d.label?HOOK.tok(d.label,k):tpl==="pay"?"Pay "+P[k].n+" "+$$(n)+" by "+when:tpl==="drop"?"End it with "+on+" by "+when:"Beat "+on+" on the water by "+when,
+    leg:S.leg};
+  if(tpl==="pay"&&k==="boyd")u.d0=S.debt.boyd;
+  S.ult.push(u);pp(k).ult=u.id;
+  if(!u.shown)pq("ult:"+k);
+  return u;
+}
+const demandMet=u=>u.tpl==="drop"?!partnerK(u.o):flagOn(u.id)||(u.tpl==="pay"&&u.d0!=null&&S.debt.boyd<=u.d0-u.n);
+const DEMAND_SAY={pay:"Don't make me come looking.",drop:"Them, or me. Pick.",beat:"Or stop talking to me about racing."};
+// What EV.ult (love.js) plays for a demand: the demand itself the first time (its label, and a line from whoever made
+// it), then how it ended.
+function demandPlay(u){
+  const k=u.k,q=P[k];if(!q)return;
+  if(!u.shown){u.shown=1;
+    cut(q.n,[Object.assign({bg:S.at,who:[[k,"cold"]],cap:u.label+".",say:[[k,DEMAND_SAY[u.tpl]]]},HOOK.where(k)===S.at?{}:{kind:"phone"})],[["Go on",0]],{src:"ult:"+u.id,k});return}
+  demandEnd(u,demandMet(u));
+}
+// Met: bond and trust +6. Missed, by its stake: lock (three days and a scar), ban (and their place closed), heat (a tip to
+// the patrol), rumor (a blind item), break (a partner steps back). The miss is kept by leg, for the live lines.
+function demandEnd(u,met){
+  const k=u.k,q=P[k];u.done=1;u.met=met?1:0;if(!q)return;
+  const far=HOOK.where(k)!==S.at;let cap="You did what you said.";
+  if(met){bond(k,6);trust(k,6)}
+  else{
+    CQ().miss[k]=S.leg;cap="The day came. You didn't.";
+    if(u.stake==="lock"){lockSet(k,{days:3,why:"demand",cost:{b:0,t:0},quiet:1});scar(k,8,5);cap+=" "+q.n+" is done talking."}
+    else if(u.stake==="ban"){lockSet(k,{ban:1,why:"demand",cost:{b:0,t:0},quiet:1});const v=venueOf(k);if(v)banSet(v,{by:k,why:"demand"});cap+=" The door is shut."}
+    else if(u.stake==="heat"){if(tipHeat(15))cap+=" Somebody made a call to the patrol."}
+    else if(u.stake==="rumor"){rumorLog({tag:"blind",actor:k,feed:1});pressAdd(RUM_BLIND.any,"blind");cap+=" Now the Feed has a blind item."}
+    else if(partnerK(k)){setSt(k,8);cap+=" "+q.n+" needs time away from you."}
+    else{lockSet(k,{days:3,why:"demand",cost:{b:0,t:0},quiet:1});cap+=" "+q.n+" is done talking."}
+  }
+  cqCard(q.n,k,cap,far,met?"flat":"cold");
+  if(S.ult.some(y=>y.k===k&&!y.done&&ultDue(y)))pq("ult:"+k);
+}
+// What a person's menu offers toward an open demand: paying the one who asked, or ending it with the one named.
+function demandActs(k,remote){
+  const out=[];if(!S||!P[k])return out;
+  for(const u of cqDemands()){
+    if(u.tpl==="pay"&&u.k===k)out.push(["Pay "+P[k].n+" "+$$(u.n),()=>{
+      S.cash-=u.n;if(k==="boyd"){if(S.debt.boyd>0)FX.debt({boyd:-Math.min(u.n,S.debt.boyd)})}else if(S.debt[k]>0)FX.debt({[k]:-Math.min(u.n,S.debt[k])});
+      flagSet(u.id);demandEnd(u,true)},S.cash<u.n]);
+    if(u.tpl==="drop"&&u.o===k&&partnerK(k))out.push(["End it with "+P[k].n,()=>{
+      setSt(k,4);bond(k,-6);log("You end it with "+P[k].n+".");cqCard(P[k].n,k,"You say it plainly. It's over.",!!remote,"down");demandEnd(u,true)}]);
+  }
+  return out;
+}
+const talkMenuCq0=talkMenu;
+talkMenu=function(k){
+  const m=talkMenuCq0(k),ex=demandActs(k,false);
+  if(ex.length){let at=m.findIndex(x=>x&&x[0]==="Leave");if(at<0)at=m.length;m.splice(at,0,...ex)}
+  return m;
+};
+// Every slot: a demand nobody can meet any more is void, with no penalty (the issuer's pack is gone, the season is in
+// its epilogue, the one to drop is not loaded, or a race against someone who has left town); one that is met or due
+// comes to you.
+function ultTick(epi){
+  for(const u of cqDemands()){
+    if(epi||!P[u.k]||(u.tpl!=="pay"&&!P[u.o])||(u.tpl==="beat"&&!(HOOK.inTown(u.k)&&HOOK.inTown(u.o)))){u.done=1;u.void=1;continue}
+    if(demandMet(u)||ultDue(u))pq("ult:"+u.k);
+  }
+}
+// Days that pass off the calendar (a gap between legs, time served) do not count against a demand.
+GAP_HOOKS.push(days=>{for(const u of cqDemands())u.due+=days});
+// A tip to the patrol: heat, but never past one under the fourth bar, and no conduct tag, so never a raid or a warrant.
+function tipHeat(n){
+  if(!crimeOk())return 0;
+  const bars=arr(((T.rules||{}).heat||{}).bars||[20,40,60,80,95]),d=Math.min(n,(bars[3]!=null?bars[3]:80)-1-heatNow());
+  if(d<=0)return 0;heatAdd(d);return d;
+}
+
+// ---------- schedule overrides ----------
+// CQ().ov[k] = {at, abs}: k is at that place for that one slot, whatever their schedule says. Refused when the slot has a
+// fixed item, for someone who owns a beat that is waiting somewhere, for the slot right after another override, and at a
+// bar at Night for someone shielded from nightlife. The wrap of HOOK.where reads it.
+let OVLOCK=0;
+const cqOwnsBeat=k=>{if(OVLOCK)return false;OVLOCK=1;
+  try{return Object.values(BEAT).some(b=>b.k===k&&!b.fixed&&!b.ev&&!b.in&&b.at&&!seenB(b)&&timeOk(b)&&whenOk(b.k,noChance(b.when)))}finally{OVLOCK=0}};
+const cqBar=at=>!!L[at]&&(arr(L[at].roles).some(x=>x==="bar"||x==="party")||/bar|party|club/.test(L[at].kind||""));
+function ovSet(k,at,abs){
+  at=HOOK.resolve(at)||at;if(abs==null)abs=now();
+  const g=leg();if(!S||!g||!P[k]||!L[at]||!HOOK.inTown(k)||abs<now())return false;
+  const n4=SL().length,s=slotId(abs%n4),wd=Math.floor(abs/n4)-legStart(g)+1,c=CQ(),was=c.ov[k];
+  if(fixedBeat(g.id,wd,s,true)||seamAt(g,wd,s))return false;
+  if(cqOwnsBeat(k)||(was&&was.abs===abs-1))return false;
+  if(s==="n"&&shieldK(k,"nightlife")&&cqBar(at))return false;
+  c.ov[k]={at,abs};return true;
+}
+{const where1=HOOK.where;HOOK.where=k=>{
+  const o=S&&S.cq&&S.cq.ov&&S.cq.ov[k];
+  if(o&&!OVLOCK&&o.abs===now()&&L[o.at]&&P[k]&&HOOK.inTown(k)&&!cqOwnsBeat(k))return o.at;
+  return where1(k)}}
+// Every slot: someone with a claim on you at jealousy 60 is at your door in the Morning (once in three days each), and
+// whoever made a demand comes to where you stay once on the day it falls due. Overrides more than a slot old are dropped.
+function ovTick(){
+  const c=CQ(),home=placeOf("stay"),t=now();
+  for(const k in c.ov)if(c.ov[k].abs<t-1)delete c.ov[k];
+  for(const at in c.bp)if(c.bp[at]!==t)delete c.bp[at];
+  if(!home)return;
+  if(slotId(S.sl)==="m")for(const k of claimsK().sort()){const p=S.pp[k];
+    if(P[k]&&p.jl>=60&&!lockOf(k)&&(p.ovDn==null||S.dn-p.ovDn>=3)&&ovSet(k,home,t))p.ovDn=S.dn}
+  for(const u of cqDemands())if(u.due===S.dn&&!u.ovd&&ovSet(u.k,home,t))u.ovd=1;
+}
+
+// ---------- people's own clocks ----------
+// Run once a day, each at most once a person a leg, and never on a day the spine did not see (ages count from the day it
+// first saw this save). drift: someone you are flirting with or seeing, in town and untouched for four days while your
+// last result was fourth or worse, cools and is at a rival's side tonight. collect: Boyd's money, a week old, becomes a
+// demand (never in a town without crime). poach: someone close and neglected on your crew takes another team's calls
+// until you pay to keep them.
+function clocksDay(){
+  if(!CR().clocks)return;const c=CQ(),g=leg();if(!g)return;
+  const fired=(id,k)=>c.clk[id+":"+k]===S.leg,mark=(id,k)=>{c.clk[id+":"+k]=S.leg};
+  const n4=SL().length,eve=S.dn*n4+Math.max(0,slotIdx("e")),bad=(tab().last!=null&&tab().last>=4)||tab().lastBand==="dnf";
+  if(bad)for(const k of Object.keys(S.pp).sort()){const p=S.pp[k];
+    if(!P[k]||!p.met||!romOk(k)||(p.st!==1&&p.st!==2)||!HOOK.inTown(k)||lockOf(k)||fired("drift",k)||S.dn-Math.max(p.cx,c.d0)<4)continue;
+    const rv=rivalIds().filter(o=>o!==k&&HOOK.inTown(o)&&((S.rv[o]||{}).g||0)>=40).sort((a,b)=>S.rv[b].g-S.rv[a].g||(a<b?-1:1))[0];
+    if(!rv)continue;
+    mark("drift",k);spAdd(k,-8);p.mood="down";
+    const at=schedOf(rv,slotHour(Math.max(0,slotIdx("e"))));if(at&&eve>=now())ovSet(k,at,eve);
+    rumorLog({tag:"drift",target:k});
+  }
+  if(crimeOk()&&P.boyd&&S.pp.boyd&&S.pp.boyd.met&&S.debt.boyd>0&&S.debt.since!=null&&S.dn-Math.max(S.debt.since,c.d0)>=7&&!fired("collect","boyd")
+    &&!cqDemands().some(u=>u.k==="boyd")&&demandAdd("boyd",{tpl:"pay",n:Math.min(S.debt.boyd,2000),slots:8,stake:"heat"}))mark("collect","boyd");
+  for(const k of betrayers()){const p=S.pp[k];
+    if(!P[k]||!p.met||lockOf(k)||fired("poach",k)||S.dn-Math.max(p.nb,c.d0)<LR().neglect.days)continue;
+    if(!(arr(g.crew).includes(k)||P[k].trav||p.trav))continue;
+    mark("poach",k);lockSet(k,{days:3,amend:{pay:1500},why:"poached"});rumorLog({tag:"defect",target:k});
+  }
+}
+
+// ---------- collisions ----------
+// After a move that landed, with no dialog open and no fixed item waiting: the first live tension you walked into plays,
+// at most one a day and each kind once in three days. None uses the slot.
+const COLL=[
+  // Someone with a claim on you, jealous and elsewhere in town, walks in while you stand with someone you have spark with.
+  ["jealous",()=>{
+    const here=HOOK.present(S.at).filter(k=>romOk(k)&&rumMet(k)&&S.pp[k].sp>=30).sort()[0];if(!here)return null;
+    const o=claimsK().filter(o=>o!==here&&P[o]&&S.pp[o].jl>=60&&HOOK.inTown(o)&&HOOK.where(o)!==S.at&&!lockOf(o))
+      .sort((a,b)=>S.pp[b].jl-S.pp[a].jl||(a<b?-1:1))[0];
+    return o?{o}:null},
+   x=>{const p=pp(x.o),j=p.jlt;confront(-1,x.o);p.jlt=j}],
+  // Boyd's money is a week old and nobody has set a date: his man does.
+  ["collector",()=>crimeOk()&&P.boyd&&S.pp.boyd&&S.pp.boyd.met&&S.debt.boyd>0&&S.debt.since!=null&&S.dn-Math.max(S.debt.since,CQ().d0)>=7
+      &&(S.c==="mia"||HOOK.inTown("boyd"))&&!cqDemands().some(u=>u.k==="boyd")?{}:null,
+   ()=>{const n=Math.min(S.debt.boyd,S.cash,1500),due=DOWL[dow(Math.floor((now()+8)/SL().length))];
+     cut("Boyd's man",[{bg:S.at,who:[],cap:"A man off Boyd's dock is waiting by your ski. He knows the number to the dollar."}],
+       [["Pay now · "+$$(n),()=>{S.cash-=n;FX.debt({boyd:-n});trust("boyd",2)},n<=0],
+        ["Give me till "+due,()=>{demandAdd("boyd",{tpl:"pay",n:Math.min(S.debt.boyd,2000),slots:8,stake:"heat",shown:1})}]],{src:"col:collector"})}],
+  // Two bars showing, and you walk onto the water or into the pits: the patrol is reading hulls.
+  ["sweep",()=>crimeOk()&&lightBars()>=2&&!!L[S.at]&&arr(L[S.at].roles).some(x=>x==="water"||x==="pits")?{}:null,
+   (x,from)=>cut("Marine patrol",[{bg:S.at,who:[],cap:"A patrol boat idles off the ramp, lights low. An officer is reading hulls."}],
+     [["Hands easy",()=>{if(S.dirty>0)crime(4);else heatAdd(-2)}],["Back out",()=>{if(from&&L[from])S.at=from;crime(2)}]],{src:"col:sweep"})],
+  // A rival on the water with a grudge of 60 is standing where you just walked in.
+  ["rival",()=>{const k=rivalIds().filter(k=>HOOK.where(k)===S.at&&((S.rv[k]||{}).g||0)>=60&&!lockOf(k)).sort((a,b)=>S.rv[b].g-S.rv[a].g||(a<b?-1:1))[0];return k?{k}:null},
+   x=>{const k=x.k;meet(k);
+     cut(P[k].n,[{bg:S.at,who:[[k,"cold"]],say:[[k,"You. Water. Now. Unless you'd rather keep walking."]]}],
+       [["Take it",()=>runGrudgeRace(k),!!S.impound||S.en<12],["Walk past",()=>{const v=rvOf(k);v.r=cl(v.r-3);rumorLog({tag:"backdown",target:k})}]],{src:"col:rival",k})}],
+  // You are known, in a bar, beside someone you are more than friends with: a phone comes up.
+  ["paparazzi",()=>{if(S.fol<150000||!cqBar(S.at))return null;
+     const k=HOOK.present(S.at).filter(k=>romOk(k)&&rumMet(k)&&S.pp[k].st>=1&&S.pp[k].st!==4).sort((a,b)=>S.pp[b].sp-S.pp[a].sp||(a<b?-1:1))[0];return k?{k}:null},
+   x=>{const k=x.k;rumorLog({tag:"seen",target:k,feed:1});if(!S.clip)FX.clip([3,"You and "+P[k].n+", caught in one frame",0,k]);
+     cut("Flash",[{bg:S.at,who:[[k,pp(k).mood]],cap:"A phone comes up across the room. Somebody just got the two of you in one frame."}],[["Go on",0]],{src:"col:paparazzi",k})}],
+];
+function rollCollision(from){
+  if(!S||!S.made||S.over||BUSY||open()||!CR().collide)return false;
+  const g=leg();if(!g||g.kind==="epi"||fixedNow())return false;
+  const c=CQ();if(c.colDn===S.dn)return false;
+  for(const [id,when,play] of COLL){
+    if(c.col[id]!=null&&S.dn-c.col[id]<3)continue;
+    const x=when();if(!x)continue;
+    c.col[id]=S.dn;c.colDn=S.dn;play(x,from);return id;
+  }
+  return false;
+}
+
+// ---------- the slot hook ----------
+// Runs at the start of every slot, after the weekend is booked (5.3): locks, the weekend's fact, the bus, demands, once a
+// day the clocks, then the overrides. It only writes the save and queues events; it never opens a dialog itself. In the
+// epilogue only locks run, and open demands are void.
+function conseqTick(){
+  if(!S||S.over||BUSY)return;
+  const g=leg(),c=CQ();
+  lockTick();
+  if(g&&g.kind==="epi"){ultTick(true);return}
+  rumRace();rumorTick();ultTick(false);
+  if(c.dn!==S.dn){c.dn=S.dn;clocksDay()}
+  ovTick();
+}
+slotHook(5.9,"conseq",conseqTick);
+
+// ---------- the vocabulary ----------
+// What a person's gate asks for (people.json gate {stat, min, refusal}): wins, clout (followers), cash, heat or bond.
+function gatePass(k){
+  const g=P[k]&&P[k].gate;if(!g||!g.stat)return true;const p=S.pp[k];
+  const v=g.stat==="wins"?tab().wins||0:g.stat==="clout"?S.fol:g.stat==="cash"?S.cash:g.stat==="heat"?heatNow():g.stat==="bond"?(p?p.b:st0(k).b??5):0;
+  return v>=(g.min||0);
+}
+// A place's district (city.json places.<id>.district); until a pack names districts, every place is its own.
+const districtOf=at=>(L[at]&&L[at].district)||at;
+WHEN.faction=v=>inr(S.faction||"none",v);
+WHEN.locked=(v,k)=>!!P[k]&&!!lockOf(k)===v;
+WHEN.banned=(v,k)=>!!P[k]&&!!(S.pp[k]&&S.pp[k].banned)===v;
+WHEN.gate=(v,k)=>!!P[k]&&gatePass(k)===v;
+WHEN.ban=v=>arr(v).some(x=>!!banAt(HOOK.resolve(x)||x));
+WHEN.ultopen=(v,k)=>{const l=cqDemands().filter(u=>u.k===k);return v===true?l.length>0:v===false?!l.length:l.some(u=>u.id===v||u.tpl===v)};
+WHEN.district=v=>inr(districtOf(S.at),v);
+WHEN.clock=(v,k)=>{const c=CQR().clk||{};return arr(v).some(id=>c[id+":"+k]===S.leg)};
+// faction commits you to a lane (only from none); betray switches lanes. lock: days, "ban", or {days, ban, why, amend}.
+// unlock ends it. ban closes a place (true: the owner's own; a place; or {at, days, why}); unban opens it (true: every
+// door the owner closed). ov: [place, slots] puts the owner there that many slots from now (the next slot unless given).
+// offend: a dealbreaker of the owner's was crossed (three days; snitching is for good). A demand is ult with an object.
+FX.faction=v=>{factionSet(v)};
+FX.betray=v=>{factionBetray(v)};
+FX.lock=(v,k)=>{if(P[k])lockSet(k,typeof v==="number"?{days:v}:v==="ban"?{ban:1}:v&&typeof v==="object"?v:{})};
+FX.unlock=(v,k)=>{if(P[k])lockLift(k)};
+FX.ban=(v,k)=>{const o=v&&typeof v==="object"?v:{},at=v===true?venueOf(k):typeof v==="string"?v:o.at;if(at)banSet(at,{by:P[k]?k:"",days:o.days,why:o.why})};
+FX.unban=(v,k)=>{const B=cqBans();if(v===true){for(const key in B)if(B[key].by===k)delete B[key]}else delete B[banKey(HOOK.resolve(v)||v)]};
+FX.ov=(v,k)=>{if(!P[k])return;const a=arr(v);ovSet(k,a[0],now()+(a[1]==null?1:a[1]))};
+FX.offend=(v,k)=>{if(!P[k]||!arr(P[k].dealbreaker).includes(v))return;lockSet(k,v==="snitching"?{ban:1,why:v}:{days:3,why:v})};
 // ---------- walkable 3D paddock hub (story side v5) ----------
 // Joined into tour.js at //@hub. Connects Plate One's current location, cast present,
 // live standings, rival ski, town travel gates, Walk-With-Me companions, Marina Fast-Walk
@@ -9780,20 +10509,67 @@ CITY.api={
   // Picks a choice of the open scene, as a tap on its button does.
   pickChoice(i){
     if(!open())return false;const f=modal.ch[i];if(!f||f[2])return false;HOOK.shut();
-    did1(()=>{f[1]&&f[1]();if(!open()&&MQ.length&&!(S&&S.over))draw(...MQ.shift())});return true;
+    did1(()=>pickNow(f));return true;
   },
   // fn(state) each time a scene has closed with nothing following it; returns a function that stops the calls.
   onSceneClosed:fn=>apiSub("closed",fn),
   onChange:fn=>apiSub("change",fn),
   // Hides the story's own tabs and screen and leaves its scene sheet as an overlay; headless(false) puts them back.
   headless(on){API.headless=on!==false;host.classList.toggle("api-headless",API.headless);return API.headless},
-  isHeadless:()=>API.headless
+  isHeadless:()=>API.headless,
+  // ---------- what the world is doing back (gossip.js, conseq.js) ----------
+  // Read-only: each call builds a new copy, so nothing a caller does to the result reaches the save, and none of them
+  // writes to it. null or empty before the packs are loaded.
+  // The lane you committed to, the light bars, the hull description while it matches the ski, the story gate in play, the
+  // districts closed to you, and whether the season has reached its ending.
+  worldState(){
+    if(!READY||!S)return null;const g=leg();
+    return {faction:S.faction||null,heatBars:lightBars(),wantedDesc:S.desc&&descMatch()?descText():null,activeGate:((S.cq||{}).gate)||null,
+      lockedDistricts:apiDistricts().filter(d=>d.locked).map(d=>d.id),endingReady:!!S.over||!!(g&&g.kind==="epi")};
+  },
+  // The newest facts the town can see (public, or leaked), for a feed and ambient chatter. A town without crime shows
+  // none about it.
+  rumors(limit=10){
+    if(!READY||!S)return [];
+    const crim=crimeOk();
+    return arr(S.rumors).filter(f=>!f.dead&&(!f.secret||f.leaked)&&(crim||!CRIMETAG.has(f.tag))).sort((a,b)=>b.at0-a.at0).slice(0,Math.max(0,limit))
+      .map(f=>({id:f.id,tag:f.tag,text:rumText(f),actor:f.actor,target:f.target||null,where:f.where,day:f.day,slot:f.slot,leaked:!!f.leaked}));
+  },
+  // Open ultimatums and demands. A written ultimatum falls due at the end of its day and its price is a break.
+  ultimatums(){
+    if(!READY||!S)return [];
+    return arr(S.ult).filter(u=>!u.done).map(u=>{const rec=arr(LN[u.k]&&LN[u.k].ult).find(x=>x.id===u.id)||{};
+      return {id:u.id,who:u.k,label:u.kind==="demand"?u.label:rec.demand?HOOK.tok(rec.demand,u.k):"An ultimatum",dueDay:u.due,
+        dueSlot:u.dueSl!=null?slotId(u.dueSl):"n",stakes:u.kind==="demand"?u.stake:"break"}});
+  },
+  // Who is not speaking to you: until a day, or for good (untilDay null), why, and the way back.
+  lockouts(){
+    const out={};if(!READY||!S)return out;
+    for(const k in S.pp){const lk=lockOf(k);if(lk)out[k]={untilDay:lk.until,reason:lk.why,banned:!!lk.banned,amend:lk.amend&&typeof lk.amend==="object"?Object.assign({},lk.amend):lk.amend||null}}
+    return out;
+  },
+  // The town by district: closed when every place in it is closed to you, how likely the patrol is there (0 to 3), who is
+  // in it now, and its places. Until a pack names districts, each place is its own.
+  districts:()=>!READY||!S?[]:apiDistricts()
 };
+function apiDistricts(){
+  const m={},bars=lightBars(),hot=descMatch()?1:0;
+  for(const id in L){const d=districtOf(id);(m[d]||(m[d]=[])).push(id)}
+  return Object.keys(m).map(d=>{
+    const ps=m[d],bans=ps.map(banAt),locked=bans.every(Boolean),b=bans.find(Boolean),who=b&&b.by&&P[b.by]?P[b.by].n:"";
+    const wet=ps.some(id=>arr(L[id].roles).some(x=>x==="water"||x==="pits"));
+    return {id:d,name:((CITY0.districts||{})[d]||{}).n||(L[d]&&L[d].n)||d,locked,lockReason:locked?(who?who+"'s word":"House rules"):null,
+      heatRisk:wet?Math.min(3,bars+hot):Math.max(0,bars-2),present:[...new Set(ps.flatMap(id=>HOOK.present(id)))],places:ps.slice()};
+  });
+}
 
 // Test hooks for tests/kernel.mjs, only when the page asked for them before this script ran.
 if(window.__tourTest)CITY.t={get S(){return S},set S(v){S=v},T:()=>T,P,LN,PK,BEAT,WHEN,FX,EV,HOOK,SEAM,DAY_HOOKS,SLOT_HOOKS,
   boot,begin,render,slotStart,slotEnd,skipTo,nextFixed,fixedNow,talkTo,playBeat,go,rest,whenOk,fxDo,pq,dispatch,showText,morning,
-  packAdd,packGet,town,save,loadSave,fresh,leg,now,wdNow,slotId,open,modal,MQ:()=>MQ,cut,beatPick,placeActs,present:at=>HOOK.present(at),where:k=>HOOK.where(k),folkEpi,linesOf,pp};
+  packAdd,packGet,town,save,loadSave,fresh,leg,now,wdNow,slotId,open,modal,MQ:()=>MQ,cut,beatPick,placeActs,present:at=>HOOK.present(at),where:k=>HOOK.where(k),folkEpi,linesOf,pp,
+  // The consequence spine, for tests/conseq.mjs.
+  CQ,rumorLog,rumorTick,conseqTick,lockSet,lockOf,lockLift,banSet,banAt,rollCollision,factionSet,factionBetray,demandAdd,tipHeat,
+  did1,serve,stage,venueOf,rumorSpread,demandActs,ovSet,GAP_HOOKS};
 
 // The app opens in the story.
 CITY.enter();
