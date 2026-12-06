@@ -110,6 +110,7 @@
   "bay7": {
    "n": "Bay 7",
    "kind": "shop",
+   "district": "basin",
    "roles": [
     "stay",
     "work"
@@ -134,6 +135,7 @@
   "casa": {
    "n": "Chela's house",
    "kind": "home",
+   "district": "basin",
    "roles": [
     "eat"
    ],
@@ -155,6 +157,7 @@
   "window": {
    "n": "Café Sereno",
    "kind": "eat",
+   "district": "velvet",
    "roles": [
     "eat"
    ],
@@ -177,6 +180,7 @@
   "dock": {
    "n": "the Cutline dock at Haulover",
    "kind": "marina",
+   "district": "sandbar",
    "roles": [
     "water",
     "beach",
@@ -200,6 +204,7 @@
   "basin": {
    "n": "the Basin",
    "kind": "pits",
+   "district": "basin",
    "roles": [
     "pits",
     "water"
@@ -222,6 +227,7 @@
   "showroom": {
    "n": "Altamar Marine",
    "kind": "dealer",
+   "district": "ocean",
    "roles": [
     "work"
    ],
@@ -239,6 +245,7 @@
   "tower": {
    "n": "The Thirty-Ninth",
    "kind": "bar",
+   "district": "penthouse",
    "roles": [
     "bar"
    ],
@@ -259,6 +266,7 @@
   "marina": {
    "n": "the marina in Coconut Grove",
    "kind": "marina",
+   "district": "velvet",
    "roles": [
     "water",
     "work"
@@ -283,6 +291,7 @@
   "stilt": {
    "n": "the stilt house",
    "kind": "house",
+   "district": "sandbar",
    "roles": [],
    "p": "A weathered wooden house on pilings over pale green shallows, a long wooden dock, a plain center-console boat tied off, the city skyline tiny on the horizon.",
    "pn": "Amber windows of a wooden house on pilings over black water, a lantern on the dock, stars overhead.",
@@ -294,6 +303,7 @@
   "riveryard": {
    "n": "the river yard",
    "kind": "yard",
+   "district": "river",
    "roles": [
     "work",
     "eat"
@@ -318,6 +328,7 @@
   "floodgate": {
    "n": "the Lowlight",
    "kind": "club",
+   "district": "stage",
    "roles": [
     "party",
     "bar"
@@ -339,6 +350,7 @@
   "stilts": {
    "n": "Stiltsville",
    "kind": "trip",
+   "district": "sandbar",
    "roles": [],
    "dim": 1,
    "p": "Old wooden stilt houses on pilings far out on the shallow bay at sunset, engines off, glassy water turning pink and gold, lightning flickering far out over the Atlantic.",
@@ -367,6 +379,7 @@
   "fireboat": {
    "n": "the fireboat station",
    "kind": "trip",
+   "district": "sandbar",
    "roles": [],
    "p": "A county fireboat station's dock by day, a red-and-white fireboat with no markings or lettering, coiled hose on the dock, a roll-up bay door, the bay bright behind.",
    "pn": "A fireboat station's dock at night, a red-and-white fireboat with no markings under floodlights, coiled hose, the bay black behind.",
@@ -875,6 +888,155 @@
     },
     "pmood": -3
    }
+  }
+ },
+ "districts": {
+  "basin": {
+   "n": "Bay 7 & the Basin",
+   "risk": 0,
+   "crowd": {
+    "m": "Rory's coffee, the strip's roll-ups going up one by one, a radio on low.",
+    "a": "Riders hosing down at the Basin ramp. Nadège's crew walks the barge line.",
+    "e": "Grills on the Basin seawall. At Bay 7, whoever's around brings ice.",
+    "n": "One sodium light over the strip. Bay 7 is the only door still lit."
+   },
+   "enc": []
+  },
+  "velvet": {
+   "n": "Calle Ocho & the Grove",
+   "risk": 0,
+   "crowd": {
+    "m": "A queue at Café Sereno's window: coladas and the day's first rumor.",
+    "a": "Brokers and dock hands at the marina in the Grove, everyone selling something.",
+    "e": "Sunset at the marina rail. People who want to be seen stand where the light is.",
+    "n": "The window's shutter is down. The last boats creak on their lines."
+   },
+   "enc": []
+  },
+  "stage": {
+   "n": "The Lowlight",
+   "risk": 1,
+   "crowd": {
+    "m": "Shuttered. A taco truck generator hums in the lot.",
+    "a": "Shuttered. Somebody hoses the sidewalk.",
+    "e": "The lot fills early. Kiko's truck has a line.",
+    "n": "A rope, a line, bass through the wall. Sunny decides who's inside."
+   },
+   "gate": {
+    "open": [
+     {
+      "faction": "indie"
+     },
+     {
+      "fol": 10000
+     }
+    ],
+    "shut": [
+     {
+      "bars": 3
+     }
+    ],
+    "why": "Sunny's rope. Ten thousand followers, or somebody's word.",
+    "whyShut": "Not with the patrol reading hulls tonight. Sunny won't let the heat in."
+   },
+   "enc": []
+  },
+  "sandbar": {
+   "n": "Haulover & Stiltsville",
+   "risk": 1,
+   "crowd": {
+    "m": "Ronny's rental dock opening up. The inlet is flat and pale.",
+    "a": "Boats rafted up on the sandbar, forty phones, music from every stern.",
+    "e": "Rental skis come in. The flats go copper. Stiltsville stands on its legs.",
+    "n": "Dark water and running lights. Out here, after dark, it's Boyd's bay."
+   },
+   "gate": {
+    "at": [
+     "dock",
+     "stilt",
+     "stilts"
+    ],
+    "night": [
+     {
+      "faction": "boyd"
+     },
+     {
+      "debt": true
+     }
+    ],
+    "whyNight": "After dark the raft-up is Boyd's water, and you're not his."
+   },
+   "enc": []
+  },
+  "penthouse": {
+   "n": "Brickell",
+   "risk": 0,
+   "crowd": {
+    "m": "Glass towers, valet stands, people on phones.",
+    "a": "The Thirty-Ninth's pool deck: sunglasses, contracts, nobody in the water.",
+    "e": "Jali's set warming up on the roof. A list at the elevator.",
+    "n": "The roof at full volume. The doormen sell photos, and everyone knows it."
+   },
+   "gate": {
+    "open": [
+     {
+      "faction": "vos"
+     },
+     {
+      "faction": [
+       "indie",
+       "none"
+      ],
+      "fol": 25000
+     }
+    ],
+    "why": "The Thirty-Ninth has a list at the elevator. You're not on it."
+   },
+   "enc": []
+  },
+  "river": {
+   "n": "The Miami River",
+   "risk": 2,
+   "crowd": {
+    "m": "Hap's coffee on the yard's bench, a hull on stands under a tarp.",
+    "a": "Grinders and resin. Yoyi's studio door is open a crack above the yard.",
+    "e": "Tugs on the river, freight going out. Somebody is always watching the gate.",
+    "n": "Sodium light on wet concrete. The yard works late, and not for itself."
+   },
+   "gate": {
+    "night": [
+     {
+      "faction": [
+       "boyd",
+       "indie",
+       "none"
+      ]
+     },
+     {
+      "debt": true
+     }
+    ],
+    "shut": [
+     {
+      "flag": "tr_boyd_cross",
+      "slot": "n"
+     }
+    ],
+    "whyNight": "After dark the yard works for Boyd. You don't, tonight.",
+    "whyShut": "Boyd's men are on the gate. Not for you, not anymore."
+   },
+   "enc": []
+  },
+  "ocean": {
+   "n": "The Speedboat Strip",
+   "risk": 0,
+   "crowd": {
+    "m": "Altamar Marine's floor polished to a mirror before the doors open.",
+    "a": "Nico's crimson ski on a turntable. Buyers, a photographer, Rafael's handshake.",
+    "e": "The strip's showrooms closing. Rafael counts the day on the floor.",
+    "n": "Dark showrooms, alarm lights blinking. Nothing to see but your own reflection."
+   },
+   "enc": []
   }
  }
 }

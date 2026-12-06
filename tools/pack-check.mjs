@@ -17,7 +17,7 @@ import {readFileSync, existsSync} from 'node:fs';
 import {join, dirname, resolve, extname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {castingsOf, loadPacks, model, items, seqsOf, fxOf, whensOf, itemLegs, itemTime, indexItems, rowCovers, deadRows, plan, countPlan,
-  budgetOf, statsTable, fmt, ROOT, DEFAULT_DIR, MOODS, BANDS, PHOTO_KINDS, PACK_RE} from './packs.mjs';
+  budgetOf, statsTable, fmt, ROOT, DEFAULT_DIR, MOODS, BANDS, PHOTO_KINDS, PACK_RE, BRANCH_ENGINE} from './packs.mjs';
 
 const WARN = new Set(['DEADROW', 'PARTWARN', 'FLAGUNUSED', 'LENWARN']);
 const SKELETON_OFF = new Set(['MIN', 'LANG', 'FLAGUNUSED']);
@@ -30,7 +30,7 @@ const RESERVED = ['vanjae', 'vaylon', 'deven', 'garrett', 'tory', 'andre', 'jj',
 // tech.md 6.1's table, plus tr_marisa_flies, which bible 3.6 (Marisa) says the engine sets at the end of R4 when you
 // are top 5; the bible outranks tech, whose table leaves it out.
 const CODEFLAGS = new Set(['mia_vos_clean', 'tr_case_tip', 'mia_run_any', 'tr_side_default', 'tr_boyd_fell', 'mia_vale_breach', 'tr_marisa_flies',
-  'tr_gone', 'tr_pinched_once']);
+  'tr_gone', 'tr_pinched_once', 'tr_boyd_cross']);
 // The sides (bible 2.7). Picking one (fx side) sets S.side and the flag tr_side_<id>; default is the engine's when R7 ends
 // with none picked.
 const SIDES = ['brito', 'kerr', 'boyd', 'teo', 'none', 'default'];
@@ -58,6 +58,12 @@ const DEMANDS = ['pay', 'drop', 'beat'];
 const STAKES = ['lock', 'ban', 'heat', 'rumor', 'break'];
 const NEG_ACTS = ['walk_out', 'revoke_access', 'spread_rumor', 'issue_ultimatum', 'tip_heat', 'secret_invite', 'defect_or_betray'];
 const TAG_RE = /^[a-z][a-z0-9_]{1,19}$/;
+// Phase B: Miami districts, door condition keys, gate ids, enc triggers, fork results.
+const MIA_DISTRICTS = ['basin', 'velvet', 'stage', 'sandbar', 'penthouse', 'river', 'ocean'];
+const DOOR_KEYS = ['faction', 'fol', 'bars', 'debt', 'flag', 'noflag', 'route', 'culprit', 'slot'];
+const GATE_IDS = ['g1', 'g2', 'g3', 'g4', 'g5'];
+const ENC_ON = ['walk', 'slot', 'pre', 'post', 'queue'];
+const FORK_RES = ['won', 'lost', 'dnf'];
 // The core of GDD 8.5's never-in-a-prompt list, checked even if tour.json's ban.prompt leaves a word out.
 const PROMPT_CORE = ['sexy', 'sultry', 'seductive', 'lingerie', 'nude', 'gore', 'corpse', 'in the style of'];
 // The fence (bible 1.6), checked even if tour.json's ban.gta leaves a name out.
@@ -87,7 +93,9 @@ const KEYS = {
   tour: ['v', 'epoch', 'slots', 'legs', 'weeks', 'roles', 'lodging', 'rules', 'sets', 'budget', 'look', 'crimeTags', 'en', 'ban'],
   leg: ['id', 'c', 'from', 'days', 'kind', 'week', 'depart', 'next', 'gap', 'stop', 'heat', 'freight', 'rental', 'lodge', 'limit', 'crew'],
   city: ['c', 'n', 'country', 'accent', 'trophy', 'world', 'allow', 'deny', 'limit', 'kissOnly', 'crime', 'drink', 'places', 'ev', 'map', 'acts',
-    'dates', 'haps', 'press', 'lang', 'shows'],
+    'dates', 'haps', 'press', 'lang', 'shows', 'districts'],
+  district: ['n', 'risk', 'crowd', 'gate', 'enc'],
+  door: ['open', 'night', 'shut', 'at', 'why', 'whyNight', 'whyShut'],
   // A show (music.js, K6): in a town's city.json shows, or tour.json rules.music.shows for tr's label shows.
   show: ['label', 'at', 'pay', 'window', 'wmod', 'great', 'ok', 'miss'],
   place: ['n', 'kind', 'roles', 'o', 'venue', 'p', 'pn', 'acts', 'map', 'dim', 'lodge', 'district'],
@@ -98,7 +106,9 @@ const KEYS = {
     // The consequence spine: what they want, what earns their time, what draws them and what ends a conversation, whose side
     // they are on, the place that is theirs to close, and what they may do to you in a live line.
     'agenda', 'gate', 'turnOn', 'dealbreaker', 'rivalOf', 'allyOf', 'venue', 'acts'],
-  lines: ['greet', 'chats', 'react', 'race', 'beats', 'dates', 'calls', 'texts', 'home', 'morning', 'leak', 'ult', 'dock', 'epi', 'follow', 'seam'],
+  lines: ['greet', 'chats', 'react', 'race', 'beats', 'dates', 'calls', 'texts', 'home', 'morning', 'leak', 'ult', 'dock', 'epi', 'follow', 'seam', 'enc'],
+  enc: ['id', 'k', 'on', 'leg', 'wd', 'slot', 'dow', 'at', 'district', 'meet', 'gate', 'after', 'when', 'pri', 'cd', 'once', 'title', 'panels', 'ch'],
+  encPanel: ['who', 'cap', 'say', 'insert', 'phone', 'card', 'bg', 'light', 'kind', 'shot', 'v'],
   seam: ['id', 'when', 'say', 'ch', 'v'],
   seamx: ['x', 'when'],
   beat: ['id', 'k', 'leg', 'wd', 'slot', 'fixed', 'at', 'ev', 'title', 'label', 'when', 'scene', 'ch', 'var', 'pri', 'in', 'hub', 'once', 'rep',
@@ -112,9 +122,9 @@ const KEYS = {
   street: ['id', 'when', 'at', 'slot', 'gap', 'scene', 'ch', 'leg', 'wd', 'title'],
   run: ['id', 'kind', 'site', 'rev', 'night', 'cargo', 'pay', 'who', 'when', 'fixed', 'cards', 'made', 'lost', 'gone', 'pinched', 'livery', 'perleg'],
   panel: ['bg', 'light', 'who', 'shot', 'cap', 'say', 'tag', 'kind', 'insert', 'night', 'v', 'wear'],
-  choice: ['t', 'heart', 'tone', 'cost', 'dcost', 'need', 'odds', 'win', 'lose', 'fx', 'r', 'then', 'remember', 'drink', 'walk', 'turn', 'alone'],
+  choice: ['t', 'heart', 'tone', 'cost', 'dcost', 'need', 'why', 'odds', 'win', 'lose', 'fx', 'r', 'then', 'remember', 'drink', 'walk', 'turn', 'alone'],
   follow: ['greet', 'chats', 'race', 'sched'],
-  endings: ['dock', 'noche', 'next', 'wait', 'alone'],
+  endings: ['dock', 'noche', 'next', 'wait', 'alone', 'ends'],
   set: ['n', 'p', 'pn', 'v'],
 };
 KEYS.home = KEYS.beat; KEYS.morning = KEYS.beat; KEYS.leak = KEYS.beat; KEYS.wake = KEYS.beat; KEYS.end = KEYS.beat; KEYS.endtext = KEYS.text;
@@ -153,6 +163,8 @@ const WHEN = {
   // a place is closed to you; a fact is alive (a tag, or {tag, target, leaked}); the owner has an open demand (true, false,
   // its id, or pay, drop or beat); the district you are in; one of the owner's clocks has run this leg.
   faction: 's', locked: 'b', banned: 'b', heard: 's', gate: 'b', ban: 's', rumor: 'x', ultopen: 'x', district: 's', clock: 's',
+  // Phase B: gates, culprits, evidence, race forks, district invites and doors, and endings.
+  route: 'x', culprit: 's', evidence: 'o', fork: 'o', invite: 's', shut: 's', ending: 's',
 };
 const RESULT_KEYS = ['res', 'ahead', 'behind', 'rres', 'raced', 'rr'];
 const MOTO1_KEYS = ['m1', 'contact', 'mahead', 'mbehind', 'rm1', 'rdnf1'];
@@ -164,7 +176,9 @@ const FX = new Set(['b', 't', 'scar', 'bk', 'tk', 'cash', 'mood', 'en', 'pmood',
   'edge', 'rform', 'fear', 'grudge', 'respect', 'wear', 'fix', 'part', 'holder', 'card', 'side', 'band', 'bet', 'qualdrop', 'rental', 'ride',
   'jlall', 'know', 'sold',
   // Added 6 Dec 2026, the consequence spine (gossip.js, conseq.js).
-  'rumor', 'hush', 'spread', 'faction', 'betray', 'lock', 'unlock', 'ban', 'unban', 'ov', 'offend']);
+  'rumor', 'hush', 'spread', 'faction', 'betray', 'lock', 'unlock', 'ban', 'unban', 'ov', 'offend',
+  // Phase B: gate route, gate clue, district invite and uninvite.
+  'route', 'clue', 'invite', 'uninvite']);
 const CRIME_FX = ['run', 'heat', 'lheat', 'desc', 'pinch', 'case'];
 const CRIME_WHEN = ['bars', 'barsx', 'heat', 'heatx', 'desc'];
 const BOOK_FX = ['bet', 'band', 'dirty'];
@@ -282,6 +296,23 @@ function bibleBeats() {
 const PERSON_WHEN = new Set(['st', 'stx', 'b', 'bx', 't', 'tx', 'know', 'mood', 'sp', 'spx', 'jl', 'jlx', 'wo', 'wox', 'rom', 'claim', 'excl', 'hid',
   'trav', 'taken', 'here', 'saw', 'sec', 'secfrom', 'lied', 'told', 'bidr', 'cxa', 'ult', 'ultdue', 'style', 'dz', 'promise', 'cast',
   'locked', 'banned', 'heard', 'gate', 'ultopen', 'clock']);
+function routeCompat(ra, rb) {
+  if (ra === '-' || rb === '-') return ra === rb;
+  if (ra === '*') return rb !== 'none';
+  if (rb === '*') return ra !== 'none';
+  return ra === rb;
+}
+function routesClash(a, b) {
+  const A = arr(a).filter(x => typeof x === 'string' && x.includes(':'));
+  const B = arr(b).filter(x => typeof x === 'string' && x.includes(':'));
+  if (!A.length || !B.length) return false;
+  const gA = new Set(A.map(x => x.slice(0, x.indexOf(':'))));
+  const gB = new Set(B.map(x => x.slice(0, x.indexOf(':'))));
+  if (gA.size !== 1 || gB.size !== 1) return false;
+  const [g] = gA;
+  if (!gB.has(g)) return false;
+  return !A.some(x => B.some(y => routeCompat(x.slice(x.indexOf(':') + 1), y.slice(y.indexOf(':') + 1))));
+}
 function needsClash(a, b, same = true) {
   if (!isObj(a) || !isObj(b)) return false;
   if (!same) { const strip = o => Object.fromEntries(Object.entries(o).filter(([k]) => !PERSON_WHEN.has(k))); a = strip(a); b = strip(b); }
@@ -291,8 +322,10 @@ function needsClash(a, b, same = true) {
     if (!(k in b)) continue;
     const x = a[k], y = b[k];
     if (typeof x === 'boolean' && typeof y === 'boolean' && x !== y) return true;
-    if (['rom', 'mood', 'slot', 'wd', 'dow', 'leg', 'c', 'hap', 'lodge', 'side', 'style', 'dz', 'throw', 'crown', 'plate'].includes(k) && !inter(x, y)) return true;
+    if (['rom', 'mood', 'slot', 'wd', 'dow', 'leg', 'c', 'hap', 'lodge', 'side', 'style', 'dz', 'throw', 'crown', 'plate',
+      'faction', 'district', 'culprit', 'ending'].includes(k) && !inter(x, y)) return true;
     if (['luckk', 'podk'].includes(k) && !(x === null ? [null] : arr(x)).some(v => (y === null ? [null] : arr(y)).includes(v))) return true;
+    if (k === 'route' && routesClash(x, y)) return true;
   }
   for (const k of Object.keys(WHEN)) if (WHEN[k] === 'n' && WHEN[k + 'x'] === 'n') {
     if (typeof a[k] === 'number' && typeof b[k + 'x'] === 'number' && a[k] > b[k + 'x']) return true;
@@ -465,10 +498,14 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
       const rule = row[3];
       if (rule != null) {
         if (!isObj(rule)) { say('SHAPE', file, rp, 'the rule must be an object'); return; }
-        for (const k of Object.keys(rule)) if (!['wd', 'd', 'dow', 'leg', 'when', 'wear'].includes(k)) say('SHAPE', file, `${rp}[3].${k}`, `unknown rule key "${k}"`);
+        for (const k of Object.keys(rule)) if (!['wd', 'd', 'dow', 'leg', 'when', 'wear', 'faction'].includes(k)) say('SHAPE', file, `${rp}[3].${k}`, `unknown rule key "${k}"`);
         // wear: the outfit (a name in this person's wear) this row's kit is dressed in.
         if (rule.wear != null) { const pw = people[id]?.p.wear; if (typeof rule.wear !== 'string' || rule.wear === 'byLeg' || !(isObj(pw) && typeof pw[rule.wear] === 'string')) say('WEAR', file, `${rp}[3].wear`, `"${rule.wear}" is not an outfit in ${id}'s wear`); }
         if (rule.leg != null) legRuleCheck(rule.leg, file, `${rp}[3].leg`);
+        if (rule.faction != null) {
+          if (!(typeof rule.faction === 'string' || (Array.isArray(rule.faction) && rule.faction.every(x => typeof x === 'string')))) say('SHAPE', file, `${rp}[3].faction`, 'faction is a lane or list of lanes');
+          else for (const x of arr(rule.faction)) if (!FACTIONS.includes(x) && x !== 'none') say('SHAPE', file, `${rp}[3].faction`, `faction "${x}" is not one of ${FACTIONS.join(', ')} or none`);
+        }
         if (rule.when) checkWhen(rule.when, file, `${rp}[3].when`, {c, k: id});
       }
     });
@@ -477,12 +514,35 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
   // Roles with power over your result or your freedom (bible 1.4). A ship's officer (first, second, deck...) is crew, not law.
   const LEVER = /scrutineer|steward|\bofficial\b|(?<!\b(?:first|second|third|chief|deck|petty|flight|warrant|executive|medical|press|marketing|financial|operating) )\bofficers?\b|police|detective|sergeant|marshal|judge|referee|race director|\bcops?\b|customs/i;
 
+  // ---------- Phase B registries (branch gates, districts, routes, invites) ----------
+  const branchCfg = T.rules?.branch;
+  const branchGates = isObj(branchCfg?.gates) ? branchCfg.gates : {};
+  const codeFlags = new Set(CODEFLAGS);
+  for (const [g, cfg] of Object.entries(branchGates)) if (GATE_IDS.includes(g) && isObj(cfg)) {
+    codeFlags.add(`br_${g}_none`);
+    for (const r of arr(cfg.routes)) if (typeof r === 'string') codeFlags.add(`br_${g}_${r}`);
+  }
+  const allDistricts = new Set();
+  for (const c of packCodes) if (isObj(P[c]?.city?.districts)) for (const did of Object.keys(P[c].city.districts)) allDistricts.add(did);
+  const routeSets = new Set(), routeReads = new Set(), routeThenLeads = new Set(), inviteSources = new Set();
+  if (isObj(branchCfg?.fork?.invite)) for (const d of Object.values(branchCfg.fork.invite)) if (typeof d === 'string') inviteSources.add(d);
+  if (typeof branchGates.g1?.blood?.invite === 'string') inviteSources.add(branchGates.g1.blood.invite);
+  const culpritOK = x => typeof x === 'string' && (people.nico && people.boyd ? ['nico', 'boyd'].includes(x) : !!people[x]);
+  const checkRouteSpec = (spec, file, path) => {
+    if (typeof spec !== 'string' || !spec.includes(':')) { say('ROUTE', file, path, `route "${spec}" must be "<gate>:<route>"`); return; }
+    const i = spec.indexOf(':'), g = spec.slice(0, i), r = spec.slice(i + 1);
+    const cfg = branchGates[g];
+    if (!isObj(cfg)) { say('ROUTE', file, path, `gate "${g}" is not declared in rules.branch.gates`); return; }
+    if (r !== '-' && r !== '*' && r !== 'none' && !arr(cfg.routes).includes(r)) say('ROUTE', file, path, `route "${r}" is not declared on gate ${g}`);
+    else if (r !== '-' && r !== '*' && r !== 'none') routeReads.add(`${g}:${r}`);
+  };
+
   // ---------- when and fx ----------
   const keepSets = new Set(), keepReads = [];
   const flagSets = {}, flagReads = [], cardSets = new Set(), sideSets = new Set(), cardReads = [], sideReads = [];
   // <pack>_<id>_met is engine-set only for a person who exists, in that pack.
   const metFlag = f => /^([a-z]{2,3})_([a-z][a-z0-9]{1,9})_met$/.exec(f);
-  const knownFlag = f => CODEFLAGS.has(f) || SIDES.some(x => f === 'tr_side_' + x) || (m => !!m && people[m[2]]?.c === m[1])(metFlag(f));
+  const knownFlag = f => codeFlags.has(f) || SIDES.some(x => f === 'tr_side_' + x) || (m => !!m && people[m[2]]?.c === m[1])(metFlag(f));
   const flagNameOK = f => {
     if (typeof f !== 'string' || !/^[a-z0-9_]+$/.test(f)) return false;
     const hv = /^hv_([a-z][a-z0-9]{1,9})$/.exec(f);
@@ -558,6 +618,34 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
       if (k === 'ultopen' && !(typeof v === 'boolean' || (typeof v === 'string' && /^[a-z0-9_]+$/.test(v)))) say('WHEN', file, p, 'ultopen takes true, false, a demand id, or pay, drop or beat');
       if (k === 'district') for (const x of arr(v)) if (typeof x !== 'string' || !ID_RE.test(x)) say('WHEN', file, p, `district "${x}" is not a district or place id`);
       if (k === 'clock') for (const x of arr(v)) if (!CLOCKS.includes(x)) say('WHEN', file, p, `clock "${x}" is not one of ${CLOCKS.join(', ')}`);
+      // Phase B conditions.
+      if (k === 'route') {
+        if (!(typeof v === 'string' || (Array.isArray(v) && v.every(x => typeof x === 'string')))) say('ROUTE', file, p, 'route takes "<gate>:<route>" or a list of them');
+        else for (const x of arr(v)) checkRouteSpec(x, file, p);
+      }
+      if (k === 'culprit' && (typeof v === 'string' || Array.isArray(v))) {
+        if (!isObj(branchGates.g2)) say('ROUTE', file, p, 'culprit requires gate g2 to be declared');
+        else for (const x of arr(v)) if (!culpritOK(x)) say('ROUTE', file, p, `"${x}" is not a valid Gate 2 culprit`);
+      }
+      if (k === 'evidence' && isObj(v)) {
+        for (const [g, b] of Object.entries(v)) {
+          if (!isObj(branchGates[g])) say('ROUTE', file, `${p}.${g}`, `evidence names undeclared gate "${g}"`);
+          if (typeof b !== 'boolean') say('ROUTE', file, `${p}.${g}`, 'evidence value must be true or false');
+        }
+      }
+      if (k === 'fork' && isObj(v)) {
+        for (const [rk, rv] of Object.entries(v)) {
+          if (!(typeof rv === 'string' || (Array.isArray(rv) && rv.every(x => typeof x === 'string')))) say('ROUTE', file, `${p}.${rk}`, 'fork value must be won, lost, dnf or a list of them');
+          else for (const x of arr(rv)) if (!FORK_RES.includes(x)) say('ROUTE', file, `${p}.${rk}`, `fork outcome "${x}" is not won, lost or dnf`);
+        }
+      }
+      if ((k === 'invite' || k === 'shut') && (typeof v === 'string' || Array.isArray(v))) {
+        for (const d of arr(v)) if (!allDistricts.has(d)) say('ROUTE', file, p, `district "${d}" is not declared in any city.json districts`);
+      }
+      if (k === 'ending' && (typeof v === 'string' || Array.isArray(v))) {
+        if (!isObj(branchGates.g5)) say('ROUTE', file, p, 'ending requires gate g5 to be declared');
+        else for (const x of arr(v)) if (!arr(branchGates.g5.routes).includes(x)) say('ROUTE', file, p, `ending "${x}" is not a declared g5 route`);
+      }
     }
   }
   const seenRefs = [], cueRefs = [], runRefs = [], showRefs = [];
@@ -569,8 +657,11 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
       if (k === 'flag') for (const f of arr(v)) {
         if (!flagNameOK(f)) pendOr(pendId(f), 'ID', file, p, `flag "${f}" must start with a pack code or a tr person's id and _ (or be hv_<id>)`);
         // Engine flags are set by the engine only (tech.md 6.1), except tr_case_tip, which beats also set (bible 7.2).
-        if (typeof f === 'string' && f !== 'tr_case_tip' && (CODEFLAGS.has(f) || metFlag(f))) say('FX', file, p, `flag "${f}" is set by the engine, never by an fx`);
+        if (typeof f === 'string' && f !== 'tr_case_tip' && (codeFlags.has(f) || metFlag(f))) say('FX', file, p, `flag "${f}" is set by the engine, never by an fx`);
         (flagSets[f] ||= []).push({file, path: p, ctx});
+      }
+      if (k === 'unflag') for (const f of arr(v)) {
+        if (typeof f === 'string' && /^br_g[1-5]_/.test(f)) say('GATEFLAG', file, p, `gate mirror flag "${f}" cannot be unset`);
       }
       if (['bk', 'tk', 'spk', 'jlk', 'wok', 'romk', 'memk'].includes(k) && isObj(v)) for (const x of Object.keys(v)) personRef(x, file, p);
       if (['grudge', 'respect', 'rform', 'fear'].includes(k) && isObj(v)) for (const x of Object.keys(v)) if (!rivalIds.has(x)) notRival(x, file, p);
@@ -711,6 +802,39 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
           if (!flagNameOK(v.id)) pendOr(pendId(v.id), 'ID', file, `${p}.id`, `demand id "${v.id}" must start with a pack code or a tr person's id and _`);
           else (flagSets[v.id] ||= []).push({file, path: p, ctx});
         }
+      }
+      // Phase B effects: route, clue, invite, uninvite.
+      if (k === 'route') {
+        if (!isObj(v) || Object.keys(v).length !== 1) say('ROUTE', file, p, 'route fx must be {<gate>: <route>} with one gate');
+        else {
+          const [[g, r]] = Object.entries(v);
+          const cfg = branchGates[g];
+          if (!isObj(cfg)) say('ROUTE', file, `${p}.${g}`, `gate "${g}" is not declared in rules.branch.gates`);
+          else if (typeof r !== 'string' || !arr(cfg.routes).includes(r)) say('ROUTE', file, `${p}.${g}`, `route "${r}" is not declared on gate ${g}`);
+          else routeSets.add(`${g}:${r}`);
+        }
+      }
+      if (k === 'clue') {
+        if (typeof v !== 'string') say('ROUTE', file, p, 'clue takes "<gate>" or "<gate>:<culprit>"');
+        else {
+          const [g, c] = v.split(':');
+          if (!isObj(branchGates[g])) say('ROUTE', file, p, `clue names undeclared gate "${g}"`);
+          else if (c != null && !culpritOK(c)) say('ROUTE', file, p, `clue culprit "${c}" is not valid`);
+        }
+      }
+      if (k === 'invite') {
+        const d = typeof v === 'string' ? v : isObj(v) ? v.d : null;
+        if (typeof d !== 'string' || !allDistricts.has(d)) say('ROUTE', file, p, `invite district "${d}" is not declared in any city.json districts`);
+        else {
+          inviteSources.add(d);
+          if (isObj(v)) {
+            for (const x of Object.keys(v)) if (!['d', 'until'].includes(x)) say('FX', file, `${p}.${x}`, `invite takes d and until, not "${x}"`);
+            if (v.until != null && !M.legById[v.until]) say('ROUTE', file, `${p}.until`, `invite until leg "${v.until}" does not exist`);
+          }
+        }
+      }
+      if (k === 'uninvite') {
+        if (typeof v !== 'string' || !allDistricts.has(v)) say('ROUTE', file, p, `uninvite district "${v}" is not declared in any city.json districts`);
       }
     }
   }
@@ -1015,7 +1139,13 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
   // Headlines (tech.md 2.9): tr/press.json is {site|town|tide: {pool: [headline]}}, and a town's city.json press is
   // {pool: [headline]}. A pool is a band (win, pod, pts, back, dnf) or a conduct tag (calledout, kiss, crash, or a crime
   // tag from crimeTags), never both: the engine picks a tag's pool when the weekend carries that conduct, else the band's.
-  const PRESS_POOLS = new Set([...BANDS, 'calledout', 'kiss', 'crash', ...crimeTags]);
+  const PRESS_POOLS = new Set([
+    ...BANDS, 'calledout', 'kiss', 'crash', ...crimeTags,
+    ...FACTIONS.map(x => 'lane_' + x), 'blood_won', 'blood_lost',
+    ...[...rivalIds].flatMap(k => ['won_' + k, 'lost_' + k]),
+    'g2_expose_nico', 'g2_expose_boyd', ...[...rivalIds].map(k => 'g2_expose_' + k),
+    'g3_leak',
+  ]);
   const pressPools = (o, file, path) => {
     if (!isObj(o)) { say('SHAPE', file, path, 'headline pools are an object of pool: [headlines]'); return; }
     for (const [k, v] of Object.entries(o)) {
@@ -1661,6 +1791,573 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
   // Lock conditions on crime:false town people.
   for (const [id, {c, p}] of Object.entries(people)) if (crimeFree(c) && p.lock) for (const kk of CRIME_WHEN) if (kk in p.lock) say('CRIMEFREE', `${c}/people.json`, `${id}.lock.${kk}`, `"${kk}" is refused in a crime:false pack`);
 
+  // ---------- branch: districts, gates, enc, ends, graph ----------
+  const branchStats = {districts: {}, gates: 0, routesSet: 0, routesRead: 0, encs: 0, ends: 0, encPics: 0};
+  const allEncs = [];
+  const encIds = new Map();
+  const slotEncAt = {}; // "leg|wd|slot" -> [{e, file, path}]
+
+  // Helper: legs an enc can play on.
+  const encLegs = (c, e, owner) => {
+    if (e.leg != null) return M.legsOf(e.leg).legs;
+    if (e.when?.leg != null) return M.legsOf(e.when.leg).legs;
+    if (e.when?.c != null) { const cs = arr(e.when.c); return M.legs.filter(g => cs.includes(g.c) && g.kind !== 'epi'); }
+    if (e.when?.home === true) return M.groups.home;
+    if (e.when?.road === true) return M.groups.road;
+    if (c === 'tr') return M.legs.filter(g => g.kind !== 'epi');
+    return M.legsOfPack(c);
+  };
+
+  // Helper: validate one enc or ends panel (ENCPIC: 0 pictures).
+  const checkEncPanel = (p, c, legsHere, file, path, errCode = 'ENC') => {
+    if (!isObj(p)) { say(errCode, file, path, 'a panel must be an object'); return; }
+    for (const k of Object.keys(p)) {
+      if (!KEYS.encPanel.includes(k)) say(errCode, file, `${path}.${k}`, `unknown panel key "${k}"`);
+    }
+    if ('shot' in p) say('ENCPIC', file, `${path}.shot`, 'enc and ends panels carry no shot (0 pictures)');
+    if (p.kind != null) {
+      if (['photo', 'pov', 'kiss', 'morning'].includes(p.kind)) say('ENCPIC', file, `${path}.kind`, `kind "${p.kind}" is refused in enc and ends panels (0 pictures)`);
+      else if (!['card', 'phone', 'insert', 'black'].includes(p.kind)) say('ENCPIC', file, `${path}.kind`, `kind "${p.kind}" is not card, phone, insert or black`);
+    }
+    if (p.insert != null && !(P.tr?.inserts || {})[p.insert]) say('ENCPIC', file, `${path}.insert`, `insert "${p.insert}" does not exist in tr/inserts.json`);
+    if (p.bg != null && p.bg !== 'black') {
+      const ok = placeOK(p.bg, c, {setOK: false, roleOK: true, crossOK: true}) || legsHere.some(g => placeOK(p.bg, g.c, {setOK: false, roleOK: true, crossOK: true}));
+      if (!ok) say('ENCPIC', file, `${path}.bg`, `bg "${p.bg}" is not an existing place`);
+    }
+    if (p.light != null && !['day', 'night', 'dim'].includes(p.light)) say(errCode, file, `${path}.light`, 'light is day, night or dim');
+    if (p.who != null) {
+      if (!Array.isArray(p.who)) say(errCode, file, `${path}.who`, 'who is [[k, mood]]');
+      else {
+        if (p.who.length > 3) say(errCode, file, `${path}.who`, `${p.who.length} people in a panel: at most 3`);
+        p.who.forEach((w, j) => {
+          if (!Array.isArray(w) || typeof w[0] !== 'string') { say(errCode, file, `${path}.who[${j}]`, 'who entries are [k, mood]'); return; }
+          personRef(w[0], file, `${path}.who[${j}]`);
+          if (w[1] != null && !MOODS.includes(w[1])) say(errCode, file, `${path}.who[${j}]`, `mood "${w[1]}" is not up, flat, down or cold`);
+        });
+      }
+    }
+    if (p.say != null) {
+      if (!Array.isArray(p.say) || !p.say.every(x => Array.isArray(x) && x.length === 2 && typeof x[1] === 'string')) say(errCode, file, `${path}.say`, 'say is [[k | "you", text]]');
+      else {
+        const sp = new Set(p.say.map(x => x[0]));
+        if (sp.size > 1) say(errCode, file, `${path}.say`, 'one speaker per panel');
+        for (const k of sp) if (k !== 'you') personRef(k, file, `${path}.say`, 'speaker');
+      }
+    }
+  };
+
+  // 1. GATES: rules.branch and rules.branch.gates shape.
+  const g4CleanFlags = [];
+  if (branchCfg != null) {
+    if (!isObj(branchCfg)) say('GATES', tf, 'rules.branch', 'rules.branch must be an object');
+    else {
+      for (const k of Object.keys(branchCfg)) if (!['on', 'gates', 'fork'].includes(k)) say('GATES', tf, `rules.branch.${k}`, `unknown branch key "${k}"`);
+      if (branchCfg.on != null && typeof branchCfg.on !== 'boolean') say('GATES', tf, 'rules.branch.on', 'rules.branch.on must be true or false');
+      if (branchCfg.gates != null && !isObj(branchCfg.gates)) say('GATES', tf, 'rules.branch.gates', 'rules.branch.gates must be an object');
+      else if (isObj(branchCfg.gates)) {
+        for (const [g, cfg] of Object.entries(branchCfg.gates)) {
+          const gp = `rules.branch.gates.${g}`;
+          if (!GATE_IDS.includes(g)) { say('GATES', tf, gp, `gate "${g}" must be one of ${GATE_IDS.join(', ')}`); continue; }
+          if (!isObj(cfg)) { say('GATES', tf, gp, 'a gate entry must be an object'); continue; }
+          branchStats.gates++;
+          const fl = M.legById[cfg.from], tl = M.legById[cfg.to];
+          if (!fl) say('GATES', tf, `${gp}.from`, `from leg "${cfg.from}" does not exist`);
+          if (!tl) say('GATES', tf, `${gp}.to`, `to leg "${cfg.to}" does not exist`);
+          if (fl && tl && fl.li > tl.li) say('GATES', tf, gp, `from leg ${cfg.from} is after to leg ${cfg.to}`);
+          if (!Array.isArray(cfg.routes) || !cfg.routes.length || !cfg.routes.every(r => typeof r === 'string' && /^[a-z0-9_]+$/.test(r) && r !== 'none')) {
+            say('GATES', tf, `${gp}.routes`, 'routes must be a non-empty list of lowercase ids (excluding "none")');
+          } else if (new Set(cfg.routes).size !== cfg.routes.length) {
+            say('GATES', tf, `${gp}.routes`, 'duplicate route id in routes');
+          }
+          if (cfg.def != null && (!Array.isArray(cfg.routes) || !cfg.routes.includes(cfg.def))) say('GATES', tf, `${gp}.def`, `def "${cfg.def}" must be in routes`);
+          if (g === 'g1' && isObj(cfg.blood)) {
+            if (cfg.blood.until != null && !M.legById[cfg.blood.until]) say('GATES', tf, `${gp}.blood.until`, `until leg "${cfg.blood.until}" does not exist`);
+            if (cfg.blood.invite != null && allDistricts.size && !allDistricts.has(cfg.blood.invite)) say('GATES', tf, `${gp}.blood.invite`, `invite district "${cfg.blood.invite}" does not exist`);
+          }
+          if (g === 'g2') {
+            if (!isObj(cfg.decide)) say('GATES', tf, `${gp}.decide`, 'g2 needs decide {leg, wd, slot, at}');
+            else {
+              const dl = M.legById[cfg.decide.leg];
+              if (!dl) say('GATES', tf, `${gp}.decide.leg`, `decide leg "${cfg.decide.leg}" does not exist`);
+              else {
+                if (!Number.isInteger(cfg.decide.wd) || cfg.decide.wd < 1 || cfg.decide.wd > dl.days) say('GATES', tf, `${gp}.decide.wd`, `decide wd ${cfg.decide.wd} is outside leg ${dl.id}`);
+                if (!SLOTS.includes(cfg.decide.slot)) say('GATES', tf, `${gp}.decide.slot`, `decide slot "${cfg.decide.slot}" is not m, a, e or n`);
+                if (typeof cfg.decide.at !== 'string' || !placeOK(cfg.decide.at, dl.c, {setOK: false})) say('GATES', tf, `${gp}.decide.at`, `decide place "${cfg.decide.at}" does not exist in ${dl.c}`);
+              }
+            }
+            if (cfg.open != null) {
+              const ol = isObj(cfg.open) ? M.legById[cfg.open.leg] : null;
+              if (!ol || !Number.isInteger(cfg.open.wd) || cfg.open.wd < 1 || cfg.open.wd > ol.days) say('GATES', tf, `${gp}.open`, 'g2 open needs {leg, wd} within that leg');
+            }
+          }
+          if (g === 'g4' && cfg.clean != null) {
+            if (!Array.isArray(cfg.clean) || !cfg.clean.every(x => typeof x === 'string')) say('GATES', tf, `${gp}.clean`, 'g4 clean must be a list of flag names');
+            else for (const fl2 of cfg.clean) g4CleanFlags.push({fl: fl2, path: `${gp}.clean`});
+          }
+        }
+      }
+      if (isObj(branchCfg.fork?.invite)) {
+        for (const [rk, did] of Object.entries(branchCfg.fork.invite)) {
+          if (!rivalIds.has(rk)) notRival(rk, tf, `rules.branch.fork.invite.${rk}`);
+          if (allDistricts.size && !allDistricts.has(did)) say('ROUTE', tf, `rules.branch.fork.invite.${rk}`, `invite district "${did}" is not declared`);
+        }
+      }
+    }
+  }
+
+  // 2. DISTRICT & DGATE: city.districts shape, place coverage, door rules.
+  for (const c of packCodes) {
+    const city = P[c]?.city;
+    if (!city || city.districts == null) continue;
+    const cf = `${c}/city.json`;
+    const ds = city.districts;
+    const pls = city.places || {};
+    if (!isObj(ds)) { say('DISTRICT', cf, 'districts', 'districts must be an object'); continue; }
+    const dids = Object.keys(ds);
+    branchStats.districts[c] = dids.length;
+    if (c === 'mia') {
+      const missingD = MIA_DISTRICTS.filter(x => !(x in ds));
+      const extraD = dids.filter(x => !MIA_DISTRICTS.includes(x));
+      if (missingD.length || extraD.length) say('DISTRICT', cf, 'districts', `Miami districts must be ${MIA_DISTRICTS.join(', ')}` + (missingD.length ? ` (missing: ${missingD.join(', ')})` : '') + (extraD.length ? ` (extra: ${extraD.join(', ')})` : ''));
+    }
+    const membersOf = {};
+    for (const did of dids) membersOf[did] = [];
+    for (const [pid, pl] of Object.entries(pls)) {
+      if (!isObj(pl)) continue;
+      if (pl.district != null) {
+        if (!(pl.district in ds)) say('DISTRICT', cf, `places.${pid}.district`, `district "${pl.district}" is not declared in districts`);
+        else membersOf[pl.district].push(pid);
+      } else if (pl.kind !== 'trip') {
+        say('DISTRICT', cf, `places.${pid}`, `non-trip place "${pid}" has no district`);
+      }
+    }
+    for (const [did, d] of Object.entries(ds)) {
+      const dp = `districts.${did}`;
+      if (!ID_RE.test(did)) say('DISTRICT', cf, dp, `district id "${did}" must match ^[a-z][a-z0-9]{1,9}$`);
+      if (!isObj(d)) { say('DISTRICT', cf, dp, 'a district must be an object'); continue; }
+      for (const k of Object.keys(d)) if (!KEYS.district.includes(k)) say('DISTRICT', cf, `${dp}.${k}`, `unknown district key "${k}"`);
+      if (typeof d.n !== 'string' || !d.n.trim()) say('DISTRICT', cf, `${dp}.n`, 'a district needs n, its display name');
+      if (!Number.isInteger(d.risk) || d.risk < 0 || d.risk > 3) say('DISTRICT', cf, `${dp}.risk`, 'district risk must be a whole number from 0 to 3');
+      if (!isObj(d.crowd)) say('DISTRICT', cf, `${dp}.crowd`, 'a district needs crowd {m, a, e, n}');
+      else {
+        for (const k of Object.keys(d.crowd)) if (!SLOTS.includes(k)) say('DISTRICT', cf, `${dp}.crowd.${k}`, `unknown crowd slot "${k}"`);
+        for (const sl of SLOTS) if (typeof d.crowd[sl] !== 'string' || !d.crowd[sl].trim()) say('DISTRICT', cf, `${dp}.crowd.${sl}`, `crowd.${sl} must be a non-empty string`);
+      }
+      if (!membersOf[did].length) say('DISTRICT', cf, dp, `district "${did}" holds no places`);
+      if (d.enc != null && !Array.isArray(d.enc)) say('ENC', cf, `${dp}.enc`, 'enc must be a list of engine scenes');
+      // Door checks (DGATE).
+      if (d.gate != null) {
+        const gp = `${dp}.gate`;
+        const g = d.gate;
+        if (!isObj(g)) { say('DGATE', cf, gp, 'gate must be an object'); continue; }
+        for (const k of Object.keys(g)) if (!KEYS.door.includes(k)) say('DGATE', cf, `${gp}.${k}`, `unknown door key "${k}"`);
+        let gatedPlaces = membersOf[did];
+        if (g.at != null) {
+          if (!Array.isArray(g.at) || !g.at.length || !g.at.every(x => typeof x === 'string')) say('DGATE', cf, `${gp}.at`, 'gate.at must be a non-empty list of place ids');
+          else {
+            for (const pid of g.at) if (!pls[pid] || pls[pid].district !== did) say('DGATE', cf, `${gp}.at`, `place "${pid}" is not in district "${did}"`);
+            gatedPlaces = g.at.filter(pid => pls[pid]);
+          }
+        }
+        for (const pid of gatedPlaces) {
+          const pl = pls[pid];
+          const rs = arr(pl.roles);
+          if (rs.includes('stay') || rs.includes('home') || rs.includes('pits') || pl.kind === 'home' || pl.venue === true || pl.lodge != null) {
+            say('DGATE', cf, gp, `door on district "${did}" cannot gate place "${pid}" (stay, home, pits, venue or lodge)`);
+          }
+        }
+        for (const [lk, wk] of [['open', 'why'], ['night', 'whyNight'], ['shut', 'whyShut']]) {
+          if (g[lk] == null) continue;
+          if (!Array.isArray(g[lk])) { say('DGATE', cf, `${gp}.${lk}`, `${lk} must be a list of door conditions`); continue; }
+          if (typeof g[wk] !== 'string' || !g[wk].trim()) say('DGATE', cf, `${gp}.${wk}`, `gate.${lk} needs a non-empty ${wk} reason`);
+          g[lk].forEach((cond, ci) => {
+            const cp = `${gp}.${lk}[${ci}]`;
+            if (!isObj(cond)) { say('DGATE', cf, cp, 'a door condition must be an object'); return; }
+            for (const [ck, cv] of Object.entries(cond)) {
+              if (!DOOR_KEYS.includes(ck)) { say('DGATE', cf, `${cp}.${ck}`, `unknown door condition key "${ck}"`); continue; }
+              if (ck === 'faction') {
+                if (!(typeof cv === 'string' || (Array.isArray(cv) && cv.every(x => typeof x === 'string')))) say('DGATE', cf, `${cp}.faction`, 'faction is a lane or list of lanes');
+                else for (const x of arr(cv)) if (!FACTIONS.includes(x) && x !== 'none') say('DGATE', cf, `${cp}.faction`, `faction "${x}" is not one of ${FACTIONS.join(', ')} or none`);
+              }
+              if ((ck === 'fol' || ck === 'bars') && typeof cv !== 'number') say('DGATE', cf, `${cp}.${ck}`, `${ck} must be a number`);
+              if (ck === 'debt' && !(typeof cv === 'boolean' || typeof cv === 'number')) say('DGATE', cf, `${cp}.debt`, 'debt must be true, false or a number');
+              if (ck === 'slot') {
+                if (!(typeof cv === 'string' || (Array.isArray(cv) && cv.every(x => typeof x === 'string')))) say('DGATE', cf, `${cp}.slot`, 'slot must be m, a, e or n');
+                else for (const x of arr(cv)) if (!SLOTS.includes(x)) say('DGATE', cf, `${cp}.slot`, `slot "${x}" is not m, a, e or n`);
+              }
+              if (ck === 'flag' || ck === 'noflag') {
+                if (!(typeof cv === 'string' || (Array.isArray(cv) && cv.every(x => typeof x === 'string')))) say('DGATE', cf, `${cp}.${ck}`, `${ck} must be a flag or list of flags`);
+                else for (const fl of arr(cv)) flagReads.push({f: fl, file: cf, path: `${cp}.${ck}`, ctx: {c}});
+              }
+              if (ck === 'route') {
+                if (!(typeof cv === 'string' || (Array.isArray(cv) && cv.every(x => typeof x === 'string')))) say('ROUTE', cf, `${cp}.route`, 'route takes "<gate>:<route>" or a list');
+                else for (const x of arr(cv)) checkRouteSpec(x, cf, `${cp}.route`);
+              }
+              if (ck === 'culprit') {
+                if (!isObj(branchGates.g2)) say('ROUTE', cf, `${cp}.culprit`, 'culprit requires gate g2 to be declared');
+                else if (!(typeof cv === 'string' || (Array.isArray(cv) && cv.every(x => typeof x === 'string')))) say('ROUTE', cf, `${cp}.culprit`, 'culprit takes a person id or list');
+                else for (const x of arr(cv)) if (!culpritOK(x)) say('ROUTE', cf, `${cp}.culprit`, `"${x}" is not a valid Gate 2 culprit`);
+              }
+            }
+          });
+        }
+      }
+      // Queue district encs for step 3.
+      if (Array.isArray(d.enc)) d.enc.forEach((e, ei) => allEncs.push({e, c, owner: null, district: did, file: cf, path: `${dp}.enc[${ei}]`}));
+    }
+  }
+
+  // Gather lines/*.json encs.
+  for (const c of packCodes) {
+    for (const [id, Ls] of Object.entries(P[c]?.lines || {})) {
+      if (!isObj(Ls) || Ls.enc == null) continue;
+      const lf = `${c}/lines/${id}.json`;
+      if (!Array.isArray(Ls.enc)) say('ENC', lf, 'enc', 'enc must be a list of engine scenes');
+      else Ls.enc.forEach((e, ei) => allEncs.push({e, c, owner: id, district: null, file: lf, path: `enc[${ei}]`}));
+    }
+  }
+
+  // Record routeThenLeads from regular beat choices too.
+  for (const it of list) {
+    for (const {ch} of seqsOf(it).choices) {
+      if (isObj(ch.fx?.route) && (arr(ch.then).length || arr(ch.win?.then).length || arr(ch.lose?.then).length)) {
+        for (const [g, r] of Object.entries(ch.fx.route)) routeThenLeads.add(`${g}:${r}`);
+      }
+    }
+  }
+
+  // 3. ENC, ENCPIC, GATESLOT, ENCREACH.
+  branchStats.encs = allEncs.length;
+  for (const entry of allEncs) {
+    const {e, c, owner, district, file, path} = entry;
+    if (!isObj(e)) { say('ENC', file, path, 'an enc entry must be an object'); continue; }
+    for (const k of Object.keys(e)) if (!KEYS.enc.includes(k)) say('ENC', file, `${path}.${k}`, `unknown enc key "${k}"`);
+    const on = e.on || 'walk';
+    if (!ENC_ON.includes(on)) say('ENC', file, `${path}.on`, `on must be one of ${ENC_ON.join(', ')}`);
+    if (typeof e.id !== 'string' || !/^enc_[a-z0-9_]+$/.test(e.id)) say('ENC', file, `${path}.id`, `enc id "${e.id}" must start with enc_ and use lowercase letters, digits and _`);
+    else if (ids[e.id] || byId[e.id] || encIds.has(e.id)) say('ENC', file, `${path}.id`, `enc id "${e.id}" is already used in ${ids[e.id] || byId[e.id]?.file || encIds.get(e.id)}`);
+    else encIds.set(e.id, file);
+    if (e.k != null) personRef(e.k, file, `${path}.k`);
+    if (e.leg != null) legRuleCheck(e.leg, file, `${path}.leg`);
+    if (e.slot != null) for (const s of arr(e.slot)) if (!SLOTS.includes(s)) say('ENC', file, `${path}.slot`, `slot "${s}" is not m, a, e or n`);
+    if (e.district != null) for (const d of arr(e.district)) if (!allDistricts.has(d)) say('ENC', file, `${path}.district`, `district "${d}" is not declared`);
+    if (e.after != null && !isObj(branchGates[e.after])) say('ROUTE', file, `${path}.after`, `after names undeclared gate "${e.after}"`);
+    if (e.gate != null && !isObj(branchGates[e.gate])) say('ROUTE', file, `${path}.gate`, `gate "${e.gate}" is not declared`);
+    const legsHere = encLegs(c, e, owner);
+    entry.legs = legsHere;
+    const wdsHere = e.wd != null ? arr(e.wd).filter(x => typeof x === 'number') : [];
+    const slotsHere = e.slot != null ? arr(e.slot) : [];
+    const kEff = e.k || owner;
+    const ctx = {c, k: kEff, enc: {legs: legsHere, wds: wdsHere, slots: slotsHere}};
+    if (e.at != null) for (const a of arr(e.at)) {
+      const ok = placeOK(a, c) || legsHere.some(g => placeOK(a, g.c));
+      if (!ok) say('REF', file, `${path}.at`, `place "${a}" does not exist`);
+    }
+    if (e.when != null) checkWhen(e.when, file, `${path}.when`, ctx);
+    if (!Array.isArray(e.panels) || !e.panels.length) say('ENC', file, `${path}.panels`, 'an enc needs a non-empty panels list');
+    else e.panels.forEach((p, pi) => checkEncPanel(p, c, legsHere, file, `${path}.panels[${pi}]`, 'ENC'));
+    const chs = e.ch != null ? (Array.isArray(e.ch) ? e.ch : (say('ENC', file, `${path}.ch`, 'ch must be a list'), [])) : [];
+    if (e.gate != null) {
+      const routeChs = chs.filter(ch => isObj(ch?.fx?.route) && e.gate in ch.fx.route);
+      if (routeChs.length < 2 || routeChs.length > 4) say('ENC', file, `${path}.ch`, `gate enc has ${routeChs.length} route choices: must have 2 to 4`);
+      if (chs.length > 8) say('ENC', file, `${path}.ch`, `gate enc has ${chs.length} choices: at most 8`);
+      if (!routeChs.some(ch => !ch.need || !Object.keys(ch.need).length)) say('GATESLOT', file, `${path}.ch`, `gate scene ${e.id} must keep at least one route choice free of need`);
+    } else if (chs.length !== 0 && (chs.length < 2 || chs.length > 4)) {
+      say('ENC', file, `${path}.ch`, `enc has ${chs.length} choices: must be 0 or 2 to 4`);
+    }
+    const cfOn = legsHere.filter(g => crimeFree(g.c));
+    if (cfOn.length) (cfText[file] ||= []).push({path, where: `on ${cfWhere(cfOn)}`});
+    chs.forEach((ch, ci) => {
+      const cp = `${path}.ch[${ci}]`;
+      if (!isObj(ch)) { say('ENC', file, cp, 'a choice must be an object'); return; }
+      for (const k of Object.keys(ch)) if (!KEYS.choice.includes(k)) say('ENC', file, `${cp}.${k}`, `unknown choice key "${k}"`);
+      if (typeof ch.t !== 'string') say('ENC', file, `${cp}.t`, 'a choice needs t, its label');
+      if (ch.need != null) checkWhen(ch.need, file, `${cp}.need`, ctx);
+      if (ch.fx != null) checkFx(ch.fx, file, `${cp}.fx`, ctx);
+      for (const w of ['win', 'lose']) {
+        if (isObj(ch[w]?.fx)) checkFx(ch[w].fx, file, `${cp}.${w}.fx`, ctx);
+        if (Array.isArray(ch[w]?.then)) ch[w].then.forEach((p, pi) => checkEncPanel(p, c, legsHere, file, `${cp}.${w}.then[${pi}]`, 'ENC'));
+      }
+      if (Array.isArray(ch.then)) ch.then.forEach((p, pi) => checkEncPanel(p, c, legsHere, file, `${cp}.then[${pi}]`, 'ENC'));
+      if (isObj(ch.fx?.route) && (arr(ch.then).length || arr(ch.win?.then).length || arr(ch.lose?.then).length)) {
+        for (const [g, r] of Object.entries(ch.fx.route)) routeThenLeads.add(`${g}:${r}`);
+      }
+      if (ch.heart === true) {
+        if (!kEff || !people[kEff] || people[kEff].p.rom !== 1 || M.youngOf(kEff) || arr(people[kEff].p.shield).includes('romance')) {
+          say('ENC', file, `${cp}.heart`, `heart choice on enc ${e.id} requires a romanceable owner (25+, unshielded)`);
+        }
+      }
+      if (cfOn.length) {
+        const allFxs = [ch.fx, ch.win?.fx, ch.lose?.fx].filter(isObj);
+        for (const fx of allFxs) for (const kk of [...CRIME_FX, ...BOOK_FX]) if (kk in fx) say('ENC', file, `${cp}.fx.${kk}`, `crime effect "${kk}" is refused on ${cfWhere(cfOn)}`);
+        if (ch.dcost != null) say('ENC', file, `${cp}.dcost`, `dcost is refused on ${cfWhere(cfOn)}`);
+      }
+    });
+    // GATESLOT for slot encs.
+    if (on === 'slot') {
+      const sl = typeof e.leg === 'string' ? M.legById[e.leg] : null;
+      if (!sl || !Number.isInteger(e.wd) || e.wd < 1 || e.wd > sl.days || typeof e.slot !== 'string' || !SLOTS.includes(e.slot) || typeof e.at !== 'string' || !placeOK(e.at, sl.c, {setOK: false})) {
+        say('GATESLOT', file, path, 'a slot enc needs single leg, wd within that leg, single slot, and existing place at');
+      } else {
+        const key = `${sl.id}|${e.wd}|${e.slot}`;
+        if (fixedAt[key]?.length) say('GATESLOT', file, path, `slot enc ${e.id} collides with fixed item at ${key.replace(/\|/g, ' ')}`);
+        if (M.seams(sl).some(s => s.story && s.wd === e.wd && s.slot === e.slot)) say('GATESLOT', file, path, `slot enc ${e.id} sits on a story seam at ${key.replace(/\|/g, ' ')}`);
+        const prev = slotEncAt[key] || [];
+        if (prev.some(x => !needsClash(x.e.when, e.when, true))) say('GATESLOT', file, path, `slot enc ${e.id} collides with slot enc ${prev[0].e.id} at ${key.replace(/\|/g, ' ')}`);
+        (slotEncAt[key] ||= []).push({e, file, path});
+      }
+    }
+    // ENCREACH for walk encs with k and !meet.
+    if (on === 'walk' && kEff && people[kEff] && !e.meet) {
+      const sched = people[kEff].p.sched || [];
+      const eSlots = (e.slot != null ? arr(e.slot) : e.when?.slot != null ? arr(e.when.slot) : SLOTS).map(s => M.slotIdx[s]).filter(i => i != null);
+      const eDists = e.district != null ? arr(e.district) : district ? [district] : null;
+      const ePlaces = e.at != null ? arr(e.at) : eDists ? (() => {
+        const out = [];
+        for (const pc2 of (c === 'tr' ? [...packCodes] : [c])) {
+          for (const [pid, pl] of Object.entries(M.places(pc2))) if (pl && eDists.includes(pl.district)) out.push(pid);
+        }
+        return out;
+      })() : null;
+      const kLegs = presentLegs(kEff);
+      const canMeet = sched.some(row => {
+        if (!Array.isArray(row)) return false;
+        const cov = rowCovers(M, row);
+        if (!cov.some(si => eSlots.includes(si))) return false;
+        const rule = isObj(row[3]) ? row[3] : {};
+        if (rule.faction != null && e.when?.faction != null && !arr(rule.faction).some(x => arr(e.when.faction).includes(x))) return false;
+        const rLegs = rule.leg != null ? M.legsOf(rule.leg).legs : kLegs;
+        const common = legsHere.filter(g => rLegs.includes(g));
+        if (!common.length) return false;
+        if (!ePlaces) return true;
+        const where = row[0];
+        return common.some(g => {
+          if (ePlaces.includes(where)) return true;
+          const m = /^([a-z]{2,3}):([a-z][a-z0-9]*)$/.exec(where);
+          if (m) return m[1] === g.c && ePlaces.includes(m[2]);
+          if (where.startsWith('@')) {
+            const r = M.resolveBg(where, people[kEff].c, g);
+            return !!(r && r.kind === 'place' && r.c === g.c && ePlaces.includes(r.id));
+          }
+          return people[kEff].c === g.c && ePlaces.includes(where);
+        });
+      });
+      if (!canMeet) say('ENCREACH', file, path, `walk enc ${e.id} needs ${kEff}, who has no schedule row placing them at ${e.at || e.district || district || 'here'} on its legs and slots`);
+    }
+  }
+
+  // Validate g4.clean flags now that all enc fx have been scanned.
+  for (const {fl, path} of g4CleanFlags) {
+    if (!flagSets[fl] && !knownFlag(fl)) pendOr(pendId(fl), 'GATES', tf, path, `g4 clean flag "${fl}" is never set in data`);
+  }
+
+  // 4. ENDS & ENCPIC on tr/endings.json ends.
+  {
+    const ends = P.tr?.endings?.ends;
+    if (branchGates.g5 && ends == null) say('ENDS', 'tr/endings.json', 'ends', 'gate g5 is declared, so tr/endings.json needs ends');
+    if (ends != null) {
+      if (!isObj(ends)) say('ENDS', 'tr/endings.json', 'ends', 'ends must be an object with crown, phantom, fall, burn');
+      else {
+        const fams = Object.keys(BRANCH_ENGINE.subs);
+        for (const k of Object.keys(ends)) if (!fams.includes(k)) say('ENDS', 'tr/endings.json', `ends.${k}`, `unknown ending family "${k}"`);
+        const epiLegs = M.legs.filter(g => g.kind === 'epi');
+        for (const fam of fams) {
+          const fo = ends[fam];
+          if (!isObj(fo)) { say('ENDS', 'tr/endings.json', `ends.${fam}`, `ending family "${fam}" is missing`); continue; }
+          const wantSubs = BRANCH_ENGINE.subs[fam];
+          if (typeof fo.n !== 'string' || !fo.n.trim()) say('ENDS', 'tr/endings.json', `ends.${fam}.n`, `ending family "${fam}" needs display name n`);
+          for (const k of Object.keys(fo)) if (k !== 'n' && !wantSubs.includes(k)) say('ENDS', 'tr/endings.json', `ends.${fam}.${k}`, `unknown ending sub "${k}"`);
+          for (const sub of wantSubs) {
+            const so = fo[sub];
+            const sp = `ends.${fam}.${sub}`;
+            if (!isObj(so)) { say('ENDS', 'tr/endings.json', sp, `ending "${fam}.${sub}" is missing`); continue; }
+            branchStats.ends++;
+            for (const k of Object.keys(so)) if (!['t', 'panels'].includes(k)) say('ENDS', 'tr/endings.json', `${sp}.${k}`, `unknown key "${k}"`);
+            if (typeof so.t !== 'string' || !so.t.trim()) say('ENDS', 'tr/endings.json', `${sp}.t`, 'ending sub needs title t');
+            if (!Array.isArray(so.panels) || !so.panels.length) say('ENDS', 'tr/endings.json', `${sp}.panels`, 'ending sub needs a non-empty panels list');
+            else so.panels.forEach((p, pi) => checkEncPanel(p, 'tr', epiLegs, 'tr/endings.json', `${sp}.panels[${pi}]`, 'ENDS'));
+          }
+        }
+      }
+    }
+  }
+
+  // 5. DREACH: every gated district reachable by every lane (vos, boyd, indie, none) on at least one slot or via invite/fol/debt.
+  for (const c of packCodes) {
+    const ds = P[c]?.city?.districts;
+    if (!isObj(ds)) continue;
+    const cf = `${c}/city.json`;
+    for (const [did, d] of Object.entries(ds)) {
+      const gate = d?.gate;
+      if (!isObj(gate)) continue;
+      const hasInv = inviteSources.has(did);
+      const shutAlways = (cond, lane, sl, withInv) => {
+        if (!isObj(cond)) return false;
+        if (cond.faction != null && !arr(cond.faction).includes(lane)) return false;
+        if (cond.slot != null && !arr(cond.slot).includes(sl)) return false;
+        if (cond.bars != null) return cond.bars <= 0;
+        if (withInv) return false;
+        return cond.flag == null && cond.noflag == null && cond.route == null && cond.culprit == null && cond.fol == null && cond.debt == null;
+      };
+      const condOpens = (cond, lane, sl) => {
+        if (!isObj(cond)) return false;
+        if (cond.faction != null && !arr(cond.faction).includes(lane)) return false;
+        if (cond.slot != null && !arr(cond.slot).includes(sl)) return false;
+        return true;
+      };
+      for (const lane of [...FACTIONS, 'none']) {
+        const ok = SLOTS.some(sl => {
+          if (Array.isArray(gate.shut) && gate.shut.some(cond => shutAlways(cond, lane, sl, hasInv))) return false;
+          if (hasInv) return true;
+          const list2 = sl === 'n' && gate.night != null ? gate.night : gate.open;
+          if (list2 == null) return true;
+          return Array.isArray(list2) && list2.some(cond => condOpens(cond, lane, sl));
+        });
+        if (!ok) say('DREACH', cf, `districts.${did}.gate`, `district "${did}" is shut at every slot for lane "${lane}" with no invite, fol or debt way in`);
+      }
+    }
+  }
+
+  // 6. ROUTESET & ROUTELEAD for every declared gate route.
+  for (const [g, cfg] of Object.entries(branchGates)) {
+    if (!GATE_IDS.includes(g) || !isObj(cfg) || !Array.isArray(cfg.routes)) continue;
+    for (const r of cfg.routes) {
+      if (typeof r !== 'string') continue;
+      const key = `${g}:${r}`;
+      const isSet = routeSets.has(key) || BRANCH_ENGINE.sets.includes(key);
+      const isRead = routeReads.has(key) || BRANCH_ENGINE.reads.includes(key) || routeThenLeads.has(key);
+      if (isSet) branchStats.routesSet++;
+      else say('ROUTESET', tf, `rules.branch.gates.${g}.routes`, `route "${key}" is never set by data or the engine`);
+      if (isRead) branchStats.routesRead++;
+      else say('ROUTELEAD', tf, `rules.branch.gates.${g}.routes`, `route "${key}" is never read by data, doors or the engine, and no choice setting it carries then panels`);
+    }
+  }
+
+  // 7. UNREACH: beats, encs, and queue encs refuted on every path.
+  const checkReachWhen = (w, file, path, legs, extraWhens = []) => {
+    if (!isObj(w)) return;
+    if (Array.isArray(w.faction) && !w.faction.length) say('UNREACH', file, `${path}.faction`, 'empty faction list can never hold');
+    if (Array.isArray(w.route) && !w.route.length) say('UNREACH', file, `${path}.route`, 'empty route list can never hold');
+    if (Array.isArray(w.culprit) && !w.culprit.length) say('UNREACH', file, `${path}.culprit`, 'empty culprit list can never hold');
+    if (Array.isArray(w.ending) && !w.ending.length) say('UNREACH', file, `${path}.ending`, 'empty ending list can never hold');
+    if (isObj(w.fork)) {
+      for (const [rk, rv] of Object.entries(w.fork)) {
+        if (!rivalIds.has(rk)) say('UNREACH', file, `${path}.fork.${rk}`, `fork names "${rk}", who is not a rival`);
+        if (Array.isArray(rv) && !rv.length) say('UNREACH', file, `${path}.fork.${rk}`, 'empty fork list can never hold');
+      }
+    }
+    const maxLi = legs.length ? Math.max(...legs.map(g => g.li)) : Infinity;
+    if (w.route != null) {
+      const specs = arr(w.route).filter(x => typeof x === 'string' && x.includes(':'));
+      if (specs.length && specs.every(s => {
+        const i = s.indexOf(':'), g = s.slice(0, i), r = s.slice(i + 1);
+        const fromLi = M.legById[branchGates[g]?.from]?.li;
+        return r !== '-' && fromLi != null && fromLi > maxLi;
+      })) say('UNREACH', file, `${path}.route`, `route "${specs.join(', ')}" opens after this item's last leg`);
+    }
+    if (w.culprit != null && arr(w.culprit).length) {
+      const r4Li = M.legById[branchGates.g2?.from || 'R4']?.li;
+      if (r4Li != null && maxLi < r4Li) say('UNREACH', file, `${path}.culprit`, `culprit cannot hold before ${branchGates.g2?.from || 'R4'}`);
+    }
+    if (w.ending != null && arr(w.ending).length && legs.length && legs.every(g => g.kind !== 'epi')) {
+      say('UNREACH', file, `${path}.ending`, 'ending can only hold on the epilogue leg');
+    }
+    for (const ew of extraWhens) {
+      if (isObj(ew) && routesClash(w.route, ew.route)) say('UNREACH', file, path, 'conflicting routes on the same gate can never both hold');
+    }
+  };
+  for (const it of list) {
+    const legs = posOf(it).legs;
+    const extras = [];
+    if (isObj(it.o.vgate)) extras.push(it.o.vgate);
+    for (const h of ancestors(it)) if (isObj(h.o.when)) extras.push(h.o.when);
+    if (isObj(it.o.when)) checkReachWhen(it.o.when, it.file, `${it.path}.when`, legs, extras);
+    if (isObj(it.o.vgate)) checkReachWhen(it.o.vgate, it.file, `${it.path}.vgate`, legs, []);
+    for (const {ch, path} of seqsOf(it).choices) {
+      if (isObj(ch.need)) checkReachWhen(ch.need, it.file, `${path}.need`, legs, [it.o.when, ...extras]);
+    }
+  }
+  for (const entry of allEncs) {
+    const {e, file, path, legs} = entry;
+    if (!isObj(e)) continue;
+    if ((e.on || 'walk') === 'queue' && typeof e.id === 'string' && !BRANCH_ENGINE.queues.includes(e.id)) {
+      say('UNREACH', file, path, `queue enc "${e.id}" is not queued by the engine (BRANCH_ENGINE.queues)`);
+    }
+    if (isObj(e.when)) checkReachWhen(e.when, file, `${path}.when`, legs || [], []);
+    for (let i = 0; i < arr(e.ch).length; i++) {
+      const ch = e.ch[i];
+      if (isObj(ch?.need)) checkReachWhen(ch.need, file, `${path}.ch[${i}].need`, legs || [], [e.when]);
+    }
+  }
+
+  // 8. STRAND: story seams, non-vgate fixed var groups, and choices with route needs.
+  const whenRefuted = (w, lane, cg, cr) => {
+    if (!isObj(w)) return false;
+    if (lane && w.faction != null && !arr(w.faction).includes(lane)) return true;
+    if (cg && cr) {
+      if (w.route != null) {
+        const specs = arr(w.route).filter(x => typeof x === 'string' && x.includes(':'));
+        if (specs.length && specs.every(s => s.slice(0, s.indexOf(':')) === cg)) {
+          const hit = specs.some(s => {
+            const rt = s.slice(s.indexOf(':') + 1);
+            if (rt === '-') return false;
+            if (rt === '*') return cr !== 'none';
+            return rt === cr;
+          });
+          if (!hit) return true;
+        }
+      }
+      if (cg === 'g2' && cr === 'none' && w.culprit != null) return true;
+    }
+    return false;
+  };
+  const checkSlotMembers = (members, g, label) => {
+    if (!members.length) return;
+    for (const lane of FACTIONS) {
+      if (!members.some(m => !whenRefuted(m.o.when, lane, null, null) && !whenRefuted(m.o.vgate, lane, null, null))) {
+        say('STRAND', members[0].file, members[0].path, `${label} has no unrefuted beat for lane "${lane}"`);
+      }
+    }
+    for (const [cg, cfg] of Object.entries(branchGates)) {
+      const toLeg = M.legById[cfg?.to];
+      if (!toLeg || toLeg.li >= g.li) continue;
+      for (const cr of [...arr(cfg.routes), 'none']) {
+        if (!members.some(m => !whenRefuted(m.o.when, null, cg, cr) && !whenRefuted(m.o.vgate, null, cg, cr))) {
+          say('STRAND', members[0].file, members[0].path, `${label} has no unrefuted beat for closed gate route "${cg}:${cr}"`);
+        }
+      }
+    }
+  };
+  const checkedVar = new Set();
+  for (const g of M.legs) {
+    for (const s of M.seams(g)) {
+      if (!s.story) continue;
+      const here = fixedAt[`${g.id}|${s.wd}|${s.slot}`];
+      if (!here?.length) continue;
+      const first = here[0].it;
+      const members = first.o.var != null ? (varGroups[`${first.c}|${first.o.var}`] || [first]) : here.map(x => x.it);
+      if (first.o.var != null) checkedVar.add(`${first.c}|${first.o.var}`);
+      checkSlotMembers(members, g, `story seam ${s.v} on ${g.id}`);
+    }
+  }
+  for (const [vk, members] of Object.entries(varGroups)) {
+    if (checkedVar.has(vk) || !members.length || !members[0].o.fixed) continue;
+    if (members.some(m => m.o.vgate != null)) continue;
+    for (const g of posOf(members[0]).legs) checkSlotMembers(members, g, `fixed var group ${vk.split('|')[1]} on ${g.id}`);
+  }
+  for (const it of list) {
+    const chs = seqsOf(it).choices;
+    if (chs.some(c => c.ch?.need?.route != null) && !chs.some(c => c.ch?.need?.route == null)) {
+      say('STRAND', it.file, it.path, 'a beat with a route need on a choice must keep at least one choice without a route need');
+    }
+  }
+  for (const {e, file, path} of allEncs) {
+    if (!isObj(e) || e.gate != null || !Array.isArray(e.ch) || !e.ch.length) continue;
+    if (e.ch.some(ch => ch?.need?.route != null) && !e.ch.some(ch => ch?.need?.route == null)) {
+      say('STRAND', file, path, 'an enc with a route need on a choice must keep at least one choice without a route need');
+    }
+  }
+
   // ---------- flags ----------
   const readersAll = [...flagReads];
   for (const [id, {c, p}] of Object.entries(people)) {/* lock reads were pushed by checkWhen */}
@@ -1677,11 +2374,29 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
   };
   const liOfCtx = ctx => {
     if (ctx.it) return posOf(ctx.it).maxLi;
+    if (ctx.enc) return ctx.enc.legs.length ? Math.max(...ctx.enc.legs.map(g => g.li)) : Infinity;
     if (ctx.lock && ctx.k && people[ctx.k]) { const ls = M.legsOfPack(people[ctx.k].c); return ls.length ? ls[ls.length - 1].li : Infinity; }
     return Infinity;
   };
-  const latestOfCtx = ctx => ctx.it ? timeOf(ctx.it, true) : liOfCtx(ctx) === Infinity ? Infinity : ordOf(liOfCtx(ctx), 99, 9);
-  const earliestOfCtx = ctx => ctx.it ? timeOf(ctx.it, false) : 0;
+  const latestOfCtx = ctx => {
+    if (ctx.it) return timeOf(ctx.it, true);
+    if (ctx.enc) {
+      const li = liOfCtx(ctx);
+      if (li === Infinity) return Infinity;
+      const wds = ctx.enc.wds, sls = ctx.enc.slots.map(x => M.slotIdx[x]).filter(x => x != null);
+      return ordOf(li, wds.length ? Math.max(...wds) : 99, sls.length ? Math.max(...sls) : 9);
+    }
+    return liOfCtx(ctx) === Infinity ? Infinity : ordOf(liOfCtx(ctx), 99, 9);
+  };
+  const earliestOfCtx = ctx => {
+    if (ctx.it) return timeOf(ctx.it, false);
+    if (ctx.enc) {
+      const li = ctx.enc.legs.length ? Math.min(...ctx.enc.legs.map(g => g.li)) : 0;
+      const wds = ctx.enc.wds, sls = ctx.enc.slots.map(x => M.slotIdx[x]).filter(x => x != null);
+      return ordOf(li, wds.length ? Math.min(...wds) : 0, sls.length ? Math.min(...sls) : 0);
+    }
+    return 0;
+  };
   for (const r of readersAll) {
     if (typeof r.f !== 'string') continue;
     if (knownFlag(r.f)) continue;
@@ -1912,7 +2627,7 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
         if (typeof v.k === 'string') ids.add(v.k);
         const lf = /^[a-z]{2,3}\/lines\/([a-z0-9_]+)\.json$/.exec(file);
         if (lf && people[lf[1]]) ids.add(lf[1]);
-        for (const p of arr(v.scene)) if (isObj(p)) {
+        for (const p of [...arr(v.scene), ...arr(v.panels)]) if (isObj(p)) {
           for (const w of arr(p.who)) if (Array.isArray(w) && typeof w[0] === 'string') ids.add(w[0]);
           for (const y of arr(p.say)) if (Array.isArray(y) && typeof y[0] === 'string' && y[0] !== 'you') ids.add(y[0]);
         }
@@ -1936,8 +2651,25 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
         if (k === 'label') return 'len';
         if (['great', 'ok', 'miss'].includes(k)) return 'fx';
       }
+      // Phase B: districts (name, crowd lines m/a/e/n, door why* lines, enc scenes).
+      if (/city\.json$/.test(file) && /^districts\.[a-z0-9]+$/.test(path || '')) {
+        if (k === 'n') return 'name';
+        if (k === 'crowd') return 'len';
+        if (k === 'gate' || k === 'enc') return 'walk';
+        if (k === 'risk') return 'skip';
+      }
+      if (/city\.json$/.test(file) && /^districts\.[a-z0-9]+\.crowd$/.test(path || '')) return 'len';
+      if (/city\.json$/.test(file) && /^districts\.[a-z0-9]+\.gate$/.test(path || '')) {
+        return (k === 'why' || k === 'whyNight' || k === 'whyShut') ? 'len' : 'skip';
+      }
+      // Phase B: tr/endings.json ends (family name, sub title, panels).
+      if (file === 'tr/endings.json' && /^ends\.[a-z]+$/.test(path || '')) return k === 'n' ? 'name' : 'walk';
+      if (file === 'tr/endings.json' && /^ends\.[a-z]+\.[a-z]+$/.test(path || '')) return k === 't' ? 'text' : k === 'panels' ? 'walk' : 'skip';
+      // Phase B: choice disabled reason why (held to caption length) and enc metadata keys.
+      if (k === 'why' && /\.(ch|opts)\[\d+\]$/.test(path || '')) return 'len';
+      if (/(^|\.)enc\[\d+\]$/.test(path || '') && ['on', 'gate', 'after', 'dow', 'pri', 'cd', 'once', 'meet', 'district'].includes(k)) return 'skip';
       if (['when', 'need', 'lock', 'sched', 'ties', 'refs', 'start', 'cast', 'guest', 'map', 'o', 'acts', 'ride', 'odds', 'remember', 'id', 'k', 'leg',
-        'slot', 'wd', 'at', 'bg', 'kind', 'insert', 'var', 'in', 'hub', 'plan', 'photo', 'tag', 'ev', 'allow', 'deny', 'lang', 'drink', 'roles',
+        'slot', 'wd', 'at', 'bg', 'light', 'kind', 'insert', 'var', 'in', 'hub', 'plan', 'photo', 'tag', 'ev', 'allow', 'deny', 'lang', 'drink', 'roles',
         'lodge', 'accent', 'c', 'country', 'tones', 'style', 'dz', 'moods', 'shield', 'xp', 'who', 'pic', 'limit', 'arc', 'tone',
         // the consequence spine's enum and reference fields
         'turnOn', 'dealbreaker', 'rivalOf', 'allyOf', 'venue', 'district', 'stat'].includes(k) && !(k === 'ev' && /city\.json$/.test(file) && !path)) return 'skip';
@@ -2163,18 +2895,25 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
   if (pendTally.people && !opts.complete) for (const [file, t] of Object.entries(pendTally.people.files).sort((a, b) => a[0] < b[0] ? -1 : 1))
     warn('PENDING', file, '', `${t.n} reference(s) to people and their flags not written yet${t.who.size ? ' (' + [...t.who].sort().join(', ') + ')' : ''}: waived until their packs exist; --complete makes them errors`);
   if (pendTally.names && !opts.complete) warn('PENDING', 'tour.json', '', `${pendTally.names.n} line(s) with capitalised words that pending packs' names may vouch for: waived until they exist; --complete makes them LANG errors`);
-  return {errors, warnings, counts: check.lastCounts};
+  return {errors, warnings, counts: check.lastCounts, branch: branchStats};
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const a = process.argv.slice(2);
   const dir = resolve(a.find(x => !x.startsWith('--')) || DEFAULT_DIR);
   const res = check(dir, {skeleton: a.includes('--skeleton'), complete: a.includes('--complete')});
-  if (a.includes('--json')) console.log(JSON.stringify({errors: res.errors, warnings: res.warnings, counts: res.counts}, null, 1));
+  if (a.includes('--json')) console.log(JSON.stringify({errors: res.errors, warnings: res.warnings, counts: res.counts, branch: res.branch}, null, 1));
   else {
     for (const e of res.errors) console.log(fmt('ERROR')(e));
     for (const w of res.warnings) console.log(fmt('WARN')(w));
-    if (a.includes('--stats') && res.counts) console.log(statsTable(res.counts, loadPacks(dir).tour));
+    if (a.includes('--stats') && res.counts) {
+      console.log(statsTable(res.counts, loadPacks(dir).tour));
+      if (res.branch) {
+        const b = res.branch;
+        const dp = Object.entries(b.districts).sort().map(([c, n]) => `${c} ${n}`).join(', ') || 'none';
+        console.log(`branch: districts (${dp}), gates ${b.gates}, routes set ${b.routesSet}/read ${b.routesRead}, enc ${b.encs}, ends ${b.ends}, pictures from branch ${b.encPics}`);
+      }
+    }
     console.log(`pack-check: ${res.errors.length} error(s), ${res.warnings.length} warning(s)`);
   }
   process.exit(res.errors.length ? 1 : 0);

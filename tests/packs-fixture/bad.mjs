@@ -263,4 +263,65 @@ export const cases = [
   {name: 'a show label with an unknown token', code: 'TOKEN', mutate: f => { f['tour.json'].rules.music.shows.tr_label_night.label = 'Play the {venue}'; }},
   {name: 'a show fx naming no show', code: 'REF', mutate: f => { find(f, 'omar_tea').ch[1].fx.show = 'kel_nothing'; }},
   {name: 'a show fx that is not an id', code: 'FX', mutate: f => { find(f, 'omar_tea').ch[1].fx.show = 3; }},
+  // Phase B: 15 branch, district, gate, enc and ends rules.
+  {name: 'Miami districts missing the seven blueprint ids', code: 'DISTRICT', mutate: f => {
+    const m = f['mia/city.json'];
+    for (const pl of Object.values(m.places)) pl.district = 'basin';
+    m.districts = {basin: {n: 'Basin', risk: 0, crowd: {m: 'Morning.', a: 'Afternoon.', e: 'Evening.', n: 'Night.'}}};
+  }},
+  {name: 'a door on a district holding a stay or pits place', code: 'DGATE', mutate: f => {
+    const k = kel(f);
+    for (const p of ['quay', 'hotel', 'cafe', 'yard']) k.places[p].district = 'harbour';
+    for (const p of ['bar', 'strand']) k.places[p].district = 'night';
+    k.districts = {
+      harbour: {n: 'Harbour', risk: 0, crowd: {m: 'Morning.', a: 'Afternoon.', e: 'Evening.', n: 'Night.'}, gate: {open: [{faction: 'indie'}, {fol: 1000}], why: 'On the list.'}},
+      night: {n: 'Strand', risk: 0, crowd: {m: 'Morning.', a: 'Afternoon.', e: 'Evening.', n: 'Night.'}},
+    };
+  }},
+  {name: 'a door shut at every slot for a lane with no way in', code: 'DREACH', mutate: f => {
+    const k = kel(f);
+    for (const p of ['quay', 'hotel', 'cafe', 'yard']) k.places[p].district = 'harbour';
+    for (const p of ['bar', 'strand']) k.places[p].district = 'night';
+    k.districts = {
+      harbour: {n: 'Harbour', risk: 0, crowd: {m: 'Morning.', a: 'Afternoon.', e: 'Evening.', n: 'Night.'}},
+      night: {n: 'Strand', risk: 0, crowd: {m: 'Morning.', a: 'Afternoon.', e: 'Evening.', n: 'Night.'}, gate: {open: [{faction: 'vos'}], why: 'Not on the list.'}},
+    };
+  }},
+  {name: 'unknown gate id in rules.branch.gates', code: 'GATES', mutate: f => {
+    f['tour.json'].rules.branch = {on: true, gates: {g9: {from: 'L0', to: 'L0', routes: ['a']}}};
+  }},
+  {name: 'route condition naming an undeclared gate', code: 'ROUTE', mutate: f => {
+    find(f, 'omar_tea').when = {route: 'g1:nope'};
+  }},
+  {name: 'declared gate route never set by data or engine', code: 'ROUTESET', mutate: f => {
+    f['tour.json'].rules.branch = {on: true, gates: {g1: {from: 'L0', to: 'L0', routes: ['vos']}}};
+  }},
+  {name: 'declared gate route never read and with no then panels', code: 'ROUTELEAD', mutate: f => {
+    f['tour.json'].rules.branch = {on: true, gates: {g2: {from: 'R1', to: 'R1', routes: ['leverage'], decide: {leg: 'R1', wd: 2, slot: 'n', at: 'quay'}}}};
+    find(f, 'omar_tea').ch[0].fx.route = {g2: 'leverage'};
+  }},
+  {name: 'story seam refuted for other lanes', code: 'STRAND', mutate: f => {
+    find(f, 'kel_log').when = {faction: 'vos'};
+  }},
+  {name: 'queue enc not in BRANCH_ENGINE.queues', code: 'UNREACH', mutate: f => {
+    f['kel/lines/omar.json'].enc = [{id: 'enc_kel_orphan', on: 'queue', title: 'Orphan', panels: [{card: true, cap: 'Nothing queues this.'}]}];
+  }},
+  {name: 'slot enc colliding with a story seam', code: 'GATESLOT', mutate: f => {
+    f['kel/lines/omar.json'].enc = [{id: 'enc_kel_slot', on: 'slot', leg: 'R1', wd: 1, slot: 'm', at: 'quay', title: 'Late', panels: [{card: true, cap: 'Busy slot.'}]}];
+  }},
+  {name: 'enc id without enc_ prefix', code: 'ENC', mutate: f => {
+    f['kel/lines/omar.json'].enc = [{id: 'bad_prefix', on: 'pre', leg: 'R1', title: 'Bad', panels: [{card: true, cap: 'Wrong name.'}]}];
+  }},
+  {name: 'enc panel carrying a shot', code: 'ENCPIC', mutate: f => {
+    f['kel/lines/omar.json'].enc = [{id: 'enc_kel_pic', on: 'pre', leg: 'R1', title: 'Photo', panels: [{shot: 'Omar by a boat.', cap: 'No shots here.'}]}];
+  }},
+  {name: 'walk enc where owner has no matching schedule row', code: 'ENCREACH', mutate: f => {
+    f['kel/lines/omar.json'].enc = [{id: 'enc_kel_miss', on: 'walk', leg: 'R1', at: 'strand', slot: 'm', title: 'Empty', panels: [{card: true, cap: 'Omar is never at the strand.'}]}];
+  }},
+  {name: 'ends missing required families and subs', code: 'ENDS', mutate: f => {
+    f['tr/endings.json'].ends = {crown: {n: 'Crown'}};
+  }},
+  {name: 'unflagging a gate mirror flag', code: 'GATEFLAG', mutate: f => {
+    find(f, 'omar_tea').ch[0].fx.unflag = 'br_g1_vos';
+  }},
 ];

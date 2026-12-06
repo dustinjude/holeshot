@@ -1097,6 +1097,31 @@
       },
       "shake": 25,
       "prologueCap": 90
+    },
+    "branch": {
+      "on": true,
+      "gates": {},
+      "fork": {
+        "won": {
+          "nico": {
+            "grudge": 8
+          },
+          "camille": {
+            "grudge": 4,
+            "respect": 2
+          }
+        },
+        "invite": {
+          "nico": "penthouse",
+          "camille": "sandbar"
+        },
+        "thrill": 6,
+        "spm": -5,
+        "mood": -5,
+        "bill": 800,
+        "wo": 20,
+        "woUlt": 70
+      }
     }
   },
   "sets": [

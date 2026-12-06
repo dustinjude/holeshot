@@ -6,7 +6,8 @@ import {join, dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {JSDOM} from 'jsdom';
-import {compile} from '../tools/packs.mjs';
+import {compile, BRANCH_ENGINE} from '../tools/packs.mjs';
+import {check} from '../tools/pack-check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TMP = mkdtempSync(join(tmpdir(), 'branch-'));
@@ -333,6 +334,50 @@ function step1Patch(rel, data) {
     'old save at L4 infers vos lane and g1 with inf:1 at boot', J({fac: B.t.S.faction, g1: B.t.S.gates.g1, br: B.t.S.br}));
   ok(B.t.S.rumors.length === 0, 'old-save inference logs no rumors', J(B.t.S.rumors));
   ok(A.errors.length === 0 && B.errors.length === 0, 'no page errors (endings & old saves)', [...A.errors, ...B.errors].join(' | '));
+}
+
+// ---------- 6. Real-pack Step 2 checks (districts, doors, BR_ENGINE === BRANCH_ENGINE, pack-check) ----------
+{
+  const R = await bootPage();
+  const {t, api} = R;
+  const S = () => t.S;
+  ok(J(t.BR_ENGINE) === J(BRANCH_ENGINE), 'BR_ENGINE in branch.js deep-equals BRANCH_ENGINE in tools/packs.mjs');
+  const pc = check(join(ROOT, 'src/tour/packs'));
+  ok(pc.errors.length === 0, 'pack-check on real src/tour/packs gives 0 errors', pc.errors.slice(0, 3).map(e => `${e.code} ${e.file} ${e.path}: ${e.msg}`).join(' | '));
+  const ds = api.districts();
+  ok(J(ds.map(d => d.id)) === J(['basin', 'velvet', 'stage', 'sandbar', 'penthouse', 'river', 'ocean']),
+    'real Miami pack declares the seven districts in order', J(ds.map(d => d.id)));
+  const allP = ds.flatMap(d => d.places);
+  ok(!allP.includes('rockpit') && !allP.includes('stpier') && allP.length === 13,
+    'rockpit and stpier are excluded from districts() (13 places covered)', J(allP));
+
+  S().li = 0; S().leg = 'L0'; S().c = 'mia'; S().wd = 2; S().sl = 0; S().fol = 2400; S().debt = {boyd: 0, fav: 0}; S().br.inv = {};
+  const lockedIds = () => api.districts().filter(d => d.locked).map(d => d.id).sort();
+  S().faction = 'vos'; S().sl = 0;
+  ok(J(lockedIds()) === J(['stage']), 'real doors: vos at L0 wd2 m locks [stage]', J(lockedIds()));
+  S().sl = 3;
+  ok(J(lockedIds()) === J(['river', 'sandbar', 'stage']), 'real doors: vos at Night locks [river, sandbar, stage]', J(lockedIds()));
+  ok(t.dGate('fireboat') === null && t.dGate('dock')?.d === 'sandbar', 'real doors: sandbar gates dock at Night, never fireboat');
+
+  S().faction = 'boyd'; S().sl = 0;
+  ok(J(lockedIds()) === J(['penthouse', 'stage']), 'real doors: boyd at L0 wd2 m locks [penthouse, stage]', J(lockedIds()));
+  S().br.inv.penthouse = 2;
+  ok(t.dGate('tower') === null, 'real doors: penthouse invite opens Brickell for boyd');
+  S().sl = 3; S().f.tr_boyd_cross = {d: 1, r: 0};
+  ok(t.dGate('riveryard')?.d === 'river', 'real doors: tr_boyd_cross shuts river at Night');
+  delete S().f.tr_boyd_cross; S().br.inv = {};
+
+  S().faction = 'indie'; S().sl = 0;
+  ok(J(lockedIds()) === J(['penthouse']), 'real doors: indie at L0 wd2 m locks [penthouse]', J(lockedIds()));
+  S().sl = 3;
+  ok(J(lockedIds()) === J(['penthouse', 'sandbar']), 'real doors: indie at Night locks [penthouse, sandbar]', J(lockedIds()));
+
+  // Purity on real packs after warming pp.
+  for (const k of Object.keys(S().pp || {})) S().pp[k];
+  const snap = J(S());
+  api.branch(); api.district('penthouse'); api.districts(); api.worldState();
+  ok(J(S()) === snap, 'real-pack branch/district/worldState getters are pure');
+  ok(R.errors.length === 0, 'no page errors (real-pack Step 2 checks)', R.errors.join(' | '));
 }
 
 rmSync(TMP, {recursive: true, force: true});
