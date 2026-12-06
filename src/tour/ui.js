@@ -171,7 +171,8 @@ function sceneSync(show){
     lays.appendChild(lay);if(old){old.classList.add("old");setTimeout(()=>old.remove(),320)}
     sc.dataset.key=key;
   }
-  sc.querySelector(".over").innerHTML=`<p class="pl">${esc(L[S.at]?L[S.at].n:placeName(S.at))}</p><div class="here-faces">${here.map(k=>
+  const cr=typeof dCrowd==="function"?dCrowd(S.at):"";
+  sc.querySelector(".over").innerHTML=`<p class="pl">${esc(L[S.at]?L[S.at].n:placeName(S.at))}</p>${cr?`<p class="crowd">${esc(cr)}</p>`:""}<div class="here-faces">${here.map(k=>
     `<button type="button" class="fc" data-who="${esc(k)}" aria-label="Talk to ${esc(P[k].n)}">${faceStub(k,pp(k).mood,40)}<b>${esc(P[k].n)}</b></button>`).join("")}</div>`;
 }
 function herePeopleHTML(){

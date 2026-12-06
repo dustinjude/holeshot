@@ -67,6 +67,7 @@ const HOOK={
   // days someone was not speaking to you; skipStop says why "Skip to …" should stop here (a demand nobody has heard yet),
   // or "" to go on; fits says whether lines fit the caption band (cut.js).
   lockOf:k=>null,banAt:at=>null,resist:()=>null,rumorSay:k=>[],amends:()=>[],closed:at=>false,cxOff:k=>0,skipStop:()=>"",fits:()=>true,
+  noDice:null,found:null,lieOk:null,lieLab:null,coin:null,dShut:()=>false,encPost:null,endingPlay:null,endingInfo:null,
 };
 
 // ---------- the save ----------
@@ -87,9 +88,9 @@ const fresh=()=>{const R=(T&&T.rules)||{},st=R.start||{},g=legs()[0]||{id:"L0",c
   pp:{},cast:{},f:{},bt:{},se:{},sec:[],ult:[],prom:[],inbox:[],calls:[],keeps:[],cards:[],side:"",
   adr:0,fly:{},trav:"",hv:[],visited:[],bl:[],log:[],pend:[],cut:null,irq:0,over:0,fin:null,seen1:{},
   hub:null,owed:null,sst:-1,drunk:0,hap:null,d0:null,hearts:{dn:-1,n:0},holder:"",side1:{},qhold:0,runs:[],shows:0,news:[],
-  // The consequence spine (gossip.js, conseq.js): what the town knows, the power lane you committed to, and the places
-  // closed to you. An older save gets these empty, as a new season does.
-  rumors:[],faction:"",bans:{}}};
+  // The consequence spine (gossip.js, conseq.js) and branching engine (branch.js): what the town knows, the power lane,
+  // places closed to you, five gate records and branching state. An older save gets these empty, as a new season does.
+  rumors:[],faction:"",bans:{},gates:{},br:{}}};
 let S=null;
 function loadSave(){
   try{const o=JSON.parse(load(KEY));if(o&&o.v===1){const f=fresh();for(const k in o)f[k]=o[k];return f}}catch(e){}
@@ -274,6 +275,7 @@ root.addEventListener("click",e=>{
 // ---------- start ----------
 // The content loads after the gate: tour.json, the always-loaded packs (tr, mia, epi) and the town the save is in. If
 // the packs cannot be fetched, the title screen stays up with Free play.
+const LOADFIX=[];
 async function boot(){
   show();if(READY||boot.on)return;boot.on=1;
   try{
@@ -281,6 +283,7 @@ async function boot(){
     for(const c of ["tr","mia","epi"])try{await packGet(c)}catch(e){}
     S=loadSave()||fresh();
     await HOOK.packIn(S.c).catch(()=>{});
+    if(S.made)for(const f of LOADFIX)f(S);
     READY=1;
     if(HS&&HS.wallet)HS.wallet(()=>S.cash,v=>{S.cash=Math.max(0,Math.round(v));save()});
     if(S.made)resume();
@@ -917,12 +920,12 @@ function tone0(k,tone){const q=P[k];if(!q||!q.tones||!tone)return;
 function choiceOf(k,c,title,after,pre){
   c=Object.assign({_k:k},c);
   if(c.heart&&!HOOK.heartOk(k,c))return null;
-  // A choice whose need (a condition) fails is hidden, so twins with opposite needs never show together (bible: "need
-  // {rom:[...]}" pairs). Only money (cost, dcost) leaves a choice shown and disabled.
-  if(typeof c.need==="object"&&c.need&&!whenOk(k,c.need))return null;
+  // A choice whose need (a condition) fails is hidden, unless it carries why: then it shows disabled with the reason.
+  const needFail=typeof c.need==="object"&&c.need&&!whenOk(k,c.need);
+  if(needFail&&!c.why)return null;
   // A shop choice that gives a part you have already fitted (fx.part) is hidden: buying it again would do nothing.
   if(c.fx&&typeof c.fx.part==="string"&&S.parts.includes(c.fx.part))return null;
-  const lab=HOOK.tok(c.t,k)+(c.heart?" ♥":"")+(c.cost?" · "+$$(c.cost):"")+(c.dcost?" · "+$$(c.dcost)+" dirty":"");
+  const lab=HOOK.tok(c.t,k)+(c.heart?" ♥":"")+(c.cost?" · "+$$(c.cost):"")+(c.dcost?" · "+$$(c.dcost)+" dirty":"")+(needFail&&c.why?" ("+HOOK.tok(c.why,k)+")":"");
   return [lab,()=>{
     // love.js (K3) records which choice this tap made, so a secret it creates knows whether it was a night.
     if(HOOK.chosen)HOOK.chosen(k,c);
@@ -1179,7 +1182,7 @@ function go(x){
 function rowOk(k,row,h){
   const [,from,to,ru]=row;if(!((h>=from&&h<to)||(h+24>=from&&h+24<to)))return false;const x=ru||{};
   return (x.leg==null||legIn(x.leg))&&(x.wd==null||inr(wdNow(),x.wd))&&(x.dow==null||inr(dow(),x.dow))
-    &&(x.d==null||(wdNow()-1)%x.d[0]===x.d[1])&&(x.when==null||whenOk(k,x.when));
+    &&(x.d==null||(wdNow()-1)%x.d[0]===x.d[1])&&(x.faction==null||inr((S&&S.faction)||"none",x.faction))&&(x.when==null||whenOk(k,x.when));
 }
 const spec=row=>!!row[3]&&Object.keys(row[3]).length>0;
 function schedAt(k){
@@ -1449,7 +1452,7 @@ function rowCovers(k,row,h){
   return rowRule(k,x);
 }
 const rowRule=(k,x)=>(x.leg==null||legIn(x.leg))&&(x.wd==null||inr(wdNow(),x.wd))&&(x.dow==null||inr(dow(),x.dow))
-  &&(x.d==null||(wdNow()-1)%x.d[0]===x.d[1])&&(x.when==null||whenOk(k,x.when));
+  &&(x.d==null||(wdNow()-1)%x.d[0]===x.d[1])&&(x.faction==null||inr((S&&S.faction)||"none",x.faction))&&(x.when==null||whenOk(k,x.when));
 // A row's wear (the outfit its kit is dressed in, packs.mjs) is not a rule: a row with only wear is a plain row.
 const rowSpec=row=>!!row[3]&&Object.keys(row[3]).some(k=>k!=="wear");
 const schedRows=k=>arr(following(k)?EPIP[k].follow.sched:P[k]&&P[k].sched);
@@ -1718,7 +1721,7 @@ function leakChance(s){
   return [Math.min(R.leakCap,ch),via];
 }
 function leakRolls(){
-  for(let i=0;i<S.sec.length;i++){const s=S.sec[i];if(s.out||s.done)continue;const [ch,via]=leakChance(s);if(ch>0&&r()<ch)leakNow(i,via)}
+  for(let i=0;i<S.sec.length;i++){const s=S.sec[i];if(s.out||s.done)continue;if(HOOK.noDice&&HOOK.noDice(s))continue;const [ch,via]=leakChance(s);if(ch>0&&r()<ch)leakNow(i,via)}
   // Weight falls 2 a week once the town is behind you.
   if(dow()===1)for(const s of S.sec)if(!s.out&&!s.done&&!HOOK.inTown(s.k))s.w=Math.max(0,s.w-LR().weightFall);
 }
@@ -1754,10 +1757,11 @@ function confront(i,o){
     cut(t,scene,[["\"You're the one.\"",()=>{const ok=p.t>=50;jlAdd(o,ok?-10:5);log(ok?t+" lets out a breath and lets it go.":t+" hears you, though it doesn't fully land.");cut(t,[{bg:S.at,who:[[o,ok?"flat":"down"]],cap:ok?HOOK.tok(t+" searches your face for a second, then nods and lets {his:"+o+"} shoulders drop.",o):HOOK.tok(t+" doesn't argue, though {he:"+o+"} still isn't completely convinced.",o),_k:o}],[["Go on",0]],{src:"conf:"+o,k:o})}],[lab(isW,"Walk out"),then(lk.walk,()=>{extra(isW);bond(o,-3)})]],{src:"conf:"+o,k:o});
     return;
   }
-  const done=()=>{s.done=1;s.out=1},found=!!s.out,ch=[];
+  const done=()=>{s.done=1;s.out=1},found=!!s.out||!!(HOOK.found&&HOOK.found(o,s)),ch=[];
   ch.push([lab(isC,"Tell the truth"),then(lk.confess,()=>{done();extra(isC);outcome(o,"conf")})]);
-  ch.push([lab(isL,"Lie"),()=>{
-    const R=LR(),odds=R.lie[0]+R.lie[1]*lvl("charm")+R.lie[2]*p.t,okd=r()<odds;
+  const llab=HOOK.lieLab&&HOOK.lieLab(o,s,found);
+  ch.push([llab||lab(isL,"Lie"),()=>{
+    const R=LR(),odds=R.lie[0]+R.lie[1]*lvl("charm")+R.lie[2]*p.t,lok=HOOK.lieOk?HOOK.lieOk(o,s,found):null,okd=lok!=null?lok:r()<odds;
     p.lied++;if(p.prom&&/nolies/.test(p.prom.id))p.prom.ok=false;
     if(okd){s.out=0;s.via=null;s.w=Math.round(s.w*1.5);cut(t,arr(lk.lie&&lk.lie.ok).map(pn=>Object.assign({_k:o},pn)),[["Go on",0]],{src:"conf:"+o,k:o})}
     else then(lk.lie&&lk.lie.fail,()=>{done();outcome(o,found?"worse":"found")})()}]);
@@ -1771,7 +1775,8 @@ function outcome(o,mode){
   const p=pp(o),st=p.st,sty=P[o]&&P[o].style;
   if(mode==="conf"){
     scar(o,10,5);jlAdd(o,30);
-    if(st===3){if(sty!=="secure"||r()>=.5)setSt(o,8)}else if(st===5){scar(o,10,5);setSt(o,8)}else if(st===6)bond(o,-3);
+    const brk=HOOK.coin?HOOK.coin(o):null;
+    if(st===3){if(sty!=="secure"||(brk!=null?brk:r()>=.5))setSt(o,8)}else if(st===5){scar(o,10,5);setSt(o,8)}else if(st===6)bond(o,-3);
   }else if(mode==="blame"){if(sty==="secure"){jlAdd(o,10);bond(o,-3)}else{scar(o,5,5);jlAdd(o,15)}}
   else{
     const lv=mode==="worse"?([1,2,7].includes(st)?3:st===3?5:st):st;
@@ -3119,6 +3124,7 @@ function postFlow(g,done){
   st.push(nx=>{const ks=stakers().filter(k=>HOOK.inTown(k)&&P[k].ri==null).map(k=>[k,raceLine(k,x)]).filter(a=>a[1]).slice(0,2);
     if(!ks.length)return nx();cut("After the race",ks.map(([k,l])=>({bg:PITS,who:[[k,pp(k).mood]],say:[[k,l]],_k:k})),[["Go on",nx]],{src:"racelines"})});
   if(x.crash&&!x.med)st.push(nx=>{x.med=1;medTent(()=>{const s=seamsOf(g).find(z=>z.v==="!resolve");if(s)S.bt[slotKey(g,s.wd,s.slot)]={d:S.dn,l:S.leg};nx()})});
+  st.push(nx=>HOOK.encPost?HOOK.encPost(g,nx):nx());
   st.push(nx=>{const bs=beatPick(Object.values(BEAT).filter(b=>b.ev==="post"&&!b.in)).sort((a,b)=>(b.pri||0)-(a.pri||0)).slice(0,hav?3:1);playList(bs,nx)});
   steps(st,()=>{x.postd=1;if(!hav&&EV.post)pq("post");save();done()});
 }
@@ -4653,7 +4659,8 @@ function sceneSync(show){
     lays.appendChild(lay);if(old){old.classList.add("old");setTimeout(()=>old.remove(),320)}
     sc.dataset.key=key;
   }
-  sc.querySelector(".over").innerHTML=`<p class="pl">${esc(L[S.at]?L[S.at].n:placeName(S.at))}</p><div class="here-faces">${here.map(k=>
+  const cr=typeof dCrowd==="function"?dCrowd(S.at):"";
+  sc.querySelector(".over").innerHTML=`<p class="pl">${esc(L[S.at]?L[S.at].n:placeName(S.at))}</p>${cr?`<p class="crowd">${esc(cr)}</p>`:""}<div class="here-faces">${here.map(k=>
     `<button type="button" class="fc" data-who="${esc(k)}" aria-label="Talk to ${esc(P[k].n)}">${faceStub(k,pp(k).mood,40)}<b>${esc(P[k].n)}</b></button>`).join("")}</div>`;
 }
 function herePeopleHTML(){
@@ -5074,12 +5081,16 @@ function mapView(){
   const patrol=lightBars()>=2&&(S.c==="mia"||isUS(S.c))?patrols(spot):"";
   const waits=new Set(ids.filter(id=>id!==S.at&&placeActs(id).some(a=>a.id&&a.hot>=2)));
   const pins=ids.map(id=>{const [x,y]=spot[id],ppl=HOOK.present(id),me=id===S.at;
-    const lab=me?"You are here: "+L[id].n:"Go to "+L[id].n;
+    const dg=!me&&typeof dGate==="function"?dGate(id):null;
+    const bn=!me&&typeof banAt==="function"?banAt(id):null;
+    const why=dg?dg.why:bn?(bn.by&&P[bn.by]?P[bn.by].n+"'s word":"House rules"):"";
+    const closed=!!why;
+    const lab=me?"You are here: "+L[id].n:closed?L[id].n+", closed: "+why:"Go to "+L[id].n;
     // Near the left or right edge the label hangs inward from the dot, near the foot it goes above it, so no name is cut
     // off or squeezed to a letter a line. A pin on the right is placed from the right edge, so its box grows leftward.
     const fx=x/W,side=fx<.18?" l":fx>.82?" r":"",up=y/H>.9?" up":"";
     const pos=side===" r"?`right:${((1-fx)*100).toFixed(2)}%`:`left:${(fx*100).toFixed(2)}%`;
-    return `<button type="button" class="pin${side}${up}${me?" me":""}${waits.has(id)?" wait":""}" ${me?"disabled":`data-go="${esc(id)}"`} aria-label="${esc(lab)}" style="${pos};top:${(y/H*100).toFixed(2)}%">`+
+    return `<button type="button" class="pin${side}${up}${me?" me":""}${closed?" closed":""}${waits.has(id)?" wait":""}" ${me?"disabled":`data-go="${esc(id)}"`} aria-label="${esc(lab)}" style="${pos};top:${(y/H*100).toFixed(2)}%">`+
       `<i class="dot"></i><span class="pn">${esc(L[id].n)}</span>${ppl.length?`<span class="pf">${ppl.slice(0,3).map(k=>faceStub(k,pp(k).mood,22)).join("")}${ppl.length>3?`<em>+${ppl.length-3}</em>`:""}</span>`:""}</button>`}).join("");
   return `<p class="eyebrow">${esc(townName(S.c))} · ${esc(slotName(S.sl))}</p><div class="map${n?" night":""}" id="map" style="aspect-ratio:${W}/${H}">`+
     `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><rect width="${W}" height="${H}" class="bgm"/>${shapes}<g class="rd">${roads}</g>${patrol}</svg>${pins}</div>`+
@@ -6154,14 +6165,15 @@ function verdict(){
   sideFix();
   const f=fin(),tb=tab(),fg=typeof finale==="function"?finale():null,last=(fg&&S.res[fg.id])||{};
   const champ=!!tb.champ,crown=last.crownw==="win"||(last.crown&&last.crown.you===1)||last.crown==="win"||last.crown===1,pos=tb.pos||null;
-  const pinched=flagOn("hav_bag_pinched"),gone=flagOn("tr_gone"),side=S.side||"";
+  const pinched=flagOn("hav_bag_pinched")||!!(S.br&&S.br.epiPinch),gone=flagOn("tr_gone"),side=S.side||"";
   const free=pinched?"Pinched":gone?"Gone":side==="brito"||side==="kerr"?"Witness":side==="teo"?"Freight":side==="boyd"&&!flagOn("tr_boyd_fell")?"Owned":"Free and clean";
   const broke=typeof ruined==="function"&&ruined(),richAt=(((T&&T.rules)||{}).money||{}).rich||150000;
   const money=broke?"Ruined":S.cash>=richAt||!!(S.mus&&S.mus.label&&!flagOn("tr_label_recoup"))||!!(S.spon&&S.spon.northwake)?"Rich":"Getting by";
   const love=gone?"":f.love||"";
   const frame=pinched?"Pinched":gone?"Gone":free==="Witness"?"Witness":champ&&free==="Owned"?"Bought and Paid":champ?"Plate One":crown?"Desert Crown":"The Long Way";
   const titles=champ&&crown?"Plate One and the Desert Crown":champ?"Plate One":(crown?"The Desert Crown":"No title")+(pos?", "+ORD(pos)+" on the tour":"");
-  return {frame,line:FRAMES[frame],champ,crown,pos,free,money,love,
+  const ending=HOOK.endingInfo?HOOK.endingInfo(true):null;
+  return {frame,line:FRAMES[frame],champ,crown,pos,free,money,love,ending,
     rows:[["Titles",titles],["Love",love&&P[love]?P[love].n:gone?"Nobody goes where you went":"Your own company"],
       ["Money",money+" · "+$$(S.cash)],["Freedom",free]]};
 }
@@ -6214,7 +6226,7 @@ function epiSteps(){
     if(first){first=false;people()}
   }
   if(first)people();
-  out.push({id:"verdict"},{id:"next"},{id:"end"});
+  out.push({id:"ending"},{id:"verdict"},{id:"next"},{id:"end"});
   return out;
 }
 function epiWake(){
@@ -6233,6 +6245,7 @@ function epilogue(){
   if(s.id==="cards")return deck("Noche Buena",epiCards(),nx,HOOK.resolve("mia:casa")?"mia:casa":S.at);
   if(s.wake){const e=typeof wakeOf==="function"?wakeOf(s.wake):null;
     return e&&S.bt[e.id]==null?playBeat(Object.assign({},e,{k:P[e.k]?e.k:null}),{done:nx}):nx()}
+  if(s.id==="ending")return HOOK.endingPlay?HOOK.endingPlay(nx):nx();
   if(s.id==="verdict"){const v=verdict();
     return cut(v.frame,[{kind:"card",bg:HOOK.resolve("mia:bay7")?"mia:bay7":S.at,light:"day",cap:v.line,rows:v.rows}],[["Go on",nx]],{src:"epi:verdict",summary:v.frame})}
   if(s.id==="next")return nextText(nx);
@@ -6258,11 +6271,13 @@ const CREDITS="Holeshot: Plate One. Dean Strong Watercraft Performance. The ride
 let ENDUP=0;
 function endCard(){
   const v=verdict();ENDUP=1;
+  const em=v.ending&&typeof endingMeta==="function"?endingMeta(v.ending):null;
+  const rows=em?[...v.rows,["Ending",em.n+(em.t?" · "+em.t:"")],["Credits",CREDITS]]:[...v.rows,["Credits",CREDITS]];
   modal(v.frame,`<p class="cap">${esc(v.line)}</p>`,[
     ["New season",()=>{try{if(HS&&HS.newSeason)HS.newSeason({champ:v.champ})}catch(e){}
       setTimeout(()=>{try{localStorage.removeItem(KEY)}catch(e){}RD.reload()},0)}],
     ["Free play",()=>{ENDUP=0;CITY.leave()}],
-    ["Look back at the season",0]],1,{kind:"card",bg:HOOK.resolve("mia:bay7")?"mia:bay7":S.at,light:"day",rows:[...v.rows,["Credits",CREDITS]]});
+    ["Look back at the season",0]],1,{kind:"card",bg:HOOK.resolve("mia:bay7")?"mia:bay7":S.at,light:"day",rows});
 }
 EV.epi=()=>epilogue();
 // On arriving at the epilogue leg, and on every slot there until it is done.
@@ -6371,7 +6386,7 @@ function sayRunPlan(pl,opts){
   // If we're in 2D and the character is somewhere else in town, move there smoothly before starting, unless that place
   // is closed to you (conseq.js venue bans): then it happens where you are.
   const where=HOOK.where(k);
-  if(!in3d&&where&&where!==S.at&&L[where]&&pl.kind!=="walk"&&!HOOK.closed(where)){S.at=where;}
+  if(!in3d&&where&&where!==S.at&&L[where]&&pl.kind!=="walk"&&!HOOK.closed(where)&&!HOOK.dShut(where)){S.at=where;}
   if(pl.kind==="date"){
     if(in3d&&typeof walk3Close==="function")walk3Close(true);
     // Prefer a written date for this character if one is available right now, otherwise launch Slip Away if eligible.
@@ -8884,7 +8899,7 @@ const RUM_MAX=40,RUM_DAYS=21;
 const ROMTAG=new Set(["kiss","tryst","date","official","split","seen","clip","drift"]);
 const CRIMETAG=new Set(["heat","debt","dirt"]);
 // How much a fact matters when a person chooses what to bring up.
-const RUM_W={tryst:5,betray:5,kiss:4,official:4,split:4,ban:4,dirt:4,date:3,seen:3,walkout:3,heat:3,debt:3,win:3,faction:3,defect:3,
+const RUM_W={tryst:5,betray:5,kiss:4,official:4,split:4,ban:4,dirt:4,sabotage:4,date:3,seen:3,walkout:3,heat:3,debt:3,win:3,faction:3,defect:3,
   podium:2,dnf:2,clip:2,sponsor:2,apology:2,drift:2,backdown:2,blind:2,loss:1,amend:1};
 // What someone who has heard says to your face, one line a tag ({X} is the person the fact is about).
 const RUM_SAY={win:"Heard you took it. Don't get comfortable.",podium:"A podium. People noticed. So did I.",
@@ -8893,7 +8908,7 @@ const RUM_SAY={win:"Heard you took it. Don't get comfortable.",podium:"A podium.
   clip:"You and {X}, all over the Feed. Cute.",drift:"{X} isn't waiting around for you. I saw.",
   official:"So it's official with {X}. Bold.",split:"Heard you and {X} are done.",
   sponsor:"New money on your hull, I hear.",heat:"Patrol's asking about a ski like yours.",debt:"Word is you owe the river.",
-  dirt:"Your name came up next to {X}'s. Not kindly.",walkout:"{X} isn't speaking to you. Everybody knows.",
+  dirt:"Your name came up next to {X}'s. Not kindly.",sabotage:"Word is somebody touched your ski before the moto.",walkout:"{X} isn't speaking to you. Everybody knows.",
   ban:"{X} shut the door on you. I heard.",faction:"You picked a side. People keep count.",betray:"You turned on {X}. That gets around.",
   apology:"Saw you eat it in public. Took nerve.",amend:"Heard you made it right with {X}.",defect:"{X} is taking calls from other teams.",
   backdown:"Heard you walked past {X}. Noted.",blind:"People are saying things about you."};
@@ -8904,6 +8919,7 @@ const RUM_TEXT={win:"You took the win.",podium:"You made the podium.",loss:"A fi
   seen:"You and {X}, caught in one frame.",clip:"A clip of you and {X} is going round.",official:"You and {X} are official.",
   split:"You and {X} are over.",drift:"{X} was seen with someone else.",sponsor:"You signed a new sponsor.",
   heat:"The patrol is asking about your ski.",debt:"You owe money on the river.",dirt:"Your name is tied to {X}'s business.",
+  sabotage:"Somebody cut a fuel line in the pits.",
   walkout:"{X} is not speaking to you.",ban:"{X} has shut you out.",faction:"You picked your side.",betray:"You turned on {X}.",
   apology:"You owned it in public.",amend:"You made it right with {X}.",defect:"{X} is talking to another team.",
   backdown:"You walked past {X}'s challenge.",blind:"People are talking about you."};
@@ -9180,13 +9196,15 @@ WHEN.rumor=v=>{const o=typeof v==="string"?{tag:v}:v||{};
 const FAC0={vos:{head:"vos",key:["vale","nadege"]},boyd:{head:"boyd",key:["hap","teo"]},indie:{head:"rory",key:["jali","yanet","chela"]}};
 const FAC=()=>{const f=CR().factions;return f===false?{}:f&&typeof f==="object"?f:FAC0};
 // Committing is only possible from no lane at all: the other heads lose trust 10, their key people 6, your own gain 4.
-function factionSet(t){
+function factionSet(t,o={}){
   const F=FAC();if(!F[t]||S.faction)return false;
+  const sc=o&&o.scale!=null?o.scale:1;
   S.faction=t;
   for(const id in F){const own=id===t,x=F[id];
-    if(P[x.head])trust(x.head,own?4:-10);
-    for(const k of arr(x.key))if(P[k])trust(k,own?4:-6)}
-  rumorLog({tag:"faction",target:P[F[t].head]?F[t].head:null,feed:1});
+    if(P[x.head])trust(x.head,Math.round((own?4:-10)*sc));
+    for(const k of arr(x.key))if(P[k])trust(k,Math.round((own?4:-6)*sc))}
+  if(o&&o.secret)rumorLog({tag:"faction",target:P[F[t].head]?F[t].head:null,secret:1,witness:P.rory?"rory":false});
+  else rumorLog({tag:"faction",target:P[F[t].head]?F[t].head:null,feed:1});
   log("You've picked your lane. The others keep count.");
   return true;
 }
@@ -9752,6 +9770,812 @@ FX.ban=(v,k)=>{const o=v&&typeof v==="object"?v:{},at=v===true?venueOf(k):typeof
 FX.unban=(v,k)=>{const B=cqBans();if(v===true){for(const key in B)if(B[key].by===k)delete B[key]}else delete B[banKey(HOOK.resolve(v)||v)]};
 FX.ov=(v,k)=>{if(!P[k])return;const a=arr(v);ovSet(k,a[0],now()+(a[1]==null?1:a[1]))};
 FX.offend=(v,k)=>{if(!P[k]||!arr(P[k].dealbreaker).includes(v))return;lockSet(k,v==="snitching"?{ban:1,why:v}:{days:3,why:v})};
+// ---------- districts, lanes, five gates, race forks, four endings ----------
+// Joined into tour.js at //@branch (docs/tour/handoff/phaseB-design.md).
+// Everything here is deterministic: no dice or random draws. Ties break by priority, then id.
+// Every getter (BRON, BRR, GR, gateActive, dGate, dShutD, dCond, dCrowd, dYield, endingOf, endingInfo) is pure:
+// it reads S directly and never calls whenOk, pp, rvOf or anything that writes to S.
+//
+// Wrapper stacking order (outermost here, each calling the one before):
+//   go            folk.js -> world.js -> conseq.js -> branch.js
+//   fixedAt       clock.js -> branch.js
+//   playFixed     clock.js -> branch.js
+//   nextFixed     clock.js -> branch.js
+//   confront      love.js -> branch.js
+//   outcome       love.js -> branch.js
+//   throwVerdict  money.js -> branch.js
+//   bandJudge     money.js -> branch.js
+//   weekendBook   race.js -> branch.js
+//   SEAM.pre      race.js -> branch.js
+//   SEAM.morning  race.js -> branch.js
+//   FX.unflag     folk.js -> love.js -> branch.js
+//   EV.pinch      law.js -> branch.js
+//   HOOK.heartOk  love.js -> conseq.js -> branch.js
+// Non-wrappable (registered by reference in dayHook): leakRolls in love.js uses HOOK.noDice.
+
+// Engine-owned route sets, route reads, queued encounter ids, and ending sub-ids (matched to tools/packs.mjs BRANCH_ENGINE).
+const BR_ENGINE={
+  sets:["g3:leak","g3:ult","g3:honest","g4:fix","g4:cross","g4:miss","g4:clean","g5:crown","g5:phantom","g5:fall","g5:burn"],
+  reads:["g1:vos","g1:boyd","g1:indie","g2:expose","g3:leak","g3:ult","g3:honest","g4:fix","g4:cross","g4:miss","g4:clean","g5:crown","g5:phantom","g5:fall","g5:burn"],
+  queues:["enc_lane_vos","enc_lane_boyd","enc_lane_indie"],
+  subs:{crown:["champ","witness","long"],phantom:["owned","freight","book","envelope"],fall:["indicted","baylost","sold"],burn:["gone"]}
+};
+
+const END_FALLBACK={
+  crown:{n:"Crown of Biscayne Bay",subs:{champ:"Champion",witness:"Witness",long:"The Long Way"}},
+  phantom:{n:"Phantom of the Cut",subs:{owned:"Owned",freight:"Freight",book:"The Book",envelope:"One Envelope"}},
+  fall:{n:"The Fall",subs:{indicted:"Indicted",baylost:"Bay 7 Lost",sold:"Sold Off"}},
+  burn:{n:"Burn the Boats",subs:{gone:"Gone"}}
+};
+
+// ---------- pure readers ----------
+const BRCONF=()=>(T&&T.rules&&T.rules.branch)||{};
+const BRON=()=>!!BRCONF().on;
+const GATE_CFG=g=>(BRCONF().gates||{})[g]||null;
+const GATES=()=>(S&&S.gates)||{};
+const BRR=()=>(S&&S.br)||{};
+const BR=()=>(S.br||(S.br={}));
+const GR=g=>((GATES()[g]||{}).r)||"";
+const dName=d=>((CITY0&&CITY0.districts&&CITY0.districts[d])||{}).n||d;
+const hasInvite=d=>{const inv=BRR().inv;return !!(inv&&inv[d]!=null&&inv[d]>=S.li)};
+
+function routeOne(spec){
+  if(typeof spec!=="string")return false;
+  const i=spec.indexOf(":");if(i<0)return false;
+  const g=spec.slice(0,i),rt=spec.slice(i+1),cur=GR(g);
+  if(rt==="-")return !cur;
+  if(rt==="*")return !!cur&&cur!=="none";
+  return cur===rt;
+}
+const routeOk=v=>arr(v).some(routeOne);
+
+// Pure condition evaluator for district doors (never calls whenOk, pp or rvOf).
+function dCond(c){
+  if(!c||typeof c!=="object")return false;
+  for(const k in c){
+    const v=c[k];
+    if(k==="faction"){if(!inr((S&&S.faction)||"none",v))return false}
+    else if(k==="fol"){if(((S&&S.fol)||0)<v)return false}
+    else if(k==="bars"){if(lightBars()<v)return false}
+    else if(k==="debt"){
+      const hasD=!!(S&&S.debt&&(S.debt.boyd>0||S.debt.fav>0));
+      if(v===true?!hasD:v===false?hasD:!((S&&S.debt&&S.debt.boyd||0)>=v))return false;
+    }
+    else if(k==="flag"){if(!arr(v).every(flagOn))return false}
+    else if(k==="noflag"){if(arr(v).some(flagOn))return false}
+    else if(k==="route"){if(!routeOk(v))return false}
+    else if(k==="culprit"){const cu=(GATES().g2||{}).c;if(!cu||!inr(cu,v))return false}
+    else if(k==="slot"){if(!inr(slotId(S.sl),v))return false}
+    else return false;
+  }
+  return true;
+}
+
+// Pure door check for district d. When at is given, places outside gate.at are never gated.
+function dGateFor(d,at){
+  if(!BRON()||!S||!CITY0||!CITY0.districts||!CITY0.districts[d])return null;
+  const g=leg();if(g&&g.kind==="epi")return null;
+  const dist=CITY0.districts[d],gt=dist.gate;
+  if(!gt)return null;
+  if(at!=null&&gt.at&&!arr(gt.at).includes(at))return null;
+  const inv=hasInvite(d);
+  for(const x of arr(gt.shut)){
+    if(dCond(x)&&!(inv&&x.bars==null))return {d,why:gt.whyShut||gt.why||"Closed."};
+  }
+  if(inv)return null;
+  if(slotId(S.sl)==="n"&&gt.night!=null){
+    if(!arr(gt.night).some(dCond))return {d,why:gt.whyNight||gt.why||"Not tonight."};
+    return null;
+  }
+  if(gt.open!=null){
+    if(!arr(gt.open).some(dCond))return {d,why:gt.why||"Closed."};
+  }
+  return null;
+}
+
+function dGate(at){
+  at=HOOK.resolve(at)||at;
+  if(!at||!L[at])return null;
+  const d=L[at].district;
+  return d?dGateFor(d,at):null;
+}
+const dShutD=d=>dGateFor(d,null);
+HOOK.dShut=at=>!!dGate(HOOK.resolve(at)||at);
+
+function dCrowd(at){
+  if(!BRON()||!S||!L[at]||!CITY0||!CITY0.districts)return "";
+  const d=L[at].district,D=d&&CITY0.districts[d];
+  return (D&&D.crowd&&D.crowd[slotId(S.sl)])||"";
+}
+
+// ---------- invites & deterministic headlines ----------
+function inviteAdd(d,until){
+  if(!d||!S)return;
+  let li=-1;
+  if(until)li=legIdx(until);
+  else{
+    const g=leg();
+    if(g&&g.c==="mia"&&g.kind!=="epi")li=S.li;
+    else li=legs().findIndex((x,j)=>j>S.li&&x.c==="mia"&&x.kind!=="epi");
+  }
+  if(li<0)li=S.li;
+  const b=BR(),inv=b.inv||(b.inv={});
+  inv[d]=Math.max(inv[d]!=null?inv[d]:-1,li);
+}
+
+function brHead(pool){
+  const list=arr((((PK.tr&&PK.tr.press)||{}).tide||{})[pool]);
+  if(!list.length)return null;
+  const x=HOOK.tok(list[S.li%list.length]);
+  const h={x,src:"tide",tag:pool,leg:S.leg,dn:S.dn,crime:0};
+  S.press.unshift(h);S.press.length=Math.min(S.press.length,40);
+  return h;
+}
+
+// ---------- engine scenes (enc) ----------
+function encAll(){
+  const out=[];
+  for(const own in LN){
+    for(const e of arr((LN[own]||{}).enc)){
+      if(e&&e.id)out.push({e,k:e.k||own,dist:null});
+    }
+  }
+  const D=(CITY0&&CITY0.districts)||{};
+  for(const d of Object.keys(D)){
+    for(const e of arr((D[d]||{}).enc)){
+      if(e&&e.id)out.push({e,k:e.k||null,dist:d});
+    }
+  }
+  return out;
+}
+function encFind(id){return encAll().find(x=>x.e.id===id)||null}
+
+function encMatch(it,mode,o={}){
+  if(!BRON()||!S)return false;
+  const e=it.e;
+  if((e.on||"walk")!==mode)return false;
+  if(e.once!==false&&S.bt["enc:"+e.id]!=null)return false;
+  if(e.after){
+    const rec=GATES()[e.after];
+    if(!rec||!rec.r||rec.r==="none")return false;
+    const gi=legIdx(rec.leg);
+    if(gi<0||S.li<=gi)return false;
+  }
+  const g=o.g||leg(),wd=o.wd!=null?o.wd:wdNow(),sl=o.slot!=null?o.slot:slotId(S.sl),dw=o.dow!=null?o.dow:dow();
+  if(!o.any){
+    if(e.leg!=null&&!legIn(e.leg,g))return false;
+    if(e.wd!=null&&!inr(wd,e.wd))return false;
+    if(e.slot!=null&&!inr(sl,e.slot))return false;
+    if(e.dow!=null&&!inr(dw,e.dow))return false;
+  }
+  if(mode==="walk"){
+    const at=o.at||S.at;
+    if(e.at!=null){if(!arr(e.at).some(x=>x===at||HOOK.resolve(x)===at))return false}
+    else if(e.district!=null){if(!inr(districtOf(at),e.district))return false}
+    else if(it.dist!=null){if(districtOf(at)!==it.dist)return false}
+    if(it.k&&!e.meet){if(!P[it.k]||HOOK.where(it.k)!==at)return false}
+    if(!o.noCd){
+      const ec=(BRR().ec||{})[e.id];
+      if(ec!=null&&S.dn-ec<(e.cd!=null?e.cd:3))return false;
+    }
+  }
+  if(!o.stat&&e.when&&!whenOk(it.k&&P[it.k]?it.k:null,e.when))return false;
+  return true;
+}
+
+const encSort=list=>list.slice().sort((a,b)=>(b.e.pri||0)-(a.e.pri||0)||(a.e.id<b.e.id?-1:a.e.id>b.e.id?1:0));
+
+function encPanel(pn,defK){
+  const o=Object.assign({},pn);
+  if(o.insert&&!o.kind)o.kind="insert";
+  else if(o.phone&&!o.kind)o.kind="phone";
+  else if(o.card&&!o.kind)o.kind="card";
+  if(!o.bg&&(!o.kind||o.kind==="photo"))o.bg=S.at;
+  if(o.who==null){
+    if((!o.kind||o.kind==="photo"||o.kind==="phone")&&defK&&P[defK])o.who=[[defK,pp(defK).mood]];
+    else o.who=[];
+  }
+  if(!o._k&&defK)o._k=defK;
+  return o;
+}
+
+function encChoiceNorm(c,defK){
+  const o=Object.assign({},c);
+  if(Array.isArray(o.then))o.then=o.then.map(p=>encPanel(p,defK));
+  if(o.win&&Array.isArray(o.win.then))o.win=Object.assign({},o.win,{then:o.win.then.map(p=>encPanel(p,defK))});
+  if(o.lose&&Array.isArray(o.lose.then))o.lose=Object.assign({},o.lose,{then:o.lose.then.map(p=>encPanel(p,defK))});
+  return o;
+}
+
+function encPlay(e,o={}){
+  if(typeof e==="string"){
+    const hit=encFind(e);if(!hit)return false;
+    e=hit.e;o=Object.assign({k:hit.k},o);
+  }
+  if(!e)return false;
+  const k=e.k&&P[e.k]?e.k:o.k&&P[o.k]?o.k:null;
+  if(k)meet(k);
+  const title=HOOK.tok(e.title||(k?P[k].n:"Scene"),k);
+  const panels=arr(e.panels).map(p=>encPanel(p,k));
+  const used=()=>{
+    if(S.bt["enc:"+e.id]==null)S.bt["enc:"+e.id]={d:S.dn,l:S.leg};
+    if(k&&/(mock|revenge)/.test(e.id)&&BRR().rv&&BRR().rv[k]&&BRR().rv[k].rev)BR().rv[k].rev=0;
+  };
+  const fin=()=>{if(o.done)o.done();else afterScene(o.free?0:1)};
+  if(e.gate){
+    const isRoute=c=>!!(c&&c.fx&&c.fx.route&&c.fx.route[e.gate]);
+    const showGate=reopen=>{
+      const asMap=BRR().as||{};
+      const ch=[];
+      arr(e.ch).forEach((rawC,idx)=>{
+        const c=encChoiceNorm(rawC,k);
+        if(isRoute(c)){
+          const btn=choiceOf(k,c,title,fin,used);
+          if(btn)ch.push(btn);
+        }else{
+          const akey=e.id+":"+idx;
+          if(asMap[akey])return;
+          const asidePre=()=>{const b=BR();(b.as||(b.as={}))[akey]=1};
+          const btn=choiceOf(k,c,title,()=>showGate(true),asidePre);
+          if(btn)ch.push(btn);
+        }
+      });
+      const ps=reopen&&panels.length?[panels[panels.length-1]]:panels;
+      cut(title,ps,ch.length?ch:[["Go on",()=>{used();fin()}]],{src:"enc:"+e.id,k,summary:title});
+    };
+    showGate(false);
+    return true;
+  }
+  const ch=choices(k,arr(e.ch).map(c=>encChoiceNorm(c,k)),title,fin,used);
+  cut(title,panels,ch.length?ch:[["Go on",()=>{used();fin()}]],{src:"enc:"+e.id,k,summary:title});
+  return true;
+}
+
+EV.enc=id=>{
+  if(!BRON())return;
+  const hit=encFind(id);if(!hit)return;
+  if(hit.e.once!==false&&S.bt["enc:"+id]!=null)return;
+  if(hit.e.when&&!whenOk(hit.k&&P[hit.k]?hit.k:null,hit.e.when))return;
+  encPlay(hit.e,{k:hit.k,free:1});
+};
+
+function encRoll(from){
+  if(!BRON()||!S||!S.made||S.over||BUSY||open())return false;
+  const g=leg();if(!g||g.kind==="epi"||fixedNow())return false;
+  if(BRR().encDn===S.dn)return false;
+  const hit=encSort(encAll().filter(it=>encMatch(it,"walk",{at:S.at})))[0];
+  if(!hit)return false;
+  const b=BR();b.encDn=S.dn;(b.ec||(b.ec={}))[hit.e.id]=S.dn;
+  encPlay(hit.e,{k:hit.k,free:1});
+  return hit.e.id;
+}
+
+// ---------- district doors: yield & go wrapper ----------
+function dYield(to){
+  to=HOOK.resolve(to)||to;
+  if(!to||!L[to]||!S)return false;
+  if(placeActs(to).some(a=>a.id))return true;
+  if(arr(S.prom).some(p=>!p.kept&&p.at&&(p.at===to||HOOK.resolve(p.at)===to)&&Math.floor(p.due/SL().length)===S.dn))return true;
+  if(arr(S.aiPlans).some(pl=>pl&&pl.kind==="date"&&(pl.at===to||HOOK.resolve(pl.at)===to)))return true;
+  if(cqDemands().some(u=>!u.shown&&P[u.k]&&HOOK.where(u.k)===to))return true;
+  if(BRR().encDn!==S.dn&&encAll().some(it=>encMatch(it,"walk",{at:to})))return true;
+  return false;
+}
+
+const goBr0=go;
+go=function(x){
+  const to=HOOK.resolve(x)||x,g=BRON()&&L[to]&&to!==S.at?dGate(to):null;
+  if(g&&!dYield(to)){
+    const c=CQ();if(c.bp["d:"+to]===now())return;c.bp["d:"+to]=now();
+    cut(dName(g.d),[{bg:to,who:[],cap:g.why}],[["Go on",0]],{src:"door:"+to});
+    return;
+  }
+  const was=S.at;goBr0(x);
+  if(S.at!==was&&!open())encRoll(was);
+};
+
+// ---------- slot-mode enc wrappers ----------
+const fixedAtBr0=fixedAt;
+fixedAt=function(wd,sl){
+  const base=fixedAtBr0(wd,sl);
+  if(base||!BRON())return base;
+  const g=leg();if(!g)return null;
+  const s=slotId(sl),skey=slotKey(g,wd,s);
+  if(S.bt[skey]!=null)return null;
+  const hit=encSort(encAll().filter(it=>encMatch(it,"slot",{g,wd,slot:s})))[0];
+  if(!hit)return null;
+  return {kind:"enc",key:"enc:"+hit.e.id,e:hit.e,k:hit.k,b:{title:hit.e.title||(hit.k&&P[hit.k]?P[hit.k].n:"Scene")}};
+};
+
+const playFixedBr0=playFixed;
+playFixed=function(it){
+  if(it&&it.kind==="enc"){
+    PLAY=it.key;
+    const rawAt=arr(it.e.at)[0],at=rawAt?(HOOK.resolve(rawAt)||rawAt):null;
+    if(at&&L[at])S.at=at;
+    encPlay(it.e,{k:it.k,free:1,done:()=>{S.owed=null;PLAY="";afterScene(0)}});
+    return;
+  }
+  return playFixedBr0(it);
+};
+
+const nextFixedBr0=nextFixed;
+nextFixed=function(){
+  const base=nextFixedBr0();
+  if(!BRON())return base;
+  const g=leg();if(!g)return base;
+  const dep=seamsOf(g).find(x=>x.v==="depart");
+  const n=SL().length,end=Math.min(base?base.abs:Infinity,(Math.max(legEndDn(g),dep?legStart(g)+dep.wd-1:-1)+1)*n);
+  for(let a=now()+1;a<end;a++){
+    const dn=Math.floor(a/n),sl=a%n,wd=dn-legStart(g)+1,s=slotId(sl);
+    if(S.bt[slotKey(g,wd,s)]!=null)continue;
+    const hit=encSort(encAll().filter(it=>encMatch(it,"slot",{g,wd,slot:s,dow:dow(dn)})))[0];
+    if(hit)return {abs:a,dn,sl,label:hit.e.title||(hit.k&&P[hit.k]?P[hit.k].n:"the next scene")};
+  }
+  return base;
+};
+
+// ---------- five gates: framework, triggers, Gate 1–5 ----------
+function g2Culprit(){
+  const cfg=GATE_CFG("g2")||{};
+  if(flagOn("nico_exposed"))return "nico";
+  if(flagOn("pat_throw_r2_dx"))return "boyd";
+  if(S.debt&&S.debt.boyd>0&&S.debt.since!=null&&S.dn-S.debt.since>=(cfg.debtDays!=null?cfg.debtDays:7))return "boyd";
+  if((GATES().g1||{}).blood==="won"&&((S.rv&&S.rv.nico&&S.rv.nico.g)||0)>=(cfg.grudge!=null?cfg.grudge:80))return "nico";
+  return null;
+}
+
+const GATE_ON={
+  g1(rt,rec){
+    const cfg=GATE_CFG("g1")||{};
+    factionSet(rt,{scale:cfg.scale!=null?cfg.scale:0.5,secret:rt==="boyd"});
+    const blood=flagOn("mia_nico_dawn_won")?"won":flagOn("mia_nico_owe200")?"lost":"none";
+    rec.blood=blood;
+    if(blood==="won"&&cfg.blood&&cfg.blood.invite)inviteAdd(cfg.blood.invite,cfg.blood.until);
+    brHead("lane_"+rt);
+    if(blood==="won"||blood==="lost")brHead("blood_"+blood);
+  },
+  g2(rt,rec){
+    rec.st="done";
+    if(rt==="expose"){
+      const f=arr(S.rumors).find(x=>x.id===rec.fid);
+      if(f)rumLeak(f,"written");
+      if(rec.c)brHead("g2_expose_"+rec.c);
+      if(rec.c==="boyd"&&P.boyd)demandAdd("boyd",{tpl:"pay",n:2000,stake:"heat"});
+    }
+  },
+  g3(rt,rec){
+    const h=rec.holder,w=rec.with;
+    if(rt==="honest"){
+      if(h&&P[h]){trust(h,3);rem(h,"Told the truth when it counted")}
+    }else if(rt==="leak"){
+      if(h&&P[h])lockSet(h,{days:5,why:"lied"});
+      const f=rec.fid?arr(S.rumors).find(x=>x.id===rec.fid):arr(S.rumors).find(x=>!x.dead&&x.secret&&!x.leaked&&x.target===w&&(x.tag==="kiss"||x.tag==="tryst"));
+      if(f)rumLeak(f,"written");
+      brHead("g3_leak");
+    }else if(rt==="ult"){
+      let made=false;
+      if(h&&P[h]){
+        made=!!ultStart(h);
+        if(!made&&w&&claimK(w))made=!!demandAdd(h,{tpl:"drop",o:w});
+        if(!made)lockSet(h,{days:3,why:"walkout"});
+      }
+      const nr=legs().findIndex((g,j)=>(j>S.li||(j===S.li&&!(S.res[g.id]&&S.res[g.id].done)&&wdNow()<(firstMotoWd(g)||6)))&&g.kind==="race");
+      if(nr>=0){
+        const u=h?arr(S.ult).slice().reverse().find(x=>x.k===h&&!x.done):null;
+        BR().g3w={k:h,li:nr,uid:u?u.id:null};
+      }
+    }
+  },
+  g4(rt){
+    const cfg=GATE_CFG("g4")||{};
+    if(rt==="cross"&&P.boyd)demandAdd("boyd",{tpl:"pay",n:cfg.crossPay||5000,stake:"heat"});
+    else if(rt==="clean"&&P.rory)trust("rory",4);
+  },
+  g5(){}
+};
+
+function gateSet(g,rt,o={}){
+  if(!BRON()||!S)return false;
+  const cfg=GATE_CFG(g);
+  if(!cfg)return false;
+  if(rt!=="none"&&!arr(cfg.routes).includes(rt))return false;
+  const gs=S.gates||(S.gates={});
+  if(gs[g]&&gs[g].r)return false;
+  gs[g]=Object.assign({},gs[g]||{},o,{r:rt,dn:S.dn,leg:S.leg});
+  if(g==="g2"&&gs[g].st)gs[g].st="done";
+  flagSet("br_"+g+"_"+rt);
+  log("Gate "+g+": "+rt+".");
+  if(!o.inf&&rt!=="none"&&GATE_ON[g])GATE_ON[g](rt,gs[g]);
+  return true;
+}
+
+function gateActive(){
+  if(!BRON()||!S)return null;
+  const gs=BRCONF().gates||{};
+  if(gs.g1&&S.li===0&&S.made&&!GR("g1"))return "g1";
+  if(gs.g2&&(GATES().g2||{}).st==="open"&&!GR("g2"))return "g2";
+  if(gs.g3&&!GR("g3")){
+    const a=legIdx(gs.g3.from),b=legIdx(gs.g3.to);
+    if(a>=0&&b>=0&&S.li>=a&&S.li<=b){
+      if(arr(S.sec).some(s=>s&&!s.done&&s.kind==="love"&&(s.o==="*"?claimsK().some(o=>o!==s.k):claimK(s.o))))return "g3";
+    }
+  }
+  if(gs.g4&&!GR("g4")&&S.band&&!S.band.verdict){
+    const a=legIdx(gs.g4.from),b=legIdx(gs.g4.to);
+    if(a>=0&&S.li>=a&&(b<0||S.li<=b))return "g4";
+  }
+  if(gs.g5&&leg()&&leg().kind==="epi"&&!GR("g5"))return "g5";
+  return null;
+}
+
+function brTick(){
+  if(!BRON()||!S||S.over||BUSY)return;
+  if(S.made&&!BR().v)BR().v=1;
+  const gs=BRCONF().gates||{};
+  for(const [g,cfg] of Object.entries(gs)){
+    if(GR(g))continue;
+    const toI=legIdx(cfg.to);
+    if(toI>=0&&S.li>toI){
+      const cur=GATES()[g];
+      const opened=g==="g1"?!!S.made:!!(cur&&cur.st==="open");
+      gateSet(g,opened&&cfg.def?cfg.def:"none",{inf:1});
+    }
+  }
+  if(gs.g2&&!(S.gates&&S.gates.g2)){
+    const op=gs.g2.open||{leg:"R4",wd:6};
+    if(S.leg===op.leg&&wdNow()>=(op.wd||6)){
+      const c=g2Culprit();
+      if(c){
+        const f=rumorLog({tag:"sabotage",actor:c,target:null,secret:1,witness:false,x:"Somebody cut the fuel line on your ski."});
+        (S.gates||(S.gates={})).g2={st:"open",c,fid:f?f.id:null,ev:0,dn:S.dn,leg:S.leg};
+      }else gateSet("g2","none",{inf:1});
+    }
+  }
+  if(gs.g4&&!GR("g4")){
+    const fromI=legIdx(gs.g4.from),toI=legIdx(gs.g4.to),fromLeg=fromI>=0?legs()[fromI]:null;
+    if(fromLeg&&S.li>=fromI&&(toI<0||S.li<=toI)){
+      const d0=legStart(fromLeg);
+      if(arr(gs.g4.clean).some(f=>S.f[f]&&S.f[f].d>=d0))gateSet("g4","clean");
+    }
+  }
+  if(S.made&&!BRR().lc){
+    const r1=GR("g1");
+    if(r1&&r1!=="none"){
+      const id="enc_lane_"+r1;
+      if(encFind(id)){BR().lc=1;pq("enc:"+id)}
+    }
+  }
+  CQ().gate=gateActive();
+}
+slotHook(5.95,"branch",brTick);
+
+// ---------- Gate 3: deterministic love & confrontation ----------
+HOOK.noDice=s=>BRON()&&!!s&&s.kind==="love";
+HOOK.found=(o,s)=>BRON()&&!!s&&!!arr(S.rumors).find(f=>f.id===s.fid&&arr(f.cf).includes(o));
+HOOK.lieOk=(o,s,found)=>BRON()?(!found&&pp(o).t>=50):null;
+HOOK.lieLab=(o,s,found)=>BRON()&&found?"Lie to their face":"";
+HOOK.coin=o=>BRON()?pp(o).t<60:null;
+
+const heartOkBr0=HOOK.heartOk;
+HOOK.heartOk=(k,c)=>{
+  if(BRON()&&GR("g3")==="leak"&&(GATES().g3||{}).holder===k)return false;
+  return heartOkBr0(k,c);
+};
+
+let CONF=null;
+function g3EvCaption(o,s,fact){
+  const n=P[o]?P[o].n:whoName(o);
+  if(s.via==="clip"||(fact&&fact.via==="clip"))return n+" has the clip up on a phone.";
+  if(fact&&fact.leaked&&fact.witness&&fact.witness!==o&&P[fact.witness])return P[fact.witness].n+" told "+n+" what they saw.";
+  return n+" walked in on it.";
+}
+
+const confrontBr0=confront;
+confront=function(i,o){
+  CONF=null;
+  if(!BRON()||!P[o])return confrontBr0(i,o);
+  const s=i>=0?S.sec[i]:null;
+  if(!s||s.kind!=="love")return confrontBr0(i,o);
+  const fact=arr(S.rumors).find(f=>f.id===s.fid)||null;
+  const found=!!s.out||!!(fact&&arr(fact.cf).includes(o));
+  const cfg=GATE_CFG("g3");
+  const a=cfg?legIdx(cfg.from):-1,b=cfg?legIdx(cfg.to):-1;
+  const inGate=!!(cfg&&!GR("g3")&&found&&a>=0&&b>=0&&S.li>=a&&S.li<=b);
+  CONF={o,with:s.k,fid:s.fid||null,found,inGate,dn:S.dn};
+  if(found){
+    const cap=g3EvCaption(o,s,fact);
+    cut(P[o].n,[{kind:"card",bg:S.at,who:[[o,"cold"]],cap}],[["Go on",()=>confrontBr0(i,o)]],{src:"g3ev:"+o,k:o});
+    return;
+  }
+  return confrontBr0(i,o);
+};
+
+const outcomeBr0=outcome;
+outcome=function(o,mode){
+  const res=outcomeBr0(o,mode);
+  if(BRON()&&CONF&&CONF.inGate&&CONF.o===o&&CONF.dn===S.dn){
+    const c=CONF;CONF=null;
+    const rt=(mode==="conf"||mode==="blame")?"honest":mode==="worse"?"leak":mode==="found"?"ult":null;
+    if(rt)gateSet("g3",rt,{holder:o,with:c.with,fid:c.fid});
+  }
+  return res;
+};
+
+// ---------- Gate 4: band judge wrapper ----------
+let BRV=null;
+const throwVerdictBr0=throwVerdict;
+throwVerdict=function(m,b){
+  if(m)BRV={p:m.p,rv:m.rv?Object.assign({},m.rv):{}};
+  return throwVerdictBr0(m,b);
+};
+
+const bandJudgeBr0=bandJudge;
+bandJudge=function(verdict){
+  const b=S&&S.band,wasOpen=!!(b&&!b.verdict),snapB=wasOpen?Object.assign({},b):null;
+  let brv=BRV;BRV=null;
+  if(!brv&&wasOpen){
+    const x=resNow(),lm=arr(x.mo).filter(m=>!m.crown).slice(-1)[0];
+    if(lm&&lm.p!=null)brv={p:lm.p,rv:x.rvL||{}};
+  }
+  const res=bandJudgeBr0(verdict);
+  if(BRON()&&wasOpen&&GATE_CFG("g4")&&!GR("g4")){
+    const cfg=GATE_CFG("g4"),a=legIdx(cfg.from),z=legIdx(cfg.to);
+    if(a>=0&&S.li>=a&&(z<0||S.li<=z)){
+      let rt=null;
+      if(verdict==="ok"||verdict==="obvious")rt="fix";
+      else if(verdict==="dx")rt="cross";
+      else if(verdict==="outside"){
+        let better=false;
+        if(brv&&brv.p!=null&&snapB){
+          if(snapB.behind){
+            const rp=(brv.rv||{})[snapB.behind];
+            if(rp!=null&&brv.p<rp)better=true;
+          }else if(!snapB.vs&&snapB.lo!=null&&brv.p<snapB.lo){
+            better=true;
+          }
+        }
+        rt=better?"cross":"miss";
+      }
+      if(rt)gateSet("g4",rt,{v:verdict,li:S.li});
+    }
+  }
+  return res;
+};
+
+// ---------- race pre / morning / post encs + Gate 3 ultimatum ----------
+function g3wStep(nx){
+  const w=BRR().g3w;
+  if(!w||w.done||w.li!==S.li)return nx();
+  if(w.uid&&!arr(S.ult).some(u=>u.id===w.uid&&!u.done)){BR().g3w.done=1;return nx()}
+  BR().g3w.done=1;
+  S.mood=cl(S.mood-10);
+  cut("Race morning",[{kind:"card",bg:S.at,who:P[w.k]?[[w.k,"cold"]]:[],cap:whoName(w.k)+"'s ultimatum sits unanswered on your phone. You ride with it."}],
+    [["Go on",nx]],{src:"g3w:"+w.k,k:P[w.k]?w.k:null});
+}
+
+const seamPreBr0=SEAM.pre;
+SEAM.pre=o=>{
+  if(!BRON())return seamPreBr0(o);
+  const list=encSort(encAll().filter(it=>encMatch(it,"pre",{g:o.g,wd:o.wd,slot:o.slot})));
+  const st=[nx=>g3wStep(nx),...list.map(it=>nx=>encPlay(it.e,{k:it.k,free:1,done:nx}))];
+  steps(st,()=>seamPreBr0(o));
+};
+
+const seamMornBr0=SEAM.morning;
+SEAM.morning=o=>{
+  if(!BRON())return seamMornBr0(o);
+  const hasPre=seamsOf(o.g).some(x=>x.v==="pre");
+  const list=encSort(encAll().filter(it=>encMatch(it,"pre",{g:o.g,wd:o.wd,slot:o.slot})&&(!hasPre||it.e.wd!=null)));
+  const st=[...(!hasPre?[nx=>g3wStep(nx)]:[]),...list.map(it=>nx=>encPlay(it.e,{k:it.k,free:1,done:nx}))];
+  steps(st,()=>seamMornBr0(o));
+};
+
+HOOK.encPost=(g,nx)=>{
+  if(!BRON())return nx();
+  const list=encSort(encAll().filter(it=>encMatch(it,"post",{g})));
+  if(!list.length)return nx();
+  steps(list.map(it=>go2=>encPlay(it.e,{k:it.k,free:1,done:go2})),nx);
+};
+
+// ---------- race forks (section 5) ----------
+function forkBook(g){
+  if(!BRON()||!S||!g)return;
+  const x=S.res[g.id];
+  if(!x||!x.done||x.skipped||x.forfeit||x.dns)return;
+  const b=BR(),fk=b.fk||(b.fk={});
+  if(fk[g.id])return;
+  fk[g.id]=1;
+  const F=BRCONF().fork||{},rvs=b.rv||(b.rv={}),stRow=STANCE[x.crash?"crash":x.band]||{};
+  if(x.band==="dnf"){
+    for(const k of rivalIds()){
+      const rec=rvs[k]||(rvs[k]={last:"",leg:"",w:0,l:0,d:0});
+      rec.last="dnf";rec.leg=g.id;rec.d++;
+    }
+    pay(F.bill!=null?F.bill:800,"repairs");
+    const woAmt=F.wo!=null?F.wo:20,woUlt=F.woUlt!=null?F.woUlt:70;
+    for(const k of claimsK()){
+      if(!P[k]||youngK(k)||(P[k].age!=null&&P[k].age<25))continue;
+      const stFx=stRow[P[k].dz]||{};
+      if(!stFx.wo)woAdd(k,woAmt);
+      if(pp(k).wo>=woUlt){if(!ultStart(k))lockSet(k,{days:2,why:"worry"})}
+    }
+    return;
+  }
+  const wonList=[],lostList=[];
+  for(const k of rivalIds()){
+    if((x.rv||{})[k]==null)continue;
+    const rec=rvs[k]||(rvs[k]={last:"",leg:"",w:0,l:0,d:0});
+    if(arr(x.ahead).includes(k)){
+      rec.last="won";rec.leg=g.id;rec.w++;wonList.push(k);
+      if(x.winner!=="you"&&F.won&&F.won[k]){
+        const d=F.won[k],v=rvOf(k);
+        if(d.grudge)v.g=cl(v.g+d.grudge);
+        if(d.respect)v.r=cl(v.r+d.respect);
+      }
+      if(F.invite&&F.invite[k])inviteAdd(F.invite[k]);
+    }else if(arr(x.behind).includes(k)){
+      rec.last="lost";rec.leg=g.id;rec.l++;rec.rev=1;lostList.push(k);
+    }
+  }
+  if(wonList.length&&!(stRow.thrill&&Object.keys(stRow.thrill).length)){
+    const th=F.thrill!=null?F.thrill:6;
+    for(const k of claimsK()){
+      if(!P[k]||P[k].dz!=="thrill"||youngK(k)||(P[k].age!=null&&P[k].age<25))continue;
+      spAdd(k,th);
+    }
+  }
+  if(lostList.length){
+    const sh=b.sh||(b.sh={});
+    if(!sh[g.id]){
+      sh[g.id]=1;
+      FX.spm(F.spm!=null?F.spm:-5);
+      S.mood=cl(S.mood+(F.mood!=null?F.mood:-5));
+    }
+  }
+  const hp=wonList.includes("nico")?"won_nico":wonList.includes("camille")?"won_camille":lostList.includes("nico")?"lost_nico":lostList.includes("camille")?"lost_camille":null;
+  if(hp)brHead(hp);
+}
+
+const weekendBookBr0=weekendBook;
+weekendBook=function(g,rep){
+  const res=weekendBookBr0(g,rep);
+  if(BRON())forkBook(g);
+  return res;
+};
+
+// ---------- Gate 5: four endings (pure resolver + epilogue hook + warrant) ----------
+function endingOf(){
+  const pin=flagOn("hav_bag_pinched")||!!BRR().epiPinch;
+  const r7=legIdx("R7"),side=S.side||(r7>=0&&S.li>r7?"default":"");
+  if(pin)return {id:"fall",sub:"indicted"};
+  if(flagOn("tr_gone"))return {id:"burn",sub:"gone"};
+  if(side==="brito"||side==="kerr")return {id:"crown",sub:"witness"};
+  if(flagOn("mia_boyd_book"))return {id:"phantom",sub:"book"};
+  if(side==="teo")return {id:"phantom",sub:"freight"};
+  if(side==="boyd"&&!flagOn("tr_boyd_fell"))return {id:"phantom",sub:"owned"};
+  if(["fix","miss"].includes(GR("g4")))return {id:"phantom",sub:"envelope"};
+  if(typeof ruined==="function"&&ruined())return {id:"fall",sub:S.bay7Lost?"baylost":"sold"};
+  return {id:"crown",sub:(S.tab&&S.tab.champ)?"champ":"long"};
+}
+
+function endingMeta(e){
+  const E=(endings()&&endings().ends)||{},fam=E[e.id],fb=END_FALLBACK[e.id]||{n:e.id,subs:{}};
+  const n=(fam&&fam.n)||fb.n||e.id;
+  const t=(fam&&fam[e.sub]&&fam[e.sub].t)||(fb.subs&&fb.subs[e.sub])||e.sub;
+  return {id:e.id,sub:e.sub,n,t};
+}
+
+HOOK.endingInfo=any=>{
+  if(!BRON()||!S)return null;
+  const g5=GATES().g5;
+  if(g5&&g5.r&&g5.r!=="none"){const m=endingMeta({id:g5.r,sub:g5.sub||""});return {id:m.id,sub:m.sub,n:m.n}}
+  if(!any&&!(leg()&&leg().kind==="epi"))return null;
+  const m=endingMeta(endingOf());
+  return {id:m.id,sub:m.sub,n:m.n};
+};
+
+HOOK.endingPlay=nx=>{
+  if(!BRON())return nx();
+  const e=endingOf();
+  gateSet("g5",e.id,{sub:e.sub});
+  const E=(endings()&&endings().ends)||{},fam=E[e.id],sub=fam&&fam[e.sub];
+  if(!sub||!arr(sub.panels).length)return nx();
+  const title=fam.n||(END_FALLBACK[e.id]&&END_FALLBACK[e.id].n)||e.id;
+  const panels=arr(sub.panels).map(p=>encPanel(p,null));
+  cut(title,panels,[["Go on",nx]],{src:"epi:ending:"+e.id+":"+e.sub,summary:title});
+};
+
+const evPinchBr0=EV.pinch;
+EV.pinch=a=>{
+  if(BRON()&&leg()&&leg().kind==="epi")BR().epiPinch=1;
+  return evPinchBr0(a);
+};
+
+// ---------- old saves (1.7) ----------
+function branchInfer(s){
+  if(!BRON()||!s||!s.made)return;
+  const b=s.br||(s.br={});
+  if(b.v)return;
+  const cfg=BRCONF().gates||{},gs=s.gates||(s.gates={}),fOn=f=>!!(s.f&&s.f[f]!=null);
+  if(cfg.g1&&!s.faction){
+    s.faction=fOn("mia_vos_signed")?"vos":fOn("mia_boyd_freight")?"boyd":fOn("mia_halyard_signed")?"indie":"indie";
+  }
+  if(cfg.g1&&!gs.g1){
+    const blood=fOn("mia_nico_dawn_won")?"won":fOn("mia_nico_owe200")?"lost":"none";
+    gs.g1={r:s.faction||"indie",blood,dn:s.dn,leg:"L0",inf:1};
+    if(!s.f["br_g1_"+gs.g1.r])s.f["br_g1_"+gs.g1.r]={d:s.dn,r:rnd(s.li)};
+  }
+  if(cfg.g2&&!gs.g2){
+    const op=cfg.g2.open||{leg:"R4",wd:6},dec=cfg.g2.decide||{leg:"L7",wd:1,slot:"n"};
+    const opI=legIdx(op.leg),decI=legIdx(dec.leg),gNow=legs()[s.li];
+    const curWd=gNow?s.dn-legStart(gNow)+1:1,decSl=slotIdx(dec.slot||"n");
+    const beforeOpen=opI>=0&&(s.li<opI||(s.li===opI&&curWd<(op.wd||6)));
+    const pastDec=decI>=0&&(s.li>decI||(s.li===decI&&(curWd>(dec.wd||1)||(curWd===(dec.wd||1)&&s.sl>=decSl))));
+    if(!beforeOpen){
+      if(pastDec){
+        gs.g2={r:"none",dn:s.dn,leg:s.leg,inf:1};
+        if(!s.f.br_g2_none)s.f.br_g2_none={d:s.dn,r:rnd(s.li)};
+      }else{
+        const bt=s.bt||{};
+        const sawNico=bt.rory_sabotage_nico!=null||bt["enc:enc_g2_found_nico_a"]!=null||bt["enc:enc_g2_found_nico_b"]!=null;
+        const sawDx=bt.rory_sabotage_dx!=null||bt["enc:enc_g2_found_boyd_a"]!=null||bt["enc:enc_g2_found_boyd_b"]!=null;
+        if(sawNico||sawDx){
+          const c=(fOn("nico_exposed")||sawNico)?"nico":"boyd";
+          const ev=(bt.rory_sabotage_nico!=null||bt.rory_sabotage_dx!=null||bt["enc:enc_g2_found_nico_b"]!=null||bt["enc:enc_g2_found_boyd_b"]!=null)?1:0;
+          gs.g2={st:"open",c,fid:null,ev,dn:s.dn,leg:s.leg,inf:1};
+        }else{
+          gs.g2={r:"none",dn:s.dn,leg:s.leg,inf:1};
+          if(!s.f.br_g2_none)s.f.br_g2_none={d:s.dn,r:rnd(s.li)};
+        }
+      }
+    }
+  }
+  if(cfg.g3&&!gs.g3){
+    const toI=legIdx(cfg.g3.to);
+    if(toI>=0&&s.li>toI){
+      gs.g3={r:"none",dn:s.dn,leg:s.leg,inf:1};
+      if(!s.f.br_g3_none)s.f.br_g3_none={d:s.dn,r:rnd(s.li)};
+    }
+  }
+  if(cfg.g4&&!gs.g4){
+    if(!(s.band&&!s.band.verdict)){
+      const fromI=legIdx(cfg.g4.from),toI=legIdx(cfg.g4.to),fromLeg=fromI>=0?legs()[fromI]:null;
+      const d0=fromLeg?legStart(fromLeg):0;
+      let rt=null;
+      if(fOn("tr_boyd_cross"))rt="cross";
+      else if((fOn("tr_throw_r5")&&!fOn("tr_throw_r5_dx"))||fOn("tob_band")||fOn("mia_boyd_deal"))rt="fix";
+      else if(fromLeg&&arr(cfg.g4.clean).some(f=>s.f[f]&&s.f[f].d>=d0))rt="clean";
+      else if(toI>=0&&s.li>toI)rt="none";
+      if(rt){
+        gs.g4={r:rt,dn:s.dn,leg:s.leg,inf:1};
+        if(!s.f["br_g4_"+rt])s.f["br_g4_"+rt]={d:s.dn,r:rnd(s.li)};
+      }
+    }
+  }
+  b.v=1;
+}
+LOADFIX.push(branchInfer);
+
+// ---------- vocabulary (1.3) ----------
+WHEN.route=v=>routeOk(v);
+WHEN.culprit=v=>{const c=(GATES().g2||{}).c;return !!c&&inr(c,v)};
+WHEN.evidence=v=>Object.entries(v||{}).every(([g,want])=>!!(GATES()[g]&&GATES()[g].ev)===!!want);
+WHEN.fork=v=>Object.entries(v||{}).every(([k,want])=>{const rv=(BRR().rv||{})[k];return !!rv&&inr(rv.last,want)});
+WHEN.invite=v=>arr(v).some(hasInvite);
+WHEN.shut=v=>arr(v).some(d=>!!dShutD(d));
+WHEN.ending=v=>{const rt=GR("g5")||(leg()&&leg().kind==="epi"?endingOf().id:"");return !!rt&&inr(rt,v)};
+
+FX.route=v=>{if(!v||typeof v!=="object")return;for(const [g,rt] of Object.entries(v))gateSet(g,rt)};
+FX.clue=v=>{if(typeof v!=="string")return;const [g,c]=v.split(":"),rec=S.gates&&S.gates[g];if(!rec||(c&&rec.c!==c))return;rec.ev=1};
+FX.invite=v=>{if(typeof v==="string")inviteAdd(v);else if(v&&typeof v==="object")inviteAdd(v.d,v.until)};
+FX.uninvite=v=>{const inv=BR().inv;if(inv)for(const d of arr(v))delete inv[d]};
+
+const unflagBr0=FX.unflag;
+FX.unflag=(v,k,p)=>{
+  const keep=arr(v).filter(f=>!/^br_g[1-5]_/.test(String(f)));
+  if(keep.length)unflagBr0(keep,k,p);
+};
 // ---------- walkable 3D paddock hub (story side v5) ----------
 // Joined into tour.js at //@hub. Connects Plate One's current location, cast present,
 // live standings, rival ski, town travel gates, Walk-With-Me companions, Marina Fast-Walk
@@ -11124,8 +11948,8 @@ CITY.api={
   talkMenu:k=>P[k]&&S?talkMenu(k).map((c,i)=>({i,label:c[0],disabled:!!c[2]})):[],
   chatsFor:k=>P[k]&&S?chatsFor(k).map(c=>({id:c.id,ask:HOOK.tok(c.ask,k)})):[],
   // What can be done at a place now: its jobs and the story scenes waiting there. doAct runs one by its index.
-  placeActs:at=>S?placeActs(at||S.at).map((a,i)=>({i,label:a.label,sub:a.sub||"",ok:!!a.ok,hot:a.hot||0,id:a.id||null})):[],
-  doAct(i,at){if(!apiCan())return false;const a=placeActs(at||S.at)[i];if(!a||!a.ok)return false;did1(a.fn);return true},
+  placeActs:at=>S?apiPlaceActs(at).map((a,i)=>({i,label:a.label,sub:a.sub||"",ok:!!a.ok,hot:a.hot||0,id:a.id||null})):[],
+  doAct(i,at){if(!apiCan())return false;const a=apiPlaceActs(at)[i];if(!a||!a.ok)return false;did1(a.fn);return true},
   talkTo(k){if(!apiCan()||!P[k])return false;did1(()=>talkTo(k));return true},
   playBeat(id){if(!apiCan())return false;const b=BEAT[id];if(!b)return false;did1(()=>playBeat(b));return true},
   go(x){if(!apiCan())return false;const was=S.at;did1(()=>go(x));return S.at!==was},
@@ -11145,14 +11969,15 @@ CITY.api={
   // Hides the story's own tabs and screen and leaves its scene sheet as an overlay; headless(false) puts them back.
   headless(on){API.headless=on!==false;host.classList.toggle("api-headless",API.headless);return API.headless},
   isHeadless:()=>API.headless,
-  // ---------- what the world is doing back (gossip.js, conseq.js) ----------
+  // ---------- what the world is doing back (gossip.js, conseq.js, branch.js) ----------
   // Read-only: each call builds a new copy, so nothing a caller does to the result reaches the save, and none of them
   // writes to it. null or empty before the packs are loaded.
   // The lane you committed to, the light bars, the hull description while it matches the ski, the story gate in play, the
   // districts closed to you, and whether the season has reached its ending.
   worldState(){
     if(!READY||!S)return null;const g=leg();
-    return {faction:S.faction||null,heatBars:lightBars(),wantedDesc:S.desc&&descMatch()?descText():null,activeGate:((S.cq||{}).gate)||null,
+    return {faction:S.faction||null,heatBars:lightBars(),wantedDesc:S.desc&&descMatch()?descText():null,
+      activeGate:typeof gateActive==="function"?gateActive():((S.cq||{}).gate)||null,
       lockedDistricts:apiDistricts().filter(d=>d.locked).map(d=>d.id),endingReady:!!S.over||!!(g&&g.kind==="epi")};
   },
   // The newest facts the town can see (public, or leaked), for a feed and ambient chatter. A town without crime shows
@@ -11178,10 +12003,65 @@ CITY.api={
   },
   // The town by district: closed when every place in it is closed to you, how likely the patrol is there (0 to 3), who is
   // in it now, and its places. Until a pack names districts, each place is its own.
-  districts:()=>!READY||!S?[]:apiDistricts()
+  districts:()=>!READY||!S?[]:apiDistricts(),
+  // One district in detail: base fields plus its door state, crowd line and patrol risk.
+  district(id){
+    if(!READY||!S||!id)return null;
+    const base=apiDistricts().find(d=>d.id===id);
+    if(!base)return null;
+    const D=(CITY0.districts||{})[id];
+    if(!D)return Object.assign({},base,{door:null,crowd:null,risk:0});
+    const ds=typeof dShutD==="function"?dShutD(id):null,gt=D.gate||null;
+    const door=gt?{shut:!!ds,why:ds?ds.why:null,invite:typeof hasInvite==="function"?hasInvite(id):false,at:gt.at?arr(gt.at).slice():null}:null;
+    const crowd=D.crowd?(D.crowd[slotId(S.sl)]||null):null;
+    return Object.assign({},base,{door,crowd,risk:D.risk||0});
+  },
+  // Branching state: lane, decided/open gates, ending, live district invites, and rival race forks.
+  branch(){
+    if(!READY||!S)return null;
+    const gates={};
+    for(const [g,rec] of Object.entries(S.gates||{})){
+      if(!rec)continue;
+      const o={route:rec.r||null};
+      if(rec.st)o.st=rec.st;
+      if(rec.blood)o.blood=rec.blood;
+      if(rec.c)o.culprit=rec.c;
+      if(rec.ev)o.evidence=true;
+      if(rec.holder)o.holder=rec.holder;
+      if(rec.with)o.with=rec.with;
+      if(rec.sub)o.sub=rec.sub;
+      if(rec.dn!=null)o.dn=rec.dn;
+      if(rec.leg)o.leg=rec.leg;
+      gates[g]=o;
+    }
+    const b=S.br||{},inv=b.inv||{};
+    const invites=Object.keys(inv).filter(d=>inv[d]!=null&&inv[d]>=S.li);
+    const forks={};
+    for(const [k,v] of Object.entries(b.rv||{}))if(v)forks[k]={last:v.last||null,w:v.w||0,l:v.l||0,d:v.d||0};
+    const end=HOOK.endingInfo?HOOK.endingInfo(false):null;
+    return {faction:S.faction||null,gates,ending:end?Object.assign({},end):null,invites,forks};
+  }
 };
+function apiPlaceActs(at){
+  const p=at||S.at,list=placeActs(p);
+  return p!==S.at&&HOOK.dShut(p)?list.filter(a=>a.id):list;
+}
 function apiDistricts(){
-  const m={},bars=lightBars(),hot=descMatch()?1:0;
+  const bars=lightBars(),hot=descMatch()?1:0,D=CITY0&&CITY0.districts;
+  if(D&&typeof D==="object"&&Object.keys(D).length){
+    return Object.keys(D).map(d=>{
+      const ps=Object.keys(L).filter(id=>L[id]&&L[id].district===d);
+      const ds=typeof dShutD==="function"?dShutD(d):null;
+      const bans=ps.map(banAt),allBan=ps.length>0&&bans.every(Boolean),locked=!!ds||allBan;
+      const b=bans.find(Boolean),who=b&&b.by&&P[b.by]?P[b.by].n:"";
+      const lockReason=ds?ds.why:allBan?(who?who+"'s word":"House rules"):null;
+      const wet=ps.some(id=>arr(L[id].roles).some(x=>x==="water"||x==="pits"));
+      const baseRisk=wet?Math.min(3,bars+hot):Math.max(0,bars-2);
+      const heatRisk=Math.min(3,baseRisk+(bars>=1?(D[d].risk||0):0));
+      return {id:d,name:D[d].n||d,locked,lockReason,heatRisk,present:[...new Set(ps.flatMap(id=>HOOK.present(id)))],places:ps.slice()};
+    });
+  }
+  const m={};
   for(const id in L){const d=districtOf(id);(m[d]||(m[d]=[])).push(id)}
   return Object.keys(m).map(d=>{
     const ps=m[d],bans=ps.map(banAt),locked=bans.every(Boolean),b=bans.find(Boolean),who=b&&b.by&&P[b.by]?P[b.by].n:"";
@@ -11197,7 +12077,10 @@ if(window.__tourTest)CITY.t={get S(){return S},set S(v){S=v},T:()=>T,P,LN,PK,BEA
   packAdd,packGet,town,save,loadSave,fresh,leg,now,wdNow,slotId,open,modal,MQ:()=>MQ,cut,beatPick,placeActs,present:at=>HOOK.present(at),where:k=>HOOK.where(k),folkEpi,linesOf,pp,
   // The consequence spine, for tests/conseq.mjs.
   CQ,rumorLog,rumorTick,conseqTick,lockSet,lockOf,lockLift,banSet,banAt,rollCollision,factionSet,factionBetray,demandAdd,tipHeat,
-  did1,serve,stage,venueOf,rumorSpread,demandActs,ovSet,GAP_HOOKS};
+  did1,serve,stage,venueOf,rumorSpread,demandActs,ovSet,GAP_HOOKS,
+  // Branching engine, for tests/branch.mjs.
+  gateSet,GR,endingOf,dGate,dShutD,dCond,dCrowd,dYield,forkBook,encFind,encPlay,encRoll,branchInfer,brTick,BR_ENGINE,
+  brHead,g2Culprit,gateActive,confront,outcome,throwVerdict,bandJudge,weekendBook,pass,sleepNow};
 
 // The app opens in the story.
 CITY.enter();

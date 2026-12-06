@@ -19,13 +19,15 @@
 const FAC0={vos:{head:"vos",key:["vale","nadege"]},boyd:{head:"boyd",key:["hap","teo"]},indie:{head:"rory",key:["jali","yanet","chela"]}};
 const FAC=()=>{const f=CR().factions;return f===false?{}:f&&typeof f==="object"?f:FAC0};
 // Committing is only possible from no lane at all: the other heads lose trust 10, their key people 6, your own gain 4.
-function factionSet(t){
+function factionSet(t,o={}){
   const F=FAC();if(!F[t]||S.faction)return false;
+  const sc=o&&o.scale!=null?o.scale:1;
   S.faction=t;
   for(const id in F){const own=id===t,x=F[id];
-    if(P[x.head])trust(x.head,own?4:-10);
-    for(const k of arr(x.key))if(P[k])trust(k,own?4:-6)}
-  rumorLog({tag:"faction",target:P[F[t].head]?F[t].head:null,feed:1});
+    if(P[x.head])trust(x.head,Math.round((own?4:-10)*sc));
+    for(const k of arr(x.key))if(P[k])trust(k,Math.round((own?4:-6)*sc))}
+  if(o&&o.secret)rumorLog({tag:"faction",target:P[F[t].head]?F[t].head:null,secret:1,witness:P.rory?"rory":false});
+  else rumorLog({tag:"faction",target:P[F[t].head]?F[t].head:null,feed:1});
   log("You've picked your lane. The others keep count.");
   return true;
 }

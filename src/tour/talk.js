@@ -92,7 +92,7 @@ function sayRunPlan(pl,opts){
   // If we're in 2D and the character is somewhere else in town, move there smoothly before starting, unless that place
   // is closed to you (conseq.js venue bans): then it happens where you are.
   const where=HOOK.where(k);
-  if(!in3d&&where&&where!==S.at&&L[where]&&pl.kind!=="walk"&&!HOOK.closed(where)){S.at=where;}
+  if(!in3d&&where&&where!==S.at&&L[where]&&pl.kind!=="walk"&&!HOOK.closed(where)&&!HOOK.dShut(where)){S.at=where;}
   if(pl.kind==="date"){
     if(in3d&&typeof walk3Close==="function")walk3Close(true);
     // Prefer a written date for this character if one is available right now, otherwise launch Slip Away if eligible.

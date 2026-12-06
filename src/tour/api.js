@@ -32,8 +32,8 @@ CITY.api={
   talkMenu:k=>P[k]&&S?talkMenu(k).map((c,i)=>({i,label:c[0],disabled:!!c[2]})):[],
   chatsFor:k=>P[k]&&S?chatsFor(k).map(c=>({id:c.id,ask:HOOK.tok(c.ask,k)})):[],
   // What can be done at a place now: its jobs and the story scenes waiting there. doAct runs one by its index.
-  placeActs:at=>S?placeActs(at||S.at).map((a,i)=>({i,label:a.label,sub:a.sub||"",ok:!!a.ok,hot:a.hot||0,id:a.id||null})):[],
-  doAct(i,at){if(!apiCan())return false;const a=placeActs(at||S.at)[i];if(!a||!a.ok)return false;did1(a.fn);return true},
+  placeActs:at=>S?apiPlaceActs(at).map((a,i)=>({i,label:a.label,sub:a.sub||"",ok:!!a.ok,hot:a.hot||0,id:a.id||null})):[],
+  doAct(i,at){if(!apiCan())return false;const a=apiPlaceActs(at)[i];if(!a||!a.ok)return false;did1(a.fn);return true},
   talkTo(k){if(!apiCan()||!P[k])return false;did1(()=>talkTo(k));return true},
   playBeat(id){if(!apiCan())return false;const b=BEAT[id];if(!b)return false;did1(()=>playBeat(b));return true},
   go(x){if(!apiCan())return false;const was=S.at;did1(()=>go(x));return S.at!==was},
@@ -53,14 +53,15 @@ CITY.api={
   // Hides the story's own tabs and screen and leaves its scene sheet as an overlay; headless(false) puts them back.
   headless(on){API.headless=on!==false;host.classList.toggle("api-headless",API.headless);return API.headless},
   isHeadless:()=>API.headless,
-  // ---------- what the world is doing back (gossip.js, conseq.js) ----------
+  // ---------- what the world is doing back (gossip.js, conseq.js, branch.js) ----------
   // Read-only: each call builds a new copy, so nothing a caller does to the result reaches the save, and none of them
   // writes to it. null or empty before the packs are loaded.
   // The lane you committed to, the light bars, the hull description while it matches the ski, the story gate in play, the
   // districts closed to you, and whether the season has reached its ending.
   worldState(){
     if(!READY||!S)return null;const g=leg();
-    return {faction:S.faction||null,heatBars:lightBars(),wantedDesc:S.desc&&descMatch()?descText():null,activeGate:((S.cq||{}).gate)||null,
+    return {faction:S.faction||null,heatBars:lightBars(),wantedDesc:S.desc&&descMatch()?descText():null,
+      activeGate:typeof gateActive==="function"?gateActive():((S.cq||{}).gate)||null,
       lockedDistricts:apiDistricts().filter(d=>d.locked).map(d=>d.id),endingReady:!!S.over||!!(g&&g.kind==="epi")};
   },
   // The newest facts the town can see (public, or leaked), for a feed and ambient chatter. A town without crime shows
@@ -86,10 +87,65 @@ CITY.api={
   },
   // The town by district: closed when every place in it is closed to you, how likely the patrol is there (0 to 3), who is
   // in it now, and its places. Until a pack names districts, each place is its own.
-  districts:()=>!READY||!S?[]:apiDistricts()
+  districts:()=>!READY||!S?[]:apiDistricts(),
+  // One district in detail: base fields plus its door state, crowd line and patrol risk.
+  district(id){
+    if(!READY||!S||!id)return null;
+    const base=apiDistricts().find(d=>d.id===id);
+    if(!base)return null;
+    const D=(CITY0.districts||{})[id];
+    if(!D)return Object.assign({},base,{door:null,crowd:null,risk:0});
+    const ds=typeof dShutD==="function"?dShutD(id):null,gt=D.gate||null;
+    const door=gt?{shut:!!ds,why:ds?ds.why:null,invite:typeof hasInvite==="function"?hasInvite(id):false,at:gt.at?arr(gt.at).slice():null}:null;
+    const crowd=D.crowd?(D.crowd[slotId(S.sl)]||null):null;
+    return Object.assign({},base,{door,crowd,risk:D.risk||0});
+  },
+  // Branching state: lane, decided/open gates, ending, live district invites, and rival race forks.
+  branch(){
+    if(!READY||!S)return null;
+    const gates={};
+    for(const [g,rec] of Object.entries(S.gates||{})){
+      if(!rec)continue;
+      const o={route:rec.r||null};
+      if(rec.st)o.st=rec.st;
+      if(rec.blood)o.blood=rec.blood;
+      if(rec.c)o.culprit=rec.c;
+      if(rec.ev)o.evidence=true;
+      if(rec.holder)o.holder=rec.holder;
+      if(rec.with)o.with=rec.with;
+      if(rec.sub)o.sub=rec.sub;
+      if(rec.dn!=null)o.dn=rec.dn;
+      if(rec.leg)o.leg=rec.leg;
+      gates[g]=o;
+    }
+    const b=S.br||{},inv=b.inv||{};
+    const invites=Object.keys(inv).filter(d=>inv[d]!=null&&inv[d]>=S.li);
+    const forks={};
+    for(const [k,v] of Object.entries(b.rv||{}))if(v)forks[k]={last:v.last||null,w:v.w||0,l:v.l||0,d:v.d||0};
+    const end=HOOK.endingInfo?HOOK.endingInfo(false):null;
+    return {faction:S.faction||null,gates,ending:end?Object.assign({},end):null,invites,forks};
+  }
 };
+function apiPlaceActs(at){
+  const p=at||S.at,list=placeActs(p);
+  return p!==S.at&&HOOK.dShut(p)?list.filter(a=>a.id):list;
+}
 function apiDistricts(){
-  const m={},bars=lightBars(),hot=descMatch()?1:0;
+  const bars=lightBars(),hot=descMatch()?1:0,D=CITY0&&CITY0.districts;
+  if(D&&typeof D==="object"&&Object.keys(D).length){
+    return Object.keys(D).map(d=>{
+      const ps=Object.keys(L).filter(id=>L[id]&&L[id].district===d);
+      const ds=typeof dShutD==="function"?dShutD(d):null;
+      const bans=ps.map(banAt),allBan=ps.length>0&&bans.every(Boolean),locked=!!ds||allBan;
+      const b=bans.find(Boolean),who=b&&b.by&&P[b.by]?P[b.by].n:"";
+      const lockReason=ds?ds.why:allBan?(who?who+"'s word":"House rules"):null;
+      const wet=ps.some(id=>arr(L[id].roles).some(x=>x==="water"||x==="pits"));
+      const baseRisk=wet?Math.min(3,bars+hot):Math.max(0,bars-2);
+      const heatRisk=Math.min(3,baseRisk+(bars>=1?(D[d].risk||0):0));
+      return {id:d,name:D[d].n||d,locked,lockReason,heatRisk,present:[...new Set(ps.flatMap(id=>HOOK.present(id)))],places:ps.slice()};
+    });
+  }
+  const m={};
   for(const id in L){const d=districtOf(id);(m[d]||(m[d]=[])).push(id)}
   return Object.keys(m).map(d=>{
     const ps=m[d],bans=ps.map(banAt),locked=bans.every(Boolean),b=bans.find(Boolean),who=b&&b.by&&P[b.by]?P[b.by].n:"";

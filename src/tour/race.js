@@ -687,6 +687,7 @@ function postFlow(g,done){
   st.push(nx=>{const ks=stakers().filter(k=>HOOK.inTown(k)&&P[k].ri==null).map(k=>[k,raceLine(k,x)]).filter(a=>a[1]).slice(0,2);
     if(!ks.length)return nx();cut("After the race",ks.map(([k,l])=>({bg:PITS,who:[[k,pp(k).mood]],say:[[k,l]],_k:k})),[["Go on",nx]],{src:"racelines"})});
   if(x.crash&&!x.med)st.push(nx=>{x.med=1;medTent(()=>{const s=seamsOf(g).find(z=>z.v==="!resolve");if(s)S.bt[slotKey(g,s.wd,s.slot)]={d:S.dn,l:S.leg};nx()})});
+  st.push(nx=>HOOK.encPost?HOOK.encPost(g,nx):nx());
   st.push(nx=>{const bs=beatPick(Object.values(BEAT).filter(b=>b.ev==="post"&&!b.in)).sort((a,b)=>(b.pri||0)-(a.pri||0)).slice(0,hav?3:1);playList(bs,nx)});
   steps(st,()=>{x.postd=1;if(!hav&&EV.post)pq("post");save();done()});
 }

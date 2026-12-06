@@ -68,14 +68,15 @@ function verdict(){
   sideFix();
   const f=fin(),tb=tab(),fg=typeof finale==="function"?finale():null,last=(fg&&S.res[fg.id])||{};
   const champ=!!tb.champ,crown=last.crownw==="win"||(last.crown&&last.crown.you===1)||last.crown==="win"||last.crown===1,pos=tb.pos||null;
-  const pinched=flagOn("hav_bag_pinched"),gone=flagOn("tr_gone"),side=S.side||"";
+  const pinched=flagOn("hav_bag_pinched")||!!(S.br&&S.br.epiPinch),gone=flagOn("tr_gone"),side=S.side||"";
   const free=pinched?"Pinched":gone?"Gone":side==="brito"||side==="kerr"?"Witness":side==="teo"?"Freight":side==="boyd"&&!flagOn("tr_boyd_fell")?"Owned":"Free and clean";
   const broke=typeof ruined==="function"&&ruined(),richAt=(((T&&T.rules)||{}).money||{}).rich||150000;
   const money=broke?"Ruined":S.cash>=richAt||!!(S.mus&&S.mus.label&&!flagOn("tr_label_recoup"))||!!(S.spon&&S.spon.northwake)?"Rich":"Getting by";
   const love=gone?"":f.love||"";
   const frame=pinched?"Pinched":gone?"Gone":free==="Witness"?"Witness":champ&&free==="Owned"?"Bought and Paid":champ?"Plate One":crown?"Desert Crown":"The Long Way";
   const titles=champ&&crown?"Plate One and the Desert Crown":champ?"Plate One":(crown?"The Desert Crown":"No title")+(pos?", "+ORD(pos)+" on the tour":"");
-  return {frame,line:FRAMES[frame],champ,crown,pos,free,money,love,
+  const ending=HOOK.endingInfo?HOOK.endingInfo(true):null;
+  return {frame,line:FRAMES[frame],champ,crown,pos,free,money,love,ending,
     rows:[["Titles",titles],["Love",love&&P[love]?P[love].n:gone?"Nobody goes where you went":"Your own company"],
       ["Money",money+" · "+$$(S.cash)],["Freedom",free]]};
 }
@@ -128,7 +129,7 @@ function epiSteps(){
     if(first){first=false;people()}
   }
   if(first)people();
-  out.push({id:"verdict"},{id:"next"},{id:"end"});
+  out.push({id:"ending"},{id:"verdict"},{id:"next"},{id:"end"});
   return out;
 }
 function epiWake(){
@@ -147,6 +148,7 @@ function epilogue(){
   if(s.id==="cards")return deck("Noche Buena",epiCards(),nx,HOOK.resolve("mia:casa")?"mia:casa":S.at);
   if(s.wake){const e=typeof wakeOf==="function"?wakeOf(s.wake):null;
     return e&&S.bt[e.id]==null?playBeat(Object.assign({},e,{k:P[e.k]?e.k:null}),{done:nx}):nx()}
+  if(s.id==="ending")return HOOK.endingPlay?HOOK.endingPlay(nx):nx();
   if(s.id==="verdict"){const v=verdict();
     return cut(v.frame,[{kind:"card",bg:HOOK.resolve("mia:bay7")?"mia:bay7":S.at,light:"day",cap:v.line,rows:v.rows}],[["Go on",nx]],{src:"epi:verdict",summary:v.frame})}
   if(s.id==="next")return nextText(nx);
@@ -172,11 +174,13 @@ const CREDITS="Holeshot: Plate One. Dean Strong Watercraft Performance. The ride
 let ENDUP=0;
 function endCard(){
   const v=verdict();ENDUP=1;
+  const em=v.ending&&typeof endingMeta==="function"?endingMeta(v.ending):null;
+  const rows=em?[...v.rows,["Ending",em.n+(em.t?" · "+em.t:"")],["Credits",CREDITS]]:[...v.rows,["Credits",CREDITS]];
   modal(v.frame,`<p class="cap">${esc(v.line)}</p>`,[
     ["New season",()=>{try{if(HS&&HS.newSeason)HS.newSeason({champ:v.champ})}catch(e){}
       setTimeout(()=>{try{localStorage.removeItem(KEY)}catch(e){}RD.reload()},0)}],
     ["Free play",()=>{ENDUP=0;CITY.leave()}],
-    ["Look back at the season",0]],1,{kind:"card",bg:HOOK.resolve("mia:bay7")?"mia:bay7":S.at,light:"day",rows:[...v.rows,["Credits",CREDITS]]});
+    ["Look back at the season",0]],1,{kind:"card",bg:HOOK.resolve("mia:bay7")?"mia:bay7":S.at,light:"day",rows});
 }
 EV.epi=()=>epilogue();
 // On arriving at the epilogue leg, and on every slot there until it is done.

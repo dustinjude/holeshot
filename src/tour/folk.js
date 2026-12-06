@@ -321,12 +321,12 @@ function tone0(k,tone){const q=P[k];if(!q||!q.tones||!tone)return;
 function choiceOf(k,c,title,after,pre){
   c=Object.assign({_k:k},c);
   if(c.heart&&!HOOK.heartOk(k,c))return null;
-  // A choice whose need (a condition) fails is hidden, so twins with opposite needs never show together (bible: "need
-  // {rom:[...]}" pairs). Only money (cost, dcost) leaves a choice shown and disabled.
-  if(typeof c.need==="object"&&c.need&&!whenOk(k,c.need))return null;
+  // A choice whose need (a condition) fails is hidden, unless it carries why: then it shows disabled with the reason.
+  const needFail=typeof c.need==="object"&&c.need&&!whenOk(k,c.need);
+  if(needFail&&!c.why)return null;
   // A shop choice that gives a part you have already fitted (fx.part) is hidden: buying it again would do nothing.
   if(c.fx&&typeof c.fx.part==="string"&&S.parts.includes(c.fx.part))return null;
-  const lab=HOOK.tok(c.t,k)+(c.heart?" ♥":"")+(c.cost?" · "+$$(c.cost):"")+(c.dcost?" · "+$$(c.dcost)+" dirty":"");
+  const lab=HOOK.tok(c.t,k)+(c.heart?" ♥":"")+(c.cost?" · "+$$(c.cost):"")+(c.dcost?" · "+$$(c.dcost)+" dirty":"")+(needFail&&c.why?" ("+HOOK.tok(c.why,k)+")":"");
   return [lab,()=>{
     // love.js (K3) records which choice this tap made, so a secret it creates knows whether it was a night.
     if(HOOK.chosen)HOOK.chosen(k,c);
@@ -583,7 +583,7 @@ function go(x){
 function rowOk(k,row,h){
   const [,from,to,ru]=row;if(!((h>=from&&h<to)||(h+24>=from&&h+24<to)))return false;const x=ru||{};
   return (x.leg==null||legIn(x.leg))&&(x.wd==null||inr(wdNow(),x.wd))&&(x.dow==null||inr(dow(),x.dow))
-    &&(x.d==null||(wdNow()-1)%x.d[0]===x.d[1])&&(x.when==null||whenOk(k,x.when));
+    &&(x.d==null||(wdNow()-1)%x.d[0]===x.d[1])&&(x.faction==null||inr((S&&S.faction)||"none",x.faction))&&(x.when==null||whenOk(k,x.when));
 }
 const spec=row=>!!row[3]&&Object.keys(row[3]).length>0;
 function schedAt(k){

@@ -219,7 +219,7 @@ function leakChance(s){
   return [Math.min(R.leakCap,ch),via];
 }
 function leakRolls(){
-  for(let i=0;i<S.sec.length;i++){const s=S.sec[i];if(s.out||s.done)continue;const [ch,via]=leakChance(s);if(ch>0&&r()<ch)leakNow(i,via)}
+  for(let i=0;i<S.sec.length;i++){const s=S.sec[i];if(s.out||s.done)continue;if(HOOK.noDice&&HOOK.noDice(s))continue;const [ch,via]=leakChance(s);if(ch>0&&r()<ch)leakNow(i,via)}
   // Weight falls 2 a week once the town is behind you.
   if(dow()===1)for(const s of S.sec)if(!s.out&&!s.done&&!HOOK.inTown(s.k))s.w=Math.max(0,s.w-LR().weightFall);
 }
@@ -255,10 +255,11 @@ function confront(i,o){
     cut(t,scene,[["\"You're the one.\"",()=>{const ok=p.t>=50;jlAdd(o,ok?-10:5);log(ok?t+" lets out a breath and lets it go.":t+" hears you, though it doesn't fully land.");cut(t,[{bg:S.at,who:[[o,ok?"flat":"down"]],cap:ok?HOOK.tok(t+" searches your face for a second, then nods and lets {his:"+o+"} shoulders drop.",o):HOOK.tok(t+" doesn't argue, though {he:"+o+"} still isn't completely convinced.",o),_k:o}],[["Go on",0]],{src:"conf:"+o,k:o})}],[lab(isW,"Walk out"),then(lk.walk,()=>{extra(isW);bond(o,-3)})]],{src:"conf:"+o,k:o});
     return;
   }
-  const done=()=>{s.done=1;s.out=1},found=!!s.out,ch=[];
+  const done=()=>{s.done=1;s.out=1},found=!!s.out||!!(HOOK.found&&HOOK.found(o,s)),ch=[];
   ch.push([lab(isC,"Tell the truth"),then(lk.confess,()=>{done();extra(isC);outcome(o,"conf")})]);
-  ch.push([lab(isL,"Lie"),()=>{
-    const R=LR(),odds=R.lie[0]+R.lie[1]*lvl("charm")+R.lie[2]*p.t,okd=r()<odds;
+  const llab=HOOK.lieLab&&HOOK.lieLab(o,s,found);
+  ch.push([llab||lab(isL,"Lie"),()=>{
+    const R=LR(),odds=R.lie[0]+R.lie[1]*lvl("charm")+R.lie[2]*p.t,lok=HOOK.lieOk?HOOK.lieOk(o,s,found):null,okd=lok!=null?lok:r()<odds;
     p.lied++;if(p.prom&&/nolies/.test(p.prom.id))p.prom.ok=false;
     if(okd){s.out=0;s.via=null;s.w=Math.round(s.w*1.5);cut(t,arr(lk.lie&&lk.lie.ok).map(pn=>Object.assign({_k:o},pn)),[["Go on",0]],{src:"conf:"+o,k:o})}
     else then(lk.lie&&lk.lie.fail,()=>{done();outcome(o,found?"worse":"found")})()}]);
@@ -272,7 +273,8 @@ function outcome(o,mode){
   const p=pp(o),st=p.st,sty=P[o]&&P[o].style;
   if(mode==="conf"){
     scar(o,10,5);jlAdd(o,30);
-    if(st===3){if(sty!=="secure"||r()>=.5)setSt(o,8)}else if(st===5){scar(o,10,5);setSt(o,8)}else if(st===6)bond(o,-3);
+    const brk=HOOK.coin?HOOK.coin(o):null;
+    if(st===3){if(sty!=="secure"||(brk!=null?brk:r()>=.5))setSt(o,8)}else if(st===5){scar(o,10,5);setSt(o,8)}else if(st===6)bond(o,-3);
   }else if(mode==="blame"){if(sty==="secure"){jlAdd(o,10);bond(o,-3)}else{scar(o,5,5);jlAdd(o,15)}}
   else{
     const lv=mode==="worse"?([1,2,7].includes(st)?3:st===3?5:st):st;

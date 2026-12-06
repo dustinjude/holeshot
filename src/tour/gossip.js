@@ -24,7 +24,7 @@ const RUM_MAX=40,RUM_DAYS=21;
 const ROMTAG=new Set(["kiss","tryst","date","official","split","seen","clip","drift"]);
 const CRIMETAG=new Set(["heat","debt","dirt"]);
 // How much a fact matters when a person chooses what to bring up.
-const RUM_W={tryst:5,betray:5,kiss:4,official:4,split:4,ban:4,dirt:4,date:3,seen:3,walkout:3,heat:3,debt:3,win:3,faction:3,defect:3,
+const RUM_W={tryst:5,betray:5,kiss:4,official:4,split:4,ban:4,dirt:4,sabotage:4,date:3,seen:3,walkout:3,heat:3,debt:3,win:3,faction:3,defect:3,
   podium:2,dnf:2,clip:2,sponsor:2,apology:2,drift:2,backdown:2,blind:2,loss:1,amend:1};
 // What someone who has heard says to your face, one line a tag ({X} is the person the fact is about).
 const RUM_SAY={win:"Heard you took it. Don't get comfortable.",podium:"A podium. People noticed. So did I.",
@@ -33,7 +33,7 @@ const RUM_SAY={win:"Heard you took it. Don't get comfortable.",podium:"A podium.
   clip:"You and {X}, all over the Feed. Cute.",drift:"{X} isn't waiting around for you. I saw.",
   official:"So it's official with {X}. Bold.",split:"Heard you and {X} are done.",
   sponsor:"New money on your hull, I hear.",heat:"Patrol's asking about a ski like yours.",debt:"Word is you owe the river.",
-  dirt:"Your name came up next to {X}'s. Not kindly.",walkout:"{X} isn't speaking to you. Everybody knows.",
+  dirt:"Your name came up next to {X}'s. Not kindly.",sabotage:"Word is somebody touched your ski before the moto.",walkout:"{X} isn't speaking to you. Everybody knows.",
   ban:"{X} shut the door on you. I heard.",faction:"You picked a side. People keep count.",betray:"You turned on {X}. That gets around.",
   apology:"Saw you eat it in public. Took nerve.",amend:"Heard you made it right with {X}.",defect:"{X} is taking calls from other teams.",
   backdown:"Heard you walked past {X}. Noted.",blind:"People are saying things about you."};
@@ -44,6 +44,7 @@ const RUM_TEXT={win:"You took the win.",podium:"You made the podium.",loss:"A fi
   seen:"You and {X}, caught in one frame.",clip:"A clip of you and {X} is going round.",official:"You and {X} are official.",
   split:"You and {X} are over.",drift:"{X} was seen with someone else.",sponsor:"You signed a new sponsor.",
   heat:"The patrol is asking about your ski.",debt:"You owe money on the river.",dirt:"Your name is tied to {X}'s business.",
+  sabotage:"Somebody cut a fuel line in the pits.",
   walkout:"{X} is not speaking to you.",ban:"{X} has shut you out.",faction:"You picked your side.",betray:"You turned on {X}.",
   apology:"You owned it in public.",amend:"You made it right with {X}.",defect:"{X} is talking to another team.",
   backdown:"You walked past {X}'s challenge.",blind:"People are talking about you."};

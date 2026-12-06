@@ -36,6 +36,7 @@
     "test:k8": "node tests/k8.mjs",
     "test:api": "node tests/api.mjs",
     "test:conseq": "node tests/conseq.mjs",
+    "test:branch": "node tests/branch.mjs",
     "lod": "node tools/next/lod.mjs"
   },
   "engines": {

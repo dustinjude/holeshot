@@ -67,6 +67,7 @@ const HOOK={
   // days someone was not speaking to you; skipStop says why "Skip to …" should stop here (a demand nobody has heard yet),
   // or "" to go on; fits says whether lines fit the caption band (cut.js).
   lockOf:k=>null,banAt:at=>null,resist:()=>null,rumorSay:k=>[],amends:()=>[],closed:at=>false,cxOff:k=>0,skipStop:()=>"",fits:()=>true,
+  noDice:null,found:null,lieOk:null,lieLab:null,coin:null,dShut:()=>false,encPost:null,endingPlay:null,endingInfo:null,
 };
 
 // ---------- the save ----------
@@ -87,9 +88,9 @@ const fresh=()=>{const R=(T&&T.rules)||{},st=R.start||{},g=legs()[0]||{id:"L0",c
   pp:{},cast:{},f:{},bt:{},se:{},sec:[],ult:[],prom:[],inbox:[],calls:[],keeps:[],cards:[],side:"",
   adr:0,fly:{},trav:"",hv:[],visited:[],bl:[],log:[],pend:[],cut:null,irq:0,over:0,fin:null,seen1:{},
   hub:null,owed:null,sst:-1,drunk:0,hap:null,d0:null,hearts:{dn:-1,n:0},holder:"",side1:{},qhold:0,runs:[],shows:0,news:[],
-  // The consequence spine (gossip.js, conseq.js): what the town knows, the power lane you committed to, and the places
-  // closed to you. An older save gets these empty, as a new season does.
-  rumors:[],faction:"",bans:{}}};
+  // The consequence spine (gossip.js, conseq.js) and branching engine (branch.js): what the town knows, the power lane,
+  // places closed to you, five gate records and branching state. An older save gets these empty, as a new season does.
+  rumors:[],faction:"",bans:{},gates:{},br:{}}};
 let S=null;
 function loadSave(){
   try{const o=JSON.parse(load(KEY));if(o&&o.v===1){const f=fresh();for(const k in o)f[k]=o[k];return f}}catch(e){}
@@ -274,6 +275,7 @@ root.addEventListener("click",e=>{
 // ---------- start ----------
 // The content loads after the gate: tour.json, the always-loaded packs (tr, mia, epi) and the town the save is in. If
 // the packs cannot be fetched, the title screen stays up with Free play.
+const LOADFIX=[];
 async function boot(){
   show();if(READY||boot.on)return;boot.on=1;
   try{
@@ -281,6 +283,7 @@ async function boot(){
     for(const c of ["tr","mia","epi"])try{await packGet(c)}catch(e){}
     S=loadSave()||fresh();
     await HOOK.packIn(S.c).catch(()=>{});
+    if(S.made)for(const f of LOADFIX)f(S);
     READY=1;
     if(HS&&HS.wallet)HS.wallet(()=>S.cash,v=>{S.cash=Math.max(0,Math.round(v));save()});
     if(S.made)resume();
@@ -349,6 +352,7 @@ const CITY=window.CITY={
 //@world
 //@gossip
 //@conseq
+//@branch
 //@hub
 //@api
 
@@ -358,7 +362,10 @@ if(window.__tourTest)CITY.t={get S(){return S},set S(v){S=v},T:()=>T,P,LN,PK,BEA
   packAdd,packGet,town,save,loadSave,fresh,leg,now,wdNow,slotId,open,modal,MQ:()=>MQ,cut,beatPick,placeActs,present:at=>HOOK.present(at),where:k=>HOOK.where(k),folkEpi,linesOf,pp,
   // The consequence spine, for tests/conseq.mjs.
   CQ,rumorLog,rumorTick,conseqTick,lockSet,lockOf,lockLift,banSet,banAt,rollCollision,factionSet,factionBetray,demandAdd,tipHeat,
-  did1,serve,stage,venueOf,rumorSpread,demandActs,ovSet,GAP_HOOKS};
+  did1,serve,stage,venueOf,rumorSpread,demandActs,ovSet,GAP_HOOKS,
+  // Branching engine, for tests/branch.mjs.
+  gateSet,GR,endingOf,dGate,dShutD,dCond,dCrowd,dYield,forkBook,encFind,encPlay,encRoll,branchInfer,brTick,BR_ENGINE,
+  brHead,g2Culprit,gateActive,confront,outcome,throwVerdict,bandJudge,weekendBook,pass,sleepNow};
 
 // The app opens in the story.
 CITY.enter();

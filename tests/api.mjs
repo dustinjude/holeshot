@@ -125,6 +125,17 @@ ok(closed === c1, 'the function onSceneClosed returned stops the calls');
     'what the getters return is a copy: changing it changes nothing');
   ok(api.rumors(0).length === 0 && api.rumors(1).length === 1, 'rumors(limit) keeps to its limit');
   t.did1(() => { t.lockLift('marin'); S().ult.length = 0; S().heat = 0; S().desc = null; });
+  // Phase B read-only getters on the fixture (no rules.branch, no districts block)
+  const br0 = api.branch();
+  ok(J(br0) === J({faction: null, gates: {}, ending: null, invites: [], forks: {}}), 'branch() on a fresh fixture season gives the empty shape', J(br0));
+  const bBefore = J(S());
+  br0.faction = 'vos'; br0.gates.g1 = {route: 'vos'}; br0.invites.push('stage'); br0.forks.nico = {last: 'won'};
+  ok(J(S()) === bBefore && J(api.branch()) === J({faction: null, gates: {}, ending: null, invites: [], forks: {}}), 'changing branch() result changes nothing and leaves S unchanged');
+  const dk = api.district('dock');
+  ok(!!dk && dk.id === 'dock' && dk.door === null && dk.crowd === null && dk.risk === 0 && J(dk.places) === '["dock"]', 'district(id) on the fixture gives base keys plus door:null, crowd:null, risk:0', J(dk));
+  ok(api.district('no_such_district') === null, 'district() returns null for an unknown id');
+  ok(api.worldState().activeGate === null, 'worldState().activeGate is null on the fixture');
+  ok(J(Object.keys(api.districts()[0])) === J(['id', 'name', 'locked', 'lockReason', 'heatRisk', 'present', 'places']) && J(S()) === bBefore, 'districts() keeps its pinned key order and leaves S unchanged');
 }
 ok(A.errors.length === 0, 'no page errors', A.errors.join(' | '));
 rmSync(TMP, {recursive: true, force: true});
