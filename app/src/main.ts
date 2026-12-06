@@ -10,6 +10,12 @@ import { SkiFleetRenderer } from './render/skis.ts';
 import { CourseRenderer } from './render/course.ts';
 import { RaceCamera } from './render/camera.ts';
 import { RaceHud } from './ui/hud.ts';
+import { StoryBridge, type HeroOutfitId, type SlotId, type StoryChoice } from './story/bridge.ts';
+import { WaterfrontWorld, type NearbyContext } from './world/waterfront.ts';
+import { WorldHud, type PhoneTab } from './ui/worldHud.ts';
+
+type AppMode = 'waterfront' | 'race';
+type ActiveStoryDuel = NonNullable<StoryChoice['launchDuel']>;
 
 const SAVE_KEY = 'holeshot.next.cfg1';
 
@@ -43,6 +49,9 @@ function saveCfg(cfg: RaceSession['cfg']): void {
 }
 
 const glCanvas = document.getElementById('gl') as HTMLCanvasElement;
+const ovCanvas = document.getElementById('ov') as HTMLCanvasElement;
+const ovCtx = ovCanvas.getContext('2d')!;
+
 const renderer = new THREE.WebGLRenderer({
   canvas: glCanvas,
   antialias: true,
@@ -52,30 +61,37 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.04;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-const scene = new THREE.Scene();
-const fog = new THREE.FogExp2(0xd6ecf2, 0.00021);
-scene.fog = fog;
+// ---------- Step 0: Isolated Race Scene (unchanged core.js physics, zero open-world clutter) ----------
+const raceScene = new THREE.Scene();
+const raceFog = new THREE.FogExp2(0xd6ecf2, 0.00021);
+raceScene.fog = raceFog;
 
-// Clean 3-light phone-budget rig (1 sun + 1 hemisphere + 1 subtle rim + PMREM env)
 const hemiLight = new THREE.HemisphereLight(0xf2f8ff, 0x3b8ca0, 0.85);
 const sunLight = new THREE.DirectionalLight(0xfff4de, 1.55);
 const rimLight = new THREE.DirectionalLight(0x9ce2ff, 0.42);
-scene.add(hemiLight, sunLight, rimLight);
+raceScene.add(hemiLight, sunLight, rimLight);
 
 const session = new RaceSession(loadSavedCfg());
 const audio = new RaceAudio();
 audio.enabled = session.cfg.sound;
 const recorder = new ReplayRecorder();
-const ocean = new OceanSystem(scene);
-const fleet = new SkiFleetRenderer(scene, renderer);
-const course = new CourseRenderer(scene, renderer);
-const cam = new RaceCamera();
+const ocean = new OceanSystem(raceScene);
+const fleet = new SkiFleetRenderer(raceScene, renderer);
+const course = new CourseRenderer(raceScene, renderer);
+const raceCam = new RaceCamera();
+
+// ---------- Step 1: Walkable 3D Miami Waterfront & Story Bridge ----------
+const story = new StoryBridge();
+const waterfront = new WaterfrontWorld(renderer, story);
 
 const calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+let appMode: AppMode = new URLSearchParams(location.search).get('mode') === 'race' ? 'race' : 'waterfront';
+let activeStoryDuel: ActiveStoryDuel | null = null;
 let width = window.innerWidth;
 let height = window.innerHeight;
-let dpr = Math.min(window.innerWidth < window.innerHeight ? 2 : 2, window.devicePixelRatio || 1);
-let envTex: THREE.Texture | null = null;
+let dpr = Math.min(2, window.devicePixelRatio || 1);
+let raceEnvTex: THREE.Texture | null = null;
+let raceSceneBuilt = false;
 let fpsAvg = 60;
 let lastDraws = 0;
 let showResults = false;
@@ -84,9 +100,9 @@ let replayPlayer: ReplayPlayer | null = null;
 
 function applyCourseScene(): void {
   const pal = getPalette(session.site.id);
-  fog.color.set(pal.hor);
-  fog.density = pal.fog;
-  renderer.setClearColor(fog.color, 1);
+  raceFog.color.set(pal.hor);
+  raceFog.density = pal.fog;
+  renderer.setClearColor(raceFog.color, 1);
 
   sunLight.position.set(pal.sun[0], pal.sun[1], pal.sun[2]).normalize();
   sunLight.color.set(pal.sunCol || '#fff4de');
@@ -95,27 +111,93 @@ function applyCourseScene(): void {
   hemiLight.groundColor.set(pal.shal).lerp(new THREE.Color('#ffffff'), 0.25);
   rimLight.position.set(-sunLight.position.x, 0.48, -sunLight.position.z).normalize();
 
-  if (envTex) envTex.dispose();
-  envTex = buildCoastalEnv(renderer, pal);
-  scene.environment = envTex;
-  fleet.setEnv(envTex);
-  course.setEnv(envTex);
+  if (raceEnvTex) raceEnvTex.dispose();
+  raceEnvTex = buildCoastalEnv(renderer, pal);
+  raceScene.environment = raceEnvTex;
+  fleet.setEnv(raceEnvTex);
+  course.setEnv(raceEnvTex);
 
   ocean.syncSite(session.wd, pal);
   course.build(session.wd, pal);
   fleet.syncFleet(session.wd);
-  cam.snapToPlayer(session);
+  raceCam.snapToPlayer(session);
+  raceSceneBuilt = true;
 }
 
-// ---------- Input (Hold sides / Slide / Keyboard) ----------
-const keys = { left: false, right: false, brake: false };
+// ---------- Mode Switching (Waterfront ⇄ Race) ----------
+function enterWaterfrontMode(postRaceBeatId?: string): void {
+  appMode = 'waterfront';
+  activeStoryDuel = null;
+  replayPlayer = null;
+  showResults = false;
+  session.paused = false;
+  clearInputs();
+  audio.frame(session.pl, 'setup', true, false);
+
+  // Hide all Step 0 race overlays
+  document.getElementById('hud')!.hidden = true;
+  document.getElementById('setup')!.hidden = true;
+  document.getElementById('pause')!.hidden = true;
+  document.getElementById('result')!.hidden = true;
+
+  waterfront.applySlotAtmosphere(story.state.slot);
+  waterfront.syncHeroOutfit(story.state.heroOutfit);
+  waterfront.syncCastForCurrentSlot();
+  worldHud.setVisible(true);
+  worldHud.syncTopBar();
+
+  if (postRaceBeatId) {
+    worldHud.openStoryBeat(postRaceBeatId);
+  }
+}
+
+function enterRaceSetupMode(siteId?: string): void {
+  appMode = 'race';
+  activeStoryDuel = null;
+  replayPlayer = null;
+  showResults = false;
+  session.paused = false;
+  clearInputs();
+  worldHud.setVisible(false);
+
+  if (siteId) {
+    session.configure({ siteId }, true);
+    saveCfg(session.cfg);
+  }
+  session.mode = 'setup';
+  session.buildGrid();
+  applyCourseScene();
+  hud.rebuildSetup(session);
+  hud.syncScreens(session, false);
+}
+
+function launchStoryDuelRace(duel: ActiveStoryDuel): void {
+  appMode = 'race';
+  activeStoryDuel = duel;
+  replayPlayer = null;
+  showResults = false;
+  session.paused = false;
+  clearInputs();
+  worldHud.setVisible(false);
+
+  session.configure({ siteId: duel.siteId }, true);
+  // Set exact written lap count (e.g. 1-lap Dawn Duel vs Nico) before HUD banner sync without touching core.js
+  startFreshRace(undefined, Math.max(1, duel.laps));
+}
+
+// ---------- Input (Race + Waterfront) ----------
+const keys = { left: false, right: false, brake: false, up: false, down: false };
 const ptrs = new Map<number, number>();
 let stick: { id: number; x0: number; x: number } | null = null;
 let bothT = 0;
 let lastSide = 0;
 const inp: PlayerInput = { steer: 0, dig: true, brk: 0 };
 
-function readInput(dt: number): void {
+// Waterfront touch controls (floating left joystick + right orbit drag + tap-to-walk/talk)
+let wJoyPtr: { id: number; x0: number; y0: number; x: number; y: number } | null = null;
+let wOrbitPtr: { id: number; x0: number; y0: number; x: number; y: number; t0: number; moved: number } | null = null;
+
+function readRaceInput(dt: number): void {
   inp.brk = keys.brake ? 1 : 0;
   const kS = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
 
@@ -158,15 +240,44 @@ function readInput(dt: number): void {
   inp.dig = true;
 }
 
+function readWaterfrontMove(): { mx: number; my: number } {
+  let mx = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+  let my = (keys.up ? 1 : 0) - (keys.down ? 1 : 0);
+
+  if (wJoyPtr) {
+    const maxR = 46;
+    const dx = wJoyPtr.x - wJoyPtr.x0;
+    const dy = wJoyPtr.y - wJoyPtr.y0;
+    const len = Math.hypot(dx, dy);
+    const cl = Math.min(maxR, len);
+    const nx = len > 6 ? (dx / len) * (cl / maxR) : 0;
+    const ny = len > 6 ? (-dy / len) * (cl / maxR) : 0;
+    worldHud.setJoystick(true, wJoyPtr.x0, wJoyPtr.y0, len > 0 ? (dx / len) * cl : 0, len > 0 ? (dy / len) * cl : 0);
+    mx = nx;
+    my = ny;
+  } else {
+    worldHud.setJoystick(false);
+  }
+  const m = Math.hypot(mx, my);
+  if (m > 1) {
+    mx /= m;
+    my /= m;
+  }
+  return { mx, my };
+}
+
 function clearInputs(): void {
   ptrs.clear();
   stick = null;
+  wJoyPtr = null;
+  wOrbitPtr = null;
   bothT = 0;
-  keys.left = keys.right = keys.brake = false;
+  keys.left = keys.right = keys.brake = keys.up = keys.down = false;
   hud.setPads(false, false);
+  worldHud.setJoystick(false);
 }
 
-// ---------- Spatial Report / Pin Modal ----------
+// ---------- Spatial Report / Pin Modal (works in BOTH Race and Waterfront!) ----------
 const elPinOverlay = document.getElementById('pinOverlay')!;
 const elPinCrosshair = document.getElementById('pinCrosshair')!;
 const elPinPrompt = document.getElementById('pinPrompt')!;
@@ -183,8 +294,8 @@ let pinThumb = '';
 
 function captureThumb(): string {
   try {
-    // Render one fresh frame immediately before reading canvas pixels (preserveDrawingBuffer: false)
-    renderer.render(scene, cam.camera);
+    if (appMode === 'race') renderer.render(raceScene, raceCam.camera);
+    else renderer.render(waterfront.scene, waterfront.camera);
     const c = document.createElement('canvas');
     const tw = 360;
     const th = Math.round((tw * glCanvas.height) / Math.max(1, glCanvas.width));
@@ -201,7 +312,7 @@ function captureThumb(): string {
 function openReportOverlay(): void {
   session.paused = true;
   clearInputs();
-  hud.syncScreens(session, false, true);
+  if (appMode === 'race') hud.syncScreens(session, false, true);
   pinThumb = captureThumb();
   pinScreen = null;
   pinWorld = null;
@@ -216,7 +327,8 @@ function openReportOverlay(): void {
 
 function closeReportOverlay(): void {
   elPinOverlay.hidden = true;
-  hud.syncScreens(session, showResults, false);
+  if (appMode === 'race') hud.syncScreens(session, showResults, false);
+  else session.paused = false;
 }
 
 document.getElementById('pinCancel')!.addEventListener('click', e => {
@@ -241,15 +353,18 @@ elPinOverlay.addEventListener('pointerdown', e => {
   const nx = +(x / Math.max(1, width)).toFixed(4);
   const ny = +(y / Math.max(1, height)).toFixed(4);
   pinScreen = { x, y, nx, ny, w: width, h: height };
-  pinWorld = cam.pickWorld(nx, ny, scene);
+  pinWorld =
+    appMode === 'race'
+      ? raceCam.pickWorld(nx, ny, raceScene)
+      : { x: +waterfront.heroX.toFixed(1), y: 0, z: +waterfront.heroZ.toFixed(1) };
 
   elPinCrosshair.style.left = `${x}px`;
   elPinCrosshair.style.top = `${y}px`;
   elPinCrosshair.hidden = false;
-  elPinPrompt.textContent = 'Pin placed — add a quick note & save 30s replay';
+  elPinPrompt.textContent = 'Pin placed — add a quick note & save replay';
   elPinWorldTxt.textContent = pinWorld
-    ? `3D (${pinWorld.x.toFixed(0)}, ${pinWorld.y.toFixed(1)}, ${pinWorld.z.toFixed(0)}) · tick ${session.tick}`
-    : `Screen (${x}, ${y}) · tick ${session.tick}`;
+    ? `3D (${pinWorld.x.toFixed(0)}, ${pinWorld.y.toFixed(1)}, ${pinWorld.z.toFixed(0)}) · ${appMode}`
+    : `Screen (${x}, ${y})`;
   elPinPerfTxt.textContent = `${Math.round(fpsAvg)} FPS · ${lastDraws} DRW`;
   elPinDrawer.hidden = false;
 });
@@ -258,9 +373,9 @@ elPinSubmit.addEventListener('click', async () => {
   if (!pinScreen) return;
   elPinSubmit.disabled = true;
   elPinResult.hidden = false;
-  elPinResult.textContent = 'Uploading 30s 120Hz replay clip…';
+  elPinResult.textContent = 'Uploading clip & spatial pin…';
   const payload = recorder.buildPayload(session, {
-    note: elPinNote.value.trim() || `${pinTag} report at ${session.site.name}`,
+    note: elPinNote.value.trim() || `${pinTag} report (${appMode})`,
     tag: pinTag,
     screen: pinScreen,
     world: pinWorld,
@@ -270,7 +385,7 @@ elPinSubmit.addEventListener('click', async () => {
   });
   const res = await recorder.submit(payload);
   if (res.ok && res.id) {
-    elPinResult.textContent = `Saved! Send code: ${res.id} (replay: node tools/next/replay.mjs ${res.id})`;
+    elPinResult.textContent = `Saved! Send code: ${res.id}`;
     try {
       await navigator.clipboard?.writeText(res.id);
     } catch {}
@@ -280,7 +395,84 @@ elPinSubmit.addEventListener('click', async () => {
   }
 });
 
-// ---------- HUD Callbacks ----------
+// ---------- Step 1 World HUD Callbacks ----------
+function engageNpc(npcId: string): void {
+  const storyBeat = story.storyBeatForNpc(npcId);
+  if (storyBeat) {
+    worldHud.openStoryBeat(storyBeat.id);
+    return;
+  }
+  worldHud.openTalk(npcId);
+}
+
+function engageHotspot(id: string): void {
+  if (id === 'launch') {
+    enterRaceSetupMode();
+  } else if (id === 'bay7') {
+    worldHud.openPhone('style');
+  } else if (id === 'bar') {
+    worldHud.openPhone('today');
+  } else if (id === 'gate') {
+    worldHud.openPhone('map');
+  }
+}
+
+const worldHud = new WorldHud(story, {
+  onOpenQuickRace(siteId) {
+    enterRaceSetupMode(siteId);
+  },
+  onLaunchStoryRace(duel) {
+    launchStoryDuelRace(duel);
+  },
+  onWalkTo(x, z, npcId) {
+    const ang = Math.atan2(waterfront.heroX - x, waterfront.heroZ - z);
+    waterfront.walkToPoint(x + Math.sin(ang) * 1.5, z + Math.cos(ang) * 1.5, npcId);
+  },
+  onTeleportTo(x, z) {
+    waterfront.teleportHero(x, z);
+  },
+  onSelectHeroOutfit(outfit: HeroOutfitId) {
+    waterfront.syncHeroOutfit(outfit);
+  },
+  onTalkStart(npcId) {
+    waterfront.setTalkTarget(npcId);
+    clearInputs();
+  },
+  onTalkEnd() {
+    waterfront.setTalkTarget(null);
+  },
+  onSlotChanged(slot: SlotId) {
+    waterfront.applySlotAtmosphere(slot);
+    waterfront.syncCastForCurrentSlot();
+  },
+  onTriggerContext(ctx: NearbyContext) {
+    if (ctx.kind === 'npc') engageNpc(ctx.id);
+    else engageHotspot(ctx.id);
+  },
+  onObjectiveTap() {
+    const obj = story.getObjective();
+    if (obj.targetNpcId && obj.targetSpot) {
+      const d = Math.hypot(obj.targetSpot.x - waterfront.heroX, obj.targetSpot.z - waterfront.heroZ);
+      if (d < 3.4) engageNpc(obj.targetNpcId);
+      else waterfront.walkToPoint(obj.targetSpot.x, obj.targetSpot.z - 1.5, obj.targetNpcId);
+    } else if (obj.beatId) {
+      worldHud.openStoryBeat(obj.beatId);
+    } else if (obj.targetSpot) {
+      waterfront.walkToPoint(obj.targetSpot.x, obj.targetSpot.z, undefined, 'launch');
+    }
+  },
+  onOpenReport() {
+    openReportOverlay();
+  },
+});
+
+story.onSceneClose(() => {
+  waterfront.applySlotAtmosphere(story.state.slot);
+  waterfront.syncCastForCurrentSlot();
+  worldHud.syncTopBar();
+});
+
+// ---------- Step 0 Race HUD Callbacks ----------
 const hud = new RaceHud({
   onSelectSite(siteId) {
     session.configure({ siteId }, true);
@@ -342,27 +534,37 @@ const hud = new RaceHud({
     startFreshRace();
   },
   onToSetup() {
-    replayPlayer = null;
-    showResults = false;
-    session.paused = false;
-    session.mode = 'setup';
-    session.buildGrid();
-    clearInputs();
-    applyCourseScene();
-    hud.rebuildSetup(session);
-    hud.syncScreens(session, false);
+    enterRaceSetupMode();
   },
   onOpenReport() {
     openReportOverlay();
   },
 });
 
-function startFreshRace(seed?: number): void {
+// Waterfront return buttons from Race Setup, Pause, and Results
+document.getElementById('setupWaterfrontBtn')!.addEventListener('click', () => enterWaterfrontMode());
+document.getElementById('pauseWaterfrontBtn')!.addEventListener('click', () => enterWaterfrontMode());
+document.getElementById('resWaterfrontBtn')!.addEventListener('click', () => {
+  const duel = activeStoryDuel;
+  if (duel) {
+    const won = session.place() === 1;
+    enterWaterfrontMode(won ? duel.winBeatId : duel.loseBeatId);
+  } else {
+    enterWaterfrontMode();
+  }
+});
+
+function startFreshRace(seed?: number, lapsOverride?: number): void {
+  appMode = 'race';
+  worldHud.setVisible(false);
   replayPlayer = null;
   showResults = false;
   autoDeltaLast = 0;
   clearInputs();
   session.startCountdown(seed);
+  if (typeof lapsOverride === 'number' && lapsOverride >= 1) {
+    session.wd.laps = lapsOverride;
+  }
   recorder.reset();
   applyCourseScene();
   hud.syncScreens(session, false);
@@ -370,9 +572,31 @@ function startFreshRace(seed?: number): void {
   audio.wake();
 }
 
-// ---------- Pointer & Keyboard Listeners ----------
+// ---------- Unified Pointer & Keyboard Listeners ----------
 glCanvas.addEventListener('pointerdown', e => {
-  if (session.paused || session.mode === 'setup' || session.mode === 'done' || !elPinOverlay.hidden) return;
+  if (!elPinOverlay.hidden) return;
+
+  if (appMode === 'waterfront') {
+    if (worldHud.isOverlayOpen()) return;
+    // Left-lower thumb activates floating virtual joystick; right/upper drags camera or taps to walk/talk
+    const isJoyZone = e.clientX < width * 0.45 && e.clientY > height * 0.45 && !wJoyPtr;
+    if (isJoyZone) {
+      wJoyPtr = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY };
+    } else if (!wOrbitPtr) {
+      wOrbitPtr = {
+        id: e.pointerId,
+        x0: e.clientX,
+        y0: e.clientY,
+        x: e.clientX,
+        y: e.clientY,
+        t0: performance.now(),
+        moved: 0,
+      };
+    }
+    return;
+  }
+
+  if (session.paused || session.mode === 'setup' || session.mode === 'done') return;
   audio.wake();
   session.registerTap();
   ptrs.set(e.pointerId, e.clientX);
@@ -383,11 +607,55 @@ glCanvas.addEventListener('pointerdown', e => {
 });
 
 window.addEventListener('pointermove', e => {
+  if (appMode === 'waterfront') {
+    if (wJoyPtr && wJoyPtr.id === e.pointerId) {
+      wJoyPtr.x = e.clientX;
+      wJoyPtr.y = e.clientY;
+    } else if (wOrbitPtr && wOrbitPtr.id === e.pointerId) {
+      const dx = e.clientX - wOrbitPtr.x;
+      const dy = e.clientY - wOrbitPtr.y;
+      wOrbitPtr.moved += Math.hypot(dx, dy);
+      wOrbitPtr.x = e.clientX;
+      wOrbitPtr.y = e.clientY;
+      if (wOrbitPtr.moved > 8) waterfront.orbitBy(dx, dy);
+    }
+    return;
+  }
+
   if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, e.clientX);
   if (stick && stick.id === e.pointerId) stick.x = e.clientX;
 });
 
 const endPtr = (e: PointerEvent) => {
+  if (appMode === 'waterfront') {
+    if (wJoyPtr && wJoyPtr.id === e.pointerId) {
+      const moved = Math.hypot(wJoyPtr.x - wJoyPtr.x0, wJoyPtr.y - wJoyPtr.y0);
+      const sx = wJoyPtr.x0;
+      const sy = wJoyPtr.y0;
+      wJoyPtr = null;
+      worldHud.setJoystick(false);
+      // Short tap even in left zone acts as Tap-to-Walk / Tap-to-Talk!
+      if (moved < 10 && !worldHud.isOverlayOpen()) {
+        const hit = waterfront.handleTap(sx / Math.max(1, width), sy / Math.max(1, height));
+        if (hit.kind === 'npc' && hit.id) engageNpc(hit.id);
+        else if (hit.kind === 'hotspot' && hit.id) engageHotspot(hit.id);
+      }
+    }
+    if (wOrbitPtr && wOrbitPtr.id === e.pointerId) {
+      const dtTap = performance.now() - wOrbitPtr.t0;
+      const moved = wOrbitPtr.moved;
+      const sx = wOrbitPtr.x0;
+      const sy = wOrbitPtr.y0;
+      wOrbitPtr = null;
+      if (moved < 12 && dtTap < 340 && !worldHud.isOverlayOpen()) {
+        const hit = waterfront.handleTap(sx / Math.max(1, width), sy / Math.max(1, height));
+        if (hit.kind === 'npc' && hit.id) engageNpc(hit.id);
+        else if (hit.kind === 'hotspot' && hit.id) engageHotspot(hit.id);
+      }
+    }
+    return;
+  }
+
   ptrs.delete(e.pointerId);
   if (stick && stick.id === e.pointerId) stick = null;
 };
@@ -397,8 +665,21 @@ window.addEventListener('pointercancel', endPtr);
 window.addEventListener('keydown', e => {
   if (e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLInputElement) return;
   if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') {
-    if (!elPinOverlay.hidden) closeReportOverlay();
-    else if (session.paused) {
+    if (!elPinOverlay.hidden) {
+      closeReportOverlay();
+      return;
+    }
+    if (appMode === 'waterfront') {
+      if (worldHud.isOverlayOpen()) {
+        worldHud.closePhone();
+        worldHud.closeTalk();
+        worldHud.closeStory();
+      } else {
+        worldHud.openPhone('today');
+      }
+      return;
+    }
+    if (session.paused) {
       session.paused = false;
       hud.syncScreens(session, showResults);
     } else if (session.mode === 'race' || session.mode === 'count') {
@@ -409,6 +690,23 @@ window.addEventListener('keydown', e => {
     }
     return;
   }
+
+  if (appMode === 'waterfront') {
+    if (worldHud.isOverlayOpen()) return;
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = true;
+    else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = true;
+    else if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') keys.up = true;
+    else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') keys.down = true;
+    else if (e.key === 'e' || e.key === 'E' || e.key === ' ') {
+      const ctx = waterfront.getNearbyContext();
+      if (ctx) {
+        if (ctx.kind === 'npc') engageNpc(ctx.id);
+        else engageHotspot(ctx.id);
+      }
+    }
+    return;
+  }
+
   if (session.paused || session.mode === 'setup') return;
   audio.wake();
   if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
@@ -427,7 +725,11 @@ window.addEventListener('keydown', e => {
 window.addEventListener('keyup', e => {
   if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;
   else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
-  else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') keys.brake = false;
+  else if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') keys.up = false;
+  else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
+    keys.brake = false;
+    keys.down = false;
+  }
 });
 
 function resize(): void {
@@ -441,10 +743,15 @@ function resize(): void {
 window.addEventListener('resize', resize);
 resize();
 
-// ---------- Initial Scene & Main Loop ----------
-applyCourseScene();
-hud.rebuildSetup(session);
-hud.syncScreens(session, false);
+// ---------- Initial Boot ----------
+if (appMode === 'race') {
+  applyCourseScene();
+  hud.rebuildSetup(session);
+  hud.syncScreens(session, false);
+  worldHud.setVisible(false);
+} else {
+  enterWaterfrontMode();
+}
 
 let acc = 0;
 let lastTs = performance.now();
@@ -464,6 +771,7 @@ function runStep(stepInp: PlayerInput): void {
     } else if (ev.kind === 'finish') {
       autoDeltaLast = ev.autoDelta;
       saveCfg(session.cfg);
+      story.recordRaceResult(ev.place, !!activeStoryDuel);
     }
   }
 }
@@ -474,6 +782,23 @@ function frame(ts: number): void {
   lastTs = ts;
   fpsAvg += (1 / rawDt - fpsAvg) * 0.08;
 
+  if (appMode === 'waterfront') {
+    const dt = !elPinOverlay.hidden ? 0 : rawDt;
+    const { mx, my } = readWaterfrontMove();
+    const res = waterfront.update(dt, mx, my, width, height);
+    if (res.arrived) {
+      if (res.arrived.kind === 'npc') engageNpc(res.arrived.id);
+      else engageHotspot(res.arrived.id);
+    }
+    renderer.render(waterfront.scene, waterfront.camera);
+    lastDraws = renderer.info.render.calls;
+    waterfront.drawOverlay(ovCtx, width, height, dpr);
+    worldHud.updateFrame(waterfront.currentZoneLabel(), waterfront.getNearbyContext(), fpsAvg, lastDraws);
+    return;
+  }
+
+  if (!raceSceneBuilt) applyCourseScene();
+
   if (!session.paused) {
     if (session.mode === 'setup') {
       session.step(inp, rawDt);
@@ -481,7 +806,7 @@ function frame(ts: number): void {
       acc += rawDt;
       while (acc >= STEP) {
         acc -= STEP;
-        const stepInp = replayPlayer ? replayPlayer.sample(session.tick + 1, session) : (readInput(STEP), inp);
+        const stepInp = replayPlayer ? replayPlayer.sample(session.tick + 1, session) : (readRaceInput(STEP), inp);
         runStep(stepInp);
         if (replayPlayer && session.tick >= replayPlayer.endTick) {
           session.paused = true;
@@ -496,39 +821,39 @@ function frame(ts: number): void {
   }
 
   const renderDt = session.paused ? 0 : rawDt;
-  cam.update(session, ocean, renderDt, width, height, glCanvas.height, calm);
+  raceCam.update(session, ocean, renderDt, width, height, glCanvas.height, calm);
   const { skiYs, offscreen } = fleet.update(
     session.wd,
     ocean,
     session.clock,
     renderDt,
-    cam.cx,
-    cam.cz,
-    cam.fx,
-    cam.fz,
+    raceCam.cx,
+    raceCam.cz,
+    raceCam.fx,
+    raceCam.fz,
     session.cfg.cam === 'helmet' && (session.mode === 'race' || session.mode === 'count'),
     session.mode === 'setup'
   );
-  course.update(session.wd, ocean, session.clock, session.bandT, cam.cx, cam.cz);
+  course.update(session.wd, ocean, session.clock, session.bandT, raceCam.cx, raceCam.cz);
   ocean.updateEffects(
     session.wd,
     session.clock,
     renderDt,
-    cam.cx,
-    cam.cz,
+    raceCam.cx,
+    raceCam.cz,
     session.mode === 'race' && session.cfg.aids,
     skiYs
   );
 
-  renderer.render(scene, cam.camera);
+  renderer.render(raceScene, raceCam.camera);
   lastDraws = renderer.info.render.calls;
   audio.frame(session.pl, session.mode, session.paused, showResults);
-  hud.update(session, cam, fleet, offscreen, width, height, dpr, fpsAvg, lastDraws);
+  hud.update(session, raceCam, fleet, offscreen, width, height, dpr, fpsAvg, lastDraws);
 }
 
 requestAnimationFrame(frame);
 
-// ---------- Deterministic Replay & Verification Hook (used by tools/next/replay.mjs) ----------
+// ---------- Deterministic Replay & Step 1 World Test Hooks ----------
 declare global {
   interface Window {
     __nextRace?: {
@@ -566,8 +891,65 @@ declare global {
       stepWithInput: (ticks: number, steer: number, brk?: number, tap?: boolean) => void;
       autoDrive: (skill?: number) => void;
     };
+    __nextWorld?: {
+      mode: () => AppMode;
+      state: () => typeof story.state;
+      setSlot: (slot: SlotId) => void;
+      setOutfit: (outfit: HeroOutfitId) => void;
+      openPhone: (tab?: PhoneTab) => void;
+      closeOverlays: () => void;
+      talkTo: (npcId: string) => void;
+      openBeat: (beatId: string) => void;
+      teleport: (x: number, z: number, yaw?: number) => void;
+      setCameraYaw: (yaw: number, pitch?: number) => void;
+      enterRace: (siteId?: string) => void;
+      enterWaterfront: () => void;
+      perf: () => { fps: number; draws: number; zone: string };
+    };
   }
 }
+
+window.__nextWorld = {
+  mode: () => appMode,
+  state: () => story.state,
+  setSlot(slot) {
+    story.setSlot(slot);
+    waterfront.applySlotAtmosphere(slot);
+    waterfront.syncCastForCurrentSlot();
+    worldHud.syncTopBar();
+  },
+  setOutfit(outfit) {
+    story.setHeroOutfit(outfit);
+    waterfront.syncHeroOutfit(outfit);
+  },
+  openPhone(tab = 'today') {
+    worldHud.openPhone(tab);
+  },
+  closeOverlays() {
+    worldHud.closePhone();
+    worldHud.closeTalk();
+    worldHud.closeStory();
+  },
+  talkTo(npcId) {
+    worldHud.openTalk(npcId);
+  },
+  openBeat(beatId) {
+    worldHud.openStoryBeat(beatId);
+  },
+  teleport(x, z, yaw = 0) {
+    waterfront.teleportHero(x, z, yaw);
+  },
+  setCameraYaw(yaw, pitch) {
+    waterfront.setCameraYaw(yaw, pitch);
+  },
+  enterRace(siteId) {
+    enterRaceSetupMode(siteId);
+  },
+  enterWaterfront() {
+    enterWaterfrontMode();
+  },
+  perf: () => ({ fps: Math.round(fpsAvg), draws: lastDraws, zone: waterfront.currentZoneLabel() }),
+};
 
 window.__nextRace = {
   start(patch) {
@@ -598,7 +980,7 @@ window.__nextRace = {
       note,
       tag: 'Auto',
       screen: { x: Math.round(width / 2), y: Math.round(height / 2), nx: 0.5, ny: 0.5, w: width, h: height },
-      world: cam.pickWorld(0.5, 0.5, scene),
+      world: raceCam.pickWorld(0.5, 0.5, raceScene),
       fps: fpsAvg,
       draws: lastDraws,
       thumb: captureThumb(),
@@ -612,8 +994,8 @@ window.__nextRace = {
     for (let i = 0; i < ticks; i++) {
       runStep(sInp);
       if (i >= visStart && (i % 2 === 0 || i === ticks - 1)) {
-        cam.update(session, ocean, STEP * 2, width, height, glCanvas.height, calm);
-        fleet.update(session.wd, ocean, session.clock, STEP * 2, cam.cx, cam.cz, cam.fx, cam.fz, false, false);
+        raceCam.update(session, ocean, STEP * 2, width, height, glCanvas.height, calm);
+        fleet.update(session.wd, ocean, session.clock, STEP * 2, raceCam.cx, raceCam.cz, raceCam.fx, raceCam.fz, false, false);
       }
     }
     session.paused = true;
@@ -648,16 +1030,16 @@ window.__nextRace = {
       const stepInp = player.sample(session.tick + 1, session);
       runStep(stepInp);
       if (session.tick >= visStart && (session.tick % 2 === 0 || session.tick === target)) {
-        cam.update(session, ocean, STEP * 2, width, height, glCanvas.height, calm);
-        fleet.update(session.wd, ocean, session.clock, STEP * 2, cam.cx, cam.cz, cam.fx, cam.fz, false, false);
+        raceCam.update(session, ocean, STEP * 2, width, height, glCanvas.height, calm);
+        fleet.update(session.wd, ocean, session.clock, STEP * 2, raceCam.cx, raceCam.cz, raceCam.fx, raceCam.fz, false, false);
       }
     }
     session.paused = true;
-    cam.update(session, ocean, 0, width, height, glCanvas.height, calm);
-    fleet.update(session.wd, ocean, session.clock, 0, cam.cx, cam.cz, cam.fx, cam.fz, false, false);
-    course.update(session.wd, ocean, session.clock, session.bandT, cam.cx, cam.cz);
-    ocean.updateEffects(session.wd, session.clock, 0, cam.cx, cam.cz, session.mode === 'race' && session.cfg.aids, new Map());
-    renderer.render(scene, cam.camera);
+    raceCam.update(session, ocean, 0, width, height, glCanvas.height, calm);
+    fleet.update(session.wd, ocean, session.clock, 0, raceCam.cx, raceCam.cz, raceCam.fx, raceCam.fz, false, false);
+    course.update(session.wd, ocean, session.clock, session.bandT, raceCam.cx, raceCam.cz);
+    ocean.updateEffects(session.wd, session.clock, 0, raceCam.cx, raceCam.cz, session.mode === 'race' && session.cfg.aids, new Map());
+    renderer.render(raceScene, raceCam.camera);
     lastDraws = renderer.info.render.calls;
     return {
       tick: session.tick,

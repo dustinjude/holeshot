@@ -6,18 +6,108 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#071824" />
-  <title>HOLESHOT · Next (Step 0)</title>
+  <title>HOLESHOT · Next (Step 1 · Miami Waterfront)</title>
+  <link rel="icon" href="data:," />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="/n/assets/index-BL3eE6_V.js"></script>
-  <link rel="stylesheet" crossorigin href="/n/assets/index-DISSIFdh.css">
+  <script type="module" crossorigin src="/n/assets/index-DV55XEYp.js"></script>
+  <link rel="stylesheet" crossorigin href="/n/assets/index-DeaIRj6d.css">
 </head>
 <body>
   <canvas id="gl"></canvas>
   <canvas id="ov"></canvas>
 
-  <!-- Live Race HUD -->
+  <!-- ==================== STEP 1: MIAMI WATERFRONT HUD ==================== -->
+  <div id="worldHud">
+    <div class="w-top">
+      <div class="w-top-left">
+        <div id="wZone" class="w-zone">THE BASIN · HOME PIER</div>
+        <button id="wObjBtn" class="w-obj" type="button">
+          <span class="w-star">★</span>
+          <span id="wObjTxt">Meet Nico at the Basin Pier · Dawn Duel</span>
+        </button>
+      </div>
+      <div class="w-top-right">
+        <button id="wPhoneBtn" class="w-phone-btn" type="button">
+          <span class="w-dot" id="wPhoneDot"></span>
+          <span class="w-phone-lbl">PHONE</span>
+          <span id="wPhoneMeta" class="w-phone-meta">D1 · DAWN · $6,000</span>
+        </button>
+        <button id="wRaceBtn" class="w-race-btn" type="button">RACE</button>
+      </div>
+    </div>
+
+    <div id="wPerf" class="perf-pill w-perf">60 FPS · 0 DRW</div>
+
+    <!-- Bottom Context Action Pill (when near an NPC, docked ski, or waterfront hotspot) -->
+    <div id="wCtxWrap" class="w-ctx-wrap" hidden>
+      <button id="wCtxBtn" class="w-ctx-btn" type="button">
+        <span id="wCtxTitle" class="w-ctx-title">Talk to Nico</span>
+        <span id="wCtxSub" class="w-ctx-sub">Factory Rival · Altamar Marine</span>
+      </button>
+    </div>
+
+    <!-- Floating Virtual Joystick Visual (appears under left thumb while walking) -->
+    <div id="wJoy" class="w-joy" hidden>
+      <div id="wJoyKnob" class="w-joy-knob"></div>
+    </div>
+  </div>
+
+  <!-- In-World 3D Dialogue Card (keeps top 64% open for 3D photoreal character close-up!) -->
+  <div id="talkSheet" class="talk-sheet" hidden>
+    <div class="talk-head">
+      <div>
+        <div id="talkName" class="talk-name">Nico Altamar</div>
+        <div id="talkRole" class="talk-role">Factory Rival · Altamar Marine</div>
+      </div>
+      <div class="talk-head-r">
+        <div id="talkStats" class="talk-stats"></div>
+        <button id="talkClose" class="btn-sm" type="button">✕</button>
+      </div>
+    </div>
+    <p id="talkLine" class="talk-line"></p>
+    <div id="talkOpts" class="talk-opts"></div>
+  </div>
+
+  <!-- Written Story Cutscene / Inland Scene Modal -->
+  <div id="storySheet" class="modal-backdrop" hidden>
+    <div class="modal-card story-card">
+      <div class="story-top">
+        <div>
+          <div id="storyEye" class="eyebrow">DAY 1 · DAWN</div>
+          <h2 id="storyTitle">Glass</h2>
+          <div id="storyPlace" class="story-place">The Basin · Biscayne Bay</div>
+        </div>
+        <button id="storyClose" class="btn-sm" type="button">✕</button>
+      </div>
+      <div id="storyBody" class="story-body"></div>
+      <div id="storyChoices" class="story-choices"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Up South Beach Phone -->
+  <div id="phoneSheet" class="phone-backdrop" hidden>
+    <div class="phone-card">
+      <div class="phone-head">
+        <div>
+          <div class="eyebrow">HOLESHOT PHONE · MIAMI</div>
+          <div id="phoneHeadMeta" class="phone-meta">Day 1 · Morning · $6,000</div>
+        </div>
+        <button id="phoneClose" class="btn-sm" type="button">Close</button>
+      </div>
+      <div id="phoneBody" class="phone-body"></div>
+      <nav id="phoneTabs" class="phone-tabs">
+        <button type="button" class="on" data-tab="today">Today</button>
+        <button type="button" data-tab="map">Map</button>
+        <button type="button" data-tab="people">People</button>
+        <button type="button" data-tab="style">Style</button>
+        <button type="button" data-tab="race">Race</button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ==================== STEP 0: LIVE RACE HUD ==================== -->
   <div id="hud" hidden>
     <div class="hud-top">
       <div class="metric"><span class="k">POS</span><b id="hPos">1</b><small id="hPosN">/10</small></div>
@@ -68,10 +158,10 @@
     </div>
   </div>
 
-  <!-- Setup / Launch Overlay (shows live 3D Miami Ski #40 orbiting right on the water!) -->
-  <div id="setup" class="sheet-wrap">
+  <!-- Race Setup / Free-Play Launcher Overlay -->
+  <div id="setup" class="sheet-wrap" hidden>
     <div class="setup-head">
-      <div class="eyebrow">HOLESHOT NEXT · STEP 0 · /n/</div>
+      <div class="eyebrow">HOLESHOT NEXT · FREE PLAY · /n/</div>
       <h1>BAY RACE</h1>
       <p id="setupSub" class="sub">Plate One physics · modern Three.js · Dustin #40 on Miami hull</p>
     </div>
@@ -93,7 +183,7 @@
 
       <div class="launch-row">
         <button id="goBtn" class="btn-primary" type="button">DROP THE BAND</button>
-        <a class="btn-ghost" href="/">Plate One</a>
+        <button id="setupWaterfrontBtn" class="btn-ghost" type="button">Waterfront</button>
       </div>
     </div>
   </div>
@@ -109,6 +199,7 @@
         <button id="reportBtn" class="btn-accent" type="button">Report / Pin 3D Spot (30s Replay)</button>
         <button id="restartBtn" class="btn-ghost" type="button">Restart Race</button>
         <button id="setupBtn" class="btn-ghost" type="button">Change Course</button>
+        <button id="pauseWaterfrontBtn" class="btn-ghost" type="button">Back to Waterfront</button>
       </div>
     </div>
   </div>
@@ -148,8 +239,9 @@
       <div id="resStats" class="res-stats"></div>
       <ol id="resBoard" class="res-board"></ol>
       <div class="launch-row">
-        <button id="againBtn" class="btn-primary" type="button">Race Again</button>
-        <button id="resReportBtn" class="btn-accent" type="button">Pin Clip</button>
+        <button id="resWaterfrontBtn" class="btn-primary" type="button">Dock at Waterfront</button>
+        <button id="againBtn" class="btn-ghost" type="button">Race Again</button>
+        <button id="resReportBtn" class="btn-accent" type="button">Pin</button>
         <button id="resSetupBtn" class="btn-ghost" type="button">Courses</button>
       </div>
     </div>

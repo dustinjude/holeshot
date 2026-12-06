@@ -1,0 +1,577 @@
+// HOLESHOT Next (Step 1) — World HUD, In-World 3D Talk Drawer, Story Cutscene Sheet & Slide-Up Phone
+// Portrait-first for iPhone 18 Pro Max, zero backdrop-filter over WebGL, zero per-frame DOM thrashing.
+
+import { SITES } from '../race/core.generated.js';
+import {
+  CAST_ROSTER,
+  HERO_OUTFITS,
+  MAP_DESTINATIONS,
+  SLOTS,
+  STORY_BEATS,
+  type CastDef,
+  type HeroOutfitId,
+  type SlotId,
+  type StoryBeat,
+  type StoryBridge,
+  type StoryChoice,
+  type StoryPanel,
+} from '../story/bridge.ts';
+import type { NearbyContext } from '../world/waterfront.ts';
+
+export type PhoneTab = 'today' | 'map' | 'people' | 'style' | 'race';
+
+export interface WorldHudCallbacks {
+  onOpenQuickRace: (siteId?: string) => void;
+  onLaunchStoryRace: (cfg: NonNullable<StoryChoice['launchDuel']>) => void;
+  onWalkTo: (x: number, z: number, npcId?: string) => void;
+  onTeleportTo: (x: number, z: number) => void;
+  onSelectHeroOutfit: (outfit: HeroOutfitId) => void;
+  onTalkStart: (npcId: string) => void;
+  onTalkEnd: () => void;
+  onSlotChanged: (slot: SlotId) => void;
+  onTriggerContext: (ctx: NearbyContext) => void;
+  onObjectiveTap: () => void;
+  onOpenReport: () => void;
+}
+
+function esc(s: string): string {
+  return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c));
+}
+
+export class WorldHud {
+  private bridge: StoryBridge;
+  private cb: WorldHudCallbacks;
+
+  private elWorldHud = document.getElementById('worldHud')!;
+  private elZonePill = document.getElementById('wZone')!;
+  private elObjBtn = document.getElementById('wObjBtn')!;
+  private elObjTxt = document.getElementById('wObjTxt')!;
+  private elPhoneBtn = document.getElementById('wPhoneBtn')!;
+  private elPhoneMeta = document.getElementById('wPhoneMeta')!;
+  private elPhoneDot = document.getElementById('wPhoneDot')!;
+  private elRaceBtn = document.getElementById('wRaceBtn')!;
+  private elWorldPerf = document.getElementById('wPerf')!;
+
+  private elCtxWrap = document.getElementById('wCtxWrap')!;
+  private elCtxBtn = document.getElementById('wCtxBtn')!;
+  private elCtxTitle = document.getElementById('wCtxTitle')!;
+  private elCtxSub = document.getElementById('wCtxSub')!;
+
+  private elJoy = document.getElementById('wJoy')!;
+  private elJoyKnob = document.getElementById('wJoyKnob')!;
+
+  private elTalkSheet = document.getElementById('talkSheet')!;
+  private elTalkName = document.getElementById('talkName')!;
+  private elTalkRole = document.getElementById('talkRole')!;
+  private elTalkStats = document.getElementById('talkStats')!;
+  private elTalkLine = document.getElementById('talkLine')!;
+  private elTalkOpts = document.getElementById('talkOpts')!;
+  private elTalkClose = document.getElementById('talkClose')!;
+
+  private elStorySheet = document.getElementById('storySheet')!;
+  private elStoryEye = document.getElementById('storyEye')!;
+  private elStoryTitle = document.getElementById('storyTitle')!;
+  private elStoryPlace = document.getElementById('storyPlace')!;
+  private elStoryBody = document.getElementById('storyBody')!;
+  private elStoryChoices = document.getElementById('storyChoices')!;
+  private elStoryClose = document.getElementById('storyClose')!;
+
+  private elPhoneSheet = document.getElementById('phoneSheet')!;
+  private elPhoneTabs = document.getElementById('phoneTabs')!;
+  private elPhoneBody = document.getElementById('phoneBody')!;
+  private elPhoneHeadMeta = document.getElementById('phoneHeadMeta')!;
+  private elPhoneClose = document.getElementById('phoneClose')!;
+
+  private activeTab: PhoneTab = 'today';
+  private activeNpcId: string | null = null;
+  private activeBeat: StoryBeat | null = null;
+  private currentCtx: NearbyContext | null = null;
+  private lastZone = '';
+  private lastCtxKey = '';
+  private lastPerfTs = 0;
+
+  constructor(bridge: StoryBridge, cb: WorldHudCallbacks) {
+    this.bridge = bridge;
+    this.cb = cb;
+
+    this.elObjBtn.addEventListener('click', () => this.cb.onObjectiveTap());
+    this.elPhoneBtn.addEventListener('click', () => this.openPhone('today'));
+    this.elRaceBtn.addEventListener('click', () => this.cb.onOpenQuickRace());
+    this.elCtxBtn.addEventListener('click', () => {
+      if (this.currentCtx) this.cb.onTriggerContext(this.currentCtx);
+    });
+    this.elTalkClose.addEventListener('click', () => this.closeTalk());
+    this.elStoryClose.addEventListener('click', () => this.closeStory());
+    this.elPhoneClose.addEventListener('click', () => this.closePhone());
+
+    this.elPhoneTabs.addEventListener('click', e => {
+      const btn = (e.target as HTMLElement).closest('button[data-tab]') as HTMLButtonElement | null;
+      if (!btn) return;
+      this.activeTab = (btn.dataset.tab as PhoneTab) || 'today';
+      this.renderPhone();
+    });
+
+    this.bridge.subscribe(() => {
+      this.syncTopBar();
+      if (!this.elPhoneSheet.hidden) this.renderPhone();
+    });
+    this.syncTopBar();
+  }
+
+  public isOverlayOpen(): boolean {
+    return !this.elTalkSheet.hidden || !this.elStorySheet.hidden || !this.elPhoneSheet.hidden;
+  }
+
+  public setVisible(visible: boolean): void {
+    this.elWorldHud.hidden = !visible;
+    if (!visible) {
+      this.elTalkSheet.hidden = true;
+      this.elStorySheet.hidden = true;
+      this.elPhoneSheet.hidden = true;
+      this.elJoy.hidden = true;
+    }
+  }
+
+  public syncTopBar(): void {
+    const st = this.bridge.state;
+    const sm = this.bridge.slotMeta();
+    const obj = this.bridge.getObjective();
+    this.elObjTxt.textContent = obj.label;
+    this.elPhoneMeta.textContent = `D${st.day} · ${sm.short} · $${st.cash.toLocaleString()}`;
+    this.elPhoneDot.hidden = st.openingStep >= 4;
+    this.elPhoneHeadMeta.textContent = `Day ${st.day} · ${sm.label} (${sm.hourLabel}) · $${st.cash.toLocaleString()} · ${st.energy}% EN`;
+  }
+
+  public updateFrame(zone: string, ctx: NearbyContext | null, fps: number, draws: number): void {
+    if (zone !== this.lastZone) {
+      this.lastZone = zone;
+      this.elZonePill.textContent = zone;
+    }
+    this.currentCtx = ctx;
+    const key = ctx ? `${ctx.kind}:${ctx.id}:${ctx.label}` : '';
+    if (key !== this.lastCtxKey) {
+      this.lastCtxKey = key;
+      if (ctx && !this.isOverlayOpen()) {
+        this.elCtxTitle.textContent = ctx.label;
+        this.elCtxSub.textContent = ctx.sub;
+        this.elCtxBtn.classList.toggle('is-obj', !!ctx.isObjective);
+        this.elCtxWrap.hidden = false;
+      } else {
+        this.elCtxWrap.hidden = true;
+      }
+    }
+    if (this.isOverlayOpen()) this.elCtxWrap.hidden = true;
+
+    const now = performance.now();
+    if (now - this.lastPerfTs > 280) {
+      this.lastPerfTs = now;
+      this.elWorldPerf.textContent = `${Math.round(fps)} FPS · ${draws} DRW`;
+    }
+  }
+
+  public setJoystick(active: boolean, baseX = 0, baseY = 0, dx = 0, dy = 0): void {
+    this.elJoy.hidden = !active;
+    if (!active) return;
+    this.elJoy.style.left = `${baseX}px`;
+    this.elJoy.style.top = `${baseY}px`;
+    this.elJoyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+  }
+
+  // ---------- In-World 3D Talk Sheet ----------
+  public openTalk(npcId: string): void {
+    const cast = this.bridge.getCast(npcId);
+    if (!cast) return;
+    this.closePhone();
+    this.closeStory();
+    this.activeNpcId = npcId;
+    this.cb.onTalkStart(npcId);
+    const rel = this.bridge.getRel(npcId);
+    rel.met = true;
+    this.bridge.save();
+    this.renderTalk(cast, cast.greetings[this.bridge.state.slot] || cast.greetings.a);
+    this.elTalkSheet.hidden = false;
+  }
+
+  private renderTalk(cast: CastDef, line: string, afterReply = false): void {
+    const rel = this.bridge.getRel(cast.id);
+    this.elTalkName.textContent = cast.fullName;
+    this.elTalkRole.textContent = cast.role;
+    this.elTalkStats.innerHTML =
+      `<span>Bond <b>${rel.bond}</b></span>` +
+      (cast.romance ? `<span>Spark <b>♥ ${rel.spark}</b></span>` : `<span>Trust <b>${rel.trust}</b></span>`);
+    this.elTalkLine.textContent = line;
+
+    this.elTalkOpts.innerHTML = '';
+    if (!afterReply) {
+      for (const r of cast.replies) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `talk-choice tone-${r.tone}`;
+        b.innerHTML = `<span class="tone-tag">${r.tone === 'flirt' ? 'FLIRT ♥' : r.tone.toUpperCase()}</span><span>${esc(r.text)}</span>`;
+        b.addEventListener('click', () => {
+          const res = this.bridge.recordDialogueReply(cast.id, r);
+          this.renderTalk(cast, res.response, true);
+        });
+        this.elTalkOpts.appendChild(b);
+      }
+      if (cast.hangout) {
+        const h = cast.hangout;
+        const hb = document.createElement('button');
+        hb.type = 'button';
+        hb.className = 'talk-choice tone-hangout';
+        hb.innerHTML = `<span class="tone-tag">HANGOUT</span><span>${esc(h.label)}<small>${esc(h.sub)}</small></span>`;
+        hb.addEventListener('click', () => {
+          const prevSlot = this.bridge.state.slot;
+          const res = this.bridge.runHangout(cast.id);
+          if (res.ok && this.bridge.state.slot !== prevSlot) {
+            this.cb.onSlotChanged(this.bridge.state.slot);
+          }
+          this.renderTalk(cast, res.msg, true);
+        });
+        this.elTalkOpts.appendChild(hb);
+      }
+    } else {
+      const done = document.createElement('button');
+      done.type = 'button';
+      done.className = 'btn-primary talk-done';
+      done.textContent = 'Back to Waterfront';
+      done.addEventListener('click', () => this.closeTalk());
+      this.elTalkOpts.appendChild(done);
+    }
+  }
+
+  public closeTalk(): void {
+    if (!this.elTalkSheet.hidden) {
+      this.elTalkSheet.hidden = true;
+      this.activeNpcId = null;
+      this.cb.onTalkEnd();
+    }
+  }
+
+  // ---------- Written Story Cutscene Sheet ----------
+  public openStoryBeat(beatId: string): void {
+    const beat = STORY_BEATS[beatId];
+    if (!beat) return;
+    this.closePhone();
+    this.closeTalk();
+    this.activeBeat = beat;
+    this.renderStoryBeat(beat, beat.panels, beat.choices);
+    this.elStorySheet.hidden = false;
+  }
+
+  private renderStoryBeat(beat: StoryBeat, panels: StoryPanel[], choices: StoryChoice[]): void {
+    this.elStoryEye.textContent = beat.eyebrow;
+    this.elStoryTitle.textContent = beat.title;
+    this.elStoryPlace.textContent = beat.placeLabel;
+
+    this.elStoryBody.innerHTML = panels
+      .map(p => {
+        const kindCls = p.kind ? `panel-${p.kind}` : 'panel-scene';
+        return `<div class="story-panel ${kindCls}">
+          ${p.speakerName ? `<div class="sp-head"><b>${esc(p.speakerName)}</b>${p.role ? `<span>${esc(p.role)}</span>` : ''}</div>` : ''}
+          ${p.caption ? `<p class="sp-cap">${esc(p.caption)}</p>` : ''}
+          ${p.line ? `<p class="sp-line">${esc(p.line)}</p>` : ''}
+        </div>`;
+      })
+      .join('');
+
+    this.elStoryChoices.innerHTML = '';
+    if (!choices.length) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn-primary';
+      b.textContent = 'Continue';
+      b.addEventListener('click', () => this.closeStory());
+      this.elStoryChoices.appendChild(b);
+      return;
+    }
+
+    for (const ch of choices) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `story-btn ${ch.launchDuel ? 'is-race' : ''}`;
+      b.innerHTML =
+        `<span class="sb-main">${esc(ch.label)}</span>` +
+        (ch.sub ? `<span class="sb-sub">${esc(ch.sub)}</span>` : '');
+      b.addEventListener('click', () => {
+        if (ch.launchDuel) {
+          const duel = ch.launchDuel;
+          this.closeStory(true);
+          this.cb.onLaunchStoryRace(duel);
+          return;
+        }
+        const prevSlot = this.bridge.state.slot;
+        this.bridge.applyChoice(ch);
+        if (this.bridge.state.slot !== prevSlot) {
+          this.cb.onSlotChanged(this.bridge.state.slot);
+        }
+        if (ch.thenPanels && ch.thenPanels.length) {
+          this.renderStoryBeat(beat, ch.thenPanels, []);
+        } else if (ch.nextBeatId && STORY_BEATS[ch.nextBeatId]) {
+          this.openStoryBeat(ch.nextBeatId);
+        } else {
+          this.closeStory();
+        }
+      });
+      this.elStoryChoices.appendChild(b);
+    }
+  }
+
+  public closeStory(silent = false): void {
+    if (!this.elStorySheet.hidden) {
+      const id = this.activeBeat?.id || '';
+      this.elStorySheet.hidden = true;
+      this.activeBeat = null;
+      if (!silent && id) this.bridge.notifySceneClosed(id);
+    }
+  }
+
+  // ---------- Slide-Up South Beach Phone ----------
+  public openPhone(tab: PhoneTab = 'today'): void {
+    this.closeTalk();
+    this.closeStory();
+    this.activeTab = tab;
+    this.syncTopBar();
+    this.renderPhone();
+    this.elPhoneSheet.hidden = false;
+  }
+
+  public closePhone(): void {
+    this.elPhoneSheet.hidden = true;
+  }
+
+  private renderPhone(): void {
+    for (const b of this.elPhoneTabs.querySelectorAll('button[data-tab]')) {
+      b.classList.toggle('on', (b as HTMLElement).dataset.tab === this.activeTab);
+    }
+    const st = this.bridge.state;
+    this.elPhoneBody.innerHTML = '';
+
+    if (this.activeTab === 'today') {
+      const obj = this.bridge.getObjective();
+      const sponsorName =
+        st.sponsor === 'vos'
+          ? 'Vos Capital (Clause 14)'
+          : st.sponsor === 'halyard'
+            ? 'Halyard Marine (Clean)'
+            : st.sponsor === 'boyd'
+              ? 'Boyd Freight (Favor)'
+              : 'Unsigned · Bay 7 Privateer';
+
+      const slotBtns = SLOTS.map(
+        s => `<button type="button" class="chip ${st.slot === s.id ? 'on' : ''}" data-slot="${s.id}">${s.short}</button>`
+      ).join('');
+
+      this.elPhoneBody.innerHTML = `
+        <div class="ph-card ph-obj">
+          <div class="ph-k">CURRENT OBJECTIVE</div>
+          <div class="ph-title">${esc(obj.label)}</div>
+          <div class="ph-row">
+            <button type="button" class="btn-primary ph-sm" id="phGoObj">${esc(obj.actionLabel || 'Go Now')}</button>
+            <button type="button" class="btn-ghost ph-sm" id="phRest">Advance Time</button>
+          </div>
+        </div>
+        <div class="ph-card">
+          <div class="ph-k">MIAMI TIME OF DAY (LIGHTING &amp; CAST)</div>
+          <div class="chip-row" id="phSlotRow">${slotBtns}</div>
+        </div>
+        <div class="ph-stats-grid">
+          <div class="ph-stat"><span>BANKROLL</span><b>$${st.cash.toLocaleString()}</b></div>
+          <div class="ph-stat"><span>ENERGY</span><b>${st.energy}%</b></div>
+          <div class="ph-stat"><span>RACES WON</span><b>${st.racesWon}/${st.racesRun}</b></div>
+          <div class="ph-stat"><span>BACKER</span><b>${esc(sponsorName.split(' ')[0])}</b></div>
+        </div>
+        <div class="ph-card">
+          <div class="ph-k">JOURNAL</div>
+          <ul class="ph-log">${st.log.slice(0, 5).map(l => `<li>${esc(l)}</li>`).join('')}</ul>
+        </div>
+        <div class="ph-row">
+          <button type="button" class="btn-accent ph-sm" id="phPinBtn">Pin 3D Spot / Report</button>
+          <a class="btn-ghost ph-sm" href="/">Plate One</a>
+        </div>
+      `;
+
+      this.elPhoneBody.querySelector('#phGoObj')?.addEventListener('click', () => {
+        this.closePhone();
+        this.cb.onObjectiveTap();
+      });
+      this.elPhoneBody.querySelector('#phRest')?.addEventListener('click', () => {
+        this.bridge.advanceSlot(15);
+        this.cb.onSlotChanged(this.bridge.state.slot);
+        this.renderPhone();
+      });
+      this.elPhoneBody.querySelector('#phSlotRow')?.addEventListener('click', e => {
+        const b = (e.target as HTMLElement).closest('button[data-slot]') as HTMLButtonElement | null;
+        if (!b) return;
+        const sl = b.dataset.slot as SlotId;
+        this.bridge.setSlot(sl);
+        this.cb.onSlotChanged(sl);
+        this.renderPhone();
+      });
+      this.elPhoneBody.querySelector('#phPinBtn')?.addEventListener('click', () => {
+        this.closePhone();
+        this.cb.onOpenReport();
+      });
+      return;
+    }
+
+    if (this.activeTab === 'map') {
+      const groups: Array<{ k: 'waterfront' | 'landing' | 'inland'; title: string }> = [
+        { k: 'waterfront', title: 'HOME WATERFRONT (WALKABLE 3D)' },
+        { k: 'landing', title: 'BISCAYNE BAY LANDINGS (RIDE OUT)' },
+        { k: 'inland', title: 'MIAMI INLAND SPOTS (STORY SCENES)' },
+      ];
+      for (const g of groups) {
+        const sec = document.createElement('div');
+        sec.className = 'ph-sec';
+        sec.innerHTML = `<div class="ph-k">${g.title}</div>`;
+        for (const d of MAP_DESTINATIONS.filter(x => x.group === g.k)) {
+          const isStoryChela = d.id === 'casa' && st.openingStep === 2;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = `ph-dest ${isStoryChela ? 'is-obj' : ''}`;
+          card.innerHTML = `
+            <div class="pd-main">
+              <b>${isStoryChela ? '★ ' : ''}${esc(d.name)}</b>
+              <span>${esc(d.subtitle)}</span>
+            </div>
+            <span class="pd-go">${d.group === 'waterfront' ? 'WALK' : d.group === 'landing' ? 'RIDE' : 'VISIT'}</span>
+          `;
+          card.addEventListener('click', () => {
+            this.closePhone();
+            if (d.id === 'casa' && st.openingStep === 2) {
+              this.openStoryBeat('open_chela');
+            } else if (d.walkSpot) {
+              this.cb.onTeleportTo(d.walkSpot.x, d.walkSpot.z);
+            } else if (d.storyBeatId) {
+              this.openStoryBeat(d.storyBeatId);
+            }
+          });
+          sec.appendChild(card);
+        }
+        this.elPhoneBody.appendChild(sec);
+      }
+      return;
+    }
+
+    if (this.activeTab === 'people') {
+      const present = this.bridge.presentOnWaterfront();
+      const presentIds = new Set(present.map(p => p.cast.id));
+
+      const hereSec = document.createElement('div');
+      hereSec.className = 'ph-sec';
+      hereSec.innerHTML = `<div class="ph-k">ON THE WATERFRONT RIGHT NOW (${present.length})</div>`;
+      for (const p of present) {
+        const rel = this.bridge.getRel(p.cast.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `ph-person ${p.isObjective ? 'is-obj' : ''}`;
+        btn.innerHTML = `
+          <div class="pp-main">
+            <b>${p.isObjective ? '★ ' : ''}${esc(p.cast.fullName)}</b>
+            <span>${esc(p.spot.zoneLabel)} · ${esc(p.cast.role)}</span>
+          </div>
+          <div class="pp-meta">
+            <em>Bond ${rel.bond}${p.cast.romance ? ` · ♥ ${rel.spark}` : ''}</em>
+            <span class="pd-go">WALK</span>
+          </div>
+        `;
+        btn.addEventListener('click', () => {
+          this.closePhone();
+          this.cb.onWalkTo(p.spot.x, p.spot.z, p.cast.id);
+        });
+        hereSec.appendChild(btn);
+      }
+      this.elPhoneBody.appendChild(hereSec);
+
+      const awaySec = document.createElement('div');
+      awaySec.className = 'ph-sec';
+      awaySec.innerHTML = `<div class="ph-k">ELSEWHERE IN MIAMI (CHANGE TIME SLOT TO MEET)</div>`;
+      for (const c of CAST_ROSTER.filter(x => !presentIds.has(x.id))) {
+        const slots = Object.keys(c.slots)
+          .map(s => SLOTS.find(x => x.id === s)?.short || s)
+          .join(' / ');
+        const row = document.createElement('div');
+        row.className = 'ph-person is-away';
+        row.innerHTML = `
+          <div class="pp-main">
+            <b>${esc(c.fullName)}</b>
+            <span>${esc(c.offLocation)} · Docks at ${esc(slots || 'Special')}</span>
+          </div>
+        `;
+        awaySec.appendChild(row);
+      }
+      this.elPhoneBody.appendChild(awaySec);
+      return;
+    }
+
+    if (this.activeTab === 'style') {
+      const sec = document.createElement('div');
+      sec.className = 'ph-sec';
+      sec.innerHTML = `<div class="ph-k">SOUTH BEACH 3D HERO WARDROBE (INSTANT SWAP)</div>`;
+      const grid = document.createElement('div');
+      grid.className = 'ph-style-grid';
+      for (const o of HERO_OUTFITS) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `ph-outfit ${st.heroOutfit === o.id ? 'on' : ''}`;
+        b.innerHTML = `<b>${esc(o.label)}</b><span>${esc(o.vibe)}</span>`;
+        b.addEventListener('click', () => {
+          this.bridge.setHeroOutfit(o.id);
+          this.cb.onSelectHeroOutfit(o.id);
+          this.renderPhone();
+        });
+        grid.appendChild(b);
+      }
+      sec.appendChild(grid);
+
+      const skiCard = document.createElement('div');
+      skiCard.className = 'ph-card';
+      skiCard.innerHTML = `
+        <div class="ph-k">MIAMI SKI #40 · BAY 7 SLIP</div>
+        <div class="ph-title">Plate One Hull · Tuned &amp; Fueled</div>
+        <div class="ph-row">
+          <button type="button" class="btn-primary ph-sm" id="phBoardSki">Board #40 &amp; Race</button>
+          <button type="button" class="btn-ghost ph-sm" id="phResetStory">Restart Day 1</button>
+        </div>
+      `;
+      skiCard.querySelector('#phBoardSki')?.addEventListener('click', () => {
+        this.closePhone();
+        this.cb.onOpenQuickRace();
+      });
+      skiCard.querySelector('#phResetStory')?.addEventListener('click', () => {
+        this.bridge.resetStory();
+        this.cb.onSlotChanged(this.bridge.state.slot);
+        this.cb.onSelectHeroOutfit(this.bridge.state.heroOutfit);
+        this.closePhone();
+      });
+      this.elPhoneBody.appendChild(sec);
+      this.elPhoneBody.appendChild(skiCard);
+      return;
+    }
+
+    if (this.activeTab === 'race') {
+      const sec = document.createElement('div');
+      sec.className = 'ph-sec';
+      sec.innerHTML = `<div class="ph-k">FREE-PLAY QUICK LAUNCHER (NEVER ADVANCES STORY CLOCK)</div>`;
+      for (const s of SITES) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ph-dest';
+        b.innerHTML = `
+          <div class="pd-main">
+            <b>${esc(s.name)}</b>
+            <span>${s.laps} laps · ${esc(s.sub)}</span>
+          </div>
+          <span class="pd-go">RACE</span>
+        `;
+        b.addEventListener('click', () => {
+          this.closePhone();
+          this.cb.onOpenQuickRace(s.id);
+        });
+        sec.appendChild(b);
+      }
+      this.elPhoneBody.appendChild(sec);
+    }
+  }
+}
