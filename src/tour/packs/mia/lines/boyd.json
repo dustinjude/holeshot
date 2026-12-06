@@ -1,2518 +1,2627 @@
 {
- "greet": {
-  "-1": {
-   "up": [
-    "Well. You came anyway. That's manners, at least.",
-    "Nothing for you today, but you're welcome to the shade.",
-    "Pleasant out. Let's keep it that way, the both of us."
-   ],
-   "flat": [
-    "Captain.",
-    "You know the way back to your boat.",
-    "I'm told you've made other arrangements. Good luck with them. Truly."
-   ],
-   "down": [
-    "I'm too old to be disappointed twice in one season. Go on.",
-    "Some other tide, Captain. This one's gone out.",
-    "Sit if you like. I won't be much company."
-   ],
-   "cold": [
-    "I do hope your shop stays dry. Roll-up doors are so hard to keep shut.",
-    "Polite of you to call. There's no need to again.",
-    "Give Chela my regards. I've always admired her mango tree."
-   ]
-  },
-  "0": {
-   "up": [
-    "Ah. Captain. Sit where the breeze finds you.",
-    {
-     "x": "Tide's making. Good hour for a talk.",
-     "when": {
-      "leg": "home"
-     }
-    },
-    "Hap's friend from before you were born. He'll have told you worse.",
-    {
-     "x": "You took my freight. I like a person who knows what a favour costs.",
-     "when": {
-      "flag": "mia_boyd_freight"
-     }
-    },
-    {
-     "x": "You came all the way out by boat. Most people only telephone.",
-     "at": "stilt"
-    }
-   ],
-   "flat": [
-    "The water's flat. Folks talk easier when it is.",
-    {
-     "x": "Mind the dock boards. Third one's soft. I keep meaning to see to it.",
-     "at": "stilt"
-    },
-    "I don't get many visitors. The ones I get, I remember.",
-    {
-     "x": "Most people come out here once. The second time, they've decided something.",
-     "at": "stilt"
-    },
-    {
-     "x": "You turned down my freight. The offer's like the tide. It comes back.",
-     "when": {
-      "noflag": "mia_boyd_freight",
-      "leg": [
-       "L0",
-       "L2"
+  "greet": {
+    "0": {
+      "up": [
+        "Ah. Captain. Sit where the breeze finds you.",
+        {
+          "x": "Tide's making. Good hour for a talk.",
+          "when": {
+            "leg": "home"
+          }
+        },
+        "Hap's friend from before you were born. He'll have told you worse.",
+        {
+          "x": "You took my freight. I like a person who knows what a favour costs.",
+          "when": {
+            "flag": "mia_boyd_freight"
+          }
+        },
+        {
+          "x": "You came all the way out by boat. Most people only telephone.",
+          "at": "stilt"
+        }
+      ],
+      "flat": [
+        "The water's flat. Folks talk easier when it is.",
+        {
+          "x": "Mind the dock boards. Third one's soft. I keep meaning to see to it.",
+          "at": "stilt"
+        },
+        "I don't get many visitors. The ones I get, I remember.",
+        {
+          "x": "Most people come out here once. The second time, they've decided something.",
+          "at": "stilt"
+        },
+        {
+          "x": "You turned down my freight. The offer's like the tide. It comes back.",
+          "when": {
+            "noflag": "mia_boyd_freight",
+            "leg": [
+              "L0",
+              "L2"
+            ]
+          }
+        },
+        {
+          "x": "Empty pockets and loud talk do not climb my porch.",
+          "when": {
+            "gate": false
+          }
+        },
+        {
+          "x": "My river money floats your ski now. Mind the tide.",
+          "when": {
+            "faction": "boyd"
+          }
+        },
+        {
+          "x": "Vos dresses you in chrome and sends you south? Cute.",
+          "when": {
+            "faction": "vos"
+          }
+        },
+        {
+          "x": "Paying Bay 7 alone? Let us see how long that lasts.",
+          "when": {
+            "faction": "indie"
+          }
+        }
+      ],
+      "down": [
+        {
+          "x": "Bay's sulking today. Brown water off the river. It'll clear.",
+          "when": {
+            "leg": "home"
+          }
+        },
+        "Forgive me. An old man's mood. Sit, if you're sitting.",
+        "My eyes aren't what they were. Come where I can see you."
+      ],
+      "cold": [
+        "Ah. Company.",
+        "You found your way out. Watch the channel markers going home.",
+        "Kind of you to come. I'll have someone walk you to your boat."
       ]
-     }
-    }
-   ],
-   "down": [
-    {
-     "x": "Bay's sulking today. Brown water off the river. It'll clear.",
-     "when": {
-      "leg": "home"
-     }
     },
-    "Forgive me. An old man's mood. Sit, if you're sitting.",
-    "My eyes aren't what they were. Come where I can see you."
-   ],
-   "cold": [
-    "Ah. Company.",
-    "You found your way out. Watch the channel markers going home.",
-    "Kind of you to come. I'll have someone walk you to your boat."
-   ]
-  },
-  "1": {
-   "up": [
-    "You found me without a guide. Most need one the first year.",
-    "I was on the water by five. Let's not spoil it with business. Yet.",
-    "Sit. There's sweet tea, and I don't pour it for everyone.",
-    {
-     "x": "Mangoes holding up? I'll find more. Out of season is only a price.",
-     "when": {
-      "seen": "boyd_l0run"
-     }
-    },
-    {
-     "x": "The inlet at ebb, under a light. Hap couldn't have done it cleaner.",
-     "when": {
-      "flag": "mia_inlet_rode"
-     }
-    },
-    {
-     "x": "The trailer rides easy with my freight in it. Nothing to fret over.",
-     "when": {
-      "flag": "mia_boyd_freight"
-     }
-    }
-   ],
-   "flat": [
-    {
-     "x": "Wind's going east by dark. You'll want to be home before it does.",
-     "when": {
-      "slot": [
-       "m",
-       "a"
+    "1": {
+      "up": [
+        "You found me without a guide. Most need one the first year.",
+        "I was on the water by five. Let's not spoil it with business. Yet.",
+        "Sit. There's sweet tea, and I don't pour it for everyone.",
+        {
+          "x": "Mangoes holding up? I'll find more. Out of season is only a price.",
+          "when": {
+            "seen": "boyd_l0run"
+          }
+        },
+        {
+          "x": "The inlet at ebb, under a light. Hap couldn't have done it cleaner.",
+          "when": {
+            "flag": "mia_inlet_rode"
+          }
+        },
+        {
+          "x": "The trailer rides easy with my freight in it. Nothing to fret over.",
+          "when": {
+            "flag": "mia_boyd_freight"
+          }
+        },
+        {
+          "x": "Good hull, clean run. My kind of rider.",
+          "when": {
+            "faction": "boyd"
+          }
+        },
+        {
+          "x": "Settled that cut line at Haulover yourself? Smart.",
+          "when": {
+            "route": "g2:water"
+          }
+        },
+        {
+          "x": "You took the moto band clean. Money talks loud.",
+          "when": {
+            "route": "g4:fix"
+          }
+        }
+      ],
+      "flat": [
+        {
+          "x": "Wind's going east by dark. You'll want to be home before it does.",
+          "when": {
+            "slot": [
+              "m",
+              "a"
+            ]
+          }
+        },
+        "You keep good hours for a racer. I notice these things.",
+        "The tide doesn't hurry and it's never late. I try to be the same.",
+        {
+          "x": "Fuel and gossip. The only two things this dock sells honestly.",
+          "at": "marina"
+        },
+        {
+          "x": "I hear Nico beat you at dawn. I'd have given you better odds, Captain.",
+          "when": {
+            "flag": "mia_nico_owe200"
+          }
+        },
+        {
+          "x": "You aired dirty laundry on camera. Bad for business.",
+          "when": {
+            "route": "g2:expose"
+          }
+        },
+        {
+          "x": "Held the leverage instead of shouting. You learn fast.",
+          "when": {
+            "route": "g2:leverage"
+          }
+        },
+        {
+          "x": "Refused forty grand to stay saintly. Expensive hobby.",
+          "when": {
+            "route": "g4:clean"
+          }
+        }
+      ],
+      "down": [
+        "Another fishing guide gone. Sixty years on the flats. They're burying my dock.",
+        {
+          "x": "Some days the bay looks like a photograph of itself. Today's one.",
+          "when": {
+            "leg": "home"
+          }
+        },
+        "Sit with me a minute. Neither of us has to say anything clever."
+      ],
+      "cold": [
+        "You've got a long ride back. I won't keep you.",
+        "Good of you to stop, Captain. Mind the shallows going out. They shift.",
+        "We're square for today. That's all a man can ask of a day.",
+        {
+          "x": "No hard feelings about the inlet. I said so, and I meant it.",
+          "when": {
+            "flag": "mia_inlet_no"
+          }
+        },
+        {
+          "x": "You pocketed my book and won anyway. Bold mistake.",
+          "when": {
+            "route": "g4:cross"
+          }
+        }
       ]
-     }
     },
-    "You keep good hours for a racer. I notice these things.",
-    "The tide doesn't hurry and it's never late. I try to be the same.",
-    {
-     "x": "Fuel and gossip. The only two things this dock sells honestly.",
-     "at": "marina"
-    },
-    {
-     "x": "I hear Nico beat you at dawn. I'd have given you better odds, Captain.",
-     "when": {
-      "flag": "mia_nico_owe200"
-     }
-    }
-   ],
-   "down": [
-    "Another fishing guide gone. Sixty years on the flats. They're burying my dock.",
-    {
-     "x": "Some days the bay looks like a photograph of itself. Today's one.",
-     "when": {
-      "leg": "home"
-     }
-    },
-    "Sit with me a minute. Neither of us has to say anything clever."
-   ],
-   "cold": [
-    "You've got a long ride back. I won't keep you.",
-    "Good of you to stop, Captain. Mind the shallows going out. They shift.",
-    "We're square for today. That's all a man can ask of a day.",
-    {
-     "x": "No hard feelings about the inlet. I said so, and I meant it.",
-     "when": {
-      "flag": "mia_inlet_no"
-     }
-    }
-   ]
-  },
-  "2": {
-   "up": [
-    "There's my favourite risk. Sit, Captain, sit.",
-    "The book liked you this week. So did I, which is rarer.",
-    "You ride like somebody who's been told no. I know the type. Sit.",
-    {
-     "x": "Your trailer rides light now, Captain. A bargain's a bargain.",
-     "when": {
-      "flag": "mia_inlet_terms"
-     }
-    },
-    {
-     "x": "A little prayer card turned up in my mailbox. Strange world. Take it.",
-     "when": {
-      "flag": "mia_card_asked"
-     }
-    }
-   ],
-   "flat": [
-    "Water's glass till ten. After that the bay belongs to the tourists.",
-    "I watched your practice laps. A man learns a lot from the third lap.",
-    "Hap taught you to read chop. He taught me too, once. Different chop.",
-    "Sergeant Brito has wanted me for fifteen years. I find it flattering.",
-    "Teo sends his regards. Teo sends everybody's regards. It's his gift.",
-    {
-     "x": "Fuel's robbery this year, and nobody ever gets a day in court for it.",
-     "at": "marina"
-    },
-    {
-     "x": "Every boat on this dock owes somebody. Some of them owe me. Lovely day.",
-     "at": "marina"
-    },
-    {
-     "x": "Any sign of that old paper? No hurry. Paper keeps.",
-     "when": {
-      "flag": "mia_boyd_paper",
-      "noflag": "mia_ledger_found"
-     }
-    }
-   ],
-   "down": [
-    "Every storm, I count my pilings. Every year there's one fewer.",
-    "I'm tired today. Don't let it go to your head.",
-    "Sit. I've been thinking about Hap, and I'd rather not do it alone."
-   ],
-   "cold": [
-    "You've been talking to people. That's your right. Everybody talks to people.",
-    "The bay's a small place. Everybody's somebody's neighbour.",
-    "I've sent something round to your shop. No occasion. I like to be thought of.",
-    {
-     "x": "Hap's well, I trust? I've done as you asked. Nobody's been near him.",
-     "when": {
-      "flag": "mia_boyd_hapwarn"
-     }
-    }
-   ]
-  },
-  "3": {
-   "up": [
-    {
-     "x": "The bay looks better with somebody worth watching on it.",
-     "when": {
-      "leg": "home"
-     }
-    },
-    "I told Teo you're the best money I've laid this year. He sulked.",
-    "Sit in my chair. Go on. See how the world looks from it.",
-    "I was young once. Worse judgement, better knees.",
-    "Forty-odd years running this book and I still enjoy a surprise. You're one.",
-    {
-     "x": "Mangoes again. I can't help myself. They're on the dock. Take them.",
-     "at": "stilt"
-    }
-   ],
-   "flat": [
-    "The water's the only honest party to any deal. Remember that, Captain.",
-    {
-     "x": "Every pier on this bay, I've tied up to. Half of them aren't there anymore.",
-     "when": {
-      "leg": "home"
-     }
-    },
-    "I don't keep many friends. I keep good ones, and I keep them a long time.",
-    "Your odds are moving. Not the way the paddock thinks. The way I like.",
-    {
-     "x": "There's a heron on the third piling. Same bird for years. I admire patience.",
-     "at": "stilt"
-    },
-    {
-     "x": "Rafael sells beautiful boats on money that isn't his. He's not the only one.",
-     "when": {
-      "leg": [
-       "L7",
-       "R8"
+    "2": {
+      "up": [
+        "There's my favourite risk. Sit, Captain, sit.",
+        "The book liked you this week. So did I, which is rarer.",
+        "You ride like somebody who's been told no. I know the type. Sit.",
+        {
+          "x": "Your trailer rides light now, Captain. A bargain's a bargain.",
+          "when": {
+            "flag": "mia_inlet_terms"
+          }
+        },
+        {
+          "x": "A little prayer card turned up in my mailbox. Strange world. Take it.",
+          "when": {
+            "flag": "mia_card_asked"
+          }
+        },
+        {
+          "x": "You buried Nico on open water. My book cleaned up.",
+          "when": {
+            "fork": {
+              "nico": "won"
+            }
+          }
+        }
+      ],
+      "flat": [
+        "Water's glass till ten. After that the bay belongs to the tourists.",
+        "I watched your practice laps. A man learns a lot from the third lap.",
+        "Hap taught you to read chop. He taught me too, once. Different chop.",
+        "Sergeant Brito has wanted me for fifteen years. I find it flattering.",
+        "Teo sends his regards. Teo sends everybody's regards. It's his gift.",
+        {
+          "x": "Fuel's robbery this year, and nobody ever gets a day in court for it.",
+          "at": "marina"
+        },
+        {
+          "x": "Every boat on this dock owes somebody. Some of them owe me. Lovely day.",
+          "at": "marina"
+        },
+        {
+          "x": "Any sign of that old paper? No hurry. Paper keeps.",
+          "when": {
+            "flag": "mia_boyd_paper",
+            "noflag": "mia_ledger_found"
+          }
+        }
+      ],
+      "down": [
+        "Every storm, I count my pilings. Every year there's one fewer.",
+        "I'm tired today. Don't let it go to your head.",
+        "Sit. I've been thinking about Hap, and I'd rather not do it alone."
+      ],
+      "cold": [
+        "You've been talking to people. That's your right. Everybody talks to people.",
+        "The bay's a small place. Everybody's somebody's neighbour.",
+        "I've sent something round to your shop. No occasion. I like to be thought of.",
+        {
+          "x": "Hap's well, I trust? I've done as you asked. Nobody's been near him.",
+          "when": {
+            "flag": "mia_boyd_hapwarn"
+          }
+        }
       ]
-     }
     },
-    {
-     "x": "Sterling's very good with money he hasn't got yet. It's a talent.",
-     "when": {
-      "leg": [
-       "R8"
+    "3": {
+      "up": [
+        {
+          "x": "The bay looks better with somebody worth watching on it.",
+          "when": {
+            "leg": "home"
+          }
+        },
+        "I told Teo you're the best money I've laid this year. He sulked.",
+        "Sit in my chair. Go on. See how the world looks from it.",
+        "I was young once. Worse judgement, better knees.",
+        "Forty-odd years running this book and I still enjoy a surprise. You're one.",
+        {
+          "x": "Mangoes again. I can't help myself. They're on the dock. Take them.",
+          "at": "stilt"
+        }
+      ],
+      "flat": [
+        "The water's the only honest party to any deal. Remember that, Captain.",
+        {
+          "x": "Every pier on this bay, I've tied up to. Half of them aren't there anymore.",
+          "when": {
+            "leg": "home"
+          }
+        },
+        "I don't keep many friends. I keep good ones, and I keep them a long time.",
+        "Your odds are moving. Not the way the paddock thinks. The way I like.",
+        {
+          "x": "There's a heron on the third piling. Same bird for years. I admire patience.",
+          "at": "stilt"
+        },
+        {
+          "x": "Rafael sells beautiful boats on money that isn't his. He's not the only one.",
+          "when": {
+            "leg": [
+              "L7",
+              "R8"
+            ]
+          }
+        },
+        {
+          "x": "Sterling's very good with money he hasn't got yet. It's a talent.",
+          "when": {
+            "leg": [
+              "R8"
+            ]
+          }
+        },
+        {
+          "x": "I send the broadcast truck flowers every round. Nobody's asked who from.",
+          "when": {
+            "leg": [
+              "L7",
+              "R8"
+            ]
+          }
+        }
+      ],
+      "down": [
+        "Old men get to be tired. It's the one privilege they leave us.",
+        "Hap won't take my calls. Thirty-some years, and he's still right not to.",
+        {
+          "x": "Sit with me while the light goes. I don't ask for much else.",
+          "when": {
+            "slot": "e"
+          }
+        }
+      ],
+      "cold": [
+        "I'd hoped for better, Captain. Hope's a poor investment. I know that.",
+        "You've been ashore too long. People forget the tide when they're ashore.",
+        "I expect we'll both be at the finals. Everyone's at the finals.",
+        {
+          "x": "Straight riding. I hear it's very satisfying. I hear it doesn't pay.",
+          "when": {
+            "flag": "mia_sunday_no"
+          }
+        }
       ]
-     }
     },
-    {
-     "x": "I send the broadcast truck flowers every round. Nobody's asked who from.",
-     "when": {
-      "leg": [
-       "L7",
-       "R8"
+    "-1": {
+      "up": [
+        "Well. You came anyway. That's manners, at least.",
+        "Nothing for you today, but you're welcome to the shade.",
+        "Pleasant out. Let's keep it that way, the both of us."
+      ],
+      "flat": [
+        "Captain.",
+        "You know the way back to your boat.",
+        "I'm told you've made other arrangements. Good luck with them. Truly."
+      ],
+      "down": [
+        "I'm too old to be disappointed twice in one season. Go on.",
+        "Some other tide, Captain. This one's gone out.",
+        "Sit if you like. I won't be much company."
+      ],
+      "cold": [
+        "I do hope your shop stays dry. Roll-up doors are so hard to keep shut.",
+        "Polite of you to call. There's no need to again.",
+        "Give Chela my regards. I've always admired her mango tree.",
+        {
+          "x": "You crossed my line on Sunday. The river remembers.",
+          "when": {
+            "route": "g4:cross"
+          }
+        }
       ]
-     }
     }
-   ],
-   "down": [
-    "Old men get to be tired. It's the one privilege they leave us.",
-    "Hap won't take my calls. Thirty-some years, and he's still right not to.",
-    {
-     "x": "Sit with me while the light goes. I don't ask for much else.",
-     "when": {
-      "slot": "e"
-     }
-    }
-   ],
-   "cold": [
-    "I'd hoped for better, Captain. Hope's a poor investment. I know that.",
-    "You've been ashore too long. People forget the tide when they're ashore.",
-    "I expect we'll both be at the finals. Everyone's at the finals.",
-    {
-     "x": "Straight riding. I hear it's very satisfying. I hear it doesn't pay.",
-     "when": {
-      "flag": "mia_sunday_no"
-     }
-    }
-   ]
-  }
- },
- "chats": [
-  {
-   "id": "boyd_c_book",
-   "ask": "Ask how the book works",
-   "st": 0,
-   "line": "People want to know what happens next. I tell them what it costs to guess.",
-   "opts": [
-    {
-     "t": "\"Who bets against me?\"",
-     "tone": "bold",
-     "fx": {
-      "t": 2
-     },
-     "r": "\"Everybody, until they don't. That's where the money is.\""
-    },
-    {
-     "t": "\"Sounds lonely.\"",
-     "tone": "honest",
-     "fx": {
-      "b": 2
-     },
-     "r": "He looks at you a long moment. \"It's quiet. Quiet isn't lonely.\""
-    },
-    {
-     "t": "Not my business",
-     "tone": "cool",
-     "fx": {
-      "b": 1
-     },
-     "r": "\"Good answer. Wrong, but good.\""
-    }
-   ]
   },
-  {
-   "id": "boyd_c_hap",
-   "ask": "Ask about Hap",
-   "st": 1,
-   "when": {
-    "t": 30
-   },
-   "line": "Hap and I ran this bay before the bridges had lights. Ask him who was faster.",
-   "opts": [
+  "chats": [
     {
-     "t": "\"Did you ever visit him inside?\"",
-     "tone": "honest",
-     "fx": {
-      "know": 1,
-      "t": 3
-     },
-     "r": "He paid Hap's lawyer in 1988. He never once visited. He says both like weather."
+      "id": "boyd_c_book",
+      "ask": "Ask how the book works",
+      "st": 0,
+      "line": "People want to know what happens next. I tell them what it costs to guess.",
+      "opts": [
+        {
+          "t": "\"Who bets against me?\"",
+          "tone": "bold",
+          "fx": {
+            "t": 2
+          },
+          "r": "\"Everybody, until they don't. That's where the money is.\""
+        },
+        {
+          "t": "\"Sounds lonely.\"",
+          "tone": "honest",
+          "fx": {
+            "b": 2
+          },
+          "r": "He looks at you a long moment. \"It's quiet. Quiet isn't lonely.\""
+        },
+        {
+          "t": "Not my business",
+          "tone": "cool",
+          "fx": {
+            "b": 1
+          },
+          "r": "\"Good answer. Wrong, but good.\""
+        }
+      ]
     },
     {
-     "t": "\"He says it was him.\"",
-     "tone": "funny",
-     "fx": {
-      "b": 3
-     },
-     "r": "\"He would. He's been wrong about it for forty years.\""
+      "id": "boyd_c_hap",
+      "ask": "Ask about Hap",
+      "st": 1,
+      "when": {
+        "t": 30
+      },
+      "line": "Hap and I ran this bay before the bridges had lights. Ask him who was faster.",
+      "opts": [
+        {
+          "t": "\"Did you ever visit him inside?\"",
+          "tone": "honest",
+          "fx": {
+            "know": 1,
+            "t": 3
+          },
+          "r": "He paid Hap's lawyer in 1988. He never once visited. He says both like weather."
+        },
+        {
+          "t": "\"He says it was him.\"",
+          "tone": "funny",
+          "fx": {
+            "b": 3
+          },
+          "r": "\"He would. He's been wrong about it for forty years.\""
+        },
+        {
+          "t": "Let it lie",
+          "tone": "cool",
+          "fx": {
+            "b": 1
+          }
+        }
+      ]
     },
     {
-     "t": "Let it lie",
-     "tone": "cool",
-     "fx": {
-      "b": 1
-     }
+      "id": "boyd_c_1979",
+      "ask": "Ask why he started the book",
+      "st": 2,
+      "when": {
+        "t": 50
+      },
+      "line": "1979. A promoter in the Keys paid my purse with a cheque made of air.",
+      "opts": [
+        {
+          "t": "\"So you became the bank.\"",
+          "tone": "honest",
+          "fx": {
+            "know": 2,
+            "t": 4
+          },
+          "r": "\"I became the bank. Nobody's paid me in air since.\""
+        },
+        {
+          "t": "\"And the promoter?\"",
+          "tone": "bold",
+          "fx": {
+            "b": 2
+          },
+          "r": "\"Sells condos on the Gulf side. I send him a card every Christmas. Unsigned.\""
+        },
+        {
+          "t": "\"Everybody has a 1979.\"",
+          "tone": "cool",
+          "fx": {
+            "b": 2
+          },
+          "r": "\"Most people don't build a house on it.\""
+        }
+      ]
+    },
+    {
+      "id": "boyd_c_season",
+      "ask": "Ask what he sees in you",
+      "st": 0,
+      "line": "A rider who needs money and hasn't sold anything yet. Best price there is.",
+      "opts": [
+        {
+          "t": "\"I'm not for sale.\"",
+          "tone": "bold",
+          "fx": {
+            "b": 2,
+            "t": 1
+          },
+          "r": "\"Everything's for sale. Some of it just isn't mine to buy.\""
+        },
+        {
+          "t": "\"What would it cost?\"",
+          "tone": "cool",
+          "fx": {
+            "b": 3,
+            "t": -1
+          },
+          "r": "\"Less than you think, more than you'd like. Ask me again when you're winning.\""
+        },
+        {
+          "t": "Ask about Camille instead",
+          "tone": "funny",
+          "fx": {
+            "b": 1
+          },
+          "r": "\"Camille's odds are none of your business. They're very much mine.\""
+        }
+      ]
+    },
+    {
+      "id": "boyd_c_back",
+      "ask": "Ask to start over",
+      "st": -1,
+      "line": "Start over? Nothing on the water starts over. It just comes round again.",
+      "opts": [
+        {
+          "t": "\"Then I'll come round again.\"",
+          "tone": "honest",
+          "fx": {
+            "t": 6
+          },
+          "r": "\"So you will. The tide does. I've never once held it against the tide.\""
+        },
+        {
+          "t": "Help him tie off the boat",
+          "tone": "sweet",
+          "fx": {
+            "t": 3,
+            "b": 2
+          },
+          "r": "He watches your knots and doesn't correct them. From Boyd, that's something."
+        },
+        {
+          "t": "\"You need me more than I need you.\"",
+          "tone": "bold",
+          "fx": {
+            "t": 1
+          },
+          "r": "\"Need's a strong word. I'll allow 'could use'. Sit down.\""
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "boyd_c_1979",
-   "ask": "Ask why he started the book",
-   "st": 2,
-   "when": {
-    "t": 50
-   },
-   "line": "1979. A promoter in the Keys paid my purse with a cheque made of air.",
-   "opts": [
-    {
-     "t": "\"So you became the bank.\"",
-     "tone": "honest",
-     "fx": {
-      "know": 2,
-      "t": 4
-     },
-     "r": "\"I became the bank. Nobody's paid me in air since.\""
+  ],
+  "react": {
+    "listen": {
+      "up": [
+        "Go on. I've got all the tide in the world.",
+        "Tell it the long way. The short way's for court.",
+        "Keep talking. Half this bay talks too much, you do not."
+      ],
+      "flat": [
+        "I'm listening. I listen for a living.",
+        "Take your time. The bay isn't going anywhere."
+      ],
+      "down": [
+        "Say it plain. I'll hear it plain.",
+        "Slowly, now. Bad news doesn't improve with speed."
+      ]
     },
-    {
-     "t": "\"And the promoter?\"",
-     "tone": "bold",
-     "fx": {
-      "b": 2
-     },
-     "r": "\"Sells condos on the Gulf side. I send him a card every Christmas. Unsigned.\""
-    },
-    {
-     "t": "\"Everybody has a 1979.\"",
-     "tone": "cool",
-     "fx": {
-      "b": 2
-     },
-     "r": "\"Most people don't build a house on it.\""
+    "joke": {
+      "up": [
+        "Ha. That's good. I'll steal it and never credit you.",
+        "You'd have done well in '75. We laughed more then. Less money.",
+        "Sharp tongue. Careful where you point it after dark."
+      ],
+      "flat": [
+        "That's funny. I'll laugh at it on the boat home.",
+        "Hap told that one better. In 1983.",
+        "Save the comedy for Brickell. Down here we count cash."
+      ],
+      "down": [
+        "Not today. But keep it. I'll want it next week.",
+        "Kind of you to try."
+      ]
     }
-   ]
   },
-  {
-   "id": "boyd_c_season",
-   "ask": "Ask what he sees in you",
-   "st": 0,
-   "line": "A rider who needs money and hasn't sold anything yet. Best price there is.",
-   "opts": [
-    {
-     "t": "\"I'm not for sale.\"",
-     "tone": "bold",
-     "fx": {
-      "b": 2,
-      "t": 1
-     },
-     "r": "\"Everything's for sale. Some of it just isn't mine to buy.\""
-    },
-    {
-     "t": "\"What would it cost?\"",
-     "tone": "cool",
-     "fx": {
-      "b": 3,
-      "t": -1
-     },
-     "r": "\"Less than you think, more than you'd like. Ask me again when you're winning.\""
-    },
-    {
-     "t": "Ask about Camille instead",
-     "tone": "funny",
-     "fx": {
-      "b": 1
-     },
-     "r": "\"Camille's odds are none of your business. They're very much mine.\""
-    }
-   ]
-  },
-  {
-   "id": "boyd_c_back",
-   "ask": "Ask to start over",
-   "st": -1,
-   "line": "Start over? Nothing on the water starts over. It just comes round again.",
-   "opts": [
-    {
-     "t": "\"Then I'll come round again.\"",
-     "tone": "honest",
-     "fx": {
-      "t": 6
-     },
-     "r": "\"So you will. The tide does. I've never once held it against the tide.\""
-    },
-    {
-     "t": "Help him tie off the boat",
-     "tone": "sweet",
-     "fx": {
-      "t": 3,
-      "b": 2
-     },
-     "r": "He watches your knots and doesn't correct them. From Boyd, that's something."
-    },
-    {
-     "t": "\"You need me more than I need you.\"",
-     "tone": "bold",
-     "fx": {
-      "t": 1
-     },
-     "r": "\"Need's a strong word. I'll allow 'could use'. Sit down.\""
-    }
-   ]
-  }
- ],
- "react": {
-  "listen": {
-   "up": [
-    "Go on. I've got all the tide in the world.",
-    "Tell it the long way. The short way's for court."
-   ],
-   "flat": [
-    "I'm listening. I listen for a living.",
-    "Take your time. The bay isn't going anywhere."
-   ],
-   "down": [
-    "Say it plain. I'll hear it plain.",
-    "Slowly, now. Bad news doesn't improve with speed."
-   ]
-  },
-  "joke": {
-   "up": [
-    "Ha. That's good. I'll steal it and never credit you.",
-    "You'd have done well in '75. We laughed more then. Less money."
-   ],
-   "flat": [
-    "That's funny. I'll laugh at it on the boat home.",
-    "Hap told that one better. In 1983."
-   ],
-   "down": [
-    "Not today. But keep it. I'll want it next week.",
-    "Kind of you to try."
-   ]
-  }
- },
- "race": {
-  "win": [
-   "Your odds just shortened. So did my patience.",
-   "First. I'll have to reprice the whole season, and I'd planned on fishing.",
-   "A win. Lovely. Now everybody wants a piece of you. Mind which piece."
-  ],
-  "pod": [
-   "A box. Nice price on that, if anyone had asked me first.",
-   "Up on the box. The paddock's talking. Let it talk."
-  ],
-  "pts": [
-   "Points. Steady water. I like a rider who doesn't make me rewrite things.",
-   "Middle of the pack is where the money hides. Remember that."
-  ],
-  "back": [
-   "Interesting.",
-   "The back of the field. Some days that's worth more than the front. To somebody."
-  ],
-  "dnf": [
-   "The water took it. It takes from all of us. Are you whole?",
-   "No finish. I had a feeling. I always have a feeling. It's my job."
-  ],
-  "crash": [
-   "I saw it go over. I stood up. I haven't stood for a race since '86.",
-   "Get looked at. Then call me. In that order."
-  ],
-  "ahead": {
-   "camille": {
+  "race": {
     "win": [
-     "Ahead of Camille, and first. Somebody in Europe is having a bad evening."
+      "Your odds just shortened. So did my patience.",
+      "First. I'll have to reprice the whole season, and I'd planned on fishing.",
+      "A win. Lovely. Now everybody wants a piece of you. Mind which piece."
     ],
     "pod": [
-     "Ahead of Camille. I noticed. I notice everything with a price on it."
+      "A box. Nice price on that, if anyone had asked me first.",
+      "Up on the box. The paddock's talking. Let it talk."
     ],
     "pts": [
-     "Camille behind you. The market hates surprises. I adore them."
-    ]
-   },
-   "nico": {
-    "pod": [
-     "Nico behind you. Rafael will hear of it. So will his bank."
-    ],
-    "pts": [
-     "Ahead of Nico. Rafael will be in a mood at the showroom tomorrow."
-    ]
-   }
-  },
-  "behind": {
-   "camille": {
-    "pod": [
-     "Camille ahead again. Everybody prices that in now. That's my problem."
-    ],
-    "pts": [
-     "Camille ahead of you. Predictable. Predictable pays poorly."
+      "Points. Steady water. I like a rider who doesn't make me rewrite things.",
+      "Middle of the pack is where the money hides. Remember that."
     ],
     "back": [
-     "Camille up front, you at the back. That's the price everyone expected."
-    ]
-   },
-   "nico": {
-    "pts": [
-     "Nico ahead. Rafael will buy the whole paddock a drink on borrowed money."
-    ]
-   }
-  },
-  "remote": {
-   "win": [
-    "Watched it from the porch. The pelicans and I are revising our opinions.",
-    "A win, all that way off. I had you at nine to one. Pity, for me."
-   ],
-   "pod": [
-    "Podium. I'll take my tea on the porch in your honour.",
-    "A fine afternoon's work. The paddock will want to know your price now."
-   ],
-   "pts": [
-    "Points. Sensible. Sensible pays slow, but it pays.",
-    "Steady. I poured a second glass of tea anyway. Any excuse."
-   ],
-   "back": [
-    "Interesting. I'll be thinking about that one all week.",
-    "A long day for you. A short one for my ledger. Rest."
-   ],
-   "dnf": [
-    "No finish. Rest. The water will still be there, more's the pity.",
-    "Heard the news. Tell me nothing's broken. Then tell me honestly."
-   ],
-   "crash": [
-    "I watched you go in. Send me one word. Any word will do.",
-    "Have your crew chief call me if the doctors are slow. I know doctors."
-   ]
-  }
- },
- "beats": [
-  {
-   "id": "boyd_l0run",
-   "leg": "L0",
-   "wd": 5,
-   "slot": "n",
-   "fixed": true,
-   "at": "riveryard",
-   "var": "mia_flash",
-   "pri": 2,
-   "when": {
-    "flag": "mia_boyd_freight"
-   },
-   "title": "Lights off",
-   "scene": [
-    {
-     "bg": "riveryard",
-     "light": "night",
-     "who": [
-      [
-       "boyd",
-       "flat"
-      ]
-     ],
-     "tag": [
-      "run"
-     ],
-     "shot": "Boyd Kittredge in a faded long-sleeved fishing shirt and long-billed cap waits on the river yard bulkhead at night beside a moored center-console.",
-     "cap": "Quarter to two. The river's black. Boyd has been early so long it looks on time."
-    },
-    {
-     "bg": "riveryard",
-     "light": "night",
-     "who": [
-      [
-       "boyd",
-       "up"
-      ]
-     ],
-     "tag": [
-      "run"
-     ],
-     "shot": "Boyd Kittredge under sodium light at night on the river yard bulkhead, holding a ski key on a cork float out toward the camera, faintly smiling.",
-     "say": [
-      [
-       "boyd",
-       "One case, one ride, one man waiting at the far end. Don't open it, Captain."
-      ]
-     ]
-    },
-    {
-     "kind": "insert",
-     "insert": "caseseal",
-     "tag": [
-      "run"
-     ],
-     "cap": "A seal on a latch. You don't ask what it closes. Boyd doesn't offer."
-    },
-    {
-     "kind": "phone",
-     "who": [
-      [
-       "rory",
-       "cold"
-      ]
-     ],
-     "tag": [
-      "run"
-     ],
-     "say": [
-      [
-       "rory",
-       "I'm on this line the whole way. You breathe when I say breathe."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Take the key",
-     "tone": "cool",
-     "fx": {
-      "run": "mia_r_flash",
-      "b": 3
-     }
-    },
-    {
-     "t": "\"What do I call you, after?\"",
-     "tone": "bold",
-     "fx": {
-      "run": "mia_r_flash",
-      "b": 2,
-      "t": 2
-     },
-     "then": [
-      {
-       "bg": "riveryard",
-       "light": "night",
-       "who": [
-        [
-         "boyd",
-         "up"
+      "Interesting.",
+      "The back of the field. Some days that's worth more than the front. To somebody."
+    ],
+    "dnf": [
+      "The water took it. It takes from all of us. Are you whole?",
+      "No finish. I had a feeling. I always have a feeling. It's my job."
+    ],
+    "crash": [
+      "I saw it go over. I stood up. I haven't stood for a race since '86.",
+      "Get looked at. Then call me. In that order."
+    ],
+    "ahead": {
+      "camille": {
+        "win": [
+          "Ahead of Camille, and first. Somebody in Europe is having a bad evening."
+        ],
+        "pod": [
+          "Ahead of Camille. I noticed. I notice everything with a price on it."
+        ],
+        "pts": [
+          "Camille behind you. The market hates surprises. I adore them."
         ]
-       ],
-       "tag": [
-        "run"
-       ],
-       "shot": "Boyd Kittredge on the river yard bulkhead at night, touching the long bill of his cap toward the camera, sodium light behind him.",
-       "say": [
-        [
-         "boyd",
-         "Boyd will do, Captain. I'll know your name by morning. Go on."
+      },
+      "nico": {
+        "pod": [
+          "Nico behind you. Rafael will hear of it. So will his bank."
+        ],
+        "pts": [
+          "Ahead of Nico. Rafael will be in a mood at the showroom tomorrow."
         ]
-       ]
       }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "boyd_inlet",
-   "leg": "L4",
-   "wd": 4,
-   "slot": "n",
-   "fixed": true,
-   "at": "riveryard",
-   "when": {
-    "debt": true
-   },
-   "title": "The inlet",
-   "scene": [
-    {
-     "bg": "riveryard",
-     "light": "night",
-     "who": [
-      [
-       "boyd",
-       "flat"
+    },
+    "behind": {
+      "camille": {
+        "pod": [
+          "Camille ahead again. Everybody prices that in now. That's my problem."
+        ],
+        "pts": [
+          "Camille ahead of you. Predictable. Predictable pays poorly."
+        ],
+        "back": [
+          "Camille up front, you at the back. That's the price everyone expected."
+        ]
+      },
+      "nico": {
+        "pts": [
+          "Nico ahead. Rafael will buy the whole paddock a drink on borrowed money."
+        ]
+      }
+    },
+    "remote": {
+      "win": [
+        "Watched it from the porch. The pelicans and I are revising our opinions.",
+        "A win, all that way off. I had you at nine to one. Pity, for me."
+      ],
+      "pod": [
+        "Podium. I'll take my tea on the porch in your honour.",
+        "A fine afternoon's work. The paddock will want to know your price now."
+      ],
+      "pts": [
+        "Points. Sensible. Sensible pays slow, but it pays.",
+        "Steady. I poured a second glass of tea anyway. Any excuse."
+      ],
+      "back": [
+        "Interesting. I'll be thinking about that one all week.",
+        "A long day for you. A short one for my ledger. Rest."
+      ],
+      "dnf": [
+        "No finish. Rest. The water will still be there, more's the pity.",
+        "Heard the news. Tell me nothing's broken. Then tell me honestly."
+      ],
+      "crash": [
+        "I watched you go in. Send me one word. Any word will do.",
+        "Have your crew chief call me if the doctors are slow. I know doctors."
       ]
-     ],
-     "tag": [
-      "run"
-     ],
-     "shot": "Boyd Kittredge in his long-billed cap and faded fishing shirt at the river yard bulkhead at night, a distant spotlight beam sweeping the water.",
-     "cap": "Near midnight. A spotlight is working the river mouth, slow and patient.",
-     "v": [
-      {
-       "when": {
+    }
+  },
+  "beats": [
+    {
+      "id": "boyd_l0run",
+      "leg": "L0",
+      "wd": 5,
+      "slot": "n",
+      "fixed": true,
+      "at": "riveryard",
+      "var": "mia_flash",
+      "pri": 2,
+      "when": {
         "flag": "mia_boyd_freight"
-       },
-       "cap": "Freight all season, he said in November. This is what freight costs."
-      }
-     ]
-    },
-    {
-     "bg": "riveryard",
-     "light": "night",
-     "who": [
-      [
-       "boyd",
-       "up"
-      ]
-     ],
-     "tag": [
-      "run"
-     ],
-     "shot": "Boyd Kittredge pointing downriver toward the dark inlet at night, his other hand in his trouser pocket, freighters lit across the water.",
-     "say": [
-      [
-       "boyd",
-       "A boat's waiting outside the inlet. The ebb's running hard. You know the inlet."
-      ]
-     ],
-     "v": [
-      {
-       "when": {
-        "flag": "mia_hap_lesson3"
-       },
-       "say": [
-        [
-         "boyd",
-         "Hap showed you the inlet at ebb. I'd hoped he would. He taught me there too."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "bg": "riveryard",
-     "light": "night",
-     "who": [
-      [
-       "boyd",
-       "flat"
-      ]
-     ],
-     "tag": [
-      "run"
-     ],
-     "shot": "Boyd Kittredge close under sodium light at night, pale eyes calm, one hand resting on a sealed black hard case on the bulkhead.",
-     "say": [
-      [
-       "boyd",
-       "Three thousand if it's quiet. Twelve if the light finds you and you lose it."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Ride it",
-     "tone": "bold",
-     "fx": {
-      "run": "mia_r_inlet",
-      "flag": "mia_inlet_rode",
-      "b": 3
-     }
-    },
-    {
-     "t": "\"I'll ride it. Then the trailer's mine again.\"",
-     "tone": "cool",
-     "need": {
-      "flag": "mia_boyd_freight"
-     },
-     "fx": {
-      "run": "mia_r_inlet",
-      "flag": [
-       "mia_inlet_rode",
-       "mia_inlet_terms"
-      ],
-      "t": 3
-     },
-     "then": [
-      {
-       "bg": "riveryard",
-       "light": "night",
-       "who": [
-        [
-         "boyd",
-         "up"
-        ]
-       ],
-       "tag": [
-        "run"
-       ],
-       "shot": "Boyd Kittredge laughing quietly on the river yard bulkhead at night, one hand raised palm out toward the camera, sodium light above.",
-       "say": [
-        [
-         "boyd",
-         "A bargainer. Hap would be proud, and furious. Agreed."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "t": "\"I'll ride it. Then we're square.\"",
-     "tone": "cool",
-     "need": {
-      "noflag": "mia_boyd_freight"
-     },
-     "fx": {
-      "run": "mia_r_inlet",
-      "flag": "mia_inlet_rode",
-      "debt": {
-       "boyd": "clear"
       },
-      "t": 3
-     },
-     "then": [
-      {
-       "bg": "riveryard",
-       "light": "night",
-       "who": [
-        [
-         "boyd",
-         "up"
-        ]
-       ],
-       "tag": [
-        "run"
-       ],
-       "shot": "Boyd Kittredge laughing quietly on the river yard bulkhead at night, one hand raised palm out toward the camera, sodium light above.",
-       "say": [
-        [
-         "boyd",
-         "A bargainer. Hap would be proud, and furious. Agreed."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "t": "Turn it down",
-     "tone": "honest",
-     "remember": "boyd",
-     "fx": {
-      "flag": "mia_inlet_no",
-      "b": -6,
-      "t": -6,
-      "mood": -10
-     },
-     "then": [
-      {
-       "bg": "riveryard",
-       "light": "night",
-       "who": [
-        [
-         "boyd",
-         "cold"
-        ]
-       ],
-       "tag": [
-        "run"
-       ],
-       "shot": "Boyd Kittredge stepping down into his center-console at night, the river yard's sodium light on his cap, not looking back.",
-       "say": [
-        [
-         "boyd",
-         "No hard feelings, Captain. The river's dark tonight. Go home slow."
-        ]
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "boyd_hap",
-   "leg": "L7",
-   "wd": 3,
-   "slot": "e",
-   "at": "stilt",
-   "when": {
-    "seen": "hap_search"
-   },
-   "label": "Take a boat out to Boyd's",
-   "title": "Paper",
-   "scene": [
-    {
-     "bg": "stilt",
-     "light": "dim",
-     "who": [
-      [
-       "boyd",
-       "flat"
-      ]
-     ],
-     "shot": "Boyd Kittredge on the long dock of his stilt house at golden hour, coiling a line, pale green shallows glowing around the pilings.",
-     "cap": "Boyd heard your engine a mile out. He's still coiling that line as you tie off."
-    },
-    {
-     "bg": "stilt",
-     "light": "dim",
-     "who": [
-      [
-       "boyd",
-       "down"
-      ]
-     ],
-     "shot": "Boyd Kittredge sitting on a dock bench at his stilt house at golden hour, cap in his lap, silver hair catching the low sun.",
-     "say": [
-      [
-       "boyd",
-       "Hap's boat. I heard. A terrible thing, a man's home turned over."
-      ]
-     ]
-    },
-    {
-     "bg": "stilt",
-     "light": "dim",
-     "who": [
-      [
-       "boyd",
-       "cold"
-      ]
-     ],
-     "shot": "Boyd Kittredge close at golden hour on his stilt house dock, cap back on, pale eyes level on the camera, the flats behind.",
-     "say": [
-      [
-       "boyd",
-       "Hap has something of mine. Old men get sentimental about paper."
-      ]
-     ]
-    },
-    {
-     "bg": "stilt",
-     "light": "dim",
-     "who": [
-      [
-       "boyd",
-       "up"
-      ]
-     ],
-     "shot": "Boyd Kittredge smiling under his long-billed cap on the stilt house dock at golden hour, holding out a paper bag of mangoes toward the camera.",
-     "say": [
-      [
-       "boyd",
-       "If it ever turns up, I'd be grateful. I'm a generous man when I'm grateful."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "\"Your men folded his shirts.\"",
-     "tone": "bold",
-     "fx": {
-      "t": 2,
-      "b": -2
-     },
-     "r": "Boyd smiles. \"Good help is hard to find. Neat help, harder.\""
-    },
-    {
-     "t": "\"I'll keep an eye out.\"",
-     "tone": "cool",
-     "fx": {
-      "flag": "mia_boyd_paper",
-      "b": 3
-     },
-     "r": "\"That's all I ask. Take the mangoes. They won't keep.\""
-    },
-    {
-     "t": "\"Leave Hap alone.\"",
-     "tone": "honest",
-     "remember": "boyd",
-     "fx": {
-      "flag": "mia_boyd_hapwarn",
-      "t": -4,
-      "mood": -5
-     },
-     "r": "\"Of course,\" Boyd says, as if you'd asked him to pass the salt."
-    }
-   ]
-  },
-  {
-   "id": "boyd_sunday",
-   "leg": "R8",
-   "wd": 5,
-   "slot": "n",
-   "fixed": true,
-   "at": "stilt",
-   "var": "boyd_summons",
-   "pri": 2,
-   "when": {
-    "debt": true
-   },
-   "title": "The summons",
-   "scene": [
-    {
-     "bg": "stilt",
-     "light": "night",
-     "who": [
-      [
-       "boyd",
-       "flat"
-      ]
-     ],
-     "shot": "Boyd Kittredge at the top of his stilt house ladder at night after a storm, lanterns lit, broken lumber floating on the dark flats.",
-     "cap": "Quilla's gone north. The flats are full of other people's lumber."
-    },
-    {
-     "bg": "stilt",
-     "light": "night",
-     "who": [
-      [
-       "boyd",
-       "up"
-      ]
-     ],
-     "shot": "Boyd Kittredge seated on his stilt house porch at night under a lantern, pouring himself sweet tea from a sweating pitcher.",
-     "say": [
-      [
-       "boyd",
-       "Sit. The storm took my neighbour's whole porch. Mine held. Pilings matter."
-      ]
-     ]
-    },
-    {
-     "bg": "stilt",
-     "light": "night",
-     "who": [
-      [
-       "boyd",
-       "flat"
-      ]
-     ],
-     "shot": "Boyd Kittredge leaning back in a porch chair at night, lantern light on his face, looking out at the black water.",
-     "say": [
-      [
-       "boyd",
-       "I've watched you all season. You ride like somebody who reads the water."
-      ]
-     ],
-     "v": [
-      {
-       "when": {
-        "flag": "tr_riser_defied"
-       },
-       "say": [
-        [
-         "boyd",
-         "You told Olbia you ride for yourself. Let's see."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "bg": "stilt",
-     "light": "night",
-     "who": [
-      [
-       "boyd",
-       "cold"
-      ]
-     ],
-     "tag": [
-      "throw"
-     ],
-     "shot": "Boyd Kittredge close under the lantern at night, pale eyes level on the camera, a glass of tea untouched at his elbow.",
-     "say": [
-      [
-       "boyd",
-       "Make sure Camille loses Sunday and the debt is gone."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "\"Consider it done.\"",
-     "tone": "cool",
-     "need": {
-      "route": [
-       "g4:-",
-       "g4:fix",
-       "g4:miss"
-      ]
-     },
-     "why": "The book doesn't deal with you anymore.",
-     "remember": "boyd",
-     "fx": {
-      "flag": "mia_boyd_deal",
-      "band": {
-       "lo": 2,
-       "hi": 12,
-       "moto": 2,
-       "vs": "camille",
-       "ok": {
-        "debt": {
-         "boyd": "clear"
+      "title": "Lights off",
+      "scene": [
+        {
+          "bg": "riveryard",
+          "light": "night",
+          "who": [
+            [
+              "boyd",
+              "flat"
+            ]
+          ],
+          "tag": [
+            "run"
+          ],
+          "shot": "Boyd Kittredge in a faded long-sleeved fishing shirt and long-billed cap waits on the river yard bulkhead at night beside a moored center-console.",
+          "cap": "Quarter to two. The river's black. Boyd has been early so long it looks on time."
+        },
+        {
+          "bg": "riveryard",
+          "light": "night",
+          "who": [
+            [
+              "boyd",
+              "up"
+            ]
+          ],
+          "tag": [
+            "run"
+          ],
+          "shot": "Boyd Kittredge under sodium light at night on the river yard bulkhead, holding a ski key on a cork float out toward the camera, faintly smiling.",
+          "say": [
+            [
+              "boyd",
+              "One case, one ride, one man waiting at the far end. Don't open it, Captain."
+            ]
+          ]
+        },
+        {
+          "kind": "insert",
+          "insert": "caseseal",
+          "tag": [
+            "run"
+          ],
+          "cap": "A seal on a latch. You don't ask what it closes. Boyd doesn't offer."
+        },
+        {
+          "kind": "phone",
+          "who": [
+            [
+              "rory",
+              "cold"
+            ]
+          ],
+          "tag": [
+            "run"
+          ],
+          "say": [
+            [
+              "rory",
+              "I'm on this line the whole way. You breathe when I say breathe."
+            ]
+          ]
         }
-       }
-      },
-      "b": 5
-     }
-    },
-    {
-     "t": "\"No. I race Camille straight.\"",
-     "tone": "honest",
-     "remember": "boyd",
-     "fx": {
-      "flag": "mia_sunday_no",
-      "b": -8,
-      "mood": -10
-     },
-     "then": [
-      {
-       "bg": "stilt",
-       "light": "night",
-       "who": [
-        [
-         "boyd",
-         "cold"
-        ]
-       ],
-       "shot": "Boyd Kittredge standing at his porch rail at night with his back half turned, lantern light on the long bill of his cap.",
-       "say": [
-        [
-         "boyd",
-         "Straight. Lovely word. Go carefully, Captain. Storms leave things loose."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "t": "\"Let me sleep on it.\"",
-     "tone": "cool",
-     "fx": {
-      "flag": "mia_sunday_stall",
-      "t": -2
-     },
-     "then": [
-      {
-       "bg": "stilt",
-       "light": "night",
-       "who": [
-        [
-         "boyd",
-         "flat"
-        ]
-       ],
-       "shot": "Boyd Kittredge lifting his glass of sweet tea toward the camera on the lantern-lit porch at night, unhurried.",
-       "say": [
-        [
-         "boyd",
-         "Sleep, by all means. Sunday comes either way. It always has."
-        ]
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "boyd_sunday_fee",
-   "leg": "R8",
-   "wd": 5,
-   "slot": "n",
-   "fixed": true,
-   "at": "stilt",
-   "var": "boyd_summons",
-   "title": "The summons",
-   "scene": [
-    {
-     "bg": "stilt",
-     "light": "night",
-     "who": [
-      [
-       "boyd",
-       "flat"
-      ]
-     ],
-     "shot": "Boyd Kittredge at the top of his stilt house ladder at night after a storm, lanterns lit, broken lumber floating on the dark flats.",
-     "cap": "Quilla's gone north. You owe Boyd nothing. Boyd sent a boat anyway."
-    },
-    {
-     "bg": "stilt",
-     "light": "night",
-     "who": [
-      [
-       "boyd",
-       "up"
-      ]
-     ],
-     "shot": "Boyd Kittredge seated on his stilt house porch at night under a lantern, pouring himself sweet tea from a sweating pitcher.",
-     "say": [
-      [
-       "boyd",
-       "Sit. You've kept your books clean all year. I admire it. I'm about to test it."
-      ]
-     ],
-     "v": [
-      {
-       "when": {
-        "side": [
-         "boyd",
-         "default"
-        ]
-       },
-       "say": [
-        [
-         "boyd",
-         "My rider. Sunday's a small thing to ask a rider."
-        ]
-       ]
-      },
-      {
-       "when": {
-        "flag": "pat_throw_r2"
-       },
-       "say": [
-        [
-         "boyd",
-         "You've done me favours all year. One more."
-        ]
-       ]
-      },
-      {
-       "when": {
-        "flag": "mia_ledger_boyd"
-       },
-       "say": [
-        [
-         "boyd",
-         "You've done me favours all year. One more."
-        ]
-       ]
-      },
-      {
-       "when": {
-        "flag": "mia_run_any"
-       },
-       "say": [
-        [
-         "boyd",
-         "You've done me favours all year. One more."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "bg": "stilt",
-     "light": "night",
-     "who": [
-      [
-       "boyd",
-       "flat"
-      ]
-     ],
-     "shot": "Boyd Kittredge leaning back in a porch chair at night, lantern light on his face, looking out at the black water.",
-     "say": [
-      [
-       "boyd",
-       "I've watched you all season. You ride like somebody who reads the water."
-      ]
-     ],
-     "v": [
-      {
-       "when": {
-        "flag": "tr_riser_defied"
-       },
-       "say": [
-        [
-         "boyd",
-         "You told Olbia you ride for yourself. Let's see."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "bg": "stilt",
-     "light": "night",
-     "who": [
-      [
-       "boyd",
-       "cold"
-      ]
-     ],
-     "tag": [
-      "throw"
-     ],
-     "shot": "Boyd Kittredge close under the lantern at night, pale eyes level on the camera, a glass of tea untouched at his elbow.",
-     "say": [
-      [
-       "boyd",
-       "Make sure Camille loses Sunday. Twenty thousand, and my gratitude."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "\"Consider it done.\"",
-     "tone": "cool",
-     "need": {
-      "route": [
-       "g4:-",
-       "g4:fix",
-       "g4:miss"
-      ]
-     },
-     "why": "The book doesn't deal with you anymore.",
-     "remember": "boyd",
-     "fx": {
-      "flag": [
-       "mia_boyd_deal",
-       "mia_boyd_fee"
       ],
-      "band": {
-       "lo": 2,
-       "hi": 12,
-       "moto": 2,
-       "vs": "camille",
-       "fee": 20000
+      "ch": [
+        {
+          "t": "Take the key",
+          "tone": "cool",
+          "fx": {
+            "run": "mia_r_flash",
+            "b": 3
+          }
+        },
+        {
+          "t": "\"What do I call you, after?\"",
+          "tone": "bold",
+          "fx": {
+            "run": "mia_r_flash",
+            "b": 2,
+            "t": 2
+          },
+          "then": [
+            {
+              "bg": "riveryard",
+              "light": "night",
+              "who": [
+                [
+                  "boyd",
+                  "up"
+                ]
+              ],
+              "tag": [
+                "run"
+              ],
+              "shot": "Boyd Kittredge on the river yard bulkhead at night, touching the long bill of his cap toward the camera, sodium light behind him.",
+              "say": [
+                [
+                  "boyd",
+                  "Boyd will do, Captain. I'll know your name by morning. Go on."
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boyd_inlet",
+      "leg": "L4",
+      "wd": 4,
+      "slot": "n",
+      "fixed": true,
+      "at": "riveryard",
+      "when": {
+        "debt": true
       },
-      "b": 5
-     }
+      "title": "The inlet",
+      "scene": [
+        {
+          "bg": "riveryard",
+          "light": "night",
+          "who": [
+            [
+              "boyd",
+              "flat"
+            ]
+          ],
+          "tag": [
+            "run"
+          ],
+          "shot": "Boyd Kittredge in his long-billed cap and faded fishing shirt at the river yard bulkhead at night, a distant spotlight beam sweeping the water.",
+          "cap": "Near midnight. A spotlight is working the river mouth, slow and patient.",
+          "v": [
+            {
+              "when": {
+                "flag": "mia_boyd_freight"
+              },
+              "cap": "Freight all season, he said in November. This is what freight costs."
+            }
+          ]
+        },
+        {
+          "bg": "riveryard",
+          "light": "night",
+          "who": [
+            [
+              "boyd",
+              "up"
+            ]
+          ],
+          "tag": [
+            "run"
+          ],
+          "shot": "Boyd Kittredge pointing downriver toward the dark inlet at night, his other hand in his trouser pocket, freighters lit across the water.",
+          "say": [
+            [
+              "boyd",
+              "A boat's waiting outside the inlet. The ebb's running hard. You know the inlet."
+            ]
+          ],
+          "v": [
+            {
+              "when": {
+                "flag": "mia_hap_lesson3"
+              },
+              "say": [
+                [
+                  "boyd",
+                  "Hap showed you the inlet at ebb. I'd hoped he would. He taught me there too."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "bg": "riveryard",
+          "light": "night",
+          "who": [
+            [
+              "boyd",
+              "flat"
+            ]
+          ],
+          "tag": [
+            "run"
+          ],
+          "shot": "Boyd Kittredge close under sodium light at night, pale eyes calm, one hand resting on a sealed black hard case on the bulkhead.",
+          "say": [
+            [
+              "boyd",
+              "Three thousand if it's quiet. Twelve if the light finds you and you lose it."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Ride it",
+          "tone": "bold",
+          "fx": {
+            "run": "mia_r_inlet",
+            "flag": "mia_inlet_rode",
+            "b": 3
+          }
+        },
+        {
+          "t": "\"I'll ride it. Then the trailer's mine again.\"",
+          "tone": "cool",
+          "need": {
+            "flag": "mia_boyd_freight"
+          },
+          "fx": {
+            "run": "mia_r_inlet",
+            "flag": [
+              "mia_inlet_rode",
+              "mia_inlet_terms"
+            ],
+            "t": 3
+          },
+          "then": [
+            {
+              "bg": "riveryard",
+              "light": "night",
+              "who": [
+                [
+                  "boyd",
+                  "up"
+                ]
+              ],
+              "tag": [
+                "run"
+              ],
+              "shot": "Boyd Kittredge laughing quietly on the river yard bulkhead at night, one hand raised palm out toward the camera, sodium light above.",
+              "say": [
+                [
+                  "boyd",
+                  "A bargainer. Hap would be proud, and furious. Agreed."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "t": "\"I'll ride it. Then we're square.\"",
+          "tone": "cool",
+          "need": {
+            "noflag": "mia_boyd_freight"
+          },
+          "fx": {
+            "run": "mia_r_inlet",
+            "flag": "mia_inlet_rode",
+            "debt": {
+              "boyd": "clear"
+            },
+            "t": 3
+          },
+          "then": [
+            {
+              "bg": "riveryard",
+              "light": "night",
+              "who": [
+                [
+                  "boyd",
+                  "up"
+                ]
+              ],
+              "tag": [
+                "run"
+              ],
+              "shot": "Boyd Kittredge laughing quietly on the river yard bulkhead at night, one hand raised palm out toward the camera, sodium light above.",
+              "say": [
+                [
+                  "boyd",
+                  "A bargainer. Hap would be proud, and furious. Agreed."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "t": "Turn it down",
+          "tone": "honest",
+          "remember": "boyd",
+          "fx": {
+            "flag": "mia_inlet_no",
+            "b": -6,
+            "t": -6,
+            "mood": -10
+          },
+          "then": [
+            {
+              "bg": "riveryard",
+              "light": "night",
+              "who": [
+                [
+                  "boyd",
+                  "cold"
+                ]
+              ],
+              "tag": [
+                "run"
+              ],
+              "shot": "Boyd Kittredge stepping down into his center-console at night, the river yard's sodium light on his cap, not looking back.",
+              "say": [
+                [
+                  "boyd",
+                  "No hard feelings, Captain. The river's dark tonight. Go home slow."
+                ]
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
-     "t": "\"No. I race Camille straight.\"",
-     "tone": "honest",
-     "remember": "boyd",
-     "fx": {
-      "flag": "mia_sunday_no",
-      "b": -8,
-      "mood": -10
-     },
-     "then": [
-      {
-       "bg": "stilt",
-       "light": "night",
-       "who": [
-        [
-         "boyd",
-         "cold"
-        ]
-       ],
-       "shot": "Boyd Kittredge standing at his porch rail at night with his back half turned, lantern light on the long bill of his cap.",
-       "say": [
-        [
-         "boyd",
-         "Straight. Lovely word. Go carefully, Captain. Storms leave things loose."
-        ]
-       ]
-      }
-     ]
+      "id": "boyd_hap",
+      "leg": "L7",
+      "wd": 3,
+      "slot": "e",
+      "at": "stilt",
+      "when": {
+        "seen": "hap_search"
+      },
+      "label": "Take a boat out to Boyd's",
+      "title": "Paper",
+      "scene": [
+        {
+          "bg": "stilt",
+          "light": "dim",
+          "who": [
+            [
+              "boyd",
+              "flat"
+            ]
+          ],
+          "shot": "Boyd Kittredge on the long dock of his stilt house at golden hour, coiling a line, pale green shallows glowing around the pilings.",
+          "cap": "Boyd heard your engine a mile out. He's still coiling that line as you tie off."
+        },
+        {
+          "bg": "stilt",
+          "light": "dim",
+          "who": [
+            [
+              "boyd",
+              "down"
+            ]
+          ],
+          "shot": "Boyd Kittredge sitting on a dock bench at his stilt house at golden hour, cap in his lap, silver hair catching the low sun.",
+          "say": [
+            [
+              "boyd",
+              "Hap's boat. I heard. A terrible thing, a man's home turned over."
+            ]
+          ]
+        },
+        {
+          "bg": "stilt",
+          "light": "dim",
+          "who": [
+            [
+              "boyd",
+              "cold"
+            ]
+          ],
+          "shot": "Boyd Kittredge close at golden hour on his stilt house dock, cap back on, pale eyes level on the camera, the flats behind.",
+          "say": [
+            [
+              "boyd",
+              "Hap has something of mine. Old men get sentimental about paper."
+            ]
+          ]
+        },
+        {
+          "bg": "stilt",
+          "light": "dim",
+          "who": [
+            [
+              "boyd",
+              "up"
+            ]
+          ],
+          "shot": "Boyd Kittredge smiling under his long-billed cap on the stilt house dock at golden hour, holding out a paper bag of mangoes toward the camera.",
+          "say": [
+            [
+              "boyd",
+              "If it ever turns up, I'd be grateful. I'm a generous man when I'm grateful."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "\"Your men folded his shirts.\"",
+          "tone": "bold",
+          "fx": {
+            "t": 2,
+            "b": -2
+          },
+          "r": "Boyd smiles. \"Good help is hard to find. Neat help, harder.\""
+        },
+        {
+          "t": "\"I'll keep an eye out.\"",
+          "tone": "cool",
+          "fx": {
+            "flag": "mia_boyd_paper",
+            "b": 3
+          },
+          "r": "\"That's all I ask. Take the mangoes. They won't keep.\""
+        },
+        {
+          "t": "\"Leave Hap alone.\"",
+          "tone": "honest",
+          "remember": "boyd",
+          "fx": {
+            "flag": "mia_boyd_hapwarn",
+            "t": -4,
+            "mood": -5
+          },
+          "r": "\"Of course,\" Boyd says, as if you'd asked him to pass the salt."
+        }
+      ]
     },
     {
-     "t": "\"Let me sleep on it.\"",
-     "tone": "cool",
-     "fx": {
-      "flag": "mia_sunday_stall",
-      "t": -2
-     },
-     "then": [
-      {
-       "bg": "stilt",
-       "light": "night",
-       "who": [
-        [
-         "boyd",
-         "flat"
-        ]
-       ],
-       "shot": "Boyd Kittredge lifting his glass of sweet tea toward the camera on the lantern-lit porch at night, unhurried.",
-       "say": [
-        [
-         "boyd",
-         "Sleep, by all means. Sunday comes either way. It always has."
-        ]
-       ]
-      }
-     ]
+      "id": "boyd_sunday",
+      "leg": "R8",
+      "wd": 5,
+      "slot": "n",
+      "fixed": true,
+      "at": "stilt",
+      "var": "boyd_summons",
+      "pri": 2,
+      "when": {
+        "debt": true
+      },
+      "title": "The summons",
+      "scene": [
+        {
+          "bg": "stilt",
+          "light": "night",
+          "who": [
+            [
+              "boyd",
+              "flat"
+            ]
+          ],
+          "shot": "Boyd Kittredge at the top of his stilt house ladder at night after a storm, lanterns lit, broken lumber floating on the dark flats.",
+          "cap": "Quilla's gone north. The flats are full of other people's lumber."
+        },
+        {
+          "bg": "stilt",
+          "light": "night",
+          "who": [
+            [
+              "boyd",
+              "up"
+            ]
+          ],
+          "shot": "Boyd Kittredge seated on his stilt house porch at night under a lantern, pouring himself sweet tea from a sweating pitcher.",
+          "say": [
+            [
+              "boyd",
+              "Sit. The storm took my neighbour's whole porch. Mine held. Pilings matter."
+            ]
+          ]
+        },
+        {
+          "bg": "stilt",
+          "light": "night",
+          "who": [
+            [
+              "boyd",
+              "flat"
+            ]
+          ],
+          "shot": "Boyd Kittredge leaning back in a porch chair at night, lantern light on his face, looking out at the black water.",
+          "say": [
+            [
+              "boyd",
+              "I've watched you all season. You ride like somebody who reads the water."
+            ]
+          ],
+          "v": [
+            {
+              "when": {
+                "flag": "tr_riser_defied"
+              },
+              "say": [
+                [
+                  "boyd",
+                  "You told Olbia you ride for yourself. Let's see."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "bg": "stilt",
+          "light": "night",
+          "who": [
+            [
+              "boyd",
+              "cold"
+            ]
+          ],
+          "tag": [
+            "throw"
+          ],
+          "shot": "Boyd Kittredge close under the lantern at night, pale eyes level on the camera, a glass of tea untouched at his elbow.",
+          "say": [
+            [
+              "boyd",
+              "Make sure Camille loses Sunday and the debt is gone."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "\"Consider it done.\"",
+          "tone": "cool",
+          "need": {
+            "route": [
+              "g4:-",
+              "g4:fix",
+              "g4:miss"
+            ]
+          },
+          "why": "The book doesn't deal with you anymore.",
+          "remember": "boyd",
+          "fx": {
+            "flag": "mia_boyd_deal",
+            "band": {
+              "lo": 2,
+              "hi": 12,
+              "moto": 2,
+              "vs": "camille",
+              "ok": {
+                "debt": {
+                  "boyd": "clear"
+                }
+              }
+            },
+            "b": 5
+          }
+        },
+        {
+          "t": "\"No. I race Camille straight.\"",
+          "tone": "honest",
+          "remember": "boyd",
+          "fx": {
+            "flag": "mia_sunday_no",
+            "b": -8,
+            "mood": -10
+          },
+          "then": [
+            {
+              "bg": "stilt",
+              "light": "night",
+              "who": [
+                [
+                  "boyd",
+                  "cold"
+                ]
+              ],
+              "shot": "Boyd Kittredge standing at his porch rail at night with his back half turned, lantern light on the long bill of his cap.",
+              "say": [
+                [
+                  "boyd",
+                  "Straight. Lovely word. Go carefully, Captain. Storms leave things loose."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "t": "\"Let me sleep on it.\"",
+          "tone": "cool",
+          "fx": {
+            "flag": "mia_sunday_stall",
+            "t": -2
+          },
+          "then": [
+            {
+              "bg": "stilt",
+              "light": "night",
+              "who": [
+                [
+                  "boyd",
+                  "flat"
+                ]
+              ],
+              "shot": "Boyd Kittredge lifting his glass of sweet tea toward the camera on the lantern-lit porch at night, unhurried.",
+              "say": [
+                [
+                  "boyd",
+                  "Sleep, by all means. Sunday comes either way. It always has."
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boyd_sunday_fee",
+      "leg": "R8",
+      "wd": 5,
+      "slot": "n",
+      "fixed": true,
+      "at": "stilt",
+      "var": "boyd_summons",
+      "title": "The summons",
+      "scene": [
+        {
+          "bg": "stilt",
+          "light": "night",
+          "who": [
+            [
+              "boyd",
+              "flat"
+            ]
+          ],
+          "shot": "Boyd Kittredge at the top of his stilt house ladder at night after a storm, lanterns lit, broken lumber floating on the dark flats.",
+          "cap": "Quilla's gone north. You owe Boyd nothing. Boyd sent a boat anyway."
+        },
+        {
+          "bg": "stilt",
+          "light": "night",
+          "who": [
+            [
+              "boyd",
+              "up"
+            ]
+          ],
+          "shot": "Boyd Kittredge seated on his stilt house porch at night under a lantern, pouring himself sweet tea from a sweating pitcher.",
+          "say": [
+            [
+              "boyd",
+              "Sit. You've kept your books clean all year. I admire it. I'm about to test it."
+            ]
+          ],
+          "v": [
+            {
+              "when": {
+                "side": [
+                  "boyd",
+                  "default"
+                ]
+              },
+              "say": [
+                [
+                  "boyd",
+                  "My rider. Sunday's a small thing to ask a rider."
+                ]
+              ]
+            },
+            {
+              "when": {
+                "flag": "pat_throw_r2"
+              },
+              "say": [
+                [
+                  "boyd",
+                  "You've done me favours all year. One more."
+                ]
+              ]
+            },
+            {
+              "when": {
+                "flag": "mia_ledger_boyd"
+              },
+              "say": [
+                [
+                  "boyd",
+                  "You've done me favours all year. One more."
+                ]
+              ]
+            },
+            {
+              "when": {
+                "flag": "mia_run_any"
+              },
+              "say": [
+                [
+                  "boyd",
+                  "You've done me favours all year. One more."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "bg": "stilt",
+          "light": "night",
+          "who": [
+            [
+              "boyd",
+              "flat"
+            ]
+          ],
+          "shot": "Boyd Kittredge leaning back in a porch chair at night, lantern light on his face, looking out at the black water.",
+          "say": [
+            [
+              "boyd",
+              "I've watched you all season. You ride like somebody who reads the water."
+            ]
+          ],
+          "v": [
+            {
+              "when": {
+                "flag": "tr_riser_defied"
+              },
+              "say": [
+                [
+                  "boyd",
+                  "You told Olbia you ride for yourself. Let's see."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "bg": "stilt",
+          "light": "night",
+          "who": [
+            [
+              "boyd",
+              "cold"
+            ]
+          ],
+          "tag": [
+            "throw"
+          ],
+          "shot": "Boyd Kittredge close under the lantern at night, pale eyes level on the camera, a glass of tea untouched at his elbow.",
+          "say": [
+            [
+              "boyd",
+              "Make sure Camille loses Sunday. Twenty thousand, and my gratitude."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "\"Consider it done.\"",
+          "tone": "cool",
+          "need": {
+            "route": [
+              "g4:-",
+              "g4:fix",
+              "g4:miss"
+            ]
+          },
+          "why": "The book doesn't deal with you anymore.",
+          "remember": "boyd",
+          "fx": {
+            "flag": [
+              "mia_boyd_deal",
+              "mia_boyd_fee"
+            ],
+            "band": {
+              "lo": 2,
+              "hi": 12,
+              "moto": 2,
+              "vs": "camille",
+              "fee": 20000
+            },
+            "b": 5
+          }
+        },
+        {
+          "t": "\"No. I race Camille straight.\"",
+          "tone": "honest",
+          "remember": "boyd",
+          "fx": {
+            "flag": "mia_sunday_no",
+            "b": -8,
+            "mood": -10
+          },
+          "then": [
+            {
+              "bg": "stilt",
+              "light": "night",
+              "who": [
+                [
+                  "boyd",
+                  "cold"
+                ]
+              ],
+              "shot": "Boyd Kittredge standing at his porch rail at night with his back half turned, lantern light on the long bill of his cap.",
+              "say": [
+                [
+                  "boyd",
+                  "Straight. Lovely word. Go carefully, Captain. Storms leave things loose."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "t": "\"Let me sleep on it.\"",
+          "tone": "cool",
+          "fx": {
+            "flag": "mia_sunday_stall",
+            "t": -2
+          },
+          "then": [
+            {
+              "bg": "stilt",
+              "light": "night",
+              "who": [
+                [
+                  "boyd",
+                  "flat"
+                ]
+              ],
+              "shot": "Boyd Kittredge lifting his glass of sweet tea toward the camera on the lantern-lit porch at night, unhurried.",
+              "say": [
+                [
+                  "boyd",
+                  "Sleep, by all means. Sunday comes either way. It always has."
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boyd_houseboat",
+      "leg": "R9",
+      "wd": [
+        2,
+        3,
+        4
+      ],
+      "slot": "n",
+      "at": "hav:channel",
+      "var": "boyd_hboat",
+      "pri": 2,
+      "when": {
+        "t": 60
+      },
+      "label": "Boyd's houseboat",
+      "title": "The houseboat",
+      "scene": [
+        {
+          "bg": "hav:channel",
+          "light": "night",
+          "who": [
+            [
+              "boyd",
+              "flat"
+            ]
+          ],
+          "shot": "Boyd Kittredge on the deck of a rented houseboat off a palm-lined channel at night, the old stone bridge lit gold behind him.",
+          "cap": "A rented houseboat off the channel. Boyd has brought his own chair from Miami."
+        },
+        {
+          "bg": "hav:channel",
+          "light": "night",
+          "who": [
+            [
+              "boyd",
+              "up"
+            ]
+          ],
+          "shot": "Boyd Kittredge seated in a weathered deck chair on the houseboat at night, a glass of sweet tea in hand, smiling under his cap.",
+          "say": [
+            [
+              "boyd",
+              "Desert water. Clear as gin, and it doesn't know me. I find that restful."
+            ]
+          ],
+          "v": [
+            {
+              "when": {
+                "flag": "mia_boyd_refused"
+              },
+              "say": [
+                [
+                  "boyd",
+                  "Channel sixteen, Captain. Whole bay heard. Nobody's told me no so prettily."
+                ]
+              ]
+            },
+            {
+              "when": {
+                "side": [
+                  "boyd",
+                  "default"
+                ]
+              },
+              "say": [
+                [
+                  "boyd",
+                  "My rider. Sit. Friday's simple, and simple is my favourite kind."
+                ]
+              ]
+            },
+            {
+              "when": {
+                "flag": "mia_sunday_no"
+              },
+              "say": [
+                [
+                  "boyd",
+                  "You raced Camille straight. I've forgiven it. Mostly. Sit."
+                ]
+              ]
+            },
+            {
+              "when": {
+                "flag": "mia_sunday_stall"
+              },
+              "say": [
+                [
+                  "boyd",
+                  "You slept on my offer through a whole home round. Sleep's over, Captain."
+                ]
+              ]
+            },
+            {
+              "when": {
+                "flag": "mia_lastask_no"
+              },
+              "say": [
+                [
+                  "boyd",
+                  "You told me to find someone else. I looked. There isn't anyone."
+                ]
+              ]
+            },
+            {
+              "when": {
+                "flag": "gyr_side_later"
+              },
+              "say": [
+                [
+                  "boyd",
+                  "You said you'd decide later. It's October, Captain. Later's here. Sit."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "bg": "hav:channel",
+          "light": "night",
+          "who": [
+            [
+              "boyd",
+              "flat"
+            ]
+          ],
+          "tag": [
+            "run"
+          ],
+          "shot": "Boyd Kittredge close on the houseboat at night, the bridge's gold light on one side of his face, pale eyes on the channel.",
+          "say": [
+            [
+              "boyd",
+              "Friday, under the bridge, during the show. A short ride, one bag, one buyer."
+            ]
+          ]
+        },
+        {
+          "bg": "hav:channel",
+          "light": "night",
+          "who": [
+            [
+              "boyd",
+              "down"
+            ]
+          ],
+          "shot": "Boyd Kittredge on the houseboat at night, one hand resting on a closed, battered leather notebook on a small table, lantern light.",
+          "say": [
+            [
+              "boyd",
+              "Then I'm done. Somebody keeps the book after me. Teo wants it. I'd rather you."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Take the book",
+          "tone": "bold",
+          "remember": "boyd",
+          "fx": {
+            "flag": "mia_boyd_book",
+            "b": 8,
+            "t": 5
+          },
+          "r": "Boyd doesn't smile. He nods, the way he'd nod at good weather."
+        },
+        {
+          "t": "\"Give it to Teo.\"",
+          "tone": "cool",
+          "fx": {
+            "b": -2,
+            "tk": {
+              "teo": 4
+            }
+          },
+          "r": "\"Teo. Well. He'll keep it neat. He'll never keep it kind.\""
+        },
+        {
+          "t": "\"Burn it.\"",
+          "tone": "honest",
+          "fx": {
+            "b": -4,
+            "t": 3
+          },
+          "r": "\"Paper burns. Habits don't. But I'll think about it, for you.\""
+        }
+      ]
+    },
+    {
+      "id": "boyd_houseboat_any",
+      "leg": "R9",
+      "wd": [
+        2,
+        3,
+        4
+      ],
+      "slot": "n",
+      "at": "hav:channel",
+      "var": "boyd_hboat",
+      "label": "Boyd's houseboat",
+      "title": "The houseboat",
+      "scene": [
+        {
+          "bg": "hav:channel",
+          "light": "night",
+          "who": [
+            [
+              "boyd",
+              "flat"
+            ]
+          ],
+          "shot": "Boyd Kittredge on the deck of a rented houseboat off a palm-lined channel at night, the old stone bridge lit gold behind him.",
+          "cap": "A rented houseboat off the channel. Boyd has brought his own chair from Miami."
+        },
+        {
+          "bg": "hav:channel",
+          "light": "night",
+          "who": [
+            [
+              "boyd",
+              "up"
+            ]
+          ],
+          "shot": "Boyd Kittredge seated in a weathered deck chair on the houseboat at night, a glass of sweet tea in hand, smiling under his cap.",
+          "say": [
+            [
+              "boyd",
+              "Desert water. Clear as gin, and it doesn't know me. I find that restful."
+            ]
+          ],
+          "v": [
+            {
+              "when": {
+                "flag": "mia_boyd_refused"
+              },
+              "say": [
+                [
+                  "boyd",
+                  "Channel sixteen, Captain. Whole bay heard. Nobody's told me no so prettily."
+                ]
+              ]
+            },
+            {
+              "when": {
+                "side": [
+                  "boyd",
+                  "default"
+                ]
+              },
+              "say": [
+                [
+                  "boyd",
+                  "My rider. Sit. Friday's simple, and simple is my favourite kind."
+                ]
+              ]
+            },
+            {
+              "when": {
+                "flag": "mia_sunday_no"
+              },
+              "say": [
+                [
+                  "boyd",
+                  "You raced Camille straight. I've forgiven it. Mostly. Sit."
+                ]
+              ]
+            },
+            {
+              "when": {
+                "flag": "mia_sunday_stall"
+              },
+              "say": [
+                [
+                  "boyd",
+                  "You slept on my offer through a whole home round. Sleep's over, Captain."
+                ]
+              ]
+            },
+            {
+              "when": {
+                "flag": "mia_lastask_no"
+              },
+              "say": [
+                [
+                  "boyd",
+                  "You told me to find someone else. I looked. There isn't anyone."
+                ]
+              ]
+            },
+            {
+              "when": {
+                "flag": "gyr_side_later"
+              },
+              "say": [
+                [
+                  "boyd",
+                  "You said you'd decide later. It's October, Captain. Later's here. Sit."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "bg": "hav:channel",
+          "light": "night",
+          "who": [
+            [
+              "boyd",
+              "flat"
+            ]
+          ],
+          "tag": [
+            "run"
+          ],
+          "shot": "Boyd Kittredge close on the houseboat at night, the bridge's gold light on one side of his face, pale eyes on the channel.",
+          "say": [
+            [
+              "boyd",
+              "Friday, under the bridge, during the show. A short ride, one bag, one buyer."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "\"I'll be there.\"",
+          "tone": "bold",
+          "fx": {
+            "b": 4
+          },
+          "r": "\"I know you will. I've never once been stood up on a Friday.\""
+        },
+        {
+          "t": "\"Why me?\"",
+          "tone": "honest",
+          "fx": {
+            "t": 3
+          },
+          "r": "\"Because you'd ask that. Teo never has. Goodnight, Captain.\""
+        },
+        {
+          "t": "Finish the tea and go",
+          "tone": "cool",
+          "fx": {
+            "b": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "boyd_door3",
+      "in": "gyr_phone",
+      "scene": [
+        {
+          "kind": "ring",
+          "who": [
+            [
+              "boyd",
+              "flat"
+            ]
+          ]
+        },
+        {
+          "kind": "phone",
+          "who": [
+            [
+              "boyd",
+              "flat"
+            ]
+          ],
+          "say": [
+            [
+              "boyd",
+              "A storm over there, I'm told. Here it's flat calm. Isn't that something."
+            ]
+          ]
+        },
+        {
+          "kind": "phone",
+          "who": [
+            [
+              "boyd",
+              "up"
+            ]
+          ],
+          "say": [
+            [
+              "boyd",
+              "Sterling's money is gone, and Teo's counting exits. I'm offering you a chair."
+            ]
+          ]
+        },
+        {
+          "kind": "phone",
+          "who": [
+            [
+              "boyd",
+              "flat"
+            ]
+          ],
+          "tag": [
+            "throw"
+          ],
+          "say": [
+            [
+              "boyd",
+              "Ride for me. Win when I say, lose when I say, and never count money again."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "\"I'll ride for you.\"",
+          "tone": "bold",
+          "fx": {
+            "side": "boyd",
+            "t": 10,
+            "b": 5,
+            "flag": "tr_side_boyd"
+          },
+          "then": [
+            {
+              "kind": "phone",
+              "who": [
+                [
+                  "boyd",
+                  "up"
+                ]
+              ],
+              "say": [
+                [
+                  "boyd",
+                  "Shipmates, then. No papers, Captain. I have excellent hearing and a long memory."
+                ]
+              ]
+            }
+          ]
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "boyd_houseboat",
-   "leg": "R9",
-   "wd": [
-    2,
-    3,
-    4
-   ],
-   "slot": "n",
-   "at": "hav:channel",
-   "var": "boyd_hboat",
-   "pri": 2,
-   "when": {
-    "t": 60
-   },
-   "label": "Boyd's houseboat",
-   "title": "The houseboat",
-   "scene": [
+  ],
+  "texts": [
     {
-     "bg": "hav:channel",
-     "light": "night",
-     "who": [
-      [
-       "boyd",
-       "flat"
+      "id": "boyd_mangoes",
+      "when": {
+        "seen": "boyd_l0run",
+        "flag": "mia_boyd_freight"
+      },
+      "text": "Mangoes at your roll-up, out of season. I know a man. And now I know your name.",
+      "opts": [
+        {
+          "t": "\"Thank you, Boyd.\"",
+          "fx": {
+            "b": 3
+          }
+        },
+        {
+          "t": "Leave the crate on the curb",
+          "fx": {
+            "b": -3,
+            "t": 1
+          }
+        }
       ]
-     ],
-     "shot": "Boyd Kittredge on the deck of a rented houseboat off a palm-lined channel at night, the old stone bridge lit gold behind him.",
-     "cap": "A rented houseboat off the channel. Boyd has brought his own chair from Miami."
     },
     {
-     "bg": "hav:channel",
-     "light": "night",
-     "who": [
-      [
-       "boyd",
-       "up"
-      ]
-     ],
-     "shot": "Boyd Kittredge seated in a weathered deck chair on the houseboat at night, a glass of sweet tea in hand, smiling under his cap.",
-     "say": [
-      [
-       "boyd",
-       "Desert water. Clear as gin, and it doesn't know me. I find that restful."
-      ]
-     ],
-     "v": [
-      {
-       "when": {
-        "flag": "mia_boyd_refused"
-       },
-       "say": [
-        [
-         "boyd",
-         "Channel sixteen, Captain. Whole bay heard. Nobody's told me no so prettily."
-        ]
-       ]
+      "id": "boyd_mangoes_r",
+      "when": {
+        "flag": "mia_flash_ronny",
+        "noflag": "mia_boyd_freight"
       },
-      {
-       "when": {
-        "side": [
-         "boyd",
-         "default"
-        ]
-       },
-       "say": [
-        [
-         "boyd",
-         "My rider. Sit. Friday's simple, and simple is my favourite kind."
-        ]
-       ]
+      "text": "You finished Ronny's ride for him, Captain. Gracious. Mangoes are at your door.",
+      "opts": [
+        {
+          "t": "\"Who is this?\"",
+          "fx": {
+            "t": 1
+          }
+        },
+        {
+          "t": "Give the mangoes to Ronny",
+          "fx": {
+            "bk": {
+              "ronny": 3
+            },
+            "b": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "boyd_prayer",
+      "when": {
+        "leg": [
+          "R2"
+        ],
+        "flag": "pat_throw_r2_no"
       },
-      {
-       "when": {
+      "text": "Sorry to hear about your shop. Only a little card gone, I'm told. Small mercies.",
+      "opts": [
+        {
+          "t": "\"Who told you?\"",
+          "fx": {
+            "t": -2
+          }
+        },
+        {
+          "t": "\"I want it back.\"",
+          "fx": {
+            "flag": "mia_card_asked",
+            "b": 1
+          }
+        },
+        {
+          "t": "Leave it on read",
+          "fx": {
+            "b": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "boyd_t_crab",
+      "when": {
+        "flag": "mia_inlet_no",
+        "leg": [
+          "L4"
+        ]
+      },
+      "text": "Stone crab claws on ice at your door. I hate to see a season end badly.",
+      "opts": [
+        {
+          "t": "\"Thank you.\"",
+          "fx": {
+            "b": 2
+          }
+        },
+        {
+          "t": "Take them to Chela's",
+          "fx": {
+            "bk": {
+              "chela": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "boyd_lastask",
+      "when": {
+        "leg": [
+          "R7"
+        ]
+      },
+      "text": "Home round. Friday, after the weather, come out to the flats. One last favour.",
+      "opts": [
+        {
+          "t": "\"I'll be there.\"",
+          "fx": {
+            "b": 3
+          }
+        },
+        {
+          "t": "\"We'll see.\"",
+          "fx": {}
+        },
+        {
+          "t": "\"Find someone else.\"",
+          "fx": {
+            "flag": "mia_lastask_no",
+            "b": -4
+          }
+        }
+      ]
+    },
+    {
+      "id": "boyd_t_square",
+      "when": {
+        "leg": [
+          "R8"
+        ],
+        "flag": "mia_boyd_deal",
+        "noflag": "mia_boyd_fee",
+        "throw": "ok",
+        "wd": 7,
+        "slot": "n"
+      },
+      "text": "Camille lost. What you owed me is gone. I keep my word, Captain. It's cheaper.",
+      "opts": [
+        {
+          "t": "\"We're square.\"",
+          "fx": {
+            "b": 2
+          }
+        },
+        {
+          "t": "Delete the thread",
+          "fx": {
+            "b": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "boyd_t_paid",
+      "when": {
+        "leg": [
+          "R8"
+        ],
+        "flag": "mia_boyd_fee",
+        "throw": "ok",
+        "wd": 7,
+        "slot": "n"
+      },
+      "text": "Camille lost. Something's at your shop. Count it if you like. I'd be hurt.",
+      "opts": [
+        {
+          "t": "\"Pleasure doing business.\"",
+          "fx": {
+            "b": 3
+          }
+        },
+        {
+          "t": "Leave it on read",
+          "fx": {}
+        }
+      ]
+    },
+    {
+      "id": "boyd_t_missed",
+      "when": {
+        "leg": [
+          "R8"
+        ],
+        "flag": "mia_boyd_deal",
+        "throw": "outside",
+        "wd": 7,
+        "slot": "n"
+      },
+      "text": "Camille didn't lose. Arithmetic has no manners, Captain. We'll talk at the lake.",
+      "opts": [
+        {
+          "t": "\"I rode it the way you asked.\"",
+          "fx": {
+            "t": -2
+          }
+        },
+        {
+          "t": "\"It's racing, Boyd.\"",
+          "fx": {
+            "b": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "boyd_t_obvious",
+      "when": {
+        "leg": [
+          "R8"
+        ],
+        "flag": "mia_boyd_deal",
+        "throw": "obvious",
+        "wd": 7,
+        "slot": "n"
+      },
+      "text": "The stewards noticed. I'd hoped you'd be subtler. So, I suspect, had they.",
+      "opts": [
+        {
+          "t": "\"It worked, didn't it?\"",
+          "fx": {
+            "t": -3
+          }
+        },
+        {
+          "t": "\"Never again.\"",
+          "fx": {
+            "b": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "boyd_t_straight",
+      "when": {
+        "leg": [
+          "R8"
+        ],
+        "wd": 7,
+        "slot": "n",
         "flag": "mia_sunday_no"
-       },
-       "say": [
-        [
-         "boyd",
-         "You raced Camille straight. I've forgiven it. Mostly. Sit."
-        ]
-       ]
       },
-      {
-       "when": {
-        "flag": "mia_sunday_stall"
-       },
-       "say": [
-        [
-         "boyd",
-         "You slept on my offer through a whole home round. Sleep's over, Captain."
-        ]
-       ]
-      },
-      {
-       "when": {
-        "flag": "mia_lastask_no"
-       },
-       "say": [
-        [
-         "boyd",
-         "You told me to find someone else. I looked. There isn't anyone."
-        ]
-       ]
-      },
-      {
-       "when": {
-        "flag": "gyr_side_later"
-       },
-       "say": [
-        [
-         "boyd",
-         "You said you'd decide later. It's October, Captain. Later's here. Sit."
-        ]
-       ]
-      }
-     ]
+      "text": "You rode your own race. I'd have done the same at your age. And regretted it.",
+      "opts": [
+        {
+          "t": "\"No regrets.\"",
+          "fx": {
+            "t": 2
+          }
+        },
+        {
+          "t": "\"Is that a warning?\"",
+          "fx": {
+            "b": -1
+          }
+        }
+      ]
     },
     {
-     "bg": "hav:channel",
-     "light": "night",
-     "who": [
-      [
-       "boyd",
-       "flat"
-      ]
-     ],
-     "tag": [
-      "run"
-     ],
-     "shot": "Boyd Kittredge close on the houseboat at night, the bridge's gold light on one side of his face, pale eyes on the channel.",
-     "say": [
-      [
-       "boyd",
-       "Friday, under the bridge, during the show. A short ride, one bag, one buyer."
-      ]
-     ]
-    },
-    {
-     "bg": "hav:channel",
-     "light": "night",
-     "who": [
-      [
-       "boyd",
-       "down"
-      ]
-     ],
-     "shot": "Boyd Kittredge on the houseboat at night, one hand resting on a closed, battered leather notebook on a small table, lantern light.",
-     "say": [
-      [
-       "boyd",
-       "Then I'm done. Somebody keeps the book after me. Teo wants it. I'd rather you."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Take the book",
-     "tone": "bold",
-     "remember": "boyd",
-     "fx": {
-      "flag": "mia_boyd_book",
-      "b": 8,
-      "t": 5
-     },
-     "r": "Boyd doesn't smile. He nods, the way he'd nod at good weather."
-    },
-    {
-     "t": "\"Give it to Teo.\"",
-     "tone": "cool",
-     "fx": {
-      "b": -2,
-      "tk": {
-       "teo": 4
-      }
-     },
-     "r": "\"Teo. Well. He'll keep it neat. He'll never keep it kind.\""
-    },
-    {
-     "t": "\"Burn it.\"",
-     "tone": "honest",
-     "fx": {
-      "b": -4,
-      "t": 3
-     },
-     "r": "\"Paper burns. Habits don't. But I'll think about it, for you.\""
-    }
-   ]
-  },
-  {
-   "id": "boyd_houseboat_any",
-   "leg": "R9",
-   "wd": [
-    2,
-    3,
-    4
-   ],
-   "slot": "n",
-   "at": "hav:channel",
-   "var": "boyd_hboat",
-   "label": "Boyd's houseboat",
-   "title": "The houseboat",
-   "scene": [
-    {
-     "bg": "hav:channel",
-     "light": "night",
-     "who": [
-      [
-       "boyd",
-       "flat"
-      ]
-     ],
-     "shot": "Boyd Kittredge on the deck of a rented houseboat off a palm-lined channel at night, the old stone bridge lit gold behind him.",
-     "cap": "A rented houseboat off the channel. Boyd has brought his own chair from Miami."
-    },
-    {
-     "bg": "hav:channel",
-     "light": "night",
-     "who": [
-      [
-       "boyd",
-       "up"
-      ]
-     ],
-     "shot": "Boyd Kittredge seated in a weathered deck chair on the houseboat at night, a glass of sweet tea in hand, smiling under his cap.",
-     "say": [
-      [
-       "boyd",
-       "Desert water. Clear as gin, and it doesn't know me. I find that restful."
-      ]
-     ],
-     "v": [
-      {
-       "when": {
+      "id": "boyd_t_radio",
+      "leg": "R8",
+      "when": {
         "flag": "mia_boyd_refused"
-       },
-       "say": [
-        [
-         "boyd",
-         "Channel sixteen, Captain. Whole bay heard. Nobody's told me no so prettily."
-        ]
-       ]
       },
-      {
-       "when": {
+      "text": "Heard you on sixteen, Captain. Lovely voice. Check your fuel line come morning.",
+      "opts": [
+        {
+          "t": "\"Is that a threat?\"",
+          "fx": {
+            "t": -3
+          },
+          "r": "No reply. Rory checks the fuel line twice anyway. It's fine. It was always fine."
+        },
+        {
+          "t": "Show Rory the text",
+          "fx": {
+            "tk": {
+              "rory": 4
+            }
+          },
+          "r": "Rory checks every line, clamp and plug. Then checks them again, slower."
+        },
+        {
+          "t": "Leave it on read",
+          "fx": {
+            "pmood": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "boyd_t_cross",
+      "when": {
+        "route": "g4:cross"
+      },
+      "text": "Nice win Sunday. Shame about the ticket you burned to get it. Watch your gate.",
+      "opts": [
+        {
+          "t": "Come say it at the ramp",
+          "tone": "bold",
+          "fx": {
+            "b": -4,
+            "mood": 4
+          },
+          "r": "Read at 2:14 a.m. No reply. Just a shadow by the canal."
+        },
+        {
+          "t": "Wire the five grand back and call it even",
+          "tone": "honest",
+          "fx": {
+            "t": 2
+          },
+          "r": "Boyd replies: money is easy. Face takes longer."
+        }
+      ]
+    }
+  ],
+  "epi": [
+    {
+      "when": {
+        "flag": "tr_boyd_fell"
+      },
+      "x": "Boyd in cuffs on his own dock, polite to the end. \"Mind the second step.\"",
+      "card": {
+        "pic": "stilt",
+        "lines": [
+          "He thanked the officers for the ride.",
+          "He asked who would feed the heron."
+        ]
+      }
+    },
+    {
+      "when": {
         "side": [
-         "boyd",
-         "default"
+          "boyd",
+          "default"
         ]
-       },
-       "say": [
-        [
-         "boyd",
-         "My rider. Sit. Friday's simple, and simple is my favourite kind."
-        ]
-       ]
       },
-      {
-       "when": {
-        "flag": "mia_sunday_no"
-       },
-       "say": [
-        [
-         "boyd",
-         "You raced Camille straight. I've forgiven it. Mostly. Sit."
+      "x": "Noche Buena at the stilt house. Boyd has set a place for you. He always will.",
+      "card": {
+        "pic": "stilt",
+        "lines": [
+          "Your freight's paid through next October. You never saw an invoice.",
+          "The plate on Bay 7's wall is yours. The ski under it is his."
         ]
-       ]
+      }
+    },
+    {
+      "when": {
+        "side": "teo"
       },
-      {
-       "when": {
-        "flag": "mia_sunday_stall"
-       },
-       "say": [
-        [
-         "boyd",
-         "You slept on my offer through a whole home round. Sleep's over, Captain."
+      "x": "Teo has the routes. Boyd has a rented room in the Keys, facing a parking lot.",
+      "card": {
+        "pic": "manifest",
+        "lines": [
+          "He sent you a Christmas card. Mangoes on the front.",
+          "Inside: \"No hard feelings. Mind Teo.\""
         ]
-       ]
+      }
+    },
+    {
+      "when": {
+        "flag": "mia_boyd_book",
+        "noflag": "tr_boyd_fell"
       },
-      {
-       "when": {
-        "flag": "mia_lastask_no"
-       },
-       "say": [
-        [
-         "boyd",
-         "You told me to find someone else. I looked. There isn't anyone."
+      "x": "Boyd retires to the Keys. The stilt house key comes by mail, on a cork float.",
+      "card": {
+        "pic": "keys",
+        "lines": [
+          "The key is new. The house is not.",
+          "\"Mind the pilings. And the book. In that order.\""
         ]
-       ]
+      }
+    },
+    {
+      "x": "Noche Buena on the flats: one lantern lit on Boyd's dock, the bay all his.",
+      "card": {
+        "pic": "baylights",
+        "lines": [
+          "He sent Chela a crate of mangoes. She sent it back.",
+          "He sent it again. She kept it."
+        ]
+      }
+    }
+  ],
+  "enc": [
+    {
+      "id": "enc_betray_boyd",
+      "k": "boyd",
+      "on": "walk",
+      "at": [
+        "stilt",
+        "marina"
+      ],
+      "leg": [
+        "L4",
+        "L7"
+      ],
+      "when": {
+        "faction": [
+          "vos",
+          "indie"
+        ],
+        "debt": true
       },
-      {
-       "when": {
-        "flag": "gyr_side_later"
-       },
-       "say": [
-        [
-         "boyd",
-         "You said you'd decide later. It's October, Captain. Later's here. Sit."
-        ]
-       ]
-      }
-     ]
+      "title": "Switch the ledger",
+      "panels": [
+        {
+          "who": [
+            [
+              "boyd",
+              "flat"
+            ]
+          ],
+          "cap": "Boyd pours two fingers of rum and slides a clean ledger page across.",
+          "say": [
+            [
+              "boyd",
+              "Your sponsor can't float your freight. I already do."
+            ]
+          ]
+        },
+        {
+          "who": [
+            [
+              "boyd",
+              "flat"
+            ]
+          ],
+          "say": [
+            [
+              "boyd",
+              "Drop their name. Run out of my slip. We wipe the interest."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "I'm switching sides. I ride for Boyd.",
+          "fx": {
+            "betray": "boyd",
+            "flag": "tr_betray_boyd",
+            "t": 6
+          },
+          "then": [
+            {
+              "who": [
+                [
+                  "boyd",
+                  "up"
+                ]
+              ],
+              "say": [
+                [
+                  "boyd",
+                  "Smartest thing you've said all year. The bay opens tonight."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "t": "Keep your slip. I pay what I owe.",
+          "fx": {
+            "t": -4
+          },
+          "then": [
+            {
+              "who": [
+                [
+                  "boyd",
+                  "cold"
+                ]
+              ],
+              "say": [
+                [
+                  "boyd",
+                  "Suit yourself. Interest still runs every leg."
+                ]
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
-     "bg": "hav:channel",
-     "light": "night",
-     "who": [
-      [
-       "boyd",
-       "flat"
-      ]
-     ],
-     "tag": [
-      "run"
-     ],
-     "shot": "Boyd Kittredge close on the houseboat at night, the bridge's gold light on one side of his face, pale eyes on the channel.",
-     "say": [
-      [
-       "boyd",
-       "Friday, under the bridge, during the show. A short ride, one bag, one buyer."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "\"I'll be there.\"",
-     "tone": "bold",
-     "fx": {
-      "b": 4
-     },
-     "r": "\"I know you will. I've never once been stood up on a Friday.\""
-    },
-    {
-     "t": "\"Why me?\"",
-     "tone": "honest",
-     "fx": {
-      "t": 3
-     },
-     "r": "\"Because you'd ask that. Teo never has. Goodnight, Captain.\""
-    },
-    {
-     "t": "Finish the tea and go",
-     "tone": "cool",
-     "fx": {
-      "b": -1
-     }
-    }
-   ]
-  },
-  {
-   "id": "boyd_door3",
-   "in": "gyr_phone",
-   "scene": [
-    {
-     "kind": "ring",
-     "who": [
-      [
-       "boyd",
-       "flat"
-      ]
-     ]
-    },
-    {
-     "kind": "phone",
-     "who": [
-      [
-       "boyd",
-       "flat"
-      ]
-     ],
-     "say": [
-      [
-       "boyd",
-       "A storm over there, I'm told. Here it's flat calm. Isn't that something."
-      ]
-     ]
-    },
-    {
-     "kind": "phone",
-     "who": [
-      [
-       "boyd",
-       "up"
-      ]
-     ],
-     "say": [
-      [
-       "boyd",
-       "Sterling's money is gone, and Teo's counting exits. I'm offering you a chair."
-      ]
-     ]
-    },
-    {
-     "kind": "phone",
-     "who": [
-      [
-       "boyd",
-       "flat"
-      ]
-     ],
-     "tag": [
-      "throw"
-     ],
-     "say": [
-      [
-       "boyd",
-       "Ride for me. Win when I say, lose when I say, and never count money again."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "\"I'll ride for you.\"",
-     "tone": "bold",
-     "fx": {
-      "side": "boyd",
-      "t": 10,
-      "b": 5,
-      "flag": "tr_side_boyd"
-     },
-     "then": [
-      {
-       "kind": "phone",
-       "who": [
-        [
-         "boyd",
-         "up"
-        ]
-       ],
-       "say": [
-        [
-         "boyd",
-         "Shipmates, then. No papers, Captain. I have excellent hearing and a long memory."
-        ]
-       ]
-      }
-     ]
-    }
-   ]
-  }
- ],
- "texts": [
-  {
-   "id": "boyd_mangoes",
-   "when": {
-    "seen": "boyd_l0run",
-    "flag": "mia_boyd_freight"
-   },
-   "text": "Mangoes at your roll-up, out of season. I know a man. And now I know your name.",
-   "opts": [
-    {
-     "t": "\"Thank you, Boyd.\"",
-     "fx": {
-      "b": 3
-     }
-    },
-    {
-     "t": "Leave the crate on the curb",
-     "fx": {
-      "b": -3,
-      "t": 1
-     }
-    }
-   ]
-  },
-  {
-   "id": "boyd_mangoes_r",
-   "when": {
-    "flag": "mia_flash_ronny",
-    "noflag": "mia_boyd_freight"
-   },
-   "text": "You finished Ronny's ride for him, Captain. Gracious. Mangoes are at your door.",
-   "opts": [
-    {
-     "t": "\"Who is this?\"",
-     "fx": {
-      "t": 1
-     }
-    },
-    {
-     "t": "Give the mangoes to Ronny",
-     "fx": {
-      "bk": {
-       "ronny": 3
+      "id": "enc_g2_target_boyd",
+      "k": "boyd",
+      "on": "walk",
+      "leg": "R8",
+      "meet": true,
+      "when": {
+        "route": "g2:expose",
+        "culprit": "boyd"
       },
-      "b": -1
-     }
-    }
-   ]
-  },
-  {
-   "id": "boyd_prayer",
-   "when": {
-    "leg": [
-     "R2"
-    ],
-    "flag": "pat_throw_r2_no"
-   },
-   "text": "Sorry to hear about your shop. Only a little card gone, I'm told. Small mercies.",
-   "opts": [
-    {
-     "t": "\"Who told you?\"",
-     "fx": {
-      "t": -2
-     }
-    },
-    {
-     "t": "\"I want it back.\"",
-     "fx": {
-      "flag": "mia_card_asked",
-      "b": 1
-     }
-    },
-    {
-     "t": "Leave it on read",
-     "fx": {
-      "b": -1
-     }
-    }
-   ]
-  },
-  {
-   "id": "boyd_t_crab",
-   "when": {
-    "flag": "mia_inlet_no",
-    "leg": [
-     "L4"
-    ]
-   },
-   "text": "Stone crab claws on ice at your door. I hate to see a season end badly.",
-   "opts": [
-    {
-     "t": "\"Thank you.\"",
-     "fx": {
-      "b": 2
-     }
-    },
-    {
-     "t": "Take them to Chela's",
-     "fx": {
-      "bk": {
-       "chela": 2
-      }
-     }
-    }
-   ]
-  },
-  {
-   "id": "boyd_lastask",
-   "when": {
-    "leg": [
-     "R7"
-    ]
-   },
-   "text": "Home round. Friday, after the weather, come out to the flats. One last favour.",
-   "opts": [
-    {
-     "t": "\"I'll be there.\"",
-     "fx": {
-      "b": 3
-     }
-    },
-    {
-     "t": "\"We'll see.\"",
-     "fx": {}
-    },
-    {
-     "t": "\"Find someone else.\"",
-     "fx": {
-      "flag": "mia_lastask_no",
-      "b": -4
-     }
-    }
-   ]
-  },
-  {
-   "id": "boyd_t_square",
-   "when": {
-    "leg": [
-     "R8"
-    ],
-    "flag": "mia_boyd_deal",
-    "noflag": "mia_boyd_fee",
-    "throw": "ok",
-    "wd": 7,
-    "slot": "n"
-   },
-   "text": "Camille lost. What you owed me is gone. I keep my word, Captain. It's cheaper.",
-   "opts": [
-    {
-     "t": "\"We're square.\"",
-     "fx": {
-      "b": 2
-     }
-    },
-    {
-     "t": "Delete the thread",
-     "fx": {
-      "b": -1
-     }
-    }
-   ]
-  },
-  {
-   "id": "boyd_t_paid",
-   "when": {
-    "leg": [
-     "R8"
-    ],
-    "flag": "mia_boyd_fee",
-    "throw": "ok",
-    "wd": 7,
-    "slot": "n"
-   },
-   "text": "Camille lost. Something's at your shop. Count it if you like. I'd be hurt.",
-   "opts": [
-    {
-     "t": "\"Pleasure doing business.\"",
-     "fx": {
-      "b": 3
-     }
-    },
-    {
-     "t": "Leave it on read",
-     "fx": {}
-    }
-   ]
-  },
-  {
-   "id": "boyd_t_missed",
-   "when": {
-    "leg": [
-     "R8"
-    ],
-    "flag": "mia_boyd_deal",
-    "throw": "outside",
-    "wd": 7,
-    "slot": "n"
-   },
-   "text": "Camille didn't lose. Arithmetic has no manners, Captain. We'll talk at the lake.",
-   "opts": [
-    {
-     "t": "\"I rode it the way you asked.\"",
-     "fx": {
-      "t": -2
-     }
-    },
-    {
-     "t": "\"It's racing, Boyd.\"",
-     "fx": {
-      "b": -3
-     }
-    }
-   ]
-  },
-  {
-   "id": "boyd_t_obvious",
-   "when": {
-    "leg": [
-     "R8"
-    ],
-    "flag": "mia_boyd_deal",
-    "throw": "obvious",
-    "wd": 7,
-    "slot": "n"
-   },
-   "text": "The stewards noticed. I'd hoped you'd be subtler. So, I suspect, had they.",
-   "opts": [
-    {
-     "t": "\"It worked, didn't it?\"",
-     "fx": {
-      "t": -3
-     }
-    },
-    {
-     "t": "\"Never again.\"",
-     "fx": {
-      "b": -2
-     }
-    }
-   ]
-  },
-  {
-   "id": "boyd_t_straight",
-   "when": {
-    "leg": [
-     "R8"
-    ],
-    "wd": 7,
-    "slot": "n",
-    "flag": "mia_sunday_no"
-   },
-   "text": "You rode your own race. I'd have done the same at your age. And regretted it.",
-   "opts": [
-    {
-     "t": "\"No regrets.\"",
-     "fx": {
-      "t": 2
-     }
-    },
-    {
-     "t": "\"Is that a warning?\"",
-     "fx": {
-      "b": -1
-     }
-    }
-   ]
-  },
-  {
-   "id": "boyd_t_radio",
-   "leg": "R8",
-   "when": {
-    "flag": "mia_boyd_refused"
-   },
-   "text": "Heard you on sixteen, Captain. Lovely voice. Check your fuel line come morning.",
-   "opts": [
-    {
-     "t": "\"Is that a threat?\"",
-     "fx": {
-      "t": -3
-     },
-     "r": "No reply. Rory checks the fuel line twice anyway. It's fine. It was always fine."
-    },
-    {
-     "t": "Show Rory the text",
-     "fx": {
-      "tk": {
-       "rory": 4
-      }
-     },
-     "r": "Rory checks every line, clamp and plug. Then checks them again, slower."
-    },
-    {
-     "t": "Leave it on read",
-     "fx": {
-      "pmood": -3
-     }
-    }
-   ]
-  }
- ],
- "epi": [
-  {
-   "when": {
-    "flag": "tr_boyd_fell"
-   },
-   "x": "Boyd in cuffs on his own dock, polite to the end. \"Mind the second step.\"",
-   "card": {
-    "pic": "stilt",
-    "lines": [
-     "He thanked the officers for the ride.",
-     "He asked who would feed the heron."
-    ]
-   }
-  },
-  {
-   "when": {
-    "side": [
-     "boyd",
-     "default"
-    ]
-   },
-   "x": "Noche Buena at the stilt house. Boyd has set a place for you. He always will.",
-   "card": {
-    "pic": "stilt",
-    "lines": [
-     "Your freight's paid through next October. You never saw an invoice.",
-     "The plate on Bay 7's wall is yours. The ski under it is his."
-    ]
-   }
-  },
-  {
-   "when": {
-    "side": "teo"
-   },
-   "x": "Teo has the routes. Boyd has a rented room in the Keys, facing a parking lot.",
-   "card": {
-    "pic": "manifest",
-    "lines": [
-     "He sent you a Christmas card. Mangoes on the front.",
-     "Inside: \"No hard feelings. Mind Teo.\""
-    ]
-   }
-  },
-  {
-   "when": {
-    "flag": "mia_boyd_book",
-    "noflag": "tr_boyd_fell"
-   },
-   "x": "Boyd retires to the Keys. The stilt house key comes by mail, on a cork float.",
-   "card": {
-    "pic": "keys",
-    "lines": [
-     "The key is new. The house is not.",
-     "\"Mind the pilings. And the book. In that order.\""
-    ]
-   }
-  },
-  {
-   "x": "Noche Buena on the flats: one lantern lit on Boyd's dock, the bay all his.",
-   "card": {
-    "pic": "baylights",
-    "lines": [
-     "He sent Chela a crate of mangoes. She sent it back.",
-     "He sent it again. She kept it."
-    ]
-   }
-  }
- ],
- "enc": [
-  {
-   "id": "enc_betray_boyd",
-   "k": "boyd",
-   "on": "walk",
-   "at": [
-    "stilt",
-    "marina"
-   ],
-   "leg": [
-    "L4",
-    "L7"
-   ],
-   "when": {
-    "faction": [
-     "vos",
-     "indie"
-    ],
-    "debt": true
-   },
-   "title": "Switch the ledger",
-   "panels": [
-    {
-     "who": [
-      [
-       "boyd",
-       "flat"
+      "title": "Cost of a blind item",
+      "panels": [
+        {
+          "who": [
+            [
+              "boyd",
+              "cold"
+            ]
+          ],
+          "cap": "Boyd steps into the shade beside your trailer, two men idle by his truck.",
+          "say": [
+            [
+              "boyd",
+              "That blind item from Daytona cost me a crew on the river."
+            ]
+          ]
+        },
+        {
+          "who": [
+            [
+              "boyd",
+              "cold"
+            ]
+          ],
+          "say": [
+            [
+              "boyd",
+              "You didn't print my name. You still put heat on my water."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Don't send knives to my paddock next time.",
+          "fx": {
+            "t": -4
+          },
+          "then": [
+            {
+              "who": [
+                [
+                  "boyd",
+                  "cold"
+                ]
+              ],
+              "say": [
+                [
+                  "boyd",
+                  "Next time you won't find the cut before the start."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "t": "We're even. Keep your men off my ski.",
+          "fx": {
+            "b": -4
+          },
+          "then": [
+            {
+              "who": [
+                [
+                  "boyd",
+                  "flat"
+                ]
+              ],
+              "say": [
+                [
+                  "boyd",
+                  "We're not even until I say we're even."
+                ]
+              ]
+            }
+          ]
+        }
       ]
-     ],
-     "cap": "Boyd pours two fingers of rum and slides a clean ledger page across.",
-     "say": [
-      [
-       "boyd",
-       "Your sponsor can't float your freight. I already do."
-      ]
-     ]
     },
     {
-     "who": [
-      [
-       "boyd",
-       "flat"
+      "id": "enc_g2_hold_boyd",
+      "k": "boyd",
+      "on": "walk",
+      "leg": "R8",
+      "meet": true,
+      "when": {
+        "route": "g2:leverage",
+        "culprit": "boyd"
+      },
+      "title": "Square",
+      "panels": [
+        {
+          "who": [
+            [
+              "boyd",
+              "flat"
+            ]
+          ],
+          "cap": "Boyd leans on a piling, watching your hull dry. No crew with him today.",
+          "say": [
+            [
+              "boyd",
+              "Your book at the stilt house is zero. Paper burned."
+            ]
+          ]
+        },
+        {
+          "who": [
+            [
+              "boyd",
+              "cold"
+            ]
+          ],
+          "say": [
+            [
+              "boyd",
+              "We're square. Don't make me regret square."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Keep your distance and it stays quiet.",
+          "fx": {
+            "t": 2
+          },
+          "then": [
+            {
+              "who": [
+                [
+                  "boyd",
+                  "flat"
+                ]
+              ],
+              "say": [
+                [
+                  "boyd",
+                  "Good. Race your weekend. Stay off my river."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "t": "Square means you never touch Bay 7 again.",
+          "fx": {
+            "b": -2
+          },
+          "then": [
+            {
+              "who": [
+                [
+                  "boyd",
+                  "cold"
+                ]
+              ],
+              "say": [
+                [
+                  "boyd",
+                  "Careful how you talk when the bay still has ears."
+                ]
+              ]
+            }
+          ]
+        }
       ]
-     ],
-     "say": [
-      [
-       "boyd",
-       "Drop their name. Run out of my slip. We wipe the interest."
-      ]
-     ]
     }
-   ],
-   "ch": [
-    {
-     "t": "I'm switching sides. I ride for Boyd.",
-     "fx": {
-      "betray": "boyd",
-      "flag": "tr_betray_boyd",
-      "t": 6
-     },
-     "then": [
-      {
-       "who": [
-        [
-         "boyd",
-         "up"
-        ]
-       ],
-       "say": [
-        [
-         "boyd",
-         "Smartest thing you've said all year. The bay opens tonight."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "t": "Keep your slip. I pay what I owe.",
-     "fx": {
-      "t": -4
-     },
-     "then": [
-      {
-       "who": [
-        [
-         "boyd",
-         "cold"
-        ]
-       ],
-       "say": [
-        [
-         "boyd",
-         "Suit yourself. Interest still runs every leg."
-        ]
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "enc_g2_target_boyd",
-   "k": "boyd",
-   "on": "walk",
-   "leg": "R8",
-   "meet": true,
-   "when": {
-    "route": "g2:expose",
-    "culprit": "boyd"
-   },
-   "title": "Cost of a blind item",
-   "panels": [
-    {
-     "who": [
-      [
-       "boyd",
-       "cold"
-      ]
-     ],
-     "cap": "Boyd steps into the shade beside your trailer, two men idle by his truck.",
-     "say": [
-      [
-       "boyd",
-       "That blind item from Daytona cost me a crew on the river."
-      ]
-     ]
-    },
-    {
-     "who": [
-      [
-       "boyd",
-       "cold"
-      ]
-     ],
-     "say": [
-      [
-       "boyd",
-       "You didn't print my name. You still put heat on my water."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Don't send knives to my paddock next time.",
-     "fx": {
-      "t": -4
-     },
-     "then": [
-      {
-       "who": [
-        [
-         "boyd",
-         "cold"
-        ]
-       ],
-       "say": [
-        [
-         "boyd",
-         "Next time you won't find the cut before the start."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "t": "We're even. Keep your men off my ski.",
-     "fx": {
-      "b": -4
-     },
-     "then": [
-      {
-       "who": [
-        [
-         "boyd",
-         "flat"
-        ]
-       ],
-       "say": [
-        [
-         "boyd",
-         "We're not even until I say we're even."
-        ]
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "enc_g2_hold_boyd",
-   "k": "boyd",
-   "on": "walk",
-   "leg": "R8",
-   "meet": true,
-   "when": {
-    "route": "g2:leverage",
-    "culprit": "boyd"
-   },
-   "title": "Square",
-   "panels": [
-    {
-     "who": [
-      [
-       "boyd",
-       "flat"
-      ]
-     ],
-     "cap": "Boyd leans on a piling, watching your hull dry. No crew with him today.",
-     "say": [
-      [
-       "boyd",
-       "Your book at the stilt house is zero. Paper burned."
-      ]
-     ]
-    },
-    {
-     "who": [
-      [
-       "boyd",
-       "cold"
-      ]
-     ],
-     "say": [
-      [
-       "boyd",
-       "We're square. Don't make me regret square."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Keep your distance and it stays quiet.",
-     "fx": {
-      "t": 2
-     },
-     "then": [
-      {
-       "who": [
-        [
-         "boyd",
-         "flat"
-        ]
-       ],
-       "say": [
-        [
-         "boyd",
-         "Good. Race your weekend. Stay off my river."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "t": "Square means you never touch Bay 7 again.",
-     "fx": {
-      "b": -2
-     },
-     "then": [
-      {
-       "who": [
-        [
-         "boyd",
-         "cold"
-        ]
-       ],
-       "say": [
-        [
-         "boyd",
-         "Careful how you talk when the bay still has ears."
-        ]
-       ]
-      }
-     ]
-    }
-   ]
-  }
- ]
+  ]
 }

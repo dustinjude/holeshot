@@ -1,2282 +1,2405 @@
 {
- "greet": {
-  "-1": {
-   "up": [
-    "You're not on it. You know why.",
-    "Nice night. Not for you, though.",
-    "The rope's for people I trust. Step back."
-   ],
-   "flat": [
-    "Name? No. I remember. Keep walking.",
-    "I don't seat people twice.",
-    "There's a line. You're not in it."
-   ],
-   "down": [
-    "Not tonight. Not from you.",
-    "I'm tired and you're the reason. Go.",
-    "Say it later. Or don't."
-   ],
-   "cold": [
-    {
-     "x": "You sold my night. I don't forget a sale.",
-     "when": {
-      "flag": "mia_sunny_sold"
-     }
-    },
-    "Off my list. Off my door. Off my street.",
-    "I've bounced better people for less."
-   ]
-  },
-  "0": {
-   "up": [
-    "Name? Kidding. Nobody knows your name yet.",
-    "You again. The racer with the plate and no table.",
-    {
-     "x": "Line's round the wall. You're at the back. Way back.",
-     "at": "floodgate"
-    }
-   ],
-   "flat": [
-    "Name?",
-    {
-     "x": "I'm working. Talk fast or talk to the wall.",
-     "when": {
-      "slot": "n"
-     }
-    },
-    {
-     "x": "If you're here to buy a table, I'm Sunny. If not, I'm busy.",
-     "at": "tower"
-    }
-   ],
-   "down": [
-    "Long night. Don't ask me for anything.",
-    "I've said no four hundred times this week. Make it easy.",
-    "Hi. That's all I've got."
-   ],
-   "cold": [
-    "You want in. Everybody wants in.",
-    "I know that look. It's the look before a favour.",
-    "Try the next door down."
-   ]
-  },
-  "1": {
-   "up": [
-    "Plus one! You came back without being invited. Bold.",
-    "There's my racer. The room's been asking.",
-    {
-     "x": "Colada? I'm eating dinner. It's breakfast for you.",
-     "at": "window"
-    }
-   ],
-   "flat": [
-    "Plus one. What do you need?",
-    {
-     "x": "You're on the list tonight. Don't make me regret ink.",
-     "when": {
-      "slot": "n"
-     }
-    },
-    "I've got four minutes. Use three."
-   ],
-   "down": [
-    "Somebody cried at my rope. Not me. Close.",
-    "Bad door. Talk about anything but tables.",
-    "I need ten minutes of nobody wanting anything."
-   ],
-   "cold": [
-    "You're on thin ink, plus one.",
-    "Something you did got back to me. Fix it.",
-    "I'm being polite. It's costing me."
-   ]
-  },
-  "2": {
-   "up": [
-    "Headliner! Get over here before someone sees me smiling.",
-    {
-     "x": "You. Good. The room was boring till now.",
-     "at": "floodgate"
-    },
-    "Look at that face. Nobody bought that. Nice.",
-    {
-     "x": "Sun's up, I'm going to bed. Walk me to the corner.",
-     "at": "window"
-    }
-   ],
-   "flat": [
-    "Headliner. Sit. Nobody's sitting here anyway.",
-    "Hey. I kept a spot. Don't tell the spot.",
-    "You're early. I like early. Nobody's early.",
-    {
-     "x": "Rope's quiet till midnight. Keep me company.",
-     "at": "floodgate"
-    }
-   ],
-   "down": [
-    "Don't say anything clever. Just stand here.",
-    "Rough night. You're the first easy thing in it.",
-    "I'm off in ten. Wait for me?"
-   ],
-   "cold": [
-    "You know what you did. I know you know.",
-    "I'm still putting your name down. Barely.",
-    "Talk. I'm listening with my arms folded."
-   ]
-  },
-  "3": {
-   "up": [
-    "There you are. The only name I don't have to check.",
-    "Headliner. My favourite line on the list.",
-    {
-     "x": "Hey, you. I looked for you before I looked at the door.",
-     "when": {
-      "rom": [
-       2,
-       3,
-       5
-      ]
-     }
-    },
-    "You came. I didn't send a car. You came anyway.",
-    {
-     "x": "Up all night, and you're the good part of the morning.",
-     "at": "window"
-    }
-   ],
-   "flat": [
-    "Hey. Stand where I can see you.",
-    "You. Good. Everything else today is a transaction.",
-    "Sit. I'll be a person in a minute.",
-    "No rope between us. Weird, right? Good weird.",
-    {
-     "x": "I saved the stool by the wall. It has the best view of me.",
-     "at": "floodgate"
-    }
-   ],
-   "down": [
-    "Hold the door. I need to not be the door for a minute.",
-    "Tell me something that isn't for sale.",
-    "I'm fine. I'm saying it to you, so it's almost true."
-   ],
-   "cold": [
-    "I'm angry. I'm still putting you first. Both.",
-    "Don't charm me. I invented that move.",
-    "Say the true version. I'll know the other one."
-   ]
-  }
- },
- "chats": [
-  {
-   "id": "sunny_c_rope",
-   "ask": "Ask Sunny how the rope works",
-   "st": 0,
-   "line": "Three seconds a face. Shoes, hands, who they keep looking at. That's the whole job.",
-   "opts": [
-    {
-     "t": "\"What did my three seconds say?\"",
-     "tone": "bold",
-     "fx": {
-      "sp": 4,
-      "b": 2
-     },
-     "r": "\"Nervous hands. Good shoes. Kept looking at the water.\""
-    },
-    {
-     "t": "\"Sounds lonely.\"",
-     "tone": "honest",
-     "fx": {
-      "t": 3
-     },
-     "r": "Sunny laughs once. Then doesn't."
-    }
-   ]
-  },
-  {
-   "id": "sunny_c_tables",
-   "ask": "Ask who buys the tables",
-   "st": 1,
-   "line": "Men who buy fourteen bottles to stand near someone they can't name. Every night.",
-   "opts": [
-    {
-     "t": "\"And they pay you for that?\"",
-     "tone": "funny",
-     "fx": {
-      "b": 3,
-      "sp": 2
-     },
-     "r": "\"Handsomely. I bill by the sparkler.\""
-    },
-    {
-     "t": "\"Do you ever sit at one?\"",
-     "tone": "honest",
-     "fx": {
-      "t": 4
-     },
-     "r": "\"Once. I was the one they couldn't name.\""
-    },
-    {
-     "t": "Play it cool",
-     "tone": "cool",
-     "fx": {
-      "sp": -3
-     },
-     "r": "\"Ah. A cool one. I seat those by the bathrooms.\""
-    }
-   ]
-  },
-  {
-   "id": "sunny_c_room",
-   "ask": "Ask what Sunny wants for {himself:sunny}",
-   "st": 2,
-   "line": "A room. My name on the list, not the owner's. One night a week that's mine.",
-   "opts": [
-    {
-     "t": "\"Then take one.\"",
-     "tone": "bold",
-     "fx": {
-      "sp": 5,
-      "b": 2
-     },
-     "r": "\"Rooms cost money. Names cost more. You'd know.\""
-    },
-    {
-     "t": "\"What's stopping you?\"",
-     "tone": "honest",
-     "fx": {
-      "t": 4,
-      "b": 2
-     },
-     "r": "\"A contract. And everyone I know is in it.\""
-    }
-   ]
-  },
-  {
-   "id": "sunny_c_season",
-   "ask": "Ask what the room says about you",
-   "st": 1,
-   "line": "Half think you're a stuntman. The other half want your number for their sons-in-law.",
-   "opts": [
-    {
-     "t": "\"Which half are you?\"",
-     "tone": "funny",
-     "fx": {
-      "sp": 4
-     },
-     "r": "\"The half doing the seating.\""
-    },
-    {
-     "t": "\"Tell them I'm a racer.\"",
-     "tone": "honest",
-     "fx": {
-      "b": 3,
-      "fol": 200
-     },
-     "r": "Sunny tells them. Two hundred people look you up by midnight."
-    }
-   ]
-  },
-  {
-   "id": "sunny_c_back",
-   "ask": "Ask Sunny for one more chance",
-   "st": -1,
-   "line": "I don't do second chances. I do waiting lists. You're on one.",
-   "opts": [
-    {
-     "t": "Wait at the back of the line all night",
-     "tone": "honest",
-     "fx": {
-      "t": 8,
-      "b": 2,
-      "en": -15
-     },
-     "r": "At three Sunny lifts the rope without looking. \"Fine. Name?\""
-    },
-    {
-     "t": "\"Fair.\" Leave it",
-     "fx": {
-      "t": 2
-     }
-    }
-   ]
-  }
- ],
- "react": {
-  "listen": {
-   "up": [
-    "Keep going. I get paid to pretend to listen. Not now.",
-    "And? Don't stop at the good part."
-   ],
-   "flat": [
-    "I'm listening. Ignore the earpiece.",
-    "Mm. Three seconds says you mean it."
-   ],
-   "down": [
-    "Thanks. Talk. I'm out of words tonight.",
-    "Just stand there and talk. That's plenty."
-   ]
-  },
-  "joke": {
-   "up": [
-    "Ha! Okay. You can stay past one.",
-    "That's good. I'm stealing it for the rope."
-   ],
-   "flat": [
-    "Funny. Seven out of ten. Back of the line.",
-    "I've heard that one. You told it better."
-   ],
-   "down": [
-    "Save it for when I can laugh properly.",
-    "Almost. Ask me tomorrow."
-   ]
-  },
-  "flirt": {
-   "up": [
-    "Careful. I've heard every line in this city. That one's new.",
-    "That's a front-row line. Say it again."
-   ],
-   "flat": [
-    "Mm. Nice try. Keep trying.",
-    "I'm on the clock. Flirt with me off it."
-   ],
-   "down": [
-    "Not tonight. Ask me in daylight.",
-    "I can't take a compliment right now. Hold it for me."
-   ]
-  }
- },
- "race": {
-  "win": [
-   "You won! The whole room knows your name tonight. I told them.",
-   "First. I put you at the top of the list in pen."
-  ],
-  "pod": [
-   "Podium. Front row. I'm moving you up anyway.",
-   "On the box. The tables are asking. I said maybe."
-  ],
-  "pts": [
-   "Points. Respectable. I seat respectable by the window.",
-   "Middle of the list. Fine. Next week, the top."
-  ],
-  "back": [
-   "Bad day. Come in the side door. No one asks there.",
-   "You'll get them. Tonight, come sit with my staff."
-  ],
-  "dnf": [
-   "Are you okay? Say yes. Then tell me the truth.",
-   "Don't come out tonight. I'll come to you after close."
-  ],
-  "crash": [
-   "I left the rope. I never leave the rope. Are you okay?",
-   "Somebody showed me the clip. I made them delete it. Talk."
-  ],
-  "ahead": {
-   "nico": {
-    "pod": [
-     "Ahead of Nico. {He:nico} tried to buy a table. I lost the booking."
-    ]
-   },
-   "camille": {
-    "pts": [
-     "Ahead of Camille. The room noticed. I made sure."
-    ]
-   }
-  },
-  "behind": {
-   "nico": {
-    "pts": [
-     "Nico's table ordered sparklers. For {himself:nico}. Tragic."
-    ]
-   },
-   "camille": {
-    "back": [
-     "Camille doesn't come out after races. Smart. Maybe copy that."
-    ]
-   }
-  },
-  "remote": {
-   "win": [
-    "You won! I stopped the line to tell them. They didn't care. I did.",
-    "First! I'm playing it on my phone at the rope. Unprofessional."
-   ],
-   "pod": [
-    "Podium. The door staff cheered. I paid them to. Kidding.",
-    "Podium! I'm putting you on the guest list for life. Don't abuse it."
-   ],
-   "pts": [
-    "Points. Good. Eat something and sleep.",
-    "Middle. Next week. I'll keep your table."
-   ],
-   "back": [
-    "Bad one. Nobody here watched. Except me.",
-    "Next time. Call me after. I'm up anyway."
-   ],
-   "dnf": [
-    "Tell me you're okay. Text me one word.",
-    "I saw the tow. Call me. I'm on the door, I'll pick up."
-   ],
-   "crash": [
-    "I'm leaving the rope. I never leave the rope. Call me.",
-    "Answer. I don't care what time it is. Answer."
-   ]
-  }
- },
- "beats": [
-  {
-   "id": "sunny_rope",
-   "leg": "L0",
-   "wd": 3,
-   "slot": "n",
-   "at": "floodgate",
-   "label": "The line at the Lowlight",
-   "title": "Name?",
-   "hot": 1,
-   "scene": [
-    {
-     "bg": "floodgate",
-     "light": "night",
-     "who": [
-      [
-       "sunny",
-       "flat"
-      ]
-     ],
-     "shot": "Sunny Vandeleur at a velvet rope by a brick wall under one sodium light at night, black trouser suit, earpiece, a closed leather folio.",
-     "cap": "Some nights the Lowlight lets a South Beach host run its line. The line obeys."
-    },
-    {
-     "bg": "floodgate",
-     "light": "night",
-     "who": [
-      [
-       "sunny",
-       "cold"
-      ]
-     ],
-     "shot": "Sunny Vandeleur looking straight at the camera at the rope at night, one brow up, the folio held closed against the chest.",
-     "say": [
-      [
-       "sunny",
-       "Name? No. Don't tell me. You're nobody yet. Back of the line."
-      ]
-     ]
-    },
-    {
-     "bg": "floodgate",
-     "light": "night",
-     "who": [
-      [
-       "sunny",
-       "flat"
-      ]
-     ],
-     "shot": "Sunny Vandeleur turning back toward the camera at the rope at night, eyes narrowed, reading a face, the line blurred behind.",
-     "say": [
-      [
-       "sunny",
-       "Wait. The racer from the Basin. Three seconds says you could fill a room."
-      ]
-     ]
-    },
-    {
-     "bg": "floodgate",
-     "light": "night",
-     "who": [
-      [
-       "sunny",
-       "up"
-      ]
-     ],
-     "shot": "Sunny Vandeleur tapping the closed folio against the rope post at night with a small amused smile, pink hoops catching the sodium light.",
-     "say": [
-      [
-       "sunny",
-       "Not yet. Come back with ten thousand people behind you. Then we'll talk."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "\"Let me in now and I'll bring them.\"",
-     "tone": "bold",
-     "fx": {
-      "sp": 6,
-      "b": 2
-     },
-     "r": "Sunny lets you in. \"One drink. If they don't look at you, you buy the next.\""
-    },
-    {
-     "t": "\"What's ten thousand worth to you?\"",
-     "tone": "honest",
-     "fx": {
-      "t": 5,
-      "b": 3
-     },
-     "r": "\"A table. A night. A reason to keep you.\" Sunny writes something in the folio."
-    },
-    {
-     "t": "Shrug. Walk off",
-     "tone": "cool",
-     "fx": {
-      "sp": -3
-     },
-     "r": "\"Ah. A cool one.\" Sunny forgets you before you reach the corner."
-    }
-   ]
-  },
-  {
-   "id": "sunny_table",
-   "leg": "L2",
-   "wd": 2,
-   "slot": "n",
-   "at": "tower",
-   "label": "Sunny's table on the roof",
-   "title": "The racer at table one",
-   "hot": 1,
-   "when": {
-    "seen": "sunny_rope"
-   },
-   "scene": [
-    {
-     "bg": "tower",
-     "light": "night",
-     "who": [
-      [
-       "sunny",
-       "flat"
-      ]
-     ],
-     "shot": "Sunny Vandeleur beckoning the camera toward a rooftop table at night, a tower of plain bottles with sparklers, three men in loud shirts craning.",
-     "cap": "A holiday booking. Fourteen bottles. Table one wants a racer. Sunny booked you."
-    },
-    {
-     "bg": "tower",
-     "light": "night",
-     "who": [
-      [
-       "sunny",
-       "up"
-      ]
-     ],
-     "shot": "Sunny Vandeleur leaning close at the rooftop rail at night, mid-whisper behind one hand, the sparkler table bright and blurred behind.",
-     "say": [
-      [
-       "sunny",
-       "Wave when the sparklers come. Laugh at the one in green. Six hundred, cash."
-      ]
-     ]
-    },
-    {
-     "bg": "tower",
-     "light": "night",
-     "who": [
-      [
-       "sunny",
-       "flat"
-      ]
-     ],
-     "shot": "Sunny Vandeleur by the rooftop pool at night, arms folded, watching the camera with a tiny smile, waiting to see what it does.",
-     "cap": "The one in green asks if you're the one off the cereal box. You are not."
-    }
-   ],
-   "ch": [
-    {
-     "t": "Wave, laugh, take the six hundred",
-     "tone": "funny",
-     "fx": {
-      "cash": 600,
-      "fol": 600,
-      "flag": "mia_sunny_played",
-      "en": -15
-     },
-     "r": "You laugh at the one in green. The one in green buys four more bottles."
-    },
-    {
-     "t": "Sit with Sunny's door staff instead",
-     "tone": "honest",
-     "fx": {
-      "t": 6,
-      "sp": 4,
-      "flag": "mia_sunny_straight"
-     },
-     "r": "No money. Sunny eats fries with you on a step. \"Nobody does that.\""
-    },
-    {
-     "t": "\"I'm not a party favour.\"",
-     "tone": "bold",
-     "fx": {
-      "b": 2,
-      "sp": 3
-     },
-     "r": "\"Good. Neither am I. Don't tell table one.\""
-    }
-   ]
-  },
-  {
-   "id": "sunny_photo",
-   "leg": "L4",
-   "wd": 1,
-   "slot": "n",
-   "at": "tower",
-   "label": "Sunny's boat-show photo",
-   "title": "For the cameras",
-   "hot": 1,
-   "when": {
-    "seen": "sunny_table"
-   },
-   "scene": [
-    {
-     "bg": "tower",
-     "light": "night",
-     "who": [
-      [
-       "sunny",
-       "flat"
-      ]
-     ],
-     "shot": "Sunny Vandeleur by the rooftop glass at night beside a photographer with a shoulder rig, pointing at a pink-lit corner, all business.",
-     "cap": "The owner of Sunny's club wants one picture for boat-show week: Sunny and the racer.",
-     "v": [
-      {
-       "when": {
-        "flag": "mia_sunny_played"
-       },
-       "cap": "Table one posted you. The owner of Sunny's club wants a proper picture now."
-      },
-      {
-       "when": {
-        "flag": "mia_sunny_straight"
-       },
-       "cap": "Sunny's door staff told the owner about you. The owner wants a picture."
-      }
-     ]
-    },
-    {
-     "bg": "tower",
-     "light": "night",
-     "who": [
-      [
-       "sunny",
-       "down"
-      ]
-     ],
-     "shot": "Sunny Vandeleur close in the pink-lit corner at night, the smile switched off for a second, eyes on the photographer's back.",
-     "say": [
-      [
-       "sunny",
-       "Boat-show week at the club. Our faces sell it. The owner owns my list, so this too."
-      ]
-     ]
-    },
-    {
-     "bg": "tower",
-     "light": "night",
-     "who": [
-      [
-       "sunny",
-       "up"
-      ]
-     ],
-     "shot": "Sunny Vandeleur posing in the pink-lit corner at night, chin up, one hand raised toward the camera as if to pull it closer.",
-     "say": [
-      [
-       "sunny",
-       "Look at me like you mean it. Not that much. There. Perfect. Liar."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Pose. Mean it a little",
-     "tone": "bold",
-     "fx": {
-      "sp": 6,
-      "fol": 1500,
-      "flag": "mia_sunny_photo"
-     },
-     "r": "The picture posts at midnight. Sunny looks at it longer than at the rope."
-    },
-    {
-     "t": "\"Not for the owner's feed.\"",
-     "tone": "honest",
-     "fx": {
-      "t": 6,
-      "b": 3
-     },
-     "r": "Sunny sends the photographer home. \"You'll cost me. Good.\""
-    },
-    {
-     "t": "\"Your list? Explain.\"",
-     "tone": "honest",
-     "need": {
-      "t": 35
-     },
-     "fx": {
-      "t": 4,
-      "b": 2
-     },
-     "r": "Every number Sunny ever collected belongs to the club. On paper, Sunny is a list."
-    }
-   ]
-  },
-  {
-   "id": "sunny_owner",
-   "leg": "L7",
-   "wd": 3,
-   "slot": "n",
-   "at": "floodgate",
-   "label": "Sunny at the rope, after close",
-   "title": "The sale",
-   "arc": "dark",
-   "hot": 2,
-   "when": {
-    "seen": "sunny_photo"
-   },
-   "scene": [
-    {
-     "bg": "floodgate",
-     "light": "night",
-     "who": [
-      [
-       "sunny",
-       "down"
-      ]
-     ],
-     "shot": "Sunny Vandeleur sitting on the loading dock steps at night under the sodium light, the velvet rope coiled beside, heels in one hand.",
-     "cap": "After close. Sunny is sitting down. Sunny never sits down at a door."
-    },
-    {
-     "bg": "floodgate",
-     "light": "night",
-     "who": [
-      [
-       "sunny",
-       "flat"
-      ]
-     ],
-     "shot": "Sunny Vandeleur looking up at the camera from the loading dock steps at night, the brick wall and one tall arched window behind.",
-     "say": [
-      [
-       "sunny",
-       "September, I open my own night. Here. My list. The owner found out tonight."
-      ]
-     ]
-    },
-    {
-     "bg": "floodgate",
-     "light": "night",
-     "who": [
-      [
-       "sunny",
-       "cold"
-      ]
-     ],
-     "shot": "Sunny Vandeleur standing on the loading dock at night, arms folded, staring past the camera toward a long white car idling at the curb.",
-     "say": [
-      [
-       "sunny",
-       "The owner will sue for the list. And wants you at the club that night. Five grand."
-      ]
-     ]
-    },
-    {
-     "bg": "floodgate",
-     "light": "night",
-     "who": [
-      [
-       "sunny",
-       "down"
-      ]
-     ],
-     "shot": "Sunny Vandeleur close under the sodium light at night, no smile at all, waiting, the rope coiled at the feet.",
-     "say": [
-      [
-       "sunny",
-       "I won't ask. I seat people. I don't ask them for things."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Take the owner's five grand",
-     "tone": "cool",
-     "fx": {
-      "cash": 5000,
-      "t": -20,
-      "b": -8,
-      "flag": "mia_sunny_sold"
-     },
-     "r": "Sunny nods like a door closing. \"Good business. Truly.\"",
-     "remember": "sunny"
-    },
-    {
-     "t": "\"I'm at your night. Put my name on it.\"",
-     "tone": "bold",
-     "fx": {
-      "t": 10,
-      "b": 6,
-      "sp": 6,
-      "fol": -1500,
-      "flag": "mia_sunny_backed"
-     },
-     "r": "By morning every rope on South Beach knows. Some of them stop following you.",
-     "remember": "sunny"
-    },
-    {
-     "t": "\"This is between you and the owner.\"",
-     "tone": "honest",
-     "fx": {
-      "t": -4,
-      "flag": "mia_sunny_out"
-     },
-     "r": "\"It is. You're right. I hate that you're right.\""
-    }
-   ]
-  },
-  {
-   "id": "sunny_dawn",
-   "leg": "L7",
-   "wd": 4,
-   "slot": "m",
-   "at": "window",
-   "label": "Sunny at the window, end of the night",
-   "title": "No rope",
-   "when": {
-    "seen": "sunny_photo",
-    "noflag": "mia_sunny_sold"
-   },
-   "scene": [
-    {
-     "bg": "window",
-     "light": "day",
-     "who": [
-      [
-       "sunny",
-       "flat"
-      ]
-     ],
-     "wear": {
-      "sunny": "off"
-     },
-     "shot": "Sunny Vandeleur at the coffee window in the early morning, oversized grey sweatshirt, hair up in a clip, a thimble cup of colada, no makeup.",
-     "cap": "Seven a.m. Sunny's dinner. Nobody on Calle Ocho knows the host from South Beach."
-    },
-    {
-     "bg": "window",
-     "light": "day",
-     "who": [
-      [
-       "sunny",
-       "up"
-      ]
-     ],
-     "wear": {
-      "sunny": "off"
-     },
-     "shot": "Sunny Vandeleur sitting on the curb outside the coffee window in the morning, heels set beside, laughing at a rooster strutting past.",
-     "say": [
-      [
-       "sunny",
-       "You stopped looking for the photographer. Weeks ago. Did you notice?"
-      ]
-     ]
-    },
-    {
-     "bg": "window",
-     "light": "day",
-     "who": [
-      [
-       "sunny",
-       "flat"
-      ]
-     ],
-     "wear": {
-      "sunny": "off"
-     },
-     "shot": "Sunny Vandeleur close on the curb in the morning, knees up, colada in both hands, studying the camera without smiling, kind.",
-     "say": [
-      [
-       "sunny",
-       "Three seconds a face, for a living. I've had you for months. Tell me what I'm looking at."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "\"Someone who isn't acting.\"",
-     "heart": true,
-     "tone": "honest",
-     "need": {
-      "sp": 35
-     },
-     "fx": {
-      "rom": 2,
-      "sp": 6,
-      "b": 3,
-      "flag": "mia_sunny_real"
-     },
-     "r": "Sunny says nothing. Sunny finishes your colada too. That's an answer."
-    },
-    {
-     "t": "\"A friend who owes you breakfast.\"",
-     "tone": "funny",
-     "fx": {
-      "b": 4
-     },
-     "r": "Pastelitos. Sunny eats three and lies about it."
-    }
-   ]
-  },
-  {
-   "id": "sunny_room_b",
-   "leg": "R8",
-   "wd": 3,
-   "slot": "n",
-   "at": "floodgate",
-   "label": "Sunny's own night at the Lowlight",
-   "title": "A room of one's own",
-   "arc": "gesture",
-   "hot": 2,
-   "var": "sunny_room",
-   "pri": 2,
-   "when": {
-    "flag": "mia_sunny_backed"
-   },
-   "scene": [
-    {
-     "bg": "floodgate",
-     "light": "night",
-     "who": [
-      [
-       "sunny",
-       "up"
-      ]
-     ],
-     "wear": {
-      "sunny": "night"
-     },
-     "shot": "Sunny Vandeleur in a pale-pink tailored suit at the Lowlight's rope at night, a line along the brick wall all the way to the river.",
-     "cap": "The line goes round the pumping station to the river. Sunny's night. Sunny's list."
-    },
-    {
-     "bg": "floodgate",
-     "light": "night",
-     "who": [
-      [
-       "sunny",
-       "up"
-      ]
-     ],
-     "wear": {
-      "sunny": "night"
-     },
-     "shot": "Sunny Vandeleur laughing at the rope at night, waving three men in loud shirts toward the back of the line, the sodium light bright.",
-     "say": [
-      [
-       "sunny",
-       "Table one! Back of the line. My room, my rules. You'll love it back there."
-      ]
-     ]
-    },
-    {
-     "bg": "floodgate",
-     "light": "night",
-     "who": [
-      [
-       "sunny",
-       "flat"
-      ]
-     ],
-     "wear": {
-      "sunny": "night"
-     },
-     "shot": "Sunny Vandeleur unhooking the rope at night and stepping out from behind it toward the camera, the line watching, the folio left on the stand.",
-     "say": [
-      [
-       "sunny",
-       "First name on my list. In pen. Come here. Nobody's taking a picture."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Kiss Sunny on the wrong side of the rope",
-     "heart": true,
-     "tone": "bold",
-     "need": {
-      "rom": [
-       1,
-       2,
-       3,
-       5
+  "greet": {
+    "0": {
+      "up": [
+        "Name? Kidding. Nobody knows your name yet.",
+        "You again. The racer with the plate and no table.",
+        {
+          "x": "Line's round the wall. You're at the back. Way back.",
+          "at": "floodgate"
+        }
       ],
-      "sp": 45
-     },
-     "fx": {
-      "sp": 6,
-      "b": 4,
-      "flag": "mia_sunny_room"
-     },
-     "then": [
-      {
-       "kind": "kiss",
-       "who": [
-        [
-         "sunny",
-         "up"
-        ]
-       ],
-       "cap": "The whole line sees. Sunny doesn't check a single face."
-      }
-     ]
-    },
-    {
-     "t": "\"Go run your room.\"",
-     "tone": "honest",
-     "fx": {
-      "b": 4,
-      "t": 4,
-      "flag": "mia_sunny_room"
-     },
-     "r": "Sunny runs it till four. Every twenty minutes, a look over the rope."
-    }
-   ],
-   "limit": "kiss",
-   "vgate": {
-    "seen": "sunny_owner"
-   }
-  },
-  {
-   "id": "sunny_room_s",
-   "leg": "R8",
-   "wd": 3,
-   "slot": "n",
-   "at": "floodgate",
-   "label": "Sunny's own night at the Lowlight",
-   "title": "Plus one",
-   "var": "sunny_room",
-   "pri": 1,
-   "when": {
-    "flag": "mia_sunny_sold"
-   },
-   "scene": [
-    {
-     "bg": "floodgate",
-     "light": "night",
-     "who": [
-      [
-       "sunny",
-       "cold"
-      ]
-     ],
-     "wear": {
-      "sunny": "night"
-     },
-     "shot": "Sunny Vandeleur at the Lowlight's rope at night in a pale-pink suit, a short line along the brick wall, looking through the camera.",
-     "say": [
-      [
-       "sunny",
-       "You're on the list. Under plus one. Enjoy the owner's money."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Go in anyway",
-     "fx": {
-      "b": -2
-     },
-     "r": "Half the room is empty. Sunny works it like it's full."
-    },
-    {
-     "t": "Leave",
-     "fx": {},
-     "r": "Nobody stops you. That's the worst part."
-    }
-   ],
-   "vgate": {
-    "seen": "sunny_owner"
-   }
-  },
-  {
-   "id": "sunny_room",
-   "leg": "R8",
-   "wd": 3,
-   "slot": "n",
-   "at": "floodgate",
-   "label": "Sunny's own night at the Lowlight",
-   "title": "Sunny's night",
-   "var": "sunny_room",
-   "scene": [
-    {
-     "bg": "floodgate",
-     "light": "night",
-     "who": [
-      [
-       "sunny",
-       "flat"
-      ]
-     ],
-     "wear": {
-      "sunny": "night"
-     },
-     "shot": "Sunny Vandeleur at the Lowlight's rope at night in a pale-pink suit, a decent line along the brick wall, folio open on a stand.",
-     "cap": "The owner sued. The lawyers are slow. Sunny opened anyway."
-    },
-    {
-     "bg": "floodgate",
-     "light": "night",
-     "who": [
-      [
-       "sunny",
-       "up"
-      ]
-     ],
-     "wear": {
-      "sunny": "night"
-     },
-     "shot": "Sunny Vandeleur lifting the rope toward the camera at night with a tired real smile, the sodium light on the pink hoops.",
-     "say": [
-      [
-       "sunny",
-       "You came. I didn't ask. You came anyway. Get in before I get sentimental."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Stay till close",
-     "tone": "honest",
-     "fx": {
-      "b": 4,
-      "en": -15,
-      "flag": "mia_sunny_room"
-     },
-     "r": "At four Sunny sits on the dock steps with you. Doesn't count anyone."
-    },
-    {
-     "t": "One drink, then home",
-     "fx": {
-      "b": 2
-     }
-    }
-   ],
-   "vgate": {
-    "seen": "sunny_owner"
-   }
-  }
- ],
- "dates": [
-  {
-   "id": "sunny_d_sandbar",
-   "plan": "sandbar",
-   "when": {
-    "leg": [
-     "L2",
-     "L4",
-     "L7"
-    ]
-   },
-   "scene": [
-    {
-     "bg": "dock",
-     "light": "day",
-     "who": [
-      [
-       "sunny",
-       "up"
-      ]
-     ],
-     "wear": {
-      "sunny": "day"
-     },
-     "shot": "Sunny Vandeleur on the bow of a plain boat at the sandbar raft-up in the afternoon, white linen shirt over a pink tee, big sunglasses.",
-     "cap": "The sandbar. Two hundred boats. Sunny knows the owners of forty of them."
-    },
-    {
-     "bg": "dock",
-     "light": "day",
-     "who": [
-      [
-       "sunny",
-       "flat"
-      ]
-     ],
-     "wear": {
-      "sunny": "day"
-     },
-     "shot": "Sunny Vandeleur lowering the sunglasses on the bow in the afternoon, surveying the anchored boats like a guest list.",
-     "say": [
-      [
-       "sunny",
-       "That boat owes me a table. That one owes me two. That one I bounced. Wave."
-      ]
-     ]
-    },
-    {
-     "bg": "dock",
-     "light": "day",
-     "who": [
-      [
-       "sunny",
-       "up"
-      ]
-     ],
-     "wear": {
-      "sunny": "day"
-     },
-     "shot": "Sunny Vandeleur sitting on the bow rail in the afternoon, feet in the shallow turquoise water, laughing, a cold plain can in one hand.",
-     "say": [
-      [
-       "sunny",
-       "Everyone here is being seen. You're the only one actually looking at the water."
-      ]
-     ]
-    },
-    {
-     "bg": "dock",
-     "light": "day",
-     "who": [
-      [
-       "sunny",
-       "flat"
-      ]
-     ],
-     "wear": {
-      "sunny": "day"
-     },
-     "shot": "Sunny Vandeleur close on the bow in late afternoon light, sunglasses pushed up, quiet, the raft-up loud and far behind.",
-     "say": [
-      [
-       "sunny",
-       "I like daylight with you. Nobody sells anything in daylight."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "\"Then let's stay till dark.\"",
-     "heart": true,
-     "tone": "bold",
-     "need": {
-      "sp": 25
-     },
-     "fx": {
-      "sp": 4,
-      "b": 2
-     },
-     "r": "You stay till the last boat leaves. Sunny counts them out. Fondly."
-    },
-    {
-     "t": "Wave at everyone Sunny bounced",
-     "tone": "funny",
-     "fx": {
-      "b": 4,
-      "fol": 400
-     },
-     "r": "Four boats wave back. One sends a drink over. Sunny is delighted."
-    }
-   ]
-  },
-  {
-   "id": "sunny_d_colada",
-   "plan": "colada",
-   "when": {
-    "leg": [
-     "L4",
-     "L7",
-     "R8"
-    ]
-   },
-   "limit": "kiss",
-   "scene": [
-    {
-     "bg": "window",
-     "light": "day",
-     "who": [
-      [
-       "sunny",
-       "flat"
-      ]
-     ],
-     "wear": {
-      "sunny": "off"
-     },
-     "shot": "Sunny Vandeleur at the coffee window just after sunrise in the grey sweatshirt, hair up, two thimble cups on the counter, yawning.",
-     "cap": "Sunny's idea of a date: the end of Sunny's shift, the first colada of the day."
-    },
-    {
-     "bg": "window",
-     "light": "day",
-     "who": [
-      [
-       "sunny",
-       "up"
-      ]
-     ],
-     "wear": {
-      "sunny": "off"
-     },
-     "shot": "Sunny Vandeleur walking down a pastel pavement in the morning, sweatshirt sleeves pushed up, pointing at an old man feeding a rooster.",
-     "say": [
-      [
-       "sunny",
-       "That man has never wanted a table in his life. I want to be him."
-      ]
-     ]
-    },
-    {
-     "bg": "window",
-     "light": "day",
-     "who": [
-      [
-       "sunny",
-       "flat"
-      ]
-     ],
-     "wear": {
-      "sunny": "off"
-     },
-     "shot": "Sunny Vandeleur stopping under a shade tree by the domino table in the morning, sunglasses off, the winged liner smudged from the night.",
-     "say": [
-      [
-       "sunny",
-       "Nobody sees me like this. Ugly hour. Your hour."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Kiss Sunny at the ugly hour",
-     "heart": true,
-     "tone": "honest",
-     "need": {
-      "rom": [
-       1,
-       2,
-       3,
-       5
+      "flat": [
+        "Name?",
+        {
+          "x": "I'm working. Talk fast or talk to the wall.",
+          "when": {
+            "slot": "n"
+          }
+        },
+        {
+          "x": "If you're here to buy a table, I'm Sunny. If not, I'm busy.",
+          "at": "tower"
+        },
+        {
+          "x": "You are blocking my rope. Bring clout or a real name.",
+          "when": {
+            "gate": false
+          }
+        },
+        {
+          "x": "Chrome badge clears my velvet rope. Keeps eyes on you too.",
+          "when": {
+            "faction": "vos"
+          }
+        },
+        {
+          "x": "Boyd's name opens my door fast. Empties tables faster.",
+          "when": {
+            "faction": "boyd"
+          }
+        },
+        {
+          "x": "No sponsor and the whole room still turns. Respect.",
+          "when": {
+            "faction": "indie"
+          }
+        }
       ],
-      "sp": 45
-     },
-     "fx": {
-      "sp": 4
-     },
-     "then": [
-      {
-       "kind": "kiss",
-       "who": [
-        [
-         "sunny",
-         "up"
-        ]
-       ],
-       "cap": "A domino player clacks a tile, loudly. Sunny laughs into the kiss."
-      }
-     ]
+      "down": [
+        "Long night. Don't ask me for anything.",
+        "I've said no four hundred times this week. Make it easy.",
+        "Hi. That's all I've got."
+      ],
+      "cold": [
+        "You want in. Everybody wants in.",
+        "I know that look. It's the look before a favour.",
+        "Try the next door down."
+      ]
+    },
+    "1": {
+      "up": [
+        "Plus one! You came back without being invited. Bold.",
+        "There's my racer. The room's been asking.",
+        {
+          "x": "Colada? I'm eating dinner. It's breakfast for you.",
+          "at": "window"
+        },
+        {
+          "x": "Beat Nico and walked straight to my door. Main event.",
+          "when": {
+            "fork": {
+              "nico": "won"
+            }
+          }
+        },
+        {
+          "x": "Midnight sandbar payback? Everybody inside is whispering.",
+          "when": {
+            "route": "g2:water"
+          }
+        },
+        {
+          "x": "Turned down a fixed moto? You are trouble in the best way.",
+          "when": {
+            "route": "g4:clean"
+          }
+        }
+      ],
+      "flat": [
+        "Plus one. What do you need?",
+        {
+          "x": "You're on the list tonight. Don't make me regret ink.",
+          "when": {
+            "slot": "n"
+          }
+        },
+        "I've got four minutes. Use three.",
+        {
+          "x": "Whole Lowlight saw that clip before midnight. Spicy.",
+          "when": {
+            "route": "g3:leak"
+          }
+        },
+        {
+          "x": "Crossed Boyd on Sunday. Stay in the back booth tonight.",
+          "when": {
+            "route": "g4:cross"
+          }
+        }
+      ],
+      "down": [
+        "Somebody cried at my rope. Not me. Close.",
+        "Bad door. Talk about anything but tables.",
+        "I need ten minutes of nobody wanting anything."
+      ],
+      "cold": [
+        "You're on thin ink, plus one.",
+        "Something you did got back to me. Fix it.",
+        "I'm being polite. It's costing me."
+      ]
+    },
+    "2": {
+      "up": [
+        "Headliner! Get over here before someone sees me smiling.",
+        {
+          "x": "You. Good. The room was boring till now.",
+          "at": "floodgate"
+        },
+        "Look at that face. Nobody bought that. Nice.",
+        {
+          "x": "Sun's up, I'm going to bed. Walk me to the corner.",
+          "at": "window"
+        }
+      ],
+      "flat": [
+        "Headliner. Sit. Nobody's sitting here anyway.",
+        "Hey. I kept a spot. Don't tell the spot.",
+        "You're early. I like early. Nobody's early.",
+        {
+          "x": "Rope's quiet till midnight. Keep me company.",
+          "at": "floodgate"
+        }
+      ],
+      "down": [
+        "Don't say anything clever. Just stand here.",
+        "Rough night. You're the first easy thing in it.",
+        "I'm off in ten. Wait for me?"
+      ],
+      "cold": [
+        "You know what you did. I know you know.",
+        "I'm still putting your name down. Barely.",
+        "Talk. I'm listening with my arms folded."
+      ]
+    },
+    "3": {
+      "up": [
+        "There you are. The only name I don't have to check.",
+        "Headliner. My favourite line on the list.",
+        {
+          "x": "Hey, you. I looked for you before I looked at the door.",
+          "when": {
+            "rom": [
+              2,
+              3,
+              5
+            ]
+          }
+        },
+        "You came. I didn't send a car. You came anyway.",
+        {
+          "x": "Up all night, and you're the good part of the morning.",
+          "at": "window"
+        }
+      ],
+      "flat": [
+        "Hey. Stand where I can see you.",
+        "You. Good. Everything else today is a transaction.",
+        "Sit. I'll be a person in a minute.",
+        "No rope between us. Weird, right? Good weird.",
+        {
+          "x": "I saved the stool by the wall. It has the best view of me.",
+          "at": "floodgate"
+        }
+      ],
+      "down": [
+        "Hold the door. I need to not be the door for a minute.",
+        "Tell me something that isn't for sale.",
+        "I'm fine. I'm saying it to you, so it's almost true."
+      ],
+      "cold": [
+        "I'm angry. I'm still putting you first. Both.",
+        "Don't charm me. I invented that move.",
+        "Say the true version. I'll know the other one."
+      ]
+    },
+    "-1": {
+      "up": [
+        "You're not on it. You know why.",
+        "Nice night. Not for you, though.",
+        "The rope's for people I trust. Step back."
+      ],
+      "flat": [
+        "Name? No. I remember. Keep walking.",
+        "I don't seat people twice.",
+        "There's a line. You're not in it."
+      ],
+      "down": [
+        "Not tonight. Not from you.",
+        "I'm tired and you're the reason. Go.",
+        "Say it later. Or don't."
+      ],
+      "cold": [
+        {
+          "x": "You sold my night. I don't forget a sale.",
+          "when": {
+            "flag": "mia_sunny_sold"
+          }
+        },
+        "Off my list. Off my door. Off my street.",
+        "I've bounced better people for less."
+      ]
+    }
+  },
+  "chats": [
+    {
+      "id": "sunny_c_rope",
+      "ask": "Ask Sunny how the rope works",
+      "st": 0,
+      "line": "Three seconds a face. Shoes, hands, who they keep looking at. That's the whole job.",
+      "opts": [
+        {
+          "t": "\"What did my three seconds say?\"",
+          "tone": "bold",
+          "fx": {
+            "sp": 4,
+            "b": 2
+          },
+          "r": "\"Nervous hands. Good shoes. Kept looking at the water.\""
+        },
+        {
+          "t": "\"Sounds lonely.\"",
+          "tone": "honest",
+          "fx": {
+            "t": 3
+          },
+          "r": "Sunny laughs once. Then doesn't."
+        }
+      ]
     },
     {
-     "t": "Walk Sunny home to bed",
-     "tone": "sweet",
-     "fx": {
-      "b": 3
-     },
-     "r": "Sunny is asleep on your shoulder before the bus comes."
+      "id": "sunny_c_tables",
+      "ask": "Ask who buys the tables",
+      "st": 1,
+      "line": "Men who buy fourteen bottles to stand near someone they can't name. Every night.",
+      "opts": [
+        {
+          "t": "\"And they pay you for that?\"",
+          "tone": "funny",
+          "fx": {
+            "b": 3,
+            "sp": 2
+          },
+          "r": "\"Handsomely. I bill by the sparkler.\""
+        },
+        {
+          "t": "\"Do you ever sit at one?\"",
+          "tone": "honest",
+          "fx": {
+            "t": 4
+          },
+          "r": "\"Once. I was the one they couldn't name.\""
+        },
+        {
+          "t": "Play it cool",
+          "tone": "cool",
+          "fx": {
+            "sp": -3
+          },
+          "r": "\"Ah. A cool one. I seat those by the bathrooms.\""
+        }
+      ]
+    },
+    {
+      "id": "sunny_c_room",
+      "ask": "Ask what Sunny wants for {himself:sunny}",
+      "st": 2,
+      "line": "A room. My name on the list, not the owner's. One night a week that's mine.",
+      "opts": [
+        {
+          "t": "\"Then take one.\"",
+          "tone": "bold",
+          "fx": {
+            "sp": 5,
+            "b": 2
+          },
+          "r": "\"Rooms cost money. Names cost more. You'd know.\""
+        },
+        {
+          "t": "\"What's stopping you?\"",
+          "tone": "honest",
+          "fx": {
+            "t": 4,
+            "b": 2
+          },
+          "r": "\"A contract. And everyone I know is in it.\""
+        }
+      ]
+    },
+    {
+      "id": "sunny_c_season",
+      "ask": "Ask what the room says about you",
+      "st": 1,
+      "line": "Half think you're a stuntman. The other half want your number for their sons-in-law.",
+      "opts": [
+        {
+          "t": "\"Which half are you?\"",
+          "tone": "funny",
+          "fx": {
+            "sp": 4
+          },
+          "r": "\"The half doing the seating.\""
+        },
+        {
+          "t": "\"Tell them I'm a racer.\"",
+          "tone": "honest",
+          "fx": {
+            "b": 3,
+            "fol": 200
+          },
+          "r": "Sunny tells them. Two hundred people look you up by midnight."
+        }
+      ]
+    },
+    {
+      "id": "sunny_c_back",
+      "ask": "Ask Sunny for one more chance",
+      "st": -1,
+      "line": "I don't do second chances. I do waiting lists. You're on one.",
+      "opts": [
+        {
+          "t": "Wait at the back of the line all night",
+          "tone": "honest",
+          "fx": {
+            "t": 8,
+            "b": 2,
+            "en": -15
+          },
+          "r": "At three Sunny lifts the rope without looking. \"Fine. Name?\""
+        },
+        {
+          "t": "\"Fair.\" Leave it",
+          "fx": {
+            "t": 2
+          }
+        }
+      ]
     }
-   ]
+  ],
+  "react": {
+    "listen": {
+      "up": [
+        "Keep going. I get paid to pretend to listen. Not now.",
+        "And? Don't stop at the good part."
+      ],
+      "flat": [
+        "I'm listening. Ignore the earpiece.",
+        "Mm. Three seconds says you mean it."
+      ],
+      "down": [
+        "Thanks. Talk. I'm out of words tonight.",
+        "Just stand there and talk. That's plenty."
+      ]
+    },
+    "joke": {
+      "up": [
+        "Ha! Okay. You can stay past one.",
+        "That's good. I'm stealing it for the rope.",
+        "Ha. Okay, you skip the line all week for that one."
+      ],
+      "flat": [
+        "Funny. Seven out of ten. Back of the line.",
+        "I've heard that one. You told it better."
+      ],
+      "down": [
+        "Save it for when I can laugh properly.",
+        "Almost. Ask me tomorrow."
+      ]
+    },
+    "flirt": {
+      "up": [
+        "Careful. I've heard every line in this city. That one's new.",
+        "That's a front-row line. Say it again.",
+        "Keep talking like that and I close the rope early.",
+        "Half Brickell begs for my number and you just smile."
+      ],
+      "flat": [
+        "Mm. Nice try. Keep trying.",
+        "I'm on the clock. Flirt with me off it.",
+        "Bold line. Save the second half for after last call."
+      ],
+      "down": [
+        "Not tonight. Ask me in daylight.",
+        "I can't take a compliment right now. Hold it for me."
+      ]
+    }
   },
-  {
-   "id": "sunny_d_rooftop",
-   "plan": "rooftop",
-   "when": {
-    "leg": [
-     "L4",
-     "L7",
-     "R8"
+  "race": {
+    "win": [
+      "You won! The whole room knows your name tonight. I told them.",
+      "First. I put you at the top of the list in pen."
     ],
-    "wd": [
-     1,
-     2,
-     3,
-     4
-    ]
-   },
-   "limit": "night",
-   "scene": [
-    {
-     "bg": "tower",
-     "light": "night",
-     "who": [
-      [
-       "sunny",
-       "up"
-      ]
-     ],
-     "wear": {
-      "sunny": "night"
-     },
-     "shot": "Sunny Vandeleur at a rooftop table by the glass at night in a pale-pink suit, off duty, shoes kicked off under the table.",
-     "cap": "Sunny's night off, at someone else's rope. The host here pretends not to know Sunny."
+    "pod": [
+      "Podium. Front row. I'm moving you up anyway.",
+      "On the box. The tables are asking. I said maybe."
+    ],
+    "pts": [
+      "Points. Respectable. I seat respectable by the window.",
+      "Middle of the list. Fine. Next week, the top."
+    ],
+    "back": [
+      "Bad day. Come in the side door. No one asks there.",
+      "You'll get them. Tonight, come sit with my staff."
+    ],
+    "dnf": [
+      "Are you okay? Say yes. Then tell me the truth.",
+      "Don't come out tonight. I'll come to you after close."
+    ],
+    "crash": [
+      "I left the rope. I never leave the rope. Are you okay?",
+      "Somebody showed me the clip. I made them delete it. Talk."
+    ],
+    "ahead": {
+      "nico": {
+        "pod": [
+          "Ahead of Nico. {He:nico} tried to buy a table. I lost the booking."
+        ]
+      },
+      "camille": {
+        "pts": [
+          "Ahead of Camille. The room noticed. I made sure."
+        ]
+      }
     },
-    {
-     "bg": "tower",
-     "light": "night",
-     "who": [
-      [
-       "sunny",
-       "flat"
-      ]
-     ],
-     "wear": {
-      "sunny": "night"
-     },
-     "shot": "Sunny Vandeleur nodding at a nearby table at night, eyes amused, three men with sparklers posing for a phone.",
-     "say": [
-      [
-       "sunny",
-       "Fourteen bottles. Not one of them knows the bartender's name. I do."
-      ]
-     ]
+    "behind": {
+      "nico": {
+        "pts": [
+          "Nico's table ordered sparklers. For {himself:nico}. Tragic."
+        ]
+      },
+      "camille": {
+        "back": [
+          "Camille doesn't come out after races. Smart. Maybe copy that."
+        ]
+      }
     },
-    {
-     "bg": "tower",
-     "light": "night",
-     "who": [
-      [
-       "sunny",
-       "flat"
-      ]
-     ],
-     "wear": {
-      "sunny": "night"
-     },
-     "shot": "Sunny Vandeleur leaning across the rooftop table at night, chin on folded hands, the bay lights soft and blurred behind.",
-     "say": [
-      [
-       "sunny",
-       "I've watched people leave this roof together for years. Never wanted to. Ask me."
-      ]
-     ]
-    },
-    {
-     "bg": "tower",
-     "light": "night",
-     "who": [
-      [
-       "sunny",
-       "up"
-      ]
-     ],
-     "wear": {
-      "sunny": "night"
-     },
-     "shot": "Sunny Vandeleur standing by the lift doors on the roof at night, heels in one hand, holding the lift with the other, waiting.",
-     "say": [
-      [
-       "sunny",
-       "Bay 7, or nowhere. Not my place. My place has the owner's lease on it."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "\"Bay 7.\"",
-     "heart": true,
-     "tone": "honest",
-     "need": {
-      "rom": [
-       2,
-       3,
-       5
+    "remote": {
+      "win": [
+        "You won! I stopped the line to tell them. They didn't care. I did.",
+        "First! I'm playing it on my phone at the rope. Unprofessional."
       ],
-      "sp": 55,
-      "t": 40,
-      "sober": true
-     },
-     "fx": {
-      "sp": 6,
-      "b": 4,
-      "flag": "mia_sunny_night"
-     },
-     "then": [
-      {
-       "kind": "kiss",
-       "who": [
-        [
-         "sunny",
-         "up"
-        ]
-       ],
-       "cap": "The lift doors close. Sunny doesn't wait for the ground floor."
+      "pod": [
+        "Podium. The door staff cheered. I paid them to. Kidding.",
+        "Podium! I'm putting you on the guest list for life. Don't abuse it."
+      ],
+      "pts": [
+        "Points. Good. Eat something and sleep.",
+        "Middle. Next week. I'll keep your table."
+      ],
+      "back": [
+        "Bad one. Nobody here watched. Except me.",
+        "Next time. Call me after. I'm up anyway."
+      ],
+      "dnf": [
+        "Tell me you're okay. Text me one word.",
+        "I saw the tow. Call me. I'm on the door, I'll pick up."
+      ],
+      "crash": [
+        "I'm leaving the rope. I never leave the rope. Call me.",
+        "Answer. I don't care what time it is. Answer."
+      ]
+    }
+  },
+  "beats": [
+    {
+      "id": "sunny_rope",
+      "leg": "L0",
+      "wd": 3,
+      "slot": "n",
+      "at": "floodgate",
+      "label": "The line at the Lowlight",
+      "title": "Name?",
+      "hot": 1,
+      "scene": [
+        {
+          "bg": "floodgate",
+          "light": "night",
+          "who": [
+            [
+              "sunny",
+              "flat"
+            ]
+          ],
+          "shot": "Sunny Vandeleur at a velvet rope by a brick wall under one sodium light at night, black trouser suit, earpiece, a closed leather folio.",
+          "cap": "Some nights the Lowlight lets a Brickell host run its line. The line obeys."
+        },
+        {
+          "bg": "floodgate",
+          "light": "night",
+          "who": [
+            [
+              "sunny",
+              "cold"
+            ]
+          ],
+          "shot": "Sunny Vandeleur looking straight at the camera at the rope at night, one brow up, the folio held closed against the chest.",
+          "say": [
+            [
+              "sunny",
+              "Name? No. Don't tell me. You're nobody yet. Back of the line."
+            ]
+          ]
+        },
+        {
+          "bg": "floodgate",
+          "light": "night",
+          "who": [
+            [
+              "sunny",
+              "flat"
+            ]
+          ],
+          "shot": "Sunny Vandeleur turning back toward the camera at the rope at night, eyes narrowed, reading a face, the line blurred behind.",
+          "say": [
+            [
+              "sunny",
+              "Wait. The racer from the Basin. Three seconds says you could fill a room."
+            ]
+          ]
+        },
+        {
+          "bg": "floodgate",
+          "light": "night",
+          "who": [
+            [
+              "sunny",
+              "up"
+            ]
+          ],
+          "shot": "Sunny Vandeleur tapping the closed folio against the rope post at night with a small amused smile, pink hoops catching the sodium light.",
+          "say": [
+            [
+              "sunny",
+              "Not yet. Come back with ten thousand people behind you. Then we'll talk."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "\"Let me in now and I'll bring them.\"",
+          "tone": "bold",
+          "fx": {
+            "sp": 6,
+            "b": 2
+          },
+          "r": "Sunny lets you in. \"One drink. If they don't look at you, you buy the next.\""
+        },
+        {
+          "t": "\"What's ten thousand worth to you?\"",
+          "tone": "honest",
+          "fx": {
+            "t": 5,
+            "b": 3
+          },
+          "r": "\"A table. A night. A reason to keep you.\" Sunny writes something in the folio."
+        },
+        {
+          "t": "Shrug. Walk off",
+          "tone": "cool",
+          "fx": {
+            "sp": -3
+          },
+          "r": "\"Ah. A cool one.\" Sunny forgets you before you reach the corner."
+        }
+      ]
+    },
+    {
+      "id": "sunny_table",
+      "leg": "L2",
+      "wd": 2,
+      "slot": "n",
+      "at": "tower",
+      "label": "Sunny's table on the roof",
+      "title": "The racer at table one",
+      "hot": 1,
+      "when": {
+        "seen": "sunny_rope"
       },
-      {
-       "kind": "insert",
-       "insert": "keys",
-       "night": true,
-       "cap": "Bay 7's keys on their nail. One of them is new. Sunny noticed."
+      "scene": [
+        {
+          "bg": "tower",
+          "light": "night",
+          "who": [
+            [
+              "sunny",
+              "flat"
+            ]
+          ],
+          "shot": "Sunny Vandeleur beckoning the camera toward a rooftop table at night, a tower of plain bottles with sparklers, three men in loud shirts craning.",
+          "cap": "A holiday booking. Fourteen bottles. Table one wants a racer. Sunny booked you."
+        },
+        {
+          "bg": "tower",
+          "light": "night",
+          "who": [
+            [
+              "sunny",
+              "up"
+            ]
+          ],
+          "shot": "Sunny Vandeleur leaning close at the rooftop rail at night, mid-whisper behind one hand, the sparkler table bright and blurred behind.",
+          "say": [
+            [
+              "sunny",
+              "Wave when the sparklers come. Laugh at the one in green. Six hundred, cash."
+            ]
+          ]
+        },
+        {
+          "bg": "tower",
+          "light": "night",
+          "who": [
+            [
+              "sunny",
+              "flat"
+            ]
+          ],
+          "shot": "Sunny Vandeleur by the rooftop pool at night, arms folded, watching the camera with a tiny smile, waiting to see what it does.",
+          "cap": "The one in green asks if you're the one off the cereal box. You are not."
+        }
+      ],
+      "ch": [
+        {
+          "t": "Wave, laugh, take the six hundred",
+          "tone": "funny",
+          "fx": {
+            "cash": 600,
+            "fol": 600,
+            "flag": "mia_sunny_played",
+            "en": -15
+          },
+          "r": "You laugh at the one in green. The one in green buys four more bottles."
+        },
+        {
+          "t": "Sit with Sunny's door staff instead",
+          "tone": "honest",
+          "fx": {
+            "t": 6,
+            "sp": 4,
+            "flag": "mia_sunny_straight"
+          },
+          "r": "No money. Sunny eats fries with you on a step. \"Nobody does that.\""
+        },
+        {
+          "t": "\"I'm not a party favour.\"",
+          "tone": "bold",
+          "fx": {
+            "b": 2,
+            "sp": 3
+          },
+          "r": "\"Good. Neither am I. Don't tell table one.\""
+        }
+      ]
+    },
+    {
+      "id": "sunny_photo",
+      "leg": "L4",
+      "wd": 1,
+      "slot": "n",
+      "at": "tower",
+      "label": "Sunny's boat-show photo",
+      "title": "For the cameras",
+      "hot": 1,
+      "when": {
+        "seen": "sunny_table"
       },
-      {
-       "kind": "black",
-       "cap": "No list. No door. Nobody counting."
+      "scene": [
+        {
+          "bg": "tower",
+          "light": "night",
+          "who": [
+            [
+              "sunny",
+              "flat"
+            ]
+          ],
+          "shot": "Sunny Vandeleur by the rooftop glass at night beside a photographer with a shoulder rig, pointing at a pink-lit corner, all business.",
+          "cap": "The owner of Sunny's club wants one picture for boat-show week: Sunny and the racer.",
+          "v": [
+            {
+              "when": {
+                "flag": "mia_sunny_played"
+              },
+              "cap": "Table one posted you. The owner of Sunny's club wants a proper picture now."
+            },
+            {
+              "when": {
+                "flag": "mia_sunny_straight"
+              },
+              "cap": "Sunny's door staff told the owner about you. The owner wants a picture."
+            }
+          ]
+        },
+        {
+          "bg": "tower",
+          "light": "night",
+          "who": [
+            [
+              "sunny",
+              "down"
+            ]
+          ],
+          "shot": "Sunny Vandeleur close in the pink-lit corner at night, the smile switched off for a second, eyes on the photographer's back.",
+          "say": [
+            [
+              "sunny",
+              "Boat-show week at the club. Our faces sell it. The owner owns my list, so this too."
+            ]
+          ]
+        },
+        {
+          "bg": "tower",
+          "light": "night",
+          "who": [
+            [
+              "sunny",
+              "up"
+            ]
+          ],
+          "shot": "Sunny Vandeleur posing in the pink-lit corner at night, chin up, one hand raised toward the camera as if to pull it closer.",
+          "say": [
+            [
+              "sunny",
+              "Look at me like you mean it. Not that much. There. Perfect. Liar."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Pose. Mean it a little",
+          "tone": "bold",
+          "fx": {
+            "sp": 6,
+            "fol": 1500,
+            "flag": "mia_sunny_photo"
+          },
+          "r": "The picture posts at midnight. Sunny looks at it longer than at the rope."
+        },
+        {
+          "t": "\"Not for the owner's feed.\"",
+          "tone": "honest",
+          "fx": {
+            "t": 6,
+            "b": 3
+          },
+          "r": "Sunny sends the photographer home. \"You'll cost me. Good.\""
+        },
+        {
+          "t": "\"Your list? Explain.\"",
+          "tone": "honest",
+          "need": {
+            "t": 35
+          },
+          "fx": {
+            "t": 4,
+            "b": 2
+          },
+          "r": "Every number Sunny ever collected belongs to the club. On paper, Sunny is a list."
+        }
+      ]
+    },
+    {
+      "id": "sunny_owner",
+      "leg": "L7",
+      "wd": 3,
+      "slot": "n",
+      "at": "floodgate",
+      "label": "Sunny at the rope, after close",
+      "title": "The sale",
+      "arc": "dark",
+      "hot": 2,
+      "when": {
+        "seen": "sunny_photo"
       },
-      {
-       "kind": "morning",
-       "who": [
-        [
-         "sunny",
-         "up"
-        ]
-       ],
-       "wear": {
-        "sunny": "morning"
-       },
-       "cap": "Noon. Sunny calls it early. Two coladas from the window, still warm."
+      "scene": [
+        {
+          "bg": "floodgate",
+          "light": "night",
+          "who": [
+            [
+              "sunny",
+              "down"
+            ]
+          ],
+          "shot": "Sunny Vandeleur sitting on the loading dock steps at night under the sodium light, the velvet rope coiled beside, heels in one hand.",
+          "cap": "After close. Sunny is sitting down. Sunny never sits down at a door."
+        },
+        {
+          "bg": "floodgate",
+          "light": "night",
+          "who": [
+            [
+              "sunny",
+              "flat"
+            ]
+          ],
+          "shot": "Sunny Vandeleur looking up at the camera from the loading dock steps at night, the brick wall and one tall arched window behind.",
+          "say": [
+            [
+              "sunny",
+              "September, I open my own night. Here. My list. The owner found out tonight."
+            ]
+          ]
+        },
+        {
+          "bg": "floodgate",
+          "light": "night",
+          "who": [
+            [
+              "sunny",
+              "cold"
+            ]
+          ],
+          "shot": "Sunny Vandeleur standing on the loading dock at night, arms folded, staring past the camera toward a long white car idling at the curb.",
+          "say": [
+            [
+              "sunny",
+              "The owner will sue for the list. And wants you at the club that night. Five grand."
+            ]
+          ]
+        },
+        {
+          "bg": "floodgate",
+          "light": "night",
+          "who": [
+            [
+              "sunny",
+              "down"
+            ]
+          ],
+          "shot": "Sunny Vandeleur close under the sodium light at night, no smile at all, waiting, the rope coiled at the feet.",
+          "say": [
+            [
+              "sunny",
+              "I won't ask. I seat people. I don't ask them for things."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Take the owner's five grand",
+          "tone": "cool",
+          "fx": {
+            "cash": 5000,
+            "t": -20,
+            "b": -8,
+            "flag": "mia_sunny_sold"
+          },
+          "r": "Sunny nods like a door closing. \"Good business. Truly.\"",
+          "remember": "sunny"
+        },
+        {
+          "t": "\"I'm at your night. Put my name on it.\"",
+          "tone": "bold",
+          "fx": {
+            "t": 10,
+            "b": 6,
+            "sp": 6,
+            "fol": -1500,
+            "flag": "mia_sunny_backed"
+          },
+          "r": "By morning every rope in Brickell knows. Some of them stop following you.",
+          "remember": "sunny"
+        },
+        {
+          "t": "\"This is between you and the owner.\"",
+          "tone": "honest",
+          "fx": {
+            "t": -4,
+            "flag": "mia_sunny_out"
+          },
+          "r": "\"It is. You're right. I hate that you're right.\""
+        }
+      ]
+    },
+    {
+      "id": "sunny_dawn",
+      "leg": "L7",
+      "wd": 4,
+      "slot": "m",
+      "at": "window",
+      "label": "Sunny at the window, end of the night",
+      "title": "No rope",
+      "when": {
+        "seen": "sunny_photo",
+        "noflag": "mia_sunny_sold"
+      },
+      "scene": [
+        {
+          "bg": "window",
+          "light": "day",
+          "who": [
+            [
+              "sunny",
+              "flat"
+            ]
+          ],
+          "wear": {
+            "sunny": "off"
+          },
+          "shot": "Sunny Vandeleur at the coffee window in the early morning, oversized grey sweatshirt, hair up in a clip, a thimble cup of colada, no makeup.",
+          "cap": "Seven a.m. Sunny's dinner. Nobody on Calle Ocho knows the host from Brickell."
+        },
+        {
+          "bg": "window",
+          "light": "day",
+          "who": [
+            [
+              "sunny",
+              "up"
+            ]
+          ],
+          "wear": {
+            "sunny": "off"
+          },
+          "shot": "Sunny Vandeleur sitting on the curb outside the coffee window in the morning, heels set beside, laughing at a rooster strutting past.",
+          "say": [
+            [
+              "sunny",
+              "You stopped looking for the photographer. Weeks ago. Did you notice?"
+            ]
+          ]
+        },
+        {
+          "bg": "window",
+          "light": "day",
+          "who": [
+            [
+              "sunny",
+              "flat"
+            ]
+          ],
+          "wear": {
+            "sunny": "off"
+          },
+          "shot": "Sunny Vandeleur close on the curb in the morning, knees up, colada in both hands, studying the camera without smiling, kind.",
+          "say": [
+            [
+              "sunny",
+              "Three seconds a face, for a living. I've had you for months. Tell me what I'm looking at."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "\"Someone who isn't acting.\"",
+          "heart": true,
+          "tone": "honest",
+          "need": {
+            "sp": 35
+          },
+          "fx": {
+            "rom": 2,
+            "sp": 6,
+            "b": 3,
+            "flag": "mia_sunny_real"
+          },
+          "r": "Sunny says nothing. Sunny finishes your colada too. That's an answer."
+        },
+        {
+          "t": "\"A friend who owes you breakfast.\"",
+          "tone": "funny",
+          "fx": {
+            "b": 4
+          },
+          "r": "Pastelitos. Sunny eats three and lies about it."
+        }
+      ]
+    },
+    {
+      "id": "sunny_room_b",
+      "leg": "R8",
+      "wd": 3,
+      "slot": "n",
+      "at": "floodgate",
+      "label": "Sunny's own night at the Lowlight",
+      "title": "A room of one's own",
+      "arc": "gesture",
+      "hot": 2,
+      "var": "sunny_room",
+      "pri": 2,
+      "when": {
+        "flag": "mia_sunny_backed"
+      },
+      "scene": [
+        {
+          "bg": "floodgate",
+          "light": "night",
+          "who": [
+            [
+              "sunny",
+              "up"
+            ]
+          ],
+          "wear": {
+            "sunny": "night"
+          },
+          "shot": "Sunny Vandeleur in a pale-pink tailored suit at the Lowlight's rope at night, a line along the brick wall all the way to the river.",
+          "cap": "The line goes round the pumping station to the river. Sunny's night. Sunny's list."
+        },
+        {
+          "bg": "floodgate",
+          "light": "night",
+          "who": [
+            [
+              "sunny",
+              "up"
+            ]
+          ],
+          "wear": {
+            "sunny": "night"
+          },
+          "shot": "Sunny Vandeleur laughing at the rope at night, waving three men in loud shirts toward the back of the line, the sodium light bright.",
+          "say": [
+            [
+              "sunny",
+              "Table one! Back of the line. My room, my rules. You'll love it back there."
+            ]
+          ]
+        },
+        {
+          "bg": "floodgate",
+          "light": "night",
+          "who": [
+            [
+              "sunny",
+              "flat"
+            ]
+          ],
+          "wear": {
+            "sunny": "night"
+          },
+          "shot": "Sunny Vandeleur unhooking the rope at night and stepping out from behind it toward the camera, the line watching, the folio left on the stand.",
+          "say": [
+            [
+              "sunny",
+              "First name on my list. In pen. Come here. Nobody's taking a picture."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Kiss Sunny on the wrong side of the rope",
+          "heart": true,
+          "tone": "bold",
+          "need": {
+            "rom": [
+              1,
+              2,
+              3,
+              5
+            ],
+            "sp": 45
+          },
+          "fx": {
+            "sp": 6,
+            "b": 4,
+            "flag": "mia_sunny_room"
+          },
+          "then": [
+            {
+              "kind": "kiss",
+              "who": [
+                [
+                  "sunny",
+                  "up"
+                ]
+              ],
+              "cap": "The whole line sees. Sunny doesn't check a single face."
+            }
+          ]
+        },
+        {
+          "t": "\"Go run your room.\"",
+          "tone": "honest",
+          "fx": {
+            "b": 4,
+            "t": 4,
+            "flag": "mia_sunny_room"
+          },
+          "r": "Sunny runs it till four. Every twenty minutes, a look over the rope."
+        }
+      ],
+      "limit": "kiss",
+      "vgate": {
+        "seen": "sunny_owner"
       }
-     ]
     },
     {
-     "t": "\"Nowhere, then. Walk with me.\"",
-     "tone": "sweet",
-     "fx": {
-      "b": 4,
-      "sp": 2
-     },
-     "r": "Down Brickell at two, shoes in hand. Sunny names every doorman."
-    },
-    {
-     "t": "Order the bottle the sparkler table ordered",
-     "drink": true,
-     "tone": "funny",
-     "fx": {
-      "b": 2
-     },
-     "r": "Sunny drinks one glass, slowly. \"Not tonight. Not like this.\" Means it warmly."
-    }
-   ]
-  }
- ],
- "calls": [
-  {
-   "id": "sunny_call_a",
-   "leg": [
-    "R1",
-    "R2",
-    "R3"
-   ],
-   "wd": 7,
-   "slot": "n",
-   "remote": true,
-   "vc": true,
-   "bid": true,
-   "when": {
-    "met": "sunny",
-    "st": 0,
-    "raced": true
-   },
-   "scene": [
-    {
-     "kind": "ring",
-     "who": [
-      [
-       "sunny",
-       "flat"
-      ]
-     ]
-    },
-    {
-     "kind": "vc",
-     "who": [
-      [
-       "sunny",
-       "up"
-      ]
-     ],
-     "say": [
-      [
-       "sunny",
-       "I'm on my way to the rope. Tell me everything. Fast."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Tell Sunny the whole weekend",
-     "tone": "honest",
-     "fx": {
-      "b": 2,
-      "cx": 1
-     },
-     "r": "\"Stop. Someone's at the rope. Keep going in a text.\""
-    },
-    {
-     "t": "\"Who's at your door tonight?\"",
-     "tone": "funny",
-     "fx": {
-      "sp": 2,
-      "cx": 1
-     },
-     "r": "\"A man in a cape. Indoors. I said no twice.\""
-    }
-   ]
-  },
-  {
-   "id": "sunny_call_b",
-   "leg": [
-    "R4",
-    "R5",
-    "R6"
-   ],
-   "wd": 7,
-   "slot": "n",
-   "remote": true,
-   "vc": true,
-   "bid": true,
-   "when": {
-    "met": "sunny",
-    "st": 1,
-    "raced": true
-   },
-   "scene": [
-    {
-     "kind": "ring",
-     "who": [
-      [
-       "sunny",
-       "flat"
-      ]
-     ]
-    },
-    {
-     "kind": "vc",
-     "who": [
-      [
-       "sunny",
-       "flat"
-      ]
-     ],
-     "say": [
-      [
-       "sunny",
-       "I skipped my afternoon nap for this. Don't make it weird."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "\"I like that you waited.\"",
-     "tone": "honest",
-     "fx": {
-      "sp": 3,
-      "cx": 1
-     }
-    },
-    {
-     "t": "\"Go to sleep, Sunny.\"",
-     "fx": {
-      "b": 2,
-      "cx": 1
-     },
-     "r": "\"I will. In a minute. Talk.\""
-    }
-   ]
-  },
-  {
-   "id": "sunny_call_c",
-   "leg": [
-    "R7",
-    "R9"
-   ],
-   "wd": 7,
-   "slot": "n",
-   "remote": true,
-   "vc": true,
-   "bid": true,
-   "when": {
-    "met": "sunny",
-    "st": 1,
-    "raced": true
-   },
-   "scene": [
-    {
-     "kind": "ring",
-     "who": [
-      [
-       "sunny",
-       "up"
-      ]
-     ]
-    },
-    {
-     "kind": "vc",
-     "who": [
-      [
-       "sunny",
-       "up"
-      ]
-     ],
-     "say": [
-      [
-       "sunny",
-       "You looked good out there. I'd let you skip the line."
-      ]
-     ],
-     "v": [
-      {
-       "when": {
-        "flag": "mia_sunny_room"
-       },
-       "say": [
-        [
-         "sunny",
-         "My room was full again. I kept your stool. Nobody sat on it."
-        ]
-       ]
+      "id": "sunny_room_s",
+      "leg": "R8",
+      "wd": 3,
+      "slot": "n",
+      "at": "floodgate",
+      "label": "Sunny's own night at the Lowlight",
+      "title": "Plus one",
+      "var": "sunny_room",
+      "pri": 1,
+      "when": {
+        "flag": "mia_sunny_sold"
+      },
+      "scene": [
+        {
+          "bg": "floodgate",
+          "light": "night",
+          "who": [
+            [
+              "sunny",
+              "cold"
+            ]
+          ],
+          "wear": {
+            "sunny": "night"
+          },
+          "shot": "Sunny Vandeleur at the Lowlight's rope at night in a pale-pink suit, a short line along the brick wall, looking through the camera.",
+          "say": [
+            [
+              "sunny",
+              "You're on the list. Under plus one. Enjoy the owner's money."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Go in anyway",
+          "fx": {
+            "b": -2
+          },
+          "r": "Half the room is empty. Sunny works it like it's full."
+        },
+        {
+          "t": "Leave",
+          "fx": {},
+          "r": "Nobody stops you. That's the worst part."
+        }
+      ],
+      "vgate": {
+        "seen": "sunny_owner"
       }
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "\"Keep the stool.\"",
-     "tone": "bold",
-     "fx": {
-      "sp": 3,
-      "cx": 1
-     }
     },
     {
-     "t": "Ask how the room's doing",
-     "tone": "honest",
-     "fx": {
-      "b": 2,
-      "cx": 1
-     }
+      "id": "sunny_room",
+      "leg": "R8",
+      "wd": 3,
+      "slot": "n",
+      "at": "floodgate",
+      "label": "Sunny's own night at the Lowlight",
+      "title": "Sunny's night",
+      "var": "sunny_room",
+      "scene": [
+        {
+          "bg": "floodgate",
+          "light": "night",
+          "who": [
+            [
+              "sunny",
+              "flat"
+            ]
+          ],
+          "wear": {
+            "sunny": "night"
+          },
+          "shot": "Sunny Vandeleur at the Lowlight's rope at night in a pale-pink suit, a decent line along the brick wall, folio open on a stand.",
+          "cap": "The owner sued. The lawyers are slow. Sunny opened anyway."
+        },
+        {
+          "bg": "floodgate",
+          "light": "night",
+          "who": [
+            [
+              "sunny",
+              "up"
+            ]
+          ],
+          "wear": {
+            "sunny": "night"
+          },
+          "shot": "Sunny Vandeleur lifting the rope toward the camera at night with a tired real smile, the sodium light on the pink hoops.",
+          "say": [
+            [
+              "sunny",
+              "You came. I didn't ask. You came anyway. Get in before I get sentimental."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Stay till close",
+          "tone": "honest",
+          "fx": {
+            "b": 4,
+            "en": -15,
+            "flag": "mia_sunny_room"
+          },
+          "r": "At four Sunny sits on the dock steps with you. Doesn't count anyone."
+        },
+        {
+          "t": "One drink, then home",
+          "fx": {
+            "b": 2
+          }
+        }
+      ],
+      "vgate": {
+        "seen": "sunny_owner"
+      }
     }
-   ]
-  }
- ],
- "texts": [
-  {
-   "id": "sunny_t_list",
-   "when": {
-    "seen": "sunny_rope"
-   },
-   "text": "You're on the list Thursday. Plus zero. Don't bring anyone. Don't be late.",
-   "opts": [
+  ],
+  "dates": [
     {
-     "t": "\"Plus zero. Got it.\"",
-     "fx": {
-      "cx": 1,
-      "b": 1
-     }
+      "id": "sunny_d_sandbar",
+      "plan": "sandbar",
+      "when": {
+        "leg": [
+          "L2",
+          "L4",
+          "L7"
+        ]
+      },
+      "scene": [
+        {
+          "bg": "dock",
+          "light": "day",
+          "who": [
+            [
+              "sunny",
+              "up"
+            ]
+          ],
+          "wear": {
+            "sunny": "day"
+          },
+          "shot": "Sunny Vandeleur on the bow of a plain boat at the sandbar raft-up in the afternoon, white linen shirt over a pink tee, big sunglasses.",
+          "cap": "The sandbar. Two hundred boats. Sunny knows the owners of forty of them."
+        },
+        {
+          "bg": "dock",
+          "light": "day",
+          "who": [
+            [
+              "sunny",
+              "flat"
+            ]
+          ],
+          "wear": {
+            "sunny": "day"
+          },
+          "shot": "Sunny Vandeleur lowering the sunglasses on the bow in the afternoon, surveying the anchored boats like a guest list.",
+          "say": [
+            [
+              "sunny",
+              "That boat owes me a table. That one owes me two. That one I bounced. Wave."
+            ]
+          ]
+        },
+        {
+          "bg": "dock",
+          "light": "day",
+          "who": [
+            [
+              "sunny",
+              "up"
+            ]
+          ],
+          "wear": {
+            "sunny": "day"
+          },
+          "shot": "Sunny Vandeleur sitting on the bow rail in the afternoon, feet in the shallow turquoise water, laughing, a cold plain can in one hand.",
+          "say": [
+            [
+              "sunny",
+              "Everyone here is being seen. You're the only one actually looking at the water."
+            ]
+          ]
+        },
+        {
+          "bg": "dock",
+          "light": "day",
+          "who": [
+            [
+              "sunny",
+              "flat"
+            ]
+          ],
+          "wear": {
+            "sunny": "day"
+          },
+          "shot": "Sunny Vandeleur close on the bow in late afternoon light, sunglasses pushed up, quiet, the raft-up loud and far behind.",
+          "say": [
+            [
+              "sunny",
+              "I like daylight with you. Nobody sells anything in daylight."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "\"Then let's stay till dark.\"",
+          "heart": true,
+          "tone": "bold",
+          "need": {
+            "sp": 25
+          },
+          "fx": {
+            "sp": 4,
+            "b": 2
+          },
+          "r": "You stay till the last boat leaves. Sunny counts them out. Fondly."
+        },
+        {
+          "t": "Wave at everyone Sunny bounced",
+          "tone": "funny",
+          "fx": {
+            "b": 4,
+            "fol": 400
+          },
+          "r": "Four boats wave back. One sends a drink over. Sunny is delighted."
+        }
+      ]
     },
     {
-     "t": "Leave it on read",
-     "fx": {}
+      "id": "sunny_d_colada",
+      "plan": "colada",
+      "when": {
+        "leg": [
+          "L4",
+          "L7",
+          "R8"
+        ]
+      },
+      "limit": "kiss",
+      "scene": [
+        {
+          "bg": "window",
+          "light": "day",
+          "who": [
+            [
+              "sunny",
+              "flat"
+            ]
+          ],
+          "wear": {
+            "sunny": "off"
+          },
+          "shot": "Sunny Vandeleur at the coffee window just after sunrise in the grey sweatshirt, hair up, two thimble cups on the counter, yawning.",
+          "cap": "Sunny's idea of a date: the end of Sunny's shift, the first colada of the day."
+        },
+        {
+          "bg": "window",
+          "light": "day",
+          "who": [
+            [
+              "sunny",
+              "up"
+            ]
+          ],
+          "wear": {
+            "sunny": "off"
+          },
+          "shot": "Sunny Vandeleur walking down a pastel pavement in the morning, sweatshirt sleeves pushed up, pointing at an old man feeding a rooster.",
+          "say": [
+            [
+              "sunny",
+              "That man has never wanted a table in his life. I want to be him."
+            ]
+          ]
+        },
+        {
+          "bg": "window",
+          "light": "day",
+          "who": [
+            [
+              "sunny",
+              "flat"
+            ]
+          ],
+          "wear": {
+            "sunny": "off"
+          },
+          "shot": "Sunny Vandeleur stopping under a shade tree by the domino table in the morning, sunglasses off, the winged liner smudged from the night.",
+          "say": [
+            [
+              "sunny",
+              "Nobody sees me like this. Ugly hour. Your hour."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Kiss Sunny at the ugly hour",
+          "heart": true,
+          "tone": "honest",
+          "need": {
+            "rom": [
+              1,
+              2,
+              3,
+              5
+            ],
+            "sp": 45
+          },
+          "fx": {
+            "sp": 4
+          },
+          "then": [
+            {
+              "kind": "kiss",
+              "who": [
+                [
+                  "sunny",
+                  "up"
+                ]
+              ],
+              "cap": "A domino player clacks a tile, loudly. Sunny laughs into the kiss."
+            }
+          ]
+        },
+        {
+          "t": "Walk Sunny home to bed",
+          "tone": "sweet",
+          "fx": {
+            "b": 3
+          },
+          "r": "Sunny is asleep on your shoulder before the bus comes."
+        }
+      ]
+    },
+    {
+      "id": "sunny_d_rooftop",
+      "plan": "rooftop",
+      "when": {
+        "leg": [
+          "L4",
+          "L7",
+          "R8"
+        ],
+        "wd": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "limit": "night",
+      "scene": [
+        {
+          "bg": "tower",
+          "light": "night",
+          "who": [
+            [
+              "sunny",
+              "up"
+            ]
+          ],
+          "wear": {
+            "sunny": "night"
+          },
+          "shot": "Sunny Vandeleur at a rooftop table by the glass at night in a pale-pink suit, off duty, shoes kicked off under the table.",
+          "cap": "Sunny's night off, at someone else's rope. The host here pretends not to know Sunny."
+        },
+        {
+          "bg": "tower",
+          "light": "night",
+          "who": [
+            [
+              "sunny",
+              "flat"
+            ]
+          ],
+          "wear": {
+            "sunny": "night"
+          },
+          "shot": "Sunny Vandeleur nodding at a nearby table at night, eyes amused, three men with sparklers posing for a phone.",
+          "say": [
+            [
+              "sunny",
+              "Fourteen bottles. Not one of them knows the bartender's name. I do."
+            ]
+          ]
+        },
+        {
+          "bg": "tower",
+          "light": "night",
+          "who": [
+            [
+              "sunny",
+              "flat"
+            ]
+          ],
+          "wear": {
+            "sunny": "night"
+          },
+          "shot": "Sunny Vandeleur leaning across the rooftop table at night, chin on folded hands, the bay lights soft and blurred behind.",
+          "say": [
+            [
+              "sunny",
+              "I've watched people leave this roof together for years. Never wanted to. Ask me."
+            ]
+          ]
+        },
+        {
+          "bg": "tower",
+          "light": "night",
+          "who": [
+            [
+              "sunny",
+              "up"
+            ]
+          ],
+          "wear": {
+            "sunny": "night"
+          },
+          "shot": "Sunny Vandeleur standing by the lift doors on the roof at night, heels in one hand, holding the lift with the other, waiting.",
+          "say": [
+            [
+              "sunny",
+              "Bay 7, or nowhere. Not my place. My place has the owner's lease on it."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "\"Bay 7.\"",
+          "heart": true,
+          "tone": "honest",
+          "need": {
+            "rom": [
+              2,
+              3,
+              5
+            ],
+            "sp": 55,
+            "t": 40,
+            "sober": true
+          },
+          "fx": {
+            "sp": 6,
+            "b": 4,
+            "flag": "mia_sunny_night"
+          },
+          "then": [
+            {
+              "kind": "kiss",
+              "who": [
+                [
+                  "sunny",
+                  "up"
+                ]
+              ],
+              "cap": "The lift doors close. Sunny doesn't wait for the ground floor."
+            },
+            {
+              "kind": "insert",
+              "insert": "keys",
+              "night": true,
+              "cap": "Bay 7's keys on their nail. One of them is new. Sunny noticed."
+            },
+            {
+              "kind": "black",
+              "cap": "No list. No door. Nobody counting."
+            },
+            {
+              "kind": "morning",
+              "who": [
+                [
+                  "sunny",
+                  "up"
+                ]
+              ],
+              "wear": {
+                "sunny": "morning"
+              },
+              "cap": "Noon. Sunny calls it early. Two coladas from the window, still warm."
+            }
+          ]
+        },
+        {
+          "t": "\"Nowhere, then. Walk with me.\"",
+          "tone": "sweet",
+          "fx": {
+            "b": 4,
+            "sp": 2
+          },
+          "r": "Down Brickell at two, shoes in hand. Sunny names every doorman."
+        },
+        {
+          "t": "Order the bottle the sparkler table ordered",
+          "drink": true,
+          "tone": "funny",
+          "fx": {
+            "b": 2
+          },
+          "r": "Sunny drinks one glass, slowly. \"Not tonight. Not like this.\" Means it warmly."
+        }
+      ]
     }
-   ]
+  ],
+  "calls": [
+    {
+      "id": "sunny_call_a",
+      "leg": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "wd": 7,
+      "slot": "n",
+      "remote": true,
+      "vc": true,
+      "bid": true,
+      "when": {
+        "met": "sunny",
+        "st": 0,
+        "raced": true
+      },
+      "scene": [
+        {
+          "kind": "ring",
+          "who": [
+            [
+              "sunny",
+              "flat"
+            ]
+          ]
+        },
+        {
+          "kind": "vc",
+          "who": [
+            [
+              "sunny",
+              "up"
+            ]
+          ],
+          "say": [
+            [
+              "sunny",
+              "I'm on my way to the rope. Tell me everything. Fast."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Tell Sunny the whole weekend",
+          "tone": "honest",
+          "fx": {
+            "b": 2,
+            "cx": 1
+          },
+          "r": "\"Stop. Someone's at the rope. Keep going in a text.\""
+        },
+        {
+          "t": "\"Who's at your door tonight?\"",
+          "tone": "funny",
+          "fx": {
+            "sp": 2,
+            "cx": 1
+          },
+          "r": "\"A man in a cape. Indoors. I said no twice.\""
+        }
+      ]
+    },
+    {
+      "id": "sunny_call_b",
+      "leg": [
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "wd": 7,
+      "slot": "n",
+      "remote": true,
+      "vc": true,
+      "bid": true,
+      "when": {
+        "met": "sunny",
+        "st": 1,
+        "raced": true
+      },
+      "scene": [
+        {
+          "kind": "ring",
+          "who": [
+            [
+              "sunny",
+              "flat"
+            ]
+          ]
+        },
+        {
+          "kind": "vc",
+          "who": [
+            [
+              "sunny",
+              "flat"
+            ]
+          ],
+          "say": [
+            [
+              "sunny",
+              "I skipped my afternoon nap for this. Don't make it weird."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "\"I like that you waited.\"",
+          "tone": "honest",
+          "fx": {
+            "sp": 3,
+            "cx": 1
+          }
+        },
+        {
+          "t": "\"Go to sleep, Sunny.\"",
+          "fx": {
+            "b": 2,
+            "cx": 1
+          },
+          "r": "\"I will. In a minute. Talk.\""
+        }
+      ]
+    },
+    {
+      "id": "sunny_call_c",
+      "leg": [
+        "R7",
+        "R9"
+      ],
+      "wd": 7,
+      "slot": "n",
+      "remote": true,
+      "vc": true,
+      "bid": true,
+      "when": {
+        "met": "sunny",
+        "st": 1,
+        "raced": true
+      },
+      "scene": [
+        {
+          "kind": "ring",
+          "who": [
+            [
+              "sunny",
+              "up"
+            ]
+          ]
+        },
+        {
+          "kind": "vc",
+          "who": [
+            [
+              "sunny",
+              "up"
+            ]
+          ],
+          "say": [
+            [
+              "sunny",
+              "You looked good out there. I'd let you skip the line."
+            ]
+          ],
+          "v": [
+            {
+              "when": {
+                "flag": "mia_sunny_room"
+              },
+              "say": [
+                [
+                  "sunny",
+                  "My room was full again. I kept your stool. Nobody sat on it."
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "\"Keep the stool.\"",
+          "tone": "bold",
+          "fx": {
+            "sp": 3,
+            "cx": 1
+          }
+        },
+        {
+          "t": "Ask how the room's doing",
+          "tone": "honest",
+          "fx": {
+            "b": 2,
+            "cx": 1
+          }
+        }
+      ]
+    }
+  ],
+  "texts": [
+    {
+      "id": "sunny_t_list",
+      "when": {
+        "seen": "sunny_rope"
+      },
+      "text": "You're on the list Thursday. Plus zero. Don't bring anyone. Don't be late.",
+      "opts": [
+        {
+          "t": "\"Plus zero. Got it.\"",
+          "fx": {
+            "cx": 1,
+            "b": 1
+          }
+        },
+        {
+          "t": "Leave it on read",
+          "fx": {}
+        }
+      ]
+    },
+    {
+      "id": "sunny_t_photo",
+      "when": {
+        "flag": "mia_sunny_photo"
+      },
+      "bid": true,
+      "text": "The owner loves the picture. I hate it. I look happy. Delete your copy.",
+      "opts": [
+        {
+          "t": "\"You were happy.\"",
+          "fx": {
+            "sp": 3,
+            "cx": 1
+          },
+          "r": "Nothing for an hour. Then: \"Shut up.\""
+        },
+        {
+          "t": "\"Deleted.\"",
+          "fx": {
+            "t": 2,
+            "cx": 1
+          },
+          "r": "\"Liar. Keep it.\""
+        }
+      ]
+    },
+    {
+      "id": "sunny_t_lawyer",
+      "when": {
+        "flag": "mia_sunny_backed"
+      },
+      "text": "The owner's lawyer called me sweetheart for an hour. I billed the hour to the owner.",
+      "opts": [
+        {
+          "t": "\"Good.\"",
+          "fx": {
+            "b": 2,
+            "cx": 1
+          }
+        },
+        {
+          "t": "\"Need anything?\"",
+          "fx": {
+            "t": 3,
+            "cx": 1
+          },
+          "r": "\"A September with no rain. And you in a decent shirt.\""
+        }
+      ]
+    },
+    {
+      "id": "sunny_t_sold",
+      "when": {
+        "flag": "mia_sunny_sold"
+      },
+      "text": "Enjoy the owner's night. The sparklers are on the house. You earned them.",
+      "opts": [
+        {
+          "t": "\"I'm sorry.\"",
+          "fx": {
+            "t": 3
+          },
+          "r": "Read. No answer."
+        },
+        {
+          "t": "Leave it on read",
+          "fx": {}
+        }
+      ]
+    },
+    {
+      "id": "sunny_t_rope",
+      "when": {
+        "b": 20,
+        "sp": 25
+      },
+      "text": "Back alley door at the Lowlight is unlocked at two. Skip the front line.",
+      "opts": [
+        {
+          "t": "Save me a seat behind the booth",
+          "tone": "bold",
+          "fx": {
+            "sp": 4,
+            "b": 3
+          },
+          "r": "Sunny: Two glasses waiting. Do not bring a crowd."
+        },
+        {
+          "t": "Depends who else is on the list",
+          "tone": "funny",
+          "fx": {
+            "b": 2,
+            "sp": 3
+          },
+          "r": "Sunny: Just you and my favorite bottle."
+        }
+      ]
+    }
+  ],
+  "home": {
+    "ideal": [
+      {
+        "id": "sunny_home_ideal",
+        "scene": [
+          {
+            "bg": "window",
+            "light": "day",
+            "who": [
+              [
+                "sunny",
+                "up"
+              ]
+            ],
+            "wear": {
+              "sunny": "off"
+            },
+            "shot": "Sunny Vandeleur at the coffee window in the morning in the grey sweatshirt, two thimble cups set out on the counter, grinning at the camera.",
+            "say": [
+              [
+                "sunny",
+                "Your name's on the cup. Spelled right. Nobody gets that from me."
+              ]
+            ]
+          }
+        ],
+        "ch": [
+          {
+            "t": "\"I missed you.\"",
+            "tone": "honest",
+            "fx": {
+              "sp": 3,
+              "b": 2,
+              "cx": 1
+            }
+          },
+          {
+            "t": "Drink the colada in one go",
+            "tone": "funny",
+            "fx": {
+              "b": 3,
+              "cx": 1
+            },
+            "r": "\"Animal.\" Sunny orders you another."
+          }
+        ]
+      }
+    ],
+    "strangers": [
+      {
+        "id": "sunny_home_strange",
+        "scene": [
+          {
+            "bg": "floodgate",
+            "light": "night",
+            "who": [
+              [
+                "sunny",
+                "flat"
+              ]
+            ],
+            "shot": "Sunny Vandeleur at the rope at night, checking the camera up and down with a professional three-second look, polite and cool.",
+            "say": [
+              [
+                "sunny",
+                "Name? Sorry. Habit. You've been gone a while. Feels longer."
+              ]
+            ]
+          }
+        ],
+        "ch": [
+          {
+            "t": "\"Same face. Look again.\"",
+            "tone": "bold",
+            "fx": {
+              "b": 3,
+              "cx": 1
+            }
+          },
+          {
+            "t": "\"Busy season.\"",
+            "tone": "cool",
+            "fx": {
+              "sp": -2
+            }
+          }
+        ]
+      }
+    ],
+    "suspicious": [
+      {
+        "id": "sunny_home_doubt",
+        "scene": [
+          {
+            "bg": "floodgate",
+            "light": "night",
+            "who": [
+              [
+                "sunny",
+                "cold"
+              ]
+            ],
+            "shot": "Sunny Vandeleur at the rope at night holding a phone with the screen turned away from the camera, one brow up, the line waiting.",
+            "say": [
+              [
+                "sunny",
+                "I read faces for a living. This one's yours. With someone. Talk."
+              ]
+            ]
+          }
+        ],
+        "ch": [
+          {
+            "t": "\"It's real. I'll tell you all of it.\"",
+            "tone": "honest",
+            "fx": {
+              "reveal": true
+            }
+          },
+          {
+            "t": "\"It's nothing. A fan.\"",
+            "fx": {
+              "lie": 1
+            },
+            "r": "Three seconds. Sunny files it."
+          }
+        ]
+      }
+    ]
   },
-  {
-   "id": "sunny_t_photo",
-   "when": {
-    "flag": "mia_sunny_photo"
-   },
-   "bid": true,
-   "text": "The owner loves the picture. I hate it. I look happy. Delete your copy.",
-   "opts": [
+  "morning": [
     {
-     "t": "\"You were happy.\"",
-     "fx": {
-      "sp": 3,
-      "cx": 1
-     },
-     "r": "Nothing for an hour. Then: \"Shut up.\""
-    },
-    {
-     "t": "\"Deleted.\"",
-     "fx": {
-      "t": 2,
-      "cx": 1
-     },
-     "r": "\"Liar. Keep it.\""
+      "id": "sunny_morning",
+      "scene": [
+        {
+          "kind": "morning",
+          "who": [
+            [
+              "sunny",
+              "up"
+            ]
+          ],
+          "wear": {
+            "sunny": "morning"
+          },
+          "cap": "Noon. Two coladas. Sunny in your hoodie, watching the club phone buzz loud.",
+          "say": [
+            [
+              "sunny",
+              "Three promoters and a DJ outside. Tell me if we lock the deadbolt."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Flip the phone off and lock the deadbolt",
+          "fx": {
+            "sp": 6,
+            "b": 4,
+            "en": -4
+          },
+          "r": "Sunny smiles slow and drops the phone under a pillow. Closed till sundown."
+        },
+        {
+          "t": "Answer it together and own the night",
+          "fx": {
+            "sp": 5,
+            "fol": 150,
+            "b": 2
+          },
+          "r": "Sunny puts it on speaker. Tonight's list just doubled around your name."
+        },
+        {
+          "t": "Keep the hoodie on Sunny for a midnight ride",
+          "fx": {
+            "b": 4,
+            "t": 4,
+            "en": 6
+          },
+          "r": "Sunny zips it to the chin. Deal. Haulover after two a.m."
+        }
+      ]
     }
-   ]
+  ],
+  "leak": {
+    "confront": [
+      {
+        "id": "sunny_leak_confront",
+        "scene": [
+          {
+            "bg": "floodgate",
+            "light": "night",
+            "who": [
+              [
+                "sunny",
+                "cold"
+              ]
+            ],
+            "shot": "Sunny Vandeleur walking away from the rope toward the camera at night, leaving the line unattended, jaw tight, the folio under one arm.",
+            "cap": "Sunny leaves the rope. In front of the whole line. That has never happened."
+          },
+          {
+            "bg": "floodgate",
+            "light": "night",
+            "who": [
+              [
+                "sunny",
+                "cold"
+              ]
+            ],
+            "shot": "Sunny Vandeleur close under the sodium light at night, very still, eyes level on the camera, the line murmuring behind.",
+            "say": [
+              [
+                "sunny",
+                "I heard it from table one. Table one. Tell me it's a lie or tell me all of it."
+              ]
+            ]
+          }
+        ],
+        "ch": [
+          {
+            "t": "Tell Sunny everything",
+            "tone": "honest",
+            "fx": {
+              "reveal": true
+            }
+          },
+          {
+            "t": "\"Table one makes things up.\"",
+            "fx": {
+              "lie": 1
+            }
+          },
+          {
+            "t": "Walk out",
+            "fx": {
+              "b": -8,
+              "scar": [
+                15,
+                10
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "confess": [
+      {
+        "bg": "floodgate",
+        "light": "night",
+        "who": [
+          [
+            "sunny",
+            "down"
+          ]
+        ],
+        "shot": "Sunny Vandeleur sitting on the loading dock steps at night, folio on the knees, looking at the river, not at the camera.",
+        "say": [
+          [
+            "sunny",
+            "Okay. Thank you. You go to the back of the list for a while. Not off it."
+          ]
+        ]
+      }
+    ],
+    "lie": {
+      "ok": [
+        {
+          "bg": "floodgate",
+          "light": "night",
+          "who": [
+            [
+              "sunny",
+              "flat"
+            ]
+          ],
+          "shot": "Sunny Vandeleur hooking the rope back up at night, nodding once, the professional smile back on.",
+          "say": [
+            [
+              "sunny",
+              "Fine. Three seconds says you're telling the truth. Don't make me wrong."
+            ]
+          ]
+        }
+      ],
+      "fail": [
+        {
+          "bg": "floodgate",
+          "light": "night",
+          "who": [
+            [
+              "sunny",
+              "cold"
+            ]
+          ],
+          "shot": "Sunny Vandeleur turning back to the line at night, back half to the camera, the velvet rope lifted for someone else.",
+          "say": [
+            [
+              "sunny",
+              "I've heard better lies from a man in a cape. Next."
+            ]
+          ]
+        }
+      ]
+    },
+    "blame": [
+      {
+        "bg": "floodgate",
+        "light": "night",
+        "who": [
+          [
+            "sunny",
+            "down"
+          ]
+        ],
+        "shot": "Sunny Vandeleur rubbing one temple by the brick wall at night, eyes closed for a second, the sodium light harsh.",
+        "say": [
+          [
+            "sunny",
+            "A kiss. Adrenaline. I've watched that exact sentence leave this door a thousand times."
+          ]
+        ]
+      }
+    ],
+    "walk": [
+      {
+        "bg": "floodgate",
+        "light": "night",
+        "shot": "An empty velvet rope stand by a brick wall under one sodium light at night, a closed leather folio left on it.",
+        "cap": "Sunny never comes back for the folio. The list was never the point."
+      }
+    ]
   },
-  {
-   "id": "sunny_t_lawyer",
-   "when": {
-    "flag": "mia_sunny_backed"
-   },
-   "text": "The owner's lawyer called me sweetheart for an hour. I billed the hour to the owner.",
-   "opts": [
+  "dock": [
     {
-     "t": "\"Good.\"",
-     "fx": {
-      "b": 2,
-      "cx": 1
-     }
-    },
-    {
-     "t": "\"Need anything?\"",
-     "fx": {
-      "t": 3,
-      "cx": 1
-     },
-     "r": "\"A September with no rain. And you in a decent shirt.\""
-    }
-   ]
-  },
-  {
-   "id": "sunny_t_sold",
-   "when": {
-    "flag": "mia_sunny_sold"
-   },
-   "text": "Enjoy the owner's night. The sparklers are on the house. You earned them.",
-   "opts": [
-    {
-     "t": "\"I'm sorry.\"",
-     "fx": {
-      "t": 3
-     },
-     "r": "Read. No answer."
-    },
-    {
-     "t": "Leave it on read",
-     "fx": {}
-    }
-   ]
-  }
- ],
- "home": {
-  "ideal": [
-   {
-    "id": "sunny_home_ideal",
-    "scene": [
-     {
-      "bg": "window",
-      "light": "day",
+      "bg": "@water",
+      "light": "dim",
       "who": [
-       [
-        "sunny",
-        "up"
-       ]
+        [
+          "sunny",
+          "up"
+        ]
       ],
       "wear": {
-       "sunny": "off"
+        "sunny": "off"
       },
-      "shot": "Sunny Vandeleur at the coffee window in the morning in the grey sweatshirt, two thimble cups set out on the counter, grinning at the camera.",
+      "shot": "Sunny Vandeleur at the end of a long wooden dock on a desert lake at dusk, grey sweatshirt, no folio, no earpiece, hands empty.",
       "say": [
-       [
-        "sunny",
-        "Your name's on the cup. Spelled right. Nobody gets that from me."
-       ]
-      ]
-     }
-    ],
-    "ch": [
-     {
-      "t": "\"I missed you.\"",
-      "tone": "honest",
-      "fx": {
-       "sp": 3,
-       "b": 2,
-       "cx": 1
-      }
-     },
-     {
-      "t": "Drink the colada in one go",
-      "tone": "funny",
-      "fx": {
-       "b": 3,
-       "cx": 1
-      },
-      "r": "\"Animal.\" Sunny orders you another."
-     }
-    ]
-   }
-  ],
-  "strangers": [
-   {
-    "id": "sunny_home_strange",
-    "scene": [
-     {
-      "bg": "floodgate",
-      "light": "night",
-      "who": [
-       [
-        "sunny",
-        "flat"
-       ]
+        [
+          "sunny",
+          "No list out here. No rope. I checked. Just you. Name?"
+        ]
       ],
-      "shot": "Sunny Vandeleur at the rope at night, checking the camera up and down with a professional three-second look, polite and cool.",
-      "say": [
-       [
-        "sunny",
-        "Name? Sorry. Habit. You've been gone a while. Feels longer."
-       ]
+      "v": [
+        {
+          "when": {
+            "flag": "mia_sunny_real"
+          },
+          "say": [
+            [
+              "sunny",
+              "You stopped acting months ago. So did I. Hi."
+            ]
+          ]
+        }
       ]
-     }
-    ],
-    "ch": [
-     {
-      "t": "\"Same face. Look again.\"",
-      "tone": "bold",
-      "fx": {
-       "b": 3,
-       "cx": 1
-      }
-     },
-     {
-      "t": "\"Busy season.\"",
-      "tone": "cool",
-      "fx": {
-       "sp": -2
-      }
-     }
-    ]
-   }
+    }
   ],
-  "suspicious": [
-   {
-    "id": "sunny_home_doubt",
-    "scene": [
-     {
-      "bg": "floodgate",
-      "light": "night",
-      "who": [
-       [
-        "sunny",
-        "cold"
-       ]
-      ],
-      "shot": "Sunny Vandeleur at the rope at night holding a phone with the screen turned away from the camera, one brow up, the line waiting.",
-      "say": [
-       [
-        "sunny",
-        "I read faces for a living. This one's yours. With someone. Talk."
-       ]
-      ]
-     }
-    ],
-    "ch": [
-     {
-      "t": "\"It's real. I'll tell you all of it.\"",
-      "tone": "honest",
-      "fx": {
-       "reveal": true
-      }
-     },
-     {
-      "t": "\"It's nothing. A fan.\"",
-      "fx": {
-       "lie": 1
+  "epi": [
+    {
+      "when": {
+        "flag": [
+          "mia_sunny_backed",
+          "mia_sunny_room"
+        ]
       },
-      "r": "Three seconds. Sunny files it."
-     }
-    ]
-   }
+      "x": "Sunny's night runs every Wednesday now. The owner's lawyers gave up in October.",
+      "card": {
+        "pic": "floodgate",
+        "lines": [
+          "The list is Sunny's. Your name is first, in pen.",
+          "Table one waits at the back. Table one has never been happier."
+        ]
+      }
+    },
+    {
+      "when": {
+        "flag": "mia_sunny_sold"
+      },
+      "x": "Sunny's night closed after a month. Sunny went back to someone else's rope.",
+      "card": {
+        "pic": "floodgate",
+        "lines": [
+          "Sunny waves you in when you come. Polite. Three seconds.",
+          "Your name is on the list. Under plus one."
+        ]
+      }
+    },
+    {
+      "when": {
+        "flag": [
+          "mia_sunny_real",
+          "mia_sunny_night"
+        ]
+      },
+      "x": "Sunny gave someone else the rope on Sundays. Sundays are yours.",
+      "card": {
+        "pic": "keys",
+        "lines": [
+          "Sunny has a key to Bay 7 and a drawer in it. Neither is on any list.",
+          "You still get asked Name? Every morning. It means good morning now."
+        ]
+      }
+    },
+    {
+      "when": {
+        "rom": [
+          2,
+          3,
+          5
+        ]
+      },
+      "x": "Noche Buena: Sunny on Chela's porch at dawn, still in last night's suit.",
+      "card": {
+        "pic": "keys",
+        "lines": [
+          "Sunny has a key to Bay 7. Uses it at seven a.m. with coladas.",
+          "Nobody on Calle Ocho knows Sunny hosts anything. Sunny loves that."
+        ]
+      }
+    },
+    {
+      "when": {
+        "flag": "mia_sunny_out"
+      },
+      "x": "Sunny settled with the owner for half the list. The new night is small, and Sunny's.",
+      "card": {
+        "pic": "tower",
+        "lines": [
+          "Sunny runs a roof in Brickell now. A better roof.",
+          "You're on the list. Sunny says that's not nothing."
+        ]
+      }
+    },
+    {
+      "x": "Sunny still runs a rope in Brickell. You still get in.",
+      "card": {
+        "pic": "floodgate",
+        "lines": [
+          "Name? Sunny asks, every time. It's a joke now.",
+          "Three seconds. Then the rope comes up."
+        ]
+      }
+    }
   ]
- },
- "morning": [
-  {
-   "id": "sunny_morning",
-   "scene": [
-    {
-     "kind": "morning",
-     "who": [
-      [
-       "sunny",
-       "up"
-      ]
-     ],
-     "wear": {
-      "sunny": "morning"
-     },
-     "cap": "Noon. Two coladas. Sunny in your sweatshirt, refusing to look at the phone."
-    }
-   ]
-  }
- ],
- "leak": {
-  "confront": [
-   {
-    "id": "sunny_leak_confront",
-    "scene": [
-     {
-      "bg": "floodgate",
-      "light": "night",
-      "who": [
-       [
-        "sunny",
-        "cold"
-       ]
-      ],
-      "shot": "Sunny Vandeleur walking away from the rope toward the camera at night, leaving the line unattended, jaw tight, the folio under one arm.",
-      "cap": "Sunny leaves the rope. In front of the whole line. That has never happened."
-     },
-     {
-      "bg": "floodgate",
-      "light": "night",
-      "who": [
-       [
-        "sunny",
-        "cold"
-       ]
-      ],
-      "shot": "Sunny Vandeleur close under the sodium light at night, very still, eyes level on the camera, the line murmuring behind.",
-      "say": [
-       [
-        "sunny",
-        "I heard it from table one. Table one. Tell me it's a lie or tell me all of it."
-       ]
-      ]
-     }
-    ],
-    "ch": [
-     {
-      "t": "Tell Sunny everything",
-      "tone": "honest",
-      "fx": {
-       "reveal": true
-      }
-     },
-     {
-      "t": "\"Table one makes things up.\"",
-      "fx": {
-       "lie": 1
-      }
-     },
-     {
-      "t": "Walk out",
-      "fx": {
-       "b": -8,
-       "scar": [
-        15,
-        10
-       ]
-      }
-     }
-    ]
-   }
-  ],
-  "confess": [
-   {
-    "bg": "floodgate",
-    "light": "night",
-    "who": [
-     [
-      "sunny",
-      "down"
-     ]
-    ],
-    "shot": "Sunny Vandeleur sitting on the loading dock steps at night, folio on the knees, looking at the river, not at the camera.",
-    "say": [
-     [
-      "sunny",
-      "Okay. Thank you. You go to the back of the list for a while. Not off it."
-     ]
-    ]
-   }
-  ],
-  "lie": {
-   "ok": [
-    {
-     "bg": "floodgate",
-     "light": "night",
-     "who": [
-      [
-       "sunny",
-       "flat"
-      ]
-     ],
-     "shot": "Sunny Vandeleur hooking the rope back up at night, nodding once, the professional smile back on.",
-     "say": [
-      [
-       "sunny",
-       "Fine. Three seconds says you're telling the truth. Don't make me wrong."
-      ]
-     ]
-    }
-   ],
-   "fail": [
-    {
-     "bg": "floodgate",
-     "light": "night",
-     "who": [
-      [
-       "sunny",
-       "cold"
-      ]
-     ],
-     "shot": "Sunny Vandeleur turning back to the line at night, back half to the camera, the velvet rope lifted for someone else.",
-     "say": [
-      [
-       "sunny",
-       "I've heard better lies from a man in a cape. Next."
-      ]
-     ]
-    }
-   ]
-  },
-  "blame": [
-   {
-    "bg": "floodgate",
-    "light": "night",
-    "who": [
-     [
-      "sunny",
-      "down"
-     ]
-    ],
-    "shot": "Sunny Vandeleur rubbing one temple by the brick wall at night, eyes closed for a second, the sodium light harsh.",
-    "say": [
-     [
-      "sunny",
-      "A kiss. Adrenaline. I've watched that exact sentence leave this door a thousand times."
-     ]
-    ]
-   }
-  ],
-  "walk": [
-   {
-    "bg": "floodgate",
-    "light": "night",
-    "shot": "An empty velvet rope stand by a brick wall under one sodium light at night, a closed leather folio left on it.",
-    "cap": "Sunny never comes back for the folio. The list was never the point."
-   }
-  ]
- },
- "dock": [
-  {
-   "bg": "@water",
-   "light": "dim",
-   "who": [
-    [
-     "sunny",
-     "up"
-    ]
-   ],
-   "wear": {
-    "sunny": "off"
-   },
-   "shot": "Sunny Vandeleur at the end of a long wooden dock on a desert lake at dusk, grey sweatshirt, no folio, no earpiece, hands empty.",
-   "say": [
-    [
-     "sunny",
-     "No list out here. No rope. I checked. Just you. Name?"
-    ]
-   ],
-   "v": [
-    {
-     "when": {
-      "flag": "mia_sunny_real"
-     },
-     "say": [
-      [
-       "sunny",
-       "You stopped acting months ago. So did I. Hi."
-      ]
-     ]
-    }
-   ]
-  }
- ],
- "epi": [
-  {
-   "when": {
-    "flag": [
-     "mia_sunny_backed",
-     "mia_sunny_room"
-    ]
-   },
-   "x": "Sunny's night runs every Wednesday now. The owner's lawyers gave up in October.",
-   "card": {
-    "pic": "floodgate",
-    "lines": [
-     "The list is Sunny's. Your name is first, in pen.",
-     "Table one waits at the back. Table one has never been happier."
-    ]
-   }
-  },
-  {
-   "when": {
-    "flag": "mia_sunny_sold"
-   },
-   "x": "Sunny's night closed after a month. Sunny went back to someone else's rope.",
-   "card": {
-    "pic": "floodgate",
-    "lines": [
-     "Sunny waves you in when you come. Polite. Three seconds.",
-     "Your name is on the list. Under plus one."
-    ]
-   }
-  },
-  {
-   "when": {
-    "flag": [
-     "mia_sunny_real",
-     "mia_sunny_night"
-    ]
-   },
-   "x": "Sunny gave someone else the rope on Sundays. Sundays are yours.",
-   "card": {
-    "pic": "keys",
-    "lines": [
-     "Sunny has a key to Bay 7 and a drawer in it. Neither is on any list.",
-     "You still get asked Name? Every morning. It means good morning now."
-    ]
-   }
-  },
-  {
-   "when": {
-    "rom": [
-     2,
-     3,
-     5
-    ]
-   },
-   "x": "Noche Buena: Sunny on Chela's porch at dawn, still in last night's suit.",
-   "card": {
-    "pic": "keys",
-    "lines": [
-     "Sunny has a key to Bay 7. Uses it at seven a.m. with coladas.",
-     "Nobody on Calle Ocho knows Sunny hosts anything. Sunny loves that."
-    ]
-   }
-  },
-  {
-   "when": {
-    "flag": "mia_sunny_out"
-   },
-   "x": "Sunny settled with the owner for half the list. The new night is small, and Sunny's.",
-   "card": {
-    "pic": "tower",
-    "lines": [
-     "Sunny runs a roof in Brickell now. A better roof.",
-     "You're on the list. Sunny says that's not nothing."
-    ]
-   }
-  },
-  {
-   "x": "Sunny still runs a rope on South Beach. You still get in.",
-   "card": {
-    "pic": "floodgate",
-    "lines": [
-     "Name? Sunny asks, every time. It's a joke now.",
-     "Three seconds. Then the rope comes up."
-    ]
-   }
-  }
- ]
 }

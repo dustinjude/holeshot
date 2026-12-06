@@ -17,7 +17,7 @@ root.appendChild(document.getElementById("tourT").content.cloneNode(true));
 const HS=window.HS;
 const $=id=>root.getElementById(id);
 // The hash of every content pack, filled in by the build, so a changed pack is fetched fresh.
-const PACKV={"tr":"cfe366785f","mia":"669830fa40","doh":"efe71549d2","pat":"bb1ad3cc32","cay":"8d3fc9da4d","dab":"aa5f1cd31b","olb":"fe9d4ad29e","gyr":"1cbc6754a6","tob":"2770273491","hav":"67c788ccad","epi":"a9352f6ba9"};
+const PACKV={"tr":"1cdb407318","mia":"f5f4d06fd1","doh":"efe71549d2","pat":"bb1ad3cc32","cay":"8d3fc9da4d","dab":"aa5f1cd31b","olb":"fe9d4ad29e","gyr":"1cbc6754a6","tob":"2770273491","hav":"67c788ccad","epi":"ef175c9682"};
 
 // Saved settings and the save go through try/catch, because localStorage can throw in a private window or with site data
 // blocked. The game is still playable then; it just forgets.

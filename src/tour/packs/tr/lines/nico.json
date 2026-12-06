@@ -1,3249 +1,3399 @@
 {
- "greet": {
-  "0": {
-   "up": [
-    "Privateer! Come to watch me? Smart. Take notes.",
-    "Look who's here. Smile, privateer, you're in my paddock.",
-    "Privateer! I'd sign something for you, but you'd sell it.",
-    {
-     "x": "Two hundred, privateer. I'm not collecting. I just like saying it.",
-     "when": {
-      "flag": "mia_nico_owe200"
-     }
-    },
-    {
-     "x": "Doha. Flat water, big hotels. My kind of town.",
-     "when": {
-      "c": "doh"
-     }
-    }
-   ],
-   "flat": [
-    "Privateer. You need something, or are you just lost?",
-    "Busy. Talk fast. Faster. No, that's too slow.",
-    "My mechanics say hi. They don't. I'm being nice.",
-    {
-     "x": "Hotel lobby, before noon. Yes, I just woke up. Champions sleep.",
-     "at": "teamhotel"
-    },
-    {
-     "x": "Still spending my two hundred, privateer? Lucky water.",
-     "when": {
-      "flag": "mia_nico_dawn_won"
-     }
-    }
-   ],
-   "down": [
-    "Not today, privateer. Go bother Camille.",
-    "Whatever you're selling, I already own two.",
-    "Anyway. What."
-   ],
-   "cold": [
-    "Privateer.",
-    "Keep walking. You know how. You do it in turn one.",
-    "You again. Dale, say it and go."
-   ]
-  },
-  "1": {
-   "up": [
-    "Privateer! Still here? I told everyone you'd be home by Easter.",
-    "Look at you, all serious. Relax. I'll still beat you.",
-    "You again! The cameras will think we're friends. Scowl.",
-    {
-     "x": "Two hundred, privateer. Still owed. Interest is one smile.",
-     "when": {
-      "flag": "mia_nico_owe200"
-     }
-    },
-    {
-     "x": "Cameras love us, privateer. Say something rude. Dale.",
-     "when": {
-      "flag": "nico_war"
-     }
-    },
-    {
-     "x": "Altamar Marine. Touch nothing. Okay, touch that one.",
-     "at": "mia:showroom"
-    },
-    {
-     "x": "Pattaya. Warm water, loud nights. I fit right in.",
-     "when": {
-      "c": "pat"
-     }
-    }
-   ],
-   "flat": [
-    "Privateer. You look tired. Factory teams sleep, you know.",
-    "You want my setup? It's called money. Next question.",
-    "I'm being nice today. Don't make it weird.",
-    {
-     "x": "Riders' meeting. They tell us buoys are buoys. Wake me.",
-     "at": "meeting"
-    },
-    {
-     "x": "Practice is for people who need it. I'm here for the shade.",
-     "at": "@water"
-    },
-    {
-     "x": "That morning on the bay was flat. Don't get used to it.",
-     "when": {
-      "flag": "mia_nico_dawn_won"
-     }
-    }
-   ],
-   "down": [
-    "Not in the mood, privateer. Even for you.",
-    "Anyway. Ask later. Or don't.",
-    "My phone keeps ringing. Guess who.",
-    {
-     "x": "Cayman. Everybody's on holiday but me. Anyway.",
-     "when": {
-      "c": "cay"
-     }
-    }
-   ],
-   "cold": [
-    "Out of my sun, privateer.",
-    "Privateer. That's all you get.",
-    "Go ride your little lake.",
-    {
-     "x": "Turn one, privateer. Any day. Bring a helmet you like.",
-     "when": {
-      "flag": "nico_war"
-     }
-    }
-   ]
-  },
-  "2": {
-   "up": [
-    "Plate! There you are. I was getting bored of winning alone.",
-    "You clean up okay, for a privateer. Don't let it go to your head.",
-    "Come stand next to me. The cameras like the contrast.",
-    {
-     "x": "Two hundred, Plate. Still counting. Still not collecting.",
-     "when": {
-      "flag": "mia_nico_owe200"
-     }
-    },
-    {
-     "x": "The press war is good for both of us. Mostly me.",
-     "when": {
-      "flag": "nico_war"
-     }
-    },
-    {
-     "x": "Sent the yacht's envelope back. Felt amazing. Don't make it a thing.",
-     "when": {
-      "flag": "nico_novent"
-     }
-    },
-    {
-     "x": "Sandbar Sunday. Everybody's here to be seen. Me too. Look.",
-     "at": "mia:dock"
-    },
-    {
-     "x": "Rooftop's mine all weekend. You can stand there. No. There.",
-     "at": "mia:tower"
-    }
-   ],
-   "flat": [
-    "Plate. Sit. Not there, that's my good side.",
-    "You ride turn one like you mean it now. You're welcome.",
-    "I saved you some shade. Don't tell anyone I'm generous.",
-    {
-     "x": "Mano, trim tab, now. Not you, Plate. The crew.",
-     "at": "@pits"
-    },
-    {
-     "x": "Pump failure. Best lie anybody ever told for me. Anyway.",
-     "when": {
-      "flag": "nico_covered"
-     }
-    },
-    {
-     "x": "Rain on a river. My hair hates it. The rest of me's fine, Plate.",
-     "when": {
-      "c": "gyr"
-     }
-    },
-    {
-     "x": "You still have my two hundred. I check on it. Like a pet.",
-     "when": {
-      "flag": "mia_nico_dawn_won"
-     }
-    }
-   ],
-   "down": [
-    "Plate. Don't ask. Ask me something stupid instead.",
-    "My father called. It's fine. Tell me a joke, I'll laugh.",
-    "Big water this week. Whatever. I love big water. Love it.",
-    {
-     "x": "Olbia. The wind here hates me. Personally.",
-     "when": {
-      "c": "olb"
-     }
-    },
-    {
-     "x": "A lake that thinks it's the sea. Great. Love that.",
-     "when": {
-      "c": "tob"
-     }
-    },
-    {
-     "x": "Daytona. Surf. Wonderful. Fantastic. Anyway.",
-     "when": {
-      "c": "dab"
-     }
-    }
-   ],
-   "cold": [
-    "Not now, Plate. Privateer. Whatever.",
-    "Don't. I'm not in the mood to be liked.",
-    "Want something? Get in line. The line's empty. Still no."
-   ]
-  },
-  "3": {
-   "up": [
-    "Plate! Finally. Everybody else here is boring.",
-    "There's my favourite problem.",
-    "You look good. I look better. We look great. Dale.",
-    "Ride with me after. No cameras. I know, I'm sick.",
-    "Plate, I picked dinner. Me. First thing I've picked all year.",
-    {
-     "x": "Two hundred dollars. I'm framing the debt. Best one I've got.",
-     "when": {
-      "flag": "mia_nico_owe200"
-     }
-    },
-    {
-     "x": "I'm buying. Don't faint. Somebody has to sit with you.",
-     "at": "@bar"
-    },
-    {
-     "x": "Music's terrible. I'm staying anyway. You too.",
-     "at": "@party"
-    },
-    {
-     "x": "Havasu. Last round. Ride it next to me, Plate. Dale.",
-     "when": {
-      "c": "hav"
-     }
-    }
-   ],
-   "flat": [
-    "Plate. Stay a minute. Not for anything. Just stay.",
-    "You're late. I wasn't waiting. I was here. Different thing.",
-    "Sit. Tell me something that isn't about my father.",
-    "Plate. Good. Now the paddock makes sense.",
-    "I chose the playlist today. Judge it. Carefully.",
-    {
-     "x": "Keep my two hundred, Plate. It's a souvenir now.",
-     "when": {
-      "flag": "mia_nico_dawn_won"
-     }
-    },
-    {
-     "x": "Remember turn one in Doha? I do. Every night. Anyway.",
-     "when": {
-      "flag": "nico_war"
-     }
-    }
-   ],
-   "down": [
-    "Stay close today, Plate. Don't make a thing of it.",
-    "Rough water forecast. Talk to me about anything else.",
-    "Anyway. I'm fine. That's the story. Print it."
-   ],
-   "cold": [
-    "Not today. I'll be nice tomorrow. Probably.",
-    "Plate. Give me an hour. Or a day. Anyway.",
-    "Not that face, Plate. The knowing one. Put it away."
-   ]
-  },
-  "-1": {
-   "up": [
-    "Oh, look. My favourite mistake.",
-    "Privateer. I'm in a good mood. Don't ruin it.",
-    "Smile for the cameras. We hate each other, remember?"
-   ],
-   "flat": [
-    "Privateer. We done? We're done.",
-    "Talk to my crew. They're paid to listen.",
-    "I don't know you. I'm working on it."
-   ],
-   "down": [
-    "Not you. Anyone but you today.",
-    "Go. Before I say something true.",
-    "Anyway. Nothing. Go."
-   ],
-   "cold": [
-    "You're dead to me, privateer. Bad news: I'm at every round.",
-    "Walk away. You're good at it.",
-    "Privateer. Like a slap. Feel it?",
-    {
-     "x": "Keep the two hundred. Call us even. We're not.",
-     "when": {
-      "flag": "mia_nico_owe200"
-     }
-    },
-    {
-     "x": "Three thousand followers for my worst day. Hope they tip, privateer.",
-     "when": {
-      "flag": "nico_exposed"
-     }
-    }
-   ]
-  }
- },
- "chats": [
-  {
-   "id": "nico_c_1",
-   "ask": "Ask what a factory ride is like",
-   "st": 0,
-   "line": "Three mechanics, two trucks, one father. I turn up and I win.",
-   "opts": [
-    {
-     "t": "\"Must be nice.\"",
-     "tone": "cool",
-     "fx": {
-      "b": 1
-     },
-     "r": "Nico grins. It doesn't reach the eyes."
-    },
-    {
-     "t": "\"Who picked the crimson?\"",
-     "tone": "bold",
-     "fx": {
-      "t": 2,
-      "sp": 2
-     },
-     "r": "Nico opens {his:nico} mouth. Shuts it. \"Anyway.\""
-    },
-    {
-     "t": "\"Lend me a mechanic.\"",
-     "tone": "funny",
-     "fx": {
-      "b": 2,
-      "sp": 2
-     },
-     "r": "\"Mano, you hear that? No. Go away, privateer.\""
-    }
-   ]
-  },
-  {
-   "id": "nico_c_2",
-   "ask": "Ask about the first time in big water",
-   "st": 1,
-   "when": {
-    "t": 50
-   },
-   "line": "Haulover inlet. Fourteen. Flags up. My father wanted the sponsor's shot.",
-   "opts": [
-    {
-     "t": "\"What happened?\"",
-     "tone": "honest",
-     "fx": {
-      "t": 5,
-      "sp": -2
-     },
-     "r": "\"Rolled under. Somebody pulled me out. Big water, my chest still shuts.\""
-    },
-    {
-     "t": "\"And you still ride for your father?\"",
-     "tone": "bold",
-     "fx": {
-      "t": 3,
-      "b": 2
-     },
-     "r": "Nico laughs, short. \"Who else would I ride for?\""
-    },
-    {
-     "t": "Say nothing. Stay",
-     "tone": "sweet",
-     "fx": {
-      "b": 4
-     },
-     "r": "Nico doesn't say thank you. Nico doesn't leave either."
-    }
-   ]
-  },
-  {
-   "id": "nico_c_3",
-   "ask": "Ask what Nico makes of your season",
-   "st": 2,
-   "line": "Fast for a privateer. Annoying for a person. Both are compliments, Plate.",
-   "opts": [
-    {
-     "t": "\"Say it without the joke.\"",
-     "tone": "honest",
-     "fx": {
-      "t": 3,
-      "sp": -2
-     },
-     "r": "Nico tries. Gets three words in. \"Anyway.\""
-    },
-    {
-     "t": "\"I'm faster than you.\"",
-     "tone": "bold",
-     "fx": {
-      "sp": 4,
-      "b": 2
-     },
-     "r": "\"In a bathtub, maybe.\" Nico is grinning, though."
-    },
-    {
-     "t": "\"You're annoying too.\"",
-     "tone": "funny",
-     "fx": {
-      "sp": 3,
-      "b": 2
-     }
-    }
-   ]
-  },
-  {
-   "id": "nico_c_4",
-   "ask": "Make peace with Nico",
-   "st": -1,
-   "line": "Peace? I don't do peace, privateer. I do truces. Short ones. Try one.",
-   "opts": [
-    {
-     "t": "Buy Nico a coffee",
-     "cost": 6,
-     "fx": {
-      "t": 5,
-      "b": 2
-     },
-     "r": "Nico drinks it. Says nothing nice. Stays, though."
-    },
-    {
-     "t": "\"One short truce, then.\"",
-     "tone": "funny",
-     "fx": {
-      "t": 4
-     }
-    },
-    {
-     "t": "\"I was wrong.\"",
-     "tone": "honest",
-     "fx": {
-      "t": 6,
-      "sp": -2
-     },
-     "r": "Nico stares. \"Okay. Weird. Okay.\""
-    }
-   ]
-  },
-  {
-   "id": "nico_c_debt",
-   "ask": "Offer Nico the two hundred",
-   "st": 0,
-   "when": {
-    "flag": "mia_nico_owe200"
-   },
-   "line": "Put that away. A debt you pay is money. A debt you owe is a story.",
-   "opts": [
-    {
-     "t": "\"Then keep counting.\"",
-     "tone": "funny",
-     "fx": {
-      "b": 2,
-      "sp": 2
-     }
-    },
-    {
-     "t": "\"I'll pay you in turn one.\"",
-     "tone": "bold",
-     "fx": {
-      "grudge": {
-       "nico": 2
-      },
-      "sp": 3
-     },
-     "r": "\"Dale. Bring change.\""
-    }
-   ]
-  }
- ],
- "react": {
-  "listen": {
-   "up": [
-    "Look at you, listening. Nobody listens to me. They wait.",
-    "So my father says, an Altamar never lifts. I lift. Anyway."
-   ],
-   "flat": [
-    "You're a good listener, privateer. Weird.",
-    "I'm talking too much. Don't stop me."
-   ],
-   "down": [
-    "Thanks. For nothing. I mean it. Nothing was the nice part.",
-    "Don't tell anyone I said that."
-   ]
-  },
-  "joke": {
-   "up": [
-    "Ha! Okay. One more and I'm putting you on my team.",
-    "Funny. I'm funnier. But funny."
-   ],
-   "flat": [
-    "Privateer joke. Cheap, but it runs.",
-    "I laughed inside. Very deep inside."
-   ],
-   "down": [
-    "Not today. Tell it tomorrow.",
-    "Ha. Ha. Anyway."
-   ]
-  },
-  "flirt": {
-   "up": [
-    "Watch it. I bite, and then I win.",
-    "You're flirting? With me? Get in line. Front of the line."
-   ],
-   "flat": [
-    "Smooth. Rental smooth. Still works a little.",
-    "I'll allow it. Once. Okay, twice."
-   ],
-   "down": [
-    "Not today. Ask me when the water's flat.",
-    "Don't. I'll say something I mean."
-   ]
-  }
- },
- "race": {
-  "win": [
-   "Lucky water.",
-   {
-    "x": "Lucky water. Again. That's not luck anymore, is it?",
-    "when": {
-     "respect": {
-      "nico": 40
-     }
-    }
-   },
-   {
-    "x": "Fine. You were better. I won't say it twice.",
-    "when": {
-     "t": 60
-    }
-   }
-  ],
-  "pod": [
-   "Enjoy it.",
-   {
-    "x": "Enjoy it up there, above me. Don't get comfortable.",
-    "when": {
-     "ahead": "nico"
-    }
-   },
-   {
-    "x": "The {king:nico} is back. Nice view from your step?",
-    "when": {
-     "rres": {
-      "nico": "win"
-     }
-    }
-   }
-  ],
-  "pts": [
-   "Privateer problems.",
-   {
-    "x": "Points, ahead of me. Points. I hate this sport.",
-    "when": {
-     "ahead": "nico"
-    }
-   },
-   {
-    "x": "The {king:nico} is back. You're welcome for the view.",
-    "when": {
-     "rres": {
-      "nico": "win"
-     }
-    }
-   }
-  ],
-  "back": [
-   "See you at the back. I mean, I won't.",
-   {
-    "x": "The {king:nico} is back. You, less.",
-    "when": {
-     "rres": {
-      "nico": "win"
-     }
-    }
-   }
-  ],
-  "dnf": [
-   "Pump? Wallet?",
-   {
-    "x": "Pump? Wallet? You're fine, right? Forget I asked.",
-    "when": {
-     "t": 50
-    }
-   }
-  ],
-  "crash": [
-   "Don't die. It's boring without you.",
-   {
-    "x": "Don't die, Plate. I brought a bottle you can't drink.",
-    "when": {
-     "respect": {
-      "nico": 40
-     }
-    }
-   }
-  ]
- },
- "epi": [
-  {
-   "x": "The rental dock at Haulover.",
-   "when": {
-    "flag": "nico_out"
-   },
-   "card": {
-    "pic": "keys",
-    "lines": [
-     "Nico sold the crimson ski and works the rental dock at Haulover with Ronny.",
-     "Sunburnt, broke, and happier than {he:nico} has ever been."
-    ]
-   }
-  },
-  {
-   "x": "The gold chain is heavier.",
-   "when": {
-    "flag": "nico_owned"
-   },
-   "card": {
-    "pic": "goldchain",
-    "lines": [
-     "Nico rides on Boyd's money now. Still wins. Smiles less.",
-     "The chain got heavier. Nico never takes it off."
-    ]
-   }
-  },
-  {
-   "x": "Christmas Eve, with Nico at the table.",
-   "when": {
-    "rom": [
-     3,
-     5
-    ]
-   },
-   "card": {
-    "pic": "twocoffees",
-    "lines": [
-     "Public now. Nico posts the two of you and reads every comment out loud.",
-     "Christmas Eve. One more chair, in case Rafael comes. Some years he does."
-    ]
-   }
-  },
-  {
-   "x": "Privateer.",
-   "when": {
-    "flag": "nico_cut"
-   },
-   "card": {
-    "pic": "plate",
-    "lines": [
-     "Cut off, Nico spent a month in the loft above Bay 7.",
-     "Rebuilt {his:nico} own pump. \"Privateer,\" Nico says now. Proudly."
-    ]
-   }
-  },
-  {
-   "x": "No more crimson.",
-   "when": {
-    "flag": "nico_free"
-   },
-   "card": {
-    "pic": "helmet",
-    "lines": [
-     "Nico rides next season for {his:nico} own team. In white.",
-     "The 7 went back to Rafael. Nico picked a new number. Badly."
-    ]
-   }
-  }
- ],
- "beats": [
-  {
-   "id": "nico_t1_hit",
-   "k": "nico",
-   "in": "camille_pools",
-   "scene": [
-    {
-     "bg": "@pits",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "up"
-      ]
-     ],
-     "shot": "Nico Altamar shoulders in at the quay press rail at night under the canopy work lights, gold aviators pushed up, grinning at the reporters.",
-     "cap": "Then Nico, who has never waited for a question in {his:nico} life."
-    },
-    {
-     "bg": "@pits",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "up"
-      ]
-     ],
-     "shot": "Nico Altamar leans on the quay press rail at night under the canopy work lights and grins straight at the camera, a gold chain catching the lights.",
-     "say": [
-      [
-       "nico",
-       "Contact? That's racing, privateer. Look it up."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Call Nico out, on camera",
-     "tone": "bold",
-     "fx": {
-      "grudge": {
-       "nico": 10
-      },
-      "fol": 1000,
-      "flag": "nico_war"
-     }
-    }
-   ],
-   "var": "nico_t1",
-   "when": {
-    "contact": "nico"
-   }
-  },
-  {
-   "id": "nico_t1",
-   "k": "nico",
-   "in": "camille_pools",
-   "scene": [
-    {
-     "bg": "@pits",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "up"
-      ]
-     ],
-     "shot": "Nico Altamar shoulders in at the quay press rail at night under the canopy work lights, gold aviators pushed up, grinning at the reporters.",
-     "cap": "Then Nico, who has never waited for a question in {his:nico} life."
-    },
-    {
-     "bg": "@pits",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "up"
-      ]
-     ],
-     "shot": "Nico Altamar leans on the quay press rail at night under the canopy work lights and grins straight at the camera, a gold chain catching the lights.",
-     "say": [
-      [
-       "nico",
-       "You held your line in turn one, privateer. Annoying. Don't make it a habit."
-      ]
-     ],
-     "v": [
-      {
-       "when": {
-        "rdnf1": "nico"
-       },
-       "say": [
-        [
-         "nico",
-         "The ski quit, privateer. Not me. Write that down."
-        ]
-       ]
-      },
-      {
-       "when": {
-        "mbehind": "nico"
-       },
-       "say": [
-        [
-         "nico",
-         "Saw you in my mirrors, privateer. For about a second."
-        ]
-       ]
-      }
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "\"See you in turn one, Nico.\"",
-     "tone": "bold",
-     "fx": {
-      "respect": {
-       "nico": 3
-      },
-      "sp": 4
-     }
-    }
-   ],
-   "var": "nico_t1"
-  },
-  {
-   "id": "nico_beach",
-   "k": "nico",
-   "title": "Shells",
-   "leg": "R2",
-   "wd": 3,
-   "slot": "n",
-   "at": "@beach",
-   "label": "Nico on the beach",
-   "scene": [
-    {
-     "bg": "@beach",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "down"
-      ]
-     ],
-     "shot": "Nico Altamar crouches on dark sand below a beach paddock at night, throwing shells at the sea, a phone face down beside.",
-     "cap": "Below the paddock, on the sand, Nico is throwing shells at the Gulf of Thailand."
-    },
-    {
-     "bg": "@beach",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "down"
-      ]
-     ],
-     "shot": "Nico Altamar sits back on the dark sand at night, letting a face-down phone light up and buzz beside one hand.",
-     "cap": "The phone buzzes. Nico lets it. It stops. It starts again."
-    },
-    {
-     "bg": "@beach",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "down"
-      ]
-     ],
-     "shot": "Nico Altamar looks up from the sand toward the camera at night, a shell in one hand, the black sea behind.",
-     "say": [
-      [
-       "nico",
-       "Privateer. You lost? The party's that way. The loud, expensive way."
-      ]
-     ]
-    },
-    {
-     "bg": "@beach",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "cold"
-      ]
-     ],
-     "shot": "Nico Altamar throws a shell hard into the dark sea at night, shoulders tight, the paddock lights behind.",
-     "say": [
-      [
-       "nico",
-       "Don't. Whatever you're going to say, my father already said it. Louder."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Sit down next to Nico",
-     "tone": "sweet",
-     "fx": {
-      "b": 6,
-      "sp": 4,
-      "t": 3
-     },
-     "then": [
-      {
-       "bg": "@beach",
-       "light": "night",
-       "who": [
-        [
-         "nico",
-         "flat"
-        ]
-       ],
-       "shot": "Nico Altamar sits beside the camera on the dark sand at night, knees up, looking out at the sea, the phone face down.",
-       "say": [
-        [
-         "nico",
-         "The 7 was his number. The hull, the paint, the team. I never picked one thing."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "t": "\"Throw like that in turn one and you'd win.\"",
-     "tone": "funny",
-     "fx": {
-      "sp": 6,
-      "b": 2
-     },
-     "r": "Nico laughs, surprised. Throws the next shell a little lighter."
-    },
-    {
-     "t": "\"What did your father say?\"",
-     "tone": "honest",
-     "fx": {
-      "sp": -3,
-      "t": 4
-     },
-     "r": "\"That I ride like my mother.\" A beat. \"My mother rode better.\""
-    }
-   ]
-  },
-  {
-   "id": "nico_envelope",
-   "k": "nico",
-   "title": "Behind the club",
-   "leg": "R2",
-   "wd": 5,
-   "slot": "n",
-   "in": "pat_show",
-   "fx": {
-    "flag": "nico_envelope_seen"
-   },
-   "scene": [
-    {
-     "bg": "@party",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "flat"
-      ],
-      [
-       "teo",
-       "flat"
-      ]
-     ],
-     "shot": "Behind a beach club at night, Teo hands Nico Altamar a thick plain envelope by the kitchen door, half lit by stage light.",
-     "cap": "From the stage you can see past the crowd. Behind the club: Teo. And Nico."
-    },
-    {
-     "bg": "@party",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "flat"
-      ],
-      [
-       "teo",
-       "flat"
-      ]
-     ],
-     "shot": "Nico Altamar tucks a plain envelope inside the silk shirt behind the beach club at night, looking up, a small red recording light glowing beyond.",
-     "cap": "Nico pockets it, looks up, right at you. Beyond: the red light of Quinn's rig."
-    }
-   ],
-   "ch": [
-    {
-     "t": "Keep what you saw. You might need it",
-     "tone": "cool",
-     "fx": {
-      "flag": "nico_leverage"
-     },
-     "remember": "nico"
-    }
-   ]
-  },
-  {
-   "id": "nico_floor",
-   "k": "nico",
-   "title": "The show floor",
-   "leg": "L4",
-   "wd": 2,
-   "slot": "a",
-   "fixed": true,
-   "at": "mia:marina",
-   "scene": [
-    {
-     "bg": "mia:marina",
-     "who": [
-      [
-       "nico",
-       "flat"
-      ],
-      [
-       "rafael",
-       "up"
-      ],
-      [
-       "lourdes",
-       "down"
-      ]
-     ],
-     "shot": "Nico Altamar polishes a crimson race ski on a glossy boat-show stand by day, Rafael Altamar holding court to a crowd behind.",
-     "cap": "The boat show. On the Altamar stand, Nico polishes a hull that already shines."
-    },
-    {
-     "bg": "mia:marina",
-     "who": [
-      [
-       "nico",
-       "flat"
-      ],
-      [
-       "rafael",
-       "up"
-      ],
-      [
-       "lourdes",
-       "down"
-      ]
-     ],
-     "shot": "Rafael Altamar waves movers toward a small plain dealer stand on the boat-show floor by day, Lourdes Bain watching, arms folded.",
-     "say": [
-      [
-       "rafael",
-       "Move Halyard behind the restrooms. Altamar doesn't share air with privateers."
-      ]
-     ]
-    },
-    {
-     "bg": "mia:marina",
-     "who": [
-      [
-       "nico",
-       "flat"
-      ],
-      [
-       "rafael",
-       "up"
-      ],
-      [
-       "lourdes",
-       "down"
-      ]
-     ],
-     "shot": "Lourdes Bain stands by a half-dismantled dealer stand on the boat-show floor by day, a tape measure in hand, jaw set.",
-     "cap": "Lourdes doesn't argue. Lourdes measures the new spot, behind the restrooms."
-    },
-    {
-     "bg": "mia:marina",
-     "who": [
-      [
-       "nico",
-       "flat"
-      ],
-      [
-       "rafael",
-       "up"
-      ],
-      [
-       "lourdes",
-       "down"
-      ]
-     ],
-     "shot": "Nico Altamar stops polishing on the boat-show stand by day, cloth still in hand, face blank for one second.",
-     "cap": "Nico's face, for one second. Then the grin, back on like a light."
-    }
-   ],
-   "ch": [
-    {
-     "t": "\"Does your father always talk for you?\"",
-     "tone": "bold",
-     "fx": {
-      "sp": 4,
-      "grudge": {
-       "nico": 2
-      }
-     },
-     "r": "\"Only when I'm winning.\" The grin holds. Barely."
-    },
-    {
-     "t": "Help Lourdes move the stand",
-     "fx": {
-      "bk": {
-       "lourdes": 8
-      },
-      "flag": "mia_stand_helped"
-     },
-     "then": [
-      {
-       "bg": "mia:marina",
-       "who": [
-        [
-         "nico",
-         "down"
-        ]
-       ],
-       "shot": "Nico Altamar catches up outside the boat-show tent by day, hands in pockets, squinting in the sun, aviators up.",
-       "say": [
-        [
-         "nico",
-         "He's not wrong about you. He's wrong about her."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "t": "Say nothing",
-     "fx": {},
-     "r": "Nobody stops the movers. Nobody stops Rafael."
-    }
-   ]
-  },
-  {
-   "id": "nico_yacht",
-   "k": "nico",
-   "title": "The upper deck",
-   "leg": "L4",
-   "wd": 3,
-   "slot": "e",
-   "in": "vos_party",
-   "scene": [
-    {
-     "bg": "mia:marina",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "up"
-      ],
-      [
-       "lux",
-       "up"
-      ]
-     ],
-     "shot": "Nico Altamar and Lux laugh together at the rail of a lit yacht at night, glasses raised, the bay dark behind.",
-     "cap": "Upper deck. Nico and Lux, laughing like the oldest friends here. They are."
-    },
-    {
-     "bg": "mia:marina",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "up"
-      ],
-      [
-       "lux",
-       "up"
-      ]
-     ],
-     "shot": "Nico Altamar throws an arm out toward the camera on the yacht's upper deck at night, Lux grinning beside, string lights above.",
-     "say": [
-      [
-       "nico",
-       "Lux, this is the privateer I put in the bay. Say hi. Don't get attached."
-      ]
-     ],
-     "v": [
-      {
-       "when": {
-        "flag": "mia_nico_dawn_won"
-       },
-       "say": [
-        [
-         "nico",
-         "Lux, this privateer beat me at dawn. Lucky water. Say hi."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "bg": "mia:marina",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "up"
-      ],
-      [
-       "lux",
-       "up"
-      ]
-     ],
-     "shot": "Nico Altamar goes still at the yacht rail at night, looking down toward the stern, Lux glancing the same way.",
-     "cap": "Nico looks down at the stern. Rafael, with Boyd. Heads close. Nico goes still."
-    },
-    {
-     "bg": "mia:marina",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "up"
-      ],
-      [
-       "lux",
-       "up"
-      ]
-     ],
-     "shot": "Nico Altamar sets a glass down on the yacht rail at night and turns back toward the camera, the grin switched off.",
-     "say": [
-      [
-       "nico",
-       "Anyway. This party's boring. You're boring. I'm bored."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "\"Let's steal the tender.\"",
-     "heart": true,
-     "tone": "wild",
-     "fx": {
-      "sp": 8,
-      "adr": true,
-      "hid": 1
-     },
-     "r": "Nico tips a full glass into the bay, laughs, really laughs, and is over the rail first.",
-     "need": {
-      "noflag": "nico_leverage"
-     }
-    },
-    {
-     "t": "\"Who's that with your father?\"",
-     "tone": "honest",
-     "fx": {
-      "sp": -3,
-      "t": 4
-     },
-     "r": "\"A friend of the family.\" Nico says it like a price."
-    },
-    {
-     "t": "Leave Nico with it",
-     "fx": {},
-     "r": "Lux catches your eye as you go. Lux stays."
-    }
-   ]
-  },
-  {
-   "id": "nico_sound",
-   "k": "nico",
-   "title": "The bathtub",
-   "leg": "R3",
-   "wd": 4,
-   "slot": "a",
-   "in": "cay_sprint",
-   "scene": [
-    {
-     "bg": "@water",
-     "who": [
-      [
-       "nico",
-       "flat"
-      ]
-     ],
-     "shot": "Nico Altamar sits on a crimson ski on calm turquoise water by day, helmet on the bars, staring out at the reef line.",
-     "cap": "North Sound, flat and green-blue. Nico's been quiet all week. Quiet for Nico."
-    },
-    {
-     "bg": "@water",
-     "who": [
-      [
-       "nico",
-       "up"
-      ]
-     ],
-     "shot": "Nico Altamar pulls on race gloves on a crimson ski on calm turquoise water by day, grinning toward the camera.",
-     "say": [
-      [
-       "nico",
-       "It's not the sea, privateer. It's a bathtub with fish. Dale, let's go."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "\"Bathtub. Then you'll love losing in it.\"",
-     "tone": "funny",
-     "fx": {
-      "b": 2
-     },
-     "r": "\"Dale. Loser cleans the fish off both skis.\""
-    },
-    {
-     "t": "\"Ride back with me after.\"",
-     "heart": true,
-     "tone": "bold",
-     "need": {
-      "sp": 30,
-      "noflag": "nico_leverage"
-     },
-     "fx": {
-      "sp": 5
-     },
-     "r": "\"Back? Slow? With you?\" Nico pretends to think about it. \"Fine.\""
-    }
-   ]
-  },
-  {
-   "id": "nico_rip",
-   "k": "nico",
-   "title": "The shore break",
-   "leg": "R4",
-   "wd": 5,
-   "slot": "a",
-   "fixed": true,
-   "at": "@pits",
-   "fx": {
-    "bk": {
-     "jordan": 8
-    }
-   },
-   "scene": [
-    {
-     "bg": "@pits",
-     "who": [
-      [
-       "nico",
-       "down"
-      ]
-     ],
-     "shot": "Nico Altamar surfaces beside an overturned crimson ski in white shore break by day, practice skis circling beyond.",
-     "cap": "Friday practice. The shore break takes Nico's ski, and Nico with it."
-    },
-    {
-     "bg": "@pits",
-     "who": [
-      [
-       "nico",
-       "down"
-      ]
-     ],
-     "shot": "Nico Altamar lies across a rescue board in the shallows by day, coughing, one hand gripping its rail, the surf white behind.",
-     "cap": "Jordan has Nico on the board first. You take the other side. Pull."
-    },
-    {
-     "bg": "@pits",
-     "who": [
-      [
-       "nico",
-       "down"
-      ]
-     ],
-     "shot": "Nico Altamar sits on hard sand at the waterline by day, shaking, salt in the curls, staring at the camera.",
-     "say": [
-      [
-       "nico",
-       "Don't. Don't say it. I swallowed half of Florida, that's all."
-      ]
-     ]
-    },
-    {
-     "bg": "@pits",
-     "who": [
-      [
-       "nico",
-       "down"
-      ]
-     ],
-     "shot": "Nico Altamar looks past the camera up the beach by day at three crew in crimson polos and two reporters jogging down.",
-     "cap": "Three crimson polos and two cameras, running. Nico looks at you. Not at them."
-    }
-   ],
-   "ch": [
-    {
-     "t": "Tell them all it was a pump failure",
-     "tone": "cool",
-     "fx": {
-      "flag": "nico_covered",
-      "respect": {
-       "nico": 15
-      },
-      "b": 8,
-      "t": 6
-     },
-     "remember": "nico"
-    },
-    {
-     "t": "Tell the cameras what you saw",
-     "tone": "bold",
-     "fx": {
-      "flag": "nico_exposed",
-      "grudge": {
-       "nico": 20
-      },
-      "fol": 3000
-     },
-     "remember": "nico",
-     "r": "The clip runs everywhere by dinner. Rafael's people stop answering the phone."
-    }
-   ]
-  },
-  {
-   "id": "nico_rip_sat",
-   "k": "nico",
-   "title": "After moto 1",
-   "leg": "R4",
-   "wd": 6,
-   "slot": "n",
-   "at": "@party",
-   "label": "Nico, away from the party",
-   "scene": [
-    {
-     "bg": "@party",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "down"
-      ]
-     ],
-     "shot": "Nico Altamar sits alone under the lit pier at night on an upturned cooler, a plain unlabelled bottle in hand, staring at the surf.",
-     "cap": "Moto 1: Nico slid down the order, place by place, every time the surf stood up.",
-     "v": [
-      {
-       "when": {
-        "rdnf1": "nico"
-       },
-       "cap": "Moto 1: Nico didn't finish. Went down in the break and came up slow."
-      },
-      {
-       "when": {
-        "rm1": {
-         "nico": [
-          1,
-          6
-         ]
-        }
-       },
-       "cap": "Moto 1: top six, white-knuckled. Nobody's congratulating Nico."
-      }
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Sit down on the sand by Nico",
-     "fx": {
-      "b": 3
-     },
-     "r": "Nico hands over the bottle. Neither of you opens it."
-    },
-    {
-     "t": "Leave Nico to the surf",
-     "fx": {}
-    }
-   ]
-  },
-  {
-   "id": "nico_venturi",
-   "k": "nico",
-   "title": "The tender",
-   "leg": "R5",
-   "wd": 3,
-   "slot": "n",
-   "at": "olb:tender",
-   "label": "A tender at the quay",
-   "scene": [
-    {
-     "bg": "olb:tender",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "flat"
-      ]
-     ],
-     "shot": "A small tender idles in to a stone quay at night under one lamp, Nico Altamar in the bow, a big yacht lit far out.",
-     "cap": "From the quay: a tender back from Venturi's yacht. Nico's in the bow."
-    },
-    {
-     "bg": "olb:tender",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "up"
-      ]
-     ],
-     "shot": "Nico Altamar steps up onto the stone quay at night, a plain envelope in the silk shirt pocket, eyes on the camera.",
-     "say": [
-      [
-       "nico",
-       "Privateer. Out for a walk? This late? By the boats? Sure."
-      ]
-     ]
-    },
-    {
-     "bg": "olb:tender",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "flat"
-      ]
-     ],
-     "shot": "Nico Altamar leans on a quay bollard at night, turning the plain envelope over in both hands, unopened.",
-     "say": [
-      [
-       "nico",
-       "New job. Sunday, turn one, you go in the buoy. Venturi's very specific."
-      ]
-     ]
-    },
-    {
-     "bg": "olb:tender",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "up"
-      ]
-     ],
-     "shot": "Nico Altamar grins at the camera on the quay at night, the gap in the grin showing, the envelope tucked away.",
-     "cap": "Nico waits to see what that does to your face.",
-     "v": [
-      {
-       "when": {
-        "t": 40
-       },
-       "say": [
-        [
-         "nico",
-         "I'd have done it for free, so. Now I'm just efficient."
-        ]
-       ]
-      }
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "\"Then do it clean.\"",
-     "tone": "bold",
-     "fx": {
-      "respect": {
-       "nico": 4
-      }
-     },
-     "r": "\"Clean.\" Nico tastes the word. \"Boring. Fine.\""
-    },
-    {
-     "t": "\"Try it.\"",
-     "heart": true,
-     "tone": "bold",
-     "fx": {
-      "sp": 6
-     },
-     "r": "Nico's grin goes slow. \"Oh, I will.\"",
-     "need": {
-      "noflag": "nico_leverage"
-     }
-    },
-    {
-     "t": "Ask Nico not to take it",
-     "tone": "honest",
-     "need": {
-      "t": 50,
-      "b": 40
-     },
-     "fx": {
-      "flag": "nico_novent",
-      "t": 4
-     },
-     "r": "Nico looks at the envelope a long time. Then walks it back down to the tender."
-    }
-   ]
-  },
-  {
-   "id": "nico_proud_call",
-   "k": "nico",
-   "title": "The call",
-   "leg": "R6",
-   "wd": 7,
-   "slot": "e",
-   "in": "gyr_res",
-   "var": "nico_proud",
-   "when": {
-    "behind": "nico"
-   },
-   "scene": [
-    {
-     "bg": "@pits",
-     "who": [
-      [
-       "nico",
-       "up"
-      ]
-     ],
-     "shot": "Nico Altamar sits at a table under a paddock canopy by a lake at night, a phone face down beside two plain bottles.",
-     "cap": "Nico's phone rings. Rafael. Nico hits the speaker before thinking."
-    },
-    {
-     "bg": "@pits",
-     "who": [
-      [
-       "nico",
-       "down"
-      ]
-     ],
-     "shot": "Nico Altamar stares at the face-down phone on the canopy table at night, half smiling, one hand over the mouth.",
-     "say": [
-      [
-       "nico",
-       "You heard that? Proud. He said proud. Forget you heard."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "\"Rafael sounded happy.\"",
-     "tone": "honest",
-     "fx": {
-      "b": 4
-     },
-     "r": "Nico nods too many times. \"Yeah. Happy. Yeah.\""
-    }
-   ]
-  },
-  {
-   "id": "nico_proud",
-   "k": "nico",
-   "title": "The call",
-   "leg": "R6",
-   "wd": 7,
-   "slot": "e",
-   "in": "gyr_res",
-   "var": "nico_proud",
-   "scene": [
-    {
-     "bg": "@pits",
-     "who": [
-      [
-       "nico",
-       "flat"
-      ]
-     ],
-     "shot": "Nico Altamar sits at a table under a paddock canopy by a lake at night, a phone face down beside two plain bottles.",
-     "cap": "Nico's phone sits face down on the table all evening. It doesn't ring."
-    },
-    {
-     "bg": "@pits",
-     "who": [
-      [
-       "nico",
-       "down"
-      ]
-     ],
-     "shot": "Nico Altamar turns the face-down phone over once on the canopy table at night, then turns it back.",
-     "say": [
-      [
-       "nico",
-       "He doesn't call when I lose. Saves on minutes. Anyway."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Take the second beer. Don't clink",
-     "fx": {
-      "b": 6
-     },
-     "r": "The glasses don't touch. Nico drinks anyway."
-    }
-   ]
-  },
-  {
-   "id": "nico_lake",
-   "k": "nico",
-   "title": "The rough-water test",
-   "leg": "R7",
-   "wd": 6,
-   "slot": "n",
-   "at": "@beach",
-   "limit": "kiss",
-   "label": "Nico by the lake",
-   "scene": [
-    {
-     "bg": "@beach",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "down"
-      ]
-     ],
-     "shot": "Nico Altamar sits on a dark lake shore at night, knees pulled up, breathing hard, the water black and choppy beyond.",
-     "cap": "Moto 1's gust took Nico down the order. Now Nico's down here, by the water.",
-     "v": [
-      {
-       "when": {
-        "rdnf1": "nico"
-       },
-       "cap": "Moto 1's gust put Nico in the lake. Nico's been down here since."
-      },
-      {
-       "when": {
-        "rm1": {
-         "nico": [
-          1,
-          5
-         ]
-        }
-       },
-       "cap": "Moto 1: top five, through the gust. Nico doesn't look like someone who did that."
-      }
-     ]
-    },
-    {
-     "bg": "@beach",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "down"
-      ]
-     ],
-     "shot": "Nico Altamar presses a fist against the chest on the lake shore at night, eyes shut, the wind lifting the curls.",
-     "cap": "Tomorrow afternoon's water is the worst of the year. Nico can't get a breath in."
-    },
-    {
-     "bg": "@beach",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "down"
-      ]
-     ],
-     "shot": "Nico Altamar looks up toward the camera from the dark shore at night, face open, no grin at all.",
-     "say": [
-      [
-       "nico",
-       "Haulover. Fourteen. It's back. It never left. I just stopped saying it."
-      ]
-     ]
-    },
-    {
-     "bg": "@beach",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "down"
-      ]
-     ],
-     "shot": "Nico Altamar stares at the black lake at night, hands shaking on the knees, the far shore lights small.",
-     "say": [
-      [
-       "nico",
-       "Tell me something. Anything. Not a joke. Okay, a joke."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "\"Don't fight it. Ride the back of the wave.\"",
-     "need": {
-      "flag": "mia_hap_lesson3"
-     },
-     "fx": {
-      "flag": "nico_lesson",
-      "fear": {
-       "nico": false
-      },
-      "respect": {
-       "nico": 10
-      },
-      "b": 8
-     },
-     "r": "Look where the water's going, Hap said. Nico says it back. Breathes on the third try."
-    },
-    {
-     "t": "Sit with Nico a while",
-     "fx": {
-      "flag": "nico_broke",
-      "b": 3
-     },
-     "r": "It doesn't pass. Nico rides tomorrow anyway, and you both know how."
-    },
-    {
-     "t": "Kiss Nico, here by the lake",
-     "heart": true,
-     "tone": "bold",
-     "need": {
-      "sp": 45,
-      "sober": true,
-      "noflag": "nico_leverage"
-     },
-     "fx": {
-      "flag": "nico_broke",
-      "sp": 6,
-      "rom": 2
-     },
-     "then": [
-      {
-       "kind": "kiss",
-       "who": [
-        [
-         "nico",
-         "up"
-        ]
-       ],
-       "cap": "Nico kisses like it's the only steady thing for miles."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "nico_intent",
-   "k": "nico",
-   "title": "Easy money",
-   "leg": "R8",
-   "wd": 6,
-   "slot": "n",
-   "at": "mia:showroom",
-   "label": "Nico at the showroom",
-   "scene": [
-    {
-     "bg": "mia:showroom",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "flat"
-      ]
-     ],
-     "shot": "Nico Altamar sits on a crimson ski in a dark boat showroom at night, only the display lights on, aviators off.",
-     "cap": "Altamar Marine after hours. One light. Nico on the crimson ski, going nowhere."
-    },
-    {
-     "bg": "mia:showroom",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "flat"
-      ]
-     ],
-     "shot": "Nico Altamar turns a plain envelope over on the ski's seat in the dark showroom at night, unopened.",
-     "say": [
-      [
-       "nico",
-       "Boyd wants me behind Camille tomorrow. That's the whole ask. Easy money."
-      ]
-     ]
-    },
-    {
-     "bg": "mia:showroom",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "flat"
-      ]
-     ],
-     "shot": "Nico Altamar looks up at the camera from the crimson ski at night, the showroom glass dark behind, jaw tight.",
-     "say": [
-      [
-       "nico",
-       "I don't know what I'm going to do. First time I don't know. Feels expensive."
-      ]
-     ],
-     "v": [
-      {
-       "when": {
-        "flag": "nico_lesson",
-        "t": 60
-       },
-       "say": [
-        [
-         "nico",
-         "I want to ride it straight. I rode Toba. I need a reason Boyd can't touch."
-        ]
-       ]
-      },
-      {
-       "when": {
-        "flag": "nico_covered",
-        "t": 60
-       },
-       "say": [
-        [
-         "nico",
-         "I want to ride it straight. You lied for me at Daytona. I owe you clean."
-        ]
-       ]
-      },
-      {
-       "when": {
-        "grudge": {
-         "nico": 60
-        }
-       },
-       "say": [
-        [
-         "nico",
-         "I'm taking it. Somebody pays this family's bills. Not you."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "bg": "mia:showroom",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "down"
-      ]
-     ],
-     "shot": "Nico Altamar sets the envelope on the showroom floor beside the ski at night and slides it away with one shoe.",
-     "cap": "Nico waits. For once, not for a laugh.",
-     "v": [
-      {
-       "when": {
-        "t": 70
-       },
-       "say": [
-        [
-         "nico",
-         "Since Pattaya, every envelope. For my father's debt. He doesn't know I know."
-        ]
-       ]
-      },
-      {
-       "when": {
-        "flag": "nico_leverage"
-       },
-       "say": [
-        [
-         "nico",
-         "You've still got Pattaya on me. Use it or don't. I'm too tired to guess."
-        ]
-       ]
-      }
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "\"Boyd's done after Havasu. I have the ledger.\"",
-     "tone": "bold",
-     "need": {
-      "flag": "mia_ledger_found",
-      "t": 60
-     },
-     "fx": {
-      "flag": "nico_free",
-      "t": 6
-     },
-     "remember": "nico",
-     "r": "Nico looks at you a long time. \"Done after Havasu.\" Tries the words again."
-    },
-    {
-     "t": "\"Take the money.\"",
-     "fx": {
-      "flag": "nico_owned"
-     },
-     "remember": "nico",
-     "r": "Nico picks the envelope back up. \"Practical. Like a privateer.\""
-    },
-    {
-     "t": "Say nothing",
-     "fx": {},
-     "r": "Nico nods like you said something. Maybe you did."
-    }
-   ]
-  },
-  {
-   "id": "nico_cut",
-   "k": "nico",
-   "title": "Cut off",
-   "leg": "R8",
-   "wd": 7,
-   "slot": "e",
-   "arc": "dark",
-   "when": {
-    "rom": [
-     2,
-     3,
-     5
-    ]
-   },
-   "fx": {
-    "flag": "nico_cut"
-   },
-   "scene": [
-    {
-     "bg": "mia:basin",
-     "who": [
-      [
-       "nico",
-       "down"
-      ],
-      [
-       "rafael",
-       "cold"
-      ]
-     ],
-     "shot": "Rafael Altamar turns away from Nico Altamar in an emptying floodlit grandstand at night, an unlit cigar in hand, the basin behind.",
-     "cap": "In the grandstand, Rafael has watched the two of you all weekend. Enough.",
-     "v": [
-      {
-       "when": {
-        "ahead": "nico"
-       },
-       "cap": "In the grandstand, Rafael has done the sum: the home round, lost to a privateer."
-      },
-      {
-       "when": {
-        "leakd": "nico"
-       },
-       "cap": "In the grandstand, Rafael has heard about the two of you. Everybody has."
-      }
-     ]
-    },
-    {
-     "bg": "mia:basin",
-     "who": [
-      [
-       "nico",
-       "down"
-      ],
-      [
-       "rafael",
-       "cold"
-      ]
-     ],
-     "shot": "Rafael Altamar walks down the floodlit grandstand steps at night while Nico Altamar stands still, a set of keys in an open hand.",
-     "say": [
-      [
-       "rafael",
-       "Keep the ski. Keep the keys. Keep the name off my building."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "\"Then come home with me.\"",
-     "heart": true,
-     "tone": "bold",
-     "need": {
-      "noflag": "nico_leverage"
-     },
-     "fx": {
-      "sp": 8
-     },
-     "r": "Nico looks at the steps, then at you. \"Later. When Rafael is gone. Okay. Yes.\""
-    },
-    {
-     "t": "Let Nico go",
-     "tone": "cool",
-     "fx": {
-      "rom": 8
-     },
-     "r": "Nico walks to the car alone and doesn't look back. Nearly."
-    }
-   ],
-   "at": "mia:basin"
-  },
-  {
-   "id": "nico_dealer",
-   "k": "nico",
-   "title": "The dealership",
-   "leg": "R8",
-   "arc": "gesture",
-   "limit": "night",
-   "when": {
-    "rom": [
-     2,
-     3,
-     5,
-     8
-    ]
-   },
-   "scene": [
-    {
-     "bg": "mia:showroom",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "flat"
-      ],
-      [
-       "rafael",
-       "down"
-      ]
-     ],
-     "shot": "Nico Altamar and Rafael Altamar stand apart in a dark boat showroom at night, display lights on a crimson ski between them.",
-     "cap": "The showroom after the home round. Opera off. Nobody sits."
-    },
-    {
-     "bg": "mia:showroom",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "flat"
-      ],
-      [
-       "rafael",
-       "down"
-      ]
-     ],
-     "shot": "Rafael Altamar stands with arms folded by the crimson ski in the dark showroom at night, looking straight at the camera.",
-     "say": [
-      [
-       "rafael",
-       "My {son:nico} says you have something to tell me. Tell it fast."
-      ]
-     ]
-    },
-    {
-     "bg": "mia:showroom",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "flat"
-      ],
-      [
-       "rafael",
-       "down"
-      ]
-     ],
-     "shot": "Nico Altamar watches the camera from beside the crimson ski at night, aviators in one hand, very still.",
-     "cap": "So you say it. The debt. The envelopes since Pattaya. And what Nico is to you."
-    },
-    {
-     "bg": "mia:showroom",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "flat"
-      ],
-      [
-       "rafael",
-       "down"
-      ]
-     ],
-     "shot": "Rafael Altamar stands at the showroom's glass door at night, one hand on the bar, half turned back toward Nico Altamar.",
-     "cap": "Rafael sets the cigar down. Walks out. Takes the night flight to Havasu.",
-     "v": [
-      {
-       "when": {
-        "tk": {
-         "rafael": 40
+  "greet": {
+    "0": {
+      "up": [
+        "Privateer! Come to watch me? Smart. Take notes.",
+        "Look who's here. Smile, privateer, you're in my paddock.",
+        "Privateer! I'd sign something for you, but you'd sell it.",
+        {
+          "x": "Two hundred, privateer. I'm not collecting. I just like saying it.",
+          "when": {
+            "flag": "mia_nico_owe200"
+          }
         },
-        "sto": {
-         "rafael": 2
+        {
+          "x": "Doha. Flat water, big hotels. My kind of town.",
+          "when": {
+            "c": "doh"
+          }
         }
-       },
-       "cap": "At the door Rafael stops. Turns back. Holds Nico a long time, saying nothing."
-      }
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "\"Stay. Let the lights stay on.\"",
-     "heart": true,
-     "tone": "bold",
-     "fx": {
-      "sp": 8,
-      "hid": 0
-     },
-     "then": [
-      {
-       "kind": "kiss",
-       "who": [
-        [
-         "nico",
-         "up"
-        ]
-       ],
-       "cap": "Nico kisses first, laughing at nothing. Then not laughing."
-      },
-      {
-       "kind": "insert",
-       "insert": "baylights",
-       "night": true,
-       "cap": "Across the bay, the lights go out one block at a time."
-      },
-      {
-       "kind": "black",
-       "cap": "The showroom keeps one light on all night."
-      },
-      {
-       "kind": "morning",
-       "who": [
-        [
-         "nico",
-         "flat"
-        ]
-       ],
-       "cap": "Two coffees on the crimson hood. Nico, dressed, holding up paint chips. White."
-      }
-     ],
-     "need": {
-      "stox": {
-       "rafael": 1
-      },
-      "noflag": "nico_leverage"
-     }
+      ],
+      "flat": [
+        "Privateer. You need something, or are you just lost?",
+        "Busy. Talk fast. Faster. No, that's too slow.",
+        "My mechanics say hi. They don't. I'm being nice.",
+        {
+          "x": "Hotel lobby, before noon. Yes, I just woke up. Champions sleep.",
+          "at": "teamhotel"
+        },
+        {
+          "x": "Still spending my two hundred, privateer? Lucky water.",
+          "when": {
+            "flag": "mia_nico_dawn_won"
+          }
+        },
+        {
+          "x": "Do not walk up to my table smelling like third place.",
+          "when": {
+            "gate": false
+          }
+        },
+        {
+          "x": "Vos slapped chrome on a Bay 7 hull. Adorable.",
+          "when": {
+            "faction": "vos"
+          }
+        },
+        {
+          "x": "Heard Miami river cash paid your freight. Desperate.",
+          "when": {
+            "faction": "boyd"
+          }
+        },
+        {
+          "x": "Still wrenching solo out of Bay 7? Cute story.",
+          "when": {
+            "faction": "indie"
+          }
+        }
+      ],
+      "down": [
+        "Not today, privateer. Go bother Camille.",
+        "Whatever you're selling, I already own two.",
+        "Anyway. What."
+      ],
+      "cold": [
+        "Privateer.",
+        "Keep walking. You know how. You do it in turn one.",
+        "You again. Dale, say it and go.",
+        {
+          "x": "You clipped me once. Enjoy the highlight while it lasts.",
+          "when": {
+            "fork": {
+              "nico": "won"
+            }
+          }
+        }
+      ]
     },
-    {
-     "t": "\"Stay a minute. Just us.\"",
-     "heart": true,
-     "tone": "bold",
-     "fx": {
-      "sp": 8,
-      "hid": 0
-     },
-     "then": [
-      {
-       "kind": "kiss",
-       "who": [
-        [
-         "nico",
-         "up"
-        ]
-       ],
-       "cap": "Nico kisses first, laughing at nothing. Then not laughing."
-      }
-     ],
-     "need": {
-      "tk": {
-       "rafael": 40
-      },
-      "sto": {
-       "rafael": 2
-      },
-      "noflag": "nico_leverage"
-     }
+    "1": {
+      "up": [
+        "Privateer! Still here? I told everyone you'd be home by Easter.",
+        "Look at you, all serious. Relax. I'll still beat you.",
+        "You again! The cameras will think we're friends. Scowl.",
+        {
+          "x": "Two hundred, privateer. Still owed. Interest is one smile.",
+          "when": {
+            "flag": "mia_nico_owe200"
+          }
+        },
+        {
+          "x": "Cameras love us, privateer. Say something rude. Dale.",
+          "when": {
+            "flag": "nico_war"
+          }
+        },
+        {
+          "x": "Altamar Marine. Touch nothing. Okay, touch that one.",
+          "at": "mia:showroom"
+        },
+        {
+          "x": "Pattaya. Warm water, loud nights. I fit right in.",
+          "when": {
+            "c": "pat"
+          }
+        },
+        {
+          "x": "Beat you clean last moto. Buying my drink tonight?",
+          "when": {
+            "fork": {
+              "nico": "lost"
+            }
+          }
+        },
+        {
+          "x": "You beat Camille too? Okay. Now Sunday gets fun.",
+          "when": {
+            "fork": {
+              "camille": "won"
+            }
+          }
+        }
+      ],
+      "flat": [
+        "Privateer. You look tired. Factory teams sleep, you know.",
+        "You want my setup? It's called money. Next question.",
+        "I'm being nice today. Don't make it weird.",
+        {
+          "x": "Riders' meeting. They tell us buoys are buoys. Wake me.",
+          "at": "meeting"
+        },
+        {
+          "x": "Practice is for people who need it. I'm here for the shade.",
+          "at": "@water"
+        },
+        {
+          "x": "That morning on the bay was flat. Don't get used to it.",
+          "when": {
+            "flag": "mia_nico_dawn_won"
+          }
+        },
+        {
+          "x": "Lucky start last round. Do not get used to my view.",
+          "when": {
+            "fork": {
+              "nico": "won"
+            }
+          }
+        },
+        {
+          "x": "Running to cameras over pit work? Soft.",
+          "when": {
+            "route": "g2:expose"
+          }
+        },
+        {
+          "x": "Kept quiet leverage instead of crying. Didn't expect that.",
+          "when": {
+            "route": "g2:leverage"
+          }
+        }
+      ],
+      "down": [
+        "Not in the mood, privateer. Even for you.",
+        "Anyway. Ask later. Or don't.",
+        "My phone keeps ringing. Guess who.",
+        {
+          "x": "Cayman. Everybody's on holiday but me. Anyway.",
+          "when": {
+            "c": "cay"
+          }
+        }
+      ],
+      "cold": [
+        "Out of my sun, privateer.",
+        "Privateer. That's all you get.",
+        "Go ride your little lake.",
+        {
+          "x": "Turn one, privateer. Any day. Bring a helmet you like.",
+          "when": {
+            "flag": "nico_war"
+          }
+        },
+        {
+          "x": "That leak made the whole paddock laugh. Sloppy.",
+          "when": {
+            "route": "g3:leak"
+          }
+        }
+      ]
     },
-    {
-     "t": "\"Ride for yourself next year.\"",
-     "tone": "bold",
-     "fx": {
-      "b": 6,
-      "t": 4
-     },
-     "r": "\"Myself.\" Nico says it like a new word. \"Okay. Okay, Plate.\""
+    "2": {
+      "up": [
+        "Plate! There you are. I was getting bored of winning alone.",
+        "You clean up okay, for a privateer. Don't let it go to your head.",
+        "Come stand next to me. The cameras like the contrast.",
+        {
+          "x": "Two hundred, Plate. Still counting. Still not collecting.",
+          "when": {
+            "flag": "mia_nico_owe200"
+          }
+        },
+        {
+          "x": "The press war is good for both of us. Mostly me.",
+          "when": {
+            "flag": "nico_war"
+          }
+        },
+        {
+          "x": "Sent the yacht's envelope back. Felt amazing. Don't make it a thing.",
+          "when": {
+            "flag": "nico_novent"
+          }
+        },
+        {
+          "x": "Sandbar Sunday. Everybody's here to be seen. Me too. Look.",
+          "at": "mia:dock"
+        },
+        {
+          "x": "Rooftop's mine all weekend. You can stand there. No. There.",
+          "at": "mia:tower"
+        },
+        {
+          "x": "Turned down a fix to race me straight? Finally, respect.",
+          "when": {
+            "route": "g4:clean"
+          }
+        },
+        {
+          "x": "You beat me fair. Still owe me a late rematch.",
+          "when": {
+            "fork": {
+              "nico": "won"
+            }
+          }
+        }
+      ],
+      "flat": [
+        "Plate. Sit. Not there, that's my good side.",
+        "You ride turn one like you mean it now. You're welcome.",
+        "I saved you some shade. Don't tell anyone I'm generous.",
+        {
+          "x": "Mano, trim tab, now. Not you, Plate. The crew.",
+          "at": "@pits"
+        },
+        {
+          "x": "Pump failure. Best lie anybody ever told for me. Anyway.",
+          "when": {
+            "flag": "nico_covered"
+          }
+        },
+        {
+          "x": "Rain on a river. My hair hates it. The rest of me's fine, Plate.",
+          "when": {
+            "c": "gyr"
+          }
+        },
+        {
+          "x": "You still have my two hundred. I check on it. Like a pet.",
+          "when": {
+            "flag": "mia_nico_dawn_won"
+          }
+        }
+      ],
+      "down": [
+        "Plate. Don't ask. Ask me something stupid instead.",
+        "My father called. It's fine. Tell me a joke, I'll laugh.",
+        "Big water this week. Whatever. I love big water. Love it.",
+        {
+          "x": "Olbia. The wind here hates me. Personally.",
+          "when": {
+            "c": "olb"
+          }
+        },
+        {
+          "x": "A lake that thinks it's the sea. Great. Love that.",
+          "when": {
+            "c": "tob"
+          }
+        },
+        {
+          "x": "Daytona. Surf. Wonderful. Fantastic. Anyway.",
+          "when": {
+            "c": "dab"
+          }
+        }
+      ],
+      "cold": [
+        "Not now, Plate. Privateer. Whatever.",
+        "Don't. I'm not in the mood to be liked.",
+        "Want something? Get in line. The line's empty. Still no."
+      ]
+    },
+    "3": {
+      "up": [
+        "Plate! Finally. Everybody else here is boring.",
+        "There's my favourite problem.",
+        "You look good. I look better. We look great. Dale.",
+        "Ride with me after. No cameras. I know, I'm sick.",
+        "Plate, I picked dinner. Me. First thing I've picked all year.",
+        {
+          "x": "Two hundred dollars. I'm framing the debt. Best one I've got.",
+          "when": {
+            "flag": "mia_nico_owe200"
+          }
+        },
+        {
+          "x": "I'm buying. Don't faint. Somebody has to sit with you.",
+          "at": "@bar"
+        },
+        {
+          "x": "Music's terrible. I'm staying anyway. You too.",
+          "at": "@party"
+        },
+        {
+          "x": "Havasu. Last round. Ride it next to me, Plate. Dale.",
+          "when": {
+            "c": "hav"
+          }
+        }
+      ],
+      "flat": [
+        "Plate. Stay a minute. Not for anything. Just stay.",
+        "You're late. I wasn't waiting. I was here. Different thing.",
+        "Sit. Tell me something that isn't about my father.",
+        "Plate. Good. Now the paddock makes sense.",
+        "I chose the playlist today. Judge it. Carefully.",
+        {
+          "x": "Keep my two hundred, Plate. It's a souvenir now.",
+          "when": {
+            "flag": "mia_nico_dawn_won"
+          }
+        },
+        {
+          "x": "Remember turn one in Doha? I do. Every night. Anyway.",
+          "when": {
+            "flag": "nico_war"
+          }
+        }
+      ],
+      "down": [
+        "Stay close today, Plate. Don't make a thing of it.",
+        "Rough water forecast. Talk to me about anything else.",
+        "Anyway. I'm fine. That's the story. Print it."
+      ],
+      "cold": [
+        "Not today. I'll be nice tomorrow. Probably.",
+        "Plate. Give me an hour. Or a day. Anyway.",
+        "Not that face, Plate. The knowing one. Put it away."
+      ]
+    },
+    "-1": {
+      "up": [
+        "Oh, look. My favourite mistake.",
+        "Privateer. I'm in a good mood. Don't ruin it.",
+        "Smile for the cameras. We hate each other, remember?"
+      ],
+      "flat": [
+        "Privateer. We done? We're done.",
+        "Talk to my crew. They're paid to listen.",
+        "I don't know you. I'm working on it."
+      ],
+      "down": [
+        "Not you. Anyone but you today.",
+        "Go. Before I say something true.",
+        "Anyway. Nothing. Go."
+      ],
+      "cold": [
+        "You're dead to me, privateer. Bad news: I'm at every round.",
+        "Walk away. You're good at it.",
+        "Privateer. Like a slap. Feel it?",
+        {
+          "x": "Keep the two hundred. Call us even. We're not.",
+          "when": {
+            "flag": "mia_nico_owe200"
+          }
+        },
+        {
+          "x": "Three thousand followers for my worst day. Hope they tip, privateer.",
+          "when": {
+            "flag": "nico_exposed"
+          }
+        }
+      ]
     }
-   ],
-   "in": "mia_lastnight"
   },
-  {
-   "id": "nico_duel",
-   "k": "nico",
-   "title": "Moto 4",
-   "leg": "R9",
-   "wd": 7,
-   "slot": "e",
-   "in": "hav_res",
-   "scene": [
+  "chats": [
     {
-     "bg": "@pits",
-     "who": [
-      [
-       "nico",
-       "flat"
+      "id": "nico_c_1",
+      "ask": "Ask what a factory ride is like",
+      "st": 0,
+      "line": "Three mechanics, two trucks, one father. I turn up and I win.",
+      "opts": [
+        {
+          "t": "\"Must be nice.\"",
+          "tone": "cool",
+          "fx": {
+            "b": 1
+          },
+          "r": "Nico grins. It doesn't reach the eyes."
+        },
+        {
+          "t": "\"Who picked the crimson?\"",
+          "tone": "bold",
+          "fx": {
+            "t": 2,
+            "sp": 2
+          },
+          "r": "Nico opens {his:nico} mouth. Shuts it. \"Anyway.\""
+        },
+        {
+          "t": "\"Lend me a mechanic.\"",
+          "tone": "funny",
+          "fx": {
+            "b": 2,
+            "sp": 2
+          },
+          "r": "\"Mano, you hear that? No. Go away, privateer.\""
+        }
       ]
-     ],
-     "shot": "Nico Altamar sits on a crimson ski's trailer at the floodlit paddock's edge at night, helmet in lap, race suit tied at the waist.",
-     "cap": "Havasu's done. Nico's at the paddock's edge, helmet in {his:nico} lap.",
-     "v": [
-      {
-       "when": {
-        "ahead": "nico"
-       },
-       "cap": "Havasu's done, and you finished ahead of Nico. Nico's still out here, alone."
-      },
-      {
-       "when": {
-        "behind": "nico"
-       },
-       "cap": "Havasu's done. Nico finished ahead of you and hasn't celebrated yet."
-      }
-     ]
     },
     {
-     "bg": "@pits",
-     "who": [
-      [
-       "nico",
-       "up"
+      "id": "nico_c_2",
+      "ask": "Ask about the first time in big water",
+      "st": 1,
+      "when": {
+        "t": 50
+      },
+      "line": "Haulover inlet. Fourteen. Flags up. My father wanted the sponsor's shot.",
+      "opts": [
+        {
+          "t": "\"What happened?\"",
+          "tone": "honest",
+          "fx": {
+            "t": 5,
+            "sp": -2
+          },
+          "r": "\"Rolled under. Somebody pulled me out. Big water, my chest still shuts.\""
+        },
+        {
+          "t": "\"And you still ride for your father?\"",
+          "tone": "bold",
+          "fx": {
+            "t": 3,
+            "b": 2
+          },
+          "r": "Nico laughs, short. \"Who else would I ride for?\""
+        },
+        {
+          "t": "Say nothing. Stay",
+          "tone": "sweet",
+          "fx": {
+            "b": 4
+          },
+          "r": "Nico doesn't say thank you. Nico doesn't leave either."
+        }
       ]
-     ],
-     "shot": "Nico Altamar grins up at the camera from the trailer at night, the gap in the grin showing, the lake dark behind.",
-     "say": [
-      [
-       "nico",
-       "Good duel, Plate. Don't make it weird."
+    },
+    {
+      "id": "nico_c_3",
+      "ask": "Ask what Nico makes of your season",
+      "st": 2,
+      "line": "Fast for a privateer. Annoying for a person. Both are compliments, Plate.",
+      "opts": [
+        {
+          "t": "\"Say it without the joke.\"",
+          "tone": "honest",
+          "fx": {
+            "t": 3,
+            "sp": -2
+          },
+          "r": "Nico tries. Gets three words in. \"Anyway.\""
+        },
+        {
+          "t": "\"I'm faster than you.\"",
+          "tone": "bold",
+          "fx": {
+            "sp": 4,
+            "b": 2
+          },
+          "r": "\"In a bathtub, maybe.\" Nico is grinning, though."
+        },
+        {
+          "t": "\"You're annoying too.\"",
+          "tone": "funny",
+          "fx": {
+            "sp": 3,
+            "b": 2
+          }
+        }
       ]
-     ],
-     "v": [
+    },
+    {
+      "id": "nico_c_4",
+      "ask": "Make peace with Nico",
+      "st": -1,
+      "line": "Peace? I don't do peace, privateer. I do truces. Short ones. Try one.",
+      "opts": [
+        {
+          "t": "Buy Nico a coffee",
+          "cost": 6,
+          "fx": {
+            "t": 5,
+            "b": 2
+          },
+          "r": "Nico drinks it. Says nothing nice. Stays, though."
+        },
+        {
+          "t": "\"One short truce, then.\"",
+          "tone": "funny",
+          "fx": {
+            "t": 4
+          }
+        },
+        {
+          "t": "\"I was wrong.\"",
+          "tone": "honest",
+          "fx": {
+            "t": 6,
+            "sp": -2
+          },
+          "r": "Nico stares. \"Okay. Weird. Okay.\""
+        }
+      ]
+    },
+    {
+      "id": "nico_c_debt",
+      "ask": "Offer Nico the two hundred",
+      "st": 0,
+      "when": {
+        "flag": "mia_nico_owe200"
+      },
+      "line": "Put that away. A debt you pay is money. A debt you owe is a story.",
+      "opts": [
+        {
+          "t": "\"Then keep counting.\"",
+          "tone": "funny",
+          "fx": {
+            "b": 2,
+            "sp": 2
+          }
+        },
+        {
+          "t": "\"I'll pay you in turn one.\"",
+          "tone": "bold",
+          "fx": {
+            "grudge": {
+              "nico": 2
+            },
+            "sp": 3
+          },
+          "r": "\"Dale. Bring change.\""
+        }
+      ]
+    }
+  ],
+  "react": {
+    "listen": {
+      "up": [
+        "Look at you, listening. Nobody listens to me. They wait.",
+        "So my father says, an Altamar never lifts. I lift. Anyway."
+      ],
+      "flat": [
+        "You're a good listener, privateer. Weird.",
+        "I'm talking too much. Don't stop me."
+      ],
+      "down": [
+        "Thanks. For nothing. I mean it. Nothing was the nice part.",
+        "Don't tell anyone I said that."
+      ]
+    },
+    "joke": {
+      "up": [
+        "Ha! Okay. One more and I'm putting you on my team.",
+        "Funny. I'm funnier. But funny.",
+        "Hate when you make me laugh before qualifying. Stop."
+      ],
+      "flat": [
+        "Privateer joke. Cheap, but it runs.",
+        "I laughed inside. Very deep inside."
+      ],
+      "down": [
+        "Not today. Tell it tomorrow.",
+        "Ha. Ha. Anyway."
+      ]
+    },
+    "flirt": {
+      "up": [
+        "Watch it. I bite, and then I win.",
+        "You're flirting? With me? Get in line. Front of the line.",
+        "Keep staring like that and I skip the debrief.",
+        "Dangerous game, flirting with the rival trying to lap you."
+      ],
+      "flat": [
+        "Smooth. Rental smooth. Still works a little.",
+        "I'll allow it. Once. Okay, twice.",
+        "Bold. Beat my split time and say it closer."
+      ],
+      "down": [
+        "Not today. Ask me when the water's flat.",
+        "Don't. I'll say something I mean."
+      ]
+    }
+  },
+  "race": {
+    "win": [
+      "Lucky water.",
       {
-       "when": {
+        "x": "Lucky water. Again. That's not luck anymore, is it?",
+        "when": {
+          "respect": {
+            "nico": 40
+          }
+        }
+      },
+      {
+        "x": "Fine. You were better. I won't say it twice.",
+        "when": {
+          "t": 60
+        }
+      }
+    ],
+    "pod": [
+      "Enjoy it.",
+      {
+        "x": "Enjoy it up there, above me. Don't get comfortable.",
+        "when": {
+          "ahead": "nico"
+        }
+      },
+      {
+        "x": "The {king:nico} is back. Nice view from your step?",
+        "when": {
+          "rres": {
+            "nico": "win"
+          }
+        }
+      }
+    ],
+    "pts": [
+      "Privateer problems.",
+      {
+        "x": "Points, ahead of me. Points. I hate this sport.",
+        "when": {
+          "ahead": "nico"
+        }
+      },
+      {
+        "x": "The {king:nico} is back. You're welcome for the view.",
+        "when": {
+          "rres": {
+            "nico": "win"
+          }
+        }
+      }
+    ],
+    "back": [
+      "See you at the back. I mean, I won't.",
+      {
+        "x": "The {king:nico} is back. You, less.",
+        "when": {
+          "rres": {
+            "nico": "win"
+          }
+        }
+      }
+    ],
+    "dnf": [
+      "Pump? Wallet?",
+      {
+        "x": "Pump? Wallet? You're fine, right? Forget I asked.",
+        "when": {
+          "t": 50
+        }
+      }
+    ],
+    "crash": [
+      "Don't die. It's boring without you.",
+      {
+        "x": "Don't die, Plate. I brought a bottle you can't drink.",
+        "when": {
+          "respect": {
+            "nico": 40
+          }
+        }
+      }
+    ]
+  },
+  "epi": [
+    {
+      "x": "The rental dock at Haulover.",
+      "when": {
         "flag": "nico_out"
-       },
-       "say": [
-        [
-         "nico",
-         "Last race. Ever, maybe. Glad it was you, Plate."
-        ]
-       ]
       },
-      {
-       "when": {
+      "card": {
+        "pic": "keys",
+        "lines": [
+          "Nico sold the crimson ski and works the rental dock at Haulover with Ronny.",
+          "Sunburnt, broke, and happier than {he:nico} has ever been."
+        ]
+      }
+    },
+    {
+      "x": "The gold chain is heavier.",
+      "when": {
         "flag": "nico_owned"
-       },
-       "say": [
-        [
-         "nico",
-         "Good duel. Boyd's happy. I'm... anyway. Good duel."
-        ]
-       ]
       },
-      {
-       "when": {
-        "flag": "nico_free"
-       },
-       "say": [
-        [
-         "nico",
-         "Last race in crimson. Next year, white. Come watch me lose in it."
+      "card": {
+        "pic": "goldchain",
+        "lines": [
+          "Nico rides on Boyd's money now. Still wins. Smiles less.",
+          "The chain got heavier. Nico never takes it off."
         ]
-       ]
+      }
+    },
+    {
+      "x": "Christmas Eve, with Nico at the table.",
+      "when": {
+        "rom": [
+          3,
+          5
+        ]
       },
-      {
-       "when": {
+      "card": {
+        "pic": "twocoffees",
+        "lines": [
+          "Public now. Nico posts the two of you and reads every comment out loud.",
+          "Christmas Eve. One more chair, in case Rafael comes. Some years he does."
+        ]
+      }
+    },
+    {
+      "x": "Privateer.",
+      "when": {
         "flag": "nico_cut"
-       },
-       "say": [
-        [
-         "nico",
-         "Cut off and still fast. Privateer life. I could get used to it."
-        ]
-       ]
-      }
-     ]
-    }
-   ]
-  }
- ],
- "texts": [
-  {
-   "id": "nico_t_xmas",
-   "leg": "L2",
-   "when": {
-    "flag": "mia_nico_owe200"
-   },
-   "bid": true,
-   "text": "Merry Christmas, privateer. You owe me two hundred. Not collecting. Savouring.",
-   "opts": [
-    {
-     "t": "\"Come and collect.\"",
-     "tone": "bold",
-     "fx": {
-      "sp": 2,
-      "cx": 1
-     }
-    },
-    {
-     "t": "Leave it on read",
-     "fx": {
-      "sp": -1
-     }
-    }
-   ]
-  },
-  {
-   "id": "nico_t_xmas_won",
-   "leg": "L2",
-   "when": {
-    "flag": "mia_nico_dawn_won"
-   },
-   "bid": true,
-   "text": "Merry Christmas. Spend my two hundred on something ugly. Lucky water.",
-   "opts": [
-    {
-     "t": "\"Bought you a bathtub.\"",
-     "tone": "funny",
-     "fx": {
-      "sp": 2,
-      "cx": 1
-     }
-    },
-    {
-     "t": "Leave it on read",
-     "fx": {
-      "sp": -1
-     }
-    }
-   ]
-  },
-  {
-   "id": "nico_t_out",
-   "when": {
-    "leg": "R8",
-    "wd": 7,
-    "slot": "n",
-    "rres": {
-     "nico": "dnf"
-    }
-   },
-   "text": "DNF. At home, in front of him. I'm done, Plate. Done done.",
-   "opts": [
-    {
-     "t": "\"Where are you? I'm coming.\"",
-     "fx": {
-      "flag": "nico_out",
-      "b": 4,
-      "cx": 1,
-      "unflag": [
-       "nico_free",
-       "nico_owned"
-      ]
-     }
-    },
-    {
-     "t": "\"You're not done. You're tired.\"",
-     "fx": {
-      "flag": "nico_out",
-      "t": 2,
-      "unflag": [
-       "nico_free",
-       "nico_owned"
-      ]
-     }
-    }
-   ]
-  },
-  {
-   "id": "nico_t_freewin",
-   "when": {
-    "leg": "R8",
-    "wd": 7,
-    "slot": "n",
-    "rres": {
-     "nico": "win"
-    }
-   },
-   "text": "Won at home. Ahead of Camille. Boyd can send the bill to the water.",
-   "opts": [
-    {
-     "t": "\"Dale.\"",
-     "fx": {
-      "flag": "nico_free",
-      "b": 2,
-      "unflag": "nico_owned"
-     }
-    },
-    {
-     "t": "\"Proud of you.\"",
-     "fx": {
-      "flag": "nico_free",
-      "t": 2,
-      "unflag": "nico_owned"
-     }
-    }
-   ]
-  },
-  {
-   "id": "nico_t_freehelp",
-   "when": {
-    "leg": "R8",
-    "wd": 7,
-    "slot": "n",
-    "flag": [
-     "nico_free",
-     "nico_lesson"
-    ],
-    "rres": {
-     "nico": [
-      "pod",
-      "pts",
-      "back"
-     ]
-    }
-   },
-   "text": "Rode it straight. Didn't win, didn't sell it. First race that was mine.",
-   "opts": [
-    {
-     "t": "\"It was. All of it.\"",
-     "fx": {
-      "b": 3
-     }
-    },
-    {
-     "t": "\"About time.\"",
-     "fx": {
-      "sp": 2
-     }
-    }
-   ]
-  },
-  {
-   "id": "nico_t_freecover",
-   "when": {
-    "leg": "R8",
-    "wd": 7,
-    "slot": "n",
-    "flag": [
-     "nico_free",
-     "nico_covered"
-    ],
-    "noflag": "nico_lesson",
-    "rres": {
-     "nico": [
-      "pod",
-      "pts",
-      "back"
-     ]
-    }
-   },
-   "text": "Rode it straight. You lied for me once. Tonight I didn't need it.",
-   "opts": [
-    {
-     "t": "\"You never did.\"",
-     "fx": {
-      "b": 3
-     }
-    },
-    {
-     "t": "\"Pump failure. Remember?\"",
-     "tone": "funny",
-     "fx": {
-      "sp": 2
-     }
-    }
-   ]
-  },
-  {
-   "id": "nico_t_unsure",
-   "when": {
-    "leg": "R8",
-    "wd": 7,
-    "slot": "n",
-    "flag": "nico_free",
-    "noflag": [
-     "nico_lesson",
-     "nico_covered"
-    ],
-    "rres": {
-     "nico": [
-      "pod",
-      "pts",
-      "back"
-     ]
-    }
-   },
-   "text": "Rode it. Don't know how I rode it. Ask me next year.",
-   "opts": [
-    {
-     "t": "\"I'll ask.\"",
-     "fx": {
-      "unflag": "nico_free",
-      "b": 2
-     }
-    },
-    {
-     "t": "Leave it on read",
-     "fx": {
-      "unflag": "nico_free"
-     }
-    }
-   ]
-  },
-  {
-   "id": "nico_t_ownedtake",
-   "when": {
-    "leg": "R8",
-    "wd": 7,
-    "slot": "n",
-    "flag": "nico_owned",
-    "rres": {
-     "nico": [
-      "pod",
-      "pts",
-      "back"
-     ]
-    },
-    "rr": [
-     "camille",
-     "nico"
-    ]
-   },
-   "text": "Boyd paid. Don't ask me what for. Don't text back.",
-   "opts": [
-    {
-     "t": "Text back anyway",
-     "fx": {
-      "flag": "nico_owned",
-      "b": 2
-     }
-    },
-    {
-     "t": "Don't",
-     "fx": {
-      "flag": "nico_owned"
-     }
-    }
-   ]
-  },
-  {
-   "id": "nico_t_ownedgrudge",
-   "when": {
-    "leg": "R8",
-    "wd": 7,
-    "slot": "n",
-    "grudge": {
-     "nico": 60
-    },
-    "noflag": [
-     "nico_free",
-     "nico_owned"
-    ],
-    "rres": {
-     "nico": [
-      "pod",
-      "pts",
-      "back"
-     ]
-    },
-    "rr": [
-     "camille",
-     "nico"
-    ]
-   },
-   "text": "Boyd's happy with me. That's new. Night, privateer.",
-   "opts": [
-    {
-     "t": "\"That's on you.\"",
-     "fx": {
-      "flag": "nico_owned",
-      "grudge": {
-       "nico": 4
-      }
-     }
-    },
-    {
-     "t": "Leave it on read",
-     "fx": {
-      "flag": "nico_owned"
-     }
-    }
-   ]
-  },
-  {
-   "id": "nico_t_ownedmiss",
-   "when": {
-    "leg": "R8",
-    "wd": 7,
-    "slot": "n",
-    "flag": "nico_owned",
-    "rr": [
-     "nico",
-     "camille"
-    ],
-    "rres": {
-     "nico": [
-      "pod",
-      "pts",
-      "back"
-     ]
-    }
-   },
-   "text": "Took the envelope. Then rode past Camille anyway. My hands did it. Not me.",
-   "opts": [
-    {
-     "t": "\"Good hands.\"",
-     "fx": {
-      "unflag": "nico_owned",
-      "b": 3
-     }
-    },
-    {
-     "t": "\"Boyd won't see it that way.\"",
-     "fx": {
-      "unflag": "nico_owned",
-      "t": 2
-     }
-    }
-   ]
-  },
-  {
-   "id": "nico_t_garden",
-   "when": {
-    "seen": "nico_dealer",
-    "flag": "mia_rafael_embrace"
-   },
-   "text": "He fell asleep in my mother's garden chair. Next year I pick the paint.",
-   "opts": [
-    {
-     "t": "\"White.\"",
-     "tone": "funny",
-     "fx": {
-      "flag": "nico_free",
-      "unflag": "nico_owned",
-      "sp": 2
-     }
-    },
-    {
-     "t": "\"Go to sleep, Plate.\"",
-     "fx": {
-      "flag": "nico_free",
-      "unflag": "nico_owned",
-      "b": 2
-     }
-    }
-   ]
-  }
- ],
- "leak": {
-  "confront": [
-   {
-    "id": "nico_leak",
-    "k": "nico",
-    "title": "Look up",
-    "scene": [
-     {
-      "bg": "teamhotel",
-      "light": "night",
-      "who": [
-       [
-        "nico",
-        "cold"
-       ]
-      ],
-      "shot": "Nico Altamar stands in a hotel lobby at night, a lit phone in one hand, gold aviators hooked on the collar.",
-      "cap": "Nico is in the lobby at midnight, phone already out."
-     },
-     {
-      "bg": "teamhotel",
-      "light": "night",
-      "who": [
-       [
-        "nico",
-        "cold"
-       ]
-      ],
-      "shot": "Nico Altamar holds a lit phone up at arm's length in the hotel lobby at night, its glow on the face, jaw tight.",
-      "say": [
-       [
-        "nico",
-        "Look. Go on, look. Everybody else has."
-       ]
-      ]
-     },
-     {
-      "bg": "teamhotel",
-      "light": "night",
-      "who": [
-       [
-        "nico",
-        "cold"
-       ]
-      ],
-      "shot": "Nico Altamar holds out an open palm toward the camera in the hotel lobby at night, waiting, the lobby bar dim behind.",
-      "say": [
-       [
-        "nico",
-        "Give me your phone. No? Then tell me. Fast. Like a joke."
-       ]
-      ]
-     },
-     {
-      "bg": "teamhotel",
-      "light": "night",
-      "who": [
-       [
-        "nico",
-        "down"
-       ]
-      ],
-      "shot": "Nico Altamar sits on the arm of a lobby chair at night, grin on, eyes flat, phone face down on one knee.",
-      "say": [
-       [
-        "nico",
-        "I don't wait in lobbies. I don't do this. Anyway. I'm waiting."
-       ]
-      ]
-     }
-    ],
-    "ch": [
-     {
-      "t": "Tell Nico the truth",
-      "tone": "honest",
-      "fx": {
-       "reveal": true
-      }
-     },
-     {
-      "t": "\"It's nothing. It's a photo.\"",
-      "fx": {
-       "lie": 1
-      }
-     },
-     {
-      "t": "\"It was one kiss. It meant nothing.\"",
-      "fx": {}
-     },
-     {
-      "t": "Walk out",
-      "fx": {
-       "b": -5
-      }
-     }
-    ]
-   }
-  ],
-  "confess": [
-   {
-    "bg": "teamhotel",
-    "light": "night",
-    "who": [
-     [
-      "nico",
-      "down"
-     ]
-    ],
-    "shot": "Nico Altamar sits in a lobby chair at night, laughing once at the floor, then not laughing.",
-    "cap": "Nico laughs once and stops. \"Okay. Okay. Anyway.\" No grin."
-   }
-  ],
-  "lie": {
-   "ok": [
-    {
-     "bg": "teamhotel",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "flat"
-      ]
-     ],
-     "shot": "Nico Altamar pockets the phone in the hotel lobby at night, nodding slowly, not quite looking at the camera.",
-     "cap": "Nico wants to believe it. So Nico does, for tonight."
-    }
-   ],
-   "fail": [
-    {
-     "bg": "teamhotel",
-     "light": "night",
-     "who": [
-      [
-       "nico",
-       "cold"
-      ]
-     ],
-     "shot": "Nico Altamar turns away toward the lifts in the hotel lobby at night, the phone still lit in one hand.",
-     "say": [
-      [
-       "nico",
-       "You lie like a privateer. Cheap, and slow."
-      ]
-     ]
-    }
-   ]
-  },
-  "blame": [
-   {
-    "bg": "teamhotel",
-    "light": "night",
-    "who": [
-     [
-      "nico",
-      "down"
-     ]
-    ],
-    "shot": "Nico Altamar rubs the bridge of the nose in the hotel lobby at night, aviators in the other hand.",
-    "say": [
-     [
-      "nico",
-      "A kiss. Sure. I've had those. Didn't mean them either."
-     ]
-    ]
-   }
-  ],
-  "walk": [
-   {
-    "bg": "teamhotel",
-    "light": "night",
-    "who": [
-     [
-      "nico",
-      "cold"
-     ]
-    ],
-    "shot": "Nico Altamar sits alone in a hotel lobby chair at night, the phone face up on one knee, staring at it.",
-    "cap": "Nico doesn't follow. Nico texts, though. Eleven times."
-   }
-  ]
- },
- "dock": [
-  {
-   "bg": "hav:enddock",
-   "light": "night",
-   "who": [
-    [
-     "nico",
-     "up"
-    ]
-   ],
-   "shot": "Nico Altamar at the end of a wooden dock on a desert lake at night, string lights overhead, aviators in one hand, grinning.",
-   "say": [
-    [
-     "nico",
-     "Took you long enough, Plate. I nearly started liking the lake."
-    ]
-   ]
-  }
- ],
- "morning": [
-  {
-   "id": "nico_morning",
-   "scene": [
-    {
-     "kind": "morning",
-     "who": [
-      [
-       "nico",
-       "up"
-      ]
-     ],
-     "cap": "Sunlight on hotel sheets. Nico is tying trainers, watching the clock.",
-     "say": [
-      [
-       "nico",
-       "Coffee downstairs in ten. Do not tell anyone I waited for you."
-      ]
-     ]
-    }
-   ]
-  }
- ],
- "enc": [
-  {
-   "id": "enc_g2_target_nico",
-   "k": "nico",
-   "on": "pre",
-   "leg": "R5",
-   "when": {
-    "route": "g2:expose",
-    "culprit": "nico"
-   },
-   "title": "Across your lane",
-   "panels": [
-    {
-     "who": [
-      [
-       "nico",
-       "cold"
-      ]
-     ],
-     "cap": "Race morning. Altamar's crimson hauler is parked straight across your pit lane.",
-     "say": [
-      [
-       "nico",
-       "Stewards read your statement. Rafael read it twice."
-      ]
-     ]
-    },
-    {
-     "who": [
-      [
-       "nico",
-       "cold"
-      ]
-     ],
-     "say": [
-      [
-       "nico",
-       "You want war in the paddock? Move your ski around my rig."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Move the rig before the stewards see this too.",
-     "fx": {
-      "grudge": {
-       "nico": 4
       },
-      "respect": {
-       "nico": 2
-      }
-     },
-     "then": [
-      {
-       "who": [
-        [
-         "nico",
-         "cold"
+      "card": {
+        "pic": "plate",
+        "lines": [
+          "Cut off, Nico spent a month in the loft above Bay 7.",
+          "Rebuilt {his:nico} own pump. \"Privateer,\" Nico says now. Proudly."
         ]
-       ],
-       "say": [
-        [
-         "nico",
-         "See you at the first buoy. Don't blink."
-        ]
-       ]
       }
-     ]
     },
     {
-     "t": "I'll push around you, and beat you on the water.",
-     "fx": {
-      "respect": {
-       "nico": 4
-      }
-     },
-     "then": [
-      {
-       "who": [
-        [
-         "nico",
-         "flat"
-        ]
-       ],
-       "say": [
-        [
-         "nico",
-         "Big talk for a small truck. Prove it in moto one."
-        ]
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "enc_g2_hold_nico",
-   "k": "nico",
-   "on": "pre",
-   "leg": "R5",
-   "when": {
-    "route": "g2:leverage",
-    "culprit": "nico"
-   },
-   "title": "Buy the proof back",
-   "panels": [
-    {
-     "who": [
-      [
-       "nico",
-       "cold"
-      ]
-     ],
-     "cap": "Nico corners you behind the fuel tent before the riders' meeting.",
-     "say": [
-      [
-       "nico",
-       "Ten thousand in cash. Delete the clip and burn the note."
-      ]
-     ]
-    },
-    {
-     "who": [
-      [
-       "nico",
-       "cold"
-      ]
-     ],
-     "say": [
-      [
-       "nico",
-       "Take it now, or carry a grudge all the way to Havasu."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Sell the proof back. ($10,000 dirty)",
-     "fx": {
-      "dirty": 10000
-     },
-     "then": [
-      {
-       "who": [
-        [
-         "nico",
-         "flat"
-        ]
-       ],
-       "say": [
-        [
-         "nico",
-         "Count it. And stay out of my lane."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "t": "Keep the proof. You're not buying out of this.",
-     "fx": {
-      "grudge": {
-       "nico": 10
-      }
-     },
-     "then": [
-      {
-       "who": [
-        [
-         "nico",
-         "cold"
-        ]
-       ],
-       "say": [
-        [
-         "nico",
-         "Fine. Hope you like looking over your shoulder."
-        ]
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "enc_nico_revenge",
-   "k": "nico",
-   "on": "walk",
-   "leg": "road",
-   "at": [
-    "@bar",
-    "@party"
-   ],
-   "when": {
-    "fork": {
-     "nico": "lost"
-    }
-   },
-   "title": "Double down",
-   "panels": [
-    {
-     "who": [
-      [
-       "nico",
-       "up"
-      ]
-     ],
-     "cap": "Nico holds up a key fob over the noise and smirks across the bar.",
-     "say": [
-      [
-       "nico",
-       "Still tasting my roost from Sunday? One lap at sunrise, no cameras."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Meet me on the water. One lap.",
-     "fx": {
-      "ride": {
-       "mode": "duel",
-       "rival": "nico",
-       "laps": 1
-      }
-     },
-     "win": {
-      "fx": {
-       "respect": {
-        "nico": 6
-       },
-       "grudge": {
-        "nico": -4
-       },
-       "fol": 1500
+      "x": "No more crimson.",
+      "when": {
+        "flag": "nico_free"
       },
-      "then": [
-       {
-        "who": [
-         [
-          "nico",
-          "cold"
-         ]
+      "card": {
+        "pic": "helmet",
+        "lines": [
+          "Nico rides next season for {his:nico} own team. In white.",
+          "The 7 went back to Rafael. Nico picked a new number. Badly."
+        ]
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "nico_t1_hit",
+      "k": "nico",
+      "in": "camille_pools",
+      "scene": [
+        {
+          "bg": "@pits",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "up"
+            ]
+          ],
+          "shot": "Nico Altamar shoulders in at the quay press rail at night under the canopy work lights, gold aviators pushed up, grinning at the reporters.",
+          "cap": "Then Nico, who has never waited for a question in {his:nico} life."
+        },
+        {
+          "bg": "@pits",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "up"
+            ]
+          ],
+          "shot": "Nico Altamar leans on the quay press rail at night under the canopy work lights and grins straight at the camera, a gold chain catching the lights.",
+          "say": [
+            [
+              "nico",
+              "Contact? That's racing, privateer. Look it up."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Call Nico out, on camera",
+          "tone": "bold",
+          "fx": {
+            "grudge": {
+              "nico": 10
+            },
+            "fol": 1000,
+            "flag": "nico_war"
+          }
+        }
+      ],
+      "var": "nico_t1",
+      "when": {
+        "contact": "nico"
+      }
+    },
+    {
+      "id": "nico_t1",
+      "k": "nico",
+      "in": "camille_pools",
+      "scene": [
+        {
+          "bg": "@pits",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "up"
+            ]
+          ],
+          "shot": "Nico Altamar shoulders in at the quay press rail at night under the canopy work lights, gold aviators pushed up, grinning at the reporters.",
+          "cap": "Then Nico, who has never waited for a question in {his:nico} life."
+        },
+        {
+          "bg": "@pits",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "up"
+            ]
+          ],
+          "shot": "Nico Altamar leans on the quay press rail at night under the canopy work lights and grins straight at the camera, a gold chain catching the lights.",
+          "say": [
+            [
+              "nico",
+              "You held your line in turn one, privateer. Annoying. Don't make it a habit."
+            ]
+          ],
+          "v": [
+            {
+              "when": {
+                "rdnf1": "nico"
+              },
+              "say": [
+                [
+                  "nico",
+                  "The ski quit, privateer. Not me. Write that down."
+                ]
+              ]
+            },
+            {
+              "when": {
+                "mbehind": "nico"
+              },
+              "say": [
+                [
+                  "nico",
+                  "Saw you in my mirrors, privateer. For about a second."
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "\"See you in turn one, Nico.\"",
+          "tone": "bold",
+          "fx": {
+            "respect": {
+              "nico": 3
+            },
+            "sp": 4
+          }
+        }
+      ],
+      "var": "nico_t1"
+    },
+    {
+      "id": "nico_beach",
+      "k": "nico",
+      "title": "Shells",
+      "leg": "R2",
+      "wd": 3,
+      "slot": "n",
+      "at": "@beach",
+      "label": "Nico on the beach",
+      "scene": [
+        {
+          "bg": "@beach",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "down"
+            ]
+          ],
+          "shot": "Nico Altamar crouches on dark sand below a beach paddock at night, throwing shells at the sea, a phone face down beside.",
+          "cap": "Below the paddock, on the sand, Nico is throwing shells at the Gulf of Thailand."
+        },
+        {
+          "bg": "@beach",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "down"
+            ]
+          ],
+          "shot": "Nico Altamar sits back on the dark sand at night, letting a face-down phone light up and buzz beside one hand.",
+          "cap": "The phone buzzes. Nico lets it. It stops. It starts again."
+        },
+        {
+          "bg": "@beach",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "down"
+            ]
+          ],
+          "shot": "Nico Altamar looks up from the sand toward the camera at night, a shell in one hand, the black sea behind.",
+          "say": [
+            [
+              "nico",
+              "Privateer. You lost? The party's that way. The loud, expensive way."
+            ]
+          ]
+        },
+        {
+          "bg": "@beach",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "cold"
+            ]
+          ],
+          "shot": "Nico Altamar throws a shell hard into the dark sea at night, shoulders tight, the paddock lights behind.",
+          "say": [
+            [
+              "nico",
+              "Don't. Whatever you're going to say, my father already said it. Louder."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Sit down next to Nico",
+          "tone": "sweet",
+          "fx": {
+            "b": 6,
+            "sp": 4,
+            "t": 3
+          },
+          "then": [
+            {
+              "bg": "@beach",
+              "light": "night",
+              "who": [
+                [
+                  "nico",
+                  "flat"
+                ]
+              ],
+              "shot": "Nico Altamar sits beside the camera on the dark sand at night, knees up, looking out at the sea, the phone face down.",
+              "say": [
+                [
+                  "nico",
+                  "The 7 was his number. The hull, the paint, the team. I never picked one thing."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "t": "\"Throw like that in turn one and you'd win.\"",
+          "tone": "funny",
+          "fx": {
+            "sp": 6,
+            "b": 2
+          },
+          "r": "Nico laughs, surprised. Throws the next shell a little lighter."
+        },
+        {
+          "t": "\"What did your father say?\"",
+          "tone": "honest",
+          "fx": {
+            "sp": -3,
+            "t": 4
+          },
+          "r": "\"That I ride like my mother.\" A beat. \"My mother rode better.\""
+        }
+      ]
+    },
+    {
+      "id": "nico_envelope",
+      "k": "nico",
+      "title": "Behind the club",
+      "leg": "R2",
+      "wd": 5,
+      "slot": "n",
+      "in": "pat_show",
+      "fx": {
+        "flag": "nico_envelope_seen"
+      },
+      "scene": [
+        {
+          "bg": "@party",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "flat"
+            ],
+            [
+              "teo",
+              "flat"
+            ]
+          ],
+          "shot": "Behind a beach club at night, Teo hands Nico Altamar a thick plain envelope by the kitchen door, half lit by stage light.",
+          "cap": "From the stage you can see past the crowd. Behind the club: Teo. And Nico."
+        },
+        {
+          "bg": "@party",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "flat"
+            ],
+            [
+              "teo",
+              "flat"
+            ]
+          ],
+          "shot": "Nico Altamar tucks a plain envelope inside the silk shirt behind the beach club at night, looking up, a small red recording light glowing beyond.",
+          "cap": "Nico pockets it, looks up, right at you. Beyond: the red light of Quinn's rig."
+        }
+      ],
+      "ch": [
+        {
+          "t": "Keep what you saw. You might need it",
+          "tone": "cool",
+          "fx": {
+            "flag": "nico_leverage"
+          },
+          "remember": "nico"
+        }
+      ]
+    },
+    {
+      "id": "nico_floor",
+      "k": "nico",
+      "title": "The show floor",
+      "leg": "L4",
+      "wd": 2,
+      "slot": "a",
+      "fixed": true,
+      "at": "mia:marina",
+      "scene": [
+        {
+          "bg": "mia:marina",
+          "who": [
+            [
+              "nico",
+              "flat"
+            ],
+            [
+              "rafael",
+              "up"
+            ],
+            [
+              "lourdes",
+              "down"
+            ]
+          ],
+          "shot": "Nico Altamar polishes a crimson race ski on a glossy boat-show stand by day, Rafael Altamar holding court to a crowd behind.",
+          "cap": "The boat show. On the Altamar stand, Nico polishes a hull that already shines."
+        },
+        {
+          "bg": "mia:marina",
+          "who": [
+            [
+              "nico",
+              "flat"
+            ],
+            [
+              "rafael",
+              "up"
+            ],
+            [
+              "lourdes",
+              "down"
+            ]
+          ],
+          "shot": "Rafael Altamar waves movers toward a small plain dealer stand on the boat-show floor by day, Lourdes Bain watching, arms folded.",
+          "say": [
+            [
+              "rafael",
+              "Move Halyard behind the restrooms. Altamar doesn't share air with privateers."
+            ]
+          ]
+        },
+        {
+          "bg": "mia:marina",
+          "who": [
+            [
+              "nico",
+              "flat"
+            ],
+            [
+              "rafael",
+              "up"
+            ],
+            [
+              "lourdes",
+              "down"
+            ]
+          ],
+          "shot": "Lourdes Bain stands by a half-dismantled dealer stand on the boat-show floor by day, a tape measure in hand, jaw set.",
+          "cap": "Lourdes doesn't argue. Lourdes measures the new spot, behind the restrooms."
+        },
+        {
+          "bg": "mia:marina",
+          "who": [
+            [
+              "nico",
+              "flat"
+            ],
+            [
+              "rafael",
+              "up"
+            ],
+            [
+              "lourdes",
+              "down"
+            ]
+          ],
+          "shot": "Nico Altamar stops polishing on the boat-show stand by day, cloth still in hand, face blank for one second.",
+          "cap": "Nico's face, for one second. Then the grin, back on like a light."
+        }
+      ],
+      "ch": [
+        {
+          "t": "\"Does your father always talk for you?\"",
+          "tone": "bold",
+          "fx": {
+            "sp": 4,
+            "grudge": {
+              "nico": 2
+            }
+          },
+          "r": "\"Only when I'm winning.\" The grin holds. Barely."
+        },
+        {
+          "t": "Help Lourdes move the stand",
+          "fx": {
+            "bk": {
+              "lourdes": 8
+            },
+            "flag": "mia_stand_helped"
+          },
+          "then": [
+            {
+              "bg": "mia:marina",
+              "who": [
+                [
+                  "nico",
+                  "down"
+                ]
+              ],
+              "shot": "Nico Altamar catches up outside the boat-show tent by day, hands in pockets, squinting in the sun, aviators up.",
+              "say": [
+                [
+                  "nico",
+                  "He's not wrong about you. He's wrong about her."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "t": "Say nothing",
+          "fx": {},
+          "r": "Nobody stops the movers. Nobody stops Rafael."
+        }
+      ]
+    },
+    {
+      "id": "nico_yacht",
+      "k": "nico",
+      "title": "The upper deck",
+      "leg": "L4",
+      "wd": 3,
+      "slot": "e",
+      "in": "vos_party",
+      "scene": [
+        {
+          "bg": "mia:marina",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "up"
+            ],
+            [
+              "lux",
+              "up"
+            ]
+          ],
+          "shot": "Nico Altamar and Lux laugh together at the rail of a lit yacht at night, glasses raised, the bay dark behind.",
+          "cap": "Upper deck. Nico and Lux, laughing like the oldest friends here. They are."
+        },
+        {
+          "bg": "mia:marina",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "up"
+            ],
+            [
+              "lux",
+              "up"
+            ]
+          ],
+          "shot": "Nico Altamar throws an arm out toward the camera on the yacht's upper deck at night, Lux grinning beside, string lights above.",
+          "say": [
+            [
+              "nico",
+              "Lux, this is the privateer I put in the bay. Say hi. Don't get attached."
+            ]
+          ],
+          "v": [
+            {
+              "when": {
+                "flag": "mia_nico_dawn_won"
+              },
+              "say": [
+                [
+                  "nico",
+                  "Lux, this privateer beat me at dawn. Lucky water. Say hi."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "bg": "mia:marina",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "up"
+            ],
+            [
+              "lux",
+              "up"
+            ]
+          ],
+          "shot": "Nico Altamar goes still at the yacht rail at night, looking down toward the stern, Lux glancing the same way.",
+          "cap": "Nico looks down at the stern. Rafael, with Boyd. Heads close. Nico goes still."
+        },
+        {
+          "bg": "mia:marina",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "up"
+            ],
+            [
+              "lux",
+              "up"
+            ]
+          ],
+          "shot": "Nico Altamar sets a glass down on the yacht rail at night and turns back toward the camera, the grin switched off.",
+          "say": [
+            [
+              "nico",
+              "Anyway. This party's boring. You're boring. I'm bored."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "\"Let's steal the tender.\"",
+          "heart": true,
+          "tone": "wild",
+          "fx": {
+            "sp": 8,
+            "adr": true,
+            "hid": 1
+          },
+          "r": "Nico tips a full glass into the bay, laughs, really laughs, and is over the rail first.",
+          "need": {
+            "noflag": "nico_leverage"
+          }
+        },
+        {
+          "t": "\"Who's that with your father?\"",
+          "tone": "honest",
+          "fx": {
+            "sp": -3,
+            "t": 4
+          },
+          "r": "\"A friend of the family.\" Nico says it like a price."
+        },
+        {
+          "t": "Leave Nico with it",
+          "fx": {},
+          "r": "Lux catches your eye as you go. Lux stays."
+        }
+      ]
+    },
+    {
+      "id": "nico_sound",
+      "k": "nico",
+      "title": "The bathtub",
+      "leg": "R3",
+      "wd": 4,
+      "slot": "a",
+      "in": "cay_sprint",
+      "scene": [
+        {
+          "bg": "@water",
+          "who": [
+            [
+              "nico",
+              "flat"
+            ]
+          ],
+          "shot": "Nico Altamar sits on a crimson ski on calm turquoise water by day, helmet on the bars, staring out at the reef line.",
+          "cap": "North Sound, flat and green-blue. Nico's been quiet all week. Quiet for Nico."
+        },
+        {
+          "bg": "@water",
+          "who": [
+            [
+              "nico",
+              "up"
+            ]
+          ],
+          "shot": "Nico Altamar pulls on race gloves on a crimson ski on calm turquoise water by day, grinning toward the camera.",
+          "say": [
+            [
+              "nico",
+              "It's not the sea, privateer. It's a bathtub with fish. Dale, let's go."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "\"Bathtub. Then you'll love losing in it.\"",
+          "tone": "funny",
+          "fx": {
+            "b": 2
+          },
+          "r": "\"Dale. Loser cleans the fish off both skis.\""
+        },
+        {
+          "t": "\"Ride back with me after.\"",
+          "heart": true,
+          "tone": "bold",
+          "need": {
+            "sp": 30,
+            "noflag": "nico_leverage"
+          },
+          "fx": {
+            "sp": 5
+          },
+          "r": "\"Back? Slow? With you?\" Nico pretends to think about it. \"Fine.\""
+        }
+      ]
+    },
+    {
+      "id": "nico_rip",
+      "k": "nico",
+      "title": "The shore break",
+      "leg": "R4",
+      "wd": 5,
+      "slot": "a",
+      "fixed": true,
+      "at": "@pits",
+      "fx": {
+        "bk": {
+          "jordan": 8
+        }
+      },
+      "scene": [
+        {
+          "bg": "@pits",
+          "who": [
+            [
+              "nico",
+              "down"
+            ]
+          ],
+          "shot": "Nico Altamar surfaces beside an overturned crimson ski in white shore break by day, practice skis circling beyond.",
+          "cap": "Friday practice. The shore break takes Nico's ski, and Nico with it."
+        },
+        {
+          "bg": "@pits",
+          "who": [
+            [
+              "nico",
+              "down"
+            ]
+          ],
+          "shot": "Nico Altamar lies across a rescue board in the shallows by day, coughing, one hand gripping its rail, the surf white behind.",
+          "cap": "Jordan has Nico on the board first. You take the other side. Pull."
+        },
+        {
+          "bg": "@pits",
+          "who": [
+            [
+              "nico",
+              "down"
+            ]
+          ],
+          "shot": "Nico Altamar sits on hard sand at the waterline by day, shaking, salt in the curls, staring at the camera.",
+          "say": [
+            [
+              "nico",
+              "Don't. Don't say it. I swallowed half of Florida, that's all."
+            ]
+          ]
+        },
+        {
+          "bg": "@pits",
+          "who": [
+            [
+              "nico",
+              "down"
+            ]
+          ],
+          "shot": "Nico Altamar looks past the camera up the beach by day at three crew in crimson polos and two reporters jogging down.",
+          "cap": "Three crimson polos and two cameras, running. Nico looks at you. Not at them."
+        }
+      ],
+      "ch": [
+        {
+          "t": "Tell them all it was a pump failure",
+          "tone": "cool",
+          "fx": {
+            "flag": "nico_covered",
+            "respect": {
+              "nico": 15
+            },
+            "b": 8,
+            "t": 6
+          },
+          "remember": "nico"
+        },
+        {
+          "t": "Tell the cameras what you saw",
+          "tone": "bold",
+          "fx": {
+            "flag": "nico_exposed",
+            "grudge": {
+              "nico": 20
+            },
+            "fol": 3000
+          },
+          "remember": "nico",
+          "r": "The clip runs everywhere by dinner. Rafael's people stop answering the phone."
+        }
+      ]
+    },
+    {
+      "id": "nico_rip_sat",
+      "k": "nico",
+      "title": "After moto 1",
+      "leg": "R4",
+      "wd": 6,
+      "slot": "n",
+      "at": "@party",
+      "label": "Nico, away from the party",
+      "scene": [
+        {
+          "bg": "@party",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "down"
+            ]
+          ],
+          "shot": "Nico Altamar sits alone under the lit pier at night on an upturned cooler, a plain unlabelled bottle in hand, staring at the surf.",
+          "cap": "Moto 1: Nico slid down the order, place by place, every time the surf stood up.",
+          "v": [
+            {
+              "when": {
+                "rdnf1": "nico"
+              },
+              "cap": "Moto 1: Nico didn't finish. Went down in the break and came up slow."
+            },
+            {
+              "when": {
+                "rm1": {
+                  "nico": [
+                    1,
+                    6
+                  ]
+                }
+              },
+              "cap": "Moto 1: top six, white-knuckled. Nobody's congratulating Nico."
+            }
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Sit down on the sand by Nico",
+          "fx": {
+            "b": 3
+          },
+          "r": "Nico hands over the bottle. Neither of you opens it."
+        },
+        {
+          "t": "Leave Nico to the surf",
+          "fx": {}
+        }
+      ]
+    },
+    {
+      "id": "nico_venturi",
+      "k": "nico",
+      "title": "The tender",
+      "leg": "R5",
+      "wd": 3,
+      "slot": "n",
+      "at": "olb:tender",
+      "label": "A tender at the quay",
+      "scene": [
+        {
+          "bg": "olb:tender",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "flat"
+            ]
+          ],
+          "shot": "A small tender idles in to a stone quay at night under one lamp, Nico Altamar in the bow, a big yacht lit far out.",
+          "cap": "From the quay: a tender back from Venturi's yacht. Nico's in the bow."
+        },
+        {
+          "bg": "olb:tender",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "up"
+            ]
+          ],
+          "shot": "Nico Altamar steps up onto the stone quay at night, a plain envelope in the silk shirt pocket, eyes on the camera.",
+          "say": [
+            [
+              "nico",
+              "Privateer. Out for a walk? This late? By the boats? Sure."
+            ]
+          ]
+        },
+        {
+          "bg": "olb:tender",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "flat"
+            ]
+          ],
+          "shot": "Nico Altamar leans on a quay bollard at night, turning the plain envelope over in both hands, unopened.",
+          "say": [
+            [
+              "nico",
+              "New job. Sunday, turn one, you go in the buoy. Venturi's very specific."
+            ]
+          ]
+        },
+        {
+          "bg": "olb:tender",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "up"
+            ]
+          ],
+          "shot": "Nico Altamar grins at the camera on the quay at night, the gap in the grin showing, the envelope tucked away.",
+          "cap": "Nico waits to see what that does to your face.",
+          "v": [
+            {
+              "when": {
+                "t": 40
+              },
+              "say": [
+                [
+                  "nico",
+                  "I'd have done it for free, so. Now I'm just efficient."
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "\"Then do it clean.\"",
+          "tone": "bold",
+          "fx": {
+            "respect": {
+              "nico": 4
+            }
+          },
+          "r": "\"Clean.\" Nico tastes the word. \"Boring. Fine.\""
+        },
+        {
+          "t": "\"Try it.\"",
+          "heart": true,
+          "tone": "bold",
+          "fx": {
+            "sp": 6
+          },
+          "r": "Nico's grin goes slow. \"Oh, I will.\"",
+          "need": {
+            "noflag": "nico_leverage"
+          }
+        },
+        {
+          "t": "Ask Nico not to take it",
+          "tone": "honest",
+          "need": {
+            "t": 50,
+            "b": 40
+          },
+          "fx": {
+            "flag": "nico_novent",
+            "t": 4
+          },
+          "r": "Nico looks at the envelope a long time. Then walks it back down to the tender."
+        }
+      ]
+    },
+    {
+      "id": "nico_proud_call",
+      "k": "nico",
+      "title": "The call",
+      "leg": "R6",
+      "wd": 7,
+      "slot": "e",
+      "in": "gyr_res",
+      "var": "nico_proud",
+      "when": {
+        "behind": "nico"
+      },
+      "scene": [
+        {
+          "bg": "@pits",
+          "who": [
+            [
+              "nico",
+              "up"
+            ]
+          ],
+          "shot": "Nico Altamar sits at a table under a paddock canopy by a lake at night, a phone face down beside two plain bottles.",
+          "cap": "Nico's phone rings. Rafael. Nico hits the speaker before thinking."
+        },
+        {
+          "bg": "@pits",
+          "who": [
+            [
+              "nico",
+              "down"
+            ]
+          ],
+          "shot": "Nico Altamar stares at the face-down phone on the canopy table at night, half smiling, one hand over the mouth.",
+          "say": [
+            [
+              "nico",
+              "You heard that? Proud. He said proud. Forget you heard."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "\"Rafael sounded happy.\"",
+          "tone": "honest",
+          "fx": {
+            "b": 4
+          },
+          "r": "Nico nods too many times. \"Yeah. Happy. Yeah.\""
+        }
+      ]
+    },
+    {
+      "id": "nico_proud",
+      "k": "nico",
+      "title": "The call",
+      "leg": "R6",
+      "wd": 7,
+      "slot": "e",
+      "in": "gyr_res",
+      "var": "nico_proud",
+      "scene": [
+        {
+          "bg": "@pits",
+          "who": [
+            [
+              "nico",
+              "flat"
+            ]
+          ],
+          "shot": "Nico Altamar sits at a table under a paddock canopy by a lake at night, a phone face down beside two plain bottles.",
+          "cap": "Nico's phone sits face down on the table all evening. It doesn't ring."
+        },
+        {
+          "bg": "@pits",
+          "who": [
+            [
+              "nico",
+              "down"
+            ]
+          ],
+          "shot": "Nico Altamar turns the face-down phone over once on the canopy table at night, then turns it back.",
+          "say": [
+            [
+              "nico",
+              "He doesn't call when I lose. Saves on minutes. Anyway."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Take the second beer. Don't clink",
+          "fx": {
+            "b": 6
+          },
+          "r": "The glasses don't touch. Nico drinks anyway."
+        }
+      ]
+    },
+    {
+      "id": "nico_lake",
+      "k": "nico",
+      "title": "The rough-water test",
+      "leg": "R7",
+      "wd": 6,
+      "slot": "n",
+      "at": "@beach",
+      "limit": "kiss",
+      "label": "Nico by the lake",
+      "scene": [
+        {
+          "bg": "@beach",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "down"
+            ]
+          ],
+          "shot": "Nico Altamar sits on a dark lake shore at night, knees pulled up, breathing hard, the water black and choppy beyond.",
+          "cap": "Moto 1's gust took Nico down the order. Now Nico's down here, by the water.",
+          "v": [
+            {
+              "when": {
+                "rdnf1": "nico"
+              },
+              "cap": "Moto 1's gust put Nico in the lake. Nico's been down here since."
+            },
+            {
+              "when": {
+                "rm1": {
+                  "nico": [
+                    1,
+                    5
+                  ]
+                }
+              },
+              "cap": "Moto 1: top five, through the gust. Nico doesn't look like someone who did that."
+            }
+          ]
+        },
+        {
+          "bg": "@beach",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "down"
+            ]
+          ],
+          "shot": "Nico Altamar presses a fist against the chest on the lake shore at night, eyes shut, the wind lifting the curls.",
+          "cap": "Tomorrow afternoon's water is the worst of the year. Nico can't get a breath in."
+        },
+        {
+          "bg": "@beach",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "down"
+            ]
+          ],
+          "shot": "Nico Altamar looks up toward the camera from the dark shore at night, face open, no grin at all.",
+          "say": [
+            [
+              "nico",
+              "Haulover. Fourteen. It's back. It never left. I just stopped saying it."
+            ]
+          ]
+        },
+        {
+          "bg": "@beach",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "down"
+            ]
+          ],
+          "shot": "Nico Altamar stares at the black lake at night, hands shaking on the knees, the far shore lights small.",
+          "say": [
+            [
+              "nico",
+              "Tell me something. Anything. Not a joke. Okay, a joke."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "\"Don't fight it. Ride the back of the wave.\"",
+          "need": {
+            "flag": "mia_hap_lesson3"
+          },
+          "fx": {
+            "flag": "nico_lesson",
+            "fear": {
+              "nico": false
+            },
+            "respect": {
+              "nico": 10
+            },
+            "b": 8
+          },
+          "r": "Look where the water's going, Hap said. Nico says it back. Breathes on the third try."
+        },
+        {
+          "t": "Sit with Nico a while",
+          "fx": {
+            "flag": "nico_broke",
+            "b": 3
+          },
+          "r": "It doesn't pass. Nico rides tomorrow anyway, and you both know how."
+        },
+        {
+          "t": "Kiss Nico, here by the lake",
+          "heart": true,
+          "tone": "bold",
+          "need": {
+            "sp": 45,
+            "sober": true,
+            "noflag": "nico_leverage"
+          },
+          "fx": {
+            "flag": "nico_broke",
+            "sp": 6,
+            "rom": 2
+          },
+          "then": [
+            {
+              "kind": "kiss",
+              "who": [
+                [
+                  "nico",
+                  "up"
+                ]
+              ],
+              "cap": "Nico kisses like it's the only steady thing for miles."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nico_intent",
+      "k": "nico",
+      "title": "Easy money",
+      "leg": "R8",
+      "wd": 6,
+      "slot": "n",
+      "at": "mia:showroom",
+      "label": "Nico at the showroom",
+      "scene": [
+        {
+          "bg": "mia:showroom",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "flat"
+            ]
+          ],
+          "shot": "Nico Altamar sits on a crimson ski in a dark boat showroom at night, only the display lights on, aviators off.",
+          "cap": "Altamar Marine after hours. One light. Nico on the crimson ski, going nowhere."
+        },
+        {
+          "bg": "mia:showroom",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "flat"
+            ]
+          ],
+          "shot": "Nico Altamar turns a plain envelope over on the ski's seat in the dark showroom at night, unopened.",
+          "say": [
+            [
+              "nico",
+              "Boyd wants me behind Camille tomorrow. That's the whole ask. Easy money."
+            ]
+          ]
+        },
+        {
+          "bg": "mia:showroom",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "flat"
+            ]
+          ],
+          "shot": "Nico Altamar looks up at the camera from the crimson ski at night, the showroom glass dark behind, jaw tight.",
+          "say": [
+            [
+              "nico",
+              "I don't know what I'm going to do. First time I don't know. Feels expensive."
+            ]
+          ],
+          "v": [
+            {
+              "when": {
+                "flag": "nico_lesson",
+                "t": 60
+              },
+              "say": [
+                [
+                  "nico",
+                  "I want to ride it straight. I rode Toba. I need a reason Boyd can't touch."
+                ]
+              ]
+            },
+            {
+              "when": {
+                "flag": "nico_covered",
+                "t": 60
+              },
+              "say": [
+                [
+                  "nico",
+                  "I want to ride it straight. You lied for me at Daytona. I owe you clean."
+                ]
+              ]
+            },
+            {
+              "when": {
+                "grudge": {
+                  "nico": 60
+                }
+              },
+              "say": [
+                [
+                  "nico",
+                  "I'm taking it. Somebody pays this family's bills. Not you."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "bg": "mia:showroom",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "down"
+            ]
+          ],
+          "shot": "Nico Altamar sets the envelope on the showroom floor beside the ski at night and slides it away with one shoe.",
+          "cap": "Nico waits. For once, not for a laugh.",
+          "v": [
+            {
+              "when": {
+                "t": 70
+              },
+              "say": [
+                [
+                  "nico",
+                  "Since Pattaya, every envelope. For my father's debt. He doesn't know I know."
+                ]
+              ]
+            },
+            {
+              "when": {
+                "flag": "nico_leverage"
+              },
+              "say": [
+                [
+                  "nico",
+                  "You've still got Pattaya on me. Use it or don't. I'm too tired to guess."
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "\"Boyd's done after Havasu. I have the ledger.\"",
+          "tone": "bold",
+          "need": {
+            "flag": "mia_ledger_found",
+            "t": 60
+          },
+          "fx": {
+            "flag": "nico_free",
+            "t": 6
+          },
+          "remember": "nico",
+          "r": "Nico looks at you a long time. \"Done after Havasu.\" Tries the words again."
+        },
+        {
+          "t": "\"Take the money.\"",
+          "fx": {
+            "flag": "nico_owned"
+          },
+          "remember": "nico",
+          "r": "Nico picks the envelope back up. \"Practical. Like a privateer.\""
+        },
+        {
+          "t": "Say nothing",
+          "fx": {},
+          "r": "Nico nods like you said something. Maybe you did."
+        }
+      ]
+    },
+    {
+      "id": "nico_cut",
+      "k": "nico",
+      "title": "Cut off",
+      "leg": "R8",
+      "wd": 7,
+      "slot": "e",
+      "arc": "dark",
+      "when": {
+        "rom": [
+          2,
+          3,
+          5
+        ]
+      },
+      "fx": {
+        "flag": "nico_cut"
+      },
+      "scene": [
+        {
+          "bg": "mia:basin",
+          "who": [
+            [
+              "nico",
+              "down"
+            ],
+            [
+              "rafael",
+              "cold"
+            ]
+          ],
+          "shot": "Rafael Altamar turns away from Nico Altamar in an emptying floodlit grandstand at night, an unlit cigar in hand, the basin behind.",
+          "cap": "In the grandstand, Rafael has watched the two of you all weekend. Enough.",
+          "v": [
+            {
+              "when": {
+                "ahead": "nico"
+              },
+              "cap": "In the grandstand, Rafael has done the sum: the home round, lost to a privateer."
+            },
+            {
+              "when": {
+                "leakd": "nico"
+              },
+              "cap": "In the grandstand, Rafael has heard about the two of you. Everybody has."
+            }
+          ]
+        },
+        {
+          "bg": "mia:basin",
+          "who": [
+            [
+              "nico",
+              "down"
+            ],
+            [
+              "rafael",
+              "cold"
+            ]
+          ],
+          "shot": "Rafael Altamar walks down the floodlit grandstand steps at night while Nico Altamar stands still, a set of keys in an open hand.",
+          "say": [
+            [
+              "rafael",
+              "Keep the ski. Keep the keys. Keep the name off my building."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "\"Then come home with me.\"",
+          "heart": true,
+          "tone": "bold",
+          "need": {
+            "noflag": "nico_leverage"
+          },
+          "fx": {
+            "sp": 8
+          },
+          "r": "Nico looks at the steps, then at you. \"Later. When Rafael is gone. Okay. Yes.\""
+        },
+        {
+          "t": "Let Nico go",
+          "tone": "cool",
+          "fx": {
+            "rom": 8
+          },
+          "r": "Nico walks to the car alone and doesn't look back. Nearly."
+        }
+      ],
+      "at": "mia:basin"
+    },
+    {
+      "id": "nico_dealer",
+      "k": "nico",
+      "title": "The dealership",
+      "leg": "R8",
+      "arc": "gesture",
+      "limit": "night",
+      "when": {
+        "rom": [
+          2,
+          3,
+          5,
+          8
+        ]
+      },
+      "scene": [
+        {
+          "bg": "mia:showroom",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "flat"
+            ],
+            [
+              "rafael",
+              "down"
+            ]
+          ],
+          "shot": "Nico Altamar and Rafael Altamar stand apart in a dark boat showroom at night, display lights on a crimson ski between them.",
+          "cap": "The showroom after the home round. Opera off. Nobody sits."
+        },
+        {
+          "bg": "mia:showroom",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "flat"
+            ],
+            [
+              "rafael",
+              "down"
+            ]
+          ],
+          "shot": "Rafael Altamar stands with arms folded by the crimson ski in the dark showroom at night, looking straight at the camera.",
+          "say": [
+            [
+              "rafael",
+              "My {son:nico} says you have something to tell me. Tell it fast."
+            ]
+          ]
+        },
+        {
+          "bg": "mia:showroom",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "flat"
+            ],
+            [
+              "rafael",
+              "down"
+            ]
+          ],
+          "shot": "Nico Altamar watches the camera from beside the crimson ski at night, aviators in one hand, very still.",
+          "cap": "So you say it. The debt. The envelopes since Pattaya. And what Nico is to you."
+        },
+        {
+          "bg": "mia:showroom",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "flat"
+            ],
+            [
+              "rafael",
+              "down"
+            ]
+          ],
+          "shot": "Rafael Altamar stands at the showroom's glass door at night, one hand on the bar, half turned back toward Nico Altamar.",
+          "cap": "Rafael sets the cigar down. Walks out. Takes the night flight to Havasu.",
+          "v": [
+            {
+              "when": {
+                "tk": {
+                  "rafael": 40
+                },
+                "sto": {
+                  "rafael": 2
+                }
+              },
+              "cap": "At the door Rafael stops. Turns back. Holds Nico a long time, saying nothing."
+            }
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "\"Stay. Let the lights stay on.\"",
+          "heart": true,
+          "tone": "bold",
+          "fx": {
+            "sp": 8,
+            "hid": 0
+          },
+          "then": [
+            {
+              "kind": "kiss",
+              "who": [
+                [
+                  "nico",
+                  "up"
+                ]
+              ],
+              "cap": "Nico kisses first, laughing at nothing. Then not laughing."
+            },
+            {
+              "kind": "insert",
+              "insert": "baylights",
+              "night": true,
+              "cap": "Across the bay, the lights go out one block at a time."
+            },
+            {
+              "kind": "black",
+              "cap": "The showroom keeps one light on all night."
+            },
+            {
+              "kind": "morning",
+              "who": [
+                [
+                  "nico",
+                  "flat"
+                ]
+              ],
+              "cap": "Two coffees on the crimson hood. Nico, dressed, holding up paint chips. White."
+            }
+          ],
+          "need": {
+            "stox": {
+              "rafael": 1
+            },
+            "noflag": "nico_leverage"
+          }
+        },
+        {
+          "t": "\"Stay a minute. Just us.\"",
+          "heart": true,
+          "tone": "bold",
+          "fx": {
+            "sp": 8,
+            "hid": 0
+          },
+          "then": [
+            {
+              "kind": "kiss",
+              "who": [
+                [
+                  "nico",
+                  "up"
+                ]
+              ],
+              "cap": "Nico kisses first, laughing at nothing. Then not laughing."
+            }
+          ],
+          "need": {
+            "tk": {
+              "rafael": 40
+            },
+            "sto": {
+              "rafael": 2
+            },
+            "noflag": "nico_leverage"
+          }
+        },
+        {
+          "t": "\"Ride for yourself next year.\"",
+          "tone": "bold",
+          "fx": {
+            "b": 6,
+            "t": 4
+          },
+          "r": "\"Myself.\" Nico says it like a new word. \"Okay. Okay, Plate.\""
+        }
+      ],
+      "in": "mia_lastnight"
+    },
+    {
+      "id": "nico_duel",
+      "k": "nico",
+      "title": "Moto 4",
+      "leg": "R9",
+      "wd": 7,
+      "slot": "e",
+      "in": "hav_res",
+      "scene": [
+        {
+          "bg": "@pits",
+          "who": [
+            [
+              "nico",
+              "flat"
+            ]
+          ],
+          "shot": "Nico Altamar sits on a crimson ski's trailer at the floodlit paddock's edge at night, helmet in lap, race suit tied at the waist.",
+          "cap": "Havasu's done. Nico's at the paddock's edge, helmet in {his:nico} lap.",
+          "v": [
+            {
+              "when": {
+                "ahead": "nico"
+              },
+              "cap": "Havasu's done, and you finished ahead of Nico. Nico's still out here, alone."
+            },
+            {
+              "when": {
+                "behind": "nico"
+              },
+              "cap": "Havasu's done. Nico finished ahead of you and hasn't celebrated yet."
+            }
+          ]
+        },
+        {
+          "bg": "@pits",
+          "who": [
+            [
+              "nico",
+              "up"
+            ]
+          ],
+          "shot": "Nico Altamar grins up at the camera from the trailer at night, the gap in the grin showing, the lake dark behind.",
+          "say": [
+            [
+              "nico",
+              "Good duel, Plate. Don't make it weird."
+            ]
+          ],
+          "v": [
+            {
+              "when": {
+                "flag": "nico_out"
+              },
+              "say": [
+                [
+                  "nico",
+                  "Last race. Ever, maybe. Glad it was you, Plate."
+                ]
+              ]
+            },
+            {
+              "when": {
+                "flag": "nico_owned"
+              },
+              "say": [
+                [
+                  "nico",
+                  "Good duel. Boyd's happy. I'm... anyway. Good duel."
+                ]
+              ]
+            },
+            {
+              "when": {
+                "flag": "nico_free"
+              },
+              "say": [
+                [
+                  "nico",
+                  "Last race in crimson. Next year, white. Come watch me lose in it."
+                ]
+              ]
+            },
+            {
+              "when": {
+                "flag": "nico_cut"
+              },
+              "say": [
+                [
+                  "nico",
+                  "Cut off and still fast. Privateer life. I could get used to it."
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "texts": [
+    {
+      "id": "nico_t_xmas",
+      "leg": "L2",
+      "when": {
+        "flag": "mia_nico_owe200"
+      },
+      "bid": true,
+      "text": "Merry Christmas, privateer. You owe me two hundred. Not collecting. Savouring.",
+      "opts": [
+        {
+          "t": "\"Come and collect.\"",
+          "tone": "bold",
+          "fx": {
+            "sp": 2,
+            "cx": 1
+          }
+        },
+        {
+          "t": "Leave it on read",
+          "fx": {
+            "sp": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "nico_t_xmas_won",
+      "leg": "L2",
+      "when": {
+        "flag": "mia_nico_dawn_won"
+      },
+      "bid": true,
+      "text": "Merry Christmas. Spend my two hundred on something ugly. Lucky water.",
+      "opts": [
+        {
+          "t": "\"Bought you a bathtub.\"",
+          "tone": "funny",
+          "fx": {
+            "sp": 2,
+            "cx": 1
+          }
+        },
+        {
+          "t": "Leave it on read",
+          "fx": {
+            "sp": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "nico_t_out",
+      "when": {
+        "leg": "R8",
+        "wd": 7,
+        "slot": "n",
+        "rres": {
+          "nico": "dnf"
+        }
+      },
+      "text": "DNF. At home, in front of him. I'm done, Plate. Done done.",
+      "opts": [
+        {
+          "t": "\"Where are you? I'm coming.\"",
+          "fx": {
+            "flag": "nico_out",
+            "b": 4,
+            "cx": 1,
+            "unflag": [
+              "nico_free",
+              "nico_owned"
+            ]
+          }
+        },
+        {
+          "t": "\"You're not done. You're tired.\"",
+          "fx": {
+            "flag": "nico_out",
+            "t": 2,
+            "unflag": [
+              "nico_free",
+              "nico_owned"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "nico_t_freewin",
+      "when": {
+        "leg": "R8",
+        "wd": 7,
+        "slot": "n",
+        "rres": {
+          "nico": "win"
+        }
+      },
+      "text": "Won at home. Ahead of Camille. Boyd can send the bill to the water.",
+      "opts": [
+        {
+          "t": "\"Dale.\"",
+          "fx": {
+            "flag": "nico_free",
+            "b": 2,
+            "unflag": "nico_owned"
+          }
+        },
+        {
+          "t": "\"Proud of you.\"",
+          "fx": {
+            "flag": "nico_free",
+            "t": 2,
+            "unflag": "nico_owned"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nico_t_freehelp",
+      "when": {
+        "leg": "R8",
+        "wd": 7,
+        "slot": "n",
+        "flag": [
+          "nico_free",
+          "nico_lesson"
         ],
-        "say": [
-         [
-          "nico",
-          "Lucky start. Next stop I won't leave the door open."
-         ]
-        ]
-       }
-      ]
-     },
-     "lose": {
-      "fx": {
-       "grudge": {
-        "nico": 4
-       }
+        "rres": {
+          "nico": [
+            "pod",
+            "pts",
+            "back"
+          ]
+        }
       },
-      "then": [
-       {
+      "text": "Rode it straight. Didn't win, didn't sell it. First race that was mine.",
+      "opts": [
+        {
+          "t": "\"It was. All of it.\"",
+          "fx": {
+            "b": 3
+          }
+        },
+        {
+          "t": "\"About time.\"",
+          "fx": {
+            "sp": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "nico_t_freecover",
+      "when": {
+        "leg": "R8",
+        "wd": 7,
+        "slot": "n",
+        "flag": [
+          "nico_free",
+          "nico_covered"
+        ],
+        "noflag": "nico_lesson",
+        "rres": {
+          "nico": [
+            "pod",
+            "pts",
+            "back"
+          ]
+        }
+      },
+      "text": "Rode it straight. You lied for me once. Tonight I didn't need it.",
+      "opts": [
+        {
+          "t": "\"You never did.\"",
+          "fx": {
+            "b": 3
+          }
+        },
+        {
+          "t": "\"Pump failure. Remember?\"",
+          "tone": "funny",
+          "fx": {
+            "sp": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "nico_t_unsure",
+      "when": {
+        "leg": "R8",
+        "wd": 7,
+        "slot": "n",
+        "flag": "nico_free",
+        "noflag": [
+          "nico_lesson",
+          "nico_covered"
+        ],
+        "rres": {
+          "nico": [
+            "pod",
+            "pts",
+            "back"
+          ]
+        }
+      },
+      "text": "Rode it. Don't know how I rode it. Ask me next year.",
+      "opts": [
+        {
+          "t": "\"I'll ask.\"",
+          "fx": {
+            "unflag": "nico_free",
+            "b": 2
+          }
+        },
+        {
+          "t": "Leave it on read",
+          "fx": {
+            "unflag": "nico_free"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nico_t_ownedtake",
+      "when": {
+        "leg": "R8",
+        "wd": 7,
+        "slot": "n",
+        "flag": "nico_owned",
+        "rres": {
+          "nico": [
+            "pod",
+            "pts",
+            "back"
+          ]
+        },
+        "rr": [
+          "camille",
+          "nico"
+        ]
+      },
+      "text": "Boyd paid. Don't ask me what for. Don't text back.",
+      "opts": [
+        {
+          "t": "Text back anyway",
+          "fx": {
+            "flag": "nico_owned",
+            "b": 2
+          }
+        },
+        {
+          "t": "Don't",
+          "fx": {
+            "flag": "nico_owned"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nico_t_ownedgrudge",
+      "when": {
+        "leg": "R8",
+        "wd": 7,
+        "slot": "n",
+        "grudge": {
+          "nico": 60
+        },
+        "noflag": [
+          "nico_free",
+          "nico_owned"
+        ],
+        "rres": {
+          "nico": [
+            "pod",
+            "pts",
+            "back"
+          ]
+        },
+        "rr": [
+          "camille",
+          "nico"
+        ]
+      },
+      "text": "Boyd's happy with me. That's new. Night, privateer.",
+      "opts": [
+        {
+          "t": "\"That's on you.\"",
+          "fx": {
+            "flag": "nico_owned",
+            "grudge": {
+              "nico": 4
+            }
+          }
+        },
+        {
+          "t": "Leave it on read",
+          "fx": {
+            "flag": "nico_owned"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nico_t_ownedmiss",
+      "when": {
+        "leg": "R8",
+        "wd": 7,
+        "slot": "n",
+        "flag": "nico_owned",
+        "rr": [
+          "nico",
+          "camille"
+        ],
+        "rres": {
+          "nico": [
+            "pod",
+            "pts",
+            "back"
+          ]
+        }
+      },
+      "text": "Took the envelope. Then rode past Camille anyway. My hands did it. Not me.",
+      "opts": [
+        {
+          "t": "\"Good hands.\"",
+          "fx": {
+            "unflag": "nico_owned",
+            "b": 3
+          }
+        },
+        {
+          "t": "\"Boyd won't see it that way.\"",
+          "fx": {
+            "unflag": "nico_owned",
+            "t": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "nico_t_garden",
+      "when": {
+        "seen": "nico_dealer",
+        "flag": "mia_rafael_embrace"
+      },
+      "text": "He fell asleep in my mother's garden chair. Next year I pick the paint.",
+      "opts": [
+        {
+          "t": "\"White.\"",
+          "tone": "funny",
+          "fx": {
+            "flag": "nico_free",
+            "unflag": "nico_owned",
+            "sp": 2
+          }
+        },
+        {
+          "t": "\"Go to sleep, Plate.\"",
+          "fx": {
+            "flag": "nico_free",
+            "unflag": "nico_owned",
+            "b": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "nico_t_rematch",
+      "when": {
+        "fork": {
+          "nico": "won"
+        }
+      },
+      "text": "One clean pass does not make you king. Hotel bar, eleven. Winner buys.",
+      "opts": [
+        {
+          "t": "Bring your wallet, I already won",
+          "tone": "bold",
+          "fx": {
+            "sp": 4,
+            "b": 3
+          },
+          "r": "Nico: Cocky. Corner table, eleven sharp."
+        },
+        {
+          "t": "Save the fire for moto one",
+          "tone": "honest",
+          "fx": {
+            "t": 3,
+            "b": 2
+          },
+          "r": "Nico: Smart. You will need every ounce."
+        }
+      ]
+    }
+  ],
+  "leak": {
+    "confront": [
+      {
+        "id": "nico_leak",
+        "k": "nico",
+        "title": "Look up",
+        "scene": [
+          {
+            "bg": "teamhotel",
+            "light": "night",
+            "who": [
+              [
+                "nico",
+                "cold"
+              ]
+            ],
+            "shot": "Nico Altamar stands in a hotel lobby at night, a lit phone in one hand, gold aviators hooked on the collar.",
+            "cap": "Nico is in the lobby at midnight, phone already out."
+          },
+          {
+            "bg": "teamhotel",
+            "light": "night",
+            "who": [
+              [
+                "nico",
+                "cold"
+              ]
+            ],
+            "shot": "Nico Altamar holds a lit phone up at arm's length in the hotel lobby at night, its glow on the face, jaw tight.",
+            "say": [
+              [
+                "nico",
+                "Look. Go on, look. Everybody else has."
+              ]
+            ]
+          },
+          {
+            "bg": "teamhotel",
+            "light": "night",
+            "who": [
+              [
+                "nico",
+                "cold"
+              ]
+            ],
+            "shot": "Nico Altamar holds out an open palm toward the camera in the hotel lobby at night, waiting, the lobby bar dim behind.",
+            "say": [
+              [
+                "nico",
+                "Give me your phone. No? Then tell me. Fast. Like a joke."
+              ]
+            ]
+          },
+          {
+            "bg": "teamhotel",
+            "light": "night",
+            "who": [
+              [
+                "nico",
+                "down"
+              ]
+            ],
+            "shot": "Nico Altamar sits on the arm of a lobby chair at night, grin on, eyes flat, phone face down on one knee.",
+            "say": [
+              [
+                "nico",
+                "I don't wait in lobbies. I don't do this. Anyway. I'm waiting."
+              ]
+            ]
+          }
+        ],
+        "ch": [
+          {
+            "t": "Tell Nico the truth",
+            "tone": "honest",
+            "fx": {
+              "reveal": true
+            }
+          },
+          {
+            "t": "\"It's nothing. It's a photo.\"",
+            "fx": {
+              "lie": 1
+            }
+          },
+          {
+            "t": "\"It was one kiss. It meant nothing.\"",
+            "fx": {}
+          },
+          {
+            "t": "Walk out",
+            "fx": {
+              "b": -5
+            }
+          }
+        ]
+      }
+    ],
+    "confess": [
+      {
+        "bg": "teamhotel",
+        "light": "night",
         "who": [
-         [
+          [
+            "nico",
+            "down"
+          ]
+        ],
+        "shot": "Nico Altamar sits in a lobby chair at night, laughing once at the floor, then not laughing.",
+        "cap": "Nico laughs once and stops. \"Okay. Okay. Anyway.\" No grin."
+      }
+    ],
+    "lie": {
+      "ok": [
+        {
+          "bg": "teamhotel",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "flat"
+            ]
+          ],
+          "shot": "Nico Altamar pockets the phone in the hotel lobby at night, nodding slowly, not quite looking at the camera.",
+          "cap": "Nico wants to believe it. So Nico does, for tonight."
+        }
+      ],
+      "fail": [
+        {
+          "bg": "teamhotel",
+          "light": "night",
+          "who": [
+            [
+              "nico",
+              "cold"
+            ]
+          ],
+          "shot": "Nico Altamar turns away toward the lifts in the hotel lobby at night, the phone still lit in one hand.",
+          "say": [
+            [
+              "nico",
+              "You lie like a privateer. Cheap, and slow."
+            ]
+          ]
+        }
+      ]
+    },
+    "blame": [
+      {
+        "bg": "teamhotel",
+        "light": "night",
+        "who": [
+          [
+            "nico",
+            "down"
+          ]
+        ],
+        "shot": "Nico Altamar rubs the bridge of the nose in the hotel lobby at night, aviators in the other hand.",
+        "say": [
+          [
+            "nico",
+            "A kiss. Sure. I've had those. Didn't mean them either."
+          ]
+        ]
+      }
+    ],
+    "walk": [
+      {
+        "bg": "teamhotel",
+        "light": "night",
+        "who": [
+          [
+            "nico",
+            "cold"
+          ]
+        ],
+        "shot": "Nico Altamar sits alone in a hotel lobby chair at night, the phone face up on one knee, staring at it.",
+        "cap": "Nico doesn't follow. Nico texts, though. Eleven times."
+      }
+    ]
+  },
+  "dock": [
+    {
+      "bg": "hav:enddock",
+      "light": "night",
+      "who": [
+        [
           "nico",
           "up"
-         ]
-        ],
-        "say": [
-         [
-          "nico",
-          "Twice in a row. Keep my number out of your mouth."
-         ]
         ]
-       }
+      ],
+      "shot": "Nico Altamar at the end of a wooden dock on a desert lake at night, string lights overhead, aviators in one hand, grinning.",
+      "say": [
+        [
+          "nico",
+          "Took you long enough, Plate. I nearly started liking the lake."
+        ]
       ]
-     }
+    }
+  ],
+  "morning": [
+    {
+      "id": "nico_morning",
+      "scene": [
+        {
+          "kind": "morning",
+          "who": [
+            [
+              "nico",
+              "up"
+            ]
+          ],
+          "cap": "Bright sun on hotel sheets. Nico ties trainers fast, watching the clock.",
+          "say": [
+            [
+              "nico",
+              "Altamar briefing in twenty. Do not make me explain why I am late."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Pull Nico back and dare Altamar to wait",
+          "fx": {
+            "sp": 7,
+            "b": 3,
+            "en": -5
+          },
+          "r": "Nico drops the laces with a crooked grin. Fine. Let Rafael glare."
+        },
+        {
+          "t": "Walk down to the lobby together and let them talk",
+          "fx": {
+            "sp": 6,
+            "fol": 180,
+            "t": 2
+          },
+          "r": "Two rivals stepping out of the same elevator freezes the breakfast room."
+        },
+        {
+          "t": "Take the service stairs and keep it quiet",
+          "fx": {
+            "t": 5,
+            "b": 3,
+            "en": 6
+          },
+          "r": "Nico taps your shoulder by the ice machine. See you on the line, privateer."
+        }
+      ]
+    }
+  ],
+  "enc": [
+    {
+      "id": "enc_g2_target_nico",
+      "k": "nico",
+      "on": "pre",
+      "leg": "R5",
+      "when": {
+        "route": "g2:expose",
+        "culprit": "nico"
+      },
+      "title": "Across your lane",
+      "panels": [
+        {
+          "who": [
+            [
+              "nico",
+              "cold"
+            ]
+          ],
+          "cap": "Race morning. Altamar's crimson hauler is parked straight across your pit lane.",
+          "say": [
+            [
+              "nico",
+              "Stewards read your statement. Rafael read it twice."
+            ]
+          ]
+        },
+        {
+          "who": [
+            [
+              "nico",
+              "cold"
+            ]
+          ],
+          "say": [
+            [
+              "nico",
+              "You want war in the paddock? Move your ski around my rig."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Move the rig before the stewards see this too.",
+          "fx": {
+            "grudge": {
+              "nico": 4
+            },
+            "respect": {
+              "nico": 2
+            }
+          },
+          "then": [
+            {
+              "who": [
+                [
+                  "nico",
+                  "cold"
+                ]
+              ],
+              "say": [
+                [
+                  "nico",
+                  "See you at the first buoy. Don't blink."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "t": "I'll push around you, and beat you on the water.",
+          "fx": {
+            "respect": {
+              "nico": 4
+            }
+          },
+          "then": [
+            {
+              "who": [
+                [
+                  "nico",
+                  "flat"
+                ]
+              ],
+              "say": [
+                [
+                  "nico",
+                  "Big talk for a small truck. Prove it in moto one."
+                ]
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
-     "t": "Save the fuel for points.",
-     "fx": {
-      "grudge": {
-       "nico": 2
-      }
-     },
-     "then": [
-      {
-       "who": [
-        [
-         "nico",
-         "up"
-        ]
-       ],
-       "say": [
-        [
-         "nico",
-         "Thought so. Smart to stay dry."
-        ]
-       ]
-      }
-     ]
+      "id": "enc_g2_hold_nico",
+      "k": "nico",
+      "on": "pre",
+      "leg": "R5",
+      "when": {
+        "route": "g2:leverage",
+        "culprit": "nico"
+      },
+      "title": "Buy the proof back",
+      "panels": [
+        {
+          "who": [
+            [
+              "nico",
+              "cold"
+            ]
+          ],
+          "cap": "Nico corners you behind the fuel tent before the riders' meeting.",
+          "say": [
+            [
+              "nico",
+              "Ten thousand in cash. Delete the clip and burn the note."
+            ]
+          ]
+        },
+        {
+          "who": [
+            [
+              "nico",
+              "cold"
+            ]
+          ],
+          "say": [
+            [
+              "nico",
+              "Take it now, or carry a grudge all the way to Havasu."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Sell the proof back. ($10,000 dirty)",
+          "fx": {
+            "dirty": 10000
+          },
+          "then": [
+            {
+              "who": [
+                [
+                  "nico",
+                  "flat"
+                ]
+              ],
+              "say": [
+                [
+                  "nico",
+                  "Count it. And stay out of my lane."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "t": "Keep the proof. You're not buying out of this.",
+          "fx": {
+            "grudge": {
+              "nico": 10
+            }
+          },
+          "then": [
+            {
+              "who": [
+                [
+                  "nico",
+                  "cold"
+                ]
+              ],
+              "say": [
+                [
+                  "nico",
+                  "Fine. Hope you like looking over your shoulder."
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enc_nico_revenge",
+      "k": "nico",
+      "on": "walk",
+      "leg": "road",
+      "at": [
+        "@bar",
+        "@party"
+      ],
+      "when": {
+        "fork": {
+          "nico": "lost"
+        }
+      },
+      "title": "Double down",
+      "panels": [
+        {
+          "who": [
+            [
+              "nico",
+              "up"
+            ]
+          ],
+          "cap": "Nico holds up a key fob over the noise and smirks across the bar.",
+          "say": [
+            [
+              "nico",
+              "Still tasting my roost from Sunday? One lap at sunrise, no cameras."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Meet me on the water. One lap.",
+          "fx": {
+            "ride": {
+              "mode": "duel",
+              "rival": "nico",
+              "laps": 1
+            }
+          },
+          "win": {
+            "fx": {
+              "respect": {
+                "nico": 6
+              },
+              "grudge": {
+                "nico": -4
+              },
+              "fol": 1500
+            },
+            "then": [
+              {
+                "who": [
+                  [
+                    "nico",
+                    "cold"
+                  ]
+                ],
+                "say": [
+                  [
+                    "nico",
+                    "Lucky start. Next stop I won't leave the door open."
+                  ]
+                ]
+              }
+            ]
+          },
+          "lose": {
+            "fx": {
+              "grudge": {
+                "nico": 4
+              }
+            },
+            "then": [
+              {
+                "who": [
+                  [
+                    "nico",
+                    "up"
+                  ]
+                ],
+                "say": [
+                  [
+                    "nico",
+                    "Twice in a row. Keep my number out of your mouth."
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "t": "Save the fuel for points.",
+          "fx": {
+            "grudge": {
+              "nico": 2
+            }
+          },
+          "then": [
+            {
+              "who": [
+                [
+                  "nico",
+                  "up"
+                ]
+              ],
+              "say": [
+                [
+                  "nico",
+                  "Thought so. Smart to stay dry."
+                ]
+              ]
+            }
+          ]
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

@@ -1,1219 +1,1219 @@
 {
- "dock": [
-  {
-   "bg": "hav:enddock",
-   "light": "night",
-   "shot": "A shore path along a black lake at night, small replica lighthouses lit on the rocks, people standing in ones and twos along it, faces lit gold.",
-   "cap": "Along the shore stand the people still in your story. Every face turns.",
-   "v": [
+  "dock": [
     {
-     "when": {
-      "champ": true,
-      "crown": "win"
-     },
-     "cap": "Both titles. The shore claps you all the way out. It still isn't real."
-    },
-    {
-     "when": {
-      "champ": true
-     },
-     "cap": "Plate One. People along the shore say it as you pass, like a name."
-    },
-    {
-     "when": {
-      "crown": "win"
-     },
-     "cap": "The Desert Crown. People along the shore lift their cups as you pass."
-    },
-    {
-     "when": {
-      "flag": "tr_boyd_fell"
-     },
-     "cap": "Boyd's name is in every mouth along the shore. Nobody says it to you."
-    },
-    {
-     "when": {
-      "flag": "hav_bag_left"
-     },
-     "cap": "You left a bag on a bench and walked. The shore doesn't know. You do."
-    }
-   ]
-  },
-  {
-   "bg": "hav:enddock",
-   "light": "night",
-   "shot": "A long wooden dock running out over a black lake at night, one lamp at the far end above a bench, the lit bridge glowing far off.",
-   "cap": "The dock runs out into the dark. One lamp at the end, over the bench.",
-   "v": [
-    {
-     "when": {
-      "romnx": 0
-     },
-     "cap": "The bench under the lamp is empty. Nobody's waiting. That's allowed."
-    }
-   ]
-  }
- ],
- "wait": {
-  "scene": [
-   {
-    "kind": "pov",
-    "bg": "hav:enddock",
-    "light": "night",
-    "shot": "Looking back from the end of a wooden dock at night toward the shore path, small lighthouses lit, figures standing along the water.",
-    "cap": "Before anything else, you look back. The shore is still lit, every face on it.",
-    "v": [
-     {
-      "when": {
-       "romn": 2
-      },
-      "cap": "You look back. Someone on the shore hasn't stopped watching you."
-     }
-    ]
-   }
-  ],
-  "ch": [
-   {
-    "t": "Walk out to the end",
-    "walk": true,
-    "tone": "honest",
-    "then": [
-     {
       "bg": "hav:enddock",
       "light": "night",
-      "shot": "The lamp at the far end of a wooden dock at night, its light pooled on the boards, the black lake and the distant gold bridge beyond.",
-      "cap": "The season ends here. Not on a podium. Out here, where someone waited."
-     }
-    ]
-   },
-   {
-    "t": "Turn back to someone on the shore",
-    "turn": true,
-    "tone": "bold",
-    "need": {
-     "romn": 2
-    }
-   },
-   {
-    "t": "Keep your own company",
-    "alone": true,
-    "tone": "cool"
-   }
-  ]
- },
- "alone": [
-  {
-   "id": "tr_end_alone_nw",
-   "k": "rory",
-   "when": {
-    "flag": "rory_northwake"
-   },
-   "title": "Alone",
-   "fx": {
-    "flag": "tr_alone"
-   },
-   "scene": [
-    {
-     "bg": "hav:enddock",
-     "light": "night",
-     "shot": "An empty bench under one lamp at the end of a wooden dock at night, the lake black and still, the bridge glowing far off.",
-     "cap": "You sit at the end of the dock till the generators stop. The quiet is yours.",
-     "v": [
-      {
-       "when": {
-        "romn": 1
-       },
-       "cap": "You walk them back up the dock. Then you take the bench. You and the lake."
-      }
-     ]
-    },
-    {
-     "kind": "pov",
-     "bg": "hav:coppercove",
-     "light": "day",
-     "shot": "Bare handlebars over glassy blue water at sunrise, red desert mountains doubled in the lake, no other boats.",
-     "cap": "Monday, first light. One lap on glass, untimed. The best lap all year."
-    },
-    {
-     "bg": "hav:coppercove",
-     "light": "day",
-     "shot": "One paper cup of coffee steaming on the tailgate of a race hauler at sunrise on a sand paddock, the space beside it empty.",
-     "cap": "One coffee on the rail. Rory's in Northwake's truck by now."
-    },
-    {
-     "kind": "insert",
-     "insert": "postcard",
-     "cap": "A postcard on the hauler's fridge, from a town months back. You read it twice."
-    }
-   ],
-   "ch": [
-    {
-     "t": "Drink the coffee slowly",
-     "tone": "honest",
-     "fx": {
-      "mood": 10
-     }
-    },
-    {
-     "t": "Text Rory a picture of the lake",
-     "tone": "sweet",
-     "fx": {
-      "b": 4
-     }
-    }
-   ]
-  },
-  {
-   "id": "tr_end_alone_split",
-   "k": "rory",
-   "when": {
-    "side": "boyd",
-    "tx": 40
-   },
-   "title": "Alone",
-   "fx": {
-    "flag": "tr_alone"
-   },
-   "scene": [
-    {
-     "bg": "hav:enddock",
-     "light": "night",
-     "shot": "An empty bench under one lamp at the end of a wooden dock at night, the lake black, the paddock's lights going out behind.",
-     "cap": "You sit at the end of the dock. The hauler keys are in your pocket, still warm.",
-     "v": [
-      {
-       "when": {
-        "romn": 1
-       },
-       "cap": "You walk them back up the dock. Then you take the bench. You and the lake."
-      }
-     ]
-    },
-    {
-     "kind": "pov",
-     "bg": "hav:coppercove",
-     "light": "day",
-     "shot": "Bare handlebars at sunrise over flat blue water near a sand paddock, trailers parked in a row, red mountains behind.",
-     "cap": "Monday, first light. You launch yourself. Nobody holds the stern."
-    },
-    {
-     "bg": "hav:coppercove",
-     "light": "day",
-     "shot": "One paper cup of coffee steaming on the tailgate of a race hauler at sunrise on a sand paddock, the space beside it empty.",
-     "cap": "One coffee. You bought it. It's bad. Rory would have said so."
-    },
-    {
-     "kind": "insert",
-     "insert": "postcard",
-     "cap": "A postcard on the hauler's fridge, from a town months back. Someone writes."
-    }
-   ],
-   "ch": [
-    {
-     "t": "Drive the hauler home yourself",
-     "tone": "bold",
-     "fx": {
-      "mood": 6
-     }
-    },
-    {
-     "t": "Call Rory. Leave a message.",
-     "tone": "honest",
-     "fx": {
-      "t": 4
-     }
-    }
-   ]
-  },
-  {
-   "id": "tr_end_alone",
-   "k": "rory",
-   "title": "Alone",
-   "fx": {
-    "flag": "tr_alone"
-   },
-   "scene": [
-    {
-     "bg": "hav:enddock",
-     "light": "night",
-     "shot": "An empty bench under one lamp at the end of a wooden dock at night, the lake black and still, the bridge glowing far off.",
-     "cap": "You sit at the end of the dock till the paddock goes quiet. You and the lake.",
-     "v": [
-      {
-       "when": {
-        "romn": 1
-       },
-       "cap": "You walk them back up the dock. Then you take the bench. You and the lake."
-      }
-     ]
-    },
-    {
-     "kind": "pov",
-     "bg": "hav:coppercove",
-     "light": "day",
-     "shot": "Bare handlebars over glassy blue water at sunrise, red desert mountains doubled in the lake, no other boats.",
-     "cap": "Monday, first light. One lap on glass, untimed. The best lap all year."
-    },
-    {
-     "bg": "hav:coppercove",
-     "light": "day",
-     "who": [
-      [
-       "rory",
-       "up"
+      "shot": "A shore path along a black lake at night, small replica lighthouses lit on the rocks, people standing in ones and twos along it, faces lit gold.",
+      "cap": "Along the shore stand the people still in your story. Every face turns.",
+      "v": [
+        {
+          "when": {
+            "champ": true,
+            "crown": "win"
+          },
+          "cap": "Both titles. The shore claps you all the way out. It still isn't real."
+        },
+        {
+          "when": {
+            "champ": true
+          },
+          "cap": "Plate One. People along the shore say it as you pass, like a name."
+        },
+        {
+          "when": {
+            "crown": "win"
+          },
+          "cap": "The Desert Crown. People along the shore lift their cups as you pass."
+        },
+        {
+          "when": {
+            "flag": "tr_boyd_fell"
+          },
+          "cap": "Boyd's name is in every mouth along the shore. Nobody says it to you."
+        },
+        {
+          "when": {
+            "flag": "hav_bag_left"
+          },
+          "cap": "You left a bag on a bench and walked. The shore doesn't know. You do."
+        }
       ]
-     ],
-     "shot": "Rory sits on the tailgate of a hauler at sunrise on a sand paddock, headlamp round the neck, two paper cups of coffee beside.",
-     "say": [
-      [
-       "rory",
-       "Two coffees. Bad ones. Sit down, boss. You looked happy out there."
+    },
+    {
+      "bg": "hav:enddock",
+      "light": "night",
+      "shot": "A long wooden dock running out over a black lake at night, one lamp at the far end above a bench, the lit bridge glowing far off.",
+      "cap": "The dock runs out into the dark. One lamp at the end, over the bench.",
+      "v": [
+        {
+          "when": {
+            "romnx": 0
+          },
+          "cap": "The bench under the lamp is empty. Nobody's waiting. That's allowed."
+        }
       ]
-     ],
-     "v": [
+    }
+  ],
+  "wait": {
+    "scene": [
       {
-       "when": {
-        "claim": true
-       },
-       "say": [
-        [
-         "rory",
-         "Two coffees. I'm not asking about last night. Sit down, boss."
+        "kind": "pov",
+        "bg": "hav:enddock",
+        "light": "night",
+        "shot": "Looking back from the end of a wooden dock at night toward the shore path, small lighthouses lit, figures standing along the water.",
+        "cap": "Before anything else, you look back. The shore is still lit, every face on it.",
+        "v": [
+          {
+            "when": {
+              "romn": 2
+            },
+            "cap": "You look back. Someone on the shore hasn't stopped watching you."
+          }
         ]
-       ]
-      },
-      {
-       "when": {
-        "flag": "rory_partner"
-       },
-       "say": [
-        [
-         "rory",
-         "Two coffees, partner. Same bad coffee as always. Sit down."
-        ]
-       ]
       }
-     ]
-    },
-    {
-     "kind": "insert",
-     "insert": "postcard",
-     "cap": "A postcard on the hauler's fridge, from a town months back. Somebody remembered."
-    }
-   ],
-   "ch": [
-    {
-     "t": "Sit with Rory and drink it",
-     "tone": "honest",
-     "fx": {
-      "b": 4,
-      "mood": 8
-     }
-    },
-    {
-     "t": "\"Same time next year?\"",
-     "tone": "funny",
-     "fx": {
-      "b": 2,
-      "t": 2
-     }
-    }
-   ]
-  }
- ],
- "noche": [
-  {
-   "id": "tr_noche_pinched",
-   "var": "tr_noche_open",
-   "pri": 9,
-   "when": {
-    "flag": "hav_bag_pinched"
-   },
-   "title": "Noche Buena",
-   "scene": [
-    {
-     "kind": "card",
-     "tag": [
-      "pinched"
-     ],
-     "cap": "Friday 24 December. Christmas Eve is visiting day."
-    },
-    {
-     "kind": "card",
-     "tag": [
-      "pinched"
-     ],
-     "cap": "Chela talks to the guard for twenty minutes. He takes it like a man."
-    },
-    {
-     "kind": "card",
-     "tag": [
-      "pinched"
-     ],
-     "cap": "Twenty minutes across a steel table. Nobody cries until the bus."
-    }
-   ]
-  },
-  {
-   "id": "tr_noche_gone",
-   "var": "tr_noche_open",
-   "pri": 8,
-   "when": {
-    "flag": "tr_gone"
-   },
-   "title": "Noche Buena",
-   "scene": [
-    {
-     "kind": "card",
-     "cap": "Friday 24 December. A far beach. No name you'd know it by.",
-     "tag": [
-      "run"
-     ]
-    },
-    {
-     "kind": "insert",
-     "insert": "ticket",
-     "cap": "Back in Miami, a boarding pass under a coffee mug. One seat, open date.",
-     "tag": [
-      "run"
-     ]
-    },
-    {
-     "kind": "insert",
-     "insert": "postcard",
-     "cap": "On Chela's fridge, a postcard of a beach. No return address. She knows the hand.",
-     "tag": [
-      "run"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "tr_noche_kerr",
-   "var": "tr_noche_open",
-   "pri": 7,
-   "when": {
-    "side": "kerr"
-   },
-   "title": "Noche Buena",
-   "scene": [
-    {
-     "kind": "vc",
-     "who": [
-      [
-       "chela",
-       "up"
-      ]
-     ],
-     "wear": {
-      "chela": "noche"
-     },
-     "cap": "Christmas Eve on a video call, from a room the task force picked."
-    },
-    {
-     "kind": "vc",
-     "who": [
-      [
-       "chela",
-       "flat"
-      ]
-     ],
-     "wear": {
-      "chela": "noche"
-     },
-     "say": [
-      [
-       "chela",
-       "You look thin on the screen. Eat something, corazón. Next year, here."
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "id": "tr_noche_owned",
-   "var": "tr_noche_open",
-   "pri": 6,
-   "k": "boyd",
-   "when": {
-    "side": [
-     "boyd",
-     "default"
     ],
-    "noflag": "tr_boyd_fell"
-   },
-   "title": "Noche Buena",
-   "scene": [
-    {
-     "bg": "mia:stilt",
-     "light": "night",
-     "who": [
-      [
-       "boyd",
-       "flat"
-      ]
-     ],
-     "shot": "Boyd lights a lantern on the dock of his stilt house at night, a small table set behind him, the dark bay all around.",
-     "cap": "Christmas Eve on the flats. Boyd sent the boat at six. Nobody refuses the boat."
-    },
-    {
-     "bg": "mia:stilt",
-     "light": "night",
-     "who": [
-      [
-       "boyd",
-       "up"
-      ]
-     ],
-     "shot": "Boyd at the head of a small lantern-lit table on his stilt house dock at night, raising a plain glass toward the camera.",
-     "say": [
-      [
-       "boyd",
-       "Sit. I set you a place. I always will now."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Sit down",
-     "tone": "cool",
-     "fx": {
-      "b": 3
-     },
-     "r": "Chela keeps your plate warm till two. Then she covers it."
-    },
-    {
-     "t": "Eat, then go to Chela's",
-     "tone": "honest",
-     "fx": {
-      "b": -2
-     }
-    }
-   ]
-  },
-  {
-   "id": "tr_noche_kendall",
-   "var": "tr_noche_open",
-   "pri": 5,
-   "k": "chela",
-   "when": {
-    "flag": "mia_roof_flood"
-   },
-   "title": "Noche Buena",
-   "scene": [
-    {
-     "kind": "insert",
-     "insert": "prayercard",
-     "cap": "The cousin's in Kendall. Chela brought her own pot, her own knife, her saint."
-    },
-    {
-     "kind": "card",
-     "cap": "Chela cooks in someone else's kitchen and tells them how. Nobody minds."
-    }
-   ],
-   "ch": [
-    {
-     "t": "Help Chela carry the rice",
-     "tone": "sweet",
-     "fx": {
-      "b": 4
-     }
-    },
-    {
-     "t": "\"Next year, your own roof.\"",
-     "tone": "honest",
-     "fx": {
-      "t": 4
-     }
-    }
-   ]
-  },
-  {
-   "id": "tr_noche_roof",
-   "var": "tr_noche_open",
-   "pri": 4,
-   "k": "chela",
-   "when": {
-    "flag": "mia_roof_paid"
-   },
-   "title": "Noche Buena",
-   "scene": [
-    {
-     "bg": "mia:casa",
-     "light": "night",
-     "who": [
-      [
-       "chela",
-       "up"
-      ]
-     ],
-     "wear": {
-      "chela": "noche"
-     },
-     "shot": "Chela in a red blouse, cardigan and apron outside her pale green house at night, string lights strung, pointing up at the new roof.",
-     "say": [
-      [
-       "chela",
-       "Look up. Armando would have argued with the roofer. I did it for him."
-      ]
-     ]
-    },
-    {
-     "bg": "mia:casa",
-     "light": "night",
-     "who": [
-      [
-       "chela",
-       "up"
-      ]
-     ],
-     "wear": {
-      "chela": "noche"
-     },
-     "shot": "A long table under string lights in Chela's carport at night, Chela in a cardigan at its head, cousins along it, a roasting box smoking.",
-     "cap": "Forty years of Armando's roof, and now one of yours. Chela says grace for both."
-    }
-   ],
-   "ch": [
-    {
-     "t": "Take the seat beside Chela",
-     "tone": "sweet",
-     "fx": {
-      "b": 4
-     }
-    },
-    {
-     "t": "Carve the pig",
-     "tone": "funny",
-     "fx": {
-      "b": 2,
-      "mood": 4
-     }
-    }
-   ]
-  },
-  {
-   "id": "tr_noche_casa",
-   "var": "tr_noche_open",
-   "k": "chela",
-   "title": "Noche Buena",
-   "scene": [
-    {
-     "bg": "mia:casa",
-     "light": "night",
-     "who": [
-      [
-       "chela",
-       "up"
-      ]
-     ],
-     "wear": {
-      "chela": "noche"
-     },
-     "shot": "Chela in a red blouse, cardigan and apron in her carport at night, string lights strung from the eaves, a long table being laid.",
-     "say": [
-      [
-       "chela",
-       "Sit. You're thin, corazón. Who's feeding you out there? Nobody. Eat."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Take the seat beside Chela",
-     "tone": "sweet",
-     "fx": {
-      "b": 4
-     }
-    },
-    {
-     "t": "\"I brought dessert.\"",
-     "tone": "funny",
-     "fx": {
-      "b": 2
-     }
-    }
-   ]
-  },
-  {
-   "id": "tr_noche_ashes",
-   "k": "chela",
-   "when": {
-    "flag": "mia_hap_lastride",
-    "noflag": [
-     "mia_ledger_boyd",
-     "hav_bag_pinched",
-     "tr_side_kerr",
-     "tr_gone"
+    "ch": [
+      {
+        "t": "Walk out to the end",
+        "walk": true,
+        "tone": "honest",
+        "then": [
+          {
+            "bg": "hav:enddock",
+            "light": "night",
+            "shot": "The lamp at the far end of a wooden dock at night, its light pooled on the boards, the black lake and the distant gold bridge beyond.",
+            "cap": "The season ends here. Not on a podium. Out here, where someone waited."
+          }
+        ]
+      },
+      {
+        "t": "Turn back to someone on the shore",
+        "turn": true,
+        "tone": "bold",
+        "need": {
+          "romn": 2
+        }
+      },
+      {
+        "t": "Keep your own company",
+        "alone": true,
+        "tone": "cool"
+      }
     ]
-   },
-   "title": "Three miles out",
-   "scene": [
-    {
-     "kind": "insert",
-     "insert": "ashes",
-     "cap": "Christmas, first light. Engine off. Somebody has to open the lid."
-    },
-    {
-     "bg": "mia:stilts",
-     "light": "day",
-     "who": [
-      [
-       "chela",
-       "flat"
-      ]
-     ],
-     "shot": "Chela in a pale cardigan at the stern of an old wooden trawler at dawn, eyes closed, a white race hull idling alongside on flat silver water.",
-     "cap": "Chela came. Forty years of disapproving of Hap, and she came."
-    }
-   ],
-   "ch": [
-    {
-     "t": "Let Chela say the words",
-     "tone": "sweet",
-     "fx": {
-      "b": 4
-     }
-    },
-    {
-     "t": "Say his name to the water",
-     "tone": "honest",
-     "fx": {
-      "t": 3
-     }
-    }
-   ]
   },
-  {
-   "id": "tr_noche_plate_pinched",
-   "var": "tr_noche_plate",
-   "pri": 4,
-   "when": {
-    "flag": "hav_bag_pinched"
-   },
-   "title": "Next season",
-   "scene": [
+  "alone": [
     {
-     "kind": "insert",
-     "insert": "plate",
-     "cap": "Next season's plate, on Bay 7's wall. Waiting for you to get out.",
-     "tag": [
-      "pinched"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "tr_noche_plate_gone",
-   "var": "tr_noche_plate",
-   "pri": 3,
-   "when": {
-    "flag": "tr_gone"
-   },
-   "title": "Next season",
-   "scene": [
-    {
-     "kind": "insert",
-     "insert": "plate",
-     "cap": "Next season's plate, on Bay 7's wall. Nobody knows where to send it.",
-     "tag": [
-      "run"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "tr_noche_plate_kerr",
-   "var": "tr_noche_plate",
-   "pri": 2,
-   "when": {
-    "side": "kerr"
-   },
-   "title": "Next season",
-   "scene": [
-    {
-     "kind": "insert",
-     "insert": "plate",
-     "cap": "A plate on Bay 7's wall, for a season you'll sit out. It'll keep."
-    }
-   ]
-  },
-  {
-   "id": "tr_noche_plate",
-   "var": "tr_noche_plate",
-   "k": "rory",
-   "title": "Next season",
-   "scene": [
-    {
-     "kind": "insert",
-     "insert": "plate",
-     "cap": "Next season's plate, on Bay 7's wall. Rory hung it level. Twice.",
-     "v": [
-      {
-       "when": {
-        "champ": true
-       },
-       "cap": "Next season's plate, on Bay 7's wall. The number one. Nobody's touched it."
-      },
-      {
-       "when": {
+      "id": "tr_end_alone_nw",
+      "k": "rory",
+      "when": {
         "flag": "rory_northwake"
-       },
-       "cap": "Next season's plate, on Bay 7's wall. You hung it yourself. It's crooked."
       },
-      {
-       "when": {
+      "title": "Alone",
+      "fx": {
+        "flag": "tr_alone"
+      },
+      "scene": [
+        {
+          "bg": "hav:enddock",
+          "light": "night",
+          "shot": "An empty bench under one lamp at the end of a wooden dock at night, the lake black and still, the bridge glowing far off.",
+          "cap": "You sit at the end of the dock till the generators stop. The quiet is yours.",
+          "v": [
+            {
+              "when": {
+                "romn": 1
+              },
+              "cap": "You walk them back up the dock. Then you take the bench. You and the lake."
+            }
+          ]
+        },
+        {
+          "kind": "pov",
+          "bg": "hav:coppercove",
+          "light": "day",
+          "shot": "Bare handlebars over glassy blue water at sunrise, red desert mountains doubled in the lake, no other boats.",
+          "cap": "Monday, first light. One lap on glass, untimed. The best lap all year."
+        },
+        {
+          "bg": "hav:coppercove",
+          "light": "day",
+          "shot": "One paper cup of coffee steaming on the tailgate of a race hauler at sunrise on a sand paddock, the space beside it empty.",
+          "cap": "One coffee on the rail. Rory's in Northwake's truck by now."
+        },
+        {
+          "kind": "insert",
+          "insert": "postcard",
+          "cap": "A postcard on the hauler's fridge, from a town months back. You read it twice."
+        }
+      ],
+      "ch": [
+        {
+          "t": "Drink the coffee slowly",
+          "tone": "honest",
+          "fx": {
+            "mood": 10
+          }
+        },
+        {
+          "t": "Text Rory a picture of the lake",
+          "tone": "sweet",
+          "fx": {
+            "b": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "tr_end_alone_split",
+      "k": "rory",
+      "when": {
         "side": "boyd",
         "tx": 40
-       },
-       "cap": "Next season's plate, on Bay 7's wall. You hung it yourself. It's crooked."
+      },
+      "title": "Alone",
+      "fx": {
+        "flag": "tr_alone"
+      },
+      "scene": [
+        {
+          "bg": "hav:enddock",
+          "light": "night",
+          "shot": "An empty bench under one lamp at the end of a wooden dock at night, the lake black, the paddock's lights going out behind.",
+          "cap": "You sit at the end of the dock. The hauler keys are in your pocket, still warm.",
+          "v": [
+            {
+              "when": {
+                "romn": 1
+              },
+              "cap": "You walk them back up the dock. Then you take the bench. You and the lake."
+            }
+          ]
+        },
+        {
+          "kind": "pov",
+          "bg": "hav:coppercove",
+          "light": "day",
+          "shot": "Bare handlebars at sunrise over flat blue water near a sand paddock, trailers parked in a row, red mountains behind.",
+          "cap": "Monday, first light. You launch yourself. Nobody holds the stern."
+        },
+        {
+          "bg": "hav:coppercove",
+          "light": "day",
+          "shot": "One paper cup of coffee steaming on the tailgate of a race hauler at sunrise on a sand paddock, the space beside it empty.",
+          "cap": "One coffee. You bought it. It's bad. Rory would have said so."
+        },
+        {
+          "kind": "insert",
+          "insert": "postcard",
+          "cap": "A postcard on the hauler's fridge, from a town months back. Someone writes."
+        }
+      ],
+      "ch": [
+        {
+          "t": "Drive the hauler home yourself",
+          "tone": "bold",
+          "fx": {
+            "mood": 6
+          }
+        },
+        {
+          "t": "Call Rory. Leave a message.",
+          "tone": "honest",
+          "fx": {
+            "t": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "tr_end_alone",
+      "k": "rory",
+      "title": "Alone",
+      "fx": {
+        "flag": "tr_alone"
+      },
+      "scene": [
+        {
+          "bg": "hav:enddock",
+          "light": "night",
+          "shot": "An empty bench under one lamp at the end of a wooden dock at night, the lake black and still, the bridge glowing far off.",
+          "cap": "You sit at the end of the dock till the paddock goes quiet. You and the lake.",
+          "v": [
+            {
+              "when": {
+                "romn": 1
+              },
+              "cap": "You walk them back up the dock. Then you take the bench. You and the lake."
+            }
+          ]
+        },
+        {
+          "kind": "pov",
+          "bg": "hav:coppercove",
+          "light": "day",
+          "shot": "Bare handlebars over glassy blue water at sunrise, red desert mountains doubled in the lake, no other boats.",
+          "cap": "Monday, first light. One lap on glass, untimed. The best lap all year."
+        },
+        {
+          "bg": "hav:coppercove",
+          "light": "day",
+          "who": [
+            [
+              "rory",
+              "up"
+            ]
+          ],
+          "shot": "Rory sits on the tailgate of a hauler at sunrise on a sand paddock, headlamp round the neck, two paper cups of coffee beside.",
+          "say": [
+            [
+              "rory",
+              "Two coffees. Bad ones. Sit down, boss. You looked happy out there."
+            ]
+          ],
+          "v": [
+            {
+              "when": {
+                "claim": true
+              },
+              "say": [
+                [
+                  "rory",
+                  "Two coffees. I'm not asking about last night. Sit down, boss."
+                ]
+              ]
+            },
+            {
+              "when": {
+                "flag": "rory_partner"
+              },
+              "say": [
+                [
+                  "rory",
+                  "Two coffees, partner. Same bad coffee as always. Sit down."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "insert",
+          "insert": "postcard",
+          "cap": "A postcard on the hauler's fridge, from a town months back. Somebody remembered."
+        }
+      ],
+      "ch": [
+        {
+          "t": "Sit with Rory and drink it",
+          "tone": "honest",
+          "fx": {
+            "b": 4,
+            "mood": 8
+          }
+        },
+        {
+          "t": "\"Same time next year?\"",
+          "tone": "funny",
+          "fx": {
+            "b": 2,
+            "t": 2
+          }
+        }
+      ]
+    }
+  ],
+  "noche": [
+    {
+      "id": "tr_noche_pinched",
+      "var": "tr_noche_open",
+      "pri": 9,
+      "when": {
+        "flag": "hav_bag_pinched"
+      },
+      "title": "Noche Buena",
+      "scene": [
+        {
+          "kind": "card",
+          "tag": [
+            "pinched"
+          ],
+          "cap": "Friday 24 December. Christmas Eve is visiting day."
+        },
+        {
+          "kind": "card",
+          "tag": [
+            "pinched"
+          ],
+          "cap": "Chela talks to the guard for twenty minutes. He takes it like a man."
+        },
+        {
+          "kind": "card",
+          "tag": [
+            "pinched"
+          ],
+          "cap": "Twenty minutes across a steel table. Nobody cries until the bus."
+        }
+      ]
+    },
+    {
+      "id": "tr_noche_gone",
+      "var": "tr_noche_open",
+      "pri": 8,
+      "when": {
+        "flag": "tr_gone"
+      },
+      "title": "Noche Buena",
+      "scene": [
+        {
+          "kind": "card",
+          "cap": "Friday 24 December. A far beach. No name you'd know it by.",
+          "tag": [
+            "run"
+          ]
+        },
+        {
+          "kind": "insert",
+          "insert": "ticket",
+          "cap": "Back in Miami, a boarding pass under a coffee mug. One seat, open date.",
+          "tag": [
+            "run"
+          ]
+        },
+        {
+          "kind": "insert",
+          "insert": "postcard",
+          "cap": "On Chela's fridge, a postcard of a beach. No return address. She knows the hand.",
+          "tag": [
+            "run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tr_noche_kerr",
+      "var": "tr_noche_open",
+      "pri": 7,
+      "when": {
+        "side": "kerr"
+      },
+      "title": "Noche Buena",
+      "scene": [
+        {
+          "kind": "vc",
+          "who": [
+            [
+              "chela",
+              "up"
+            ]
+          ],
+          "wear": {
+            "chela": "noche"
+          },
+          "cap": "Christmas Eve on a video call, from a room the task force picked."
+        },
+        {
+          "kind": "vc",
+          "who": [
+            [
+              "chela",
+              "flat"
+            ]
+          ],
+          "wear": {
+            "chela": "noche"
+          },
+          "say": [
+            [
+              "chela",
+              "You look thin on the screen. Eat something, corazón. Next year, here."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tr_noche_owned",
+      "var": "tr_noche_open",
+      "pri": 6,
+      "k": "boyd",
+      "when": {
+        "side": [
+          "boyd",
+          "default"
+        ],
+        "noflag": "tr_boyd_fell"
+      },
+      "title": "Noche Buena",
+      "scene": [
+        {
+          "bg": "mia:stilt",
+          "light": "night",
+          "who": [
+            [
+              "boyd",
+              "flat"
+            ]
+          ],
+          "shot": "Boyd lights a lantern on the dock of his stilt house at night, a small table set behind him, the dark bay all around.",
+          "cap": "Christmas Eve on the flats. Boyd sent the boat at six. Nobody refuses the boat."
+        },
+        {
+          "bg": "mia:stilt",
+          "light": "night",
+          "who": [
+            [
+              "boyd",
+              "up"
+            ]
+          ],
+          "shot": "Boyd at the head of a small lantern-lit table on his stilt house dock at night, raising a plain glass toward the camera.",
+          "say": [
+            [
+              "boyd",
+              "Sit. I set you a place. I always will now."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Sit down",
+          "tone": "cool",
+          "fx": {
+            "b": 3
+          },
+          "r": "Chela keeps your plate warm till two. Then she covers it."
+        },
+        {
+          "t": "Eat, then go to Chela's",
+          "tone": "honest",
+          "fx": {
+            "b": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tr_noche_kendall",
+      "var": "tr_noche_open",
+      "pri": 5,
+      "k": "chela",
+      "when": {
+        "flag": "mia_roof_flood"
+      },
+      "title": "Noche Buena",
+      "scene": [
+        {
+          "kind": "insert",
+          "insert": "prayercard",
+          "cap": "The cousin's in Kendall. Chela brought her own pot, her own knife, her saint."
+        },
+        {
+          "kind": "card",
+          "cap": "Chela cooks in someone else's kitchen and tells them how. Nobody minds."
+        }
+      ],
+      "ch": [
+        {
+          "t": "Help Chela carry the rice",
+          "tone": "sweet",
+          "fx": {
+            "b": 4
+          }
+        },
+        {
+          "t": "\"Next year, your own roof.\"",
+          "tone": "honest",
+          "fx": {
+            "t": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "tr_noche_roof",
+      "var": "tr_noche_open",
+      "pri": 4,
+      "k": "chela",
+      "when": {
+        "flag": "mia_roof_paid"
+      },
+      "title": "Noche Buena",
+      "scene": [
+        {
+          "bg": "mia:casa",
+          "light": "night",
+          "who": [
+            [
+              "chela",
+              "up"
+            ]
+          ],
+          "wear": {
+            "chela": "noche"
+          },
+          "shot": "Chela in a red blouse, cardigan and apron outside her pale green house at night, string lights strung, pointing up at the new roof.",
+          "say": [
+            [
+              "chela",
+              "Look up. Armando would have argued with the roofer. I did it for him."
+            ]
+          ]
+        },
+        {
+          "bg": "mia:casa",
+          "light": "night",
+          "who": [
+            [
+              "chela",
+              "up"
+            ]
+          ],
+          "wear": {
+            "chela": "noche"
+          },
+          "shot": "A long table under string lights in Chela's carport at night, Chela in a cardigan at its head, cousins along it, a roasting box smoking.",
+          "cap": "Forty years of Armando's roof, and now one of yours. Chela says grace for both."
+        }
+      ],
+      "ch": [
+        {
+          "t": "Take the seat beside Chela",
+          "tone": "sweet",
+          "fx": {
+            "b": 4
+          }
+        },
+        {
+          "t": "Carve the pig",
+          "tone": "funny",
+          "fx": {
+            "b": 2,
+            "mood": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "tr_noche_casa",
+      "var": "tr_noche_open",
+      "k": "chela",
+      "title": "Noche Buena",
+      "scene": [
+        {
+          "bg": "mia:casa",
+          "light": "night",
+          "who": [
+            [
+              "chela",
+              "up"
+            ]
+          ],
+          "wear": {
+            "chela": "noche"
+          },
+          "shot": "Chela in a red blouse, cardigan and apron in her carport at night, string lights strung from the eaves, a long table being laid.",
+          "say": [
+            [
+              "chela",
+              "Sit. You're thin, corazón. Who's feeding you out there? Nobody. Eat."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Take the seat beside Chela",
+          "tone": "sweet",
+          "fx": {
+            "b": 4
+          }
+        },
+        {
+          "t": "\"I brought dessert.\"",
+          "tone": "funny",
+          "fx": {
+            "b": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tr_noche_ashes",
+      "k": "chela",
+      "when": {
+        "flag": "mia_hap_lastride",
+        "noflag": [
+          "mia_ledger_boyd",
+          "hav_bag_pinched",
+          "tr_side_kerr",
+          "tr_gone"
+        ]
+      },
+      "title": "Three miles out",
+      "scene": [
+        {
+          "kind": "insert",
+          "insert": "ashes",
+          "cap": "Christmas, first light. Engine off. Somebody has to open the lid."
+        },
+        {
+          "bg": "mia:stilts",
+          "light": "day",
+          "who": [
+            [
+              "chela",
+              "flat"
+            ]
+          ],
+          "shot": "Chela in a pale cardigan at the stern of an old wooden trawler at dawn, eyes closed, a white race hull idling alongside on flat silver water.",
+          "cap": "Chela came. Forty years of disapproving of Hap, and she came."
+        }
+      ],
+      "ch": [
+        {
+          "t": "Let Chela say the words",
+          "tone": "sweet",
+          "fx": {
+            "b": 4
+          }
+        },
+        {
+          "t": "Say his name to the water",
+          "tone": "honest",
+          "fx": {
+            "t": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "tr_noche_plate_pinched",
+      "var": "tr_noche_plate",
+      "pri": 4,
+      "when": {
+        "flag": "hav_bag_pinched"
+      },
+      "title": "Next season",
+      "scene": [
+        {
+          "kind": "insert",
+          "insert": "plate",
+          "cap": "Next season's plate, on Bay 7's wall. Waiting for you to get out.",
+          "tag": [
+            "pinched"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tr_noche_plate_gone",
+      "var": "tr_noche_plate",
+      "pri": 3,
+      "when": {
+        "flag": "tr_gone"
+      },
+      "title": "Next season",
+      "scene": [
+        {
+          "kind": "insert",
+          "insert": "plate",
+          "cap": "Next season's plate, on Bay 7's wall. Nobody knows where to send it.",
+          "tag": [
+            "run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tr_noche_plate_kerr",
+      "var": "tr_noche_plate",
+      "pri": 2,
+      "when": {
+        "side": "kerr"
+      },
+      "title": "Next season",
+      "scene": [
+        {
+          "kind": "insert",
+          "insert": "plate",
+          "cap": "A plate on Bay 7's wall, for a season you'll sit out. It'll keep."
+        }
+      ]
+    },
+    {
+      "id": "tr_noche_plate",
+      "var": "tr_noche_plate",
+      "k": "rory",
+      "title": "Next season",
+      "scene": [
+        {
+          "kind": "insert",
+          "insert": "plate",
+          "cap": "Next season's plate, on Bay 7's wall. Rory hung it level. Twice.",
+          "v": [
+            {
+              "when": {
+                "champ": true
+              },
+              "cap": "Next season's plate, on Bay 7's wall. The number one. Nobody's touched it."
+            },
+            {
+              "when": {
+                "flag": "rory_northwake"
+              },
+              "cap": "Next season's plate, on Bay 7's wall. You hung it yourself. It's crooked."
+            },
+            {
+              "when": {
+                "side": "boyd",
+                "tx": 40
+              },
+              "cap": "Next season's plate, on Bay 7's wall. You hung it yourself. It's crooked."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tr_noche_last_pinched",
+      "var": "tr_noche_last",
+      "pri": 6,
+      "when": {
+        "flag": "hav_bag_pinched"
+      },
+      "scene": [
+        {
+          "kind": "card",
+          "tag": [
+            "pinched"
+          ],
+          "cap": "Christmas morning. One coffee, from a machine. No bay. Next year, the bay."
+        }
+      ]
+    },
+    {
+      "id": "tr_noche_last_gone",
+      "var": "tr_noche_last",
+      "pri": 5,
+      "when": {
+        "flag": "tr_gone"
+      },
+      "scene": [
+        {
+          "kind": "card",
+          "cap": "One coffee on a far beach. A sea that isn't the bay. It'll have to do.",
+          "tag": [
+            "run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tr_noche_last_freight",
+      "var": "tr_noche_last",
+      "pri": 4,
+      "when": {
+        "side": "teo",
+        "tk": {
+          "teo": 50
+        },
+        "noflag": [
+          "hav_bag_pinched",
+          "hav_bag_left"
+        ]
+      },
+      "scene": [
+        {
+          "bg": "mia:bay7",
+          "light": "day",
+          "shot": "A rider in a borrowed team tee stands at a half-open roll-up shop door by day, a battered ski on a rusty trailer behind.",
+          "cap": "Boxing Day, a rookie at Bay 7's door. Can't afford to ship. Asks the price.",
+          "tag": [
+            "run"
+          ]
+        },
+        {
+          "kind": "insert",
+          "insert": "onecoffee",
+          "cap": "You hold the routes now. You know exactly what it costs.",
+          "tag": [
+            "run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tr_noche_last_kerr",
+      "var": "tr_noche_last",
+      "pri": 4.5,
+      "when": {
+        "side": "kerr"
+      },
+      "scene": [
+        {
+          "kind": "card",
+          "cap": "One coffee, a motel window, a parking lot. Next year, the bay."
+        }
+      ]
+    },
+    {
+      "id": "tr_noche_last_two",
+      "var": "tr_noche_last",
+      "pri": 3,
+      "when": {
+        "romn": 1
+      },
+      "scene": [
+        {
+          "kind": "insert",
+          "insert": "twocoffees",
+          "cap": "Two coffees, and the bay. Nobody has to say anything."
+        }
+      ]
+    },
+    {
+      "id": "tr_noche_last_rory",
+      "var": "tr_noche_last",
+      "pri": 2,
+      "k": "rory",
+      "when": {
+        "flag": "tr_alone",
+        "noflag": "rory_northwake",
+        "t": 41
+      },
+      "scene": [
+        {
+          "kind": "insert",
+          "insert": "twocoffees",
+          "cap": "Two coffees, and the bay. One is Rory's. Some things don't need a name."
+        }
+      ]
+    },
+    {
+      "id": "tr_noche_last",
+      "var": "tr_noche_last",
+      "scene": [
+        {
+          "kind": "insert",
+          "insert": "onecoffee",
+          "cap": "One coffee, and the bay. The season's over. The water isn't."
+        }
+      ]
+    }
+  ],
+  "next": [
+    {
+      "id": "tr_next_boyd",
+      "k": "boyd",
+      "when": {
+        "side": [
+          "boyd",
+          "default"
+        ],
+        "noflag": "tr_boyd_fell"
+      },
+      "text": "Doha's in eleven weeks. Your ski ships Monday. I'm paying. You know why.",
+      "opts": [
+        {
+          "t": "\"Understood.\"",
+          "fx": {}
+        },
+        {
+          "t": "Leave it on read",
+          "fx": {}
+        }
+      ]
+    },
+    {
+      "id": "tr_next_marisa",
+      "k": "marisa",
+      "when": {
+        "flag": "tr_northwake",
+        "noflag": [
+          "camille_defied",
+          "hav_bag_pinched",
+          "tr_gone"
+        ]
+      },
+      "text": "Factory, 11 January, 08:00. Seat fitting, then testing. Be on time.",
+      "opts": [
+        {
+          "t": "\"I'll be early.\"",
+          "fx": {}
+        },
+        {
+          "t": "\"See you there.\"",
+          "fx": {}
+        }
+      ]
+    },
+    {
+      "id": "tr_next_lourdes",
+      "k": "lourdes",
+      "when": {
+        "spon": "halyard",
+        "noflag": [
+          "hav_bag_pinched",
+          "tr_gone"
+        ]
+      },
+      "text": "Halyard's renewing. Same money, slower, honest. Counter's open Monday.",
+      "opts": [
+        {
+          "t": "\"Coffee's on me.\"",
+          "fx": {}
+        },
+        {
+          "t": "\"Let me read it first.\"",
+          "fx": {}
+        }
+      ]
+    },
+    {
+      "id": "tr_next_nadege",
+      "k": "nadege",
+      "when": {
+        "flag": "mia_vote_pass",
+        "noflag": [
+          "hav_bag_pinched",
+          "tr_gone"
+        ]
+      },
+      "text": "The Basin opens in September. Its first race is yours. Call me when you're ready.",
+      "opts": [
+        {
+          "t": "\"I want it.\"",
+          "fx": {}
+        },
+        {
+          "t": "\"Ask me in the summer.\"",
+          "fx": {}
+        }
+      ]
+    },
+    {
+      "id": "tr_next_unknown_out",
+      "when": {
+        "flag": "hav_bag_pinched"
+      },
+      "text": "Saw your season. When you're out, I've got a ski and no crew.",
+      "opts": [
+        {
+          "t": "\"Who is this?\"",
+          "fx": {}
+        },
+        {
+          "t": "\"Write me. I've got time.\"",
+          "fx": {}
+        }
+      ]
+    },
+    {
+      "id": "tr_next_unknown",
+      "text": "Saw your season. Got a ski and no crew. Need a holder?",
+      "opts": [
+        {
+          "t": "\"Who is this?\"",
+          "fx": {}
+        },
+        {
+          "t": "\"Bay 7. Monday. Bring gloves.\"",
+          "fx": {}
+        }
+      ]
+    }
+  ],
+  "ends": {
+    "crown": {
+      "n": "Crown of Biscayne Bay",
+      "champ": {
+        "t": "Champion",
+        "panels": [
+          {
+            "insert": "plate",
+            "cap": "Plate One hangs over Bay 7's bench, salt still dried in the screw heads."
+          },
+          {
+            "insert": "trophy",
+            "cap": "No river debt, no leash, no favours owed. Every Brickell tower knows the number."
+          },
+          {
+            "card": true,
+            "cap": "You took Miami's water straight and kept your own name on the hull."
+          }
+        ]
+      },
+      "witness": {
+        "t": "Witness",
+        "panels": [
+          {
+            "insert": "wheelplate",
+            "cap": "You stood up when the task force came knocking and watched the old deals fold."
+          },
+          {
+            "insert": "twocoffees",
+            "cap": "Half the river stopped waving. The people worth keeping still pull up a chair."
+          },
+          {
+            "card": true,
+            "cap": "Clean paper, open water, and a season nobody can buy back."
+          }
+        ]
+      },
+      "long": {
+        "t": "The Long Way",
+        "panels": [
+          {
+            "insert": "rollup",
+            "cap": "Bay 7's roll-up opens at seven. No banner yet, and no man holding a marker."
+          },
+          {
+            "insert": "twocoffees",
+            "cap": "Two mugs on the bench, next year's calendar pinned behind the grinder."
+          },
+          {
+            "card": true,
+            "cap": "You rode the whole tour clean and came home owing nobody your name."
+          }
+        ]
       }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "tr_noche_last_pinched",
-   "var": "tr_noche_last",
-   "pri": 6,
-   "when": {
-    "flag": "hav_bag_pinched"
-   },
-   "scene": [
-    {
-     "kind": "card",
-     "tag": [
-      "pinched"
-     ],
-     "cap": "Christmas morning. One coffee, from a machine. No bay. Next year, the bay."
-    }
-   ]
-  },
-  {
-   "id": "tr_noche_last_gone",
-   "var": "tr_noche_last",
-   "pri": 5,
-   "when": {
-    "flag": "tr_gone"
-   },
-   "scene": [
-    {
-     "kind": "card",
-     "cap": "One coffee on a far beach. A sea that isn't the bay. It'll have to do.",
-     "tag": [
-      "run"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "tr_noche_last_freight",
-   "var": "tr_noche_last",
-   "pri": 4,
-   "when": {
-    "side": "teo",
-    "tk": {
-     "teo": 50
     },
-    "noflag": [
-     "hav_bag_pinched",
-     "hav_bag_left"
-    ]
-   },
-   "scene": [
-    {
-     "bg": "mia:bay7",
-     "light": "day",
-     "shot": "A rider in a borrowed team tee stands at a half-open roll-up shop door by day, a battered ski on a rusty trailer behind.",
-     "cap": "Boxing Day, a rookie at Bay 7's door. Can't afford to ship. Asks the price.",
-     "tag": [
-      "run"
-     ]
+    "phantom": {
+      "n": "Phantom of the Cut",
+      "owned": {
+        "t": "Owned",
+        "panels": [
+          {
+            "insert": "goldchain",
+            "cap": "The bay opens after dark whenever your hull idles past the stilt house."
+          },
+          {
+            "insert": "sternlight",
+            "cap": "The bills are paid and the slips are quiet. You know whose porch owns the tide."
+          },
+          {
+            "card": true,
+            "cap": "You survived Miami by stepping onto Boyd's side of the water."
+          }
+        ]
+      },
+      "freight": {
+        "t": "Freight",
+        "panels": [
+          {
+            "insert": "ledger",
+            "cap": "Your crates clear customs before dawn. Nobody asks what rides beneath the hull."
+          },
+          {
+            "insert": "keys",
+            "cap": "Teo sends a quiet wire every month, and the river yard never sends a bill."
+          },
+          {
+            "card": true,
+            "cap": "Fast money on dark water. Next season's freight is already booked."
+          }
+        ]
+      },
+      "book": {
+        "t": "The Book",
+        "panels": [
+          {
+            "insert": "cash",
+            "cap": "Every weekend has two scoreboards now, and you read the real one first."
+          },
+          {
+            "insert": "ledger",
+            "cap": "Boyd's book pays on Monday morning, crisp bills in a plain shop envelope."
+          },
+          {
+            "card": true,
+            "cap": "You stopped chasing trophies alone and started running the whole ledger."
+          }
+        ]
+      },
+      "envelope": {
+        "t": "One Envelope",
+        "panels": [
+          {
+            "insert": "cash",
+            "cap": "One moto eased off, one envelope in the toolbox, and the rent stayed paid."
+          },
+          {
+            "card": true,
+            "cap": "Nobody proved a thing. Every time you roll past Bay 7, you check the trace."
+          }
+        ]
+      }
     },
-    {
-     "kind": "insert",
-     "insert": "onecoffee",
-     "cap": "You hold the routes now. You know exactly what it costs.",
-     "tag": [
-      "run"
-     ]
+    "fall": {
+      "n": "The Fall",
+      "indicted": {
+        "t": "Indicted",
+        "panels": [
+          {
+            "insert": "bailslip",
+            "cap": "They met you at the ramp with a warrant. A bail slip sits on Chela's table."
+          },
+          {
+            "card": true,
+            "cap": "Headlines fade in a week. The case file lasts longer, and you're still standing."
+          }
+        ]
+      },
+      "baylost": {
+        "t": "Bay 7 Lost",
+        "panels": [
+          {
+            "insert": "rollup",
+            "cap": "A new padlock hangs on Bay 7's roll-up. The landlord painted over your number."
+          },
+          {
+            "insert": "keys",
+            "cap": "Two boxes of wrenches in the back of the truck, and a long winter to rebuild."
+          },
+          {
+            "card": true,
+            "cap": "The shop is gone, the season is over, and the water is still out there."
+          }
+        ]
+      },
+      "sold": {
+        "t": "Sold Off",
+        "panels": [
+          {
+            "insert": "billboard",
+            "cap": "Your race hull left on someone else's trailer before the bank cleared the books."
+          },
+          {
+            "insert": "keys",
+            "cap": "Bay 7's floor looks too wide with an empty stand under the fluorescent tubes."
+          },
+          {
+            "card": true,
+            "cap": "You kept the lease by selling the ski. Next year starts from bare fiberglass."
+          }
+        ]
+      }
+    },
+    "burn": {
+      "n": "Burn the Boats",
+      "gone": {
+        "t": "Gone",
+        "panels": [
+          {
+            "insert": "ticket",
+            "cap": "One ferry ticket in your pocket, one spare envelope taped inside a locker."
+          },
+          {
+            "insert": "postcard",
+            "cap": "You left alone at dawn. If anyone follows, they follow on their own ticket."
+          },
+          {
+            "card": true,
+            "cap": "No number, no phone, no return address. Miami wakes up without you."
+          }
+        ]
+      }
     }
-   ]
-  },
-  {
-   "id": "tr_noche_last_kerr",
-   "var": "tr_noche_last",
-   "pri": 4.5,
-   "when": {
-    "side": "kerr"
-   },
-   "scene": [
-    {
-     "kind": "card",
-     "cap": "One coffee, a motel window, a parking lot. Next year, the bay."
-    }
-   ]
-  },
-  {
-   "id": "tr_noche_last_two",
-   "var": "tr_noche_last",
-   "pri": 3,
-   "when": {
-    "romn": 1
-   },
-   "scene": [
-    {
-     "kind": "insert",
-     "insert": "twocoffees",
-     "cap": "Two coffees, and the bay. Nobody has to say anything."
-    }
-   ]
-  },
-  {
-   "id": "tr_noche_last_rory",
-   "var": "tr_noche_last",
-   "pri": 2,
-   "k": "rory",
-   "when": {
-    "flag": "tr_alone",
-    "noflag": "rory_northwake",
-    "t": 41
-   },
-   "scene": [
-    {
-     "kind": "insert",
-     "insert": "twocoffees",
-     "cap": "Two coffees, and the bay. One is Rory's. Some things don't need a name."
-    }
-   ]
-  },
-  {
-   "id": "tr_noche_last",
-   "var": "tr_noche_last",
-   "scene": [
-    {
-     "kind": "insert",
-     "insert": "onecoffee",
-     "cap": "One coffee, and the bay. The season's over. The water isn't."
-    }
-   ]
   }
- ],
- "next": [
-  {
-   "id": "tr_next_boyd",
-   "k": "boyd",
-   "when": {
-    "side": [
-     "boyd",
-     "default"
-    ],
-    "noflag": "tr_boyd_fell"
-   },
-   "text": "Doha's in eleven weeks. Your ski ships Monday. I'm paying. You know why.",
-   "opts": [
-    {
-     "t": "\"Understood.\"",
-     "fx": {}
-    },
-    {
-     "t": "Leave it on read",
-     "fx": {}
-    }
-   ]
-  },
-  {
-   "id": "tr_next_marisa",
-   "k": "marisa",
-   "when": {
-    "flag": "tr_northwake",
-    "noflag": [
-     "camille_defied",
-     "hav_bag_pinched",
-     "tr_gone"
-    ]
-   },
-   "text": "Factory, 11 January, 08:00. Seat fitting, then testing. Be on time.",
-   "opts": [
-    {
-     "t": "\"I'll be early.\"",
-     "fx": {}
-    },
-    {
-     "t": "\"See you there.\"",
-     "fx": {}
-    }
-   ]
-  },
-  {
-   "id": "tr_next_lourdes",
-   "k": "lourdes",
-   "when": {
-    "spon": "halyard",
-    "noflag": [
-     "hav_bag_pinched",
-     "tr_gone"
-    ]
-   },
-   "text": "Halyard's renewing. Same money, slower, honest. Counter's open Monday.",
-   "opts": [
-    {
-     "t": "\"Coffee's on me.\"",
-     "fx": {}
-    },
-    {
-     "t": "\"Let me read it first.\"",
-     "fx": {}
-    }
-   ]
-  },
-  {
-   "id": "tr_next_nadege",
-   "k": "nadege",
-   "when": {
-    "flag": "mia_vote_pass",
-    "noflag": [
-     "hav_bag_pinched",
-     "tr_gone"
-    ]
-   },
-   "text": "The Basin opens in September. Its first race is yours. Call me when you're ready.",
-   "opts": [
-    {
-     "t": "\"I want it.\"",
-     "fx": {}
-    },
-    {
-     "t": "\"Ask me in the summer.\"",
-     "fx": {}
-    }
-   ]
-  },
-  {
-   "id": "tr_next_unknown_out",
-   "when": {
-    "flag": "hav_bag_pinched"
-   },
-   "text": "Saw your season. When you're out, I've got a ski and no crew.",
-   "opts": [
-    {
-     "t": "\"Who is this?\"",
-     "fx": {}
-    },
-    {
-     "t": "\"Write me. I've got time.\"",
-     "fx": {}
-    }
-   ]
-  },
-  {
-   "id": "tr_next_unknown",
-   "text": "Saw your season. Got a ski and no crew. Need a holder?",
-   "opts": [
-    {
-     "t": "\"Who is this?\"",
-     "fx": {}
-    },
-    {
-     "t": "\"Bay 7. Monday. Bring gloves.\"",
-     "fx": {}
-    }
-   ]
-  }
- ],
- "ends": {
-  "crown": {
-   "n": "Crown of Biscayne Bay",
-   "champ": {
-    "t": "Champion",
-    "panels": [
-     {
-      "insert": "plate",
-      "cap": "Plate One hangs over Bay 7's bench, salt still dried in the screw heads."
-     },
-     {
-      "insert": "trophy",
-      "cap": "No river debt, no leash, no favours owed. Every Brickell tower knows the number."
-     },
-     {
-      "card": true,
-      "cap": "You took Miami's water straight and kept your own name on the hull."
-     }
-    ]
-   },
-   "witness": {
-    "t": "Witness",
-    "panels": [
-     {
-      "insert": "wheelplate",
-      "cap": "You stood up when the task force came knocking and watched the old deals fold."
-     },
-     {
-      "insert": "twocoffees",
-      "cap": "Half the river stopped waving. The people worth keeping still pull up a chair."
-     },
-     {
-      "card": true,
-      "cap": "Clean paper, open water, and a season nobody can buy back."
-     }
-    ]
-   },
-   "long": {
-    "t": "The Long Way",
-    "panels": [
-     {
-      "insert": "rollup",
-      "cap": "Bay 7's roll-up opens at seven. No banner yet, and no man holding a marker."
-     },
-     {
-      "insert": "twocoffees",
-      "cap": "Two mugs on the bench, next year's calendar pinned behind the grinder."
-     },
-     {
-      "card": true,
-      "cap": "You rode the whole tour clean and came home owing nobody your name."
-     }
-    ]
-   }
-  },
-  "phantom": {
-   "n": "Phantom of the Cut",
-   "owned": {
-    "t": "Owned",
-    "panels": [
-     {
-      "insert": "goldchain",
-      "cap": "The bay opens after dark whenever your hull idles past the stilt house."
-     },
-     {
-      "insert": "sternlight",
-      "cap": "The bills are paid and the slips are quiet. You know whose porch owns the tide."
-     },
-     {
-      "card": true,
-      "cap": "You survived Miami by stepping onto Boyd's side of the water."
-     }
-    ]
-   },
-   "freight": {
-    "t": "Freight",
-    "panels": [
-     {
-      "insert": "ledger",
-      "cap": "Your crates clear customs before dawn. Nobody asks what rides beneath the hull."
-     },
-     {
-      "insert": "keys",
-      "cap": "Teo sends a quiet wire every month, and the river yard never sends a bill."
-     },
-     {
-      "card": true,
-      "cap": "Fast money on dark water. Next season's freight is already booked."
-     }
-    ]
-   },
-   "book": {
-    "t": "The Book",
-    "panels": [
-     {
-      "insert": "cash",
-      "cap": "Every weekend has two scoreboards now, and you read the real one first."
-     },
-     {
-      "insert": "ledger",
-      "cap": "Boyd's book pays on Monday morning, crisp bills in a plain shop envelope."
-     },
-     {
-      "card": true,
-      "cap": "You stopped racing for trophies alone and started running the numbers behind them."
-     }
-    ]
-   },
-   "envelope": {
-    "t": "One Envelope",
-    "panels": [
-     {
-      "insert": "cash",
-      "cap": "One moto eased off, one envelope in the toolbox, and the rent stayed paid."
-     },
-     {
-      "card": true,
-      "cap": "Nobody proved a thing. Every time you roll past Bay 7, you check the trace."
-     }
-    ]
-   }
-  },
-  "fall": {
-   "n": "The Fall",
-   "indicted": {
-    "t": "Indicted",
-    "panels": [
-     {
-      "insert": "bailslip",
-      "cap": "They met you at the ramp with a warrant. A bail slip sits on Chela's table."
-     },
-     {
-      "card": true,
-      "cap": "Headlines fade in a week. The case file lasts longer, and you're still standing."
-     }
-    ]
-   },
-   "baylost": {
-    "t": "Bay 7 Lost",
-    "panels": [
-     {
-      "insert": "rollup",
-      "cap": "A new padlock hangs on Bay 7's roll-up. The landlord painted over your number."
-     },
-     {
-      "insert": "keys",
-      "cap": "Two boxes of wrenches in the back of the truck, and a long winter to rebuild."
-     },
-     {
-      "card": true,
-      "cap": "The shop is gone, the season is over, and the water is still out there."
-     }
-    ]
-   },
-   "sold": {
-    "t": "Sold Off",
-    "panels": [
-     {
-      "insert": "billboard",
-      "cap": "Your race hull left on someone else's trailer before the bank cleared the books."
-     },
-     {
-      "insert": "keys",
-      "cap": "Bay 7's floor looks too wide with an empty stand under the fluorescent tubes."
-     },
-     {
-      "card": true,
-      "cap": "You kept the lease by selling the ski. Next year starts from bare fiberglass."
-     }
-    ]
-   }
-  },
-  "burn": {
-   "n": "Burn the Boats",
-   "gone": {
-    "t": "Gone",
-    "panels": [
-     {
-      "insert": "ticket",
-      "cap": "One ferry ticket in your pocket, one spare envelope taped inside a locker."
-     },
-     {
-      "insert": "postcard",
-      "cap": "You left alone at dawn. If anyone follows, they follow on their own ticket."
-     },
-     {
-      "card": true,
-      "cap": "No number, no phone, no return address. Miami wakes up without you."
-     }
-    ]
-   }
-  }
- }
 }

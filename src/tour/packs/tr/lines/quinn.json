@@ -1,2102 +1,2182 @@
 {
- "greet": {
-  "0": {
-   "up": [
-    "{mynum}. Walk with me. Pretend I'm not here. Everyone's bad at that.",
-    "Keep doing whatever that was. The lens likes it.",
-    "You're the third rider. The other two are louder. I'm counting on you.",
-    {
-     "x": "Riders' meeting. Best room on tour. Everyone lies with a straight face.",
-     "at": "meeting"
-    }
-   ],
-   "flat": [
-    "Don't wave at the lens. Nobody waves at the lens.",
-    "Quinn. Wake Line. You've seen the rig. It's seen you.",
-    "Talk if you want. I'm rolling either way.",
-    {
-     "x": "You never signed. So I've got a lot of the back of your head.",
-     "when": {
-      "flag": "quinn_rel_no"
-     }
-    }
-   ],
-   "down": [
-    "Long day. Rig's heavy. Give me something easy.",
-    "Not now. I'm logging tape and my eyes are done.",
-    "You caught me with the rig on my hip. Rare. Don't tell anyone."
-   ],
-   "cold": [
-    "I'm working. You're in the background.",
-    "Rolling. Not on you.",
-    "If it's not for the lens, it can wait."
-   ]
-  },
-  "1": {
-   "up": [
-    "There's my third rider. Say something quotable. Or don't. Silence cuts well.",
-    "Hold still. The light just went good on you.",
-    "I've got you from three angles today. One's flattering.",
-    {
-     "x": "Your plate line aired. Over your worst lap. Sorry. Not sorry.",
-     "when": {
-      "flag": "quinn_tape_cocky"
-     }
-    }
-   ],
-   "flat": [
-    "You don't want to talk about turn one.",
-    "I'm shooting buoys for cutaways. Thrilling. Distract me.",
-    "Rig's on the hip. That means we're just talking.",
-    {
-     "x": "You've got approval on your personal scenes. This isn't one. Probably.",
-     "when": {
-      "flag": "quinn_rel_deal"
-     }
-    },
-    {
-     "x": "You signed in Doha. So everything's usable. Even that face.",
-     "when": {
-      "flag": "quinn_rel_sign"
-     }
-    }
-   ],
-   "down": [
-    "Network called. They want more crying. I said ask the riders.",
-    "Sit. I need five minutes where nobody's performing.",
-    "Shit tape all day. Everyone's being careful. You be careless."
-   ],
-   "cold": [
-    "I'll take your quote when you've got one.",
-    "I'm framing someone else.",
-    "Rig's up. Mouth's shut. Your turn to fill the silence."
-   ]
-  },
-  "2": {
-   "up": [
-    "Good light's on the left. I've been holding it for you.",
-    "You're the only one who forgets the rig's there. Keep forgetting.",
-    "I laughed at your talking head in the edit. Out loud. Twice.",
-    {
-     "x": "Parties are all performance. Stand with me and narrate it.",
-     "at": "@party"
-    },
-    {
-     "x": "Your honest one ran uncut. People wrote in. Nice people, mostly.",
-     "when": {
-      "flag": "quinn_tape_honest"
-     }
-    }
-   ],
-   "flat": [
-    "Rolling. Kidding. Mostly kidding.",
-    "Tell it badly. I'll fix it in the edit.",
-    "Nico gave me forty minutes today. I'll use nine seconds.",
-    "Camille gave me one word all day. The word was no.",
-    {
-     "x": "Pattaya's tape is still buried. Buried isn't deleted. Just so you know.",
-     "when": {
-      "flag": "quinn_env_buried"
-     }
-    },
-    {
-     "x": "Your modest line ran. Nobody believed it. Me least.",
-     "when": {
-      "flag": "quinn_tape_modest"
-     }
-    }
-   ],
-   "down": [
-    "I hate this part of the job. Sit with me while I hate it.",
-    "The network wants a villain. I keep giving them weather.",
-    "Rig's on my hip. Ask me something real.",
-    {
-     "x": "I named someone else for you at Toba. Still deciding if I'm sorry.",
-     "when": {
-      "flag": "quinn_pointed"
-     }
-    }
-   ],
-   "cold": [
-    "I'm not mad. I'm editing. It looks the same.",
-    "Interview's over. You didn't show up for it.",
-    "Say whatever you like. I'll cut it down to what you meant.",
-    {
-     "x": "I've got tape of you I wish I didn't. We both know it.",
-     "when": {
-      "flag": "quinn_holds",
-      "noflag": "quinn_buried"
-     }
-    }
-   ]
-  },
-  "3": {
-   "up": [
-    "The good light and you, at the same time. Suspicious.",
-    "Lens cap's on. That's for you. Don't make it weird.",
-    "I keep cutting you into scenes you weren't in. Professional problem.",
-    "Say something. I want it on the record that you made me laugh.",
-    "You. Good. I was running out of things to point the rig at.",
-    {
-     "x": "Nothing left on a drive with your name on it. Just this. Hi.",
-     "when": {
-      "flag": "quinn_buried"
-     }
-    }
-   ],
-   "flat": [
-    "Hi. That's it. That's the take.",
-    "I don't need a quote. Stand there.",
-    "You've got the face you get before you lie. Don't. I'll know.",
-    "Walk with me. I'll carry the rig, you carry the conversation.",
-    "I shot ninety hours this month. You're in forty of them. Coincidence.",
-    {
-     "x": "Meeting's a bore. Sit here and we'll mock the whiteboard.",
-     "at": "meeting"
-    }
-   ],
-   "down": [
-    "Shit day. Don't ask. Stand where the rig can't see you.",
-    "Network called. I hung up on them. Felt great. Feels less great now.",
-    "I don't want to film anything. Is that what quitting feels like?"
-   ],
-   "cold": [
-    "I'm hurt, and I'm working. You get the working half.",
-    "Not on the record. Not off it either.",
-    "I'll be fine. Give me the rest of the day."
-   ]
-  },
-  "-1": {
-   "up": [
-    "Smile. It doesn't change anything, but it cuts better.",
-    "You're good tape. You're just not good people. Right now.",
-    "I'm in a good mood. Don't spend it."
-   ],
-   "flat": [
-    "I'll film you. I won't talk to you.",
-    "You know how this ends. I air what's true.",
-    "Background. Stay in it."
-   ],
-   "down": [
-    "Not today. I've got nothing for you.",
-    "Too tired to stay angry. Don't take that as a yes.",
-    "Lens cap's on. Doesn't mean the door's open."
-   ],
-   "cold": [
-    "No.",
-    "Talk to the lens. I'm not here.",
-    "Every word you say is on tape. Choose fewer."
-   ]
-  }
- },
- "chats": [
-  {
-   "id": "quinn_c_show",
-   "ask": "Ask what Wake Line is really about",
-   "st": 0,
-   "line": "Three riders, one plate, a season. Really it's about who lies to the lens first.",
-   "opts": [
-    {
-     "t": "\"Who's winning?\"",
-     "tone": "funny",
-     "fx": {
-      "b": 2
-     },
-     "r": "Quinn laughs, bang on cue. \"Nico. By a mile.\""
-    },
-    {
-     "t": "\"Not me.\"",
-     "tone": "honest",
-     "fx": {
-      "t": 2
-     },
-     "r": "\"Everybody says that. It's usually the first lie.\""
-    },
-    {
-     "t": "\"Why riders?\"",
-     "tone": "bold",
-     "fx": {
-      "t": 1,
-      "b": 1
-     },
-     "r": "\"You can't fake fast. Everything else, sure.\""
-    }
-   ]
-  },
-  {
-   "id": "quinn_c_news",
-   "ask": "Ask where Quinn learned to shoot",
-   "st": 1,
-   "when": {
-    "t": 30
-   },
-   "line": "Local news. Wrecks, fires, the county fair. Six years. Then they fired me.",
-   "opts": [
-    {
-     "t": "\"What for?\"",
-     "tone": "honest",
-     "fx": {
-      "t": 3
-     },
-     "r": "A drowned teenager. The mother on the dock. Quinn wouldn't air that face."
-    },
-    {
-     "t": "\"Their loss.\"",
-     "tone": "sweet",
-     "fx": {
-      "b": 2
-     }
-    },
-    {
-     "t": "\"Ever go back?\"",
-     "tone": "cool",
-     "fx": {
-      "t": 1
-     },
-     "r": "\"Drove past the station once. Kept driving.\""
-    }
-   ]
-  },
-  {
-   "id": "quinn_c_streamer",
-   "ask": "Ask why Quinn doesn't just quit",
-   "st": 2,
-   "when": {
-    "t": 50
-   },
-   "line": "Two more seasons, or I pay back the advance. The advance is my goddamn house.",
-   "opts": [
-    {
-     "t": "\"Then make it great.\"",
-     "tone": "bold",
-     "fx": {
-      "b": 2
-     }
-    },
-    {
-     "t": "\"Make your own film.\"",
-     "tone": "wild",
-     "fx": {
-      "t": 2
-     },
-     "r": "\"With what? You?\" Quinn laughs. It doesn't sound like a no."
-    },
-    {
-     "t": "\"So they own your front door.\"",
-     "tone": "honest",
-     "fx": {
-      "t": 3
-     },
-     "r": "\"And the windows. I rent the view.\""
-    }
-   ]
-  },
-  {
-   "id": "quinn_c_drive",
-   "ask": "Ask what happens to everything Quinn shoots",
-   "st": 2,
-   "when": {
-    "t": 70
-   },
-   "line": "What doesn't air goes on one drive, labelled by person. Yours is the thickest.",
-   "opts": [
-    {
-     "t": "\"Why keep it?\"",
-     "tone": "honest",
-     "fx": {
-      "t": 3
-     },
-     "r": "\"One day somebody lies about you. I'll have the truth.\""
-    },
-    {
-     "t": "\"What's on mine?\"",
-     "tone": "bold",
-     "fx": {
-      "b": 1
-     },
-     "r": "\"Everything. Some of it's even good.\""
-    },
-    {
-     "t": "\"Show me some day.\"",
-     "tone": "sweet",
-     "fx": {
-      "b": 2
-     }
-    }
-   ]
-  },
-  {
-   "id": "quinn_c_envelope",
-   "ask": "Ask Quinn about the Pattaya tape",
-   "st": 1,
-   "when": {
-    "t": 60,
-    "flag": "nico_envelope_seen",
-    "noflag": "pat_card_tan",
-    "rnd": 3,
-    "rndx": 7
-   },
-   "line": "Teo, Nico, an envelope, a kitchen door. Twelve seconds. Clean as a confession.",
-   "opts": [
-    {
-     "t": "\"Make me a copy.\"",
-     "tone": "bold",
-     "fx": {
-      "card": "pat_card_envelope"
-     },
-     "r": "Quinn makes the copy. \"Evidence, not gossip. Use it like that.\""
-    },
-    {
-     "t": "\"Keep it where it is.\"",
-     "tone": "honest",
-     "fx": {
-      "t": 2,
-      "b": 1
-     }
-    }
-   ]
-  },
-  {
-   "id": "quinn_c_burn",
-   "ask": "Ask Quinn about the drive with your name on it",
-   "st": 2,
-   "when": {
-    "quinnhold": true,
-    "rnd": 8,
-    "t": 70,
-    "b": 40,
-    "noflag": "quinn_bury_yes",
-    "seen": "quinn_villain"
-   },
-   "line": "You want it gone. Say it plainly. I like plain.",
-   "opts": [
-    {
-     "t": "\"Burn it. Please.\"",
-     "tone": "honest",
-     "fx": {
-      "flag": "quinn_bury_yes",
-      "t": 2
-     },
-     "r": "Quinn nods once. \"Not here. Somewhere with a fire.\""
-    },
-    {
-     "t": "\"Keep it. Air it if you have to.\"",
-     "tone": "bold",
-     "fx": {
-      "t": 4
-     },
-     "r": "Quinn stares. \"Nobody's ever said that to me.\""
-    }
-   ]
-  },
-  {
-   "id": "quinn_c_season",
-   "ask": "Ask what the show makes of you",
-   "st": 1,
-   "line": "You're the one who doesn't perform. The network hates it. The audience doesn't.",
-   "opts": [
-    {
-     "t": "\"I perform. Badly.\"",
-     "tone": "funny",
-     "fx": {
-      "b": 2
-     },
-     "r": "Quinn laughs at exactly the right moment. As always."
-    },
-    {
-     "t": "\"What do you make of me?\"",
-     "tone": "honest",
-     "fx": {
-      "t": 2
-     },
-     "r": "\"I'll tell you in the edit.\""
-    },
-    {
-     "t": "\"I don't care what they think.\"",
-     "tone": "cool",
-     "fx": {},
-     "r": "\"Everyone says that to the lens. Everyone.\""
-    }
-   ]
-  },
-  {
-   "id": "quinn_c_back",
-   "ask": "Ask Quinn for one fair take",
-   "st": -1,
-   "line": "Fair? Fine. One take, no edits. Go.",
-   "opts": [
-    {
-     "t": "\"I was wrong. That's the take.\"",
-     "tone": "honest",
-     "fx": {
-      "t": 12,
-      "b": 2
-     },
-     "r": "Quinn caps the lens. \"Okay. That's usable.\""
-    },
-    {
-     "t": "\"You weren't fair to me either.\"",
-     "tone": "bold",
-     "fx": {
-      "t": 6
-     },
-     "r": "\"Maybe. Keep going.\""
-    }
-   ]
-  }
- ],
- "react": {
-  "listen": {
-   "up": [
-    "Most people talk to fill the gap. You don't. Noted.",
-    "That's the bit. Nobody ever gives me the bit."
-   ],
-   "flat": [
-    "Keep going. Both eyes, no lens."
-   ],
-   "down": [
-    "Huh. I'm usually the one asking. Strange chair."
-   ]
-  },
-  "joke": {
-   "up": [
-    "Ha! Right on time. You'd be good in an edit bay."
-   ],
-   "flat": [
-    "That's a seven. In this paddock, that's a ten."
-   ],
-   "down": [
-    "Funny. I'll laugh later. I'm banking it."
-   ]
-  },
-  "flirt": {
-   "up": [
-    "Careful. I keep everything I shoot."
-   ],
-   "flat": [
-    "Say that again, but to the lens. No. Don't. Keep it."
-   ],
-   "down": [
-    "Bad light for that. I'll want a better take."
-   ]
-  }
- },
- "race": {
-  "win": [
-   "Good tape.",
-   {
-    "x": "Camille's face when you crossed the line. I'll live off that shot for a month.",
-    "when": {
-     "ahead": "camille"
-    }
-   },
-   {
-    "x": "Nico's already telling my lens it was luck. Good tape all round.",
-    "when": {
-     "ahead": "nico"
-    }
-   }
-  ],
-  "pod": [
-   "Again, but closer to the lens.",
-   {
-    "x": "Nico saw you go by. I got the face. Again, closer, grin like you meant it.",
-    "when": {
-     "ahead": "nico"
-    }
-   }
-  ],
-  "pts": [
-   "Don't fix your face. That's the face I want.",
-   {
-    "x": "Behind Camille. Look at the lens like you mind.",
-    "when": {
-     "behind": "camille"
-    }
-   }
-  ],
-  "back": [
-   "That's the episode.",
-   {
-    "x": "Nico talked about you for an hour. Loudly. That's the episode.",
-    "when": {
-     "behind": "nico"
-    }
-   }
-  ],
-  "dnf": [
-   "Rig's down. Are you okay? Not for the show. For me."
-  ],
-  "crash": [
-   "I got all of it. Then I dropped the rig and ran. Second one there.",
-   "Med tent. I'm second in line. Rory's always first."
-  ]
- },
- "epi": [
-  {
-   "when": {
-    "pinched": true
-   },
-   "x": "The finale's an interview room. I shot it from the corridor.",
-   "card": {
-    "pic": "bailslip",
-    "lines": [
-     "Wake Line's last episode is a closed door and a long corridor.",
-     "Quinn never shows your face in it. The network asks why. No answer."
-    ]
-   }
-  },
-  {
-   "when": {
-    "rom": [
-     3,
-     5
-    ]
-   },
-   "x": "Rig's in the closet. Mostly. Hold still, the light's good.",
-   "card": {
-    "pic": "twocoffees",
-    "lines": [
-     "Quinn turns down a third season and keeps the house anyway.",
-     "The best footage of the year is on a phone. Nobody else sees it."
-    ]
-   }
-  },
-  {
-   "when": {
-    "flag": "quinn_buried",
-    "t": 60
-   },
-   "x": "My film. My money. You're in it, as you are. Sorry.",
-   "card": {
-    "pic": "lenscap",
-    "lines": [
-     "Quinn walks out on the streamer and pays back the advance the hard way.",
-     "The film is Quinn's own. You're in it, as you are."
-    ]
-   }
-  },
-  {
-   "x": "Never sold it. Never aired it. It's yours.",
-   "card": {
-    "pic": "print",
-    "lines": [
-     "At Christmas a flat parcel comes. One black-and-white print, unsigned.",
-     "Your wake across flat water, the morning before anyone was watching."
-    ]
-   }
-  }
- ],
- "beats": [
-  {
-   "id": "quinn_release",
-   "k": "quinn",
-   "title": "The release",
-   "leg": "R1",
-   "wd": 1,
-   "slot": "e",
-   "at": "@pits",
-   "label": "A lens on the quay",
-   "scene": [
-    {
-     "bg": "@pits",
-     "light": "night",
-     "who": [
-      [
-       "quinn",
-       "up"
-      ]
-     ],
-     "shot": "Quinn walks along the quay at night under the canopy work lights, the shoulder rig up, its small red light on, aimed at the camera.",
-     "cap": "First night in Doha. A lens follows you down the quay."
-    },
-    {
-     "bg": "@pits",
-     "light": "night",
-     "who": [
-      [
-       "quinn",
-       "up"
-      ]
-     ],
-     "shot": "Quinn lowers the shoulder rig under the canopy work lights at night, grinning, tape on two fingers, the basin black behind.",
-     "say": [
-      [
-       "quinn",
-       "Wake Line. I follow three riders for a season. You're the third."
-      ]
-     ]
-    },
-    {
-     "bg": "@pits",
-     "light": "night",
-     "who": [
-      [
-       "quinn",
-       "flat"
-      ]
-     ],
-     "shot": "Quinn taps a folded sheet of blurred print against one palm under the canopy work lights at night, eyebrows up.",
-     "say": [
-      [
-       "quinn",
-       "Release. Sign, and I use your face. Don't, and I film the back of your head."
-      ]
-     ]
-    },
-    {
-     "bg": "@pits",
-     "light": "night",
-     "who": [
-      [
-       "quinn",
-       "up"
-      ]
-     ],
-     "shot": "Quinn leans on a stack of tyres under the canopy work lights at night, the shoulder rig resting on one shoulder, waiting.",
-     "say": [
-      [
-       "quinn",
-       "Camille signed without reading. Nico's lawyer read it twice. Your move."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Sign it",
-     "tone": "bold",
-     "fx": {
-      "fol": 1000,
-      "b": 3,
-      "flag": "quinn_rel_sign"
-     },
-     "r": "Quinn folds the release away. \"Welcome to the show.\""
-    },
-    {
-     "t": "\"Film the back of my head, then.\"",
-     "tone": "funny",
-     "fx": {
-      "t": 2,
-      "flag": "quinn_rel_no"
-     },
-     "r": "Quinn laughs. The rig goes back up anyway."
-    },
-    {
-     "t": "Sign, if I approve my personal scenes",
-     "tone": "honest",
-     "fx": {
-      "t": 5,
-      "flag": "quinn_rel_deal"
-     },
-     "r": "Quinn crosses out a clause and initials it. \"Personal means personal. Deal.\""
-    }
-   ]
-  },
-  {
-   "id": "quinn_head",
-   "k": "quinn",
-   "title": "Talking head",
-   "leg": [
-    "R1",
-    "R2",
-    "R3",
-    "R4",
-    "R5",
-    "R6",
-    "R7",
-    "R8"
-   ],
-   "wd": 7,
-   "slot": "a",
-   "ev": "post",
-   "rep": "leg",
-   "scene": [
-    {
-     "bg": "@pits",
-     "who": [
-      [
-       "quinn",
-       "flat"
-      ]
-     ],
-     "shot": "Quinn sits on an upturned crate in the paddock by day, the shoulder rig on one shoulder aimed at the camera, three fingers raised.",
-     "say": [
-      [
-       "quinn",
-       "{mynum}, talking head, take one. One line about the weekend. To the lens."
-      ]
-     ],
-     "v": [
-      {
-       "when": {
-        "res": {
-         "band": "win"
+  "greet": {
+    "0": {
+      "up": [
+        "{mynum}. Walk with me. Pretend I'm not here. Everyone's bad at that.",
+        "Keep doing whatever that was. The lens likes it.",
+        "You're the third rider. The other two are louder. I'm counting on you.",
+        {
+          "x": "Riders' meeting. Best room on tour. Everyone lies with a straight face.",
+          "at": "meeting"
         }
-       },
-       "say": [
-        [
-         "quinn",
-         "You won it. One line, to the lens. Make them quote it."
-        ]
-       ]
-      },
-      {
-       "when": {
-        "res": {
-         "band": "dnf"
+      ],
+      "flat": [
+        "Don't wave at the lens. Nobody waves at the lens.",
+        "Quinn. Wake Line. You've seen the rig. It's seen you.",
+        "Talk if you want. I'm rolling either way.",
+        {
+          "x": "You never signed. So I've got a lot of the back of your head.",
+          "when": {
+            "flag": "quinn_rel_no"
+          }
+        },
+        {
+          "x": "Give my lens heat, not polite paddock quotes.",
+          "when": {
+            "gate": false
+          }
+        },
+        {
+          "x": "Vos chrome looks sharp under lights. Watch the fine print.",
+          "when": {
+            "faction": "vos"
+          }
+        },
+        {
+          "x": "Underdog privateer against the factory trucks. Great arc.",
+          "when": {
+            "faction": "indie"
+          }
         }
-       },
-       "say": [
-        [
-         "quinn",
-         "Rough weekend. One line anyway. The rough ones air best."
-        ]
-       ]
-      },
-      {
-       "when": {
-        "res": {
-         "band": "back"
+      ],
+      "down": [
+        "Long day. Rig's heavy. Give me something easy.",
+        "Not now. I'm logging tape and my eyes are done.",
+        "You caught me with the rig on my hip. Rare. Don't tell anyone."
+      ],
+      "cold": [
+        "I'm working. You're in the background.",
+        "Rolling. Not on you.",
+        "If it's not for the lens, it can wait."
+      ]
+    },
+    "1": {
+      "up": [
+        "There's my third rider. Say something quotable. Or don't. Silence cuts well.",
+        "Hold still. The light just went good on you.",
+        "I've got you from three angles today. One's flattering.",
+        {
+          "x": "Your plate line aired. Over your worst lap. Sorry. Not sorry.",
+          "when": {
+            "flag": "quinn_tape_cocky"
+          }
+        },
+        {
+          "x": "Dropping Nico gave me the cold open for episode four.",
+          "when": {
+            "fork": {
+              "nico": "won"
+            }
+          }
+        },
+        {
+          "x": "Exposed the sabotage live? Best tape of the season.",
+          "when": {
+            "route": "g2:expose"
+          }
+        },
+        {
+          "x": "Turned down the fix on Sunday. Now that is an ending.",
+          "when": {
+            "route": "g4:clean"
+          }
         }
-       },
-       "say": [
-        [
-         "quinn",
-         "Not your weekend. Give me one line. I'll be kind in the edit."
-        ]
-       ]
-      }
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "\"Rory builds it. I try not to break it.\"",
-     "tone": "cool",
-     "fx": {
-      "flag": "quinn_tape_modest"
-     }
-    },
-    {
-     "t": "\"I'm coming for the plate. Air that.\"",
-     "tone": "wild",
-     "fx": {
-      "flag": "quinn_tape_cocky"
-     }
-    },
-    {
-     "t": "\"I was scared at the first turn. Every lap.\"",
-     "tone": "honest",
-     "fx": {
-      "t": 1,
-      "flag": "quinn_tape_honest"
-     }
-    }
-   ]
-  },
-  {
-   "id": "quinn_envelope",
-   "k": "quinn",
-   "title": "Behind the club",
-   "leg": "R2",
-   "wd": 5,
-   "slot": "n",
-   "in": "pat_show",
-   "scene": [
-    {
-     "bg": "@party",
-     "light": "night",
-     "who": [
-      [
-       "quinn",
-       "flat"
-      ]
-     ],
-     "shot": "Quinn stands in the dark by a beach club's kitchen door at night, the shoulder rig lowered, its red light just switched off.",
-     "cap": "After the set, Quinn is waiting by the kitchen door. The rig is on the hip now."
-    },
-    {
-     "bg": "@party",
-     "light": "night",
-     "who": [
-      [
-       "quinn",
-       "flat"
-      ]
-     ],
-     "shot": "Quinn leans against a beach club's back wall at night, the shoulder rig on the hip, stage light spilling from a doorway.",
-     "say": [
-      [
-       "quinn",
-       "You didn't see anything. Neither did I. Yet."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Ask Quinn to bury it",
-     "tone": "honest",
-     "need": {
-      "t": 40
-     },
-     "fx": {
-      "flag": "quinn_env_buried",
-      "b": 3
-     },
-     "r": "Quinn taps the rig twice. \"Buried. Not deleted.\""
-    },
-    {
-     "t": "Ask Quinn to bury it",
-     "tone": "honest",
-     "need": {
-      "tx": 39
-     },
-     "fx": {
-      "flag": "quinn_env_buried"
-     },
-     "r": "Quinn taps the rig twice. \"Buried. Not deleted.\""
-    }
-   ]
-  },
-  {
-   "id": "quinn_ep2",
-   "k": "quinn",
-   "title": "Episode two",
-   "leg": "R4",
-   "wd": 7,
-   "slot": "n",
-   "at": "@bar",
-   "when": {
-    "flag": "camille_back_sold"
-   },
-   "label": "Quinn, editing at the bar",
-   "scene": [
-    {
-     "bg": "@bar",
-     "light": "night",
-     "who": [
-      [
-       "quinn",
-       "cold"
-      ]
-     ],
-     "shot": "Quinn sits at the end of the fish camp's bar over the river at night, laptop glow on the face, rig on the next stool.",
-     "cap": "Quinn is cutting episode two at the end of the bar. Camille's back is in it."
-    },
-    {
-     "bg": "@bar",
-     "light": "night",
-     "who": [
-      [
-       "quinn",
-       "cold"
-      ]
-     ],
-     "shot": "Quinn turns on a stool at the fish camp's bar toward the camera at night, unsmiling, one taped finger on the closed laptop.",
-     "say": [
-      [
-       "quinn",
-       "I asked once if you were sure. You were. So it's in."
-      ]
-     ]
-    },
-    {
-     "bg": "@bar",
-     "light": "night",
-     "who": [
-      [
-       "quinn",
-       "cold"
-      ]
-     ],
-     "shot": "Quinn looks down at a plain glass of water on the fish camp's bar at night, the river dark below the stilts.",
-     "say": [
-      [
-       "quinn",
-       "It's true and it's good tape. I'll air it. I just hate who the hell brought it."
-      ]
-     ]
-    },
-    {
-     "bg": "@bar",
-     "light": "night",
-     "who": [
-      [
-       "quinn",
-       "cold"
-      ]
-     ],
-     "shot": "Quinn zips the shoulder rig into a padded case at the fish camp's bar at night, not looking up.",
-     "cap": "Quinn starts packing the rig. Doesn't look up."
-    }
-   ],
-   "ch": [
-    {
-     "t": "\"It's racing. It's true.\"",
-     "tone": "cool",
-     "fx": {
-      "b": -5
-     },
-     "r": "Quinn leaves without a goodnight."
-    },
-    {
-     "t": "\"I'm not proud of it.\"",
-     "tone": "honest",
-     "fx": {
-      "b": -5
-     },
-     "r": "\"Good. Don't be.\""
-    }
-   ]
-  },
-  {
-   "id": "quinn_villain_you",
-   "k": "quinn",
-   "title": "The villain",
-   "leg": "R7",
-   "wd": 3,
-   "slot": "n",
-   "at": "teamhotel",
-   "arc": "dark",
-   "label": "Quinn in the lobby",
-   "var": "quinn_villain",
-   "pri": 1,
-   "when": {
-    "quinnhold": true,
-    "tx": 49
-   },
-   "scene": [
-    {
-     "bg": "teamhotel",
-     "light": "night",
-     "who": [
-      [
-       "quinn",
-       "cold"
-      ]
-     ],
-     "shot": "Quinn sits alone at a low table in a hotel lobby at night, one small hard drive beside a laptop, its glow on the face.",
-     "cap": "Near midnight. Quinn has three drives in the bag. One is on the table. Yours."
-    },
-    {
-     "bg": "teamhotel",
-     "light": "night",
-     "who": [
-      [
-       "quinn",
-       "cold"
-      ]
-     ],
-     "shot": "Quinn taps the single hard drive on the lobby table at night, jaw set, the shoulder rig dark beside the laptop.",
-     "say": [
-      [
-       "quinn",
-       "The network wants a villain. You gave me the most tape. And I don't trust you."
-      ]
-     ],
-     "tag": [
-      "case"
-     ]
-    },
-    {
-     "bg": "teamhotel",
-     "light": "night",
-     "who": [
-      [
-       "quinn",
-       "cold"
-      ]
-     ],
-     "shot": "Quinn looks up from the lobby table at night, straight at the camera, one taped finger still on the drive.",
-     "say": [
-      [
-       "quinn",
-       "It airs raw in episode three. Unless you give me a reason. Make it a good one."
-      ]
-     ],
-     "tag": [
-      "case"
-     ],
-     "v": [
-      {
-       "when": {
-        "flag": "quinn_rel_sign"
-       },
-       "say": [
-        [
-         "quinn",
-         "You signed in Doha. I can air it raw. Give me a reason not to."
-        ]
-       ]
-      }
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Ask Quinn to bury yours",
-     "tone": "honest",
-     "need": {
-      "quinnhold": true
-     },
-     "odds": {
-      "base": -10.05,
-      "b": 0.1,
-      "t": 0.1
-     },
-     "win": {
-      "fx": {
-       "flag": "quinn_bury_yes",
-       "b": 3
-      },
-      "r": "Quinn turns the drive over twice. \"Not here. Not yet. But yes.\""
-     },
-     "lose": {
-      "fx": {
-       "flag": [
-        "quinn_aired",
-        "tr_case_tip"
-       ],
-       "b": -8
-      },
-      "r": "Quinn shakes {his:quinn} head and puts the drive in the network's bag."
-     }
-    },
-    {
-     "t": "Sign the release for your footage",
-     "tone": "bold",
-     "need": {
-      "quinnhold": true
-     },
-     "fx": {
-      "flag": [
-       "quinn_signed",
-       "quinn_buried"
       ],
-      "fol": 20000
-     },
-     "r": "Quinn reads it twice. \"Your words, my footage. Nobody owns you now.\""
+      "flat": [
+        "You don't want to talk about turn one.",
+        "I'm shooting buoys for cutaways. Thrilling. Distract me.",
+        "Rig's on the hip. That means we're just talking.",
+        {
+          "x": "You've got approval on your personal scenes. This isn't one. Probably.",
+          "when": {
+            "flag": "quinn_rel_deal"
+          }
+        },
+        {
+          "x": "You signed in Doha. So everything's usable. Even that face.",
+          "when": {
+            "flag": "quinn_rel_sign"
+          }
+        },
+        {
+          "x": "Quiet leverage on the culprit. Hard to cut, fun to watch.",
+          "when": {
+            "route": "g2:leverage"
+          }
+        },
+        {
+          "x": "That romance clip beat my trailer numbers. Impressive.",
+          "when": {
+            "route": "g3:leak"
+          }
+        }
+      ],
+      "down": [
+        "Network called. They want more crying. I said ask the riders.",
+        "Sit. I need five minutes where nobody's performing.",
+        "Shit tape all day. Everyone's being careful. You be careless."
+      ],
+      "cold": [
+        "I'll take your quote when you've got one.",
+        "I'm framing someone else.",
+        "Rig's up. Mouth's shut. Your turn to fill the silence."
+      ]
     },
-    {
-     "t": "Ask Quinn to pick someone else",
-     "tone": "cool",
-     "fx": {
-      "flag": "quinn_pointed",
-      "b": -4
-     },
-     "r": "Quinn writes a name in the notebook and turns it toward you. Not yours."
+    "2": {
+      "up": [
+        "Good light's on the left. I've been holding it for you.",
+        "You're the only one who forgets the rig's there. Keep forgetting.",
+        "I laughed at your talking head in the edit. Out loud. Twice.",
+        {
+          "x": "Parties are all performance. Stand with me and narrate it.",
+          "at": "@party"
+        },
+        {
+          "x": "Your honest one ran uncut. People wrote in. Nice people, mostly.",
+          "when": {
+            "flag": "quinn_tape_honest"
+          }
+        }
+      ],
+      "flat": [
+        "Rolling. Kidding. Mostly kidding.",
+        "Tell it badly. I'll fix it in the edit.",
+        "Nico gave me forty minutes today. I'll use nine seconds.",
+        "Camille gave me one word all day. The word was no.",
+        {
+          "x": "Pattaya's tape is still buried. Buried isn't deleted. Just so you know.",
+          "when": {
+            "flag": "quinn_env_buried"
+          }
+        },
+        {
+          "x": "Your modest line ran. Nobody believed it. Me least.",
+          "when": {
+            "flag": "quinn_tape_modest"
+          }
+        }
+      ],
+      "down": [
+        "I hate this part of the job. Sit with me while I hate it.",
+        "The network wants a villain. I keep giving them weather.",
+        "Rig's on my hip. Ask me something real.",
+        {
+          "x": "I named someone else for you at Toba. Still deciding if I'm sorry.",
+          "when": {
+            "flag": "quinn_pointed"
+          }
+        }
+      ],
+      "cold": [
+        "I'm not mad. I'm editing. It looks the same.",
+        "Interview's over. You didn't show up for it.",
+        "Say whatever you like. I'll cut it down to what you meant.",
+        {
+          "x": "I've got tape of you I wish I didn't. We both know it.",
+          "when": {
+            "flag": "quinn_holds",
+            "noflag": "quinn_buried"
+          }
+        }
+      ]
+    },
+    "3": {
+      "up": [
+        "The good light and you, at the same time. Suspicious.",
+        "Lens cap's on. That's for you. Don't make it weird.",
+        "I keep cutting you into scenes you weren't in. Professional problem.",
+        "Say something. I want it on the record that you made me laugh.",
+        "You. Good. I was running out of things to point the rig at.",
+        {
+          "x": "Nothing left on a drive with your name on it. Just this. Hi.",
+          "when": {
+            "flag": "quinn_buried"
+          }
+        }
+      ],
+      "flat": [
+        "Hi. That's it. That's the take.",
+        "I don't need a quote. Stand there.",
+        "You've got the face you get before you lie. Don't. I'll know.",
+        "Walk with me. I'll carry the rig, you carry the conversation.",
+        "I shot ninety hours this month. You're in forty of them. Coincidence.",
+        {
+          "x": "Meeting's a bore. Sit here and we'll mock the whiteboard.",
+          "at": "meeting"
+        }
+      ],
+      "down": [
+        "Shit day. Don't ask. Stand where the rig can't see you.",
+        "Network called. I hung up on them. Felt great. Feels less great now.",
+        "I don't want to film anything. Is that what quitting feels like?"
+      ],
+      "cold": [
+        "I'm hurt, and I'm working. You get the working half.",
+        "Not on the record. Not off it either.",
+        "I'll be fine. Give me the rest of the day."
+      ]
+    },
+    "-1": {
+      "up": [
+        "Smile. It doesn't change anything, but it cuts better.",
+        "You're good tape. You're just not good people. Right now.",
+        "I'm in a good mood. Don't spend it."
+      ],
+      "flat": [
+        "I'll film you. I won't talk to you.",
+        "You know how this ends. I air what's true.",
+        "Background. Stay in it."
+      ],
+      "down": [
+        "Not today. I've got nothing for you.",
+        "Too tired to stay angry. Don't take that as a yes.",
+        "Lens cap's on. Doesn't mean the door's open."
+      ],
+      "cold": [
+        "No.",
+        "Talk to the lens. I'm not here.",
+        "Every word you say is on tape. Choose fewer."
+      ]
     }
-   ]
   },
-  {
-   "id": "quinn_villain",
-   "k": "quinn",
-   "title": "The villain",
-   "leg": "R7",
-   "wd": 3,
-   "slot": "n",
-   "at": "teamhotel",
-   "arc": "dark",
-   "label": "Quinn in the lobby",
-   "var": "quinn_villain",
-   "scene": [
+  "chats": [
     {
-     "bg": "teamhotel",
-     "light": "night",
-     "who": [
-      [
-       "quinn",
-       "flat"
+      "id": "quinn_c_show",
+      "ask": "Ask what Wake Line is really about",
+      "st": 0,
+      "line": "Three riders, one plate, a season. Really it's about who lies to the lens first.",
+      "opts": [
+        {
+          "t": "\"Who's winning?\"",
+          "tone": "funny",
+          "fx": {
+            "b": 2
+          },
+          "r": "Quinn laughs, bang on cue. \"Nico. By a mile.\""
+        },
+        {
+          "t": "\"Not me.\"",
+          "tone": "honest",
+          "fx": {
+            "t": 2
+          },
+          "r": "\"Everybody says that. It's usually the first lie.\""
+        },
+        {
+          "t": "\"Why riders?\"",
+          "tone": "bold",
+          "fx": {
+            "t": 1,
+            "b": 1
+          },
+          "r": "\"You can't fake fast. Everything else, sure.\""
+        }
       ]
-     ],
-     "shot": "Quinn sits at a low hotel lobby table at night, three small hard drives in a row by a glowing laptop.",
-     "cap": "Near midnight in the lobby. Three drives on the table. One for each of you."
     },
     {
-     "bg": "teamhotel",
-     "light": "night",
-     "who": [
-      [
-       "quinn",
-       "flat"
+      "id": "quinn_c_news",
+      "ask": "Ask where Quinn learned to shoot",
+      "st": 1,
+      "when": {
+        "t": 30
+      },
+      "line": "Local news. Wrecks, fires, the county fair. Six years. Then they fired me.",
+      "opts": [
+        {
+          "t": "\"What for?\"",
+          "tone": "honest",
+          "fx": {
+            "t": 3
+          },
+          "r": "A drowned teenager. The mother on the dock. Quinn wouldn't air that face."
+        },
+        {
+          "t": "\"Their loss.\"",
+          "tone": "sweet",
+          "fx": {
+            "b": 2
+          }
+        },
+        {
+          "t": "\"Ever go back?\"",
+          "tone": "cool",
+          "fx": {
+            "t": 1
+          },
+          "r": "\"Drove past the station once. Kept driving.\""
+        }
       ]
-     ],
-     "shot": "Quinn rests taped fingers on three small hard drives on the lobby table at night, looking straight at the camera.",
-     "say": [
-      [
-       "quinn",
-       "The network wants a villain by Sunday. One of you three. Their word, not mine."
-      ]
-     ]
     },
     {
-     "bg": "teamhotel",
-     "light": "night",
-     "who": [
-      [
-       "quinn",
-       "cold"
+      "id": "quinn_c_streamer",
+      "ask": "Ask why Quinn doesn't just quit",
+      "st": 2,
+      "when": {
+        "t": 50
+      },
+      "line": "Two more seasons, or I pay back the advance. The advance is my goddamn house.",
+      "opts": [
+        {
+          "t": "\"Then make it great.\"",
+          "tone": "bold",
+          "fx": {
+            "b": 2
+          }
+        },
+        {
+          "t": "\"Make your own film.\"",
+          "tone": "wild",
+          "fx": {
+            "t": 2
+          },
+          "r": "\"With what? You?\" Quinn laughs. It doesn't sound like a no."
+        },
+        {
+          "t": "\"So they own your front door.\"",
+          "tone": "honest",
+          "fx": {
+            "t": 3
+          },
+          "r": "\"And the windows. I rent the view.\""
+        }
       ]
-     ],
-     "shot": "Quinn slides one hard drive apart from the others on the lobby table at night, eyes on it, not smiling.",
-     "say": [
-      [
-       "quinn",
-       "Nico, an envelope, a club in Pattaya. Twelve clean seconds. They love it."
+    },
+    {
+      "id": "quinn_c_drive",
+      "ask": "Ask what happens to everything Quinn shoots",
+      "st": 2,
+      "when": {
+        "t": 70
+      },
+      "line": "What doesn't air goes on one drive, labelled by person. Yours is the thickest.",
+      "opts": [
+        {
+          "t": "\"Why keep it?\"",
+          "tone": "honest",
+          "fx": {
+            "t": 3
+          },
+          "r": "\"One day somebody lies about you. I'll have the truth.\""
+        },
+        {
+          "t": "\"What's on mine?\"",
+          "tone": "bold",
+          "fx": {
+            "b": 1
+          },
+          "r": "\"Everything. Some of it's even good.\""
+        },
+        {
+          "t": "\"Show me some day.\"",
+          "tone": "sweet",
+          "fx": {
+            "b": 2
+          }
+        }
       ]
-     ],
-     "v": [
+    },
+    {
+      "id": "quinn_c_envelope",
+      "ask": "Ask Quinn about the Pattaya tape",
+      "st": 1,
+      "when": {
+        "t": 60,
+        "flag": "nico_envelope_seen",
+        "noflag": "pat_card_tan",
+        "rnd": 3,
+        "rndx": 7
+      },
+      "line": "Teo, Nico, an envelope, a kitchen door. Twelve seconds. Clean as a confession.",
+      "opts": [
+        {
+          "t": "\"Make me a copy.\"",
+          "tone": "bold",
+          "fx": {
+            "card": "pat_card_envelope"
+          },
+          "r": "Quinn makes the copy. \"Evidence, not gossip. Use it like that.\""
+        },
+        {
+          "t": "\"Keep it where it is.\"",
+          "tone": "honest",
+          "fx": {
+            "t": 2,
+            "b": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "quinn_c_burn",
+      "ask": "Ask Quinn about the drive with your name on it",
+      "st": 2,
+      "when": {
+        "quinnhold": true,
+        "rnd": 8,
+        "t": 70,
+        "b": 40,
+        "noflag": "quinn_bury_yes",
+        "seen": "quinn_villain"
+      },
+      "line": "You want it gone. Say it plainly. I like plain.",
+      "opts": [
+        {
+          "t": "\"Burn it. Please.\"",
+          "tone": "honest",
+          "fx": {
+            "flag": "quinn_bury_yes",
+            "t": 2
+          },
+          "r": "Quinn nods once. \"Not here. Somewhere with a fire.\""
+        },
+        {
+          "t": "\"Keep it. Air it if you have to.\"",
+          "tone": "bold",
+          "fx": {
+            "t": 4
+          },
+          "r": "Quinn stares. \"Nobody's ever said that to me.\""
+        }
+      ]
+    },
+    {
+      "id": "quinn_c_season",
+      "ask": "Ask what the show makes of you",
+      "st": 1,
+      "line": "You're the one who doesn't perform. The network hates it. The audience doesn't.",
+      "opts": [
+        {
+          "t": "\"I perform. Badly.\"",
+          "tone": "funny",
+          "fx": {
+            "b": 2
+          },
+          "r": "Quinn laughs at exactly the right moment. As always."
+        },
+        {
+          "t": "\"What do you make of me?\"",
+          "tone": "honest",
+          "fx": {
+            "t": 2
+          },
+          "r": "\"I'll tell you in the edit.\""
+        },
+        {
+          "t": "\"I don't care what they think.\"",
+          "tone": "cool",
+          "fx": {},
+          "r": "\"Everyone says that to the lens. Everyone.\""
+        }
+      ]
+    },
+    {
+      "id": "quinn_c_back",
+      "ask": "Ask Quinn for one fair take",
+      "st": -1,
+      "line": "Fair? Fine. One take, no edits. Go.",
+      "opts": [
+        {
+          "t": "\"I was wrong. That's the take.\"",
+          "tone": "honest",
+          "fx": {
+            "t": 12,
+            "b": 2
+          },
+          "r": "Quinn caps the lens. \"Okay. That's usable.\""
+        },
+        {
+          "t": "\"You weren't fair to me either.\"",
+          "tone": "bold",
+          "fx": {
+            "t": 6
+          },
+          "r": "\"Maybe. Keep going.\""
+        }
+      ]
+    }
+  ],
+  "react": {
+    "listen": {
+      "up": [
+        "Most people talk to fill the gap. You don't. Noted.",
+        "That's the bit. Nobody ever gives me the bit."
+      ],
+      "flat": [
+        "Keep going. Both eyes, no lens."
+      ],
+      "down": [
+        "Huh. I'm usually the one asking. Strange chair."
+      ]
+    },
+    "joke": {
+      "up": [
+        "Ha! Right on time. You'd be good in an edit bay."
+      ],
+      "flat": [
+        "That's a seven. In this paddock, that's a ten."
+      ],
+      "down": [
+        "Funny. I'll laugh later. I'm banking it."
+      ]
+    },
+    "flirt": {
+      "up": [
+        "Careful. I keep everything I shoot.",
+        "Dangerous line to drop while my mic pack is clipped on.",
+        "Keep that voice low. That part is not for the network."
+      ],
+      "flat": [
+        "Say that again, but to the lens. No. Don't. Keep it.",
+        "Smooth. If I leave the camera shut, do you say it again?"
+      ],
+      "down": [
+        "Bad light for that. I'll want a better take."
+      ]
+    }
+  },
+  "race": {
+    "win": [
+      "Good tape.",
       {
-       "when": {
-        "flag": [
-         "nico_covered",
-         "camille_back_sold"
-        ]
-       },
-       "say": [
-        [
-         "quinn",
-         "Camille crawling up a ramp at Daytona. Somebody sold it. They love it."
-        ]
-       ]
+        "x": "Camille's face when you crossed the line. I'll live off that shot for a month.",
+        "when": {
+          "ahead": "camille"
+        }
       },
       {
-       "when": {
-        "flag": "nico_exposed"
-       },
-       "say": [
-        [
-         "quinn",
-         "Nico, again. The rip clip, then the envelope. They love a fall."
-        ]
-       ]
+        "x": "Nico's already telling my lens it was luck. Good tape all round.",
+        "when": {
+          "ahead": "nico"
+        }
       }
-     ]
-    },
-    {
-     "bg": "teamhotel",
-     "light": "night",
-     "who": [
-      [
-       "quinn",
-       "flat"
-      ]
-     ],
-     "shot": "Quinn leans back in a lobby armchair at night, arms folded, the shoulder rig dark on the next seat.",
-     "say": [
-      [
-       "quinn",
-       "And there's a drive with your name on it. It stays in the bag. For now."
-      ]
-     ],
-     "v": [
+    ],
+    "pod": [
+      "Again, but closer to the lens.",
       {
-       "when": {
-        "quinnhold": false
-       },
-       "say": [
-        [
-         "quinn",
-         "Yours is just racing and bad jokes. Nothing I'd sell. Lucky you."
-        ]
-       ]
+        "x": "Nico saw you go by. I got the face. Again, closer, grin like you meant it.",
+        "when": {
+          "ahead": "nico"
+        }
       }
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Ask Quinn to bury yours",
-     "tone": "honest",
-     "need": {
-      "quinnhold": true
-     },
-     "odds": {
-      "base": -10.05,
-      "b": 0.1,
-      "t": 0.1
-     },
-     "win": {
-      "fx": {
-       "flag": "quinn_bury_yes",
-       "b": 3
-      },
-      "r": "Quinn turns the drive over twice. \"Not here. Not yet. But yes.\""
-     },
-     "lose": {
-      "fx": {
-       "b": -2
-      },
-      "r": "\"Ask me when you trust me more than the network does.\""
-     }
-    },
-    {
-     "t": "Sign the release for your footage",
-     "tone": "bold",
-     "need": {
-      "quinnhold": true
-     },
-     "fx": {
-      "flag": [
-       "quinn_signed",
-       "quinn_buried"
-      ],
-      "fol": 20000
-     },
-     "r": "Quinn reads it twice. \"Your words, my footage. Nobody owns you now.\""
-    },
-    {
-     "t": "\"Make the water the villain.\"",
-     "tone": "funny",
-     "fx": {
-      "t": 3
-     },
-     "r": "Quinn laughs. \"The network will hate it. Maybe that's the point.\""
-    },
-    {
-     "t": "\"Air whoever. It's your show.\"",
-     "tone": "cool",
-     "need": {
-      "quinnhold": false
-     },
-     "fx": {
-      "b": -2
-     }
-    }
-   ]
-  },
-  {
-   "id": "quinn_burn",
-   "k": "quinn",
-   "title": "The fire barrel",
-   "leg": "R9",
-   "wd": 4,
-   "slot": "e",
-   "at": "@pits",
-   "arc": "gesture",
-   "label": "Quinn by the fire barrel",
-   "when": {
-    "quinnhold": true,
-    "flag": "quinn_bury_yes",
-    "noflag": "quinn_buried"
-   },
-   "fx": {
-    "flag": "quinn_buried",
-    "rom": 1,
-    "cue": "quinn_burn_kiss"
-   },
-   "scene": [
-    {
-     "bg": "@pits",
-     "light": "dim",
-     "who": [
-      [
-       "quinn",
-       "flat"
-      ]
-     ],
-     "shot": "Quinn stands by a rusty fire barrel at the paddock's edge at dusk, the shoulder rig on the ground, a hard drive in hand.",
-     "cap": "Crown motos done. Quinn is waiting at a fire barrel behind the canopies."
-    },
-    {
-     "bg": "@pits",
-     "light": "dim",
-     "who": [
-      [
-       "quinn",
-       "flat"
-      ]
-     ],
-     "shot": "Quinn holds a small hard drive over the glowing fire barrel at dusk, looking at the camera, not at the flames.",
-     "say": [
-      [
-       "quinn",
-       "Every bad second of your season. I logged all of it. I'm good at my job."
-      ]
-     ]
-    },
-    {
-     "bg": "@pits",
-     "light": "dim",
-     "who": [
-      [
-       "quinn",
-       "down"
-      ]
-     ],
-     "shot": "Quinn drops a small hard drive into the fire barrel at dusk, sparks lifting, the lake going dark beyond the canopies.",
-     "cap": "It goes in without a sound. For once, Quinn doesn't film it."
-    }
-   ]
-  },
-  {
-   "id": "quinn_burn_kiss",
-   "k": "quinn",
-   "title": "The fire barrel",
-   "leg": "R9",
-   "wd": 4,
-   "slot": "e",
-   "at": "@pits",
-   "limit": "kiss",
-   "when": {
-    "seen": "quinn_burn"
-   },
-   "scene": [
-    {
-     "bg": "@pits",
-     "light": "dim",
-     "who": [
-      [
-       "quinn",
-       "up"
-      ]
-     ],
-     "shot": "Quinn stands close by the fire barrel at dusk, face lit orange, the shoulder rig still on the ground, smiling.",
-     "say": [
-      [
-       "quinn",
-       "There. Nothing on you. First time we've ever just been two people."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Kiss Quinn by the barrel",
-     "heart": true,
-     "tone": "wild",
-     "fx": {
-      "sp": 10,
-      "rom": 2
-     },
-     "then": [
+    ],
+    "pts": [
+      "Don't fix your face. That's the face I want.",
       {
-       "kind": "kiss",
-       "who": [
-        [
-         "quinn",
-         "up"
-        ]
-       ],
-       "cap": "Quinn kisses you first, and doesn't reach for the rig after."
+        "x": "Behind Camille. Look at the lens like you mind.",
+        "when": {
+          "behind": "camille"
+        }
       }
-     ]
-    },
-    {
-     "t": "Watch it burn out, then walk back",
-     "tone": "honest",
-     "fx": {
-      "b": 4,
-      "t": 4
-     },
-     "r": "You stay until the barrel is ash. Quinn walks you back without a word."
-    }
-   ]
-  },
-  {
-   "id": "quinn_burn_r7",
-   "k": "quinn",
-   "title": "The fire barrel",
-   "leg": "R7",
-   "wd": 7,
-   "slot": "n",
-   "at": "@pits",
-   "label": "Quinn by the fire barrel",
-   "when": {
-    "quinnhold": true,
-    "flag": "quinn_bury_yes"
-   },
-   "fx": {
-    "rom": 1
-   },
-   "scene": [
-    {
-     "bg": "@pits",
-     "light": "night",
-     "who": [
-      [
-       "quinn",
-       "flat"
-      ]
-     ],
-     "shot": "Quinn waits beside a rusty fire barrel at the paddock's edge at night, pines dark behind, a small hard drive between taped fingers.",
-     "cap": "Late, and the paddock is packing up. Quinn has lit a barrel."
-    },
-    {
-     "bg": "@pits",
-     "light": "night",
-     "who": [
-      [
-       "quinn",
-       "flat"
-      ]
-     ],
-     "shot": "Quinn turns a small hard drive over by the glowing fire barrel at night, the lake black beyond the pines.",
-     "say": [
-      [
-       "quinn",
-       "Episode three's cut. Your drive's not in it. In a minute it's not anywhere."
-      ]
-     ]
-    },
-    {
-     "bg": "@pits",
-     "light": "night",
-     "who": [
-      [
-       "quinn",
-       "down"
-      ]
-     ],
-     "shot": "Quinn drops a small hard drive into the fire barrel at night, sparks rising toward the pines.",
-     "cap": "The drive goes in. Quinn watches it burn, not you, the whole time."
-    },
-    {
-     "bg": "@pits",
-     "light": "night",
-     "who": [
-      [
-       "quinn",
-       "up"
-      ]
-     ],
-     "shot": "Quinn stands by the fire barrel at night, face lit orange, hands in pockets, the shoulder rig nowhere in sight.",
-     "say": [
-      [
-       "quinn",
-       "I'd kiss you. Not here, not on this lake. Ask me again at Havasu."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "\"Havasu, then.\"",
-     "tone": "wild",
-     "fx": {
-      "flag": [
-       "quinn_buried",
-       "quinn_burned_r7"
-      ],
-      "sp": 6
-     }
-    },
-    {
-     "t": "Watch the barrel burn down",
-     "tone": "honest",
-     "fx": {
-      "flag": [
-       "quinn_buried",
-       "quinn_burned_r7"
-      ],
-      "b": 4
-     },
-     "r": "You stand together until the sparks stop. Nobody films anything."
-    }
-   ]
-  },
-  {
-   "id": "quinn_barrel",
-   "k": "quinn",
-   "title": "Asked again",
-   "leg": "R9",
-   "wd": 4,
-   "slot": "e",
-   "at": "@pits",
-   "limit": "kiss",
-   "label": "Quinn by a cold barrel",
-   "when": {
-    "flag": "quinn_burned_r7"
-   },
-   "scene": [
-    {
-     "bg": "@pits",
-     "light": "dim",
-     "who": [
-      [
-       "quinn",
-       "flat"
-      ]
-     ],
-     "shot": "Quinn sits on an upturned crate by a cold fire barrel at the paddock's edge at dusk, the lake copper beyond the canopies.",
-     "cap": "Crown motos done. Quinn is at a barrel again. No drive this time."
-    },
-    {
-     "bg": "@pits",
-     "light": "dim",
-     "who": [
-      [
-       "quinn",
-       "up"
-      ]
-     ],
-     "shot": "Quinn stands up from the crate by the cold barrel at dusk, grinning, the shoulder rig left behind on the crate.",
-     "say": [
-      [
-       "quinn",
-       "You were going to ask again. Well. You walked over. That counts."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Kiss Quinn",
-     "heart": true,
-     "tone": "wild",
-     "fx": {
-      "sp": 10,
-      "rom": 2
-     },
-     "then": [
+    ],
+    "back": [
+      "That's the episode.",
       {
-       "kind": "kiss",
-       "who": [
-        [
-         "quinn",
-         "up"
-        ]
-       ],
-       "cap": "Quinn kisses you first, and doesn't reach for the rig after."
+        "x": "Nico talked about you for an hour. Loudly. That's the episode.",
+        "when": {
+          "behind": "nico"
+        }
       }
-     ]
-    },
-    {
-     "t": "\"Not yet. Walk with me.\"",
-     "tone": "sweet",
-     "fx": {
-      "b": 3
-     },
-     "r": "Quinn picks up the rig and leaves it switched off."
-    }
-   ]
-  },
-  {
-   "id": "quinn_barrel_clean",
-   "k": "quinn",
-   "title": "Nothing to burn",
-   "leg": "R9",
-   "wd": 4,
-   "slot": "e",
-   "at": "@pits",
-   "limit": "kiss",
-   "label": "Quinn by the fire barrel",
-   "when": {
-    "quinnhold": false,
-    "sp": 30,
-    "noflag": [
-     "quinn_burned_r7",
-     "quinn_bury_yes"
+    ],
+    "dnf": [
+      "Rig's down. Are you okay? Not for the show. For me."
+    ],
+    "crash": [
+      "I got all of it. Then I dropped the rig and ran. Second one there.",
+      "Med tent. I'm second in line. Rory's always first."
     ]
-   },
-   "fx": {
-    "rom": 1
-   },
-   "scene": [
+  },
+  "epi": [
     {
-     "bg": "@pits",
-     "light": "dim",
-     "who": [
-      [
-       "quinn",
-       "flat"
-      ]
-     ],
-     "shot": "Quinn feeds scrap wood into a rusty fire barrel at the paddock's edge at dusk, the shoulder rig on the hip, the lake copper beyond.",
-     "cap": "Crown motos done. Quinn has lit a barrel. There's nothing in it but wood."
-    },
-    {
-     "bg": "@pits",
-     "light": "dim",
-     "who": [
-      [
-       "quinn",
-       "up"
-      ]
-     ],
-     "shot": "Quinn looks up from the fire barrel toward the camera at dusk, face lit orange, half a grin.",
-     "say": [
-      [
-       "quinn",
-       "Nothing of yours to burn. You walked over anyway. Noted."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Kiss Quinn by the fire",
-     "heart": true,
-     "tone": "wild",
-     "fx": {
-      "sp": 10,
-      "rom": 2
-     },
-     "then": [
-      {
-       "kind": "kiss",
-       "who": [
-        [
-         "quinn",
-         "up"
+      "when": {
+        "pinched": true
+      },
+      "x": "The finale's an interview room. I shot it from the corridor.",
+      "card": {
+        "pic": "bailslip",
+        "lines": [
+          "Wake Line's last episode is a closed door and a long corridor.",
+          "Quinn never shows your face in it. The network asks why. No answer."
         ]
-       ],
-       "cap": "Quinn kisses you first, then laughs into it. Nobody's rolling."
       }
-     ]
     },
     {
-     "t": "Sit and feed the fire",
-     "tone": "funny",
-     "fx": {
-      "b": 3
-     },
-     "r": "You burn a whole crate of scrap. Quinn narrates it like a nature film."
-    }
-   ]
-  },
-  {
-   "id": "quinn_finale",
-   "k": "quinn",
-   "title": "The last interview",
-   "leg": "R9",
-   "in": "hav_shore",
-   "fx": {
-    "flag": "quinn_lastword"
-   },
-   "scene": [
-    {
-     "bg": "hav:coppercove",
-     "light": "dim",
-     "who": [
-      [
-       "quinn",
-       "flat"
-      ]
-     ],
-     "shot": "Quinn sits on a lakeside bench at dusk, the shoulder rig beside on the bench, red light on, aimed at the camera.",
-     "cap": "Quinn's last interview of the season. The rig sits on the bench, rolling."
-    },
-    {
-     "bg": "hav:coppercove",
-     "light": "dim",
-     "who": [
-      [
-       "quinn",
-       "up"
-      ]
-     ],
-     "shot": "Quinn leans forward on the shore bench at dusk, elbows on knees, looking at the camera, not the rig.",
-     "say": [
-      [
-       "quinn",
-       "Last question. Was it worth it? Say it to me, not the lens."
-      ]
-     ],
-     "v": [
-      {
-       "when": {
-        "flag": "quinn_buried"
-       },
-       "say": [
-        [
-         "quinn",
-         "No drive left to fill. So this one's just for me. Was it worth it?"
+      "when": {
+        "rom": [
+          3,
+          5
         ]
-       ]
+      },
+      "x": "Rig's in the closet. Mostly. Hold still, the light's good.",
+      "card": {
+        "pic": "twocoffees",
+        "lines": [
+          "Quinn turns down a third season and keeps the house anyway.",
+          "The best footage of the year is on a phone. Nobody else sees it."
+        ]
       }
-     ]
-    }
-   ]
-  }
- ],
- "texts": [
-  {
-   "id": "quinn_t_throw2",
-   "k": "quinn",
-   "leg": "R2",
-   "when": {
-    "flag": "pat_throw_r2",
-    "throw": "obvious",
-    "wd": 7,
-    "slot": "n"
-   },
-   "text": "Moto two, last lap. I was on the long lens. You lifted. It's on a drive now.",
-   "opts": [
-    {
-     "t": "\"What do you want for it?\"",
-     "tone": "cool",
-     "fx": {
-      "flag": "quinn_holds",
-      "t": -2,
-      "cx": 1
-     }
     },
     {
-     "t": "\"Okay.\"",
-     "fx": {
-      "flag": "quinn_holds",
-      "cx": 1
-     }
+      "when": {
+        "flag": "quinn_buried",
+        "t": 60
+      },
+      "x": "My film. My money. You're in it, as you are. Sorry.",
+      "card": {
+        "pic": "lenscap",
+        "lines": [
+          "Quinn walks out on the streamer and pays back the advance the hard way.",
+          "The film is Quinn's own. You're in it, as you are."
+        ]
+      }
+    },
+    {
+      "x": "Never sold it. Never aired it. It's yours.",
+      "card": {
+        "pic": "print",
+        "lines": [
+          "At Christmas a flat parcel comes. One black-and-white print, unsigned.",
+          "Your wake across flat water, the morning before anyone was watching."
+        ]
+      }
     }
-   ]
+  ],
+  "beats": [
+    {
+      "id": "quinn_release",
+      "k": "quinn",
+      "title": "The release",
+      "leg": "R1",
+      "wd": 1,
+      "slot": "e",
+      "at": "@pits",
+      "label": "A lens on the quay",
+      "scene": [
+        {
+          "bg": "@pits",
+          "light": "night",
+          "who": [
+            [
+              "quinn",
+              "up"
+            ]
+          ],
+          "shot": "Quinn walks along the quay at night under the canopy work lights, the shoulder rig up, its small red light on, aimed at the camera.",
+          "cap": "First night in Doha. A lens follows you down the quay."
+        },
+        {
+          "bg": "@pits",
+          "light": "night",
+          "who": [
+            [
+              "quinn",
+              "up"
+            ]
+          ],
+          "shot": "Quinn lowers the shoulder rig under the canopy work lights at night, grinning, tape on two fingers, the basin black behind.",
+          "say": [
+            [
+              "quinn",
+              "Wake Line. I follow three riders for a season. You're the third."
+            ]
+          ]
+        },
+        {
+          "bg": "@pits",
+          "light": "night",
+          "who": [
+            [
+              "quinn",
+              "flat"
+            ]
+          ],
+          "shot": "Quinn taps a folded sheet of blurred print against one palm under the canopy work lights at night, eyebrows up.",
+          "say": [
+            [
+              "quinn",
+              "Release. Sign, and I use your face. Don't, and I film the back of your head."
+            ]
+          ]
+        },
+        {
+          "bg": "@pits",
+          "light": "night",
+          "who": [
+            [
+              "quinn",
+              "up"
+            ]
+          ],
+          "shot": "Quinn leans on a stack of tyres under the canopy work lights at night, the shoulder rig resting on one shoulder, waiting.",
+          "say": [
+            [
+              "quinn",
+              "Camille signed without reading. Nico's lawyer read it twice. Your move."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Sign it",
+          "tone": "bold",
+          "fx": {
+            "fol": 1000,
+            "b": 3,
+            "flag": "quinn_rel_sign"
+          },
+          "r": "Quinn folds the release away. \"Welcome to the show.\""
+        },
+        {
+          "t": "\"Film the back of my head, then.\"",
+          "tone": "funny",
+          "fx": {
+            "t": 2,
+            "flag": "quinn_rel_no"
+          },
+          "r": "Quinn laughs. The rig goes back up anyway."
+        },
+        {
+          "t": "Sign, if I approve my personal scenes",
+          "tone": "honest",
+          "fx": {
+            "t": 5,
+            "flag": "quinn_rel_deal"
+          },
+          "r": "Quinn crosses out a clause and initials it. \"Personal means personal. Deal.\""
+        }
+      ]
+    },
+    {
+      "id": "quinn_head",
+      "k": "quinn",
+      "title": "Talking head",
+      "leg": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8"
+      ],
+      "wd": 7,
+      "slot": "a",
+      "ev": "post",
+      "rep": "leg",
+      "scene": [
+        {
+          "bg": "@pits",
+          "who": [
+            [
+              "quinn",
+              "flat"
+            ]
+          ],
+          "shot": "Quinn sits on an upturned crate in the paddock by day, the shoulder rig on one shoulder aimed at the camera, three fingers raised.",
+          "say": [
+            [
+              "quinn",
+              "{mynum}, talking head, take one. One line about the weekend. To the lens."
+            ]
+          ],
+          "v": [
+            {
+              "when": {
+                "res": {
+                  "band": "win"
+                }
+              },
+              "say": [
+                [
+                  "quinn",
+                  "You won it. One line, to the lens. Make them quote it."
+                ]
+              ]
+            },
+            {
+              "when": {
+                "res": {
+                  "band": "dnf"
+                }
+              },
+              "say": [
+                [
+                  "quinn",
+                  "Rough weekend. One line anyway. The rough ones air best."
+                ]
+              ]
+            },
+            {
+              "when": {
+                "res": {
+                  "band": "back"
+                }
+              },
+              "say": [
+                [
+                  "quinn",
+                  "Not your weekend. Give me one line. I'll be kind in the edit."
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "\"Rory builds it. I try not to break it.\"",
+          "tone": "cool",
+          "fx": {
+            "flag": "quinn_tape_modest"
+          }
+        },
+        {
+          "t": "\"I'm coming for the plate. Air that.\"",
+          "tone": "wild",
+          "fx": {
+            "flag": "quinn_tape_cocky"
+          }
+        },
+        {
+          "t": "\"I was scared at the first turn. Every lap.\"",
+          "tone": "honest",
+          "fx": {
+            "t": 1,
+            "flag": "quinn_tape_honest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "quinn_envelope",
+      "k": "quinn",
+      "title": "Behind the club",
+      "leg": "R2",
+      "wd": 5,
+      "slot": "n",
+      "in": "pat_show",
+      "scene": [
+        {
+          "bg": "@party",
+          "light": "night",
+          "who": [
+            [
+              "quinn",
+              "flat"
+            ]
+          ],
+          "shot": "Quinn stands in the dark by a beach club's kitchen door at night, the shoulder rig lowered, its red light just switched off.",
+          "cap": "After the set, Quinn is waiting by the kitchen door. The rig is on the hip now."
+        },
+        {
+          "bg": "@party",
+          "light": "night",
+          "who": [
+            [
+              "quinn",
+              "flat"
+            ]
+          ],
+          "shot": "Quinn leans against a beach club's back wall at night, the shoulder rig on the hip, stage light spilling from a doorway.",
+          "say": [
+            [
+              "quinn",
+              "You didn't see anything. Neither did I. Yet."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Ask Quinn to bury it",
+          "tone": "honest",
+          "need": {
+            "t": 40
+          },
+          "fx": {
+            "flag": "quinn_env_buried",
+            "b": 3
+          },
+          "r": "Quinn taps the rig twice. \"Buried. Not deleted.\""
+        },
+        {
+          "t": "Ask Quinn to bury it",
+          "tone": "honest",
+          "need": {
+            "tx": 39
+          },
+          "fx": {
+            "flag": "quinn_env_buried"
+          },
+          "r": "Quinn taps the rig twice. \"Buried. Not deleted.\""
+        }
+      ]
+    },
+    {
+      "id": "quinn_ep2",
+      "k": "quinn",
+      "title": "Episode two",
+      "leg": "R4",
+      "wd": 7,
+      "slot": "n",
+      "at": "@bar",
+      "when": {
+        "flag": "camille_back_sold"
+      },
+      "label": "Quinn, editing at the bar",
+      "scene": [
+        {
+          "bg": "@bar",
+          "light": "night",
+          "who": [
+            [
+              "quinn",
+              "cold"
+            ]
+          ],
+          "shot": "Quinn sits at the end of the fish camp's bar over the river at night, laptop glow on the face, rig on the next stool.",
+          "cap": "Quinn is cutting episode two at the end of the bar. Camille's back is in it."
+        },
+        {
+          "bg": "@bar",
+          "light": "night",
+          "who": [
+            [
+              "quinn",
+              "cold"
+            ]
+          ],
+          "shot": "Quinn turns on a stool at the fish camp's bar toward the camera at night, unsmiling, one taped finger on the closed laptop.",
+          "say": [
+            [
+              "quinn",
+              "I asked once if you were sure. You were. So it's in."
+            ]
+          ]
+        },
+        {
+          "bg": "@bar",
+          "light": "night",
+          "who": [
+            [
+              "quinn",
+              "cold"
+            ]
+          ],
+          "shot": "Quinn looks down at a plain glass of water on the fish camp's bar at night, the river dark below the stilts.",
+          "say": [
+            [
+              "quinn",
+              "It's true and it's good tape. I'll air it. I just hate who the hell brought it."
+            ]
+          ]
+        },
+        {
+          "bg": "@bar",
+          "light": "night",
+          "who": [
+            [
+              "quinn",
+              "cold"
+            ]
+          ],
+          "shot": "Quinn zips the shoulder rig into a padded case at the fish camp's bar at night, not looking up.",
+          "cap": "Quinn starts packing the rig. Doesn't look up."
+        }
+      ],
+      "ch": [
+        {
+          "t": "\"It's racing. It's true.\"",
+          "tone": "cool",
+          "fx": {
+            "b": -5
+          },
+          "r": "Quinn leaves without a goodnight."
+        },
+        {
+          "t": "\"I'm not proud of it.\"",
+          "tone": "honest",
+          "fx": {
+            "b": -5
+          },
+          "r": "\"Good. Don't be.\""
+        }
+      ]
+    },
+    {
+      "id": "quinn_villain_you",
+      "k": "quinn",
+      "title": "The villain",
+      "leg": "R7",
+      "wd": 3,
+      "slot": "n",
+      "at": "teamhotel",
+      "arc": "dark",
+      "label": "Quinn in the lobby",
+      "var": "quinn_villain",
+      "pri": 1,
+      "when": {
+        "quinnhold": true,
+        "tx": 49
+      },
+      "scene": [
+        {
+          "bg": "teamhotel",
+          "light": "night",
+          "who": [
+            [
+              "quinn",
+              "cold"
+            ]
+          ],
+          "shot": "Quinn sits alone at a low table in a hotel lobby at night, one small hard drive beside a laptop, its glow on the face.",
+          "cap": "Near midnight. Quinn has three drives in the bag. One is on the table. Yours."
+        },
+        {
+          "bg": "teamhotel",
+          "light": "night",
+          "who": [
+            [
+              "quinn",
+              "cold"
+            ]
+          ],
+          "shot": "Quinn taps the single hard drive on the lobby table at night, jaw set, the shoulder rig dark beside the laptop.",
+          "say": [
+            [
+              "quinn",
+              "The network wants a villain. You gave me the most tape. And I don't trust you."
+            ]
+          ],
+          "tag": [
+            "case"
+          ]
+        },
+        {
+          "bg": "teamhotel",
+          "light": "night",
+          "who": [
+            [
+              "quinn",
+              "cold"
+            ]
+          ],
+          "shot": "Quinn looks up from the lobby table at night, straight at the camera, one taped finger still on the drive.",
+          "say": [
+            [
+              "quinn",
+              "It airs raw in episode three. Unless you give me a reason. Make it a good one."
+            ]
+          ],
+          "tag": [
+            "case"
+          ],
+          "v": [
+            {
+              "when": {
+                "flag": "quinn_rel_sign"
+              },
+              "say": [
+                [
+                  "quinn",
+                  "You signed in Doha. I can air it raw. Give me a reason not to."
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Ask Quinn to bury yours",
+          "tone": "honest",
+          "need": {
+            "quinnhold": true
+          },
+          "odds": {
+            "base": -10.05,
+            "b": 0.1,
+            "t": 0.1
+          },
+          "win": {
+            "fx": {
+              "flag": "quinn_bury_yes",
+              "b": 3
+            },
+            "r": "Quinn turns the drive over twice. \"Not here. Not yet. But yes.\""
+          },
+          "lose": {
+            "fx": {
+              "flag": [
+                "quinn_aired",
+                "tr_case_tip"
+              ],
+              "b": -8
+            },
+            "r": "Quinn shakes {his:quinn} head and puts the drive in the network's bag."
+          }
+        },
+        {
+          "t": "Sign the release for your footage",
+          "tone": "bold",
+          "need": {
+            "quinnhold": true
+          },
+          "fx": {
+            "flag": [
+              "quinn_signed",
+              "quinn_buried"
+            ],
+            "fol": 20000
+          },
+          "r": "Quinn reads it twice. \"Your words, my footage. Nobody owns you now.\""
+        },
+        {
+          "t": "Ask Quinn to pick someone else",
+          "tone": "cool",
+          "fx": {
+            "flag": "quinn_pointed",
+            "b": -4
+          },
+          "r": "Quinn writes a name in the notebook and turns it toward you. Not yours."
+        }
+      ]
+    },
+    {
+      "id": "quinn_villain",
+      "k": "quinn",
+      "title": "The villain",
+      "leg": "R7",
+      "wd": 3,
+      "slot": "n",
+      "at": "teamhotel",
+      "arc": "dark",
+      "label": "Quinn in the lobby",
+      "var": "quinn_villain",
+      "scene": [
+        {
+          "bg": "teamhotel",
+          "light": "night",
+          "who": [
+            [
+              "quinn",
+              "flat"
+            ]
+          ],
+          "shot": "Quinn sits at a low hotel lobby table at night, three small hard drives in a row by a glowing laptop.",
+          "cap": "Near midnight in the lobby. Three drives on the table. One for each of you."
+        },
+        {
+          "bg": "teamhotel",
+          "light": "night",
+          "who": [
+            [
+              "quinn",
+              "flat"
+            ]
+          ],
+          "shot": "Quinn rests taped fingers on three small hard drives on the lobby table at night, looking straight at the camera.",
+          "say": [
+            [
+              "quinn",
+              "The network wants a villain by Sunday. One of you three. Their word, not mine."
+            ]
+          ]
+        },
+        {
+          "bg": "teamhotel",
+          "light": "night",
+          "who": [
+            [
+              "quinn",
+              "cold"
+            ]
+          ],
+          "shot": "Quinn slides one hard drive apart from the others on the lobby table at night, eyes on it, not smiling.",
+          "say": [
+            [
+              "quinn",
+              "Nico, an envelope, a club in Pattaya. Twelve clean seconds. They love it."
+            ]
+          ],
+          "v": [
+            {
+              "when": {
+                "flag": [
+                  "nico_covered",
+                  "camille_back_sold"
+                ]
+              },
+              "say": [
+                [
+                  "quinn",
+                  "Camille crawling up a ramp at Daytona. Somebody sold it. They love it."
+                ]
+              ]
+            },
+            {
+              "when": {
+                "flag": "nico_exposed"
+              },
+              "say": [
+                [
+                  "quinn",
+                  "Nico, again. The rip clip, then the envelope. They love a fall."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "bg": "teamhotel",
+          "light": "night",
+          "who": [
+            [
+              "quinn",
+              "flat"
+            ]
+          ],
+          "shot": "Quinn leans back in a lobby armchair at night, arms folded, the shoulder rig dark on the next seat.",
+          "say": [
+            [
+              "quinn",
+              "And there's a drive with your name on it. It stays in the bag. For now."
+            ]
+          ],
+          "v": [
+            {
+              "when": {
+                "quinnhold": false
+              },
+              "say": [
+                [
+                  "quinn",
+                  "Yours is just racing and bad jokes. Nothing I'd sell. Lucky you."
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Ask Quinn to bury yours",
+          "tone": "honest",
+          "need": {
+            "quinnhold": true
+          },
+          "odds": {
+            "base": -10.05,
+            "b": 0.1,
+            "t": 0.1
+          },
+          "win": {
+            "fx": {
+              "flag": "quinn_bury_yes",
+              "b": 3
+            },
+            "r": "Quinn turns the drive over twice. \"Not here. Not yet. But yes.\""
+          },
+          "lose": {
+            "fx": {
+              "b": -2
+            },
+            "r": "\"Ask me when you trust me more than the network does.\""
+          }
+        },
+        {
+          "t": "Sign the release for your footage",
+          "tone": "bold",
+          "need": {
+            "quinnhold": true
+          },
+          "fx": {
+            "flag": [
+              "quinn_signed",
+              "quinn_buried"
+            ],
+            "fol": 20000
+          },
+          "r": "Quinn reads it twice. \"Your words, my footage. Nobody owns you now.\""
+        },
+        {
+          "t": "\"Make the water the villain.\"",
+          "tone": "funny",
+          "fx": {
+            "t": 3
+          },
+          "r": "Quinn laughs. \"The network will hate it. Maybe that's the point.\""
+        },
+        {
+          "t": "\"Air whoever. It's your show.\"",
+          "tone": "cool",
+          "need": {
+            "quinnhold": false
+          },
+          "fx": {
+            "b": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "quinn_burn",
+      "k": "quinn",
+      "title": "The fire barrel",
+      "leg": "R9",
+      "wd": 4,
+      "slot": "e",
+      "at": "@pits",
+      "arc": "gesture",
+      "label": "Quinn by the fire barrel",
+      "when": {
+        "quinnhold": true,
+        "flag": "quinn_bury_yes",
+        "noflag": "quinn_buried"
+      },
+      "fx": {
+        "flag": "quinn_buried",
+        "rom": 1,
+        "cue": "quinn_burn_kiss"
+      },
+      "scene": [
+        {
+          "bg": "@pits",
+          "light": "dim",
+          "who": [
+            [
+              "quinn",
+              "flat"
+            ]
+          ],
+          "shot": "Quinn stands by a rusty fire barrel at the paddock's edge at dusk, the shoulder rig on the ground, a hard drive in hand.",
+          "cap": "Crown motos done. Quinn is waiting at a fire barrel behind the canopies."
+        },
+        {
+          "bg": "@pits",
+          "light": "dim",
+          "who": [
+            [
+              "quinn",
+              "flat"
+            ]
+          ],
+          "shot": "Quinn holds a small hard drive over the glowing fire barrel at dusk, looking at the camera, not at the flames.",
+          "say": [
+            [
+              "quinn",
+              "Every bad second of your season. I logged all of it. I'm good at my job."
+            ]
+          ]
+        },
+        {
+          "bg": "@pits",
+          "light": "dim",
+          "who": [
+            [
+              "quinn",
+              "down"
+            ]
+          ],
+          "shot": "Quinn drops a small hard drive into the fire barrel at dusk, sparks lifting, the lake going dark beyond the canopies.",
+          "cap": "It goes in without a sound. For once, Quinn doesn't film it."
+        }
+      ]
+    },
+    {
+      "id": "quinn_burn_kiss",
+      "k": "quinn",
+      "title": "The fire barrel",
+      "leg": "R9",
+      "wd": 4,
+      "slot": "e",
+      "at": "@pits",
+      "limit": "kiss",
+      "when": {
+        "seen": "quinn_burn"
+      },
+      "scene": [
+        {
+          "bg": "@pits",
+          "light": "dim",
+          "who": [
+            [
+              "quinn",
+              "up"
+            ]
+          ],
+          "shot": "Quinn stands close by the fire barrel at dusk, face lit orange, the shoulder rig still on the ground, smiling.",
+          "say": [
+            [
+              "quinn",
+              "There. Nothing on you. First time we've ever just been two people."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Kiss Quinn by the barrel",
+          "heart": true,
+          "tone": "wild",
+          "fx": {
+            "sp": 10,
+            "rom": 2
+          },
+          "then": [
+            {
+              "kind": "kiss",
+              "who": [
+                [
+                  "quinn",
+                  "up"
+                ]
+              ],
+              "cap": "Quinn kisses you first, and doesn't reach for the rig after."
+            }
+          ]
+        },
+        {
+          "t": "Watch it burn out, then walk back",
+          "tone": "honest",
+          "fx": {
+            "b": 4,
+            "t": 4
+          },
+          "r": "You stay until the barrel is ash. Quinn walks you back without a word."
+        }
+      ]
+    },
+    {
+      "id": "quinn_burn_r7",
+      "k": "quinn",
+      "title": "The fire barrel",
+      "leg": "R7",
+      "wd": 7,
+      "slot": "n",
+      "at": "@pits",
+      "label": "Quinn by the fire barrel",
+      "when": {
+        "quinnhold": true,
+        "flag": "quinn_bury_yes"
+      },
+      "fx": {
+        "rom": 1
+      },
+      "scene": [
+        {
+          "bg": "@pits",
+          "light": "night",
+          "who": [
+            [
+              "quinn",
+              "flat"
+            ]
+          ],
+          "shot": "Quinn waits beside a rusty fire barrel at the paddock's edge at night, pines dark behind, a small hard drive between taped fingers.",
+          "cap": "Late, and the paddock is packing up. Quinn has lit a barrel."
+        },
+        {
+          "bg": "@pits",
+          "light": "night",
+          "who": [
+            [
+              "quinn",
+              "flat"
+            ]
+          ],
+          "shot": "Quinn turns a small hard drive over by the glowing fire barrel at night, the lake black beyond the pines.",
+          "say": [
+            [
+              "quinn",
+              "Episode three's cut. Your drive's not in it. In a minute it's not anywhere."
+            ]
+          ]
+        },
+        {
+          "bg": "@pits",
+          "light": "night",
+          "who": [
+            [
+              "quinn",
+              "down"
+            ]
+          ],
+          "shot": "Quinn drops a small hard drive into the fire barrel at night, sparks rising toward the pines.",
+          "cap": "The drive goes in. Quinn watches it burn, not you, the whole time."
+        },
+        {
+          "bg": "@pits",
+          "light": "night",
+          "who": [
+            [
+              "quinn",
+              "up"
+            ]
+          ],
+          "shot": "Quinn stands by the fire barrel at night, face lit orange, hands in pockets, the shoulder rig nowhere in sight.",
+          "say": [
+            [
+              "quinn",
+              "I'd kiss you. Not here, not on this lake. Ask me again at Havasu."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "\"Havasu, then.\"",
+          "tone": "wild",
+          "fx": {
+            "flag": [
+              "quinn_buried",
+              "quinn_burned_r7"
+            ],
+            "sp": 6
+          }
+        },
+        {
+          "t": "Watch the barrel burn down",
+          "tone": "honest",
+          "fx": {
+            "flag": [
+              "quinn_buried",
+              "quinn_burned_r7"
+            ],
+            "b": 4
+          },
+          "r": "You stand together until the sparks stop. Nobody films anything."
+        }
+      ]
+    },
+    {
+      "id": "quinn_barrel",
+      "k": "quinn",
+      "title": "Asked again",
+      "leg": "R9",
+      "wd": 4,
+      "slot": "e",
+      "at": "@pits",
+      "limit": "kiss",
+      "label": "Quinn by a cold barrel",
+      "when": {
+        "flag": "quinn_burned_r7"
+      },
+      "scene": [
+        {
+          "bg": "@pits",
+          "light": "dim",
+          "who": [
+            [
+              "quinn",
+              "flat"
+            ]
+          ],
+          "shot": "Quinn sits on an upturned crate by a cold fire barrel at the paddock's edge at dusk, the lake copper beyond the canopies.",
+          "cap": "Crown motos done. Quinn is at a barrel again. No drive this time."
+        },
+        {
+          "bg": "@pits",
+          "light": "dim",
+          "who": [
+            [
+              "quinn",
+              "up"
+            ]
+          ],
+          "shot": "Quinn stands up from the crate by the cold barrel at dusk, grinning, the shoulder rig left behind on the crate.",
+          "say": [
+            [
+              "quinn",
+              "You were going to ask again. Well. You walked over. That counts."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Kiss Quinn",
+          "heart": true,
+          "tone": "wild",
+          "fx": {
+            "sp": 10,
+            "rom": 2
+          },
+          "then": [
+            {
+              "kind": "kiss",
+              "who": [
+                [
+                  "quinn",
+                  "up"
+                ]
+              ],
+              "cap": "Quinn kisses you first, and doesn't reach for the rig after."
+            }
+          ]
+        },
+        {
+          "t": "\"Not yet. Walk with me.\"",
+          "tone": "sweet",
+          "fx": {
+            "b": 3
+          },
+          "r": "Quinn picks up the rig and leaves it switched off."
+        }
+      ]
+    },
+    {
+      "id": "quinn_barrel_clean",
+      "k": "quinn",
+      "title": "Nothing to burn",
+      "leg": "R9",
+      "wd": 4,
+      "slot": "e",
+      "at": "@pits",
+      "limit": "kiss",
+      "label": "Quinn by the fire barrel",
+      "when": {
+        "quinnhold": false,
+        "sp": 30,
+        "noflag": [
+          "quinn_burned_r7",
+          "quinn_bury_yes"
+        ]
+      },
+      "fx": {
+        "rom": 1
+      },
+      "scene": [
+        {
+          "bg": "@pits",
+          "light": "dim",
+          "who": [
+            [
+              "quinn",
+              "flat"
+            ]
+          ],
+          "shot": "Quinn feeds scrap wood into a rusty fire barrel at the paddock's edge at dusk, the shoulder rig on the hip, the lake copper beyond.",
+          "cap": "Crown motos done. Quinn has lit a barrel. There's nothing in it but wood."
+        },
+        {
+          "bg": "@pits",
+          "light": "dim",
+          "who": [
+            [
+              "quinn",
+              "up"
+            ]
+          ],
+          "shot": "Quinn looks up from the fire barrel toward the camera at dusk, face lit orange, half a grin.",
+          "say": [
+            [
+              "quinn",
+              "Nothing of yours to burn. You walked over anyway. Noted."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Kiss Quinn by the fire",
+          "heart": true,
+          "tone": "wild",
+          "fx": {
+            "sp": 10,
+            "rom": 2
+          },
+          "then": [
+            {
+              "kind": "kiss",
+              "who": [
+                [
+                  "quinn",
+                  "up"
+                ]
+              ],
+              "cap": "Quinn kisses you first, then laughs into it. Nobody's rolling."
+            }
+          ]
+        },
+        {
+          "t": "Sit and feed the fire",
+          "tone": "funny",
+          "fx": {
+            "b": 3
+          },
+          "r": "You burn a whole crate of scrap. Quinn narrates it like a nature film."
+        }
+      ]
+    },
+    {
+      "id": "quinn_finale",
+      "k": "quinn",
+      "title": "The last interview",
+      "leg": "R9",
+      "in": "hav_shore",
+      "fx": {
+        "flag": "quinn_lastword"
+      },
+      "scene": [
+        {
+          "bg": "hav:coppercove",
+          "light": "dim",
+          "who": [
+            [
+              "quinn",
+              "flat"
+            ]
+          ],
+          "shot": "Quinn sits on a lakeside bench at dusk, the shoulder rig beside on the bench, red light on, aimed at the camera.",
+          "cap": "Quinn's last interview of the season. The rig sits on the bench, rolling."
+        },
+        {
+          "bg": "hav:coppercove",
+          "light": "dim",
+          "who": [
+            [
+              "quinn",
+              "up"
+            ]
+          ],
+          "shot": "Quinn leans forward on the shore bench at dusk, elbows on knees, looking at the camera, not the rig.",
+          "say": [
+            [
+              "quinn",
+              "Last question. Was it worth it? Say it to me, not the lens."
+            ]
+          ],
+          "v": [
+            {
+              "when": {
+                "flag": "quinn_buried"
+              },
+              "say": [
+                [
+                  "quinn",
+                  "No drive left to fill. So this one's just for me. Was it worth it?"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "texts": [
+    {
+      "id": "quinn_t_throw2",
+      "k": "quinn",
+      "leg": "R2",
+      "when": {
+        "flag": "pat_throw_r2",
+        "throw": "obvious",
+        "wd": 7,
+        "slot": "n"
+      },
+      "text": "Moto two, last lap. I was on the long lens. You lifted. It's on a drive now.",
+      "opts": [
+        {
+          "t": "\"What do you want for it?\"",
+          "tone": "cool",
+          "fx": {
+            "flag": "quinn_holds",
+            "t": -2,
+            "cx": 1
+          }
+        },
+        {
+          "t": "\"Okay.\"",
+          "fx": {
+            "flag": "quinn_holds",
+            "cx": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "quinn_t_throw5",
+      "k": "quinn",
+      "leg": "R5",
+      "when": {
+        "flag": "tr_throw_r5",
+        "throw": "obvious",
+        "wd": 7,
+        "slot": "n"
+      },
+      "text": "Olbia, moto two. You backed off like the water bit you. I've got it. Sleep well.",
+      "opts": [
+        {
+          "t": "\"Delete it.\"",
+          "tone": "bold",
+          "fx": {
+            "flag": "quinn_holds",
+            "cx": 1
+          }
+        },
+        {
+          "t": "Leave it on read",
+          "fx": {
+            "flag": "quinn_holds"
+          }
+        }
+      ]
+    },
+    {
+      "id": "quinn_t_signed",
+      "k": "quinn",
+      "leg": "R8",
+      "when": {
+        "flag": "quinn_signed",
+        "wd": 1
+      },
+      "text": "Episode three is out. Your words, my footage. Miami's watching. Brace.",
+      "opts": [
+        {
+          "t": "\"Braced.\"",
+          "tone": "bold",
+          "fx": {
+            "heat": 10,
+            "case": 5,
+            "cx": 1
+          }
+        },
+        {
+          "t": "\"Was it good?\"",
+          "tone": "funny",
+          "fx": {
+            "heat": 10,
+            "case": 5,
+            "b": 1,
+            "cx": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "quinn_t_aired",
+      "k": "quinn",
+      "leg": "R8",
+      "when": {
+        "flag": "quinn_aired",
+        "noflag": "quinn_signed",
+        "wd": 1
+      },
+      "text": "It aired raw. I'm not sorry it's true. I'm sorry it was you.",
+      "opts": [
+        {
+          "t": "\"So am I.\"",
+          "tone": "honest",
+          "fx": {
+            "heat": 10,
+            "case": 10,
+            "cx": 1
+          }
+        },
+        {
+          "t": "Leave it on read",
+          "fx": {
+            "heat": 10,
+            "case": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "quinn_t_havasu",
+      "k": "quinn",
+      "leg": "R9",
+      "bid": true,
+      "when": {
+        "flag": "quinn_buried",
+        "wd": 2
+      },
+      "text": "Havasu. Rig's charged and empty. Come be the first thing on it.",
+      "opts": [
+        {
+          "t": "\"On my way.\"",
+          "tone": "wild",
+          "fx": {
+            "sp": 3,
+            "cx": 1
+          }
+        },
+        {
+          "t": "\"Get some sleep first.\"",
+          "tone": "sweet",
+          "fx": {
+            "b": 1,
+            "cx": 1
+          }
+        }
+      ]
+    }
+  ],
+  "leak": {
+    "confront": [
+      {
+        "id": "quinn_leak",
+        "k": "quinn",
+        "title": "Four seconds of tape",
+        "scene": [
+          {
+            "bg": "teamhotel",
+            "light": "night",
+            "who": [
+              [
+                "quinn",
+                "cold"
+              ]
+            ],
+            "shot": "Quinn sits on a lobby sofa at night, the shoulder rig in the lap, its small screen glowing on the face, scrubbing through footage.",
+            "cap": "Quinn is logging the day's footage in the lobby. It stops when you sit."
+          },
+          {
+            "bg": "teamhotel",
+            "light": "night",
+            "who": [
+              [
+                "quinn",
+                "cold"
+              ]
+            ],
+            "shot": "Quinn turns the shoulder rig face down on the sofa cushion at night and looks up at the camera, calm.",
+            "say": [
+              [
+                "quinn",
+                "I've got four seconds of tape I didn't want. I'd rather hear it from you."
+              ]
+            ]
+          },
+          {
+            "bg": "teamhotel",
+            "light": "night",
+            "who": [
+              [
+                "quinn",
+                "cold"
+              ]
+            ],
+            "shot": "Quinn sits back on the lobby sofa at night, hands loose, the lobby bar lit amber behind.",
+            "say": [
+              [
+                "quinn",
+                "No lens. No edit. Just say it."
+              ]
+            ]
+          },
+          {
+            "bg": "teamhotel",
+            "light": "night",
+            "who": [
+              [
+                "quinn",
+                "cold"
+              ]
+            ],
+            "shot": "Quinn waits on the lobby sofa at night, one taped finger tapping the rig's handle, eyes steady.",
+            "cap": "Quinn doesn't fill the silence. That's how the truth usually comes out."
+          }
+        ],
+        "ch": [
+          {
+            "t": "Confess",
+            "tone": "honest",
+            "fx": {
+              "reveal": true
+            }
+          },
+          {
+            "t": "Lie",
+            "fx": {
+              "lie": 1
+            }
+          },
+          {
+            "t": "Blame the moment",
+            "fx": {
+              "b": -3
+            }
+          },
+          {
+            "t": "Walk out",
+            "fx": {
+              "b": -6,
+              "sp": -4
+            }
+          }
+        ]
+      }
+    ],
+    "confess": [
+      {
+        "bg": "teamhotel",
+        "light": "night",
+        "who": [
+          [
+            "quinn",
+            "down"
+          ]
+        ],
+        "shot": "Quinn switches off the shoulder rig on the lobby sofa at night, its red light gone, and nods slowly.",
+        "cap": "Quinn switches the rig off. \"Thank you. That's the only version I keep.\""
+      }
+    ],
+    "lie": {
+      "ok": [
+        {
+          "bg": "teamhotel",
+          "light": "night",
+          "who": [
+            [
+              "quinn",
+              "flat"
+            ]
+          ],
+          "shot": "Quinn nods once on the lobby sofa at night, unconvinced, and lifts the shoulder rig back onto one knee.",
+          "cap": "\"Okay.\" Quinn picks the rig back up. Okay is doing a lot of work."
+        }
+      ],
+      "fail": [
+        {
+          "bg": "teamhotel",
+          "light": "night",
+          "who": [
+            [
+              "quinn",
+              "cold"
+            ]
+          ],
+          "shot": "Quinn stands up from the lobby sofa at night, the shoulder rig on one shoulder, looking down at the camera.",
+          "cap": "\"I've watched that face in slow motion. It doesn't hold up.\" Quinn stands."
+        }
+      ]
+    },
+    "blame": [
+      {
+        "bg": "teamhotel",
+        "light": "night",
+        "who": [
+          [
+            "quinn",
+            "down"
+          ]
+        ],
+        "shot": "Quinn rubs the back of the neck on the lobby sofa at night, eyes closed for a moment.",
+        "cap": "\"Everyone blames the moment. Ten years, I've never caught one on tape.\""
+      }
+    ],
+    "walk": [
+      {
+        "bg": "teamhotel",
+        "light": "night",
+        "who": [
+          [
+            "quinn",
+            "cold"
+          ]
+        ],
+        "shot": "Quinn alone on a lobby sofa at night, the shoulder rig on the cushion, its red light on, aimed at the empty doorway.",
+        "cap": "Quinn lets you go. The rig keeps rolling on the doorway after you."
+      }
+    ]
   },
-  {
-   "id": "quinn_t_throw5",
-   "k": "quinn",
-   "leg": "R5",
-   "when": {
-    "flag": "tr_throw_r5",
-    "throw": "obvious",
-    "wd": 7,
-    "slot": "n"
-   },
-   "text": "Olbia, moto two. You backed off like the water bit you. I've got it. Sleep well.",
-   "opts": [
+  "dock": [
     {
-     "t": "\"Delete it.\"",
-     "tone": "bold",
-     "fx": {
-      "flag": "quinn_holds",
-      "cx": 1
-     }
-    },
-    {
-     "t": "Leave it on read",
-     "fx": {
-      "flag": "quinn_holds"
-     }
-    }
-   ]
-  },
-  {
-   "id": "quinn_t_signed",
-   "k": "quinn",
-   "leg": "R8",
-   "when": {
-    "flag": "quinn_signed",
-    "wd": 1
-   },
-   "text": "Episode three is out. Your words, my footage. Miami's watching. Brace.",
-   "opts": [
-    {
-     "t": "\"Braced.\"",
-     "tone": "bold",
-     "fx": {
-      "heat": 10,
-      "case": 5,
-      "cx": 1
-     }
-    },
-    {
-     "t": "\"Was it good?\"",
-     "tone": "funny",
-     "fx": {
-      "heat": 10,
-      "case": 5,
-      "b": 1,
-      "cx": 1
-     }
-    }
-   ]
-  },
-  {
-   "id": "quinn_t_aired",
-   "k": "quinn",
-   "leg": "R8",
-   "when": {
-    "flag": "quinn_aired",
-    "noflag": "quinn_signed",
-    "wd": 1
-   },
-   "text": "It aired raw. I'm not sorry it's true. I'm sorry it was you.",
-   "opts": [
-    {
-     "t": "\"So am I.\"",
-     "tone": "honest",
-     "fx": {
-      "heat": 10,
-      "case": 10,
-      "cx": 1
-     }
-    },
-    {
-     "t": "Leave it on read",
-     "fx": {
-      "heat": 10,
-      "case": 10
-     }
-    }
-   ]
-  },
-  {
-   "id": "quinn_t_havasu",
-   "k": "quinn",
-   "leg": "R9",
-   "bid": true,
-   "when": {
-    "flag": "quinn_buried",
-    "wd": 2
-   },
-   "text": "Havasu. Rig's charged and empty. Come be the first thing on it.",
-   "opts": [
-    {
-     "t": "\"On my way.\"",
-     "tone": "wild",
-     "fx": {
-      "sp": 3,
-      "cx": 1
-     }
-    },
-    {
-     "t": "\"Get some sleep first.\"",
-     "tone": "sweet",
-     "fx": {
-      "b": 1,
-      "cx": 1
-     }
-    }
-   ]
-  }
- ],
- "leak": {
-  "confront": [
-   {
-    "id": "quinn_leak",
-    "k": "quinn",
-    "title": "Four seconds of tape",
-    "scene": [
-     {
-      "bg": "teamhotel",
+      "bg": "hav:enddock",
       "light": "night",
       "who": [
-       [
-        "quinn",
-        "cold"
-       ]
+        [
+          "quinn",
+          "up"
+        ]
       ],
-      "shot": "Quinn sits on a lobby sofa at night, the shoulder rig in the lap, its small screen glowing on the face, scrubbing through footage.",
-      "cap": "Quinn is logging the day's footage in the lobby. It stops when you sit."
-     },
-     {
-      "bg": "teamhotel",
-      "light": "night",
-      "who": [
-       [
-        "quinn",
-        "cold"
-       ]
-      ],
-      "shot": "Quinn turns the shoulder rig face down on the sofa cushion at night and looks up at the camera, calm.",
+      "shot": "Quinn at the end of a wooden dock at night, the shoulder rig switched off and set down on the boards, the lake black behind.",
       "say": [
-       [
-        "quinn",
-        "I've got four seconds of tape I didn't want. I'd rather hear it from you."
-       ]
-      ]
-     },
-     {
-      "bg": "teamhotel",
-      "light": "night",
-      "who": [
-       [
-        "quinn",
-        "cold"
-       ]
+        [
+          "quinn",
+          "No rig. First time all season. Turns out I don't know where to look."
+        ]
       ],
-      "shot": "Quinn sits back on the lobby sofa at night, hands loose, the lobby bar lit amber behind.",
-      "say": [
-       [
-        "quinn",
-        "No lens. No edit. Just say it."
-       ]
+      "v": [
+        {
+          "when": {
+            "flag": [
+              "quinn_buried",
+              "quinn_lastword"
+            ]
+          },
+          "say": [
+            [
+              "quinn",
+              "You answered my last question. Now ask me one. Off tape."
+            ]
+          ]
+        },
+        {
+          "when": {
+            "flag": "quinn_buried"
+          },
+          "say": [
+            [
+              "quinn",
+              "Nothing left to bury. Just us and a lake. Say something. Not to the lens."
+            ]
+          ]
+        }
       ]
-     },
-     {
-      "bg": "teamhotel",
-      "light": "night",
-      "who": [
-       [
-        "quinn",
-        "cold"
-       ]
+    }
+  ],
+  "morning": [
+    {
+      "id": "quinn_morning",
+      "scene": [
+        {
+          "kind": "morning",
+          "who": [
+            [
+              "quinn",
+              "up"
+            ]
+          ],
+          "cap": "Soft dawn across the hotel floor. Quinn left the camera latched inside its case.",
+          "say": [
+            [
+              "quinn",
+              "Not rolling. No notes. Stay ten more minutes before the crew texts."
+            ]
+          ]
+        }
       ],
-      "shot": "Quinn waits on the lobby sofa at night, one taped finger tapping the rig's handle, eyes steady.",
-      "cap": "Quinn doesn't fill the silence. That's how the truth usually comes out."
-     }
-    ],
-    "ch": [
-     {
-      "t": "Confess",
-      "tone": "honest",
-      "fx": {
-       "reveal": true
-      }
-     },
-     {
-      "t": "Lie",
-      "fx": {
-       "lie": 1
-      }
-     },
-     {
-      "t": "Blame the moment",
-      "fx": {
-       "b": -3
-      }
-     },
-     {
-      "t": "Walk out",
-      "fx": {
-       "b": -6,
-       "sp": -4
-      }
-     }
-    ]
-   }
-  ],
-  "confess": [
-   {
-    "bg": "teamhotel",
-    "light": "night",
-    "who": [
-     [
-      "quinn",
-      "down"
-     ]
-    ],
-    "shot": "Quinn switches off the shoulder rig on the lobby sofa at night, its red light gone, and nods slowly.",
-    "cap": "Quinn switches the rig off. \"Thank you. That's the only version I keep.\""
-   }
-  ],
-  "lie": {
-   "ok": [
-    {
-     "bg": "teamhotel",
-     "light": "night",
-     "who": [
-      [
-       "quinn",
-       "flat"
+      "ch": [
+        {
+          "t": "Stay past call time and let the crew wait",
+          "fx": {
+            "sp": 6,
+            "b": 5,
+            "en": 6
+          },
+          "r": "Quinn silences the watch. First quiet morning on the whole tour."
+        },
+        {
+          "t": "Give Quinn one real off-the-record truth",
+          "fx": {
+            "t": 6,
+            "b": 4
+          },
+          "r": "Quinn listens without a single cue card. Kept forever, never aired."
+        },
+        {
+          "t": "Dare Quinn to shoot your holeshot from the water",
+          "fx": {
+            "sp": 5,
+            "fol": 120
+          },
+          "r": "Quinn grins sharp. Spray my lens and you owe me dinner."
+        }
       ]
-     ],
-     "shot": "Quinn nods once on the lobby sofa at night, unconvinced, and lifts the shoulder rig back onto one knee.",
-     "cap": "\"Okay.\" Quinn picks the rig back up. Okay is doing a lot of work."
     }
-   ],
-   "fail": [
-    {
-     "bg": "teamhotel",
-     "light": "night",
-     "who": [
-      [
-       "quinn",
-       "cold"
-      ]
-     ],
-     "shot": "Quinn stands up from the lobby sofa at night, the shoulder rig on one shoulder, looking down at the camera.",
-     "cap": "\"I've watched that face in slow motion. It doesn't hold up.\" Quinn stands."
-    }
-   ]
-  },
-  "blame": [
-   {
-    "bg": "teamhotel",
-    "light": "night",
-    "who": [
-     [
-      "quinn",
-      "down"
-     ]
-    ],
-    "shot": "Quinn rubs the back of the neck on the lobby sofa at night, eyes closed for a moment.",
-    "cap": "\"Everyone blames the moment. Ten years, I've never caught one on tape.\""
-   }
-  ],
-  "walk": [
-   {
-    "bg": "teamhotel",
-    "light": "night",
-    "who": [
-     [
-      "quinn",
-      "cold"
-     ]
-    ],
-    "shot": "Quinn alone on a lobby sofa at night, the shoulder rig on the cushion, its red light on, aimed at the empty doorway.",
-    "cap": "Quinn lets you go. The rig keeps rolling on the doorway after you."
-   }
   ]
- },
- "dock": [
-  {
-   "bg": "hav:enddock",
-   "light": "night",
-   "who": [
-    [
-     "quinn",
-     "up"
-    ]
-   ],
-   "shot": "Quinn at the end of a wooden dock at night, the shoulder rig switched off and set down on the boards, the lake black behind.",
-   "say": [
-    [
-     "quinn",
-     "No rig. First time all season. Turns out I don't know where to look."
-    ]
-   ],
-   "v": [
-    {
-     "when": {
-      "flag": [
-       "quinn_buried",
-       "quinn_lastword"
-      ]
-     },
-     "say": [
-      [
-       "quinn",
-       "You answered my last question. Now ask me one. Off tape."
-      ]
-     ]
-    },
-    {
-     "when": {
-      "flag": "quinn_buried"
-     },
-     "say": [
-      [
-       "quinn",
-       "Nothing left to bury. Just us and a lake. Say something. Not to the lens."
-      ]
-     ]
-    }
-   ]
-  }
- ],
- "morning": [
-  {
-   "id": "quinn_morning",
-   "scene": [
-    {
-     "kind": "morning",
-     "who": [
-      [
-       "quinn",
-       "up"
-      ]
-     ],
-     "cap": "Morning light across the floor. Quinn left the camera shut in its case.",
-     "say": [
-      [
-       "quinn",
-       "Not rolling. Not taking notes. Just stay another ten minutes."
-      ]
-     ]
-    }
-   ]
-  }
- ]
 }

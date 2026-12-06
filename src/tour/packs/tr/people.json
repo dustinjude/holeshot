@@ -163,7 +163,38 @@
    "rory": 1,
    "nour": 1,
    "andrea": 1
-  }
+  },
+  "agenda": "Take Plate One back to Europe without letting Marisa break {his:camille} nerve or losing to a privateer.",
+  "gate": {
+   "stat": "wins",
+   "min": 1,
+   "refusal": "Beat me through buoy four first. Save the charm for the dock."
+  },
+  "turnOn": [
+   "danger",
+   "bold",
+   "speed"
+  ],
+  "dealbreaker": [
+   "begging",
+   "losing_face"
+  ],
+  "rivalOf": [
+   "nico",
+   "vale"
+  ],
+  "allyOf": [
+   "marisa",
+   "mateo",
+   "quinn"
+  ],
+  "acts": [
+   "walk_out",
+   "spread_rumor",
+   "issue_ultimatum",
+   "secret_invite",
+   "defect_or_betray"
+  ]
  },
  "nico": {
   "n": "Nico",
@@ -349,7 +380,41 @@
    "hap": 1,
    "boyd": 1,
    "jordan": 1
-  }
+  },
+  "agenda": "Crush the tour under Altamar crimson, pay Rafael's floor note, and bury anyone from Bay 7.",
+  "gate": {
+   "stat": "wins",
+   "min": 1,
+   "refusal": "Don't walk up to my table smelling like third place. Win first."
+  },
+  "turnOn": [
+   "status",
+   "danger",
+   "fire"
+  ],
+  "dealbreaker": [
+   "losing_face",
+   "snitching",
+   "begging"
+  ],
+  "rivalOf": [
+   "camille",
+   "rory",
+   "ronny",
+   "kiko"
+  ],
+  "allyOf": [
+   "rafael",
+   "teo",
+   "lux"
+  ],
+  "acts": [
+   "walk_out",
+   "spread_rumor",
+   "issue_ultimatum",
+   "secret_invite",
+   "defect_or_betray"
+  ]
  },
  "rory": {
   "n": "Rory",
@@ -509,7 +574,40 @@
     "refs/rory-face.jpg",
     "refs/rory-34.jpg"
    ]
-  }
+  },
+  "agenda": "Build a Bay 7 hull fast enough to take Plate One without Boyd or VOS turning {his:rory} wrench dirty.",
+  "gate": {
+   "stat": "bond",
+   "min": 15,
+   "refusal": "Put the phone down and grab a wrench. Talk comes after the hull's dry."
+  },
+  "turnOn": [
+   "craft",
+   "loyalty",
+   "grit"
+  ],
+  "dealbreaker": [
+   "lying",
+   "snitching"
+  ],
+  "rivalOf": [
+   "nico",
+   "vos",
+   "boyd"
+  ],
+  "allyOf": [
+   "yanet",
+   "hap",
+   "ronny",
+   "mateo",
+   "lourdes"
+  ],
+  "acts": [
+   "walk_out",
+   "issue_ultimatum",
+   "secret_invite",
+   "defect_or_betray"
+  ]
  },
  "quinn": {
   "n": "Quinn",
@@ -613,7 +711,36 @@
    "teo": 1,
    "vale": 1
   },
-  "tour": true
+  "tour": true,
+  "agenda": "Cut the season's breakout rivalry episode and sell a second series before Havasu wraps.",
+  "gate": {
+   "stat": "clout",
+   "min": 4000,
+   "refusal": "Give my lens a story worth cutting, not polite paddock quotes."
+  },
+  "turnOn": [
+   "danger",
+   "bold",
+   "fire"
+  ],
+  "dealbreaker": [
+   "begging",
+   "lying"
+  ],
+  "rivalOf": [
+   "marisa"
+  ],
+  "allyOf": [
+   "nour",
+   "sienna",
+   "camille",
+   "nico"
+  ],
+  "acts": [
+   "walk_out",
+   "spread_rumor",
+   "secret_invite"
+  ]
  },
  "lux": {
   "n": "Lux",
@@ -768,7 +895,35 @@
     "refs/lux-face.jpg",
     "refs/lux-34.jpg"
    ]
-  }
+  },
+  "agenda": "Own the tour's midnight after-parties and pull Yoyi's sound onto a global stage.",
+  "gate": {
+   "stat": "clout",
+   "min": 8000,
+   "refusal": "My booth opens for headliners, not opening acts. Make noise Sunday."
+  },
+  "turnOn": [
+   "status",
+   "music",
+   "bold"
+  ],
+  "dealbreaker": [
+   "begging",
+   "losing_face"
+  ],
+  "rivalOf": [],
+  "allyOf": [
+   "yoyi",
+   "nico",
+   "jali",
+   "sunny",
+   "vos"
+  ],
+  "acts": [
+   "walk_out",
+   "spread_rumor",
+   "secret_invite"
+  ]
  },
  "marisa": {
   "n": "Marisa",
@@ -873,7 +1028,36 @@
    "rory": 2,
    "quinn": 1
   },
-  "tour": true
+  "tour": true,
+  "agenda": "Deliver the title to Northwake's board and poach any rider or wrench who makes her garage faster.",
+  "gate": {
+   "stat": "wins",
+   "min": 1,
+   "refusal": "Northwake speaks to winners. Bring me a trophy, not small talk."
+  },
+  "turnOn": [
+   "speed",
+   "craft",
+   "status"
+  ],
+  "dealbreaker": [
+   "losing_face",
+   "lying"
+  ],
+  "rivalOf": [
+   "quinn",
+   "dalia",
+   "rafael"
+  ],
+  "allyOf": [
+   "camille",
+   "rory",
+   "mateo"
+  ],
+  "acts": [
+   "walk_out",
+   "defect_or_betray"
+  ]
  },
  "teo": {
   "n": "Teo",
@@ -1028,7 +1212,37 @@
    "bence": 2,
    "clive": 1
   },
-  "tour": true
+  "tour": true,
+  "agenda": "Move Boyd's offshore envelopes cleanly across every port and keep the tour book balanced.",
+  "gate": {
+   "stat": "cash",
+   "min": 2000,
+   "refusal": "I deal with serious people only. Come back when you can cover a line."
+  },
+  "turnOn": [
+   "leverage",
+   "nerve",
+   "hustle"
+  ],
+  "dealbreaker": [
+   "snitching",
+   "lying"
+  ],
+  "rivalOf": [
+   "brito",
+   "kerr"
+  ],
+  "allyOf": [
+   "boyd",
+   "nico",
+   "vos",
+   "marlo"
+  ],
+  "acts": [
+   "walk_out",
+   "issue_ultimatum",
+   "defect_or_betray"
+  ]
  },
  "nour": {
   "n": "Nour",
@@ -1340,7 +1554,36 @@
    "rory": 1,
    "lux": 1,
    "boyd": 1
-  }
+  },
+  "agenda": "Take the lead broadcast booth next season by landing the story nobody else dares ask on air.",
+  "gate": {
+   "stat": "clout",
+   "min": 4000,
+   "refusal": "Win a heat or start a fight. Polite riders don't make my airtime."
+  },
+  "turnOn": [
+   "bold",
+   "honesty",
+   "fire"
+  ],
+  "dealbreaker": [
+   "lying",
+   "begging"
+  ],
+  "rivalOf": [
+   "vos"
+  ],
+  "allyOf": [
+   "quinn",
+   "sienna",
+   "rory"
+  ],
+  "acts": [
+   "walk_out",
+   "spread_rumor",
+   "issue_ultimatum",
+   "secret_invite"
+  ]
  },
  "sienna": {
   "n": "Sienna",
@@ -1452,6 +1695,35 @@
    "up",
    "down",
    "cold"
+  ],
+  "agenda": "Shoot the wildest stunt edit of the circuit and never let a rider play it safe on camera.",
+  "gate": {
+   "stat": "bond",
+   "min": 25,
+   "refusal": "You ride too stiff for my lens. Loosen up and earn a late night."
+  },
+  "turnOn": [
+   "danger",
+   "bold",
+   "fire"
+  ],
+  "dealbreaker": [
+   "begging",
+   "losing_face"
+  ],
+  "rivalOf": [
+   "marisa"
+  ],
+  "allyOf": [
+   "quinn",
+   "nour",
+   "mateo",
+   "lux"
+  ],
+  "acts": [
+   "walk_out",
+   "spread_rumor",
+   "secret_invite"
   ]
  },
  "mateo": {
@@ -1572,6 +1844,34 @@
    "up",
    "down",
    "cold"
+  ],
+  "agenda": "Keep the privateer hulls glued together on tour and build a carbon shop of {his:mateo} own.",
+  "gate": {
+   "stat": "bond",
+   "min": 20,
+   "refusal": "Resin sets in ten minutes. Help sand a seam before asking favours."
+  },
+  "turnOn": [
+   "craft",
+   "honesty",
+   "grit"
+  ],
+  "dealbreaker": [
+   "lying",
+   "snitching"
+  ],
+  "rivalOf": [
+   "nico"
+  ],
+  "allyOf": [
+   "rory",
+   "camille",
+   "hap",
+   "sienna"
+  ],
+  "acts": [
+   "walk_out",
+   "secret_invite"
   ]
  }
 }

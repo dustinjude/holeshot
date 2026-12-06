@@ -845,6 +845,128 @@ function step1Patch(rel, data) {
     'no page errors (Step 5 endings, old saves, branch.on:false)');
 }
 
+// ============================================================================
+// 10. Phase C: cast traits, talkcast, gate resistance, route greetings, morning choices
+// ============================================================================
+{
+  const miaP = JSON.parse(readFileSync(join(ROOT, 'src/tour/packs/mia/people.json'), 'utf8'));
+  const trP = JSON.parse(readFileSync(join(ROOT, 'src/tour/packs/tr/people.json'), 'utf8'));
+  const talkcast = JSON.parse(readFileSync(join(TMP, 'lib/talkcast.json'), 'utf8'));
+  const all32 = [...Object.entries(miaP).map(([k, p]) => ['mia', k, p]), ...Object.entries(trP).map(([k, p]) => ['tr', k, p])];
+
+  const missPack = all32.filter(([, , p]) =>
+    typeof p.agenda !== 'string' || !p.agenda.trim() ||
+    !p.gate || typeof p.gate.stat !== 'string' || typeof p.gate.min !== 'number' || typeof p.gate.refusal !== 'string' ||
+    !Array.isArray(p.turnOn) || !p.turnOn.length ||
+    !Array.isArray(p.dealbreaker) || !p.dealbreaker.length ||
+    !Array.isArray(p.rivalOf) || !Array.isArray(p.allyOf)
+  ).map(([c, k]) => `${c}/${k}`);
+  ok(all32.length === 32 && missPack.length === 0,
+    'Phase C: all 22 mia + 10 tr people declare agenda, gate, turnOn, dealbreaker, rivalOf, allyOf', J(missPack));
+
+  const missTC = all32.filter(([c, k]) => {
+    const tc = talkcast[c] && talkcast[c][k];
+    return !tc || !tc.agenda || !tc.gate || !Array.isArray(tc.turnOn) || !Array.isArray(tc.dealbreaker);
+  }).map(([c, k]) => `${c}/${k}`);
+  ok(missTC.length === 0, 'Phase C: compiled talkcast.json carries agenda, gate, turnOn, dealbreaker for all 32 cast', J(missTC));
+
+  // Hard content lines: Yanet & Ronny stay non-romantic with no secret_invite; zero "South Beach" in mia pack.
+  const sunnyRaw = readFileSync(join(ROOT, 'src/tour/packs/mia/lines/sunny.json'), 'utf8');
+  const miaPRaw = readFileSync(join(ROOT, 'src/tour/packs/mia/people.json'), 'utf8');
+  ok(!miaP.yanet.rom && !(miaP.yanet.acts || []).includes('secret_invite') &&
+    miaP.ronny.age === 22 && !miaP.ronny.rom && !(miaP.ronny.acts || []).includes('secret_invite'),
+    'Phase C: Yanet (34) and Ronny (22) remain rom:0 without secret_invite',
+    J({yanet: {rom: miaP.yanet.rom, acts: miaP.yanet.acts}, ronny: {age: miaP.ronny.age, rom: miaP.ronny.rom, acts: miaP.ronny.acts}}));
+  ok(!/South Beach/i.test(sunnyRaw) && !/South Beach/i.test(miaPRaw),
+    'Phase C: zero "South Beach" drift remains in mia/people.json or mia/lines/sunny.json');
+
+  // All 16 morning scenes carry playable choices (ch >= 2)
+  const mornKeys = [
+    ['mia', 'vale', 2], ['mia', 'jali', 1], ['mia', 'dalia', 1], ['mia', 'marlo', 2], ['mia', 'ari', 1], ['mia', 'sunny', 1],
+    ['tr', 'nico', 1], ['tr', 'camille', 1], ['tr', 'rory', 1], ['tr', 'sienna', 1], ['tr', 'quinn', 1], ['tr', 'mateo', 1], ['tr', 'nour', 1], ['tr', 'lux', 1],
+  ];
+  const badMorn = [];
+  for (const [c, k, cnt] of mornKeys) {
+    const ln = JSON.parse(readFileSync(join(ROOT, `src/tour/packs/${c}/lines/${k}.json`), 'utf8'));
+    if ((ln.morning || []).length !== cnt) badMorn.push(`${c}/${k}:len=${(ln.morning || []).length}`);
+    for (const m of ln.morning || []) if (!Array.isArray(m.ch) || m.ch.length < 2) badMorn.push(`${c}/${k}:${m.id}`);
+  }
+  ok(badMorn.length === 0, 'Phase C: all 16 morning-after scenes carry playable choices (ch)', J(badMorn));
+
+  // Live runtime checks on real packs: gate resistance, faction/route/fork greetings, playable morning-after choices
+  const C = await bootPage();
+  C.R.getElementById('begin').click();
+  C.close(); C.close();
+  C.R.getElementById('mk-go').click(); await settle(6);
+  C.drain();
+  const CS = () => C.t.S;
+
+  // 1. Gate pushback on Vale (clout < 5000) and Camille (wins < 1)
+  CS().fol = 100;
+  C.t.pp('vale').b = 40; C.t.pp('vale').mood = 'up';
+  const valeWhy0 = C.t.HOOK.resist('vale', 'flirt', 1);
+  const valeRef = C.t.HOOK.resist('vale', 'flirt', 2);
+  ok(valeWhy0 === 'gate' && valeRef === miaP.vale.gate.refusal,
+    'Phase C: Vale gate refuses flirt below 5,000 clout with pack refusal line', J({valeWhy0, valeRef}));
+
+  // Next day with clout above 5,000 -> gate passes cleanly
+  CS().dn += 1; CS().fol = 6500;
+  C.t.pp('vale').mood = 'up';
+  const valePass = C.t.HOOK.resist('vale', 'flirt', 1);
+  ok(valePass === null, 'Phase C: Vale gate passes once clout reaches 6,500 on a fresh day', J(valePass));
+
+  C.t.pp('camille').b = 40; C.t.pp('camille').mood = 'up';
+  const camWhy0 = C.t.HOOK.resist('camille', 'flirt', 1);
+  const camRef = C.t.HOOK.resist('camille', 'flirt', 2);
+  ok(camWhy0 === 'gate' && camRef === trP.camille.gate.refusal,
+    'Phase C: Camille gate refuses flirt with 0 wins with pack refusal line', J({camWhy0, camRef}));
+
+  // 2. Faction / route / fork greetings match live conditions without unfilled tokens
+  const matchPool = (k, st, mood) => {
+    const pool0 = (C.t.LN[k]?.greet?.[st] || {})[mood] || [];
+    return pool0
+      .filter(x => typeof x === 'object' && x.when && C.t.whenOk(k, x.when))
+      .map(x => C.t.HOOK.tok(x.x, k));
+  };
+  CS().faction = 'vos';
+  const valeVos = matchPool('vale', '1', 'up');
+  CS().faction = 'indie';
+  const valeIndie = matchPool('vale', '1', 'up');
+  CS().br.rv = {camille: {last: 'won', w: 1, l: 0}, nico: {last: 'won', w: 1, l: 0}};
+  CS().gates.g4 = {r: 'clean', d: 10};
+  const camWon = matchPool('camille', '1', 'up');
+  CS().gates.g4 = {r: 'cross', d: 10};
+  const boydCross = matchPool('boyd', '1', 'cold');
+  ok(valeVos.some(x => /Chrome looks sharp/.test(x)) && valeIndie.some(x => /No sponsor, no leash/.test(x)) &&
+    camWon.some(x => /beat me last round/i.test(x)) && camWon.some(x => /refused the book/i.test(x)) &&
+    boydCross.some(x => /pocketed my book/i.test(x)) &&
+    [...valeVos, ...valeIndie, ...camWon, ...boydCross].every(x => !/\{[^}]+\}/.test(x)),
+    'Phase C: faction, gate-route, and race-fork greetings resolve cleanly with zero unfilled tokens',
+    J({valeVos, valeIndie, camWon, boydCross}));
+
+  // 3. Playable morning-after scenes open with choices and apply fx cleanly
+  CS().at = 'bay7';
+  C.t.pp('vale').sp = 30;
+  C.t.EV.morn('vale');
+  const mLabels = C.labels();
+  ok(C.open() && mLabels.length === 3 && mLabels.some(x => /Pull Vale back/.test(x)),
+    'Phase C: Vale morning-after scene opens with 3 playable choices', J(mLabels));
+  const sp0 = C.t.pp('vale').sp;
+  C.btns().find(b => /Pull Vale back/.test(b.textContent)).click();
+  ok(C.t.pp('vale').sp > sp0, 'Phase C: choosing a morning-after option applies its spark fx', J({sp0, sp1: C.t.pp('vale').sp}));
+
+  C.t.pp('camille').sp = 25;
+  C.t.EV.morn('camille');
+  const cmLabels = C.labels();
+  ok(C.open() && cmLabels.length === 3 && cmLabels.some(x => /buoy four/.test(x)),
+    'Phase C: Camille morning-after scene opens with 3 playable choices', J(cmLabels));
+  const csp0 = C.t.pp('camille').sp;
+  C.btns().find(b => /zero sleep/.test(b.textContent)).click();
+  ok(C.t.pp('camille').sp > csp0, 'Phase C: Camille morning-after choice applies spark fx cleanly', J({csp0, csp1: C.t.pp('camille').sp}));
+
+  ok(C.errors.length === 0, 'no page errors (Phase C checks)', C.errors.join(' | '));
+}
+
 rmSync(TMP, {recursive: true, force: true});
 console.log(`${n - fails}/${n} passed`);
 process.exit(fails ? 1 : 0);
