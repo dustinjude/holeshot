@@ -35,7 +35,7 @@ function wVoiceLine(k,kind="listen"){
   const norm=list=>arr(list).filter(x=>typeof x==="string"||(x&&whenOk(k,x.when))).map(x=>typeof x==="string"?x:(x&&x.x)||"").filter(Boolean);
   let pool=[];
   if(kind==="greet"){
-    const st=stage(k),g=(ln.greet||{})[st]||{};
+    const st=standK(k),g=(ln.greet||{})[st]||{};
     pool=[...norm(g[p.mood]||g[p.mood==="cold"?"down":"flat"]),...norm(g.flat)];
   }
   if(!pool.length){
@@ -308,7 +308,7 @@ const HANGOUTS=[
 
 function wHangoutsFor(k){
   const q=P[k];if(!q||!S)return [];
-  const p=pp(k),st=stage(k);if(st<0)return [];
+  const p=pp(k),st=standK(k);if(st<0)return [];
   const tags=wTags(k),sl=slotId(S.sl),ws=wState();
   const seen=ws.h[k]||(ws.h[k]=[]);
   const cand=HANGOUTS.filter(h=>{
@@ -505,7 +505,7 @@ const GROUPS=[
 ];
 
 function wPickGroup(at){
-  const here=HOOK.present(at).filter(k=>P[k]&&stage(k)>=0);
+  const here=HOOK.present(at).filter(k=>P[k]&&standK(k)>=0);
   if(here.length<2)return null;
   const ws=wState();
   if(ws.day!==S.dn){ws.day=S.dn;ws.gn={}}
@@ -754,7 +754,7 @@ const ARRIVAL_DUO=[
 function wTryArrival(force=false){
   if(!S||!L[S.at]||HOOK.isOpen())return false;
   if(!force&&(S.se1===now()||r()>=.58))return false;
-  const here=(HOOK.present(S.at)||[]).filter(k=>P[k]&&stage(k)>=0);
+  const here=(HOOK.present(S.at)||[]).filter(k=>P[k]&&standK(k)>=0);
   if(!here.length)return false;
   const ws=wState();
   const arrSeen=ws.arr||(ws.arr=[]);
@@ -844,7 +844,7 @@ function wTryArrival(force=false){
 function wPickRemote(){
   if(!S)return null;
   const ws=wState(),rc=ws.rc||(ws.rc=[]);
-  const cand=Object.keys(P).filter(k=>P[k]&&S.pp[k]&&S.pp[k].met&&stage(k)>=0&&HOOK.where(k)!==S.at&&(HOOK.inTown(k)||P[k].c==="tr"||P[k].c==="mia"));
+  const cand=Object.keys(P).filter(k=>P[k]&&S.pp[k]&&S.pp[k].met&&standK(k)>=0&&HOOK.where(k)!==S.at&&(HOOK.inTown(k)||P[k].c==="tr"||P[k].c==="mia"));
   if(!cand.length)return null;
   const fresh=cand.filter(k=>!rc.includes(k));
   const pool=fresh.length?fresh:cand;
@@ -859,10 +859,14 @@ function wPickRemote(){
 
 function runRemoteCheckIn(k){
   if(!P[k])return;
+  // Someone who is not speaking to you lets it ring out: only the ways back are offered (conseq.js).
+  if(HOOK.lockOf(k))return lockedPhone(k,"call");
   const ws=wState(),rc=ws.rc||(ws.rc=[]);
   const idx=rc.indexOf(k);if(idx>=0)rc.splice(idx,1);
   rc.unshift(k);if(rc.length>5)rc.length=5;
   const p=pp(k),q=P[k];meet(k);p.cx=S.dn;
+  // A call is time given, as listening is: it thaws a cold mood to down, so someone far away is never stuck cold.
+  if(p.mood==="cold")p.mood="down";
   const where=HOOK.where(k),atTxt=where&&L[where]?" over at "+L[where].n:" across town";
   const opener=wVoiceLine(k,"greet");
   const who=[[k,p.mood]];
@@ -1011,6 +1015,8 @@ function wRelDateOk(k){
   if(!S||!P[k]||!wRomSafe(k))return false;
   const p=pp(k);if(p.st===4||p.st===8)return false;
   if(!HOOK.heartOk(k,{heart:true,gate:"ask"}))return false;
+  // Slipping away is a deep move: it is not offered while it would be refused (conseq.js).
+  if(HOOK.resist(k,"deep",1))return false;
   if(!["a","e","n"].includes(slotId(S.sl)))return false;
   const ws=wState(),rd=ws.rdDay||(ws.rdDay={});
   return rd[k]!==S.dn;
@@ -1160,7 +1166,8 @@ function runClearAir(k){
       if(c.tone)HOOK.tone(k,c.tone);
       fxDo(k,c.fx);
       let cap=c.r;
-      if(onBreak&&p.b>=38&&p.t>=30){
+      // Back together takes real trust, and nothing of yours out in the open that was kept from them.
+      if(onBreak&&p.b>=38&&p.t>=45&&!S.sec.some(x=>x.out&&x.via&&!x.done&&x.k!==k&&(x.o===k||x.o==="*"))){
         if(typeof setSt==="function")setSt(k,3);else p.st=3;
         cap+=" You're back together.";
         log("You and "+q.n+" made up and are back together.");
@@ -1181,18 +1188,28 @@ function runClearAir(k){
 }
 
 function wCanText(k){
-  if(!S||!P[k]||!S.pp[k]||!S.pp[k].met||stage(k)<0)return false;
+  if(!S||!P[k]||!S.pp[k]||!S.pp[k].met)return false;
+  // Someone who is not speaking to you can still be reached, for the ways back; someone done with you cannot be texted.
+  if(HOOK.lockOf(k))return true;
+  if(stage(k)<0)return false;
   const ws=wState(),tx=ws.txDay||(ws.txDay={});
   return tx[k]!==S.dn;
 }
 function runSendText(k){
   if(!P[k])return;
+  // Someone who is not speaking to you leaves it on read: only the ways back are offered (conseq.js).
+  if(HOOK.lockOf(k))return lockedPhone(k,"text");
   const q=P[k],p=pp(k),ws=wState(),tx=ws.txDay||(ws.txDay={});
   const canFlirt=wRomSafe(k),late=["e","n"].includes(slotId(S.sl)),at=HOOK.where(k);
   const send=(kind,fx,sayOut,noteTxt)=>{
+    // A text is a push, and a flirt by text is a flirt: refused, it is left on read. It is no contact, nothing lands,
+    // and it was still today's text.
+    const res=HOOK.resist(k,kind==="flirt"?"flirt":"text",2);
+    if(res){tx[k]=S.dn;
+      cut("Text · "+q.n,[{kind:"phone",who:[[k,p.mood]],say:[["you",sayOut]],cap:"Left on read."}],[["Put phone away",0]],{src:"wtx:no:"+k,k});return}
     tx[k]=S.dn;meet(k);p.cx=S.dn;
-    if(kind==="flirt")wHeartSpend();
-    fxDo(k,fx);
+    // The second push of its kind today is answered and lands nothing.
+    if(res==null){if(kind==="flirt")wHeartSpend();fxDo(k,fx)}
     log(noteTxt);
     const reply=wVoiceLine(k,kind==="flirt"?"flirt":"listen");
     const fin=[];
@@ -1226,6 +1243,8 @@ function runSendText(k){
       at&&L[at]?"How's the scene over at "+L[at].n+" right now?":"What's the word around town today?",
       "You pinged "+q.n+" by text.")
   ]);
+  // A demand of theirs can be met from here: paying what they asked, or ending it with them.
+  ch.push(...demandActs(k,true));
   ch.push(["Cancel",0]);
   cut("Text "+q.n,[{kind:"phone",who:[[k,p.mood]],cap:"0 slots · "+q.n+(at&&L[at]?" is at "+L[at].n:HOOK.inTown(k)?" is around town":" is away from here")+"."}],ch,{src:"wtx:open:"+k,k});
 }
@@ -1246,6 +1265,9 @@ function wPersonDossier(k){
   if(hint)rows.push(`<p class="dos-hint">${esc(hint)}</p>`);
   const clm=typeof claimK==="function"?claimK(k):claimOf(k);
   if(clm&&p.cx>=0&&S.dn-p.cx>=2)rows.push(`<p class="dos-warn">${S.dn-p.cx} days since you last talked — reach out before things cool.</p>`);
+  // Not speaking to you: until when, or for good (conseq.js). The ways back are on their menu and on the phone.
+  const lk=HOOK.lockOf(k);
+  if(lk)rows.push(`<p class="dos-warn">Not speaking to you${lk.banned?" · for good, unless you make it right":lk.until!=null?" · "+Math.max(1,lk.until-S.dn)+" more day"+(lk.until-S.dn>1?"s":""):""}.</p>`);
   const ult=arr(S.ult).find(u=>u.k===k&&!u.done);
   if(ult)rows.push(`<p class="dos-warn">Active ultimatum due in ${Math.max(0,ult.due-S.dn)} day(s).</p>`);
   const mems=arr(p.mem).slice(0,3);
@@ -1336,7 +1358,7 @@ function runStudioTrack(){
 // ---------- 10. Story Pacing: Arrival Episode Card, Mid-Week Road Calls, Post-Moto Drama & Havasu Eve ----------
 function wPickHomeTie(){
   const clm=k=>typeof claimK==="function"?claimK(k):claimOf(k);
-  const pool=["ari","vale","marlo","chela","yanet","yoyi"].filter(k=>P[k]&&S.pp[k]&&S.pp[k].met&&stage(k)>=0&&!HOOK.inTown(k));
+  const pool=["ari","vale","marlo","chela","yanet","yoyi"].filter(k=>P[k]&&S.pp[k]&&S.pp[k].met&&standK(k)>=0&&!HOOK.inTown(k));
   if(!pool.length)return null;
   pool.sort((a,b)=>{
     const sa=(clm(a)?60:0)+(pp(a).st>=2?25:0)+(pp(a).sp||0)*.5+pp(a).b;
@@ -1395,8 +1417,8 @@ EV.w_contact=()=>{
 
 EV.w_wear=()=>{
   const ws=wState();ws.wearLeg=S.leg;
-  const k=["rory","mateo"].find(id=>P[id]&&HOOK.inTown(id))||"rory";
-  if(!P[k])return;
+  const k=["rory","mateo"].find(id=>P[id]&&HOOK.inTown(id)&&!HOOK.lockOf(id))||"rory";
+  if(!P[k]||HOOK.lockOf(k))return;
   const diy=lvl("wrench")>=3,wPct=Math.round(S.wear||0);
   const line=`"Wear's sitting at ${wPct}%. Run it like this tomorrow and you're giving away top speed on the back straight."`;
   const ch=[];
@@ -1412,7 +1434,7 @@ EV.w_havasu=()=>{
   const ws=wState();ws.havEve=1;
   const clm=k=>typeof claimK==="function"?claimK(k):claimOf(k);
   const topRv=rivalIds().slice().sort((a,b)=>rvOf(b).g-rvOf(a).g)[0];
-  const close=Object.keys(P).filter(k=>S.pp[k]&&S.pp[k].met&&P[k].ri==null&&!P[k].young)
+  const close=Object.keys(P).filter(k=>S.pp[k]&&S.pp[k].met&&P[k].ri==null&&!P[k].young&&!HOOK.lockOf(k))
     .sort((a,b)=>(pp(b).b+(clm(b)?50:0)+pp(b).sp*.4)-(pp(a).b+(clm(a)?50:0)+pp(a).sp*.4))[0];
   const pn=[];
   if(topRv){
@@ -1519,7 +1541,7 @@ doAct=function(a){
   const ws=wState(),kind=wPlaceKind(a.at),pool=ACT_FLAVOR[kind]||ACT_FLAVOR.street;
   const recent=ws.a[kind]||(ws.a[kind]=[]);
   const flav=wPickFresh(pool.map((x,i)=>({id:kind+i,x})),recent,3);
-  const here=HOOK.present(a.at).filter(k=>P[k]&&stage(k)>=0);
+  const here=HOOK.present(a.at).filter(k=>P[k]&&standK(k)>=0);
   const fin=()=>afterScene(1);
   // 42% chance someone currently at this spot drops by during your activity!
   if(here.length&&r()<.42){

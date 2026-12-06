@@ -86,5 +86,7 @@ const ROMST=["","Flirting","Seeing","Together","Ex","All in","Fling","Far","On a
 function personCard(k){
   const q=P[k];if(!q)return null;const p=pp(k);
   return {k,n:q.n,cast:castOfK(k),stage:stage(k),b:Math.round(p.b),t:Math.round(p.t),met:!!p.met,here:HOOK.inTown(k),at:HOOK.where(k),
-    rom:romOk(k),state:ROMST[p.st]||"",tell:typeof sparkTell==="function"?sparkTell(k):"",taken:!!p.taken,hid:!!p.hid,excl:!!p.excl};
+    rom:romOk(k),state:ROMST[p.st]||"",tell:typeof sparkTell==="function"?sparkTell(k):"",taken:!!p.taken,hid:!!p.hid,excl:!!p.excl,
+    // Not speaking to you (a lockout, conseq.js): the People tab says so on their card.
+    lock:HOOK.lockOf(k)?"Not speaking to you":""};
 }

@@ -189,7 +189,7 @@ function herePeopleHTML(){
       const c=typeof personCard==="function"?personCard(k):null;
       const jl=typeof wJlTell==="function"?wJlTell(k):"";
       const role=q.role?String(q.role).replace(/\.$/,""):"";
-      const tag=jl?`<em class="rtag warn">${esc(jl)}</em>`:(c&&c.state?`<em class="rtag">${esc(c.state)}</em>`:"");
+      const tag=c&&c.lock?`<em class="rtag warn">${esc(c.lock)}</em>`:jl?`<em class="rtag warn">${esc(jl)}</em>`:(c&&c.state?`<em class="rtag">${esc(c.state)}</em>`:"");
       const meta=hasChat?`<span class="hp-new">New conversation${role?" · "+esc(role):""}</span>`
         :unmet?`<span class="hp-new">New face${role?" · "+esc(role):""}</span>`
         :c&&c.tell?`<span class="hp-tell">${esc(c.tell)}</span>`
@@ -276,6 +276,7 @@ function personRow(k){
   const jl=typeof wJlTell==="function"?wJlTell(k):"";
   const hint=typeof wToneHint==="function"?wToneHint(k):"";
   const tags=[];
+  if(c.lock)tags.push(`<em class="rtag warn">${esc(c.lock)}</em>`);
   if(c.state)tags.push(`<em class="rtag">${esc(c.state)}${p.excl?" · Excl":""}</em>`);
   if(jl)tags.push(`<em class="rtag warn">${esc(jl)}</em>`);
   const btns=[];

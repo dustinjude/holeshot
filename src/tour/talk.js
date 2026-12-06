@@ -25,7 +25,8 @@ const saidK=k=>{const d=said();return d.pp[k]||(d.pp[k]={n:0,b:0,t:0,sp:0,acts:[
 function aiPlans(){
   if(!S)return [];
   if(!Array.isArray(S.aiPlans))S.aiPlans=[];
-  S.aiPlans=S.aiPlans.filter(pl=>pl&&P[pl.k]&&(S.dn-(pl.dn||0)<=2)&&(!pl.c||pl.c===S.c||P[pl.k].c==="tr"));
+  // A plan made with someone who has since stopped speaking to you is off.
+  S.aiPlans=S.aiPlans.filter(pl=>pl&&P[pl.k]&&(S.dn-(pl.dn||0)<=2)&&(!pl.c||pl.c===S.c||P[pl.k].c==="tr")&&!HOOK.lockOf(pl.k));
   return S.aiPlans;
 }
 function aiPlanAdd(pl){
@@ -292,7 +293,9 @@ function sayApplyAction(k,o,opts){
 
 // The visit: the same person in the same slot. Leaving and coming back in the slot continues it.
 function visit(k){const id=k+":"+now();if(!SAY.v||SAY.v.id!==id)SAY.v={id,k,hist:[],n:0,lastImpact:null};return SAY.v}
-const sayLeft=k=>{const id=k+":"+now(),vn=SAY.v&&SAY.v.id===id?SAY.v.n:0;return Math.min(SAY.visit-vn,SAY.day-said().n,SAY.person-saidK(k).n)};
+// The lines left to say to k now. Someone who is not speaking to you (a lockout, conseq.js) takes none, which also takes
+// "in your own words" off every menu that offers it.
+const sayLeft=k=>{if(HOOK.lockOf(k))return 0;const id=k+":"+now(),vn=SAY.v&&SAY.v.id===id?SAY.v.n:0;return Math.min(SAY.visit-vn,SAY.day-said().n,SAY.person-saidK(k).n)};
 const sayRemote=(k,o)=>o&&o.remote!=null?!!o.remote:HOOK.where(k)!==S.at;
 // The panel: the place (or the phone) with the person's face, the words over it.
 const sayPanel=(k,remote)=>({kind:"card",bg:remote?"black":S.at,who:[[k,pp(k).mood]]});
@@ -433,8 +436,10 @@ function sayOpen(k,o){
       `<p class="fine" id="say-note">An AI model reads what you type and replies in character — plans, dates, and tips you agree to carry into the game.</p>`;
     // Say it waits for words: a tap with nothing typed would only redraw this.
     ch.push(["Say it",()=>saySend(k),true]);
-  }else x+=`<p class="cap">${esc(q.n)} has said enough for now.</p>`;
-  if(imp&&imp.cta&&typeof imp.cta.run==="function"){
+  // Not speaking to you: no words go through. Leaving closes the panel, and spends the slot only if one was owed.
+  }else if(HOOK.lockOf(k))x=`<p class="cap">${esc(q.n)} isn't speaking to you.</p>`;
+  else x+=`<p class="cap">${esc(q.n)} has said enough for now.</p>`;
+  if(imp&&imp.cta&&typeof imp.cta.run==="function"&&!HOOK.lockOf(k)){
     ch.push([imp.cta.label,()=>{const fn=imp.cta.run; v.lastImpact=null; sayVoiceStop(); HOOK.shut(); fn();}]);
   }
   ch.push(["Leave it there",()=>sayBye(k)]);

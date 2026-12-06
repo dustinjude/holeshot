@@ -1,6 +1,7 @@
 // The consequence spine (src/tour/gossip.js, src/tour/conseq.js): what the town knows and how word travels, people who
 // stop speaking to you and the ways back, places closed to you, timed demands, factions, people's own clocks, schedule
-// overrides and collisions, the vocabulary the packs get for all of it, and that none of it can stop the story. Played
+// overrides and collisions, resistance in the written conversations (pushes that are refused, a locked-out person on the
+// dock and on the phone), the vocabulary the packs get for all of it, and that none of it can stop the story. Played
 // on the checker's fixture in jsdom, like tests/kernel.mjs and tests/api.mjs, whose page set-up this file shares. Each
 // section starts its own season, so nothing one section does reaches the next. One line per check; exits 1 on any failure.
 //   node tests/conseq.mjs
@@ -67,7 +68,17 @@ const ZZ = {
   zgate: who('Gate', {gate: {stat: 'wins', min: 1, refusal: 'Win something first.'}}),
   boyd: who('Boyd', {g: 'he'}), hap: who('Hap', {g: 'he'}), vos: who('Vos', {g: 'he'}), rory: who('Rory', {g: 'he'}),
   vale: who('Vale'), yanet: who('Yanet'),
+  // for the resistance checks
+  zhate: who('Hale', {tones: {love: ['honest'], hate: ['funny']}, cold: 'Arms folded. Nothing for you.'}),
+  zfrost: who('Frost', {dz: 'cold'}),
+  zgia: who('Gia', {age: 30, rom: 1, style: 'secure', gate: {stat: 'wins', min: 1, refusal: 'Win something first.'}}),
+  zliar: who('Lyle', {g: 'he', dealbreaker: ['lying']}),
+  zbeg: who('Bea', {age: 30, rom: 1, style: 'secure', dealbreaker: ['begging']}),
+  ztreat: who('Tess', {treat: ['a cold soda', 3]}),
 };
+// Lines for a test person: the three reaction pools, so their menu has Listen, Joke and Flirt.
+const REACT = {react: {listen: {flat: ['Hm.']}, joke: {flat: ['Ha.']}, flirt: {flat: ['Oh?']}}};
+const linesFor = ks => Object.fromEntries(ks.map(k => [k, REACT]));
 
 // A season played to its first free slot (L0, day one, Evening), with the test people loaded and met as asked.
 async function start(meet = [], saved) {
@@ -195,6 +206,82 @@ const fact = (t, tag, target) => t.S.rumors.find(f => f.tag === tag && (target =
   p.cx = S().dn - 12; S().pend = []; t.DAY_HOOKS.find(h => h.name === 'contact').f();
   ok(p.st === 8 && !S().pend.some(e => /^(nag|end):marin/.test(e)), 'a partner who bans you is on a break, and never nags or ends it by the clock', p.st + J(S().pend));
   ok(A.errors.length === 0, 'no page errors (lockouts)', A.errors.join(' | '));
+}
+
+// ---------- a lockout in the written conversations ----------
+{
+  const A = await start(['zann', 'zcla']), {t, api} = A, S = () => t.S, p = t.pp('marin'), k8 = A.w.__k8, W = A.w.__world, k3 = A.w.__k3;
+  const panel = () => t.modal.cur && t.modal.cur[3];
+  p.b = 30; p.t = 50;
+  // a greeting, and what has reached them
+  A.tap(() => { t.rumorLog({tag: 'win'}).knownBy.push('marin'); });
+  api.talkTo('marin');
+  ok(panel().say.length === 2 && panel().say[1][1] === "Heard you took it. Don't get comfortable." && p.cx === S().dn, 'after the greeting someone brings up what has reached them, and talking is contact', J(panel().say));
+  const menu0 = A.labels();
+  ok(menu0.includes('Listen') && menu0.includes('Joke') && menu0.includes('Flirt ♥') && menu0[menu0.length - 1] === 'Leave', 'their menu has Listen, Joke and Flirt', menu0.join(' | '));
+  A.close(/^Leave$/);
+  api.talkTo('marin');
+  ok(panel().say.length === 1, 'and each thing is brought up once', J(panel().say));
+  A.close(/^Leave$/);
+  // not speaking to you
+  S().inbox.length = 0;
+  A.tap(() => t.morning());
+  ok(S().inbox.some(m => m.id === 'marin_t_miss'), 'a text from Marin can arrive', J(S().inbox));
+  S().inbox.length = 0; p.cx = -5;
+  A.tap(() => t.lockSet('marin'));
+  const sl0 = t.now(), b0 = p.b, t0 = p.t;
+  api.talkTo('marin');
+  const pn = panel();
+  ok(A.title() === 'Marin' && pn.say.length === 1 && ['Busy day. Make it quick.', 'There you are.', 'Long week, this one.'].includes(pn.say[0][1]) && pn.who[0][1] === 'cold',
+    'someone who is not speaking to you turns away with one cold line: their "done with you" greeting', J(pn));
+  ok(J(A.labels()) === J(['Say sorry', 'Leave']), 'their menu holds only the way back and Leave', A.labels().join(' | '));
+  A.close(/^Leave$/);
+  ok(p.cx === -5 && t.now() === sl0 && !api.scene() && p.b === b0 && p.t === t0, 'it is no contact, costs nothing more and spends no slot', J([p.cx, t.now(), sl0]));
+  ok(k8.sayLeft('marin') === 0 && k8.sayLeft('zann') > 0, 'no line in your own words reaches them');
+  ok(t.HOOK.heartOk('marin', {heart: true, gate: 'flirt'}) === false && t.HOOK.resist('marin', 'joke', 1) === 'locked', 'no ♥ choice shows for them, and any push would be refused');
+  ok(k3.personCard('marin').lock === 'Not speaking to you' && k3.personCard('zann').lock === '', 'the People card says so');
+  A.tap(() => t.morning());
+  ok(!S().inbox.some(m => m.id === 'marin_t_miss'), 'no text arrives from them', J(S().inbox));
+  // by phone
+  ok(W.wCanText('marin') === true, 'they can still be reached by phone, for the ways back');
+  A.tap(() => W.runSendText('marin'));
+  ok(A.title() === 'Text · Marin' && panel().cap === 'Left on read.' && J(A.labels()) === J(['Put the phone away']), 'a text is left on read; on the day itself there is nothing else to do', A.title() + ' ' + A.labels().join(' | '));
+  A.close();
+  A.tap(() => W.runRemoteCheckIn('marin'));
+  ok(A.title() === 'Call · Marin' && panel().cap === 'It rings out.' && p.cx === -5 && t.now() === sl0, 'a call rings out: no contact, no slot', A.title());
+  A.close();
+  S().dn++; A.tick(); A.closeAll();
+  A.tap(() => t.demandAdd('marin', {tpl: 'pay', n: 200, slots: 6, shown: 1}));
+  A.tap(() => W.runSendText('marin'));
+  ok(J(A.labels()) === J(['Pay Marin $200', 'Own it out loud', 'Put the phone away']), 'from the next day the phone offers the ways back, and a demand of theirs can still be paid', A.labels().join(' | '));
+  A.close(/^Own it out loud$/);
+  ok(t.lockOf('marin') === null && p.mood === 'down', 'owning it by phone ends the lockout');
+  A.closeAll();
+  A.tap(() => t.morning());
+  ok(S().inbox.some(m => m.id === 'marin_t_miss'), 'and their texts arrive again', J(S().inbox));
+  api.talkTo('marin');
+  ok(A.labels().includes('Listen') && A.labels().includes('Pay Marin $200'), 'and their menu is back'); A.close(/^Leave$/);
+  // a ban: no "done with you" chat, only the price
+  S().cash = 100;
+  A.tap(() => t.lockSet('marin', {ban: 1}));
+  api.talkTo('marin');
+  const ban = api.scene().choices;
+  ok(J(ban.map(c => c.label)) === J(['Pay Marin $200', 'Pay Marin $1,500', 'Leave']) && ban[1].disabled === true && ban[0].disabled === true, 'a ban\'s menu: the price (not offered without the money), never the apology', J(ban));
+  A.close(/^Leave$/);
+  // the "done with you" chat is the apology of a timed lock
+  A.tap(() => { t.lockLift('marin'); S().ult.length = 0; p.t = 50; p.chat = -1; t.lockSet('marin', {days: 2}); });
+  api.talkTo('marin'); A.close(/^Say sorry$/); A.close(/^Mean it$/); A.closeAll();
+  ok(t.lockOf('marin') === null && p.cs.includes('marin_c_back'), 'saying sorry (their "done with you" chat) ends a timed lockout', J([p.lockUntil, p.cs]));
+  // plans made in your own words, and the live panel itself
+  S().aiPlans = [{id: 'plan:marin', k: 'marin', kind: 'plan', dn: S().dn, c: 'mia', label: 'Meet up'}];
+  ok(k8.aiPlans().length === 1, 'a plan made with Marin stands');
+  A.tap(() => t.lockSet('marin'));
+  ok(k8.aiPlans().length === 0, 'and is off once Marin is not speaking to you');
+  A.tap(() => k8.sayOpen('marin', {owe: 1}));
+  ok(J(A.labels()) === J(['Leave it there']) && /isn't speaking to you/.test(t.modal.cur[1]) && !/id="say"/.test(t.modal.cur[1]), 'the live panel takes no words from you', A.labels().join(' | ') + t.modal.cur[1]);
+  const sl1 = t.now(); A.close();
+  ok(t.now() === sl1 + 1, 'and leaving it spends the slot that was owed');
+  ok(A.errors.length === 0, 'no page errors (a lockout in conversation)', A.errors.join(' | '));
 }
 
 // ---------- gossip ----------
@@ -622,6 +709,210 @@ const fact = (t, tag, target) => t.S.rumors.find(f => f.tag === tag && (target =
   ok(A.errors.length === 0, 'no page errors (collisions)', A.errors.join(' | '));
 }
 
+// ---------- resistance ----------
+const RZ = ['zhate', 'zfrost', 'zgia', 'zliar', 'zbeg', 'ztreat', 'zdeal', 'zann', 'zcla'];
+// One menu push at k: talk, pick the entry, and take "Go on" if a line plays. Whatever the new slot brings is closed.
+const push = (A, k, re) => { A.closeAll(); A.api.talkTo(k); A.close(re); if (A.api.scene() && A.labels().includes('Go on')) A.close(/^Go on$/); };
+{
+  // Listen, the count of a day's pushes, and a danger stance that is not cold
+  const A = await start(RZ), {t, api} = A, S = () => t.S, p = t.pp('marin');
+  A.day2();
+  Object.assign(p, {b: 30, t: 50, mood: 'flat'});
+  push(A, 'marin', /^Listen$/);
+  ok(p.b === 32 && p.t === 51 && at(t) === 'L0 wd2 e', 'listening lands: bond two, trust one, and the slot', J([p.b, p.t]) + at(t));
+  A.closeAll(); let b1 = p.b, t1 = p.t;
+  push(A, 'marin', /^Listen$/);
+  ok(p.b === b1 && p.t === t1 && at(t) === 'L0 wd2 n', 'a second Listen the same day plays and lands nothing', J([p.b, p.t, b1, t1]) + at(t));
+  A.closeAll(); S().tab = {lastBand: 'dnf'}; b1 = p.b; const sp1 = p.sp;
+  ok(t.HOOK.resist('marin', 'joke', 1) === null, 'someone whose danger stance is proud is not refused after a DNF');
+  push(A, 'marin', /^Joke$/);
+  ok(p.b === b1 + 1 && p.sp > sp1 && p.shut == null && at(t) === 'L0 wd3 m', 'so the joke lands, and a loved tone warms spark', J([p.b, b1, p.sp, sp1]) + at(t));
+  A.closeAll(); p.mood = 'flat'; b1 = p.b;
+  push(A, 'marin', /^Joke$/);
+  ok(p.b === b1 + 1 && at(t) === 'L0 wd3 a', 'the first joke of a new day lands', J([p.b, b1]) + at(t));
+  A.closeAll(); b1 = p.b; t1 = p.t; let s1 = p.sp;
+  push(A, 'marin', /^Joke$/);
+  ok(p.b === b1 && p.t === t1 && p.sp === s1 && p.shut == null && at(t) === 'L0 wd3 e', 'the second of a day plays its line and lands nothing', J([p.b, b1, p.sp, s1]) + at(t));
+  A.closeAll(); b1 = p.b; t1 = p.t; const m1 = p.mood;
+  api.talkTo('marin'); A.close(/^Joke$/);
+  ok(A.title() === 'Marin' && t.modal.cur[3].cap === 'Short answers.' && J(A.labels()) === J(['Go on']), 'the third is a shut-down: one panel of how they are when cold', A.title() + J(t.modal.cur[3]));
+  A.close();
+  ok(p.b === b1 - 2 && p.t === t1 - 1 && p.mood === 'down' && m1 === 'flat' && p.shut === S().dn - (at(t) === 'L0 wd3 n' ? 0 : 1) && at(t) === 'L0 wd3 n' && t.lockOf('marin') === null,
+    'it costs bond two and trust one, their mood drops a step, and the slot is spent', J([p.b, b1, p.t, t1, p.mood, p.shut]) + at(t));
+  ok(S().log.some(l => l.x === 'You pushed Marin too far today.'), 'and the log says why');
+  A.closeAll(); b1 = p.b; t1 = p.t;
+  api.talkTo('marin'); A.close(/^Joke$/); A.close();
+  ok(!!t.lockOf('marin') && p.lockUntil === p.shut + 2 && p.b === b1 - 4 && p.t === t1 - 4 && p.mood === 'cold' && !!fact(t, 'walkout', 'marin'),
+    'a second shut-down inside two days is a lockout: two days, bond and trust down four, and the town hears', J([p.lockUntil, p.shut, p.b, b1, p.t, t1, p.mood]));
+  ok(A.errors.length === 0, 'no page errors (resistance, the day\'s count)', A.errors.join(' | '));
+}
+{
+  // a hated tone, a cold mood nobody earned, and what listening does to it
+  const A = await start(RZ), {t, api} = A, S = () => t.S;
+  t.packAdd('zz', {people: ZZ, lines: linesFor(RZ)});
+  const h = t.pp('zhate'), a = t.pp('zann');
+  Object.assign(h, {b: 20, t: 50, mood: 'flat'});
+  const sl0 = t.now();
+  api.talkTo('zhate'); A.close(/^Joke$/);
+  ok(A.title() === 'Hale' && t.modal.cur[3].cap === 'Arms folded. Nothing for you.', 'a joke at someone who hates the funny tone is shut down, with their own cold line', A.title() + J(t.modal.cur[3]));
+  A.close();
+  ok(h.b === 18 && h.t === 49 && h.mood === 'down' && h.shut === S().dn && t.now() === sl0 + 1 && t.lockOf('zhate') === null,
+    'the exact price: bond 20 to 18, trust 50 to 49, mood flat to down, the slot, and nothing the joke would have given', J([h.b, h.t, h.mood, h.shut, t.now(), sl0]));
+  ok(S().log.some(l => l.x === 'Wrong note. Hale hates that tone.'), 'the log names the tone');
+  // a rolled cold
+  A.closeAll(); Object.assign(a, {b: 20, t: 50, mood: 'cold'}); delete a.coldDn;
+  api.talkTo('zann'); A.close(/^Joke$/); A.close();
+  ok(a.b === 19 && a.t === 50 && a.mood === 'cold' && a.shut == null, 'a cold mood you did not earn costs bond one and nothing else', J([a.b, a.t, a.mood, a.shut]));
+  A.closeAll();
+  api.talkTo('zann'); A.close(/^Joke$/); A.close();
+  ok(a.b === 18 && a.t === 50 && a.mood === 'cold' && t.lockOf('zann') === null && a.shut == null && at(t) === 'L0 wd2 e', 'and a second time the same: it never counts toward a lockout', J([a.b, a.t, a.shut]) + at(t));
+  ok(t.HOOK.resist('zann', 'joke', 1) === 'cold', 'while they are cold every joke would be refused');
+  ok(t.HOOK.heartOk('zcla', {heart: true}) === true, 'a deep move shows for someone in an ordinary mood');
+  Object.assign(t.pp('zcla'), {mood: 'cold'}); delete t.pp('zcla').coldDn;
+  ok(t.HOOK.heartOk('zcla', {heart: true}) === true, 'and a cold mood you did not earn never hides it');
+  t.pp('zcla').coldDn = S().dn;
+  ok(t.HOOK.heartOk('zcla', {heart: true}) === false && t.HOOK.resist('zcla', 'deep', 1) === 'cold', 'a cold you earned does');
+  // listening thaws
+  A.closeAll(); a.b = 20;
+  push(A, 'zann', /^Listen$/);
+  ok(a.mood === 'down' && a.b === 22 && a.t === 51 && at(t) === 'L0 wd2 n', 'listening thaws a cold mood to down, and lands', J([a.mood, a.b, a.t]) + at(t));
+  ok(t.HOOK.resist('zann', 'joke', 1) === null, 'and a joke would go ahead again');
+  ok(A.errors.length === 0, 'no page errors (resistance, tone and cold)', A.errors.join(' | '));
+}
+{
+  // a gate, the front doors and the deep moves
+  const A = await start(RZ), {t, api} = A, S = () => t.S, W = A.w.__world, g = t.pp('zgia');
+  t.packAdd('zz', {people: ZZ, lines: linesFor(RZ)});
+  Object.assign(g, {b: 40, t: 50, sp: 40, st: 1, mood: 'flat'});
+  ok(at(t) === 'L0 wd1 e' && !t.whenOk('zgia', {gate: true}), 'Gia gives real time only to someone with a win, and you have none', at(t));
+  const m0 = api.talkMenu('zgia').map(m => m.label);
+  ok(m0.includes('Flirt ♥') && !m0.some(x => /^Slip away with Gia/.test(x)) && !m0.some(x => /start seeing each other/.test(x)), 'under her gate the front door stays (Flirt) and the deep moves are hidden (Slip away, defining it)', m0.join(' | '));
+  ok(W.wRelDateOk('zgia') === false && W.wRelDefineStep('zgia') === null && t.HOOK.heartOk('zgia', {heart: true}) === false && t.HOOK.heartOk('zgia', {heart: true, gate: 'ask'}) === true, 'as the engine reads it');
+  const h0 = S().hearts.n, sl0 = t.now();
+  api.talkTo('zgia'); A.close(/^Flirt ♥$/);
+  ok(A.title() === 'Gia' && J(t.modal.cur[3].say) === J([['zgia', 'Win something first.']]), 'the flirt is made and shut down with her gate\'s own line', J(t.modal.cur[3]));
+  A.close();
+  ok(g.b === 38 && g.t === 49 && g.sp === 37 && g.mood === 'down' && S().hearts.n === h0 && t.now() === sl0 + 1, 'bond two, trust one and spark three down; no ♥ of the day is spent', J([g.b, g.t, g.sp, g.mood, S().hearts.n]));
+  // with the win
+  A.closeAll(); S().tab = {wins: 1};
+  const m1 = api.talkMenu('zgia').map(m => m.label);
+  ok(at(t) === 'L0 wd1 n' && m1.some(x => /^Slip away with Gia/.test(x)) && m1.some(x => /start seeing each other/.test(x)) && W.wRelDateOk('zgia') === true, 'with a win the deep moves are offered', at(t) + ' ' + m1.join(' | '));
+  A.rest(1); A.closeAll();
+  ok(at(t) === 'L0 wd2 a', 'the next day', at(t));
+  const sp0 = g.sp, hh = S().hearts.dn === S().dn ? S().hearts.n : 0;
+  push(A, 'zgia', /^Flirt ♥$/);
+  ok(g.sp === sp0 + 3 && S().hearts.dn === S().dn - (at(t) === 'L0 wd2 e' ? 0 : 1) && S().hearts.n === hh + 1, 'and the flirt lands: spark three, one ♥ of the day', J([g.sp, sp0, S().hearts]));
+  ok(A.errors.length === 0, 'no page errors (resistance, the gate)', A.errors.join(' | '));
+}
+{
+  // conduct, a treat, a date, a text
+  const A = await start(RZ), {t, api} = A, S = () => t.S, W = A.w.__world, k3 = A.w.__k3, R = (k, kind) => t.HOOK.resist(k, kind, 1);
+  t.packAdd('zz', {people: ZZ, lines: linesFor(RZ)});
+  A.day2();
+  S().tab = {lastBand: 'back'};
+  ok(R('zfrost', 'joke') === 'losing_face' && R('zann', 'joke') === null && R('marin', 'joke') === null, 'after a finish at the back, someone whose danger stance is cold refuses; nobody else does');
+  S().tab = {lastBand: 'pts'};
+  ok(R('zfrost', 'joke') === null, 'a finish in the points is no loss of face');
+  Object.assign(t.pp('zliar'), {lied: 1, t: 40});
+  ok(R('zliar', 'joke') === 'lying', 'a liar is refused by someone who will not stand lying, while their trust is under 50');
+  t.pp('zliar').t = 55;
+  ok(R('zliar', 'joke') === null, 'not once it is back to 50');
+  ok(R('zdeal', 'banter') === null, 'someone who will not stand snitching has nothing against you yet');
+  A.tap(() => t.fxDo(null, {flag: 'tr_informant'}));
+  ok(R('zdeal', 'banter') === 'snitching' && R('zann', 'banter') === null, 'the informant flag ends that, with them only');
+  A.tap(() => t.fxDo(null, {unflag: 'tr_informant'}));
+  t.pp('zann').t = 10;
+  ok(R('zann', 'joke') === 'low' && R('zann', 'text') === 'low' && R('zann', 'listen') === null, 'someone done with you (trust under 20) refuses every push; listening is never one');
+  t.pp('zann').t = 50;
+  ok(!S().pp.zann.rx && !S().pp.zfrost.rx && S().pp.zfrost.shut == null && S().pp.zfrost.b === 5, 'looking writes nothing: no count, no shut-down, no price');
+  // begging: the second push of a kind in a day
+  const d = t.pp('zdeal'); Object.assign(d, {b: 20, t: 50, mood: 'flat'});
+  push(A, 'zdeal', /^Joke$/);
+  ok(d.b === 21 && R('zdeal', 'joke') === 'begging' && R('zdeal', 'flirt') === null, 'for someone who cannot stand begging the first joke lands and a second the same day would be refused', J([d.b]));
+  // a treat
+  A.closeAll();
+  const tr = t.pp('ztreat'); Object.assign(tr, {b: 20, t: 50, mood: 'cold'}); delete tr.coldDn; S().cash = 500;
+  ok(api.talkMenu('ztreat').some(m => m.label === 'Buy a cold soda · $3' && !m.disabled), 'a treat is on the menu');
+  api.talkTo('ztreat'); A.close(/^Buy a cold soda/); A.close();
+  ok(S().cash === 500 && tr.b === 19, 'refused (a cold mood), it is not charged', J([S().cash, tr.b]));
+  A.closeAll();
+  ok(at(t) === 'L0 wd2 n' && api.talkMenu('ztreat').find(m => /^Buy/.test(m.label)).disabled === true, 'and one treat a day is all there is', at(t));
+  A.rest(1); A.closeAll();
+  ok(at(t) === 'L0 wd3 m', 'the next day', at(t));
+  tr.mood = 'flat'; S().cash = 500;
+  api.talkTo('ztreat'); A.close(/^Buy a cold soda/); A.closeAll();
+  ok(S().cash === 497 && tr.b === 22, 'a treat that lands costs its price and gives bond three', J([S().cash, tr.b]));
+  // a date asked of someone you made cold
+  const p = t.pp('marin');
+  A.tap(() => { k3.setSt('marin', 2); Object.assign(p, {b: 40, t: 50, sp: 40, mood: 'cold', coldDn: S().dn, cx: S().dn}); });
+  ok(at(t) === 'L0 wd3 a', 'Afternoon', at(t));
+  const dc0 = p.dc || 0, at0 = S().at, cash0 = S().cash;
+  api.talkTo('marin');
+  ok(A.labels().some(x => /^Take Marin out: The sandbar raft-up/.test(x)), 'asking someone out stays on the menu', A.labels().join(' | '));
+  A.close(/^Take Marin out: The sandbar/); A.close();
+  ok(S().cash === cash0 && (p.dc || 0) === dc0 && S().at === at0 && p.b === 38 && p.t === 49 && p.sp === 37, 'asked of someone you made cold it is refused: nothing paid, no date, bond two, trust one and spark three down', J([S().cash, cash0, p.dc, S().at, p.b, p.t, p.sp]));
+  // a text
+  A.closeAll();
+  const a = t.pp('zann'); Object.assign(a, {b: 20, t: 50, mood: 'cold', coldDn: S().dn, cx: -5});
+  const sl0 = t.now();
+  A.tap(() => W.runSendText('zann')); A.close(/^Check in/);
+  ok(A.title() === 'Text · Ann' && t.modal.cur[3].cap === 'Left on read.' && J(A.labels()) === J(['Put phone away']), 'a text to someone you made cold is left on read', A.title() + J(t.modal.cur[3]));
+  A.close();
+  ok(a.b === 18 && a.t === 49 && a.cx === -5 && t.now() === sl0 && W.wCanText('zann') === false, 'it costs as a shut-down does, is no contact, spends no slot, and was today\'s text', J([a.b, a.t, a.cx]));
+  ok(A.errors.length === 0, 'no page errors (resistance, conduct)', A.errors.join(' | '));
+}
+{
+  // begging at the end, and what getting back together takes
+  const A = await start(RZ), {t, api} = A, S = () => t.S, W = A.w.__world, k3 = A.w.__k3;
+  const bea = t.pp('zbeg'), cla = t.pp('zcla');
+  A.tap(() => { k3.setSt('zbeg', 3); k3.setSt('zcla', 3); bea.t = 60; cla.t = 60; bea.cx = cla.cx = S().dn; });
+  A.tap(() => t.dispatch('end:zcla')); A.close(/one more chance/);
+  ok(cla.st === 8, 'asked for one more chance at trust 50, a partner agrees to a break');
+  A.closeAll();
+  A.tap(() => t.dispatch('end:zbeg')); A.close(/one more chance/);
+  ok(bea.st === 4, 'someone who cannot stand begging ends it instead');
+  A.closeAll();
+  Object.assign(cla, {b: 40, t: 38, jl: 0});
+  A.tap(() => W.runClearAir('zcla')); A.close(/^Own what you got wrong/); A.closeAll();
+  ok(cla.st === 8 && cla.t === 44, 'clearing the air at trust under 45 does not bring a break back together', J([cla.st, cla.t]));
+  A.tap(() => { S().sec.push({k: 'marin', o: 'zcla', w: 30, kind: 'love', day: S().dn, src: [], out: 1, via: 'clip'}); });
+  A.tap(() => W.runClearAir('zcla')); A.close(/^Own what you got wrong/); A.closeAll();
+  ok(cla.st === 8 && cla.t === 50, 'nor at 45 while something kept from them is out in the open', J([cla.st, cla.t]));
+  A.tap(() => { S().sec[0].done = 1; });
+  A.tap(() => W.runClearAir('zcla')); A.close(/^Own what you got wrong/); A.closeAll();
+  ok(cla.st === 3, 'settled, and with the trust, it does', J([cla.st, cla.t]));
+  ok(A.errors.length === 0, 'no page errors (resistance, endings)', A.errors.join(' | '));
+}
+{
+  // on the 3D dock
+  const A = await start(RZ), {t, api} = A, S = () => t.S, H = A.w.__hub3, E = [];
+  Object.assign(A.w.HS, {hub: () => true, hubEmote: (id, em, line, badge) => E.push({id, em, line, badge}), hubFocus() {}, hubFollow() {}, hubActivity() {}, hubStopActivity() {}});
+  const last = () => E[E.length - 1] || {};
+  const p = t.pp('marin'), g = t.pp('zgia');
+  Object.assign(p, {b: 30, t: 50, cx: -5}); Object.assign(g, {b: 40, t: 50, sp: 40, mood: 'flat'});
+  A.tap(() => t.lockSet('marin'));
+  const b0 = p.b, t0 = p.t, sl0 = t.now();
+  H.walk3Open();
+  ok(H.isOn() === true, 'the 3D dock opens (stubbed)', A.errors.join(' | '));
+  H.walk3Quick('marin', 'emote');
+  ok(last().id === 'marin' && last().line === 'Short answers.' && last().badge === 'Not speaking to you' && p.b === b0 && p.cx === -5, 'a wave at someone who is not speaking to you gets one cold caption, and nothing lands', J(last()));
+  H.walk3Quick('marin', 'flirt'); H.walk3BanterOpen('marin', 'banter'); H.walk3BanterReply('warm');
+  ok(p.b === b0 && p.t === t0 && p.cx === -5 && last().line === 'Short answers.', 'so do a flirt and banter', J([p.b, p.t, p.cx]));
+  H.walk3DlgClose();
+  H.walk3Follow('marin');
+  ok(H.comp() === null && H.walk3DoActivity('marin', 'lookout') === false, 'they will not walk with you or do anything together');
+  // a flirt on the dock is a flirt
+  H.walk3Quick('zgia', 'flirt');
+  ok(last().id === 'zgia' && last().line === 'Win something first.' && last().badge === 'Shut down' && g.b === 38 && g.t === 49 && g.sp === 37 && t.now() === sl0,
+    'a flirt on the dock under someone\'s gate is shut down with their line: the same price, and no slot', J([last(), g.b, g.t, g.sp]));
+  S().tab = {wins: 1}; g.rx = null; g.shut = null;
+  const sp0 = g.sp;
+  H.walk3Quick('zgia', 'flirt');
+  ok(g.sp === sp0 + 2 && last().em === 'flirt', 'with the gate passed it lands as it did', J([g.sp, sp0, last()]));
+  H.walk3Close();
+  ok(A.errors.length === 0, 'no page errors (the 3D dock)', A.errors.join(' | '));
+}
+
 // ---------- the rest of the vocabulary ----------
 {
   const A = await start(['zdeal', 'zgate', 'zann']), {t, api} = A, S = () => t.S;
@@ -714,6 +1005,12 @@ const fact = (t, tag, target) => t.S.rumors.find(f => f.tag === tag && (target =
   ok(at(t) === 'L0 wd2 m' && A.title() === 'Marin' && !!api.scene(), 'the fixed beat at the closed dock still plays', at(t) + ' ' + A.title());
   A.close(); A.closeAll();
   ok(S().bt.marin_hap != null, 'and is booked');
+  // a beat of hers waiting at a place is still offered and still plays; nothing else of hers is
+  ok(at(t) === 'L0 wd2 a' && api.go('bay7') === true, 'on to Bay Seven, where a beat of hers waits', at(t));
+  const wait = api.placeActs().findIndex(a => a.id === 'marin_tools');
+  ok(wait >= 0 && api.doAct(wait) === true && A.title().length > 0, 'the waiting beat of someone who is not speaking to you is still offered, and plays', J(api.placeActs()));
+  A.close(); A.closeAll();
+  ok(S().bt.marin_tools != null && J(api.talkMenu('marin').map(m => m.label)) === J(['Leave']), 'it is booked, while her own menu (a ban with no way back) holds nothing but Leave', J(api.talkMenu('marin')));
   // three days served
   A.tap(() => t.serve(3));
   A.closeAll();

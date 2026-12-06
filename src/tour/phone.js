@@ -58,15 +58,16 @@ function appMessages(){
     const reach=Object.keys(P).filter(k=>wCanText(k)).sort((a,b)=>{
       const pa=pp(a),pb=pp(b);
       const oa=clm(a)&&pa.cx>=0&&S.dn-pa.cx>=2?60:0,ob=clm(b)&&pb.cx>=0&&S.dn-pb.cx>=2?60:0;
-      const sa=oa+(clm(a)?35:0)+(pa.st>=2?15:0)+(pa.sp||0)*.5+pa.b;
-      const sb=ob+(clm(b)?35:0)+(pb.st>=2?15:0)+(pb.sp||0)*.5+pb.b;
+      // Someone who is not speaking to you comes first: the phone is where some of the ways back are.
+      const sa=oa+(clm(a)?35:0)+(pa.st>=2?15:0)+(pa.sp||0)*.5+pa.b+(HOOK.lockOf(a)?200:0);
+      const sb=ob+(clm(b)?35:0)+(pb.st>=2?15:0)+(pb.sp||0)*.5+pb.b+(HOOK.lockOf(b)?200:0);
       return sb-sa;
     }).slice(0,4);
     if(reach.length){
       const chips=reach.map(k=>{
         const p=pp(k),due=clm(k)&&p.cx>=0&&S.dn-p.cx>=2;
         const heart=typeof romOk==="function"&&romOk(k)&&(p.st>=1||(p.sp||0)>=15);
-        const sub=due?(S.dn-p.cx)+"d quiet":heart?"Spark ♥":"Text";
+        const sub=HOOK.lockOf(k)?"Not speaking":due?(S.dn-p.cx)+"d quiet":heart?"Spark ♥":"Text";
         return `<button type="button" class="ph-chip" data-x="${xa(()=>{phoneLeave3d(true);runSendText(k)})}" aria-label="Text ${esc(whoName(k))}">${faceStub(k,p.mood,28)}<span><b>${esc(whoName(k))}</b><small>${esc(sub)}</small></span></button>`;
       }).join("");
       h.push(`<div class="ph-reach"><p class="sec-h">Reach out · 0 slots</p><div class="ph-chips">${chips}</div></div>`);

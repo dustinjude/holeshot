@@ -47,6 +47,12 @@ const linesOf=k=>{if(following(k)){const f=EPIP[k].follow;return Object.assign({
 // ---------- people ----------
 // stage: trust under 20 is -1; otherwise bond under 15 is 0, under 35 is 1, under 60 is 2, and 60 or more is 3 (tech 4.5).
 const stage=k=>{const p=pp(k);return p.t<20?-1:p.b<15?0:p.b<35?1:p.b<60?2:3};
+// Where you stand with someone for what they say and offer: someone who is not speaking to you (a lockout, conseq.js)
+// stands where "done with you" does, whatever their trust.
+const standK=k=>HOOK.lockOf(k)?-1:stage(k);
+// How many pushes of one kind (a joke, a flirt, a treat, ...) have been made at someone today: p.rx is {dn, n:{kind:
+// count}}, counted by conseq.js as each is made.
+const rxN=(k,kind)=>{const x=S&&S.pp[k]&&S.pp[k].rx;return x&&x.dn===S.dn?x.n[kind]||0:0};
 const bond=(k,n)=>{if(P[k]){const p=pp(k);p.b=cl(p.b+n)}};
 const trust=(k,n)=>{if(P[k]){const p=pp(k);p.t=cl(p.t+n,0,p.cap)}};
 const scar=(k,n,c=10)=>{if(P[k]){const p=pp(k);p.cap=Math.max(40,p.cap-c);p.scar++;trust(k,-n)}};
@@ -347,8 +353,12 @@ const choices=(k,list,title,after,pre)=>arr(list).map(c=>choiceOf(k,c,title,afte
 // Going up to someone plays their greeting as one panel (a line for where you stand with them and how their day is going,
 // never the same one twice running), then the menu: up to two chats you have not had, listen, joke, flirt (♥), a treat,
 // a date where one can be had, and live lines once K8 lands. Talking uses the slot; leaving at once does not.
+//
+// The menu's pushes can be refused (HOOK.resist, conseq.js): a joke, a flirt, a treat or a date asked of someone who is
+// cold, who hates the tone, whose gate you are under or who has had enough today is a shut-down, not a line. Someone who
+// is not speaking to you turns away with one cold line; that is no contact, and their menu holds only the ways back.
 function greetOf(k){
-  const p=pp(k),g=linesOf(k).greet||{},st=stage(k),m=p.mood,
+  const p=pp(k),g=linesOf(k).greet||{},st=standK(k),m=p.mood,
     pool0=(g[st]||{})[m]||(g[st]||{})[m==="cold"?"down":"flat"]||[],
     pool=arr(pool0).filter(x=>typeof x==="string"||((!x.at||x.at===S.at||HOOK.resolve(x.at)===S.at)&&whenOk(k,x.when))).map(x=>x.x||x);
   if(!pool.length)return "…";
@@ -356,8 +366,14 @@ function greetOf(k){
 }
 function talkTo(k){
   if(!P[k])return;
-  meet(k);const p=pp(k);p.cx=S.dn;
-  cut(P[k].n,[{bg:S.at,who:[[k,p.mood]],say:[[k,greetOf(k)]]}],talkMenu(k),{src:"greet:"+k,k});
+  meet(k);const p=pp(k),q=P[k],lk=HOOK.lockOf(k),g=greetOf(k);
+  if(lk){
+    // One cold line (their "done with you" greeting, else how they are when cold), and the day of last contact stays put.
+    const pn=g!=="…"?{say:[[k,g]]}:{cap:q.cold||q.n+" looks straight through you."};
+    cut(q.n,[Object.assign({bg:S.at,who:[[k,"cold"]]},pn)],talkMenu(k),{src:"greet:"+k,k});return}
+  p.cx=S.dn;
+  // After the greeting they bring up what has reached them about you: two things at most, each said once (gossip.js).
+  cut(q.n,[{bg:S.at,who:[[k,p.mood]],say:[[k,g],...HOOK.rumorSay(k).map(x=>[k,x])]}],talkMenu(k),{src:"greet:"+k,k});
 }
 function talkMenu(k){
   const p=pp(k),q=P[k],m=[],re=linesOf(k).react||{};
@@ -368,15 +384,18 @@ function talkMenu(k){
   if(re.joke)m.push(["Joke",()=>react(k,"joke",{b:1},"funny")]);
   // gate names the love gate (tech 4.6) that love.js applies: flirt here, ask for a date below.
   if(re.flirt&&HOOK.heartOk(k,{heart:true,gate:"flirt"}))m.push(["Flirt ♥",()=>react(k,"flirt",{sp:3},"bold",1)]);
-  if(Array.isArray(q.treat)){const [n,c]=q.treat;m.push(["Buy "+n+(c?" · "+$$(c):""),()=>{S.cash-=c||0;fxDo(k,{b:3});log("You buy "+q.n+" "+n+".");afterScene(1)},S.cash<(c||0)])}
+  // One treat a day. A treat that is refused is not charged.
+  if(Array.isArray(q.treat)){const [n,c]=q.treat;m.push(["Buy "+n+(c?" · "+$$(c):""),()=>{if(HOOK.resist(k,"treat"))return;
+    S.cash-=c||0;fxDo(k,{b:3});log("You buy "+q.n+" "+n+".");afterScene(1)},S.cash<(c||0)||rxN(k,"treat")>0])}
   m.push(["Leave",0]);
   return m;
 }
 // Conversations for where you stand: one a day per person, st -1 ones only for coming back from "done with you", the ones
-// that something has just made possible first, then the closest.
+// that something has just made possible first, then the closest. Someone who is not speaking to you has only the st -1
+// ones, and none at all while the lockout is a ban or has a price of its own: words do not pay that.
 function chatsFor(k){
-  const p=pp(k),st=stage(k);
-  if(p.chat===S.dn)return [];
+  const p=pp(k),st=standK(k),lk=HOOK.lockOf(k);
+  if(p.chat===S.dn||(lk&&(lk.banned||lk.amend)))return [];
   return arr(linesOf(k).chats).filter(c=>!p.cs.includes(c.id)&&(c.st===-1?st<0:st>=(c.st||0))&&st<=(c.stx==null?3:c.stx)&&whenOk(k,c.when))
     .sort((a,b)=>(b.when?1:0)-(a.when?1:0)||(b.st||0)-(a.st||0)).slice(0,2);
 }
@@ -387,7 +406,11 @@ function runChat(k,c){
   cut(t,scene,ch.length?ch:[["Go on",()=>{used();afterScene(1)}]],{src:c.id,k});
 }
 // Listen, joke and flirt: non-repeating deck from the person's react pools for their mood, with optional live follow-up.
+// HOOK.resist is asked first: true means the push was refused and its shut-down has played; "" means it goes ahead but
+// lands nothing (the second of its kind today, or a second Listen); null means it lands.
 function react(k,kind,fx,tone,heart){
+  const res=HOOK.resist(k,kind);if(res)return;
+  const lands=res==null;
   const p=pp(k),pools=(linesOf(k).react||{})[kind]||{};
   const norm=list=>arr(list).filter(x=>typeof x==="string"||(x&&whenOk(k,x.when))).map(x=>typeof x==="string"?x:(x&&x.x)||"").filter(Boolean);
   const moodKey=p.mood==="cold"?"down":p.mood;
@@ -402,6 +425,7 @@ function react(k,kind,fx,tone,heart){
   const idx=seen.indexOf(line);if(idx>=0)seen.splice(idx,1);
   seen.unshift(line);if(seen.length>Math.max(all.length,6))seen.length=Math.max(all.length,6);
   const apply=()=>{
+    if(!lands)return;
     if(heart){if(S.hearts.dn!==S.dn)S.hearts={dn:S.dn,n:0};S.hearts.n++}
     fxDo(k,fx);if(tone)HOOK.tone(k,tone);
   };
@@ -599,7 +623,8 @@ function resolve0(x){
 function dateOpts(k){
   const p=pp(k),out=[];if(!HOOK.heartOk(k,{heart:true,gate:"ask"}))return out;
   for(const d of arr(linesOf(k).dates)){const pl=DATES[d.plan];if(!pl||(pl.slot&&!inr(slotId(S.sl),pl.slot))||!whenOk(k,d.when))continue;
-    out.push(["Take "+P[k].n+" out: "+pl.label+(pl.cost?" · "+$$(pl.cost):"")+" ♥",()=>playDate(k,d,pl),S.cash<(pl.cost||0)])}
+    // Asking can be refused: then nothing is paid and no date is had.
+    out.push(["Take "+P[k].n+" out: "+pl.label+(pl.cost?" · "+$$(pl.cost):"")+" ♥",()=>{if(HOOK.resist(k,"date"))return;playDate(k,d,pl)},S.cash<(pl.cost||0)])}
   return out;
 }
 function playDate(k,d,pl){
@@ -629,9 +654,10 @@ function morning(){
   const id=pick(ids);S.inbox.push({id,d:S.dn});
   if(TEXTS[id].bid)pp(TEXTS[id].k).bid[0]++;
 }
-// A text that can arrive now: not seen, not already waiting, from someone met, on its leg, its condition holding.
+// A text that can arrive now: not seen, not already waiting, from someone met, on its leg, its condition holding. Nothing
+// arrives from someone who is not speaking to you; it can still come once they speak to you again.
 function textLive(id){const t=TEXTS[id];return S.bt[id]==null&&!S.inbox.some(m=>m.id===id)&&P[t.k]&&S.pp[t.k]&&S.pp[t.k].met
-  &&(t.leg==null||legIn(t.leg))&&whenOk(t.k,t.when)}
+  &&!HOOK.lockOf(t.k)&&(t.leg==null||legIn(t.leg))&&whenOk(t.k,t.when)}
 // A text whose condition names a slot (a Sunday-night card text, a goodnight) is not one of the morning's texts: it
 // arrives at the start of that slot, every such text whose condition holds, past the morning's limit of three waiting.
 const slotText=t=>!!(t&&t.when&&t.when.slot!=null);

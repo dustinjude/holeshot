@@ -132,9 +132,27 @@ function walk3SyncPlans(){
   pill.textContent="";
 }
 
+// Someone who is not speaking to you (a lockout, conseq.js) turns away on the dock: banter, a wave, a flirt, doing
+// something together and walking together all get one cold caption, and nothing lands.
+const hubLocked=id=>!!(HOOK&&HOOK.lockOf&&HOOK.lockOf(id));
+const hubColdLine=id=>{const q=P[id]||{};return HOOK.tok(q.cold||(q.n||"They")+" looks straight through you.",id)};
+function hubTurnAway(id){
+  if(HS&&HS.hubEmote) HS.hubEmote(id,"wave",hubColdLine(id),"Not speaking to you");
+}
+// A flirt on the dock can be refused like any other (HOOK.resist, applied the way a tap is, through did1). Returns the
+// shut-down's caption when it was refused, "" when it goes ahead and lands nothing, null when it lands.
+function hubFlirtAsk(id){
+  let res=null;
+  did1(()=>{res=HOOK.resist(id,"flirt",2)});
+  // Should anything it set off open a scene, the dock steps aside for it, as it does for every scene.
+  if(HOOK.isOpen()) walk3Close(true);
+  return res;
+}
+
 // Fired by hub3.js when an autonomous NPC proactively walks over and invites the player!
 function walk3OnInvite(id,act,line){
   if(!HUB_ON||!S||!P||!P[id]) return;
+  if(hubLocked(id)) return;
   // Never invite under-25 / nightlife-shielded characters to the bar
   let safeAct=act||"lookout";
   if(safeAct==="bar"&&((typeof youngK==="function"&&youngK(id))||(typeof wDrinkOk==="function"&&!wDrinkOk(id))||(typeof shieldK==="function"&&shieldK(id,"nightlife")))){
@@ -209,7 +227,7 @@ function walk3Open(keepComp){
     const isClaim=rom&&(claimSet.has(k)||(p&&p.st>=3));
     const isRival=!!(racer||q.ri!=null||(p&&p.grudge));
     const canChat=!!(HOOK&&HOOK.talk&&(typeof sayLeft!=="function"||sayLeft(k)>0));
-    const canFollow=typeof stage==="function"?stage(k)>=0:true;
+    const canFollow=typeof standK==="function"?standK(k)>=0:true;
     const mark=racer?"⚡":canDate?"♥":hasChat?"!":heart?"♥":q.ri!=null?"⚡":"";
     const greet=typeof wVoiceLine==="function"?wVoiceLine(k,"greet"):"";
     const flirt=rom&&typeof wVoiceLine==="function"?wVoiceLine(k,"flirt"):"";
@@ -339,7 +357,7 @@ function walk3DirToggle(force){
     : `<p class="fine">Quiet right now — check the Town Travel Gate to walk somewhere busier.</p>`;
   const barLabel=S&&S.c==="doh"?"Waterfront Lounge":"Waterfront Bar";
   const spots=[
-    ["ski","ski","Your Jet Ski","Main Pier"],
+    ["ski","ski","Your ski","Main Pier"],
     ["bench","bench","Wrench Bench","Main Pier"],
     ["launch","launch","Launch Slip","South Pier"],
     ["bar","bar",barLabel,"West Deck"],
@@ -365,6 +383,7 @@ function walk3Follow(id){
     if(HS&&HS.hubFollow) HS.hubFollow(null);
     if(prev&&HS&&HS.hubEmote) HS.hubEmote(prev,"wave",`"Catch you around the pier."`,"");
   }else if(P&&P[id]){
+    if(hubLocked(id)){hubTurnAway(id); return;}
     HUB_COMP=id;
     meet(id); pp(id).cx=S.dn;
     if(HS&&HS.hubFollow) HS.hubFollow(id);
@@ -396,6 +415,7 @@ function walk3DlgClose(){
 // ---------- In-World 3D Co-Op Activities (actually DO stuff with characters right in 3D!) ----------
 function walk3DoActivity(id,act){
   if(!HUB_ON||!S||!P||!P[id]) return false;
+  if(hubLocked(id)){hubTurnAway(id); return false;}
   let safeAct=HUB_ACT_META[act]?act:"lookout";
   if(safeAct==="bar"&&((typeof youngK==="function"&&youngK(id))||(typeof wDrinkOk==="function"&&!wDrinkOk(id))||(typeof shieldK==="function"&&shieldK(id,"nightlife")))){
     safeAct="lookout";
@@ -481,13 +501,28 @@ function walk3ActivityChoice(choice){
   if(fresh&&cMap) cMap[cKey]=S.dn;
 
   let reply="", badges=[], emote="wave", mem="";
+  if(hubLocked(id)){
+    HUB_DLG.line=hubColdLine(id); HUB_DLG.imp=["Not speaking to you"]; HUB_DLG.done=true;
+    if(HUB_COOP) HUB_COOP.done=true;
+    hubTurnAway(id); walk3DlgRender();
+    return;
+  }
   p.cx=S.dn;
+  // Leaning in is a flirt: it can be shut down, and then nothing of the round lands.
+  const flirtRes=act==="bar"&&choice==="flirt"&&romSafe?hubFlirtAsk(id):null;
+  if(flirtRes){
+    HUB_DLG.line=flirtRes; HUB_DLG.imp=["Shut down"]; HUB_DLG.done=true;
+    if(HUB_COOP) HUB_COOP.done=true;
+    if(HS&&HS.hubEmote) HS.hubEmote(id,"wave",flirtRes,"Shut down");
+    walk3DlgRender();
+    return;
+  }
 
   if(act==="bar"){
     if(choice==="flirt"&&romSafe){
       emote="flirt";
       reply=typeof wVoiceLine==="function"?wVoiceLine(id,"flirt"):`"Keep pouring like that and we're not leaving this deck early."`;
-      if(fresh){
+      if(fresh&&flirtRes===null){
         if(typeof wHeartSpend==="function") wHeartSpend();
         if(typeof fxDo==="function") fxDo(id,{b:2,sp:3,mem:"Shared a close drink under the west deck lanterns"});
         else p.b=Math.min(100,(p.b||0)+2);
@@ -681,10 +716,12 @@ function walk3DlgRender(){
       if(romSafe) btns.push(`<button type="button" class="hub-dlg-b rom" data-hdlg="rep:flirt">♥ Turn up the heat</button>`);
     }
     body+=`<div class="hub-dlg-ch">${btns.join("")}</div>`;
-    body+=walk3CoopButtonsHtml(id);
+    // Someone who is not speaking to you offers nothing to do together and does not walk with you.
+    const shut=hubLocked(id);
+    if(!shut) body+=walk3CoopButtonsHtml(id);
     const foot=[];
     if(canLive) foot.push(`<button type="button" class="hub-dlg-b hot" data-hdlg="live3d">Live Chat here</button>`);
-    foot.push(`<button type="button" class="hub-dlg-b" data-hdlg="follow">${HUB_COMP===id?"Part ways":"Walk With Me"}</button>`);
+    if(!shut) foot.push(`<button type="button" class="hub-dlg-b" data-hdlg="follow">${HUB_COMP===id?"Part ways":"Walk With Me"}</button>`);
     foot.push(`<button type="button" class="hub-dlg-b" data-hdlg="full">Full Story Menu</button>`);
     foot.push(`<button type="button" class="hub-dlg-b" data-hdlg="close">Step back</button>`);
     body+=`<div class="hub-dlg-ch">${foot.join("")}</div>`;
@@ -705,6 +742,14 @@ function walk3BanterOpen(id,mode){
     HUB_COOP=null;
     if(HS&&typeof HS.hubStopActivity==="function") HS.hubStopActivity();
   }
+  if(hubLocked(id)){
+    // One cold line and the way to their menu, where the ways back are. It is no contact.
+    HUB_DLG={id,mode:"banter",line:hubColdLine(id),imp:["Not speaking to you"],cta:null,busy:false,done:true,locked:true};
+    if(HS&&HS.hubFocus) HS.hubFocus(id);
+    hubTurnAway(id);
+    walk3DlgRender();
+    return;
+  }
   meet(id); pp(id).cx=S.dn;
   const openLine=typeof wVoiceLine==="function"?wVoiceLine(id,"greet"):`"Good timing — catch me up."`;
   const useLive=mode==="live3d"&&!!(HOOK&&HOOK.talk&&(typeof sayLeft!=="function"||sayLeft(id)>0));
@@ -718,6 +763,19 @@ function walk3BanterReply(tone){
   if(!HUB_DLG||!S||!P||!P[HUB_DLG.id]) return;
   const id=HUB_DLG.id, romSafe=typeof wRomSafe==="function"&&wRomSafe(id);
   const isFlirt=tone==="flirt"&&romSafe;
+  if(hubLocked(id)){
+    HUB_DLG.line=hubColdLine(id); HUB_DLG.imp=["Not speaking to you"]; HUB_DLG.done=true;
+    hubTurnAway(id); walk3DlgRender();
+    return;
+  }
+  // Turning up the heat is a flirt: it can be shut down, and then nothing lands.
+  const flirtRes=isFlirt?hubFlirtAsk(id):null;
+  if(flirtRes){
+    HUB_DLG.line=flirtRes; HUB_DLG.imp=["Shut down"]; HUB_DLG.done=true;
+    if(HS&&HS.hubEmote) HS.hubEmote(id,"wave",flirtRes,"Shut down");
+    walk3DlgRender();
+    return;
+  }
   const voiceKind=isFlirt?"flirt":tone==="bold"?"rival":"warm";
   const reply=typeof wVoiceLine==="function"
     ? wVoiceLine(id,voiceKind)
@@ -725,7 +783,7 @@ function walk3BanterReply(tone){
   let badge="";
   const ws=typeof wState==="function"?wState():null;
   const bMap=ws?(ws.hubBanter||(ws.hubBanter={})):null;
-  if(!bMap||bMap[id]!==S.dn){
+  if((!bMap||bMap[id]!==S.dn)&&flirtRes===null){
     if(bMap) bMap[id]=S.dn;
     const p=pp(id);
     p.cx=S.dn;
@@ -835,6 +893,8 @@ function walk3Quick(id,act){
   if(act==="chat"){
     walk3Close(true);
     did1(()=>{
+      // Someone who is not speaking to you gets no live lines: their own cold line and menu instead.
+      if(hubLocked(id)){talkTo(id); return;}
       meet(id); pp(id).cx=S.dn;
       if(HOOK&&HOOK.talk) HOOK.talk(id);
       else talkTo(id);
@@ -868,13 +928,17 @@ function walk3Quick(id,act){
   // In-world 3D Wave / Flirt emote
   const romSafe=typeof wRomSafe==="function"&&wRomSafe(id);
   const isFlirt=act==="flirt"&&romSafe;
+  if(hubLocked(id)){hubTurnAway(id); return;}
+  // A flirt can be shut down, and then nothing lands.
+  const flirtRes=isFlirt?hubFlirtAsk(id):null;
+  if(flirtRes){if(HS&&HS.hubEmote) HS.hubEmote(id,"wave",flirtRes,"Shut down"); return;}
   const line=typeof wVoiceLine==="function"
     ? wVoiceLine(id,isFlirt?"flirt":"listen")
     : (isFlirt?`"You always walk up like you own the dock."`:`"Good to see you out here."`);
   let badge="";
   const ws=typeof wState==="function"?wState():null;
   const emMap=ws?(ws.hubEmote||(ws.hubEmote={})):null;
-  const fresh=!emMap||emMap[id]!==S.dn;
+  const fresh=(!emMap||emMap[id]!==S.dn)&&flirtRes===null;
   if(fresh){
     if(emMap) emMap[id]=S.dn;
     meet(id);

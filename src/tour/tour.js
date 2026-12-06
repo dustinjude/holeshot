@@ -61,7 +61,8 @@ const HOOK={
   opening:null,                                 // K7 open.js: the first ten minutes, before the clock starts
   title:null,                                   // K7 open.js: what the title screen offers beside the season button
   // conseq.js and gossip.js (the consequence spine): whether a person is not speaking to you, whether a place is closed to
-  // you, whether a push is refused, what word has reached a person, and the ways back from a lockout.
+  // you, whether a push (a joke, a flirt, a date, a text, a treat) is refused (null: it lands; "": it goes ahead and lands
+  // nothing; anything else: refused), what word has reached a person, and the ways back from a lockout.
   lockOf:k=>null,banAt:at=>null,resist:()=>null,rumorSay:k=>[],amends:()=>[],
 };
 

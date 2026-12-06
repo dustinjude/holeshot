@@ -9,9 +9,9 @@
 // played by id never look at a lockout or a ban. A ban only refuses the player's own walk to a place, and yields to a
 // beat waiting there, a promise due there today, or a demand from whoever closed the door.
 //
-// It plugs in by assignment: HOOK.lockOf, HOOK.banAt, HOOK.amends, HOOK.onGrudge, a wrap of HOOK.where, wrappers round
-// go, placeActs and talkMenu, the effects and conditions at the foot of the file, and one slot hook (conseqTick).
-// HOOK.resist (whether a push is refused) keeps the kernel's stand-in until the resistance step replaces it.
+// It plugs in by assignment: HOOK.lockOf, HOOK.banAt, HOOK.amends, HOOK.onGrudge, HOOK.resist (whether a push is refused),
+// wraps of HOOK.where and HOOK.heartOk, wrappers round go, placeActs and talkMenu, the effects and conditions at the foot
+// of the file, and one slot hook (conseqTick).
 
 // ---------- factions ----------
 // Three lanes, each a head and its key people (people not loaded are passed over). rules.conseq.factions replaces the
@@ -118,6 +118,116 @@ HOOK.onGrudge=(k,won)=>{
   const lk=lockOf(k);if(lk&&lk.amend&&lk.amend!=="none"&&lk.amend.race){lockLift(k);rumorLog({tag:"amend",target:k})}
   for(const u of arr(S.ult))if(u.kind==="demand"&&!u.done&&u.tpl==="beat"&&u.o===k)flagSet(u.id);
 };
+
+// ---------- resistance ----------
+// A push is something you ask of a person: a joke, a flirt, a date, a text, a treat, banter, or a deep move (a kiss, a
+// night, saying what the two of you are). HOOK.resist(k, kind, mode) says whether it is refused. The first rule that holds
+// refuses it:
+//   1. they are done with you (trust under 20);
+//   2. their mood is cold (a deep move is only stopped by a cold you earned);
+//   3. you are under their gate (people.json gate): a flirt, a date, a treat, a deep move;
+//   4. the tone is one they hate: a joke is funny, a flirt is bold;
+//   5. conduct they will not stand, from their dealbreaker list (losing_face: your last finish was at the back or a DNF;
+//      lying: you have lied to them and their trust is under 50; snitching: the informant flag; begging: the second push
+//      of a kind in a day). Without a list, someone whose danger stance is cold will not stand a bad finish;
+//   6. the third push of the same kind in a day. The second goes ahead and lands nothing. A deep move is never counted.
+// Listening is never a push: it lands once a day and thaws a cold mood to down.
+//
+// mode 1 only looks (the reason, or null) and writes nothing. mode 2 applies the shut-down and returns its caption, for
+// a text or the 3D dock, where no panel plays and no slot is spent. Otherwise it applies it, plays one panel, spends the
+// slot and returns true. Any mode returns null when the push lands and "" when it goes ahead and lands nothing.
+const RX_TONE={joke:"funny",flirt:"bold"},RX_GATED=["flirt","date","treat","deep"],RX_ROM=["flirt","date","deep"];
+const RX_STEP=["up","flat","down","cold"];
+// What the log says of a shut-down, so the reason can be read ({n} is the person).
+const RX_LOG={low:"{n} is done with you. Words won't fix it.",cold:"{n} is cold on you. Listen, or call.",gate:"{n} won't give you the time. Not yet.",
+  tone:"Wrong note. {n} hates that tone.",losing_face:"{n} has no time for a bad finish.",lying:"{n} doesn't believe a word. You lied.",
+  snitching:"{n} knows who talked.",begging:"{n} can't stand begging.",again:"You pushed {n} too far today.",locked:"{n} isn't speaking to you."};
+// A cold mood you earned: one a lockout or a shut-down put there today or yesterday, not the day's own weather.
+const coldEarned=k=>{const p=S.pp[k];return !!p&&p.mood==="cold"&&p.coldDn!=null&&S.dn-p.coldDn<=1};
+const rxAdd=(k,kind)=>{const p=pp(k);if(!p.rx||p.rx.dn!==S.dn)p.rx={dn:S.dn,n:{}};return p.rx.n[kind]=(p.rx.n[kind]||0)+1};
+// The conduct of yours that k will not stand right now, or "". n is which push of its kind today this would be.
+function conductBad(k,n){
+  const q=P[k],p=pp(k),db=q.dealbreaker?arr(q.dealbreaker):q.dz==="cold"?["losing_face"]:[];
+  if(db.includes("losing_face")&&["back","dnf"].includes(tab().lastBand))return "losing_face";
+  if(db.includes("lying")&&p.lied>0&&p.t<50)return "lying";
+  if(db.includes("snitching")&&flagOn("tr_informant"))return "snitching";
+  if(db.includes("begging")&&n>=2)return "begging";
+  return "";
+}
+// Why a push would be refused now, or "": the six rules in order. It only reads.
+function resistWhy(k,kind,n){
+  const q=P[k];if(!q)return "";
+  const p=pp(k),deep=kind==="deep",tone=RX_TONE[kind];
+  if(stage(k)<0)return "low";
+  if(p.mood==="cold"&&(!deep||coldEarned(k)))return "cold";
+  if(RX_GATED.includes(kind)&&!gatePass(k))return "gate";
+  if(tone&&(arr(q.tones&&q.tones.hate).includes(tone)||arr(q.dealbreaker).includes(tone)))return "tone";
+  return conductBad(k,deep?0:n)||(!deep&&n>=3?"again":"");
+}
+// What a refusal shows: the gate's own line as theirs, else how they are when cold (people.json cold), as a caption.
+function shutPanel(k,why){
+  const q=P[k],g=q.gate;
+  if(why==="gate"&&g&&g.refusal)return {say:[[k,g.refusal]],text:HOOK.tok(g.refusal,k)};
+  const cap=q.cold||q.n+" looks straight through you.";
+  return {cap,text:HOOK.tok(cap,k)};
+}
+// The shut-down itself. Nothing the push would have done happens and nothing is charged. It costs bond 2 and trust 1
+// (and spark 3 for a flirt, a date or a deep move) and their mood drops a step; reaching cold this way is a cold you
+// earned. A second shut-down inside two days is a lockout of two days instead. A cold mood you did not earn costs bond 1
+// and is held against nothing: it never counts toward a lockout.
+function shutDown(k,kind,why){
+  const p=pp(k);
+  log(RX_LOG[why].replace("{n}",P[k].n));
+  if(why==="locked")return;
+  if(why==="cold"&&!coldEarned(k)){bond(k,-1);return}
+  if(RX_ROM.includes(kind))spAdd(k,-3);
+  if(p.shut!=null&&S.dn-p.shut<2){p.shut=S.dn;lockSet(k,{days:2,why:"shutdown"});return}
+  p.shut=S.dn;bond(k,-2);trust(k,-1);
+  p.mood=RX_STEP[Math.min(3,Math.max(0,RX_STEP.indexOf(p.mood))+1)];if(p.mood==="cold")p.coldDn=S.dn;
+}
+HOOK.resist=(k,kind,mode)=>{
+  if(!S||!P[k])return null;
+  if(kind==="listen"){
+    if(mode===1)return null;
+    const p=pp(k);if(p.mood==="cold"&&!lockOf(k))p.mood="down";
+    return rxAdd(k,"listen")>1?"":null;
+  }
+  const deep=kind==="deep",n=deep?0:rxN(k,kind)+1,why=lockOf(k)?"locked":resistWhy(k,kind,n);
+  if(mode===1)return why||null;
+  // A push made is a meeting, whatever comes of it.
+  meet(k);
+  if(!deep)rxAdd(k,kind);
+  if(!why)return n===2?"":null;
+  const pn=shutPanel(k,why);
+  shutDown(k,kind,why);
+  if(mode===2)return pn.text;
+  const o={bg:S.at,who:[[k,pp(k).mood]]};if(pn.say)o.say=pn.say;else o.cap=pn.cap;
+  // Pressing someone who already is not speaking to you costs nothing more, not even the slot.
+  cut(P[k].n,[o],[["Go on",why==="locked"?0:()=>afterScene(1)]],{src:"shut:"+k,k});
+  return true;
+};
+// A ♥ choice never shows for someone who is not speaking to you. A deep move (a kiss, a night, saying what you are, a ♥
+// choice inside a scene) is hidden while it would be refused; the two front doors, flirting and asking someone out, stay
+// on the menu, so the push can be made and shut down.
+{const heart1=HOOK.heartOk;HOOK.heartOk=(k,c)=>{
+  if(!P[k]||lockOf(k))return false;
+  const g=c&&c.gate;
+  if(g!=="flirt"&&g!=="ask"&&resistWhy(k,"deep",0))return false;
+  return heart1(k,c)}}
+// The menu of someone who is not speaking to you: in person, the "done with you" chats (folk.js chatsFor: only while the
+// lock is one an apology can end); a demand of theirs that can still be met; the ways back; and Leave.
+function lockedMenu(k,remote){
+  const m=remote?[]:chatsFor(k).map(c=>[HOOK.tok(c.ask,k),()=>runChat(k,c)]);
+  return [...m,...demandActs(k,!!remote),...HOOK.amends(k,!!remote),["Leave",0]];
+}
+// The phone to someone who is not speaking to you: a text is left on read and a call rings out. Only the ways back that
+// work at a distance are offered. It uses no slot and is no contact.
+function lockedPhone(k,how){
+  const q=P[k];if(!q)return;
+  const ch=lockedMenu(k,true);ch[ch.length-1]=["Put the phone away",0];
+  log(RX_LOG.locked.replace("{n}",q.n));
+  cut((how==="call"?"Call · ":"Text · ")+q.n,[{kind:"phone",who:[[k,"cold"]],cap:how==="call"?"It rings out.":"Left on read."}],ch,{src:"lock:"+how+":"+k,k});
+}
 
 // ---------- venue bans ----------
 // S.bans["<town>:<place>"] = {by, until, why}: three days unless given, two a town at most. Never where you stay, the
@@ -244,6 +354,7 @@ function demandActs(k,remote){
 }
 const talkMenuCq0=talkMenu;
 talkMenu=function(k){
+  if(lockOf(k))return lockedMenu(k,false);
   const m=talkMenuCq0(k),ex=demandActs(k,false);
   if(ex.length){let at=m.findIndex(x=>x&&x[0]==="Leave");if(at<0)at=m.length;m.splice(at,0,...ex)}
   return m;
