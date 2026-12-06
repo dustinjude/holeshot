@@ -11,7 +11,7 @@ import { CourseRenderer } from './render/course.ts';
 import { RaceCamera } from './render/camera.ts';
 import { RaceHud } from './ui/hud.ts';
 import { StoryBridge, type HeroOutfitId, type SlotId, type StoryChoice } from './story/bridge.ts';
-import { WaterfrontWorld, type NearbyContext } from './world/waterfront.ts';
+import { WaterfrontWorld, type NearbyContext, type WorldLocationId } from './world/waterfront.ts';
 import { WorldHud, type PhoneTab } from './ui/worldHud.ts';
 
 type AppMode = 'waterfront' | 'race';
@@ -399,7 +399,7 @@ elPinSubmit.addEventListener('click', async () => {
 
 // ---------- Step 1 World HUD Callbacks ----------
 function engageNpc(npcId: string): void {
-  const storyBeat = story.storyBeatForNpc(npcId);
+  const storyBeat = waterfront.getLocation() === 'basin' ? story.storyBeatForNpc(npcId) : null;
   if (storyBeat) {
     worldHud.openStoryBeat(storyBeat.id);
     return;
@@ -416,6 +416,26 @@ function engageHotspot(id: string): void {
     worldHud.openPhone('today');
   } else if (id === 'gate') {
     worldHud.openPhone('map');
+  } else if (id === 'sb_basin') {
+    waterfront.setLocation('basin');
+    worldHud.syncTopBar();
+    worldHud.showToast('Docked back at The Basin Home Pier');
+  } else if (id === 'sb_race') {
+    enterRaceSetupMode('daytona');
+  } else if (id === 'sb_tiki') {
+    const r = story.buySandbarRound(waterfront.presentCastIds());
+    worldHud.syncTopBar();
+    worldHud.showToast(r.msg, 4200);
+  } else if (id === 'sb_cabana') {
+    worldHud.openPhone('style');
+  } else if (id === 'sb_dj') {
+    const cur = story.state.slot;
+    const next: SlotId = cur === 'a' ? 'e' : cur === 'e' ? 'n' : 'a';
+    story.setSlot(next);
+    waterfront.applySlotAtmosphere(next);
+    waterfront.syncCastForCurrentSlot();
+    worldHud.syncTopBar();
+    worldHud.showToast(`Gold Coast 115 · ${story.slotMeta().label} Party Vibe`);
   }
 }
 
@@ -432,6 +452,21 @@ const worldHud = new WorldHud(story, {
   },
   onTeleportTo(x, z) {
     waterfront.teleportHero(x, z);
+  },
+  onSwitchLocation(loc, spawn) {
+    waterfront.setLocation(loc, spawn);
+    worldHud.syncTopBar();
+    worldHud.showToast(
+      loc === 'sandbar'
+        ? 'Anchored at Haulover Sandbar · Walk up Gold Coast 115!'
+        : 'Back at The Basin Home Pier'
+    );
+  },
+  getLocation() {
+    return waterfront.getLocation();
+  },
+  getActiveCast() {
+    return waterfront.activeCastList();
   },
   onSelectHeroOutfit(outfit: HeroOutfitId) {
     waterfront.syncHeroOutfit(outfit);
@@ -459,6 +494,10 @@ const worldHud = new WorldHud(story, {
     else engageHotspot(ctx.id);
   },
   onObjectiveTap() {
+    if (waterfront.getLocation() !== 'basin') {
+      waterfront.setLocation('basin');
+      worldHud.syncTopBar();
+    }
     const obj = story.getObjective();
     if (obj.targetNpcId && obj.targetSpot) {
       const d = Math.hypot(obj.targetSpot.x - waterfront.heroX, obj.targetSpot.z - waterfront.heroZ);
@@ -778,6 +817,10 @@ if (appMode === 'race') {
   worldHud.setVisible(false);
 } else {
   enterWaterfrontMode();
+  if (new URLSearchParams(location.search).get('loc') === 'sandbar') {
+    waterfront.setLocation('sandbar');
+    worldHud.syncTopBar();
+  }
 }
 
 let acc = 0;
@@ -920,6 +963,9 @@ declare global {
     };
     __nextWorld?: {
       mode: () => AppMode;
+      location: () => WorldLocationId;
+      setLocation: (loc: WorldLocationId, spawn?: { x: number; z: number; yaw?: number }) => void;
+      engageHotspot: (id: string) => void;
       state: () => typeof story.state;
       setSlot: (slot: SlotId) => void;
       setOutfit: (outfit: HeroOutfitId) => void;
@@ -932,7 +978,7 @@ declare global {
       enterRace: (siteId?: string) => void;
       enterWaterfront: () => void;
       perf: () => { fps: number; draws: number; zone: string };
-      lodSummary: () => { hero: string; npcs: Array<{ id: string; lod: string }> };
+      lodSummary: () => { location: WorldLocationId; hero: string; npcs: Array<{ id: string; lod: string }> };
       cityApi: () => { attached: boolean; live: boolean };
     };
   }
@@ -940,6 +986,14 @@ declare global {
 
 window.__nextWorld = {
   mode: () => appMode,
+  location: () => waterfront.getLocation(),
+  setLocation(loc, spawn) {
+    waterfront.setLocation(loc, spawn);
+    worldHud.syncTopBar();
+  },
+  engageHotspot(id) {
+    engageHotspot(id);
+  },
   state: () => story.state,
   setSlot(slot) {
     story.setSlot(slot);

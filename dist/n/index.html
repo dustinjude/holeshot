@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="/n/assets/index-C0ObJsUO.js"></script>
-  <link rel="stylesheet" crossorigin href="/n/assets/index-BZCyd5EB.css">
+  <script type="module" crossorigin src="/n/assets/index-CkkK26Xc.js"></script>
+  <link rel="stylesheet" crossorigin href="/n/assets/index-_MuXwtHN.css">
 </head>
 <body>
   <canvas id="gl"></canvas>
@@ -34,11 +34,17 @@
           <span class="w-phone-lbl">PHONE</span>
           <span id="wPhoneMeta" class="w-phone-meta">D1 · DAWN · $6,000</span>
         </button>
-        <button id="wRaceBtn" class="w-race-btn" type="button">RACE</button>
+        <div class="w-top-btns">
+          <button id="wLocBtn" class="w-loc-btn" type="button">SANDBAR</button>
+          <button id="wRaceBtn" class="w-race-btn" type="button">RACE</button>
+        </div>
       </div>
     </div>
 
     <div id="wPerf" class="perf-pill w-perf">60 FPS · 0 DRW</div>
+
+    <!-- Transient World Action Toast (Sandbar Arrival, Tiki Champagne Round, DJ Lighting Flip) -->
+    <div id="wToast" class="w-toast" hidden></div>
 
     <!-- Bottom Context Action Pill (when near an NPC, docked ski, or waterfront hotspot) -->
     <div id="wCtxWrap" class="w-ctx-wrap" hidden>

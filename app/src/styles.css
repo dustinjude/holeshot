@@ -827,6 +827,31 @@ html, body {
   box-shadow: 0 0 8px rgba(255, 198, 42, 0.9);
 }
 
+.w-top-btns {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.w-loc-btn {
+  pointer-events: auto;
+  padding: 6px 11px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 198, 42, 0.72);
+  background: linear-gradient(135deg, rgba(10, 38, 54, 0.94), rgba(14, 62, 78, 0.94));
+  color: var(--gold);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.w-loc-btn.is-sandbar {
+  border-color: rgba(36, 216, 230, 0.78);
+  color: var(--cyan);
+}
+
 .w-race-btn {
   pointer-events: auto;
   padding: 6px 13px;
@@ -839,6 +864,25 @@ html, body {
   font-size: 15px;
   letter-spacing: 0.08em;
   cursor: pointer;
+}
+
+.w-toast {
+  position: absolute;
+  top: calc(108px + var(--safe-t));
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 28px);
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: rgba(7, 22, 34, 0.94);
+  border: 1.5px solid var(--gold);
+  color: var(--foam);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  z-index: 18;
 }
 
 .w-perf {

@@ -110,6 +110,7 @@ export interface MapDestination {
   id: string;
   name: string;
   group: 'waterfront' | 'landing' | 'inland';
+  location?: 'basin' | 'sandbar';
   subtitle: string;
   walkSpot?: { x: number; z: number };
   raceSite?: string;
@@ -199,9 +200,19 @@ export interface StoryState {
 
 export const MAP_DESTINATIONS: readonly MapDestination[] = [
   {
+    id: 'haulover_sandbar',
+    name: 'Haulover Sandbar & Party Yacht',
+    group: 'waterfront',
+    location: 'sandbar',
+    subtitle: 'Walkable 3D turquoise sandbar · Gold Coast 115 DJ stern · Floating cabanas & tiki bar',
+    walkSpot: { x: 0, z: -9.8 },
+    description: 'Knee-deep crystal-clear Miami turquoise sandbar anchored with the walkable 115ft Gold Coast superyacht, live DJ booth, floating cabanas, tiki bar boat, and Swim Week cast.',
+  },
+  {
     id: 'basin',
     name: 'The Basin',
     group: 'waterfront',
+    location: 'basin',
     subtitle: 'Home pits, launch pier & Biscayne race course',
     walkSpot: { x: 0, z: 3.5 },
     description: 'Cantilevered concrete grandstand, flat turquoise Biscayne water, and the launch slip straight into the buoys.',
@@ -210,6 +221,7 @@ export const MAP_DESTINATIONS: readonly MapDestination[] = [
     id: 'bay7',
     name: 'Bay 7 Shop',
     group: 'waterfront',
+    location: 'basin',
     subtitle: 'Your pit bay, wrench bench & docked Miami #40',
     walkSpot: { x: -4.2, z: -5.2 },
     description: 'Roll-up door, red toolbox with Chela’s prayer card, and your #40 Miami hull tied up right beside the concrete apron.',
@@ -218,6 +230,7 @@ export const MAP_DESTINATIONS: readonly MapDestination[] = [
     id: 'window',
     name: 'Café Sereno & Velvet Deck',
     group: 'waterfront',
+    location: 'basin',
     subtitle: 'Colada window, sunset bar & waterfront lounge',
     walkSpot: { x: -9.8, z: -0.8 },
     description: 'Thimble cups of Cuban colada by morning, neon-lit rum cocktails and South Beach gossip after sunset.',
@@ -226,6 +239,7 @@ export const MAP_DESTINATIONS: readonly MapDestination[] = [
     id: 'stage',
     name: 'East Jetty Stage',
     group: 'waterfront',
+    location: 'basin',
     subtitle: 'Live sets, sunset overlook & dockside mic',
     walkSpot: { x: 9.6, z: -3.2 },
     description: 'Basslines rolling across Biscayne Bay where Yoyi and Jali test tracks while yachts idle just off the pilings.',
@@ -241,12 +255,13 @@ export const MAP_DESTINATIONS: readonly MapDestination[] = [
   },
   {
     id: 'dock',
-    name: 'Cutline Dock at Haulover',
+    name: 'Ride to Haulover Sandbar (3D)',
     group: 'landing',
-    subtitle: 'Inlet standing waves · Hap & Sienna’s proving water',
+    location: 'sandbar',
+    subtitle: 'Walkable 3D Sandbar, Floating Cabanas, Tiki Bar & Superyacht Party Deck',
+    walkSpot: { x: 0, z: -9.8 },
     raceSite: 'daytona',
-    storyBeatId: 'landing_haulover',
-    description: 'Ebb-tide standing waves rolling through Haulover Inlet. Fast riders test hull balance out here before dark.',
+    description: 'Drop straight into Haulover Sandbar in live 3D — wade through crystal shallows, climb aboard Gold Coast 115, and dance on the stern.',
   },
   {
     id: 'stilt',
@@ -2672,6 +2687,26 @@ export class StoryBridge {
   public setSlot(slot: SlotId): void {
     this.state.slot = slot;
     this.save();
+  }
+
+  public buySandbarRound(presentIds: string[]): { ok: boolean; msg: string } {
+    const cost = 45;
+    if (this.state.cash < cost) {
+      return { ok: false, msg: `Need $${cost} cash for a champagne round at the Floating Tiki Bar.` };
+    }
+    this.state.cash -= cost;
+    this.state.energy = Math.min(100, this.state.energy + 15);
+    for (const id of presentIds) {
+      const r = this.getRel(id);
+      r.bond += 3;
+      r.spark += 5;
+    }
+    this.pushLog(`Bought a Haulover Tiki Bar champagne round (-$${cost}) · Spark +5 with everyone on the Sandbar!`);
+    this.save();
+    return {
+      ok: true,
+      msg: `Champagne round popped at the Floating Tiki Bar! Spark +5 with ${presentIds.length} crew · Energy +15%.`,
+    };
   }
 
   public applyChoice(choice: StoryChoice): void {
