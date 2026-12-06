@@ -34,12 +34,16 @@
     "test:k7": "node tests/k7.mjs",
     "test:k5": "node tests/k5.mjs",
     "test:k8": "node tests/k8.mjs",
-    "test:api": "node tests/api.mjs"
+    "test:api": "node tests/api.mjs",
+    "lod": "node tools/next/lod.mjs"
   },
   "engines": {
     "node": ">=22"
   },
   "devDependencies": {
+    "@gltf-transform/core": "^4.1.1",
+    "@gltf-transform/extensions": "^4.1.1",
+    "@gltf-transform/functions": "^4.1.1",
     "@netlify/functions": "^6.1.2",
     "drizzle-kit": "^1.0.0-beta.22",
     "jsdom": "^26.1.0",

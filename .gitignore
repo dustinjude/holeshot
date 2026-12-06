@@ -7,3 +7,4 @@ netlify/lib/refs/
 
 # Local Netlify folder
 .netlify
+models/people-lod/
