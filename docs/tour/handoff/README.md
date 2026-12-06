@@ -21,10 +21,12 @@ first: its rules apply to you too (Dustin reads replies on his phone; say what y
   - `tests/conseq.mjs` (442 checks). Phase A's own design is `phaseA-design.md` here; its lines on "Phase B" list two
     jobs it left for Phase B: remove the leak dice (`leakRolls` in love.js) and write `betray` on the side choices
     that need it.
-- **Phase B is designed, not built.** `phaseB-design.md` is the design, written from three read-only maps of the code
-  (`phaseB-maps.md`) and then attacked by two critics (`phaseB-critiques.md`, 39 points with file:line evidence).
-  If `phaseB-design.md` says it is the DRAFT, the critics' points were not yet folded in: decide each on the
-  evidence before building. `phaseB-beats-map.txt` lists every beat (id, leg/day/slot, fixed or not, flags read and set).
+- **Phase B is designed, not built.** `phaseB-design.md` is the final design: written from three read-only maps of the
+  code (`phaseB-maps.md`), attacked by two critics (`phaseB-critiques.md`, 39 points with file:line evidence, which refer
+  to `phaseB-design-draft.md`), then revised. Its "Decisions" section lists the critics' points it did not take and why;
+  its "Conflicts with the bible" section lists 28 places where the blueprint and the bible disagree and how each was
+  settled. It adds **no new photographs**. `phaseB-beats-map.txt` lists every beat (id, leg/day/slot, fixed or not,
+  flags read and set).
 - **Phase C is not started.**
 
 ## The task
@@ -40,15 +42,11 @@ The blueprint is `docs/tour/STORY_REHAUL_V2.md`. Section 7 has the phases, secti
   and `tr/people.json` (and compile them into `netlify/lib/talkcast.json` in `tools/packs.mjs`); rewrite the named
   arcs, greetings, texts, late-night invites and morning-after scenes in the bolder voice, within the hard lines below.
 
-Suggested build order for Phase B, one step at a time, running the tests and committing after each:
-
-1. Engine: districts and how `go()`, the map and `placeActs` read them; `districts()` and `worldState()` filled; the
-   gate records; faction commit wiring; race forks in `src/tour/race.js`; the ending resolver on the existing season end.
-2. The checker and old saves: the graph check, the new keys in pack-check's `KEYS` and `classify`, and old-save defaults
-   (run them after `S=loadSave()||fresh()` in boot, not inside `loadSave`: critique point 7 / 14).
-3. Gates 1 and 2 and the three paths' Act I content; `tests/branch.mjs` with two scripted Act I runs.
-4. Gates 3 and 4 and what a named rival says after a win, a head-to-head loss or a DNF.
-5. Gate 5, the four endings, the district encounter text, runs to each ending in `tests/branch.mjs`.
+Build Phase B in the five steps of section 9 of `phaseB-design.md`, one at a time, each ending with every test green
+and a commit, so the game is whole after every step: (1) the engine in a new `src/tour/branch.js`; (2) the checker and the
+districts data; (3) Gates 1 and 2, the three lanes and Act I; (4) Gates 3 and 4 and the race-fork content; (5) Gate 5, the
+four endings, the remaining encounters and the full tests. If time runs short, stopping after step 3 leaves the districts,
+the lanes, Gates 1 and 2 and the Act I acceptance test done and nothing broken.
 
 ## Decisions already made (keep them)
 
@@ -136,7 +134,8 @@ next) are fixed in pack-check's `KEYS`: the endings work has to change both on p
 ## Files here
 
 - `README.md`: this.
-- `phaseB-design.md`: the Phase B design.
+- `phaseB-design.md`: the final Phase B design. Build from this.
+- `phaseB-design-draft.md`: the draft the critiques refer to.
 - `phaseB-critiques.md`: two critics' points on the design, with evidence.
 - `phaseB-maps.md`: three read-only maps of the calendar, the packs and the tools and tests at `d4721e4`.
 - `phaseB-beats-map.txt`: every beat with its slot and flags.

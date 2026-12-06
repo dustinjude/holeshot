@@ -1,6 +1,6 @@
 # Phase A final design: the consequence spine
 
-Root `/home/user/holeshot/`, read at f63933a. Nothing in the repo was edited, no test was run; the critics' citations were checked in the code. From memory: one builder at a time, so the steps run in sequence.
+Read at f63933a. Nothing in the repo was edited, no test was run; the critics' citations were checked in the code. From memory: one builder at a time, so the steps run in sequence.
 
 **Owner, tonight: nothing is needed.** Three calls are defaulted and easy to flip: Bay 7 is never bannable (the spec lists it); faction auto-commit ships off; live-talk losses are uncapped per line, but the person walks out once a day's losses reach trust −16 or bond −12.
 
