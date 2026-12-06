@@ -50,7 +50,7 @@ function phoneSync(){
   v.innerHTML=`<div class="phone" role="dialog" aria-label="Phone">${head}<div class="ph-b">${body}</div></div>`;
 }
 const li=(a,b,attr="")=>`<div class="pl-r"${attr}><span>${a}</span>${b!=null?`<b>${b}</b>`:""}</div>`;
-function phoneLeave3d(){if(typeof HUB_ON!=="undefined"&&HUB_ON&&typeof walk3Close==="function")walk3Close(true);PHAPP=null;}
+function phoneLeave3d(close){if(typeof HUB_ON!=="undefined"&&HUB_ON&&typeof walk3Close==="function"){walk3Close(true);PHAPP=null;}else if(close){PHAPP=null;}}
 function appMessages(){
   const h=[];
   if(typeof wCanText==="function"&&typeof runSendText==="function"){
@@ -67,7 +67,7 @@ function appMessages(){
         const p=pp(k),due=clm(k)&&p.cx>=0&&S.dn-p.cx>=2;
         const heart=typeof romOk==="function"&&romOk(k)&&(p.st>=1||(p.sp||0)>=15);
         const sub=due?(S.dn-p.cx)+"d quiet":heart?"Spark ♥":"Text";
-        return `<button type="button" class="ph-chip" data-x="${xa(()=>{phoneLeave3d();runSendText(k)})}" aria-label="Text ${esc(whoName(k))}">${faceStub(k,p.mood,28)}<span><b>${esc(whoName(k))}</b><small>${esc(sub)}</small></span></button>`;
+        return `<button type="button" class="ph-chip" data-x="${xa(()=>{phoneLeave3d(true);runSendText(k)})}" aria-label="Text ${esc(whoName(k))}">${faceStub(k,p.mood,28)}<span><b>${esc(whoName(k))}</b><small>${esc(sub)}</small></span></button>`;
       }).join("");
       h.push(`<div class="ph-reach"><p class="sec-h">Reach out · 0 slots</p><div class="ph-chips">${chips}</div></div>`);
     }
