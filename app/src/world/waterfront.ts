@@ -11,6 +11,17 @@ import { buildCoastalEnv, type CoursePalette } from '../render/palettes.ts';
 import { characterGroundBounceHex, prepCharacterMaterials } from '../render/skinMaterial.ts';
 import type { CastDef, HeroOutfitId, SlotId, StoryBridge, WaterfrontSpot } from '../story/bridge.ts';
 import {
+  buildHomeWorld,
+  buildCandlelitDinnerTable,
+  HOME_COUCH_SEATS,
+  HOME_DINNER_SEATS,
+  homeGroundY,
+  homeZoneLabel,
+  isInsideHomeWalkable,
+  type HomeRig,
+  type SeatAnchorPair,
+} from './home.ts';
+import {
   buildSandbarWorld,
   isInsideSandbarWalkable,
   SANDBAR_CAST_SPOTS,
@@ -28,7 +39,7 @@ import {
   type StiltsvilleRig,
 } from './stiltsville.ts';
 
-export type WorldLocationId = 'basin' | 'sandbar' | 'stiltsville';
+export type WorldLocationId = 'basin' | 'sandbar' | 'stiltsville' | 'home';
 
 interface TimePalette extends CoursePalette {
   glow: number;
@@ -156,7 +167,7 @@ const OBSTACLES: ReadonlyArray<readonly [number, number, number, number]> = [
 
 export interface HotspotDef {
   id: string;
-  kind: 'launch' | 'bay7' | 'bar' | 'stage' | 'gate';
+  kind: 'launch' | 'bay7' | 'bar' | 'stage' | 'gate' | 'home_door';
   label: string;
   sub: string;
   x: number;
@@ -177,10 +188,20 @@ export const WATERFRONT_HOTSPOTS: readonly HotspotDef[] = [
     radius: 2.8,
   },
   {
+    id: 'home_door',
+    kind: 'home_door',
+    label: 'Your Home · Upstairs Bay 7 Loft',
+    sub: 'Step inside your walkable 3D living space, trophy wall & balcony',
+    x: -7.4,
+    z: -11.6,
+    color: '#ff5286',
+    radius: 2.6,
+  },
+  {
     id: 'bay7',
     kind: 'bay7',
-    label: 'Bay 7 · Ski & Style',
-    sub: 'Swap South Beach outfits or tune #40',
+    label: 'Bay 7 · Wrench #40 & Style',
+    sub: 'Tune #40 back to 100% with Rory or swap South Beach outfits',
     x: -4.4,
     z: -4.2,
     color: '#ffc62a',
@@ -190,7 +211,7 @@ export const WATERFRONT_HOTSPOTS: readonly HotspotDef[] = [
     id: 'bar',
     kind: 'bar',
     label: 'Velvet Deck · Café Sereno',
-    sub: 'Grab colada, work the room, or advance time',
+    sub: 'Waterfront dinner tables, colada, or advance time',
     x: -9.8,
     z: -2.0,
     color: '#ff5286',
@@ -239,6 +260,10 @@ interface RigIdleData {
   rArm: THREE.Bone | null;
   lFore: THREE.Bone | null;
   rFore: THREE.Bone | null;
+  lUpLeg: THREE.Bone | null;
+  lLeg: THREE.Bone | null;
+  rUpLeg: THREE.Bone | null;
+  rLeg: THREE.Bone | null;
 }
 
 type PersonLod = '25k' | '12k' | 'full';
@@ -343,6 +368,10 @@ function extractIdleRigData(root: THREE.Object3D, walkClip?: THREE.AnimationClip
   const rArm = findBone(/rightarm$/i);
   const lFore = findBone(/leftforearm$/i);
   const rFore = findBone(/rightforearm$/i);
+  const lUpLeg = findBone(/leftupleg/i);
+  const lLeg = findBone(/leftleg$/i);
+  const rUpLeg = findBone(/rightupleg/i);
+  const rLeg = findBone(/rightleg$/i);
   const idleQuats = new Map<THREE.Bone, THREE.Quaternion>();
 
   if (walkClip && allBones.length) {
@@ -367,7 +396,7 @@ function extractIdleRigData(root: THREE.Object3D, walkClip?: THREE.AnimationClip
     tmpMixer.uncacheRoot(root);
     for (const [b, q] of idleQuats) b.quaternion.copy(q);
   }
-  return { allBones, idleQuats, hips, spine, spine1, spine2, head, lArm, rArm, lFore, rFore };
+  return { allBones, idleQuats, hips, spine, spine1, spine2, head, lArm, rArm, lFore, rFore, lUpLeg, lLeg, rUpLeg, rLeg };
 }
 
 /** Applies planted standing pose + gentle living breathing & head micro-sway with optional blend weight. */
@@ -403,6 +432,54 @@ function applyIdlePoseWithLife(rig: RigIdleData, clock: number, phase: number, b
     );
     _idleDeltaQ.setFromEuler(_idleEuler);
     rig.head.quaternion.multiply(_idleDeltaQ);
+  }
+}
+
+/** Poses a character (Hero or any of the 28 Cast) seated naturally in a dining chair or living-room sofa! */
+function applySeatedRigPose(
+  rigRoot: THREE.Object3D,
+  rig: RigIdleData,
+  clock: number,
+  phase: number,
+  kind: 'dinner' | 'couch',
+  isToasting: boolean,
+  lookSign: number
+): void {
+  applyIdlePoseWithLife(rig, clock, phase, 1.0);
+  rigRoot.position.y = (rigRoot.userData.baseY ?? 0) - 0.28;
+  rigRoot.updateMatrixWorld(true);
+
+  // Bend hips & knees cleanly onto 0.43m chair/couch cushion with shins vertical and feet planted
+  applyRigSpaceBoneDelta(rigRoot, rig.lUpLeg, -1.32, 0.05, 0.06);
+  applyRigSpaceBoneDelta(rigRoot, rig.rUpLeg, -1.32, -0.05, -0.06);
+  applyRigSpaceBoneDelta(rigRoot, rig.lLeg, 1.34, 0, 0);
+  applyRigSpaceBoneDelta(rigRoot, rig.rLeg, 1.34, 0, 0);
+
+  const talkWave = Math.sin(clock * 2.4 + phase);
+  if (kind === 'dinner') {
+    // Lean slightly forward across the candlelit waterfront bistro table
+    applyRigSpaceBoneDelta(rigRoot, rig.spine, 0.08, 0.02 * talkWave, 0);
+    applyRigSpaceBoneDelta(rigRoot, rig.spine1, 0.05, 0, 0);
+    applyRigSpaceBoneDelta(rigRoot, rig.head, -0.08 + 0.03 * Math.sin(clock * 1.9 + phase), 0.04 * talkWave, 0.03 * talkWave);
+    applyRigSpaceBoneDelta(rigRoot, rig.lArm, -0.44, 0.14, 0.08);
+    applyRigSpaceBoneDelta(rigRoot, rig.lFore, -0.84 + 0.08 * talkWave, 0.22, 0);
+    if (isToasting) {
+      // Raise champagne / wine flute across the candle lantern!
+      applyRigSpaceBoneDelta(rigRoot, rig.rArm, -0.96, -0.18, -0.12);
+      applyRigSpaceBoneDelta(rigRoot, rig.rFore, -0.58, -0.24, 0);
+    } else {
+      applyRigSpaceBoneDelta(rigRoot, rig.rArm, -0.46, -0.14, -0.08);
+      applyRigSpaceBoneDelta(rigRoot, rig.rFore, -0.86 - 0.10 * talkWave, -0.22, 0);
+    }
+  } else {
+    // Relaxed living-room sectional lounge posture angled warmly toward partner on couch
+    applyRigSpaceBoneDelta(rigRoot, rig.spine, -0.09, lookSign * 0.08, 0);
+    applyRigSpaceBoneDelta(rigRoot, rig.spine1, -0.04, lookSign * 0.06, 0);
+    applyRigSpaceBoneDelta(rigRoot, rig.head, 0.05, lookSign * 0.22 + 0.04 * talkWave, lookSign * 0.04);
+    applyRigSpaceBoneDelta(rigRoot, rig.lArm, -0.26, 0.10, 0.12);
+    applyRigSpaceBoneDelta(rigRoot, rig.rArm, -0.26, -0.10, -0.12);
+    applyRigSpaceBoneDelta(rigRoot, rig.lFore, -0.68, 0.22, 0);
+    applyRigSpaceBoneDelta(rigRoot, rig.rFore, isToasting ? -0.95 : -0.68 - 0.12 * talkWave, -0.22, 0);
   }
 }
 
@@ -455,7 +532,7 @@ function applyNpcGesturePose(
   } else if (kind === 'peer') {
     const talk = Math.sin(t * 4.4 + phase);
     applyRigSpaceBoneDelta(rigRoot, rig.spine1, 0.03 * env, 0.04 * talk * env, 0);
-    applyRigSpaceBoneDelta(rigRoot, rig.head, 0.05 * Math.sin(t * 3.1) * env, 0.06 * talk * env, 0.03 * env);
+    applyRigSpaceBoneDelta(rigRoot, rig.head, 0.05 * Math.sin(t * 3.1) * env, 0, 0.03 * env);
     applyRigSpaceBoneDelta(rigRoot, rig.rFore, (-0.38 + 0.15 * talk) * env, -0.12 * env, 0);
   }
 }
@@ -574,11 +651,15 @@ export class WaterfrontWorld {
   private rimLight = new THREE.DirectionalLight(0x88dcff, 0.55);
   private fog = new THREE.FogExp2(0xcef2f8, 0.0022);
 
-  // Environment containers (shared sky + 3-light rig across The Basin, Haulover Sandbar & Stiltsville!)
+  // Environment containers (shared sky + 3-light rig across The Basin, Haulover Sandbar, Stiltsville & Your Home Loft!)
   private location: WorldLocationId = 'basin';
   private basinGroup = new THREE.Group();
   private sandbarRig: SandbarRig | null = null;
   private stiltsvilleRig: StiltsvilleRig | null = null;
+  private homeRig: HomeRig | null = null;
+  private winPropsGroup = new THREE.Group();
+  private lossPropsGroup = new THREE.Group();
+  private winBannerMat = new THREE.MeshBasicMaterial({ color: '#24d8e6', side: THREE.DoubleSide });
   private skyMat!: THREE.ShaderMaterial;
   private waterMat!: THREE.ShaderMaterial;
   private deckMat!: THREE.MeshStandardMaterial;
@@ -629,6 +710,12 @@ export class WaterfrontWorld {
     npcId: string;
     until: number;
     kind: 'walk_away' | 'escort' | 'sprint_slip';
+  } | null = null;
+  private seatedScene: {
+    kind: 'dinner' | 'couch';
+    npcId: string;
+    seats: SeatAnchorPair;
+    toastUntil: number;
   } | null = null;
 
   // Navigation & Camera
@@ -999,6 +1086,97 @@ export class WaterfrontWorld {
     this.attachHubProp('sound-stage', 11.6, 0, -6.2, 0, 1);
     this.attachHubProp('team-hauler', 8.2, 0, -24.6, -0.16, 1);
 
+    // 1. Café Sereno Waterfront Candlelit Bistro Dinner Table for Two (West Velvet Terrace overlooking moored yacht!)
+    const serenoDinnerTable = buildCandlelitDinnerTable('#ff8e52');
+    serenoDinnerTable.position.set(-10.1, 0, 3.35);
+    this.basinGroup.add(serenoDinnerTable);
+
+    // 2. Upstairs Bay 7 Home Loft Door & Neon Stairwell Portal (-7.4, -13.2)
+    const homePortal = new THREE.Group();
+    homePortal.position.set(-7.4, 0, -13.3);
+    const portalFrame = new THREE.Mesh(
+      new THREE.BoxGeometry(1.75, 2.55, 0.35),
+      new THREE.MeshStandardMaterial({ color: '#1a2330', roughness: 0.35, metalness: 0.65 })
+    );
+    portalFrame.position.y = 1.28;
+    homePortal.add(portalFrame);
+    const portalDoor = new THREE.Mesh(
+      new THREE.BoxGeometry(1.42, 2.28, 0.38),
+      new THREE.MeshStandardMaterial({ color: '#4a2c24', roughness: 0.45, metalness: 0.25 })
+    );
+    portalDoor.position.y = 1.16;
+    homePortal.add(portalDoor);
+    const portalNeon = new THREE.Mesh(
+      new THREE.BoxGeometry(1.62, 0.14, 0.42),
+      new THREE.MeshBasicMaterial({ color: '#ff5286' })
+    );
+    portalNeon.position.y = 2.46;
+    homePortal.add(portalNeon);
+    this.basinGroup.add(homePortal);
+
+    // 3. Dynamic Championship WIN Transformation Props (#40 P1 Pennant Towers + Bay 7 Gold Trophy Table!)
+    const goldChampMat = new THREE.MeshStandardMaterial({ color: '#fbbf24', roughness: 0.18, metalness: 0.92 });
+    const poleChampMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.35, metalness: 0.75 });
+    for (const [bx, bz] of [
+      [-2.75, 8.9],
+      [2.75, 8.9],
+      [-6.15, -5.1],
+      [-2.15, -5.1],
+    ] as const) {
+      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.06, 3.8, 8), poleChampMat);
+      p.position.set(bx, 1.9, bz);
+      this.winPropsGroup.add(p);
+      const finial = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), goldChampMat);
+      finial.position.set(bx, 3.86, bz);
+      this.winPropsGroup.add(finial);
+      const flag = new THREE.Mesh(new THREE.BoxGeometry(0.74, 1.65, 0.03), this.winBannerMat);
+      flag.position.set(bx + (bx < 0 ? 0.4 : -0.4), 2.85, bz);
+      this.winPropsGroup.add(flag);
+      const goldTrim = new THREE.Mesh(
+        new THREE.BoxGeometry(0.76, 0.10, 0.04),
+        new THREE.MeshBasicMaterial({ color: '#ffc62a' })
+      );
+      goldTrim.position.set(bx + (bx < 0 ? 0.4 : -0.4), 3.65, bz);
+      this.winPropsGroup.add(goldTrim);
+    }
+    // Bay 7 Winner's Trophy Pedestal & Gleaming 3D Gold Championship Cup
+    const winPed = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.40, 0.96, 16), poleChampMat);
+    winPed.position.set(-2.55, 0.48, -5.5);
+    this.winPropsGroup.add(winPed);
+    const winCupStem = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.11, 0.24, 12), goldChampMat);
+    winCupStem.position.set(-2.55, 1.08, -5.5);
+    this.winPropsGroup.add(winCupStem);
+    const winCupBowl = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.09, 0.36, 16), goldChampMat);
+    winCupBowl.position.set(-2.55, 1.34, -5.5);
+    this.winPropsGroup.add(winCupBowl);
+    this.winPropsGroup.visible = false;
+    this.basinGroup.add(this.winPropsGroup);
+
+    // 4. Dynamic Race LOSS / Hull-Crunch Props at Bay 7 (Hazard Cones + Diagnostic Tool Crate!)
+    const coneMat = new THREE.MeshStandardMaterial({ color: '#f97316', roughness: 0.42 });
+    const coneBandMat = new THREE.MeshBasicMaterial({ color: '#f8fafc' });
+    for (const [cx, cz] of [
+      [-5.6, -3.5],
+      [-3.1, -3.5],
+      [-5.8, -5.4],
+      [-3.0, -5.4],
+    ] as const) {
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.20, 0.56, 12), coneMat);
+      cone.position.set(cx, 0.28, cz);
+      this.lossPropsGroup.add(cone);
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 0.12, 12), coneBandMat);
+      band.position.set(cx, 0.30, cz);
+      this.lossPropsGroup.add(band);
+    }
+    const toolChest = new THREE.Mesh(
+      new THREE.BoxGeometry(0.88, 0.54, 0.48),
+      new THREE.MeshStandardMaterial({ color: '#dc2626', roughness: 0.35, metalness: 0.55 })
+    );
+    toolChest.position.set(-4.4, 0.27, -5.35);
+    this.lossPropsGroup.add(toolChest);
+    this.lossPropsGroup.visible = false;
+    this.basinGroup.add(this.lossPropsGroup);
+
     // Dual Art-Deco Miami Bayfront Skyline clusters across the bay
     this.loadHubProp('miami-skyline').then(src => {
       for (const cfg of [
@@ -1229,6 +1407,36 @@ export class WaterfrontWorld {
     this.scene.environment = this.envTex;
     this.syncSandbarAtmosphere(slot);
     this.syncStiltsvilleAtmosphere(slot);
+    this.syncHomeAtmosphere(slot);
+    this.syncWorldState();
+  }
+
+  private syncHomeAtmosphere(slot: SlotId): void {
+    if (!this.homeRig) return;
+    const pal = SLOT_PALETTES[slot] || SLOT_PALETTES.e;
+    const wm = this.homeRig.waterMat;
+    wm.uniforms.uDeep.value.set(pal.deep);
+    wm.uniforms.uShal.value.set(pal.shal);
+    wm.uniforms.uZen.value.set(pal.zen);
+    wm.uniforms.uHor.value.set(pal.hor);
+    wm.uniforms.uSun.value.set(pal.sun[0], pal.sun[1], pal.sun[2]).normalize();
+    wm.uniforms.uSunCol.value.set(pal.sunCol || '#fff4de');
+    wm.uniforms.uFogCol.value.set(pal.hor);
+    wm.uniforms.uFogD.value = pal.fog * 0.88;
+    wm.uniforms.uGlow.value = Math.max(0.32, pal.glow);
+  }
+
+  /** Physically transforms The Basin & Your 3D Home Loft based on Race Wins, Trophies, Mementos, & Hull Damage! */
+  public syncWorldState(): void {
+    const st = this.bridge.state;
+    const fac = st.sponsor;
+    this.winBannerMat.color.set(fac === 'vos' ? '#e11d48' : fac === 'boyd' ? '#10b981' : '#24d8e6');
+    const hasWins = (st.racesWon || 0) > 0 || Boolean(st.flags['mia_nico_dawn_won']);
+    this.winPropsGroup.visible = hasWins && (st.lossStreak || 0) < 2;
+    this.lossPropsGroup.visible = (st.hullCondition ?? 100) < 88 || (st.lossStreak || 0) > 0;
+    if (this.homeRig) {
+      this.homeRig.syncProgress(st.homeTier || 1, st.trophies || [], st.homeMementos || []);
+    }
   }
 
   private syncStiltsvilleAtmosphere(slot: SlotId): void {
@@ -1285,12 +1493,14 @@ export class WaterfrontWorld {
   }
 
   private groundY(x: number, z: number): number {
+    if (this.location === 'home') return homeGroundY(x, z);
     if (this.location === 'sandbar') return sandbarGroundY(x, z);
     if (this.location === 'stiltsville') return stiltsvilleGroundY(x, z);
     return 0;
   }
 
   private canWalk(x: number, z: number): boolean {
+    if (this.location === 'home') return isInsideHomeWalkable(x, z);
     if (this.location === 'sandbar') return isInsideSandbarWalkable(x, z);
     if (this.location === 'stiltsville') return isInsideStiltsvilleWalkable(x, z);
     return isInsideWalkable(x, z);
@@ -1305,6 +1515,9 @@ export class WaterfrontWorld {
         () => this.envTex,
         name => this.loadHubProp(name)
       );
+      const sbDinner = buildCandlelitDinnerTable('#ff9c5a');
+      sbDinner.position.set(2.35, 0.78, 11.4);
+      this.sandbarRig.group.add(sbDinner);
       this.scene.add(this.sandbarRig.group);
       this.syncSandbarAtmosphere(this.bridge.state.slot);
     } else if (loc === 'stiltsville' && !this.stiltsvilleRig) {
@@ -1315,19 +1528,47 @@ export class WaterfrontWorld {
         () => this.envTex,
         name => this.loadHubProp(name)
       );
+      const stDinner = buildCandlelitDinnerTable('#ff9c5a');
+      stDinner.position.set(2.35, 1.45, 8.2);
+      this.stiltsvilleRig.group.add(stDinner);
       this.scene.add(this.stiltsvilleRig.group);
       this.syncStiltsvilleAtmosphere(this.bridge.state.slot);
+    } else if (loc === 'home' && !this.homeRig) {
+      this.homeRig = buildHomeWorld(
+        this.loader,
+        this.waterNoiseTex,
+        this.maxAniso,
+        () => this.envTex,
+        name => this.loadHubProp(name)
+      );
+      this.scene.add(this.homeRig.group);
+      this.syncHomeAtmosphere(this.bridge.state.slot);
     }
+
+    if (loc === 'home' && this.companionNpcId && !this.bridge.isLockedOut(this.companionNpcId).locked) {
+      this.bridge.setHomeGuest(this.companionNpcId);
+    }
+
     this.location = loc;
     this.basinGroup.visible = loc === 'basin';
     if (this.sandbarRig) this.sandbarRig.group.visible = loc === 'sandbar';
     if (this.stiltsvilleRig) this.stiltsvilleRig.group.visible = loc === 'stiltsville';
+    if (this.homeRig) this.homeRig.group.visible = loc === 'home';
 
+    this.seatedScene = null;
+    this.actionCam = null;
     this.talkTargetId = null;
     this.walkGoal = null;
     this.walkTargetRing.visible = false;
+    this.syncWorldState();
 
-    if (loc === 'sandbar') {
+    if (loc === 'home') {
+      this.heroX = spawn?.x ?? 0.0;
+      this.heroZ = spawn?.z ?? -3.2;
+      this.heroYaw = spawn?.yaw ?? 0.0;
+      this.camYaw = 0.04;
+      this.camPitch = 0.24;
+    } else if (loc === 'sandbar') {
       this.heroX = spawn?.x ?? 0.0;
       this.heroZ = spawn?.z ?? -9.6;
       this.heroYaw = spawn?.yaw ?? 0.0;
@@ -1441,18 +1682,39 @@ export class WaterfrontWorld {
   }
 
   public syncCastForCurrentSlot(): void {
+    let homeArrival: { guest: CastDef | null; justArrived: boolean } = { guest: null, justArrived: false };
+    if (this.location === 'home') {
+      homeArrival = this.bridge.activateScheduledHomeGuest();
+    }
+
     const present: Array<{ cast: CastDef; spot: WaterfrontSpot; isObjective: boolean }> =
-      this.location === 'sandbar'
-        ? SANDBAR_CAST_SPOTS.flatMap(entry => {
-            const c = this.bridge.getCast(entry.id);
-            return c ? [{ cast: c, spot: entry.spot, isObjective: entry.id === 'chloe' || entry.id === 'amara' }] : [];
-          })
-        : this.location === 'stiltsville'
-          ? STILTSVILLE_CAST_SPOTS.flatMap(entry => {
+      this.location === 'home'
+        ? homeArrival.guest
+          ? [
+              {
+                cast: homeArrival.guest,
+                spot: {
+                  x: -1.35,
+                  z: 0.85,
+                  yaw: -2.75,
+                  zone: 'bar',
+                  zoneLabel: 'At Your Loft',
+                },
+                isObjective: false,
+              },
+            ]
+          : []
+        : this.location === 'sandbar'
+          ? SANDBAR_CAST_SPOTS.flatMap(entry => {
               const c = this.bridge.getCast(entry.id);
-              return c ? [{ cast: c, spot: entry.spot, isObjective: entry.id === 'boyd' || entry.id === 'camille' }] : [];
+              return c ? [{ cast: c, spot: entry.spot, isObjective: entry.id === 'chloe' || entry.id === 'amara' }] : [];
             })
-          : [...this.bridge.presentOnWaterfront()];
+          : this.location === 'stiltsville'
+            ? STILTSVILLE_CAST_SPOTS.flatMap(entry => {
+                const c = this.bridge.getCast(entry.id);
+                return c ? [{ cast: c, spot: entry.spot, isObjective: entry.id === 'boyd' || entry.id === 'camille' }] : [];
+              })
+            : [...this.bridge.presentOnWaterfront()];
 
     // If an active companion is walking with you, keep them physically by your side across time slots & 3D worlds!
     if (this.companionNpcId && !this.bridge.isLockedOut(this.companionNpcId).locked) {
@@ -1473,8 +1735,22 @@ export class WaterfrontWorld {
     }
 
     const lockSig = present.map(p => (this.bridge.isLockedOut(p.cast.id).locked ? `${p.cast.id}!` : p.cast.id)).join(',');
-    const key = `${this.location}:${this.bridge.state.slot}:${this.bridge.state.openingStep}:${this.companionNpcId || ''}:${lockSig}:${present.map(p => (p.isObjective ? '*' : '')).join('')}`;
-    if (key === this.loadedSlotKey) return;
+    const homeGuestSig = this.location === 'home' ? this.bridge.state.homeGuestId || 'solo' : '';
+    const key = `${this.location}:${this.bridge.state.slot}:${this.bridge.state.openingStep}:${this.companionNpcId || ''}:${homeGuestSig}:${lockSig}:${present.map(p => (p.isObjective ? '*' : '')).join('')}`;
+    if (key === this.loadedSlotKey) {
+      if (this.location === 'home' && homeArrival.justArrived && homeArrival.guest) {
+        const gRec = this.npcs.find(n => n.cast.id === homeArrival.guest!.id);
+        if (gRec) {
+          gRec.gesture = { kind: homeArrival.guest.romance ? 'flirt' : 'greet', t: 0, dur: 2.6 };
+          gRec.speechBubble = {
+            text: `"Door was unlocked — made myself at home! Come over here."`,
+            until: this.clock + 5.5,
+            tone: 'warm',
+          };
+        }
+      }
+      return;
+    }
     this.loadedSlotKey = key;
 
     // Clear previous NPC visual containers & proxies cleanly
@@ -1494,7 +1770,8 @@ export class WaterfrontWorld {
     this.npcPickTargets = [];
 
     present.forEach(({ cast, spot, isObjective }, idx) => {
-      const isComp = this.companionNpcId === cast.id;
+      const isHomeGuest = this.location === 'home' && this.bridge.state.homeGuestId === cast.id;
+      const isComp = this.companionNpcId === cast.id && !isHomeGuest;
       const isCold = this.bridge.isLockedOut(cast.id).locked;
       let sx = spot.x;
       let sz = spot.z;
@@ -1512,19 +1789,27 @@ export class WaterfrontWorld {
       g.rotation.y = spot.yaw;
 
       const showBeacon = this.location === 'basin' && isObjective;
-      const ringColor = isCold ? '#60a5fa' : isComp ? '#2de08b' : showBeacon ? '#ffc62a' : cast.accent;
+      const ringColor = isCold
+        ? '#60a5fa'
+        : isHomeGuest
+          ? '#ff5286'
+          : isComp
+            ? '#2de08b'
+            : showBeacon
+              ? '#ffc62a'
+              : cast.accent;
       const ring = new THREE.Mesh(
         new THREE.RingGeometry(0.58, 0.72, 24),
         new THREE.MeshBasicMaterial({
           color: ringColor,
           transparent: true,
-          opacity: showBeacon || isComp ? 0.82 : 0.45,
+          opacity: showBeacon || isComp || isHomeGuest ? 0.84 : 0.45,
           side: THREE.DoubleSide,
           depthWrite: false,
         })
       );
       ring.rotation.x = -Math.PI / 2;
-      ring.position.y = Math.max(0.025, gy < 0 ? -gy + 0.025 : 0.025);
+      ring.position.y = 0.025;
       g.add(ring);
 
       let beacon: THREE.Mesh | null = null;
@@ -1547,8 +1832,8 @@ export class WaterfrontWorld {
       this.npcPickTargets.push(proxy);
       this.npcContainer.add(g);
 
-      // Highlighted headliners & active companion load crisp 25k immediately; ambient cast loads phone-fast 12k
-      const initialLod: PersonLod = isObjective || isComp ? '25k' : '12k';
+      // Highlighted headliners, active companions & houseguests load crisp 25k immediately
+      const initialLod: PersonLod = isObjective || isComp || isHomeGuest || this.location === 'home' ? '25k' : '12k';
       const rec: ActiveNpc = {
         cast,
         spot,
@@ -1557,8 +1842,18 @@ export class WaterfrontWorld {
         speed: 0,
         mode: isCold ? 'cold' : isComp ? 'follow' : 'idle',
         goal: null,
-        gesture: null,
-        speechBubble: null,
+        gesture: isHomeGuest
+          ? { kind: cast.romance ? 'flirt' : 'greet', t: 0, dur: 2.6 }
+          : null,
+        speechBubble: isHomeGuest
+          ? {
+              text: homeArrival.justArrived
+                ? `"Door was unlocked — made myself at home! Come over here."`
+                : `"Best view in Miami right here in your loft."`,
+              until: this.clock + 5.5,
+              tone: 'warm',
+            }
+          : null,
         peerId: null,
         celebrateUntil: 0,
         isObjective: showBeacon,
@@ -1898,12 +2193,346 @@ export class WaterfrontWorld {
   }
 
   private getSkiSlipPoint(): { x: number; z: number } {
+    if (this.location === 'home') return { x: -1.35, z: 10.35 };
     if (this.location === 'sandbar') return { x: -1.4, z: -11.8 };
     if (this.location === 'stiltsville') return { x: -1.2, z: -2.2 };
     return { x: 0.0, z: 9.6 };
   }
 
+  private getDinnerSeatsForWorld(): SeatAnchorPair {
+    if (this.location === 'home') return HOME_DINNER_SEATS;
+    if (this.location === 'sandbar') {
+      return {
+        tableX: 2.35,
+        tableZ: 11.4,
+        hero: { x: 1.69, z: 11.4, yaw: Math.PI / 2, seatY: 0.78 },
+        guest: { x: 3.01, z: 11.4, yaw: -Math.PI / 2, seatY: 0.78 },
+      };
+    }
+    if (this.location === 'stiltsville') {
+      return {
+        tableX: 2.35,
+        tableZ: 8.2,
+        hero: { x: 1.69, z: 8.2, yaw: Math.PI / 2, seatY: 1.45 },
+        guest: { x: 3.01, z: 8.2, yaw: -Math.PI / 2, seatY: 1.45 },
+      };
+    }
+    return {
+      tableX: -10.1,
+      tableZ: 3.35,
+      hero: { x: -10.76, z: 3.35, yaw: Math.PI / 2, seatY: 0.0 },
+      guest: { x: -9.44, z: 3.35, yaw: -Math.PI / 2, seatY: 0.0 },
+    };
+  }
+
+  public isInSeatedScene(): boolean {
+    return this.seatedScene !== null;
+  }
+
+  /** Physically walks BOTH Hero and Date across the 3D world to a candlelit waterfront table and sits them down! */
+  public startDinnerScene(npcId: string, bubbleText: string, onSeated?: () => void): void {
+    this.talkTargetId = null;
+    this.stylePreviewActive = false;
+    if (this.location === 'home' && this.bridge.state.homeGuestId !== npcId) {
+      this.bridge.setHomeGuest(npcId);
+      this.syncCastForCurrentSlot();
+    }
+    const seats = this.getDinnerSeatsForWorld();
+    const recIdx = this.npcs.findIndex(n => n.cast.id === npcId);
+    const rec = recIdx >= 0 ? this.npcs[recIdx] : null;
+    if (rec && rec.lod === '12k') {
+      rec.lod = '25k';
+      const snapKey = this.loadedSlotKey;
+      this.loadPersonAsset(rec.cast.model3d, rec.cast.gender, '25k', rec.cast.height)
+        .then(asset => {
+          if (this.loadedSlotKey !== snapKey) return;
+          this.attachNpcRig(rec, asset, recIdx);
+        })
+        .catch(() => {});
+    }
+
+    let seatedDone = false;
+    const takeSeats = () => {
+      if (seatedDone) return;
+      seatedDone = true;
+      this.walkGoal = null;
+      this.walkTargetRing.visible = false;
+      this.actionCam = null;
+      this.heroX = seats.hero.x;
+      this.heroZ = seats.hero.z;
+      this.heroYaw = seats.hero.yaw;
+      this.heroSpeed = 0;
+      if (rec) {
+        rec.goal = null;
+        rec.speed = 0;
+        rec.mode = 'idle';
+        rec.x = seats.guest.x;
+        rec.z = seats.guest.z;
+        rec.yaw = seats.guest.yaw;
+        rec.baseYaw = seats.guest.yaw;
+        rec.speechBubble = { text: bubbleText, until: this.clock + 5.2, tone: 'warm' };
+      }
+      this.seatedScene = {
+        kind: 'dinner',
+        npcId,
+        seats,
+        toastUntil: this.clock + 2.0,
+      };
+      onSeated?.();
+    };
+
+    const dHero = Math.hypot(seats.tableX - this.heroX, seats.tableZ - this.heroZ);
+    if (dHero < 2.6 || !rec) {
+      takeSeats();
+      return;
+    }
+
+    const approachZ = seats.tableZ - 0.95;
+    const hx = this.canWalk(seats.hero.x, approachZ) ? seats.hero.x : seats.tableX - 0.8;
+    const hz = this.canWalk(hx, approachZ) ? approachZ : this.heroZ;
+    const gx = this.canWalk(seats.guest.x, approachZ) ? seats.guest.x : seats.tableX + 0.8;
+    const gz = this.canWalk(gx, approachZ) ? approachZ : rec.z;
+
+    let heroArr = false;
+    let npcArr = false;
+    const checkBoth = () => {
+      if (heroArr && npcArr) takeSeats();
+    };
+
+    rec.mode = 'escort';
+    rec.peerId = null;
+    rec.speechBubble = { text: `"Let's grab that waterfront table."`, until: this.clock + 3.6, tone: 'warm' };
+    rec.goal = {
+      x: gx,
+      z: gz,
+      speed: 2.95,
+      onArrive: () => {
+        npcArr = true;
+        checkBoth();
+      },
+    };
+    this.walkGoal = {
+      x: hx,
+      z: hz,
+      speedOverride: 2.95,
+      onArrive: () => {
+        heroArr = true;
+        checkBoth();
+      },
+    };
+    this.walkTargetRing.position.set(seats.tableX, Math.max(0.03, seats.hero.seatY + 0.03), seats.tableZ);
+    this.walkTargetRing.visible = true;
+    this.actionCam = { npcId, until: this.clock + 3.2, kind: 'escort' };
+    window.setTimeout(takeSeats, 2100);
+  }
+
+  /** Physically sits Hero (and your Houseguest if inside your Home Loft!) side-by-side on your living-room couch! */
+  public startCouchScene(bubbleText?: string, onSeated?: () => void): void {
+    if (this.location !== 'home') return;
+    this.talkTargetId = null;
+    this.stylePreviewActive = false;
+    const guestId = this.bridge.state.homeGuestId || '';
+    const rec = guestId ? this.npcs.find(n => n.cast.id === guestId) || null : null;
+    const seats = HOME_COUCH_SEATS;
+
+    this.walkGoal = null;
+    this.walkTargetRing.visible = false;
+    this.actionCam = null;
+    this.heroX = seats.hero.x;
+    this.heroZ = seats.hero.z;
+    this.heroYaw = seats.hero.yaw;
+    this.heroSpeed = 0;
+
+    if (rec) {
+      rec.goal = null;
+      rec.speed = 0;
+      rec.mode = 'idle';
+      rec.x = seats.guest.x;
+      rec.z = seats.guest.z;
+      rec.yaw = seats.guest.yaw;
+      rec.baseYaw = seats.guest.yaw;
+      if (bubbleText) {
+        rec.speechBubble = { text: bubbleText, until: this.clock + 5.2, tone: 'warm' };
+      }
+    }
+    this.seatedScene = {
+      kind: 'couch',
+      npcId: guestId,
+      seats,
+      toastUntil: 0,
+    };
+    onSeated?.();
+  }
+
+  /** Raises champagne / wine glasses across the table or couch! */
+  public triggerSeatedToast(bubbleText?: string): void {
+    if (!this.seatedScene) return;
+    this.seatedScene.toastUntil = this.clock + 2.5;
+    if (bubbleText && this.seatedScene.npcId) {
+      const rec = this.npcs.find(n => n.cast.id === this.seatedScene!.npcId);
+      if (rec) {
+        rec.speechBubble = { text: bubbleText, until: this.clock + 4.4, tone: 'hype' };
+      }
+    }
+  }
+
+  /** Stands Hero and Guest cleanly back onto walkable floor beside the table or living-room couch. */
+  public endSeatedScene(): void {
+    if (!this.seatedScene) return;
+    const prev = this.seatedScene;
+    this.seatedScene = null;
+
+    if (this.heroRig) {
+      this.heroRig.position.y = this.heroRig.userData.baseY ?? 0;
+    }
+    const standZ = prev.kind === 'couch' ? 0.35 : prev.seats.tableZ - 1.05;
+    if (this.canWalk(prev.seats.hero.x, standZ)) {
+      this.heroX = prev.seats.hero.x;
+      this.heroZ = standZ;
+    }
+    if (prev.npcId) {
+      const rec = this.npcs.find(n => n.cast.id === prev.npcId);
+      if (rec) {
+        if (rec.rigRoot) rec.rigRoot.position.y = rec.rigRoot.userData.baseY ?? 0;
+        const gx = prev.seats.guest.x;
+        const gz = prev.kind === 'couch' ? 0.42 : standZ;
+        if (this.canWalk(gx, gz)) {
+          rec.x = gx;
+          rec.z = gz;
+        }
+        if (this.companionNpcId === rec.cast.id && this.location !== 'home') {
+          rec.mode = 'follow';
+        }
+      }
+    }
+  }
+
+  /** Toggles your Home Loft Vinyl DJ Rig & gets you + your houseguest grooving together! */
+  public toggleHomeMusic(guestBubble?: string): boolean {
+    if (!this.homeRig) return false;
+    const next = !this.homeRig.musicPlaying;
+    this.homeRig.setMusicPlaying(next);
+    if (next) {
+      this.endSeatedScene();
+      for (const n of this.npcs) {
+        n.isDancing = Boolean(n.danceAct);
+        n.celebrateUntil = this.clock + 8.0;
+        if (guestBubble) {
+          n.speechBubble = { text: guestBubble, until: this.clock + 5.0, tone: 'hype' };
+        }
+      }
+    } else {
+      for (const n of this.npcs) {
+        n.isDancing = false;
+        n.celebrateUntil = 0;
+      }
+    }
+    return next;
+  }
+
+  /** Stages a physical Post-Race Win Parade OR Post-Loss Rival Pier Takeover & Bay 7 Hull Crunch! */
+  public triggerPostRaceWorldReception(ev: {
+    kind: 'win' | 'podium' | 'loss';
+    place: number;
+    winStreak: number;
+    lossStreak: number;
+  }): void {
+    this.syncWorldState();
+    if (this.location !== 'basin') return;
+    this.endSeatedScene();
+
+    if (ev.kind === 'win') {
+      // Hero stands proud near the #40 Winner's Pennants while cast jogs over to celebrate & Nico fumes!
+      this.teleportHero(0.0, 6.8, Math.PI);
+      this.setCameraYaw(Math.PI + 0.14, 0.22);
+      let cheerIdx = 0;
+      const spots: Array<[number, number]> = [
+        [-1.65, 4.9],
+        [1.65, 4.9],
+        [-2.4, 6.2],
+        [2.35, 6.2],
+      ];
+      for (const n of this.npcs) {
+        if (n.cast.id === 'nico') {
+          n.mode = 'cold';
+          n.baseYaw = 0.4;
+          n.yaw = 0.4;
+          n.speechBubble = {
+            text: `"Lucky water out there, #40. Don't get comfortable."`,
+            until: this.clock + 6.5,
+            tone: 'cold',
+          };
+          this.syncNpcRingTint(n);
+          continue;
+        }
+        if (cheerIdx < spots.length) {
+          const [tx, tz] = spots[cheerIdx];
+          n.mode = 'idle';
+          n.goal = { x: tx, z: tz, speed: 2.8 };
+          n.celebrateUntil = this.clock + 7.5;
+          n.gesture = { kind: 'hype', t: 0, dur: 4.0 };
+          if (cheerIdx === 0) {
+            n.speechBubble = {
+              text:
+                ev.winStreak >= 2
+                  ? `"🏆 ${ev.winStreak}-WIN STREAK! #40 OWNS BISCAYNE BAY!"`
+                  : `"🏆 P1 CHECKERED FLAG! NEW GOLD CUP AT YOUR LOFT!"`,
+              until: this.clock + 6.8,
+              tone: 'hype',
+            };
+          } else if (cheerIdx === 1) {
+            n.speechBubble = {
+              text: `"Look at those #40 championship banners flying!"`,
+              until: this.clock + 6.2,
+              tone: 'warm',
+            };
+          }
+          cheerIdx++;
+        }
+      }
+    } else if (ev.kind === 'loss') {
+      // Nico takes center court on the pier flexing while Rory calls you up to Bay 7 hazard cones to wrench #40!
+      this.teleportHero(-1.8, -1.6, 0.22);
+      this.setCameraYaw(0.18, 0.23);
+      const nico = this.npcs.find(n => n.cast.id === 'nico');
+      if (nico) {
+        nico.x = 0.0;
+        nico.z = 3.2;
+        nico.yaw = Math.PI;
+        nico.baseYaw = Math.PI;
+        nico.celebrateUntil = this.clock + 7.0;
+        nico.gesture = { kind: 'bold', t: 0, dur: 4.2 };
+        nico.speechBubble = {
+          text: `"P${ev.place}? Keep #40 on the trailer next heat, privateer!"`,
+          until: this.clock + 7.0,
+          tone: 'cold',
+        };
+      }
+      const rory = this.npcs.find(n => n.cast.id === 'rory');
+      if (rory) {
+        rory.x = -3.8;
+        rory.z = -4.2;
+        rory.yaw = 0.2;
+        rory.baseYaw = 0.2;
+        rory.speechBubble = {
+          text: `"Intake took a beating — bring #40 to Bay 7 so we can wrench it!"`,
+          until: this.clock + 7.5,
+          tone: 'hype',
+        };
+      }
+    }
+  }
+
   private getLandmarksForCurrentWorld(): ReadonlyArray<{ x: number; z: number; tag: string }> {
+    if (this.location === 'home') {
+      return [
+        { x: -1.6, z: 1.2, tag: 'living' },
+        { x: 2.1, z: -1.1, tag: 'bar' },
+        { x: 0.2, z: 5.2, tag: 'balcony' },
+        { x: 2.8, z: -4.4, tag: 'trophies' },
+        { x: -1.35, z: 10.2, tag: 'slip' },
+      ];
+    }
     if (this.location === 'sandbar') {
       return [
         { x: 3.8, z: -3.2, tag: 'tiki' },
@@ -1941,7 +2570,9 @@ export class WaterfrontWorld {
     const pts = this.getLandmarksForCurrentWorld();
     const id = rec.cast.id;
     let wantTag = 'bar';
-    if (this.location === 'sandbar') {
+    if (this.location === 'home') {
+      wantTag = 'balcony';
+    } else if (this.location === 'sandbar') {
       wantTag = id === 'amara' || id === 'vale' || id === 'vos' || id === 'paloma' ? 'yacht_vip' : 'tiki';
     } else if (this.location === 'stiltsville') {
       wantTag = id === 'boyd' || id === 'rory' ? 'poker' : 'bar';
@@ -1955,10 +2586,9 @@ export class WaterfrontWorld {
       wantTag = 'velvet';
     }
     const match = pts.find(p => p.tag === wantTag);
-    if (match && Math.hypot(match.x - rec.x, match.z - rec.z) > 2.4) return match;
-    // Otherwise pick a scenic spot at least 4m away so both characters genuinely walk across the 3D dock!
+    if (match && Math.hypot(match.x - rec.x, match.z - rec.z) > 2.0) return match;
     for (const p of pts) {
-      if (Math.hypot(p.x - rec.x, p.z - rec.z) > 4.2) return p;
+      if (Math.hypot(p.x - rec.x, p.z - rec.z) > 3.2) return p;
     }
     return pts[0];
   }
@@ -1966,6 +2596,7 @@ export class WaterfrontWorld {
   public setTalkTarget(npcId: string | null): void {
     this.talkTargetId = npcId;
     if (npcId) {
+      this.endSeatedScene();
       this.walkGoal = null;
       this.walkTargetRing.visible = false;
       this.actionCam = null;
@@ -2026,6 +2657,7 @@ export class WaterfrontWorld {
     this.stylePreviewActive = active;
     if (pose) this.stylePose = pose;
     if (active && !wasActive) {
+      this.endSeatedScene();
       this.walkGoal = null;
       this.walkTargetRing.visible = false;
       this.styleCamYaw = this.heroYaw;
@@ -2058,12 +2690,14 @@ export class WaterfrontWorld {
   }
 
   public walkToPoint(x: number, z: number, arriveNpcId?: string, arriveHotspotId?: string): void {
+    this.endSeatedScene();
     this.walkGoal = { x, z, arriveNpcId, arriveHotspotId };
     this.walkTargetRing.position.set(x, Math.max(0.03, this.groundY(x, z) + 0.03), z);
     this.walkTargetRing.visible = true;
   }
 
   public teleportHero(x: number, z: number, yaw = 0): void {
+    this.endSeatedScene();
     this.heroX = x;
     this.heroZ = z;
     this.heroYaw = yaw;
@@ -2081,24 +2715,26 @@ export class WaterfrontWorld {
   }
 
   public orbitBy(dx: number, dy: number): void {
-    if (this.talkTargetId) return;
+    if (this.talkTargetId || this.seatedScene?.kind === 'dinner') return;
     this.actionCam = null;
     this.camYaw -= dx * 0.0062;
     this.camPitch = clamp(this.camPitch + dy * 0.004, 0.08, 0.58);
   }
 
   public handleTap(nx: number, ny: number): { kind: 'npc' | 'hotspot' | 'walk' | 'none'; id?: string } {
-    if (this.talkTargetId) return { kind: 'none' };
+    if (this.talkTargetId || this.seatedScene?.kind === 'dinner') return { kind: 'none' };
     this.ndc.set(nx * 2 - 1, -(ny * 2 - 1));
     this.raycaster.setFromCamera(this.ndc, this.camera);
 
     const activePicks = [
       ...this.npcPickTargets,
-      ...(this.location === 'sandbar' && this.sandbarRig
-        ? this.sandbarRig.pickTargets
-        : this.location === 'stiltsville' && this.stiltsvilleRig
-          ? this.stiltsvilleRig.pickTargets
-          : this.pickTargets),
+      ...(this.location === 'home' && this.homeRig
+        ? this.homeRig.pickTargets
+        : this.location === 'sandbar' && this.sandbarRig
+          ? this.sandbarRig.pickTargets
+          : this.location === 'stiltsville' && this.stiltsvilleRig
+            ? this.stiltsvilleRig.pickTargets
+            : this.pickTargets),
     ];
 
     // 1. Check NPCs & hotspots first
@@ -2123,13 +2759,15 @@ export class WaterfrontWorld {
       }
     }
 
-    // 2. Otherwise check walkable floor (Basin dock, Haulover Sandbar + Superyacht, or Stiltsville Stilt-House)
+    // 2. Otherwise check walkable floor (Basin dock, Haulover Sandbar, Stiltsville, or Your Home Loft)
     const floors =
-      this.location === 'sandbar' && this.sandbarRig
-        ? this.sandbarRig.walkFloors
-        : this.location === 'stiltsville' && this.stiltsvilleRig
-          ? this.stiltsvilleRig.walkFloors
-          : this.walkFloorMeshes;
+      this.location === 'home' && this.homeRig
+        ? this.homeRig.walkFloors
+        : this.location === 'sandbar' && this.sandbarRig
+          ? this.sandbarRig.walkFloors
+          : this.location === 'stiltsville' && this.stiltsvilleRig
+            ? this.stiltsvilleRig.walkFloors
+            : this.walkFloorMeshes;
     const floorHits = this.raycaster.intersectObjects(floors, false);
     if (floorHits.length) {
       const pt = floorHits[0].point;
@@ -2142,19 +2780,33 @@ export class WaterfrontWorld {
   }
 
   public getNearbyContext(): NearbyContext | null {
-    // Check hotspots FIRST when companion is following and you reach the #40 ski slip so boarding together is effortless!
-    const compId = this.companionNpcId;
+    if (this.seatedScene) {
+      if (this.seatedScene.kind === 'couch') {
+        return {
+          kind: 'hotspot',
+          id: 'stand_up_couch',
+          label: 'Stand Up from Couch',
+          sub: 'Walk around your loft or head out onto your balcony',
+          dist: 0,
+        };
+      }
+      return null;
+    }
+
+    const compId = this.companionNpcId || (this.location === 'home' ? this.bridge.state.homeGuestId : null);
     const compNpc = compId ? this.npcs.find(n => n.cast.id === compId) : null;
     const hotspots =
-      this.location === 'sandbar' && this.sandbarRig
-        ? this.sandbarRig.hotspotRings
-        : this.location === 'stiltsville' && this.stiltsvilleRig
-          ? this.stiltsvilleRig.hotspotRings
-          : this.hotspotRings;
+      this.location === 'home' && this.homeRig
+        ? this.homeRig.hotspotRings
+        : this.location === 'sandbar' && this.sandbarRig
+          ? this.sandbarRig.hotspotRings
+          : this.location === 'stiltsville' && this.stiltsvilleRig
+            ? this.stiltsvilleRig.hotspotRings
+            : this.hotspotRings;
 
     if (compNpc) {
       for (const { def } of hotspots) {
-        if (def.id === 'launch' || def.id === 'sb_basin' || def.id === 'st_cruise') {
+        if (def.id === 'launch' || def.id === 'sb_basin' || def.id === 'st_cruise' || def.id === 'home_cruise') {
           const d = Math.hypot(def.x - this.heroX, def.z - this.heroZ);
           if (d <= def.radius + 0.4) {
             return {
@@ -2173,12 +2825,12 @@ export class WaterfrontWorld {
     let best: NearbyContext | null = null;
     for (const n of this.npcs) {
       const d = Math.hypot(n.x - this.heroX, n.z - this.heroZ);
-      // Don't let your own following companion block other NPCs unless nobody else is nearby
       const effectiveDist = this.companionNpcId === n.cast.id ? d + 1.3 : d;
       if (d <= 3.2 && (!best || (n.isObjective && !best.isObjective) || effectiveDist < best.dist)) {
         const storyBeat = this.location === 'basin' ? this.bridge.storyBeatForNpc(n.cast.id) : null;
         const isCold = n.mode === 'cold' || this.bridge.isLockedOut(n.cast.id).locked;
-        const isComp = this.companionNpcId === n.cast.id;
+        const isHomeGuest = this.location === 'home' && this.bridge.state.homeGuestId === n.cast.id;
+        const isComp = this.companionNpcId === n.cast.id && !isHomeGuest;
         best = {
           kind: 'npc',
           id: n.cast.id,
@@ -2186,10 +2838,16 @@ export class WaterfrontWorld {
             ? `${n.cast.name} ★ · ${storyBeat.title}`
             : isCold
               ? `${n.cast.name} ❄ · Frozen Out`
-              : isComp
-                ? `${n.cast.name} ♥ · Walking With You`
-                : `Talk to ${n.cast.name}`,
-          sub: isComp ? 'Walk down to Miami #40 to ride together, or tap to talk' : n.cast.role,
+              : isHomeGuest
+                ? `${n.cast.name} ♥ · At Your Loft`
+                : isComp
+                  ? `${n.cast.name} ♥ · Walking With You`
+                  : `Talk to ${n.cast.name}`,
+          sub: isHomeGuest
+            ? 'Tap to hang out on the couch, pour drinks, have dinner or stay till dawn'
+            : isComp
+              ? 'Walk down to Miami #40 to ride together, or tap to talk'
+              : n.cast.role,
           isObjective: n.isObjective,
           dist: effectiveDist,
         };
@@ -2197,14 +2855,19 @@ export class WaterfrontWorld {
     }
     if (best) return best;
 
+    const hull = this.bridge.state.hullCondition ?? 100;
     for (const { def } of hotspots) {
       const d = Math.hypot(def.x - this.heroX, def.z - this.heroZ);
       if (d <= def.radius && (!best || d < best.dist)) {
+        const isDamagedBay7 = def.id === 'bay7' && hull < 92;
         best = {
           kind: 'hotspot',
           id: def.id,
-          label: def.label,
-          sub: def.sub,
+          label: isDamagedBay7 ? `Wrench #40 Hull (${hull}% → 100%) 🔧` : def.label,
+          sub: isDamagedBay7
+            ? 'Retune impeller & intake with Rory to clear race slump'
+            : def.sub,
+          isObjective: isDamagedBay7,
           dist: d,
         };
       }
@@ -2213,6 +2876,9 @@ export class WaterfrontWorld {
   }
 
   public currentZoneLabel(): string {
+    if (this.location === 'home') {
+      return homeZoneLabel(this.heroX, this.heroZ, this.bridge.homeTierMeta().badge);
+    }
     if (this.location === 'sandbar') return sandbarZoneLabel(this.heroX, this.heroZ);
     if (this.location === 'stiltsville') return stiltsvilleZoneLabel(this.heroX, this.heroZ);
     if (this.heroZ < -10.0) return 'BAY 7 · PADDOCK APRON';
@@ -2232,6 +2898,10 @@ export class WaterfrontWorld {
       heroY + 1.35 + sp * this.camDist,
       this.heroZ - cy * cp * this.camDist
     );
+    if (this.location === 'home') {
+      this.camPos.z = Math.max(-6.12, this.camPos.z);
+      if (this.heroZ < 3.4) this.camPos.x = clamp(this.camPos.x, -6.25, 6.25);
+    }
     this.camLook.set(this.heroX, heroY + 1.32, this.heroZ);
     this.camera.position.copy(this.camPos);
     this.camera.lookAt(this.camLook);
@@ -2249,7 +2919,22 @@ export class WaterfrontWorld {
     this.camera.fov = width < height ? 50 : 44;
     this.camera.updateProjectionMatrix();
 
-    if (this.location === 'sandbar' && this.sandbarRig) {
+    if (this.location === 'home' && this.homeRig) {
+      const hm = this.homeRig;
+      hm.waterMat.uniforms.uT.value = this.clock;
+      for (const b of hm.bobbers) {
+        b.obj.position.y = b.baseY + Math.sin(this.clock * b.freq + b.phase) * b.amp;
+        b.obj.rotation.z = Math.sin(this.clock * b.freq * 0.78 + b.phase) * (b.roll ?? 0.018);
+      }
+      for (const eq of hm.eqBars) {
+        eq.mesh.scale.y = hm.musicPlaying
+          ? 0.45 + 1.45 * Math.pow(0.5 + 0.5 * Math.sin(this.clock * 7.6 + eq.phase), 1.5)
+          : 0.22;
+      }
+      for (const h of hm.hotspotRings) {
+        h.ring.scale.setScalar(1 + 0.06 * Math.sin(this.clock * 3.2 + h.def.x));
+      }
+    } else if (this.location === 'sandbar' && this.sandbarRig) {
       const sb = this.sandbarRig;
       sb.waterMat.uniforms.uT.value = this.clock;
       for (const b of sb.bobbers) {
@@ -2304,7 +2989,12 @@ export class WaterfrontWorld {
     let vz = 0;
     const mag = Math.hypot(moveX, moveY);
 
-    if (!this.talkTargetId && !this.stylePreviewActive) {
+    // Pushing the joystick while lounging on your living-room couch stands you right up smoothly!
+    if (this.seatedScene?.kind === 'couch' && mag > 0.14) {
+      this.endSeatedScene();
+    }
+
+    if (!this.talkTargetId && !this.stylePreviewActive && !this.seatedScene) {
       if (mag > 0.08) {
         this.walkGoal = null;
         this.walkTargetRing.visible = false;
@@ -2339,7 +3029,7 @@ export class WaterfrontWorld {
     const spdNow = Math.hypot(vx, vz);
     this.heroSpeed += (spdNow - this.heroSpeed) * Math.min(1, dt * 11);
 
-    if (spdNow > 0.05) {
+    if (spdNow > 0.05 && !this.seatedScene) {
       const nx = this.heroX + vx * dt;
       const nz = this.heroZ + vz * dt;
       if (this.canWalk(nx, nz)) {
@@ -2350,7 +3040,6 @@ export class WaterfrontWorld {
       } else if (this.canWalk(this.heroX, nz)) {
         this.heroZ = nz;
       } else if (this.walkGoal) {
-        // Route gently toward x = 0 central pier / boarding stairs spine before giving up
         const centerStepX = this.heroX - Math.sign(this.heroX) * 2.2 * dt;
         if (Math.abs(this.heroX) > 0.4 && this.canWalk(centerStepX, this.heroZ)) {
           this.heroX = centerStepX;
@@ -2372,7 +3061,12 @@ export class WaterfrontWorld {
       this.styleSpinYaw += dt * 0.92;
     }
 
-    const heroY = this.groundY(this.heroX, this.heroZ);
+    if (this.seatedScene) {
+      this.heroX = this.seatedScene.seats.hero.x;
+      this.heroZ = this.seatedScene.seats.hero.z;
+      this.heroYaw = this.seatedScene.seats.hero.yaw;
+    }
+    const heroY = this.seatedScene ? this.seatedScene.seats.hero.seatY : this.groundY(this.heroX, this.heroZ);
     this.heroGroup.position.set(this.heroX, heroY, this.heroZ);
     this.heroGroup.rotation.y = this.stylePreviewActive ? this.heroYaw + this.styleSpinYaw : this.heroYaw;
 
@@ -2405,9 +3099,29 @@ export class WaterfrontWorld {
       }
     }
 
-    // Smooth Hero Idle ⇄ Walk ⇄ Run (or Live 3D Wardrobe Mirror Stand / Strut / Dance)
+    // Smooth Hero Idle ⇄ Walk ⇄ Run (or Seated Dinner/Couch, Home Vinyl Dance, or Live 3D Wardrobe Mirror!)
     const moveBlend = clamp(this.heroSpeed / 1.9, 0, 1);
-    if (this.stylePreviewActive) {
+    const homeGrooving = Boolean(
+      this.location === 'home' &&
+        this.homeRig?.musicPlaying &&
+        moveBlend < 0.08 &&
+        !this.seatedScene &&
+        !this.talkTargetId
+    );
+    if (this.seatedScene && this.heroRig && this.heroRigData) {
+      if (this.heroWalkAct) this.heroWalkAct.setEffectiveWeight(0);
+      if (this.heroRunAct && this.heroRunAct !== this.heroWalkAct) this.heroRunAct.setEffectiveWeight(0);
+      if (this.heroDanceAct) this.heroDanceAct.setEffectiveWeight(0);
+      applySeatedRigPose(
+        this.heroRig,
+        this.heroRigData,
+        this.clock,
+        0.2,
+        this.seatedScene.kind,
+        this.clock < this.seatedScene.toastUntil,
+        +1
+      );
+    } else if (this.stylePreviewActive) {
       if (this.stylePose === 'dance' && this.heroMixer && this.heroDanceAct) {
         if (this.heroWalkAct) this.heroWalkAct.setEffectiveWeight(0);
         if (this.heroRunAct && this.heroRunAct !== this.heroWalkAct) this.heroRunAct.setEffectiveWeight(0);
@@ -2429,6 +3143,13 @@ export class WaterfrontWorld {
           (this.stylePose === 'stand' ? Math.sin(this.clock * 1.85) * 0.006 : 0) +
           (this.heroRig.userData.baseY ?? 0);
       }
+    } else if (homeGrooving && this.heroMixer && this.heroDanceAct) {
+      if (this.heroWalkAct) this.heroWalkAct.setEffectiveWeight(0);
+      if (this.heroRunAct && this.heroRunAct !== this.heroWalkAct) this.heroRunAct.setEffectiveWeight(0);
+      this.heroDanceAct.setEffectiveWeight(1.0);
+      this.heroDanceAct.setEffectiveTimeScale(0.84);
+      this.heroMixer.update(dt);
+      if (this.heroRig) this.heroRig.position.y = this.heroRig.userData.baseY ?? 0;
     } else {
       if (this.heroDanceAct) this.heroDanceAct.setEffectiveWeight(0);
       if (this.heroMixer && moveBlend > 0.015) {
@@ -2456,7 +3177,7 @@ export class WaterfrontWorld {
     }
 
     // ---------- Ambient Living Marina Scheduler (Dock Strollers & Social Pairs) ----------
-    if (!this.talkTargetId && !this.stylePreviewActive && this.npcs.length > 1) {
+    if (!this.talkTargetId && !this.stylePreviewActive && !this.seatedScene && this.npcs.length > 1) {
       this.strollTimer -= dt;
       if (this.strollTimer <= 0) {
         this.strollTimer = 3.6;
@@ -2525,9 +3246,40 @@ export class WaterfrontWorld {
       }
     }
 
-    // ---------- Per-Frame NPC Physical Locomotion, Companion Follow, Cold Evasion & Rig Blending ----------
+    // ---------- Per-Frame NPC Physical Locomotion, Seated Dates, Companion Follow & Rig Blending ----------
     let talkNpc: ActiveNpc | null = null;
     for (const n of this.npcs) {
+      const isSeatedPartner = Boolean(this.seatedScene && this.seatedScene.npcId === n.cast.id);
+      if (isSeatedPartner && this.seatedScene) {
+        const gs = this.seatedScene.seats.guest;
+        n.goal = null;
+        n.speed = 0;
+        n.x = gs.x;
+        n.z = gs.z;
+        n.yaw = gs.yaw;
+        n.group.position.set(gs.x, gs.seatY, gs.z);
+        n.group.rotation.y = gs.yaw;
+        n.ring.position.y = 0.025;
+        n.proxy.position.set(gs.x, gs.seatY + 0.95, gs.z);
+        n.proxy.userData.pick.x = gs.x;
+        n.proxy.userData.pick.z = gs.z;
+        if (n.walkAct) n.walkAct.setEffectiveWeight(0);
+        if (n.runAct) n.runAct.setEffectiveWeight(0);
+        if (n.danceAct) n.danceAct.setEffectiveWeight(0);
+        if (n.rigRoot && n.rigData) {
+          applySeatedRigPose(
+            n.rigRoot,
+            n.rigData,
+            this.clock,
+            n.phase,
+            this.seatedScene.kind,
+            this.clock < this.seatedScene.toastUntil,
+            -1
+          );
+        }
+        continue;
+      }
+
       const isTalking = this.talkTargetId === n.cast.id;
       const dHero = Math.hypot(n.x - this.heroX, n.z - this.heroZ);
 
@@ -2659,7 +3411,7 @@ export class WaterfrontWorld {
       // Facing yaw: heading while walking; back turned when cold; facing peer when chatting; facing Hero when near/talking!
       let wantYaw = n.baseYaw;
       if (n.speed > 0.15) {
-        wantYaw = n.yaw; // stepNpcPosition already steers yaw smoothly along velocity
+        wantYaw = n.yaw;
       } else if (isTalking) {
         const angToHero = Math.atan2(this.heroX - n.x, this.heroZ - n.z);
         wantYaw = n.mode === 'cold' ? angToHero + 0.92 : angToHero;
@@ -2679,12 +3431,17 @@ export class WaterfrontWorld {
       if (isTalking) talkNpc = n;
     }
 
-    // Hide any bystander NPC within 2.4m of the active conversation pair so nobody clips between Hero & Speaker!
+    // Hide any bystander NPC within 2.4m of the active conversation or dinner pair so nobody clips between Hero & Date!
+    const focusX = this.seatedScene ? this.seatedScene.seats.tableX : talkNpc ? talkNpc.x : null;
+    const focusZ = this.seatedScene ? this.seatedScene.seats.tableZ : talkNpc ? talkNpc.z : null;
     for (const n of this.npcs) {
-      n.group.visible =
-        !talkNpc ||
+      const keep =
+        focusX === null ||
+        focusZ === null ||
         n === talkNpc ||
-        Math.hypot(n.x - talkNpc.x, n.z - talkNpc.z) > 2.4;
+        (this.seatedScene && this.seatedScene.npcId === n.cast.id) ||
+        Math.hypot(n.x - focusX, n.z - focusZ) > 2.4;
+      n.group.visible = Boolean(keep);
     }
 
     // Expire temporary live action camera when finished
@@ -2692,11 +3449,32 @@ export class WaterfrontWorld {
       this.actionCam = null;
     }
 
-    // ---------- Cinematic Camera (Over-the-Shoulder Two-Shot in Talk, Live Action Cam, Style Mirror, or 3rd-Person) ----------
+    // ---------- Cinematic Camera (Seated Dinner/Couch Two-Shot, Over-the-Shoulder Talk, Action Cam, Style Mirror, or 3rd-Person) ----------
     this.heroGroup.visible = true;
     const desiredPos = this.desiredPos;
     const desiredLook = this.desiredLook;
-    if (talkNpc) {
+    if (this.seatedScene) {
+      const seats = this.seatedScene.seats;
+      const sy = seats.hero.seatY;
+      const isPortrait = height > width;
+      if (this.seatedScene.kind === 'dinner') {
+        const zOff = isPortrait
+          ? this.location === 'home'
+            ? -1.92
+            : -5.15
+          : this.location === 'home'
+            ? -1.86
+            : -2.85;
+        const xOff = this.location === 'home' ? (isPortrait ? -1.35 : -0.15) : 0.0;
+        desiredPos.set(seats.tableX + xOff, sy + 1.62, seats.tableZ + zOff);
+        desiredLook.set(seats.tableX, sy + (isPortrait ? 0.48 : 0.88), seats.tableZ);
+      } else {
+        // Living-Room Sectional Couch Two-Shot inside Your Home Loft!
+        const midX = (seats.hero.x + seats.guest.x) * 0.5;
+        desiredPos.set(midX + 0.08, sy + 1.48, seats.hero.z + (isPortrait ? 3.35 : 2.55));
+        desiredLook.set(midX, sy + (isPortrait ? 0.78 : 0.90), seats.hero.z);
+      }
+    } else if (talkNpc) {
       // Over-the-shoulder cinematic two-shot: Hero visible on left foreground, 25k speaker facing you with full upper-body gestures!
       const talkGy = this.groundY(talkNpc.x, talkNpc.z);
       const h = talkNpc.cast.height ?? (talkNpc.cast.gender === 'male' ? 1.84 : 1.74);
@@ -2705,7 +3483,6 @@ export class WaterfrontWorld {
       const dPair = Math.hypot(dx, dz);
       const dirX = dPair > 0.2 ? dx / dPair : Math.sin(talkNpc.yaw);
       const dirZ = dPair > 0.2 ? dz / dPair : Math.cos(talkNpc.yaw);
-      // Right vector relative to Hero looking toward talkNpc so Hero sits cleanly on the left third of frame
       const heroRightX = dirZ;
       const heroRightZ = -dirX;
       const camDistFromNpc = Math.max(1.92, Math.min(2.35, dPair + 0.52));
@@ -2726,7 +3503,6 @@ export class WaterfrontWorld {
         const midZ = (this.heroZ + actNpc.z) * 0.5;
         const midY = this.groundY(midX, midZ);
         if (this.actionCam.kind === 'walk_away') {
-          // Watch over Hero's shoulder as the frozen-out character physically walks away down the dock!
           const ax = actNpc.x - this.heroX;
           const az = actNpc.z - this.heroZ;
           const ad = Math.max(0.5, Math.hypot(ax, az));
@@ -2735,7 +3511,6 @@ export class WaterfrontWorld {
           desiredPos.set(this.heroX - ux * 3.2 + uz * 0.9, heroY + 1.85, this.heroZ - uz * 3.2 - ux * 0.9);
           desiredLook.set(actNpc.x, this.groundY(actNpc.x, actNpc.z) + 1.35, actNpc.z);
         } else {
-          // Escort hangout / duel sprint: dynamic tracking shot framing both characters moving side-by-side!
           const sy = Math.sin(this.heroYaw);
           const cy = Math.cos(this.heroYaw);
           desiredPos.set(midX - sy * 4.4 + cy * 1.1, midY + 2.15, midZ - cy * 4.4 - sy * 1.1);
@@ -2747,7 +3522,6 @@ export class WaterfrontWorld {
         desiredLook.copy(this.camLook);
       }
     } else if (this.stylePreviewActive) {
-      // Live 3D Wardrobe Mirror: frame full Hero cleanly in upper 56% above the bottom Style dock (works on pier, sandbar & superyacht deck!)
       const isPortrait = height > width;
       const dist = isPortrait ? 4.25 : 3.15;
       const fx = Math.sin(this.styleCamYaw);
@@ -2770,7 +3544,11 @@ export class WaterfrontWorld {
       );
       desiredLook.set(this.heroX, heroY + 1.28, this.heroZ);
     }
-    const camAlpha = Math.min(1, dt * (talkNpc || this.stylePreviewActive ? 7.0 : 8.0));
+    if (this.location === 'home') {
+      desiredPos.z = Math.max(-6.12, desiredPos.z);
+      if (this.heroZ < 3.4) desiredPos.x = clamp(desiredPos.x, -6.25, 6.25);
+    }
+    const camAlpha = Math.min(1, dt * (this.seatedScene || talkNpc || this.stylePreviewActive ? 7.0 : 8.0));
     this.camPos.lerp(desiredPos, camAlpha);
     this.camLook.lerp(desiredLook, camAlpha);
     this.camera.position.copy(this.camPos);
@@ -2797,7 +3575,6 @@ export class WaterfrontWorld {
       n.z = nz;
       moved = true;
     } else {
-      // Route toward x = 0 central pier / yacht stairs / Stiltsville stairs bridge
       const bridgeX = n.x - Math.sign(n.x) * Math.max(1.4, spd) * dt;
       if (Math.abs(n.x) > 0.35 && this.canWalk(bridgeX, n.z)) {
         n.x = bridgeX;
@@ -2816,7 +3593,7 @@ export class WaterfrontWorld {
 
   /** Draws crisp zero-DOM projected NPC nameplates, companion/cold badges & 3D speech bubbles onto #ov canvas. */
   public drawOverlay(ctx: CanvasRenderingContext2D, width: number, height: number, dpr: number): void {
-    const hideLabels = Boolean(this.talkTargetId || this.stylePreviewActive);
+    const hideLabels = Boolean(this.talkTargetId || this.stylePreviewActive || this.seatedScene?.kind === 'dinner');
     if (ctx.canvas.hidden !== hideLabels) ctx.canvas.hidden = hideLabels;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, width, height);
@@ -2845,12 +3622,14 @@ export class WaterfrontWorld {
 
     for (const n of this.npcs) {
       const hasBubble = Boolean(n.speechBubble && this.clock < n.speechBubble.until);
-      const isComp = this.companionNpcId === n.cast.id;
+      const isHomeGuest = this.location === 'home' && this.bridge.state.homeGuestId === n.cast.id;
+      const isComp = this.companionNpcId === n.cast.id && !isHomeGuest;
       const isCold = n.mode === 'cold' || this.bridge.isLockedOut(n.cast.id).locked;
       const dist = Math.hypot(n.x - this.heroX, n.z - this.heroZ);
-      if (dist > 24 && !n.isObjective && !isComp && !hasBubble) continue;
+      if (dist > 24 && !n.isObjective && !isComp && !isHomeGuest && !hasBubble) continue;
 
-      const gy = this.groundY(n.x, n.z);
+      const isSeated = Boolean(this.seatedScene && this.seatedScene.npcId === n.cast.id);
+      const gy = isSeated ? this.seatedScene!.seats.guest.seatY - 0.35 : this.groundY(n.x, n.z);
       this.proj.set(n.x, gy + (n.isObjective ? 2.55 : 2.08), n.z);
       this.proj.project(this.camera);
       if (this.proj.z < -1 || this.proj.z > 1) continue;
@@ -2860,39 +3639,43 @@ export class WaterfrontWorld {
 
       const label = n.isObjective
         ? `★ ${n.cast.name.toUpperCase()}`
-        : isComp
-          ? `♥ ${n.cast.name.toUpperCase()} · WITH YOU`
-          : isCold
-            ? `❄ ${n.cast.name.toUpperCase()} · COLD`
-            : n.cast.name.toUpperCase();
-      ctx.font = n.isObjective || isComp ? '800 12px Inter, sans-serif' : '700 11px Inter, sans-serif';
+        : isHomeGuest
+          ? `♥ ${n.cast.name.toUpperCase()} · AT YOUR LOFT`
+          : isComp
+            ? `♥ ${n.cast.name.toUpperCase()} · WITH YOU`
+            : isCold
+              ? `❄ ${n.cast.name.toUpperCase()} · COLD`
+              : n.cast.name.toUpperCase();
+      ctx.font = n.isObjective || isComp || isHomeGuest ? '800 12px Inter, sans-serif' : '700 11px Inter, sans-serif';
       const tw = ctx.measureText(label).width;
       const pw = tw + 16;
       const ph = 22;
 
       ctx.fillStyle = n.isObjective
         ? 'rgba(255, 198, 42, 0.94)'
-        : isComp
-          ? 'rgba(45, 224, 139, 0.94)'
-          : isCold
-            ? 'rgba(18, 46, 78, 0.92)'
-            : 'rgba(7, 22, 32, 0.82)';
+        : isHomeGuest
+          ? 'rgba(255, 82, 134, 0.94)'
+          : isComp
+            ? 'rgba(45, 224, 139, 0.94)'
+            : isCold
+              ? 'rgba(18, 46, 78, 0.92)'
+              : 'rgba(7, 22, 32, 0.82)';
       ctx.beginPath();
       ctx.roundRect(sx - pw / 2, sy - ph / 2, pw, ph, 11);
       ctx.fill();
 
-      ctx.strokeStyle = n.isObjective || isComp
-        ? '#ffffff'
-        : isCold
-          ? 'rgba(96, 165, 250, 0.75)'
-          : 'rgba(164, 224, 240, 0.35)';
+      ctx.strokeStyle =
+        n.isObjective || isComp || isHomeGuest
+          ? '#ffffff'
+          : isCold
+            ? 'rgba(96, 165, 250, 0.75)'
+            : 'rgba(164, 224, 240, 0.35)';
       ctx.lineWidth = 1;
       ctx.stroke();
 
-      ctx.fillStyle = n.isObjective || isComp ? '#071824' : isCold ? '#bfdbfe' : '#f2fbfc';
+      ctx.fillStyle = n.isObjective || isComp ? '#071824' : isHomeGuest ? '#ffffff' : isCold ? '#bfdbfe' : '#f2fbfc';
       ctx.fillText(label, sx, sy + 0.5);
 
-      // Floating 3D Speech / Action Callout Bubble above moving or reacting characters!
       if (hasBubble && n.speechBubble) {
         const raw = n.speechBubble.text.length > 64 ? `${n.speechBubble.text.slice(0, 62)}…` : n.speechBubble.text;
         ctx.font = '700 12px Inter, sans-serif';
@@ -2919,13 +3702,29 @@ export class WaterfrontWorld {
       }
     }
 
-    const compCast = this.companionNpcId ? this.bridge.getCast(this.companionNpcId) : null;
+    const guestOrCompId =
+      this.companionNpcId || (this.location === 'home' ? this.bridge.state.homeGuestId : null);
+    const compCast = guestOrCompId ? this.bridge.getCast(guestOrCompId) : null;
     const skiLabel = compCast
       ? `MIAMI #40 · RIDE WITH ${compCast.name.toUpperCase()} 🌊`
       : 'MIAMI #40 · BOARD SKI';
     const skiBg = compCast ? 'rgba(45, 224, 139, 0.95)' : 'rgba(36, 216, 230, 0.92)';
 
-    if (this.location === 'sandbar') {
+    if (this.location === 'home') {
+      const trophies = (this.bridge.state.trophies || []).length;
+      drawBadge(
+        3.65,
+        2.75,
+        -6.1,
+        `🏆 TROPHY WALL (${trophies}/7) · ${this.bridge.homeTierMeta().badge}`,
+        'rgba(255, 198, 42, 0.94)',
+        '#071824'
+      );
+      const skiDist = Math.hypot(-2.1 - this.heroX, 13.0 - this.heroZ);
+      if (skiDist < 22) {
+        drawBadge(-2.1, 0.85, 13.0, skiLabel, skiBg, '#071824');
+      }
+    } else if (this.location === 'sandbar') {
       const skiDist = Math.hypot(0 - this.heroX, -14.6 - this.heroZ);
       if (skiDist < 24) {
         drawBadge(0, 1.15, -14.6, compCast ? skiLabel : 'MIAMI #40 · CRUISE / RACE', skiBg, '#071824');
@@ -2936,10 +3735,28 @@ export class WaterfrontWorld {
         drawBadge(-1.6, 1.25, STILT_Z - 11.4, compCast ? skiLabel : 'MIAMI #40 · CRUISE BAY', skiBg, '#071824');
       }
     } else {
-      // Project docked Miami #40 Ski label when looking south on Basin pier
       const skiDist = Math.hypot(0 - this.heroX, 11.5 - this.heroZ);
       if (skiDist < 22) {
         drawBadge(0, 1.35, 11.8, skiLabel, skiBg, '#071824');
+      }
+      const hull = this.bridge.state.hullCondition ?? 100;
+      if (hull < 88) {
+        drawBadge(-4.1, 2.35, -5.4, `🔧 BAY 7 · HULL ${hull}% (WRENCH #40)`, 'rgba(249, 115, 22, 0.95)', '#071824');
+      } else if (this.winPropsGroup.visible) {
+        drawBadge(-2.55, 2.05, -5.5, `🏆 #40 P1 CHAMPIONS (${this.bridge.state.racesWon}W)`, 'rgba(251, 191, 36, 0.95)', '#071824');
+      }
+      const homeDist = Math.hypot(-7.4 - this.heroX, -13.2 - this.heroZ);
+      if (homeDist < 19) {
+        const schedId = this.bridge.state.scheduledHomeGuestId || this.bridge.state.homeGuestId;
+        const gName = schedId ? this.bridge.getCast(schedId)?.name : null;
+        drawBadge(
+          -7.4,
+          2.85,
+          -13.2,
+          gName ? `🏠 YOUR LOFT · ${gName.toUpperCase()} INSIDE` : '🏠 YOUR HOME LOFT',
+          'rgba(255, 82, 134, 0.94)',
+          '#ffffff'
+        );
       }
     }
   }
@@ -2950,6 +3767,7 @@ export class WaterfrontWorld {
     this.waterNoiseTex.dispose();
     this.sandbarRig?.dispose();
     this.stiltsvilleRig?.dispose();
+    this.homeRig?.dispose();
     if (this.envTex) this.envTex.dispose();
   }
 }

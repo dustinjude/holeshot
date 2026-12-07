@@ -5,6 +5,7 @@ import { SITES } from '../race/core.generated.js';
 import {
   CAST_ROSTER,
   HERO_OUTFITS,
+  HOME_TIERS,
   MAP_DESTINATIONS,
   SLOTS,
   STORY_BEATS,
@@ -19,7 +20,7 @@ import {
 } from '../story/bridge.ts';
 import type { NearbyContext, NpcReactionKind, WorldLocationId } from '../world/waterfront.ts';
 
-export type PhoneTab = 'today' | 'map' | 'people' | 'style' | 'race';
+export type PhoneTab = 'today' | 'home' | 'map' | 'people' | 'style' | 'race';
 
 export interface WorldHudCallbacks {
   onOpenQuickRace: (siteId?: string) => void;
@@ -38,6 +39,11 @@ export interface WorldHudCallbacks {
   onNpcReaction: (npcId: string, kind: NpcReactionKind, bubbleText?: string) => void;
   onNpcWalkOut: (npcId: string, bubbleText: string) => void;
   onStartHangoutWalk: (npcId: string, bubbleText: string, morningBeat?: StoryBeat | null) => void;
+  onStartDinnerScene: (npcId: string, openingLine: string) => void;
+  onSeatedToast: (bubbleText?: string) => void;
+  onEndSeatedScene: () => void;
+  onRunHomeAction: (action: 'couch' | 'drinks' | 'music' | 'balcony' | 'sleep') => void;
+  onUpgradeHome: () => void;
   onInviteCompanion: (npcId: string | null, boardSkiNow?: boolean) => void;
   getCompanionId: () => string | null;
   onFocusBeatSpeaker: (npcId: string | null, bubbleText?: string) => boolean;
@@ -62,6 +68,7 @@ export class WorldHud {
   private elPhoneBtn = document.getElementById('wPhoneBtn')!;
   private elPhoneMeta = document.getElementById('wPhoneMeta')!;
   private elPhoneDot = document.getElementById('wPhoneDot')!;
+  private elHomeBtn = document.getElementById('wHomeBtn')!;
   private elLocBtn = document.getElementById('wLocBtn')!;
   private elCruiseBtn = document.getElementById('wCruiseBtn')!;
   private elRaceBtn = document.getElementById('wRaceBtn')!;
@@ -103,6 +110,7 @@ export class WorldHud {
   private stylePose: 'stand' | 'strut' | 'dance' = 'stand';
   private styleSpinning = false;
   private activeNpcId: string | null = null;
+  private dinnerModeActive = false;
   private activeBeat: StoryBeat | null = null;
   private currentCtx: NearbyContext | null = null;
   private lastZone = '';
@@ -116,6 +124,14 @@ export class WorldHud {
 
     this.elObjBtn.addEventListener('click', () => this.cb.onObjectiveTap());
     this.elPhoneBtn.addEventListener('click', () => this.openPhone('today'));
+    this.elHomeBtn.addEventListener('click', () => {
+      const cur = this.cb.getLocation();
+      if (cur === 'home') {
+        this.cb.onSwitchLocation('basin', { x: -7.2, z: -11.2, yaw: 0 });
+      } else {
+        this.cb.onSwitchLocation('home');
+      }
+    });
     this.elLocBtn.addEventListener('click', () => {
       const cur = this.cb.getLocation();
       const next: WorldLocationId = cur === 'basin' ? 'sandbar' : cur === 'sandbar' ? 'stiltsville' : 'basin';
@@ -179,6 +195,7 @@ export class WorldHud {
       this.elPhoneSheet.hidden = true;
       this.elJoy.hidden = true;
       this.elToast.hidden = true;
+      this.dinnerModeActive = false;
       this.syncStylePreviewState();
     }
   }
@@ -195,6 +212,8 @@ export class WorldHud {
     this.elPhoneMeta.textContent = `D${st.day} · ${fac.code !== 'none' ? fac.badge : sm.short} · $${st.cash.toLocaleString()}`;
     this.elPhoneDot.hidden = Boolean(st.gates?.g5);
     this.elPhoneHeadMeta.textContent = `D${st.day} ${sm.short} · ${fac.badge} · ${cloutK} CLOUT · $${st.cash.toLocaleString()}${heatStr}`;
+    this.elHomeBtn.textContent = loc === 'home' ? 'PIER' : 'HOME';
+    this.elHomeBtn.classList.toggle('is-active', loc === 'home');
     this.elLocBtn.textContent = loc === 'basin' ? 'SANDBAR' : loc === 'sandbar' ? 'STILTS' : 'BASIN';
     this.elLocBtn.classList.toggle('is-sandbar', loc !== 'basin');
   }
@@ -234,12 +253,111 @@ export class WorldHud {
     this.elJoyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
   }
 
+  // ---------- Seated 3D Candlelit Waterfront Dinner Drawer ----------
+  public openDinnerMenu(npcId: string, openingLine: string, statusNote = ''): void {
+    const cast = this.bridge.getCast(npcId);
+    if (!cast) return;
+    this.closePhone();
+    this.closeStory();
+    this.activeNpcId = npcId;
+    this.dinnerModeActive = true;
+
+    const rel = this.bridge.getRel(npcId);
+    const homeMeta = this.bridge.homeTierMeta();
+    this.elTalkName.textContent = `${cast.fullName} · Dinner`;
+    this.elTalkRole.textContent =
+      this.cb.getLocation() === 'home'
+        ? `Your ${homeMeta.name} Balcony · Candlelit Table for Two`
+        : 'Candlelit Waterfront Table for Two · Seated Live in 3D';
+    this.elTalkStats.innerHTML =
+      `<span>Bond <b>${rel.bond}</b></span>` +
+      (cast.romance ? `<span>Spark <b>♥ ${rel.spark}</b></span>` : `<span>Trust <b>${rel.trust}</b></span>`);
+    this.elTalkLine.textContent = openingLine;
+    this.elTalkOpts.innerHTML = '';
+
+    if (statusNote) {
+      const noteEl = document.createElement('div');
+      noteEl.className = 'talk-status';
+      noteEl.textContent = statusNote;
+      this.elTalkOpts.appendChild(noteEl);
+    }
+
+    const courses: Array<{
+      id: 'toast' | 'order' | 'realtalk' | 'invite_home';
+      tag: string;
+      cls: string;
+      label: string;
+      sub?: string;
+    }> = [
+      {
+        id: 'toast',
+        tag: 'TOAST 🥂',
+        cls: 'tone-bold',
+        label: 'Clink glasses across the candle lantern',
+        sub: '+120 Clout · Bond & Spark',
+      },
+      {
+        id: 'order',
+        tag: 'ENTREE 🦞',
+        cls: 'tone-dinner',
+        label: 'Order grilled Biscayne snapper & chilled champagne',
+        sub: 'Restores 100% Energy · +4 Bond',
+      },
+      {
+        id: 'realtalk',
+        tag: 'REAL TALK ♥',
+        cls: 'tone-flirt',
+        label: 'Lean in and ask what they really want on this tour',
+        sub: '+6 Trust · +5 Bond · +6 Spark',
+      },
+    ];
+    if (this.cb.getLocation() !== 'home') {
+      courses.push({
+        id: 'invite_home',
+        tag: 'MY LOFT 🏠',
+        cls: 'tone-home',
+        label: `"Come back to my ${homeMeta.name} tonight"`,
+        sub: 'Head straight to your 3D Waterfront Home together',
+      });
+    }
+
+    for (const c of courses) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `talk-choice ${c.cls}`;
+      b.innerHTML = `<span class="tone-tag">${c.tag}</span><span>${esc(c.label)}${c.sub ? `<small>${esc(c.sub)}</small>` : ''}</span>`;
+      b.addEventListener('click', () => {
+        const res = this.bridge.completeDinnerCourse(npcId, c.id);
+        if (c.id === 'toast') {
+          this.cb.onSeatedToast(`"To #40 — cheers!"`);
+        } else if (c.id === 'invite_home' && res.acceptedHome) {
+          this.closeTalk();
+          this.cb.onSwitchLocation('home');
+          this.showToast(`🏠 Back at your ${homeMeta.name} with ${cast.name}!`, 4400);
+          return;
+        }
+        this.openDinnerMenu(npcId, res.line, res.note);
+      });
+      this.elTalkOpts.appendChild(b);
+    }
+
+    const standBtn = document.createElement('button');
+    standBtn.type = 'button';
+    standBtn.className = 'btn-ghost ph-sm talk-done';
+    standBtn.textContent = 'Finish Dinner & Stand Up';
+    standBtn.addEventListener('click', () => this.closeTalk());
+    this.elTalkOpts.appendChild(standBtn);
+
+    this.elTalkSheet.hidden = false;
+  }
+
   // ---------- In-World 3D Talk Sheet ----------
   public openTalk(npcId: string): void {
     const cast = this.bridge.getCast(npcId);
     if (!cast) return;
     this.closePhone();
     this.closeStory();
+    this.dinnerModeActive = false;
 
     const api = this.bridge.getCityApi();
     if (api?.ready() && api.person(npcId)) {
@@ -267,7 +385,13 @@ export class WorldHud {
         true
       );
     } else {
-      this.renderTalk(cast, this.bridge.getDynamicGreeting(npcId), false);
+      const inHome = this.cb.getLocation() === 'home' && this.bridge.state.homeGuestId === npcId;
+      const greet = inHome
+        ? cast.romance
+          ? `"Your ${this.bridge.homeTierMeta().name} feels miles away from the paddock noise. Come sit with me or pour us something."`
+          : `"Love what you've done with the ${this.bridge.homeTierMeta().name}, #40. What's the move?"`
+        : this.bridge.getDynamicGreeting(npcId);
+      this.renderTalk(cast, greet, false);
     }
     this.elTalkSheet.hidden = false;
   }
@@ -276,6 +400,9 @@ export class WorldHud {
     const rel = this.bridge.getRel(cast.id);
     const gate = this.bridge.checkGate(cast.id);
     const isFollowing = this.cb.getCompanionId() === cast.id;
+    const inHome = this.cb.getLocation() === 'home';
+    const isHomeGuest = inHome && this.bridge.state.homeGuestId === cast.id;
+
     this.elTalkName.textContent = cast.fullName;
     this.elTalkRole.textContent = gate.agenda ? `${cast.role} · ${gate.agenda}` : cast.role;
     const gateHtml = gate.label
@@ -296,6 +423,59 @@ export class WorldHud {
     }
 
     if (!afterReply) {
+      // If inside Your 3D Home Loft with a guest, surface immediate physical Living-Space Activities right at the top!
+      if (isHomeGuest) {
+        const homeRow1 = document.createElement('div');
+        homeRow1.className = 'talk-act-row';
+
+        const couchBtn = document.createElement('button');
+        couchBtn.type = 'button';
+        couchBtn.className = 'talk-choice tone-home';
+        couchBtn.innerHTML = `<span class="tone-tag">COUCH 🛋</span><span>Sit Together</span>`;
+        couchBtn.addEventListener('click', () => {
+          this.closeTalk();
+          this.cb.onRunHomeAction('couch');
+        });
+
+        const drinkBtn = document.createElement('button');
+        drinkBtn.type = 'button';
+        drinkBtn.className = 'talk-choice tone-dinner';
+        drinkBtn.innerHTML = `<span class="tone-tag">BAR 🍸</span><span>Pour Drinks</span>`;
+        drinkBtn.addEventListener('click', () => {
+          this.closeTalk();
+          this.cb.onRunHomeAction('drinks');
+        });
+
+        homeRow1.appendChild(couchBtn);
+        homeRow1.appendChild(drinkBtn);
+        this.elTalkOpts.appendChild(homeRow1);
+
+        const homeRow2 = document.createElement('div');
+        homeRow2.className = 'talk-act-row';
+
+        const musicBtn = document.createElement('button');
+        musicBtn.type = 'button';
+        musicBtn.className = 'talk-choice tone-ride';
+        musicBtn.innerHTML = `<span class="tone-tag">VINYL 🎵</span><span>Spin &amp; Dance</span>`;
+        musicBtn.addEventListener('click', () => {
+          this.closeTalk();
+          this.cb.onRunHomeAction('music');
+        });
+
+        const sleepBtn = document.createElement('button');
+        sleepBtn.type = 'button';
+        sleepBtn.className = 'talk-choice tone-flirt';
+        sleepBtn.innerHTML = `<span class="tone-tag">STAY 🌅</span><span>Sleep Till Dawn</span>`;
+        sleepBtn.addEventListener('click', () => {
+          this.closeTalk();
+          this.cb.onRunHomeAction('sleep');
+        });
+
+        homeRow2.appendChild(musicBtn);
+        homeRow2.appendChild(sleepBtn);
+        this.elTalkOpts.appendChild(homeRow2);
+      }
+
       for (const r of cast.replies) {
         const b = document.createElement('button');
         b.type = 'button';
@@ -305,14 +485,12 @@ export class WorldHud {
         b.addEventListener('click', () => {
           const res = this.bridge.recordDialogueReply(cast.id, r);
           if (res.lockedOut) {
-            // 2-Day Freeze-Out! Release camera immediately so player watches them turn and walk away down the dock!
             this.closeTalk();
             this.showToast(`❄ ${cast.name} froze you out for 2 days and walked off!`, 4600);
             this.cb.onNpcWalkOut(cast.id, res.response);
             return;
           }
           if (res.refused) {
-            // Physical step-back, head-shake, crossed arms & cold shoulder right in front of you!
             this.cb.onNpcReaction(cast.id, 'refuse');
           } else {
             const reactKind: NpcReactionKind =
@@ -324,7 +502,73 @@ export class WorldHud {
         this.elTalkOpts.appendChild(b);
       }
 
-      if (cast.hangout) {
+      // Real Seated 3D Candlelit Dinner Date — walks both characters to the waterfront bistro table & sits them down!
+      const canDinner = gate.open || rel.bond >= 16;
+      const dinnerBtn = document.createElement('button');
+      dinnerBtn.type = 'button';
+      dinnerBtn.className = 'talk-choice tone-dinner';
+      dinnerBtn.innerHTML =
+        `<span class="tone-tag">${canDinner ? 'DINNER 🍽' : '🔒 DINNER'}</span>` +
+        `<span>Take ${esc(cast.name)} to Candlelit Waterfront Dinner ($45)<small>Physically walk &amp; sit together across the waterfront table</small></span>`;
+      dinnerBtn.addEventListener('click', () => {
+        const res = this.bridge.inviteToDinner(cast.id);
+        if (!res.ok) {
+          this.cb.onNpcReaction(cast.id, 'refuse');
+          this.renderTalk(cast, res.openingLine || res.msg, true, res.msg, true);
+          return;
+        }
+        this.closeTalk();
+        this.showToast(res.msg, 3800);
+        this.cb.onStartDinnerScene(cast.id, res.openingLine);
+      });
+      this.elTalkOpts.appendChild(dinnerBtn);
+
+      // Invite Over to Your 3D Home Loft (Go Together Right Now OR Have Them Waiting at Your House Next!)
+      if (!inHome) {
+        const canHome = gate.open || rel.bond >= 18;
+        const homeRow = document.createElement('div');
+        homeRow.className = 'talk-act-row';
+
+        const homeNowBtn = document.createElement('button');
+        homeNowBtn.type = 'button';
+        homeNowBtn.className = 'talk-choice tone-home';
+        homeNowBtn.innerHTML = `<span class="tone-tag">${canHome ? 'LOFT NOW' : '🔒'}</span><span>Come to My Loft 🏠</span>`;
+        homeNowBtn.addEventListener('click', () => {
+          const res = this.bridge.inviteOverToHome(cast.id, true);
+          if (!res.ok) {
+            this.cb.onNpcReaction(cast.id, 'refuse');
+            this.renderTalk(cast, res.line, true, res.note, true);
+            return;
+          }
+          this.closeTalk();
+          this.cb.onSwitchLocation('home');
+          this.showToast(`🏠 ${cast.name} came up to your ${this.bridge.homeTierMeta().name}!`, 4200);
+        });
+
+        const homeNextBtn = document.createElement('button');
+        homeNextBtn.type = 'button';
+        homeNextBtn.className = 'talk-choice tone-home';
+        const isScheduled = this.bridge.state.scheduledHomeGuestId === cast.id;
+        homeNextBtn.innerHTML = isScheduled
+          ? `<span class="tone-tag">WAITING ✓</span><span>At Home Next</span>`
+          : `<span class="tone-tag">${canHome ? 'MEET NEXT' : '🔒'}</span><span>Meet at My Place 🔑</span>`;
+        homeNextBtn.addEventListener('click', () => {
+          const res = this.bridge.inviteOverToHome(cast.id, false);
+          if (!res.ok) {
+            this.cb.onNpcReaction(cast.id, 'refuse');
+            this.renderTalk(cast, res.line, true, res.note, true);
+            return;
+          }
+          this.cb.onNpcReaction(cast.id, cast.romance ? 'flirt' : 'warm', `"See you upstairs at your loft!"`);
+          this.renderTalk(cast, res.line, true, res.note, false);
+        });
+
+        homeRow.appendChild(homeNowBtn);
+        homeRow.appendChild(homeNextBtn);
+        this.elTalkOpts.appendChild(homeRow);
+      }
+
+      if (cast.hangout && !inHome) {
         const h = cast.hangout;
         const hb = document.createElement('button');
         hb.type = 'button';
@@ -337,7 +581,6 @@ export class WorldHud {
             this.renderTalk(cast, res.msg, true, `LOCKED · ${gate.label || res.msg}`, true);
             return;
           }
-          // Close modal and physically walk side-by-side across the 3D dock/sandbar to the venue!
           this.closeTalk();
           this.showToast(`${h.label} · +260 Clout`, 4400);
           this.cb.onStartHangoutWalk(cast.id, res.msg, res.morningBeat);
@@ -360,7 +603,7 @@ export class WorldHud {
         if (isFollowing) {
           this.cb.onInviteCompanion(null, false);
           this.closeTalk();
-          this.showToast(`${cast.name} will hang tight here on the dock.`, 2800);
+          this.showToast(`${cast.name} will hang tight here.`, 2800);
           return;
         }
         if (!canInvite) {
@@ -402,11 +645,11 @@ export class WorldHud {
       actRow.appendChild(rideBtn);
       this.elTalkOpts.appendChild(actRow);
 
-      // Live "Say it in your own words" AI input wired straight to /api/tour-talk
+      // Live "Say it in your own words" AI input wired straight to /api/tour-talk (+ physical Dinner & Home triggers!)
       const form = document.createElement('form');
       form.className = 'talk-live-row';
       form.innerHTML =
-        `<input type="text" class="talk-live-in" maxlength="220" placeholder="Say something in your own words…" autocomplete="off" />` +
+        `<input type="text" class="talk-live-in" maxlength="220" placeholder="Ask to dinner, invite to your loft, or say anything…" autocomplete="off" />` +
         `<button type="submit" class="talk-live-btn">Say</button>`;
       const inp = form.querySelector('input') as HTMLInputElement;
       const btn = form.querySelector('button') as HTMLButtonElement;
@@ -425,6 +668,28 @@ export class WorldHud {
           this.cb.onNpcWalkOut(cast.id, res.say);
           return;
         }
+
+        // If player typed a dinner invite or home invite in natural language and they didn't refuse, physically DO IT!
+        const askedDinner = /\b(dinner|grab food|eat with me|table for two)\b/i.test(txt);
+        const askedHome = /\b(come over|my house|my place|my loft|back to my)\b/i.test(txt);
+        if ((res.bond ?? 0) >= 0 && askedDinner && (gate.open || rel.bond >= 16)) {
+          const din = this.bridge.inviteToDinner(cast.id);
+          if (din.ok) {
+            this.closeTalk();
+            this.showToast(din.msg, 3800);
+            this.cb.onStartDinnerScene(cast.id, res.say || din.openingLine);
+            return;
+          }
+        }
+        if ((res.bond ?? 0) >= 0 && askedHome && (gate.open || rel.bond >= 18)) {
+          const hm = this.bridge.inviteOverToHome(cast.id, false);
+          if (hm.ok) {
+            this.cb.onNpcReaction(cast.id, 'flirt', `"I'll be waiting upstairs at your loft!"`);
+            this.renderTalk(cast, res.say, false, hm.note);
+            return;
+          }
+        }
+
         if ((res.bond ?? 0) < 0) {
           this.cb.onNpcReaction(cast.id, 'refuse');
         } else if (res.action === 'ride_together' || res.action === 'accept_date' || res.action === 'secret_invite') {
@@ -447,7 +712,7 @@ export class WorldHud {
       const done = document.createElement('button');
       done.type = 'button';
       done.className = 'btn-primary talk-done';
-      done.textContent = 'Back to Waterfront';
+      done.textContent = inHome ? 'Back to Your Loft' : 'Back to Waterfront';
       done.addEventListener('click', () => this.closeTalk());
       this.elTalkOpts.appendChild(done);
     }
@@ -455,9 +720,15 @@ export class WorldHud {
 
   public closeTalk(): void {
     if (!this.elTalkSheet.hidden) {
+      const wasDinner = this.dinnerModeActive;
       this.elTalkSheet.hidden = true;
       this.activeNpcId = null;
-      this.cb.onTalkEnd();
+      this.dinnerModeActive = false;
+      if (wasDinner) {
+        this.cb.onEndSeatedScene();
+      } else {
+        this.cb.onTalkEnd();
+      }
     }
   }
 
@@ -662,10 +933,144 @@ export class WorldHud {
       return;
     }
 
+    if (this.activeTab === 'home') {
+      const curLoc = this.cb.getLocation();
+      const tier = st.homeTier || 1;
+      const meta = this.bridge.homeTierMeta(tier);
+      const nextMeta = tier < 3 ? HOME_TIERS.find(t => t.tier === tier + 1) || null : null;
+      const totalWins = (st.racesWon || 0) + (st.flags['mia_nico_dawn_won'] ? 1 : 0);
+      const trophies = st.trophies || [];
+      const mementos = st.homeMementos || [];
+      const hull = st.hullCondition ?? 100;
+
+      const activeGuest = st.homeGuestId ? this.bridge.getCast(st.homeGuestId) : null;
+      const schedGuest = st.scheduledHomeGuestId ? this.bridge.getCast(st.scheduledHomeGuestId) : null;
+      const invitable = CAST_ROSTER.filter(c => {
+        if (c.id === 'nico') return false;
+        const g = this.bridge.checkGate(c.id);
+        const r = this.bridge.getRel(c.id);
+        const lk = this.bridge.isLockedOut(c.id).locked;
+        return !lk && r.grudge < 35 && (g.open || r.bond >= 18) && c.id !== st.homeGuestId && c.id !== st.scheduledHomeGuestId;
+      }).slice(0, 6);
+
+      const trophyLabels: Record<string, string> = {
+        dawn_duel: '🏆 Dawn Duel #40 Cup',
+        havasu: '🏆 Lake Havasu Cup',
+        pattaya: '🏆 Pattaya Night Cup',
+        daytona: '🏆 Daytona Surf Cup',
+        bayou: '🏆 Stiltsville Bayou Cup',
+        lissabon: '🏆 Lisbon Harbor Cup',
+        podium: '🥈 Tour Podium Plaque',
+      };
+      const trophyHtml = trophies.length
+        ? trophies.map(t => `<span class="ph-trophy-chip">${esc(trophyLabels[t] || `🏆 ${t.toUpperCase()} Cup`)}</span>`).join('')
+        : `<span class="ph-trophy-chip" style="opacity:0.65">Win a P1 heat to mount your first 3D Gold Cup!</span>`;
+
+      const memHtml = mementos.length
+        ? mementos
+            .map(id => {
+              const c = this.bridge.getCast(id);
+              return `<span class="ph-trophy-chip is-mem">♥ ${esc(c ? `${c.name}'s Keepsake` : id)}</span>`;
+            })
+            .join('')
+        : `<span class="ph-trophy-chip is-mem" style="opacity:0.65">Invite crew or romance guests over to collect keepsakes</span>`;
+
+      const upgBtnHtml = nextMeta
+        ? `<button type="button" class="btn-accent ph-sm" id="phUpgHome">${
+            totalWins >= nextMeta.freeWins
+              ? `FREE UNLOCK (${totalWins}W) · ${esc(nextMeta.badge)}`
+              : `Upgrade · $${nextMeta.cost.toLocaleString()} (or ${nextMeta.freeWins}W)`
+          }</button>`
+        : `<span class="gate-pill is-done">★ MAX TIER 3 PENTHOUSE</span>`;
+
+      this.elPhoneBody.innerHTML = `
+        <div class="ph-card ph-home-hero">
+          <div class="ph-k">YOUR 3D LIVING SPACE · TIER ${tier}/3</div>
+          <div class="ph-title">${esc(meta.name)}</div>
+          <div style="font-size:12px;color:var(--muted)">${esc(meta.vibe)}</div>
+          <div class="ph-row">
+            <button type="button" class="btn-primary ph-sm" id="phEnterHome">${
+              curLoc === 'home' ? 'Walk Around Loft' : 'Go Home Now (3D)'
+            }</button>
+            ${upgBtnHtml}
+          </div>
+        </div>
+        <div class="ph-card">
+          <div class="ph-k">HOUSEGUESTS &amp; LIVING-SPACE INVITES</div>
+          <div class="ph-title">${
+            activeGuest
+              ? `♥ ${esc(activeGuest.fullName)} is inside your loft`
+              : schedGuest
+                ? `🔑 ${esc(schedGuest.fullName)} is waiting at your loft next!`
+                : 'Loft is quiet · Text someone to come over'
+          }</div>
+          ${
+            curLoc === 'home'
+              ? `<div class="chip-row" id="phHomeActs">
+                  <button type="button" class="chip" data-hact="couch">🛋 Couch</button>
+                  <button type="button" class="chip" data-hact="drinks">🍸 Bar</button>
+                  <button type="button" class="chip" data-hact="music">🎵 Vinyl</button>
+                  <button type="button" class="chip" data-hact="sleep">🌅 Sleep</button>
+                </div>`
+              : ''
+          }
+          ${
+            invitable.length
+              ? `<div style="font-size:11px;color:var(--muted)">Text to meet at your place next:</div>
+                 <div class="chip-row" id="phQuickInvite">
+                   ${invitable.map(c => `<button type="button" class="chip" data-inv="${c.id}">+ ${esc(c.name)}</button>`).join('')}
+                 </div>`
+              : ''
+          }
+        </div>
+        <div class="ph-card">
+          <div class="ph-k">3D TROPHY WALL (${trophies.length}/7) &amp; #40 HULL (${hull}%)</div>
+          <div class="ph-trophy-grid">${trophyHtml}</div>
+          <div class="ph-k" style="margin-top:4px">GUEST MEMENTOS ON DISPLAY (${mementos.length})</div>
+          <div class="ph-trophy-grid">${memHtml}</div>
+        </div>
+      `;
+
+      this.elPhoneBody.querySelector('#phEnterHome')?.addEventListener('click', () => {
+        this.closePhone();
+        if (this.cb.getLocation() !== 'home') {
+          this.cb.onSwitchLocation('home');
+        }
+      });
+      this.elPhoneBody.querySelector('#phUpgHome')?.addEventListener('click', () => {
+        this.cb.onUpgradeHome();
+        this.renderPhone();
+      });
+      this.elPhoneBody.querySelector('#phHomeActs')?.addEventListener('click', e => {
+        const b = (e.target as HTMLElement).closest('button[data-hact]') as HTMLButtonElement | null;
+        if (!b) return;
+        const act = b.dataset.hact as 'couch' | 'drinks' | 'music' | 'balcony' | 'sleep';
+        this.closePhone();
+        this.cb.onRunHomeAction(act);
+      });
+      this.elPhoneBody.querySelector('#phQuickInvite')?.addEventListener('click', e => {
+        const b = (e.target as HTMLElement).closest('button[data-inv]') as HTMLButtonElement | null;
+        if (!b) return;
+        const npcId = b.dataset.inv!;
+        const res = this.bridge.inviteOverToHome(npcId, false);
+        if (res.ok) {
+          const nm = this.bridge.getCast(npcId)?.name || npcId;
+          this.showToast(`🔑 ${nm}: "See you at your loft — I'll be waiting inside!"`, 4200);
+          if (this.cb.getLocation() === 'home') {
+            this.cb.onSwitchLocation('home');
+          }
+        } else {
+          this.showToast(res.note || res.line, 3800);
+        }
+        this.renderPhone();
+      });
+      return;
+    }
+
     if (this.activeTab === 'map') {
       const curLoc = this.cb.getLocation();
       const groups: Array<{ k: 'waterfront' | 'landing' | 'inland'; title: string }> = [
-        { k: 'waterfront', title: 'WALKABLE 3D DISTRICTS & OPEN BAY (LIVE 3D)' },
+        { k: 'waterfront', title: 'WALKABLE 3D DISTRICTS, YOUR HOME & OPEN BAY (LIVE 3D)' },
         { k: 'landing', title: 'BISCAYNE BAY LANDINGS (RIDE OUT)' },
         { k: 'inland', title: 'GATED MIAMI DISTRICTS (FACTION & CLOUT DOORS)' },
       ];
@@ -676,17 +1081,20 @@ export class WorldHud {
         for (const d of MAP_DESTINATIONS.filter(x => x.group === g.k)) {
           const isStoryChela = d.id === 'casa' && st.openingStep === 2;
           const door = this.bridge.checkDistrictDoor(d.id);
-          const isFeatured3D = d.location === 'sandbar' || d.location === 'stiltsville' || d.location === 'cruise';
+          const isFeatured3D =
+            d.location === 'home' || d.location === 'sandbar' || d.location === 'stiltsville' || d.location === 'cruise';
           const badge = !door.open
             ? door.badge || 'LOCKED'
             : door.badge
               ? door.badge
               : d.location === 'cruise'
                 ? 'RIDE 3D'
-                : d.location === 'sandbar' || d.location === 'stiltsville'
+                : d.location === 'home' || d.location === 'sandbar' || d.location === 'stiltsville'
                   ? curLoc === d.location
                     ? 'HERE · 3D'
-                    : 'GO 3D'
+                    : d.location === 'home'
+                      ? 'HOME 3D'
+                      : 'GO 3D'
                   : d.group === 'waterfront'
                     ? 'WALK 3D'
                     : d.group === 'landing'
@@ -739,11 +1147,13 @@ export class WorldHud {
       const hereSec = document.createElement('div');
       hereSec.className = 'ph-sec';
       const hereTitle =
-        curLoc === 'sandbar'
-          ? 'ON HAULOVER SANDBAR & YACHT RIGHT NOW'
-          : curLoc === 'stiltsville'
-            ? 'ON STILTSVILLE OFFSHORE DECK RIGHT NOW'
-            : 'ON THE WATERFRONT RIGHT NOW';
+        curLoc === 'home'
+          ? 'INSIDE YOUR 3D HOME LOFT RIGHT NOW'
+          : curLoc === 'sandbar'
+            ? 'ON HAULOVER SANDBAR & YACHT RIGHT NOW'
+            : curLoc === 'stiltsville'
+              ? 'ON STILTSVILLE OFFSHORE DECK RIGHT NOW'
+              : 'ON THE WATERFRONT RIGHT NOW';
       hereSec.innerHTML = `<div class="ph-k">${hereTitle} (${present.length})</div>`;
       for (const p of present) {
         const rel = this.bridge.getRel(p.cast.id);

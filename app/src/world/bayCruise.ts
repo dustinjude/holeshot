@@ -32,6 +32,19 @@ export interface BayDockDef {
 
 export const BAY_DOCKS: readonly BayDockDef[] = [
   {
+    id: 'home',
+    name: 'YOUR HOME · BAY 7 LOFT SLIP',
+    short: 'YOUR HOME',
+    sub: 'Private Backyard Canal Dock · Step Straight Into Your Loft',
+    x: -136,
+    z: -16,
+    dockX: -108,
+    dockZ: -12,
+    launchYaw: 1.45, // Heading East out into open Biscayne Bay
+    color: '#ff5286',
+    radius: 26,
+  },
+  {
     id: 'basin',
     name: 'THE BASIN & BAY 7',
     short: 'THE BASIN',

@@ -1297,20 +1297,20 @@ html, body {
 
 .phone-tabs {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   border-top: 1px solid var(--line);
   background: rgba(4, 14, 22, 0.98);
 }
 
 .phone-tabs button {
-  padding: 11px 4px;
+  padding: 11px 2px;
   border: none;
   background: transparent;
   color: var(--muted);
   font-family: 'Barlow Condensed', sans-serif;
   font-weight: 800;
-  font-size: 14px;
-  letter-spacing: 0.06em;
+  font-size: 13px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   cursor: pointer;
 }
@@ -1943,4 +1943,77 @@ html, body {
   background: rgba(36, 216, 230, 0.24);
   color: var(--cyan);
 }
+
+/* 3D Player Home, Seated Candlelit Dinner & Trophy Wall HUD */
+.w-home-btn {
+  pointer-events: auto;
+  padding: 6px 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 82, 134, 0.78);
+  background: linear-gradient(135deg, rgba(44, 14, 34, 0.94), rgba(18, 36, 52, 0.94));
+  color: #ff8fb3;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.07em;
+  cursor: pointer;
+}
+
+.w-home-btn.is-active {
+  background: linear-gradient(135deg, #ff5286, #ffc62a);
+  border-color: #ffffff;
+  color: #071824;
+}
+
+.c-dock-chip.is-pink {
+  border-color: rgba(255, 82, 134, 0.8);
+  color: #ff8fb3;
+}
+
+.talk-choice.tone-dinner {
+  border-color: rgba(255, 140, 76, 0.65);
+  background: linear-gradient(135deg, rgba(48, 22, 16, 0.95), rgba(18, 34, 48, 0.95));
+}
+
+.talk-choice.tone-dinner .tone-tag {
+  background: rgba(255, 140, 76, 0.24);
+  color: #ff9c5a;
+}
+
+.talk-choice.tone-home {
+  border-color: rgba(255, 82, 134, 0.62);
+  background: linear-gradient(135deg, rgba(44, 16, 36, 0.95), rgba(14, 32, 46, 0.95));
+}
+
+.talk-choice.tone-home .tone-tag {
+  background: rgba(255, 82, 134, 0.24);
+  color: #ff7aa8;
+}
+
+.ph-home-hero {
+  border-color: rgba(255, 82, 134, 0.58);
+  background: linear-gradient(145deg, rgba(36, 14, 32, 0.92), rgba(12, 30, 44, 0.92));
+}
+
+.ph-trophy-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ph-trophy-chip {
+  padding: 5px 9px;
+  border-radius: 9px;
+  background: rgba(8, 22, 34, 0.92);
+  border: 1px solid rgba(255, 198, 42, 0.48);
+  color: var(--gold);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.ph-trophy-chip.is-mem {
+  border-color: rgba(255, 82, 134, 0.52);
+  color: #ff94b8;
+}
+
 

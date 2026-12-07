@@ -243,14 +243,35 @@ function enterWaterfrontMode(postRaceBeatId?: string): void {
   elCPassBar.hidden = true;
   releaseTurbo();
 
+  const postEv = story.consumePostRaceWorldEvent();
+  if (postEv && !postRaceBeatId && waterfront.getLocation() !== 'basin') {
+    waterfront.setLocation('basin');
+  }
+
   waterfront.applySlotAtmosphere(story.state.slot);
   waterfront.syncHeroOutfit(story.state.heroOutfit);
   waterfront.syncCastForCurrentSlot();
+  waterfront.syncWorldState();
   worldHud.setVisible(true);
   worldHud.syncTopBar();
 
   if (postRaceBeatId) {
     worldHud.openStoryBeat(postRaceBeatId);
+  } else if (postEv) {
+    waterfront.triggerPostRaceWorldReception(postEv);
+    if (postEv.kind === 'win') {
+      worldHud.showToast(
+        `🏆 P1 VICTORY! New 3D Gold Cup mounted in your Loft & #40 Pennants hoisted!`,
+        5000
+      );
+    } else if (postEv.kind === 'loss') {
+      worldHud.showToast(
+        `🔧 P${postEv.place} Finish — Hull at ${story.state.hullCondition}%! Head to Bay 7 to wrench #40 with Rory.`,
+        5000
+      );
+    } else {
+      worldHud.showToast(`🥈 P${postEv.place} Podium Finish! +400 Clout`, 4000);
+    }
   }
 }
 
@@ -263,7 +284,10 @@ function enterCruiseMode(passengerOverride?: string | null): void {
   clearInputs();
   audio.frame(session.pl, 'setup', true, false);
 
-  const comp = passengerOverride !== undefined ? passengerOverride : waterfront.getCompanionId();
+  const comp =
+    passengerOverride !== undefined
+      ? passengerOverride
+      : waterfront.getCompanionId() || (waterfront.getLocation() === 'home' ? story.state.homeGuestId : null);
   if (comp !== undefined && comp !== null) {
     bayCruise.setPassenger(comp);
   } else if (passengerOverride === null) {
@@ -295,10 +319,17 @@ function dockFromCruise(loc: WorldLocationId): void {
     basin: 'The Basin Home Pier',
     sandbar: 'Haulover Sandbar & Gold Coast 115',
     stiltsville: "Stiltsville · Boyd's Offshore Deck",
+    home: `Your ${story.homeTierMeta().name} Canal Slip`,
   };
   const passId = bayCruise.getPassenger();
   const rideMsg = story.recordCruiseRide(passId, dockLabels[loc]);
-  if (passId) waterfront.setCompanion(passId, `"Best ride on Biscayne — let's check this deck out!"`);
+  if (passId) {
+    if (loc === 'home') {
+      story.setHomeGuest(passId);
+    } else {
+      waterfront.setCompanion(passId, `"Best ride on Biscayne — let's check this deck out!"`);
+    }
+  }
   waterfront.setLocation(loc);
   enterWaterfrontMode();
   worldHud.showToast(rideMsg || `Docked at ${dockLabels[loc]}`, 4000);
@@ -568,18 +599,116 @@ function engageNpc(npcId: string): void {
   worldHud.openTalk(npcId);
 }
 
+function runHomeAction(action: 'couch' | 'drinks' | 'music' | 'balcony' | 'sleep'): void {
+  const res = story.runHomeActivity(action);
+  waterfront.syncWorldState();
+  worldHud.syncTopBar();
+
+  if (action === 'couch') {
+    waterfront.startCouchScene(res.guestLine);
+    worldHud.showToast(res.msg, 4200);
+    return;
+  }
+  if (action === 'drinks') {
+    waterfront.endSeatedScene();
+    waterfront.teleportHero(1.85, -1.15, 1.55);
+    const guestId = story.state.homeGuestId;
+    if (guestId) {
+      waterfront.triggerNpcReaction(guestId, 'hype', res.guestLine || `"Cheers to #40!"`);
+    }
+    worldHud.showToast(res.msg, 4200);
+    return;
+  }
+  if (action === 'music') {
+    const playing = waterfront.toggleHomeMusic(res.guestLine);
+    worldHud.showToast(playing ? res.msg : 'Turntable paused · Quiet bay breeze', 3800);
+    return;
+  }
+  if (action === 'balcony') {
+    waterfront.endSeatedScene();
+    waterfront.teleportHero(0.0, 5.2, 0.0);
+    const guestId = story.state.homeGuestId;
+    if (guestId && res.guestLine) {
+      waterfront.triggerNpcReaction(guestId, 'flirt', res.guestLine);
+    }
+    worldHud.showToast(res.msg, 4000);
+    return;
+  }
+  // action === 'sleep' — Woke up at Dawn (Day + 1)!
+  waterfront.endSeatedScene();
+  waterfront.applySlotAtmosphere(story.state.slot);
+  waterfront.syncCastForCurrentSlot();
+  waterfront.teleportHero(-1.2, -3.4, 0.15);
+  worldHud.syncTopBar();
+  worldHud.showToast(res.msg, 4800);
+  if (res.morningBeat) {
+    worldHud.openCustomBeat(res.morningBeat);
+  }
+}
+
 function engageHotspot(id: string): void {
+  if (id === 'stand_up_couch') {
+    waterfront.endSeatedScene();
+    return;
+  }
   if (id === 'board_companion_cruise') {
-    const comp = waterfront.getCompanionId();
+    const comp =
+      waterfront.getCompanionId() || (waterfront.getLocation() === 'home' ? story.state.homeGuestId : null);
     if (comp) {
       waterfront.boardSkiTogether(comp, `"Hop on #40 — Biscayne's wide open!"`, pid => enterCruiseMode(pid));
     } else {
       enterCruiseMode();
     }
+  } else if (id === 'home_door') {
+    waterfront.setLocation('home');
+    worldHud.syncTopBar();
+    worldHud.showToast(`🏠 Welcome home · ${story.homeTierMeta().name}`, 3800);
+  } else if (id === 'home_exit') {
+    waterfront.setLocation('basin', { x: -7.2, z: -11.2, yaw: 0 });
+    worldHud.syncTopBar();
+    worldHud.showToast('Stepped out onto Bay 7 & The Basin Pier', 3200);
+  } else if (id === 'home_couch') {
+    runHomeAction('couch');
+  } else if (id === 'home_drinks') {
+    runHomeAction('drinks');
+  } else if (id === 'home_music') {
+    runHomeAction('music');
+  } else if (id === 'home_bed') {
+    runHomeAction('sleep');
+  } else if (id === 'home_dinner') {
+    const guestId = story.state.homeGuestId;
+    if (guestId) {
+      const din = story.inviteToDinner(guestId);
+      if (din.ok) {
+        worldHud.showToast(din.msg, 3600);
+        waterfront.startDinnerScene(guestId, din.openingLine, () => {
+          worldHud.openDinnerMenu(guestId, din.openingLine);
+        });
+      } else {
+        worldHud.showToast(din.msg, 3800);
+      }
+    } else {
+      worldHud.openPhone('home');
+      worldHud.showToast('Invite someone over to share a candlelit balcony dinner!', 3800);
+    }
+  } else if (id === 'home_trophies') {
+    worldHud.openPhone('home');
+  } else if (id === 'home_mirror') {
+    worldHud.openPhone('style');
+  } else if (id === 'home_cruise') {
+    enterCruiseMode(story.state.homeGuestId || undefined);
   } else if (id === 'launch') {
     enterRaceSetupMode();
   } else if (id === 'bay7') {
-    worldHud.openPhone('style');
+    if ((story.state.hullCondition ?? 100) < 92) {
+      const r = story.wrenchHullAtBay7();
+      waterfront.syncWorldState();
+      waterfront.celebrateNearbyCrowd(`"#40 hull & intake dialed back to 100%!"`);
+      worldHud.syncTopBar();
+      worldHud.showToast(r.msg, 4600);
+    } else {
+      worldHud.openPhone('style');
+    }
   } else if (id === 'bar') {
     worldHud.openPhone('today');
   } else if (id === 'gate') {
@@ -654,11 +783,13 @@ const worldHud = new WorldHud(story, {
     waterfront.setLocation(loc, spawn);
     worldHud.syncTopBar();
     worldHud.showToast(
-      loc === 'sandbar'
-        ? 'Anchored at Haulover Sandbar · Walk up Gold Coast 115!'
-        : loc === 'stiltsville'
-          ? "Docked at Stiltsville · Climb aboard Boyd's Offshore Deck!"
-          : 'Back at The Basin Home Pier'
+      loc === 'home'
+        ? `🏠 Welcome home · ${story.homeTierMeta().name}`
+        : loc === 'sandbar'
+          ? 'Anchored at Haulover Sandbar · Walk up Gold Coast 115!'
+          : loc === 'stiltsville'
+            ? "Docked at Stiltsville · Climb aboard Boyd's Offshore Deck!"
+            : 'Back at The Basin Home Pier'
     );
   },
   getLocation() {
@@ -692,7 +823,6 @@ const worldHud = new WorldHud(story, {
     waterfront.walkOffNpc(npcId, bubbleText);
   },
   onStartHangoutWalk(npcId, bubbleText, morningBeat) {
-    // Shift lighting atmosphere smoothly while both characters physically walk together to the hangout venue!
     waterfront.applySlotAtmosphere(story.state.slot);
     waterfront.startEscortHangout(npcId, bubbleText, () => {
       waterfront.syncCastForCurrentSlot();
@@ -700,6 +830,27 @@ const worldHud = new WorldHud(story, {
         worldHud.openCustomBeat(morningBeat);
       }
     });
+  },
+  onStartDinnerScene(npcId, openingLine) {
+    clearInputs();
+    waterfront.startDinnerScene(npcId, openingLine, () => {
+      worldHud.openDinnerMenu(npcId, openingLine);
+    });
+  },
+  onSeatedToast(bubbleText) {
+    waterfront.triggerSeatedToast(bubbleText);
+  },
+  onEndSeatedScene() {
+    waterfront.endSeatedScene();
+  },
+  onRunHomeAction(action) {
+    runHomeAction(action);
+  },
+  onUpgradeHome() {
+    const r = story.upgradeHome();
+    waterfront.syncWorldState();
+    worldHud.syncTopBar();
+    worldHud.showToast(r.msg, 4600);
   },
   onInviteCompanion(npcId, boardSkiNow) {
     if (!npcId) {
@@ -756,6 +907,7 @@ const worldHud = new WorldHud(story, {
 story.onSceneClose(() => {
   waterfront.applySlotAtmosphere(story.state.slot);
   waterfront.syncCastForCurrentSlot();
+  waterfront.syncWorldState();
   worldHud.syncTopBar();
 });
 
@@ -1081,7 +1233,7 @@ if (appMode === 'race') {
   enterCruiseMode();
 } else {
   enterWaterfrontMode();
-  if (bootLocParam === 'sandbar' || bootLocParam === 'stiltsville') {
+  if (bootLocParam === 'sandbar' || bootLocParam === 'stiltsville' || bootLocParam === 'home') {
     waterfront.setLocation(bootLocParam);
     worldHud.syncTopBar();
   }
@@ -1105,7 +1257,7 @@ function runStep(stepInp: PlayerInput): void {
     } else if (ev.kind === 'finish') {
       autoDeltaLast = ev.autoDelta;
       saveCfg(session.cfg);
-      story.recordRaceResult(ev.place, !!activeStoryDuel);
+      story.recordRaceResult(ev.place, !!activeStoryDuel, session.site.id);
     }
   }
 }
@@ -1287,6 +1439,11 @@ declare global {
       enterRace: (siteId?: string) => void;
       enterWaterfront: () => void;
       enterCruise: () => void;
+      startDinner: (npcId: string, openDrawer?: boolean) => void;
+      startCouch: () => void;
+      inviteHome: (npcId: string, goNow?: boolean) => { ok: boolean; line: string; note: string };
+      upgradeHome: () => { ok: boolean; tier: number; msg: string };
+      simRaceResult: (place: number, siteId?: string) => void;
       perf: () => { fps: number; draws: number; zone: string };
       lodSummary: () => { location: WorldLocationId; hero: string; npcs: Array<{ id: string; lod: string }> };
       cityApi: () => { attached: boolean; live: boolean };
@@ -1363,6 +1520,39 @@ window.__nextWorld = {
   },
   enterCruise() {
     enterCruiseMode();
+  },
+  startDinner(npcId, openDrawer = true) {
+    const r = story.getRel(npcId);
+    r.bond = Math.max(25, r.bond);
+    story.state.cash = Math.max(200, story.state.cash);
+    const din = story.inviteToDinner(npcId);
+    waterfront.startDinnerScene(npcId, din.openingLine || `"Cheers to #40!"`, () => {
+      if (openDrawer) worldHud.openDinnerMenu(npcId, din.openingLine || `"Cheers to #40!"`);
+    });
+  },
+  startCouch() {
+    runHomeAction('couch');
+  },
+  inviteHome(npcId, goNow = false) {
+    const r = story.getRel(npcId);
+    r.bond = Math.max(25, r.bond);
+    const res = story.inviteOverToHome(npcId, goNow);
+    if (res.ok && goNow) {
+      waterfront.setLocation('home');
+      worldHud.syncTopBar();
+    }
+    return res;
+  },
+  upgradeHome() {
+    story.state.cash = Math.max(6000, story.state.cash);
+    const r = story.upgradeHome();
+    waterfront.syncWorldState();
+    worldHud.syncTopBar();
+    return r;
+  },
+  simRaceResult(place, siteId = 'havasu') {
+    story.recordRaceResult(place, false, siteId);
+    enterWaterfrontMode();
   },
   perf: () => ({ fps: Math.round(fpsAvg), draws: lastDraws, zone: waterfront.currentZoneLabel() }),
   lodSummary: () => waterfront.lodSummary(),

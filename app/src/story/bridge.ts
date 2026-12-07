@@ -106,11 +106,49 @@ export interface CastDef {
   };
 }
 
+export type HomeTier = 1 | 2 | 3;
+
+export interface HomeTierMeta {
+  tier: HomeTier;
+  name: string;
+  badge: string;
+  cost: number;
+  freeWins: number;
+  vibe: string;
+}
+
+export const HOME_TIERS: readonly HomeTierMeta[] = [
+  {
+    tier: 1,
+    name: 'Bay 7 Boathouse Loft',
+    badge: 'BOATHOUSE LOFT',
+    cost: 0,
+    freeWins: 0,
+    vibe: 'Exposed brick & timber over your private #40 canal slip · Sectional couch, espresso bar & waterfront balcony',
+  },
+  {
+    tier: 2,
+    name: 'South Beach Neon Glass Loft',
+    badge: 'GLASS LOFT',
+    cost: 2200,
+    freeWins: 3,
+    vibe: 'White travertine & teak · Vice cyan/pink cove LEDs, marble cocktail island, vinyl DJ rig & balcony plunge pool',
+  },
+  {
+    tier: 3,
+    name: 'Plate One Championship Penthouse',
+    badge: 'PENTHOUSE SUITE',
+    cost: 5500,
+    freeWins: 6,
+    vibe: 'Obsidian marble & 24k gold trim · Illuminated championship trophy wall, champagne bar & infinity bay terrace',
+  },
+] as const;
+
 export interface MapDestination {
   id: string;
   name: string;
   group: 'waterfront' | 'landing' | 'inland';
-  location?: 'basin' | 'sandbar' | 'stiltsville' | 'cruise';
+  location?: 'basin' | 'sandbar' | 'stiltsville' | 'home' | 'cruise';
   subtitle: string;
   walkSpot?: { x: number; z: number };
   raceSite?: string;
@@ -190,12 +228,6 @@ export interface StoryState {
   heatBars: number;
   sponsor: 'vos' | 'halyard' | 'boyd' | null;
   heroOutfit: HeroOutfitId;
-  // Opening progression:
-  // 0 = Dawn Duel vs Nico at Basin Pier
-  // 1 = Bay 7 with Rory & Yanet + Backer Offers (Gate 1)
-  // 2 = Sunday at Chela's House (Evening)
-  // 3 = Midnight Hook texts (Night)
-  // 4 = Season Free-Roam + Gates 2–5 Open!
   openingStep: number;
   flags: Record<string, boolean>;
   rels: Record<string, RelState>;
@@ -206,16 +238,38 @@ export interface StoryState {
   log: string[];
   racesWon: number;
   racesRun: number;
+  // Walkable 3D Home Loft & Shared Living Space
+  homeTier: HomeTier;
+  homeGuestId: string | null;
+  scheduledHomeGuestId: string | null;
+  homeMementos: string[];
+  // Physical Race Trophies & World Win/Loss Impact
+  trophies: string[];
+  lastRacePlace: number | null;
+  lastRaceSite: string | null;
+  winStreak: number;
+  lossStreak: number;
+  hullCondition: number;
+  pendingPostRaceWorldEvent: 'win' | 'podium' | 'loss' | null;
 }
 
 export const MAP_DESTINATIONS: readonly MapDestination[] = [
+  {
+    id: 'home_loft',
+    name: 'Your Home · Bay 7 Waterfront Loft (3D)',
+    group: 'waterfront',
+    location: 'home',
+    subtitle: 'Your walkable 3D Miami pad · Invite guests over · Couch, wet bar, trophy wall, balcony & private #40 slip',
+    walkSpot: { x: 0, z: -1.8 },
+    description: 'Step inside your personal waterfront loft overlooking Biscayne Bay — upgrade from Boathouse Loft to Plate One Penthouse, mount your 3D race trophies, and share drinks, music, dinner, or the night with guests.',
+  },
   {
     id: 'cruise_bay',
     name: 'Cruise Biscayne Bay · Free-Roam (3D)',
     group: 'waterfront',
     location: 'cruise',
     subtitle: 'Ride Miami #40 open-bay with a tandem passenger · Hit Big-Air wave ramps · Dock anywhere',
-    description: 'Take #40 out onto open sunlit Biscayne Bay with a crew member riding tandem behind you, hit floating freestyle ramps, and dock live at The Basin, Haulover Sandbar, or Stiltsville.',
+    description: 'Take #40 out onto open sunlit Biscayne Bay with a crew member riding tandem behind you, hit floating freestyle ramps, and dock live at Your Home Slip, The Basin, Haulover Sandbar, or Stiltsville.',
   },
   {
     id: 'haulover_sandbar',
@@ -2736,6 +2790,17 @@ function defaultState(): StoryState {
     log: ['Day 1 · Dawn at the Basin. Nico Altamar is waiting down at the south launch pier.'],
     racesWon: 0,
     racesRun: 0,
+    homeTier: 1,
+    homeGuestId: null,
+    scheduledHomeGuestId: null,
+    homeMementos: [],
+    trophies: [],
+    lastRacePlace: null,
+    lastRaceSite: null,
+    winStreak: 0,
+    lossStreak: 0,
+    hullCondition: 100,
+    pendingPostRaceWorldEvent: null,
   };
 }
 
@@ -3175,6 +3240,17 @@ export class StoryBridge {
         pushes: { ...(parsed.pushes || {}) },
         gates: { ...(parsed.gates || {}) },
         log: Array.isArray(parsed.log) && parsed.log.length ? parsed.log.slice(0, 24) : base.log,
+        homeTier: parsed.homeTier === 2 || parsed.homeTier === 3 ? parsed.homeTier : 1,
+        homeGuestId: typeof parsed.homeGuestId === 'string' ? parsed.homeGuestId : null,
+        scheduledHomeGuestId: typeof parsed.scheduledHomeGuestId === 'string' ? parsed.scheduledHomeGuestId : null,
+        homeMementos: Array.isArray(parsed.homeMementos) ? parsed.homeMementos : [],
+        trophies: Array.isArray(parsed.trophies) ? parsed.trophies : [],
+        lastRacePlace: typeof parsed.lastRacePlace === 'number' ? parsed.lastRacePlace : null,
+        lastRaceSite: typeof parsed.lastRaceSite === 'string' ? parsed.lastRaceSite : null,
+        winStreak: typeof parsed.winStreak === 'number' ? parsed.winStreak : 0,
+        lossStreak: typeof parsed.lossStreak === 'number' ? parsed.lossStreak : 0,
+        hullCondition: typeof parsed.hullCondition === 'number' ? parsed.hullCondition : 100,
+        pendingPostRaceWorldEvent: parsed.pendingPostRaceWorldEvent ?? null,
       };
     } catch {
       return base;
@@ -3626,25 +3702,481 @@ export class StoryBridge {
     return { ok: true, msg: h.response, morningBeat };
   }
 
-  public recordRaceResult(place: number, isStoryRace: boolean): { purse: number } {
+  public homeTierMeta(tier: HomeTier = this.state.homeTier): HomeTierMeta {
+    return HOME_TIERS.find(t => t.tier === tier) || HOME_TIERS[0];
+  }
+
+  public upgradeHome(): { ok: boolean; tier: HomeTier; msg: string } {
+    const cur = this.state.homeTier || 1;
+    if (cur >= 3) {
+      return { ok: false, tier: 3, msg: 'Your Plate One Championship Penthouse is already maxed out.' };
+    }
+    const nextTier = (cur + 1) as HomeTier;
+    const meta = this.homeTierMeta(nextTier);
+    const totalWins = this.state.racesWon + (this.state.flags['mia_nico_dawn_won'] ? 1 : 0);
+    const earnedFree = totalWins >= meta.freeWins;
+    if (!earnedFree && this.state.cash < meta.cost) {
+      return {
+        ok: false,
+        tier: cur,
+        msg: `Need $${meta.cost.toLocaleString()} cash (or ${meta.freeWins} Race Wins) to unlock ${meta.name}.`,
+      };
+    }
+    if (!earnedFree) this.state.cash -= meta.cost;
+    this.state.homeTier = nextTier;
+    this.state.clout += nextTier === 3 ? 850 : 450;
+    const msg = earnedFree
+      ? `Championship Upgrade Unlocked! Moved up to ${meta.name} (+${nextTier === 3 ? 850 : 450} Clout)!`
+      : `Renovated living space to ${meta.name} (-$${meta.cost.toLocaleString()}, +${nextTier === 3 ? 850 : 450} Clout)!`;
+    this.pushRumor(`Miami Living: #40 upgraded Bay 7 living quarters into the ${meta.name}.`);
+    this.pushLog(msg);
+    this.save();
+    return { ok: true, tier: nextTier, msg };
+  }
+
+  public inviteToDinner(npcId: string): {
+    ok: boolean;
+    refused?: boolean;
+    msg: string;
+    openingLine: string;
+  } {
+    const cast = this.getCast(npcId);
+    if (!cast) return { ok: false, msg: 'Not available.', openingLine: '' };
+    const lock = this.isLockedOut(npcId);
+    if (lock.locked) {
+      return {
+        ok: false,
+        refused: true,
+        msg: lock.reason || 'Frozen out.',
+        openingLine: `"Dinner? Don't make me laugh. Give me space."`,
+      };
+    }
+    const rel = this.getRel(npcId);
+    const gate = this.checkGate(npcId);
+    if (!gate.open && rel.bond < 16) {
+      return {
+        ok: false,
+        refused: true,
+        msg: `LOCKED · Earn ${gate.label || 'more Bond'} before taking ${cast.name} to dinner.`,
+        openingLine: gate.refusal || `"Win something on the water first — then you can buy me dinner."`,
+      };
+    }
+    const cost = 45;
+    if (this.state.cash < cost) {
+      return {
+        ok: false,
+        msg: `Need $${cost} cash to cover a waterfront dinner table for two.`,
+        openingLine: `"Check your wallet first, captain — Sereno doesn't run tabs."`,
+      };
+    }
+    this.state.cash -= cost;
+    this.state.energy = Math.min(100, this.state.energy + 25);
+    rel.met = true;
+    rel.bond = Math.min(100, rel.bond + 5);
+    if (cast.romance) rel.spark = Math.min(100, rel.spark + 5);
+    else rel.trust = Math.min(100, rel.trust + 5);
+    this.state.clout += 180;
+    this.pushRumor(`Spotted: #40 and ${cast.name} at a candlelit waterfront table overlooking Biscayne Bay.`);
+    this.pushLog(`Sat down for waterfront dinner with ${cast.name} (-$${cost}, +5 Bond, Energy +25%).`);
+    this.save();
+    const openingLine = cast.romance
+      ? `"Best table on the water," ${cast.name} smiles across the lantern glow, fingers brushing her glass. "Alright, #40 — impress me."`
+      : `${cast.name} leans across the waterfront table as the lantern flickers off the bay. "Good call getting off the loud pier. What's on your mind?"`;
+    return {
+      ok: true,
+      msg: `Seated for dinner with ${cast.name} · -$${cost} · +180 Clout`,
+      openingLine,
+    };
+  }
+
+  public completeDinnerCourse(
+    npcId: string,
+    course: 'order' | 'toast' | 'realtalk' | 'invite_home'
+  ): {
+    line: string;
+    note: string;
+    acceptedHome?: boolean;
+  } {
+    const cast = this.getCast(npcId);
+    if (!cast) return { line: '', note: '' };
+    const rel = this.getRel(npcId);
+    const gate = this.checkGate(npcId);
+
+    if (course === 'order') {
+      this.state.energy = 100;
+      rel.bond = Math.min(100, rel.bond + 4);
+      if (cast.romance) rel.spark = Math.min(100, rel.spark + 4);
+      this.save();
+      return {
+        line: cast.romance
+          ? `Grilled Biscayne snapper and chilled champagne hit the table. ${cast.name} takes a bite and looks up through the candlelight. "Okay, you definitely know how to pick a spot."`
+          : `Fresh stone crab, plantains, and cold drinks land between you. ${cast.name} nods in approval. "Real Miami fuel. Beats wrench grease by a mile."`,
+        note: `Energy 100% · Bond +4${cast.romance ? ' · Spark +4' : ''}`,
+      };
+    }
+
+    if (course === 'toast') {
+      rel.bond = Math.min(100, rel.bond + 4);
+      rel.trust = Math.min(100, rel.trust + 4);
+      if (cast.romance) rel.spark = Math.min(100, rel.spark + 5);
+      this.state.clout += 120;
+      this.save();
+      return {
+        line: `${cast.name} clinks glasses with yours over the candle lantern. "To #40 — and to everybody on this bay who still doesn't see us coming."`,
+        note: `Clinked Glasses · +120 Clout · Bond +4${cast.romance ? ' · Spark +5' : ' · Trust +4'}`,
+      };
+    }
+
+    if (course === 'realtalk') {
+      rel.trust = Math.min(100, rel.trust + 6);
+      rel.bond = Math.min(100, rel.bond + 5);
+      if (cast.romance) rel.spark = Math.min(100, rel.spark + 6);
+      const agenda = gate.agenda || 'leave a real mark on Biscayne water';
+      this.save();
+      return {
+        line: `${cast.name} sets the glass down and leans closer across the table. "Truth? Everybody here plays an angle. Mine is simple: ${agenda} And right now, you're the only one I actually trust with it."`,
+        note: `Deep Talk · Trust +6 · Bond +5${cast.romance ? ' · Spark +6' : ''}`,
+      };
+    }
+
+    // course === 'invite_home'
+    const homeMeta = this.homeTierMeta();
+    const readyForHome = gate.open && (rel.bond >= 16 || (cast.romance && rel.spark >= 14));
+    if (!readyForHome) {
+      this.save();
+      return {
+        line: `"Easy," ${cast.name} laughs softly, tapping your knuckles across the table. "Dinner was great — win one more heat or build what we have first, then show me that loft."`,
+        note: `Not ready yet · Needs ${gate.open ? '16+ Bond / 14+ Spark' : gate.label || 'open gate'}`,
+        acceptedHome: false,
+      };
+    }
+    this.state.homeGuestId = npcId;
+    this.state.scheduledHomeGuestId = npcId;
+    this.recordHomeMemento(npcId);
+    rel.bond = Math.min(100, rel.bond + 5);
+    if (cast.romance) rel.spark = Math.min(100, rel.spark + 7);
+    this.advanceSlot();
+    this.pushLog(`Brought ${cast.name} back to your ${homeMeta.name} after dinner.`);
+    return {
+      line: cast.romance
+        ? `${cast.name}'s eyes hold yours across the candle flame before standing up with a slow smile. "Thought you'd never ask. Let's go see your ${homeMeta.name}."`
+        : `${cast.name} grins and pushes the chair back. "Yeah, let's get out of the crowd — pour one more up at your ${homeMeta.name}."`,
+      note: `Heading to ${homeMeta.badge} together!`,
+      acceptedHome: true,
+    };
+  }
+
+  /** Invites a character to come over to your 3D Home Loft (either walking in right now OR waiting there next!). */
+  public inviteOverToHome(
+    npcId: string,
+    goNow: boolean
+  ): { ok: boolean; refused?: boolean; line: string; note: string } {
+    const cast = this.getCast(npcId);
+    if (!cast) return { ok: false, line: '', note: '' };
+    const lock = this.isLockedOut(npcId);
+    if (lock.locked) {
+      return {
+        ok: false,
+        refused: true,
+        line: `"Your place? Not a chance. Walk away."`,
+        note: `FROZEN OUT · ${lock.reason}`,
+      };
+    }
+    const rel = this.getRel(npcId);
+    const gate = this.checkGate(npcId);
+    if (!gate.open && rel.bond < 18) {
+      return {
+        ok: false,
+        refused: true,
+        line: gate.refusal || `"Show me ${gate.label || 'a real win'} on the bay before inviting me up to your loft."`,
+        note: `LOCKED · ${gate.label || 'Build Bond 18+ first'}`,
+      };
+    }
+
+    const homeMeta = this.homeTierMeta();
+    rel.met = true;
+    rel.bond = Math.min(100, rel.bond + 4);
+    if (cast.romance) rel.spark = Math.min(100, rel.spark + 5);
+    this.recordHomeMemento(npcId);
+
+    if (goNow) {
+      this.state.homeGuestId = npcId;
+      this.state.scheduledHomeGuestId = null;
+      this.pushLog(`Invited ${cast.name} up to your ${homeMeta.name}.`);
+      this.save();
+      return {
+        ok: true,
+        line: cast.romance
+          ? `"Your ${homeMeta.name}? Lead the way — I want to see the view from your balcony."`
+          : `"Let's head up to your ${homeMeta.name} — beats shouting over dock engines."`,
+        note: `Heading to ${homeMeta.badge} together`,
+      };
+    } else {
+      this.state.scheduledHomeGuestId = npcId;
+      this.pushLog(`${cast.name} promised to meet you at your ${homeMeta.name} next.`);
+      this.save();
+      return {
+        ok: true,
+        line: cast.romance
+          ? `"Leave your door unlocked," ${cast.name} murmurs with a warm look. "Go handle your business — I'll be upstairs at your ${homeMeta.name} waiting for you."`
+          : `"Count me in. Next time you head up to your ${homeMeta.name}, I'll already be there with drinks ready."`,
+        note: `WAITING AT YOUR HOME NEXT · ${homeMeta.badge}`,
+      };
+    }
+  }
+
+  private recordHomeMemento(npcId: string): void {
+    if (!this.state.homeMementos) this.state.homeMementos = [];
+    if (!this.state.homeMementos.includes(npcId)) {
+      this.state.homeMementos.push(npcId);
+    }
+  }
+
+  /** Promotes any scheduled houseguest into an active physical guest inside your 3D Home when you step through the door! */
+  public activateScheduledHomeGuest(): { guest: CastDef | null; justArrived: boolean } {
+    let justArrived = false;
+    if (this.state.scheduledHomeGuestId) {
+      const id = this.state.scheduledHomeGuestId;
+      this.state.scheduledHomeGuestId = null;
+      if (!this.isLockedOut(id).locked) {
+        this.state.homeGuestId = id;
+        this.recordHomeMemento(id);
+        justArrived = true;
+        this.save();
+      }
+    }
+    if (this.state.homeGuestId && this.isLockedOut(this.state.homeGuestId).locked) {
+      this.state.homeGuestId = null;
+      this.save();
+    }
+    const guest = this.state.homeGuestId ? this.getCast(this.state.homeGuestId) || null : null;
+    return { guest, justArrived };
+  }
+
+  public setHomeGuest(npcId: string | null): void {
+    this.state.homeGuestId = npcId;
+    if (npcId) this.recordHomeMemento(npcId);
+    this.save();
+  }
+
+  public runHomeActivity(
+    activity: 'couch' | 'drinks' | 'music' | 'balcony' | 'sleep'
+  ): { msg: string; guestLine?: string; morningBeat?: StoryBeat | null; wokeAtDawn?: boolean } {
+    const guest = this.state.homeGuestId ? this.getCast(this.state.homeGuestId) || null : null;
+    const rel = guest ? this.getRel(guest.id) : null;
+    const homeMeta = this.homeTierMeta();
+
+    if (activity === 'couch') {
+      this.state.energy = Math.min(100, this.state.energy + 18);
+      if (guest && rel) {
+        rel.bond = Math.min(100, rel.bond + 5);
+        if (guest.romance) rel.spark = Math.min(100, rel.spark + 6);
+        this.pushLog(`Lounged on the ${homeMeta.name} sectional with ${guest.name} (+5 Bond).`);
+        this.save();
+        return {
+          msg: `Lounging with ${guest.name} · Bond +5${guest.romance ? ' · Spark +6' : ''} · Energy +18%`,
+          guestLine: guest.romance
+            ? `"Could stay right here on this couch watching the bay lights all night."`
+            : `"Man, having your own quiet spot above Bay 7 changes everything."`,
+        };
+      }
+      this.save();
+      return { msg: `Relaxed on your ${homeMeta.name} couch overlooking Biscayne Bay (Energy +18%).` };
+    }
+
+    if (activity === 'drinks') {
+      this.state.energy = Math.min(100, this.state.energy + 20);
+      if (guest && rel) {
+        rel.bond = Math.min(100, rel.bond + 4);
+        rel.trust = Math.min(100, rel.trust + 5);
+        if (guest.romance) rel.spark = Math.min(100, rel.spark + 5);
+        this.pushLog(`Poured drinks at your loft bar with ${guest.name} (+4 Bond, +5 Trust).`);
+        this.save();
+        return {
+          msg: `Loft Bar Toast with ${guest.name} · Bond +4 · Trust +5`,
+          guestLine:
+            this.state.slot === 'm'
+              ? `"Best Cuban cafecito on Biscayne — right in your own kitchen."`
+              : `"Top-shelf pour and zero paparazzi. Cheers to #40."`,
+        };
+      }
+      this.save();
+      return { msg: `Brewed a fresh double espresso at your loft bar (Energy +20%).` };
+    }
+
+    if (activity === 'music') {
+      this.state.clout += 90;
+      if (guest && rel) {
+        rel.bond = Math.min(100, rel.bond + 5);
+        if (guest.romance) rel.spark = Math.min(100, rel.spark + 7);
+        this.pushLog(`Dropped vinyl and danced with ${guest.name} in your ${homeMeta.name}.`);
+        this.save();
+        return {
+          msg: `Living-Room Vinyl Set with ${guest.name} · Bond +5${guest.romance ? ' · Spark +7' : ''}`,
+          guestLine: guest.romance
+            ? `"Turn it up — nobody watching tonight except the skyline."`
+            : `"That bassline hits clean off the water!"`,
+        };
+      }
+      this.save();
+      return { msg: `Dropped a Miami bass vinyl on your loft turntable (+90 Clout).` };
+    }
+
+    if (activity === 'balcony') {
+      if (guest && rel) {
+        rel.bond = Math.min(100, rel.bond + 4);
+        if (guest.romance) rel.spark = Math.min(100, rel.spark + 6);
+        this.save();
+        return {
+          msg: `Bay Terrace Overlook with ${guest.name} · Bond +4${guest.romance ? ' · Spark +6' : ''}`,
+          guestLine: `"Look at #40 floating right below your balcony… whole bay feels like ours from up here."`,
+        };
+      }
+      this.save();
+      return { msg: `Stepped out onto your private terrace above #40 and Biscayne Bay.` };
+    }
+
+    // activity === 'sleep' — Sleep through to Dawn (Day + 1)! If a guest stayed over, wake up with them at sunrise!
+    this.state.day += 1;
+    this.state.slot = 'm';
+    this.state.pushes = {};
+    this.state.energy = 100;
+    if (guest && rel) {
+      rel.bond = Math.min(100, rel.bond + 7);
+      if (guest.romance) {
+        rel.spark = Math.min(100, rel.spark + 9);
+        this.state.clout += 280;
+        this.recordHomeMemento(guest.id);
+        this.pushRumor(`Sunrise Whisper: ${guest.name}'s ski stayed tied below #40's Bay 7 Loft till dawn.`);
+        this.pushLog(`${guest.name} stayed the night at your ${homeMeta.name} — woke up to Day ${this.state.day} sunrise!`);
+        this.save();
+        const morningBeat = rel.spark >= 20 ? this.getMorningBeat(guest.id) : null;
+        return {
+          msg: `Day ${this.state.day} Dawn · ${guest.name} stayed over! Energy 100% · Spark +9`,
+          guestLine: `"Morning, sleepyhead… sunrise off your balcony looks Unreal."`,
+          morningBeat,
+          wokeAtDawn: true,
+        };
+      }
+      this.pushLog(`Crashed till Dawn Day ${this.state.day} — ${guest.name} brewed morning cafecito at your loft.`);
+      this.save();
+      return {
+        msg: `Day ${this.state.day} Dawn · Energy 100% · ${guest.name} made morning coffee`,
+        guestLine: `"Rise and shine, #40 — glass water out on the bay right now."`,
+        wokeAtDawn: true,
+      };
+    }
+    this.pushLog(`Slept at your ${homeMeta.name} · Day ${this.state.day} Dawn · Energy 100%.`);
+    this.save();
+    return {
+      msg: `Woke up refreshed at your ${homeMeta.name} · Day ${this.state.day} Dawn (Energy 100%)`,
+      wokeAtDawn: true,
+    };
+  }
+
+  public wrenchHullAtBay7(): { ok: boolean; msg: string } {
+    const wasRough = (this.state.hullCondition ?? 100) < 92 || (this.state.lossStreak ?? 0) > 0;
+    this.state.hullCondition = 100;
+    this.state.lossStreak = 0;
+    const rory = this.getRel('rory');
+    rory.bond = Math.min(100, rory.bond + 4);
+    rory.trust = Math.min(100, rory.trust + 5);
+    const msg = wasRough
+      ? `Rory & you retuned #40's impeller and hull intake back to 100% — slump cleared! (Rory Trust +5)`
+      : `Checked #40's supercharger & trim tabs with Rory — hull dialed at 100% (+4 Bond).`;
+    this.pushLog(msg);
+    this.save();
+    return { ok: true, msg };
+  }
+
+  public consumePostRaceWorldEvent(): {
+    kind: 'win' | 'podium' | 'loss';
+    place: number;
+    winStreak: number;
+    lossStreak: number;
+    newTrophy?: string;
+    autoHomeUpgrade?: HomeTierMeta;
+  } | null {
+    const kind = this.state.pendingPostRaceWorldEvent;
+    if (!kind) return null;
+    this.state.pendingPostRaceWorldEvent = null;
+    const place = this.state.lastRacePlace || (kind === 'win' ? 1 : kind === 'podium' ? 2 : 6);
+    this.save();
+    return {
+      kind,
+      place,
+      winStreak: this.state.winStreak || 0,
+      lossStreak: this.state.lossStreak || 0,
+      newTrophy: kind === 'win' ? this.state.lastRaceSite || 'biscayne' : undefined,
+    };
+  }
+
+  public recordRaceResult(place: number, isStoryRace: boolean, siteId = 'havasu'): { purse: number } {
     this.state.racesRun += 1;
+    this.state.lastRacePlace = place;
+    this.state.lastRaceSite = isStoryRace ? 'dawn_duel' : siteId;
+    if (!this.state.trophies) this.state.trophies = [];
+
     if (place === 1) {
       this.state.racesWon += 1;
-      this.state.clout += 950;
-      this.pushRumor(`RACE FEED: #40 takes P1 checkered flag on Biscayne water (+950 Clout)!`);
-      for (const id of ['vale', 'camille', 'sienna', 'sunny', 'paloma']) {
+      this.state.winStreak = (this.state.winStreak || 0) + 1;
+      this.state.lossStreak = 0;
+      this.state.hullCondition = 100;
+      this.state.pendingPostRaceWorldEvent = 'win';
+
+      const trophyKey = isStoryRace ? 'dawn_duel' : siteId;
+      const isNewTrophy = !this.state.trophies.includes(trophyKey);
+      if (isNewTrophy) this.state.trophies.push(trophyKey);
+
+      const streakBonus = Math.min(600, (this.state.winStreak - 1) * 200);
+      this.state.clout += 950 + streakBonus;
+      this.pushRumor(
+        `CHAMPION FEED: #40 dominates P1 (${this.state.winStreak > 1 ? `${this.state.winStreak}-WIN STREAK!` : 'Gold Cup mounted at Bay 7 Loft'})!`
+      );
+      for (const id of ['vale', 'camille', 'sienna', 'sunny', 'paloma', 'chloe', 'soraya', 'zara', 'vos']) {
         const r = this.getRel(id);
-        r.spark = Math.min(100, r.spark + 4);
+        r.spark = Math.min(100, r.spark + 5);
+        r.bond = Math.min(100, r.bond + 3);
+      }
+      const nico = this.getRel('nico');
+      nico.grudge = Math.min(100, nico.grudge + 12);
+
+      // Earned Championship Loft Auto-Upgrade at 3 wins (Glass Loft) & 6 wins (Penthouse)!
+      const totalWins = this.state.racesWon + (this.state.flags['mia_nico_dawn_won'] ? 1 : 0);
+      if (totalWins >= 6 && (this.state.homeTier || 1) < 3) {
+        this.state.homeTier = 3;
+        this.pushLog('🏆 6 Race Wins! Unlocked the Plate One Championship Penthouse Suite for free!');
+      } else if (totalWins >= 3 && (this.state.homeTier || 1) < 2) {
+        this.state.homeTier = 2;
+        this.pushLog('🏆 3 Race Wins! Unlocked the South Beach Neon Glass Loft upgrade for free!');
       }
     } else if (place <= 3) {
+      this.state.winStreak = 0;
+      this.state.lossStreak = 0;
+      this.state.hullCondition = Math.max(82, (this.state.hullCondition ?? 100) - 8);
+      this.state.pendingPostRaceWorldEvent = 'podium';
+      if (!this.state.trophies.includes('podium')) this.state.trophies.push('podium');
       this.state.clout += 400;
+      this.pushRumor(`RACE FEED: #40 battles onto the P${place} podium — crowd watching Bay 7.`);
     } else {
-      this.state.clout += 150;
+      // Visible World Consequence for Losing (P4–P10)!
+      this.state.winStreak = 0;
+      this.state.lossStreak = (this.state.lossStreak || 0) + 1;
+      this.state.hullCondition = Math.max(42, (this.state.hullCondition ?? 100) - 34);
+      this.state.pendingPostRaceWorldEvent = 'loss';
+      this.state.clout = Math.max(400, this.state.clout - 180);
+      this.pushRumor(
+        `SLUMP FEED: #40 washed out in P${place} — Nico Altamar holding court on the Basin Pier while Bay 7 inspects hull damage.`
+      );
+      this.pushLog(`Tough P${place} finish (-180 Clout, Hull ${this.state.hullCondition}% — wrench #40 with Rory at Bay 7!).`);
     }
-    const purse = isStoryRace ? 0 : place === 1 ? 600 : place <= 3 ? 300 : 120;
+
+    const purse = isStoryRace ? 0 : place === 1 ? 750 : place <= 3 ? 340 : 90;
     if (purse > 0) {
       this.state.cash += purse;
-      this.pushLog(`Finished P${place} on the bay (+$${purse}, +${place === 1 ? 950 : place <= 3 ? 400 : 150} Clout).`);
+      if (place <= 3) {
+        this.pushLog(`Finished P${place} on the bay (+$${purse}, +${place === 1 ? 950 : 400} Clout).`);
+      }
     }
     this.save();
     return { purse };
