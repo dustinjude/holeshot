@@ -17,14 +17,14 @@ import {
   type StoryPanel,
   type WaterfrontSpot,
 } from '../story/bridge.ts';
-import type { NearbyContext, WorldLocationId } from '../world/waterfront.ts';
+import type { NearbyContext, NpcReactionKind, WorldLocationId } from '../world/waterfront.ts';
 
 export type PhoneTab = 'today' | 'map' | 'people' | 'style' | 'race';
 
 export interface WorldHudCallbacks {
   onOpenQuickRace: (siteId?: string) => void;
   onStartCruise: () => void;
-  onLaunchStoryRace: (cfg: NonNullable<StoryChoice['launchDuel']>) => void;
+  onLaunchStoryRace: (cfg: NonNullable<StoryChoice['launchDuel']>, speakerId?: string | null) => void;
   onWalkTo: (x: number, z: number, npcId?: string) => void;
   onTeleportTo: (x: number, z: number) => void;
   onSwitchLocation: (loc: WorldLocationId, spawn?: { x: number; z: number; yaw?: number }) => void;
@@ -35,6 +35,12 @@ export interface WorldHudCallbacks {
   onStyleSpinToggle: () => boolean;
   onTalkStart: (npcId: string) => void;
   onTalkEnd: () => void;
+  onNpcReaction: (npcId: string, kind: NpcReactionKind, bubbleText?: string) => void;
+  onNpcWalkOut: (npcId: string, bubbleText: string) => void;
+  onStartHangoutWalk: (npcId: string, bubbleText: string, morningBeat?: StoryBeat | null) => void;
+  onInviteCompanion: (npcId: string | null, boardSkiNow?: boolean) => void;
+  getCompanionId: () => string | null;
+  onFocusBeatSpeaker: (npcId: string | null, bubbleText?: string) => boolean;
   onSlotChanged: (slot: SlotId) => void;
   onTriggerContext: (ctx: NearbyContext) => void;
   onObjectiveTap: () => void;
@@ -269,6 +275,7 @@ export class WorldHud {
   private renderTalk(cast: CastDef, line: string, afterReply = false, statusNote = '', isRefusal = false): void {
     const rel = this.bridge.getRel(cast.id);
     const gate = this.bridge.checkGate(cast.id);
+    const isFollowing = this.cb.getCompanionId() === cast.id;
     this.elTalkName.textContent = cast.fullName;
     this.elTalkRole.textContent = gate.agenda ? `${cast.role} · ${gate.agenda}` : cast.role;
     const gateHtml = gate.label
@@ -297,10 +304,26 @@ export class WorldHud {
         b.innerHTML = `<span class="tone-tag">${r.tone === 'flirt' ? 'FLIRT ♥' : r.tone.toUpperCase()}${warnGate}</span><span>${esc(r.text)}</span>`;
         b.addEventListener('click', () => {
           const res = this.bridge.recordDialogueReply(cast.id, r);
+          if (res.lockedOut) {
+            // 2-Day Freeze-Out! Release camera immediately so player watches them turn and walk away down the dock!
+            this.closeTalk();
+            this.showToast(`❄ ${cast.name} froze you out for 2 days and walked off!`, 4600);
+            this.cb.onNpcWalkOut(cast.id, res.response);
+            return;
+          }
+          if (res.refused) {
+            // Physical step-back, head-shake, crossed arms & cold shoulder right in front of you!
+            this.cb.onNpcReaction(cast.id, 'refuse');
+          } else {
+            const reactKind: NpcReactionKind =
+              r.tone === 'flirt' ? 'flirt' : r.tone === 'bold' ? 'bold' : r.tone === 'playful' ? 'hype' : 'warm';
+            this.cb.onNpcReaction(cast.id, reactKind);
+          }
           this.renderTalk(cast, res.response, true, res.note || '', Boolean(res.refused));
         });
         this.elTalkOpts.appendChild(b);
       }
+
       if (cast.hangout) {
         const h = cast.hangout;
         const hb = document.createElement('button');
@@ -308,20 +331,76 @@ export class WorldHud {
         hb.className = 'talk-choice tone-hangout';
         hb.innerHTML = `<span class="tone-tag">${gate.open ? 'HANGOUT' : '🔒 GATE'}</span><span>${esc(h.label)}<small>${esc(h.sub)}</small></span>`;
         hb.addEventListener('click', () => {
-          const prevSlot = this.bridge.state.slot;
           const res = this.bridge.runHangout(cast.id);
-          if (res.ok && this.bridge.state.slot !== prevSlot) {
-            this.cb.onSlotChanged(this.bridge.state.slot);
-          }
-          if (res.ok && res.morningBeat) {
-            this.closeTalk();
-            this.openCustomBeat(res.morningBeat);
+          if (!res.ok) {
+            this.cb.onNpcReaction(cast.id, 'refuse');
+            this.renderTalk(cast, res.msg, true, `LOCKED · ${gate.label || res.msg}`, true);
             return;
           }
-          this.renderTalk(cast, res.msg, true, res.ok ? '+260 Clout' : `GATE LOCKED · ${gate.label || ''}`, !res.ok);
+          // Close modal and physically walk side-by-side across the 3D dock/sandbar to the venue!
+          this.closeTalk();
+          this.showToast(`${h.label} · +260 Clout`, 4400);
+          this.cb.onStartHangoutWalk(cast.id, res.msg, res.morningBeat);
         });
         this.elTalkOpts.appendChild(hb);
       }
+
+      // Live Physical 3D Actions: Walk With Me across the Marina OR Jog to Miami #40 & Ride Together!
+      const canInvite = gate.open || rel.bond >= 14;
+      const actRow = document.createElement('div');
+      actRow.className = 'talk-act-row';
+
+      const followBtn = document.createElement('button');
+      followBtn.type = 'button';
+      followBtn.className = 'talk-choice tone-ride';
+      followBtn.innerHTML = isFollowing
+        ? `<span class="tone-tag">STAY</span><span>Stop following</span>`
+        : `<span class="tone-tag">${canInvite ? 'FOLLOW' : '🔒'}</span><span>Walk with me</span>`;
+      followBtn.addEventListener('click', () => {
+        if (isFollowing) {
+          this.cb.onInviteCompanion(null, false);
+          this.closeTalk();
+          this.showToast(`${cast.name} will hang tight here on the dock.`, 2800);
+          return;
+        }
+        if (!canInvite) {
+          this.cb.onNpcReaction(cast.id, 'refuse');
+          this.renderTalk(
+            cast,
+            gate.refusal || `"Earn ${gate.label || 'a win on the water'} first before asking me to roll with you."`,
+            true,
+            `GATE LOCKED · ${gate.label || 'Build Bond first'}`,
+            true
+          );
+          return;
+        }
+        this.closeTalk();
+        this.cb.onInviteCompanion(cast.id, false);
+      });
+
+      const rideBtn = document.createElement('button');
+      rideBtn.type = 'button';
+      rideBtn.className = 'talk-choice tone-ride';
+      rideBtn.innerHTML = `<span class="tone-tag">${canInvite ? 'RIDE #40' : '🔒'}</span><span>Hop on #40 🌊</span>`;
+      rideBtn.addEventListener('click', () => {
+        if (!canInvite) {
+          this.cb.onNpcReaction(cast.id, 'refuse');
+          this.renderTalk(
+            cast,
+            gate.refusal || `"Not hopping on #40 till you earn ${gate.label || 'respect on the bay'}."`,
+            true,
+            `GATE LOCKED · ${gate.label || 'Build Bond first'}`,
+            true
+          );
+          return;
+        }
+        this.closeTalk();
+        this.cb.onInviteCompanion(cast.id, true);
+      });
+
+      actRow.appendChild(followBtn);
+      actRow.appendChild(rideBtn);
+      this.elTalkOpts.appendChild(actRow);
 
       // Live "Say it in your own words" AI input wired straight to /api/tour-talk
       const form = document.createElement('form');
@@ -341,8 +420,20 @@ export class WorldHud {
         const res = await this.bridge.sendLiveTalk(cast.id, txt, this.lastZone || 'The Basin');
         if (this.activeNpcId !== cast.id) return;
         if (res.walkedOut) {
-          this.renderTalk(cast, res.say, true, `${cast.name} froze you out for 2 days and walked off.`, true);
+          this.closeTalk();
+          this.showToast(`❄ ${cast.name} froze you out for 2 days and walked off!`, 4600);
+          this.cb.onNpcWalkOut(cast.id, res.say);
           return;
+        }
+        if ((res.bond ?? 0) < 0) {
+          this.cb.onNpcReaction(cast.id, 'refuse');
+        } else if (res.action === 'ride_together' || res.action === 'accept_date' || res.action === 'secret_invite') {
+          this.cb.onNpcReaction(cast.id, 'flirt');
+          this.cb.onInviteCompanion(cast.id, false);
+        } else if ((res.spark ?? 0) > 0) {
+          this.cb.onNpcReaction(cast.id, 'flirt');
+        } else {
+          this.cb.onNpcReaction(cast.id, 'warm');
         }
         const deltaParts: string[] = [];
         if (res.bond) deltaParts.push(`Bond ${res.bond > 0 ? '+' : ''}${res.bond}`);
@@ -370,7 +461,7 @@ export class WorldHud {
     }
   }
 
-  // ---------- Written Story Cutscene Sheet ----------
+  // ---------- Written Story Cutscene Sheet (Live 3D Docked when Speaker is On-Pier!) ----------
   public openStoryBeat(beatId: string): void {
     const beat = STORY_BEATS[beatId];
     if (!beat) return;
@@ -385,10 +476,25 @@ export class WorldHud {
     this.elStorySheet.hidden = false;
   }
 
+  private findBeatSpeakerId(panels: StoryPanel[]): string | null {
+    for (const p of panels) {
+      if (p.speaker && p.speaker !== 'you' && p.speaker !== 'phone') {
+        return p.speaker;
+      }
+    }
+    return null;
+  }
+
   private renderStoryBeat(beat: StoryBeat, panels: StoryPanel[], choices: StoryChoice[]): void {
     this.elStoryEye.textContent = beat.eyebrow;
     this.elStoryTitle.textContent = beat.title;
     this.elStoryPlace.textContent = beat.placeLabel;
+
+    // If the story speaker is physically standing on the 3D pier/deck, frame them live in 3D with zero black backdrop!
+    const speakerId = this.findBeatSpeakerId(panels);
+    const live3d = speakerId ? this.cb.onFocusBeatSpeaker(speakerId) : false;
+    if (!live3d) this.cb.onFocusBeatSpeaker(null);
+    this.elStorySheet.classList.toggle('is-live-3d', live3d);
 
     this.elStoryBody.innerHTML = panels
       .map(p => {
@@ -423,11 +529,15 @@ export class WorldHud {
         if (ch.launchDuel) {
           const duel = ch.launchDuel;
           this.closeStory(true);
-          this.cb.onLaunchStoryRace(duel);
+          this.cb.onLaunchStoryRace(duel, speakerId);
           return;
         }
         const prevSlot = this.bridge.state.slot;
         this.bridge.applyChoice(ch);
+        if (speakerId) {
+          const hasGrudge = Boolean(ch.effects?.grudge && Object.keys(ch.effects.grudge).length > 0);
+          this.cb.onNpcReaction(speakerId, hasGrudge ? 'refuse' : ch.tone === 'bold' ? 'hype' : 'warm');
+        }
         if (this.bridge.state.slot !== prevSlot) {
           this.cb.onSlotChanged(this.bridge.state.slot);
         }
@@ -447,7 +557,9 @@ export class WorldHud {
     if (!this.elStorySheet.hidden) {
       const id = this.activeBeat?.id || '';
       this.elStorySheet.hidden = true;
+      this.elStorySheet.classList.remove('is-live-3d');
       this.activeBeat = null;
+      this.cb.onFocusBeatSpeaker(null);
       if (!silent && id) this.bridge.notifySceneClosed(id);
     }
   }

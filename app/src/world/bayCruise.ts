@@ -814,10 +814,14 @@ export class BayCruiseWorld {
     this.passengerMount.clear();
     this.passengerRig = null;
     if (!this.passengerId) return;
-    const def = CRUISE_PASSENGERS.find(p => p.id === this.passengerId);
-    if (!def || !def.model3d) return;
+    const preset = CRUISE_PASSENGERS.find(p => p.id === this.passengerId);
+    const cast = this.bridge.getCast(this.passengerId);
+    const model3d = preset?.model3d || cast?.model3d;
+    const gender = preset?.gender || cast?.gender || 'female';
+    const height = preset?.height ?? cast?.height;
+    if (!model3d) return;
     const want = key;
-    this.loadPersonRaw(def.model3d, def.gender || 'female', def.height)
+    this.loadPersonRaw(model3d, gender, height)
       .then(asset => {
         if (this.loadedPassengerKey !== want) return;
         this.passengerMount.clear();

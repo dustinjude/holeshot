@@ -1903,3 +1903,44 @@ html, body {
   color: #ff8b97;
   border: 1px solid rgba(255, 66, 82, 0.45);
 }
+
+/* Live 3D Story Cutscene Dock (no dark full-screen dimmer when speaker is physically in front of you in 3D!) */
+.modal-backdrop.is-live-3d {
+  background: transparent;
+  align-items: flex-end;
+  padding: 10px 10px calc(10px + var(--safe-b));
+  pointer-events: none;
+}
+
+.modal-backdrop.is-live-3d .story-card {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 480px;
+  max-height: 46vh;
+  margin: 0 auto;
+  padding: 12px 14px;
+  background: rgba(7, 20, 30, 0.94);
+  border: 1px solid rgba(36, 216, 230, 0.48);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65);
+}
+
+.modal-backdrop.is-live-3d .story-body {
+  max-height: 20vh;
+}
+
+.talk-act-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.talk-choice.tone-ride {
+  border-color: rgba(36, 216, 230, 0.55);
+  background: rgba(10, 34, 48, 0.95);
+}
+
+.talk-choice.tone-ride .tone-tag {
+  background: rgba(36, 216, 230, 0.24);
+  color: var(--cyan);
+}
+

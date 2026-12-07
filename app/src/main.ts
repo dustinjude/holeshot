@@ -133,17 +133,26 @@ function showCruiseFlash(msg: string, ms = 2400): void {
 
 function renderCruisePassBar(): void {
   const cur = bayCruise.getPassenger();
-  const def = CRUISE_PASSENGERS.find(p => p.id === cur) || CRUISE_PASSENGERS[0];
-  elCPassBtn.textContent = cur ? `PASS: ${def.label.toUpperCase()} ▾` : 'RIDE: SOLO ▾';
+  const preset = CRUISE_PASSENGERS.find(p => p.id === cur);
+  const cast = cur ? story.getCast(cur) : undefined;
+  const label = cur ? (preset?.label || cast?.name || cur).toUpperCase() : '';
+  elCPassBtn.textContent = cur ? `PASS: ${label} ▾` : 'RIDE: SOLO ▾';
   elCTimeBtn.textContent = story.slotMeta().short;
   elCPassBar.innerHTML = '';
-  for (const p of CRUISE_PASSENGERS) {
+
+  const options: Array<{ id: string | null; label: string }> = [...CRUISE_PASSENGERS];
+  if (cur && !preset && cast) {
+    options.splice(1, 0, { id: cur, label: cast.name });
+  }
+
+  for (const p of options) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = `c-pass-opt ${cur === p.id ? 'on' : ''}`;
     b.textContent = p.label;
     b.addEventListener('click', () => {
       bayCruise.setPassenger(p.id);
+      waterfront.setCompanion(p.id);
       renderCruisePassBar();
       elCPassBar.hidden = true;
       showCruiseFlash(p.id ? `${p.label.toUpperCase()} HOPPED ON #40!` : 'RIDING SOLO ON #40', 1800);
@@ -245,7 +254,7 @@ function enterWaterfrontMode(postRaceBeatId?: string): void {
   }
 }
 
-function enterCruiseMode(): void {
+function enterCruiseMode(passengerOverride?: string | null): void {
   appMode = 'cruise';
   activeStoryDuel = null;
   replayPlayer = null;
@@ -253,6 +262,13 @@ function enterCruiseMode(): void {
   session.paused = false;
   clearInputs();
   audio.frame(session.pl, 'setup', true, false);
+
+  const comp = passengerOverride !== undefined ? passengerOverride : waterfront.getCompanionId();
+  if (comp !== undefined && comp !== null) {
+    bayCruise.setPassenger(comp);
+  } else if (passengerOverride === null) {
+    bayCruise.setPassenger(null);
+  }
 
   document.getElementById('hud')!.hidden = true;
   document.getElementById('setup')!.hidden = true;
@@ -267,6 +283,11 @@ function enterCruiseMode(): void {
 
   bayCruise.enterFrom(waterfront.getLocation(), story.state.heroOutfit, story.state.slot);
   renderCruisePassBar();
+  const activePass = bayCruise.getPassenger();
+  if (activePass) {
+    const c = story.getCast(activePass);
+    if (c) showCruiseFlash(`${c.name.toUpperCase()} RIDING #40 WITH YOU!`, 2400);
+  }
 }
 
 function dockFromCruise(loc: WorldLocationId): void {
@@ -275,7 +296,9 @@ function dockFromCruise(loc: WorldLocationId): void {
     sandbar: 'Haulover Sandbar & Gold Coast 115',
     stiltsville: "Stiltsville · Boyd's Offshore Deck",
   };
-  const rideMsg = story.recordCruiseRide(bayCruise.getPassenger(), dockLabels[loc]);
+  const passId = bayCruise.getPassenger();
+  const rideMsg = story.recordCruiseRide(passId, dockLabels[loc]);
+  if (passId) waterfront.setCompanion(passId, `"Best ride on Biscayne — let's check this deck out!"`);
   waterfront.setLocation(loc);
   enterWaterfrontMode();
   worldHud.showToast(rideMsg || `Docked at ${dockLabels[loc]}`, 4000);
@@ -546,7 +569,14 @@ function engageNpc(npcId: string): void {
 }
 
 function engageHotspot(id: string): void {
-  if (id === 'launch') {
+  if (id === 'board_companion_cruise') {
+    const comp = waterfront.getCompanionId();
+    if (comp) {
+      waterfront.boardSkiTogether(comp, `"Hop on #40 — Biscayne's wide open!"`, pid => enterCruiseMode(pid));
+    } else {
+      enterCruiseMode();
+    }
+  } else if (id === 'launch') {
     enterRaceSetupMode();
   } else if (id === 'bay7') {
     worldHud.openPhone('style');
@@ -562,6 +592,7 @@ function engageHotspot(id: string): void {
     enterRaceSetupMode('daytona');
   } else if (id === 'sb_tiki') {
     const r = story.buySandbarRound(waterfront.presentCastIds());
+    if (r.ok) waterfront.celebrateNearbyCrowd(`"Champagne round on #40!"`);
     worldHud.syncTopBar();
     worldHud.showToast(r.msg, 4200);
   } else if (id === 'sb_cabana') {
@@ -572,6 +603,7 @@ function engageHotspot(id: string): void {
     story.setSlot(next);
     waterfront.applySlotAtmosphere(next);
     waterfront.syncCastForCurrentSlot();
+    waterfront.celebrateNearbyCrowd(`"Turn the Gold Coast decks up!"`);
     worldHud.syncTopBar();
     worldHud.showToast(`Gold Coast 115 · ${story.slotMeta().label} Party Vibe`);
   } else if (id === 'st_cruise') {
@@ -580,6 +612,7 @@ function engageHotspot(id: string): void {
     enterRaceSetupMode('bayou');
   } else if (id === 'st_poker') {
     const r = story.playStiltsvillePoker(waterfront.presentCastIds());
+    if (r.ok) waterfront.celebrateNearbyCrowd(`"High-roller hand on Boyd's deck!"`);
     worldHud.syncTopBar();
     worldHud.showToast(r.msg, 4400);
   } else if (id === 'st_bar') {
@@ -602,8 +635,13 @@ const worldHud = new WorldHud(story, {
   onStartCruise() {
     enterCruiseMode();
   },
-  onLaunchStoryRace(duel) {
-    launchStoryDuelRace(duel);
+  onLaunchStoryRace(duel, speakerId) {
+    const rivalId = speakerId || 'nico';
+    const rivalName = story.getCast(rivalId)?.name || 'Rival';
+    worldHud.showToast(`${rivalName} is heading to the #40 Launch Slip!`, 2400);
+    waterfront.startDuelSprintToSlip(rivalId, `"Last one to the slip eats wake!"`, () => {
+      launchStoryDuelRace(duel);
+    });
   },
   onWalkTo(x, z, npcId) {
     const ang = Math.atan2(waterfront.heroX - x, waterfront.heroZ - z);
@@ -647,6 +685,42 @@ const worldHud = new WorldHud(story, {
   onTalkEnd() {
     waterfront.setTalkTarget(null);
   },
+  onNpcReaction(npcId, kind, bubbleText) {
+    waterfront.triggerNpcReaction(npcId, kind, bubbleText);
+  },
+  onNpcWalkOut(npcId, bubbleText) {
+    waterfront.walkOffNpc(npcId, bubbleText);
+  },
+  onStartHangoutWalk(npcId, bubbleText, morningBeat) {
+    // Shift lighting atmosphere smoothly while both characters physically walk together to the hangout venue!
+    waterfront.applySlotAtmosphere(story.state.slot);
+    waterfront.startEscortHangout(npcId, bubbleText, () => {
+      waterfront.syncCastForCurrentSlot();
+      if (morningBeat) {
+        worldHud.openCustomBeat(morningBeat);
+      }
+    });
+  },
+  onInviteCompanion(npcId, boardSkiNow) {
+    if (!npcId) {
+      waterfront.setCompanion(null);
+      return;
+    }
+    const c = story.getCast(npcId);
+    if (boardSkiNow) {
+      worldHud.showToast(`Heading to Miami #40 with ${c?.name || npcId}…`, 2400);
+      waterfront.boardSkiTogether(npcId, `"Let's go — Miami #40 is ours!"`, pid => enterCruiseMode(pid));
+    } else {
+      waterfront.setCompanion(npcId, `"Lead the way — I'm right with you."`);
+      worldHud.showToast(`${c?.name || npcId} is walking with you · Head to #40 to ride together!`, 3800);
+    }
+  },
+  getCompanionId() {
+    return waterfront.getCompanionId();
+  },
+  onFocusBeatSpeaker(npcId, bubbleText) {
+    return waterfront.focusSpeakerForBeat(npcId, bubbleText);
+  },
   onSlotChanged(slot: SlotId) {
     waterfront.applySlotAtmosphere(slot);
     waterfront.syncCastForCurrentSlot();
@@ -661,10 +735,13 @@ const worldHud = new WorldHud(story, {
       worldHud.syncTopBar();
     }
     const obj = story.getObjective();
-    if (obj.targetNpcId && obj.targetSpot) {
-      const d = Math.hypot(obj.targetSpot.x - waterfront.heroX, obj.targetSpot.z - waterfront.heroZ);
+    if (obj.targetNpcId) {
+      const liveNpc = waterfront.activeCastList().find(p => p.cast.id === obj.targetNpcId);
+      const tx = liveNpc ? liveNpc.spot.x : obj.targetSpot?.x ?? 0;
+      const tz = liveNpc ? liveNpc.spot.z : obj.targetSpot?.z ?? 3;
+      const d = Math.hypot(tx - waterfront.heroX, tz - waterfront.heroZ);
       if (d < 3.4) engageNpc(obj.targetNpcId);
-      else waterfront.walkToPoint(obj.targetSpot.x, obj.targetSpot.z - 1.5, obj.targetNpcId);
+      else waterfront.walkToPoint(tx, tz - 1.5, obj.targetNpcId);
     } else if (obj.beatId) {
       worldHud.openStoryBeat(obj.beatId);
     } else if (obj.targetSpot) {
