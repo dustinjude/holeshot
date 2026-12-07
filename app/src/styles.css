@@ -827,6 +827,31 @@ html, body {
   box-shadow: 0 0 8px rgba(255, 198, 42, 0.9);
 }
 
+.w-top-btns {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.w-loc-btn {
+  pointer-events: auto;
+  padding: 6px 11px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 198, 42, 0.72);
+  background: linear-gradient(135deg, rgba(10, 38, 54, 0.94), rgba(14, 62, 78, 0.94));
+  color: var(--gold);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.w-loc-btn.is-sandbar {
+  border-color: rgba(36, 216, 230, 0.78);
+  color: var(--cyan);
+}
+
 .w-race-btn {
   pointer-events: auto;
   padding: 6px 13px;
@@ -839,6 +864,25 @@ html, body {
   font-size: 15px;
   letter-spacing: 0.08em;
   cursor: pointer;
+}
+
+.w-toast {
+  position: absolute;
+  top: calc(108px + var(--safe-t));
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 28px);
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: rgba(7, 22, 34, 0.94);
+  border: 1.5px solid var(--gold);
+  color: var(--foam);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  z-index: 18;
 }
 
 .w-perf {
@@ -1043,6 +1087,50 @@ html, body {
 
 .talk-done {
   width: 100%;
+}
+
+.talk-status {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255, 198, 42, 0.14);
+  border: 1px solid rgba(255, 198, 42, 0.42);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.talk-live-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.talk-live-in {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(5, 14, 22, 0.94);
+  color: var(--foam);
+  font: inherit;
+  font-size: 13px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.talk-live-btn {
+  flex-shrink: 0;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(36, 216, 230, 0.55);
+  background: rgba(36, 216, 230, 0.22);
+  color: var(--cyan);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
 }
 
 /* Story Cutscene Modal */
@@ -1423,4 +1511,395 @@ html, body {
 .ph-outfit span {
   font-size: 11px;
   color: var(--muted);
+}
+
+/* Live 3D Wardrobe Mirror dock (unobstructed upper 56% 3D Hero stage, zero backdrop-filter) */
+#worldHud.is-style-mirror .w-top,
+#worldHud.is-style-mirror .w-perf {
+  display: none;
+}
+
+.phone-backdrop.is-style-dock {
+  background: transparent;
+  pointer-events: none;
+  padding-top: 0;
+}
+
+.phone-backdrop.is-style-dock .phone-card {
+  pointer-events: auto;
+  height: min(42dvh, 368px);
+  background: rgba(7, 20, 30, 0.92);
+  border-color: rgba(36, 216, 230, 0.55);
+  box-shadow: 0 -10px 34px rgba(0, 0, 0, 0.55);
+}
+
+.phone-backdrop.is-style-dock .phone-head {
+  padding: 8px 12px;
+}
+
+.phone-backdrop.is-style-dock .phone-body {
+  padding: 9px 12px;
+  gap: 8px;
+}
+
+.ph-pose-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.ph-pose-row .chip {
+  flex: 1;
+  padding: 6px 6px;
+  font-size: 11.5px;
+  text-align: center;
+}
+
+.w-cruise-btn {
+  pointer-events: auto;
+  padding: 6px 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(36, 216, 230, 0.85);
+  background: linear-gradient(135deg, #10324a, #0e5874);
+  color: #e8fcff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+/* ==================== OPEN-BAY 3D BISCAYNE CRUISE HUD ==================== */
+#cruiseHud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 14;
+}
+
+.c-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: calc(10px + var(--safe-t)) 12px 0;
+}
+
+.c-speed-box {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: rgba(7, 22, 34, 0.90);
+  border: 1px solid rgba(36, 216, 230, 0.45);
+  min-width: 126px;
+}
+
+.c-k {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--cyan);
+}
+
+.c-mph-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.c-mph-row b {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 0.92;
+  color: var(--foam);
+}
+
+.c-mph-row small {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.c-air {
+  margin-left: 4px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--gold);
+  color: #071824;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+
+.c-boost-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.c-boost-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--cyan), var(--gold));
+  transform-origin: left center;
+}
+
+.c-top-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.c-top-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.c-pill {
+  pointer-events: auto;
+  padding: 5px 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(164, 224, 240, 0.45);
+  background: rgba(7, 22, 34, 0.92);
+  color: var(--foam);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.c-pill.is-pass {
+  border-color: rgba(255, 82, 134, 0.72);
+  color: #ff8fb3;
+}
+
+.c-dock-chip {
+  pointer-events: auto;
+  padding: 5px 9px;
+  border-radius: 99px;
+  border: 1px solid rgba(36, 216, 230, 0.6);
+  background: rgba(7, 24, 38, 0.92);
+  color: var(--cyan);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.c-dock-chip.is-gold {
+  border-color: rgba(255, 198, 42, 0.7);
+  color: var(--gold);
+}
+
+.c-dock-chip.is-grn {
+  border-color: rgba(45, 224, 139, 0.7);
+  color: var(--green);
+}
+
+.c-pass-bar {
+  pointer-events: auto;
+  margin: 8px 12px 0;
+  padding: 7px 8px;
+  border-radius: 12px;
+  background: rgba(7, 20, 32, 0.94);
+  border: 1px solid rgba(255, 82, 134, 0.55);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.c-pass-opt {
+  padding: 5px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: rgba(16, 38, 54, 0.92);
+  color: var(--foam);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
+.c-pass-opt.on {
+  background: #ff5286;
+  border-color: #ff8fb3;
+  color: #071824;
+}
+
+.c-flash {
+  position: absolute;
+  top: 26%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(7, 22, 34, 0.94);
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.c-dock-wrap {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: calc(124px + var(--safe-b));
+  display: flex;
+  justify-content: center;
+}
+
+.c-dock-btn {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 11px 20px;
+  border-radius: 14px;
+  background: rgba(7, 24, 36, 0.95);
+  border: 2px solid var(--gold);
+  color: var(--foam);
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
+}
+
+.c-turbo-btn {
+  pointer-events: auto;
+  position: absolute;
+  right: 14px;
+  bottom: calc(36px + var(--safe-b));
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: linear-gradient(135deg, rgba(255, 198, 42, 0.94), rgba(255, 112, 72, 0.94));
+  color: #071824;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.c-turbo-btn.on {
+  transform: scale(0.94);
+  background: linear-gradient(135deg, #24d8e6, #2de08b);
+  border-color: #ffffff;
+}
+
+.c-steer-hint {
+  position: absolute;
+  left: 12px;
+  right: 100px;
+  bottom: calc(40px + var(--safe-b));
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: rgba(242, 251, 252, 0.72);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+}
+
+/* Phase A / B / C Story Gate Chips, Refusals & District Doors */
+.gate-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.gate-chip.is-open {
+  background: rgba(45, 224, 139, 0.16);
+  border: 1px solid rgba(45, 224, 139, 0.55);
+  color: #2de08b;
+}
+
+.gate-chip.is-shut {
+  background: rgba(255, 76, 97, 0.16);
+  border: 1px solid rgba(255, 76, 97, 0.55);
+  color: #ff7a8a;
+}
+
+.talk-status {
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: rgba(36, 216, 230, 0.14);
+  border: 1px solid rgba(36, 216, 230, 0.38);
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.talk-status.is-refusal {
+  background: rgba(255, 66, 82, 0.18);
+  border-color: rgba(255, 66, 82, 0.68);
+  color: #ff8b97;
+}
+
+.ph-gate-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 6px 0 10px;
+}
+
+.gate-pill {
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: rgba(14, 34, 48, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.gate-pill b {
+  color: var(--foam);
+}
+
+.gate-pill.is-done {
+  border-color: rgba(45, 224, 139, 0.6);
+  background: rgba(45, 224, 139, 0.12);
+}
+
+.gate-pill.is-done b {
+  color: #2de08b;
+}
+
+.ph-dest.is-locked,
+.ph-person.is-locked {
+  opacity: 0.78;
+  border-color: rgba(255, 76, 97, 0.42);
+}
+
+.ph-dest.is-locked .pd-go,
+.ph-person.is-locked .pd-go {
+  background: rgba(255, 66, 82, 0.2);
+  color: #ff8b97;
+  border: 1px solid rgba(255, 66, 82, 0.45);
 }

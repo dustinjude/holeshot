@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="/n/assets/index-DV55XEYp.js"></script>
-  <link rel="stylesheet" crossorigin href="/n/assets/index-DeaIRj6d.css">
+  <script type="module" crossorigin src="/n/assets/index-16w-EhBq.js"></script>
+  <link rel="stylesheet" crossorigin href="/n/assets/index-CMHCrLZp.css">
 </head>
 <body>
   <canvas id="gl"></canvas>
@@ -34,11 +34,18 @@
           <span class="w-phone-lbl">PHONE</span>
           <span id="wPhoneMeta" class="w-phone-meta">D1 · DAWN · $6,000</span>
         </button>
-        <button id="wRaceBtn" class="w-race-btn" type="button">RACE</button>
+        <div class="w-top-btns">
+          <button id="wLocBtn" class="w-loc-btn" type="button">SANDBAR</button>
+          <button id="wCruiseBtn" class="w-cruise-btn" type="button">CRUISE</button>
+          <button id="wRaceBtn" class="w-race-btn" type="button">RACE</button>
+        </div>
       </div>
     </div>
 
     <div id="wPerf" class="perf-pill w-perf">60 FPS · 0 DRW</div>
+
+    <!-- Transient World Action Toast (Sandbar Arrival, Tiki Champagne Round, DJ Lighting Flip) -->
+    <div id="wToast" class="w-toast" hidden></div>
 
     <!-- Bottom Context Action Pill (when near an NPC, docked ski, or waterfront hotspot) -->
     <div id="wCtxWrap" class="w-ctx-wrap" hidden>
@@ -52,6 +59,42 @@
     <div id="wJoy" class="w-joy" hidden>
       <div id="wJoyKnob" class="w-joy-knob"></div>
     </div>
+  </div>
+
+  <!-- ==================== OPEN-BAY 3D BISCAYNE CRUISE HUD ==================== -->
+  <div id="cruiseHud" hidden>
+    <div class="c-top">
+      <div class="c-speed-box">
+        <span class="c-k">BISCAYNE FREE-ROAM</span>
+        <div class="c-mph-row"><b id="cMph">42</b><small>MPH</small><span id="cAir" class="c-air" hidden>AIR 14 FT</span></div>
+        <div class="c-boost-track"><div id="cBoostFill" class="c-boost-fill"></div></div>
+      </div>
+      <div class="c-top-right">
+        <div class="c-top-row">
+          <button id="cPassBtn" class="c-pill is-pass" type="button">PASS: VALE ▾</button>
+          <button id="cTimeBtn" class="c-pill" type="button">NOON</button>
+        </div>
+        <div class="c-top-row">
+          <button class="c-dock-chip" data-dock="basin" type="button">BASIN</button>
+          <button class="c-dock-chip is-gold" data-dock="sandbar" type="button">SANDBAR</button>
+          <button class="c-dock-chip is-grn" data-dock="stiltsville" type="button">STILTS</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="cPassBar" class="c-pass-bar" hidden></div>
+    <div id="cFlash" class="c-flash" hidden>BIG AIR · 18 FT · +$219!</div>
+    <div id="cPerf" class="perf-pill w-perf">60 FPS · 0 DRW</div>
+
+    <div id="cDockWrap" class="c-dock-wrap" hidden>
+      <button id="cDockBtn" class="c-dock-btn" type="button">
+        <span id="cDockTitle" class="w-ctx-title">DOCK AT HAULOVER SANDBAR</span>
+        <span id="cDockSub" class="w-ctx-sub">Step ashore onto the walkable 3D deck</span>
+      </button>
+    </div>
+
+    <button id="cTurboBtn" class="c-turbo-btn" type="button">TURBO</button>
+    <div class="c-steer-hint">HOLD LEFT / RIGHT TO CARVE · HIT GOLD RAMPS FOR BIG AIR</div>
   </div>
 
   <!-- In-World 3D Dialogue Card (keeps top 64% open for 3D photoreal character close-up!) -->

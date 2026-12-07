@@ -102,6 +102,9 @@ writeFileSync(join(STAGE, 'manifest.webmanifest'), JSON.stringify(manifest, null
 cpSync(join(ROOT, 'vendor/three.min.js'), join(STAGE, 'js/three.min.js'));
 cpSync(join(ROOT, 'vendor/GLTFLoader.js'), join(STAGE, 'js/GLTFLoader.js'));
 cpSync(src('icons'), join(STAGE, 'icons'), {recursive: true});
+if (!TEST && existsSync(join(ROOT, 'tools/next/lod.mjs')) && !existsSync(join(ROOT, 'models/people-lod/nico/12k/model.json'))) {
+  execFileSync(process.execPath, [join(ROOT, 'tools/next/lod.mjs'), 'all', '--head-err', '.012'], {cwd: ROOT, stdio: 'inherit'});
+}
 cpSync(join(ROOT, 'models'), join(STAGE, 'models'), {recursive: true});
 if (readdirSync(PACKS_TMP).length) cpSync(PACKS_TMP, join(STAGE, 'packs'), {recursive: true});
 rmSync(PACKS_TMP, {recursive: true, force: true});
@@ -109,7 +112,7 @@ rmSync(PACKS_TMP, {recursive: true, force: true});
 // The offline cache lists core files Plate One ships (skipping on-demand 3D hub cast, trophy, and optional ski-50)
 // and is named from a hash of their contents, so an installed copy picks up a new build by itself.
 const allFiles = walk(STAGE);
-const swFiles = allFiles.filter(f => !f.startsWith('models/people/') && !f.startsWith('models/hub/') && !f.startsWith('models/race/') && !f.startsWith('models/trophy/') && !f.startsWith('models/ski-50/'));
+const swFiles = allFiles.filter(f => !f.startsWith('models/people/') && !f.startsWith('models/people-lod/') && !f.startsWith('models/hub/') && !f.startsWith('models/sandbar/') && !f.startsWith('models/stiltsville/') && !f.startsWith('models/race/') && !f.startsWith('models/trophy/') && !f.startsWith('models/ski-50/'));
 const h = createHash('sha256');
 for (const f of swFiles) h.update(f).update(readFileSync(join(STAGE, f)));
 const version = 't-files-' + h.digest('hex').slice(0, 10);

@@ -163,7 +163,7 @@ async function downloadFile(url, dest) {
   fs.writeFileSync(dest, Buffer.from(await res.arrayBuffer()));
 }
 
-async function buildBody(charId, bodySheet, isMale, charCache, state) {
+async function buildBody(charId, bodySheet, isMale, charCache, state, bodyViews = 4) {
   const bodyGlb = path.join(charCache, "body_rigged.glb");
   if (fs.existsSync(bodyGlb) && fs.statSync(bodyGlb).size > 200_000) {
     console.log(`[${charId}] Reusing cached rigged body GLB`);
@@ -176,7 +176,7 @@ async function buildBody(charId, bodySheet, isMale, charCache, state) {
   const actionIds = isMale ? [30, 14, 64] : [1, 14, 64];
 
   if (!state.bodyGenTaskId) {
-    const imageUrls = sliceSheetToDataUrls(bodySheet, 4);
+    const imageUrls = sliceSheetToDataUrls(bodySheet, bodyViews);
     const endpoint = imageUrls.length > 1 ? "/openapi/v1/multi-image-to-3d" : "/openapi/v1/image-to-3d";
     const payload = {
       ...(imageUrls.length > 1 ? { image_urls: imageUrls } : { image_url: imageUrls[0] }),
@@ -232,7 +232,7 @@ async function buildBody(charId, bodySheet, isMale, charCache, state) {
   return bodyGlb;
 }
 
-async function buildHead(charId, headSheet, charCache, state) {
+async function buildHead(charId, headSheet, charCache, state, headViews = 3) {
   const headGlb = path.join(charCache, "head_hd.glb");
   if (fs.existsSync(headGlb) && fs.statSync(headGlb).size > 150_000) {
     console.log(`[${charId}] Reusing cached HD head GLB`);
@@ -240,7 +240,7 @@ async function buildHead(charId, headSheet, charCache, state) {
   }
 
   if (!state.headGenTaskId) {
-    const imageUrls = sliceSheetToDataUrls(headSheet, 3);
+    const imageUrls = sliceSheetToDataUrls(headSheet, headViews);
     const endpoint = imageUrls.length > 1 ? "/openapi/v1/multi-image-to-3d" : "/openapi/v1/image-to-3d";
     const payload = {
       ...(imageUrls.length > 1 ? { image_urls: imageUrls } : { image_url: imageUrls[0] }),
@@ -281,22 +281,22 @@ const MESHY_ONLY = process.argv.includes("--meshy-only");
 const GRAFT_ONLY = process.argv.includes("--graft-only");
 
 async function processCharacter(spec) {
-  const { id: charId, cacheKey, body: bodySheet, head: headSheet, gender = "female", keepBodyHair = false } = spec;
+  const { id: charId, cacheKey, body: bodySheet, head: headSheet, gender = "female", keepBodyHair = false, bodyViews = 4, headViews = 3 } = spec;
   const isMale = /^m/i.test(gender);
   const charCache = path.join(CACHE_ROOT, cacheKey || charId);
   fs.mkdirSync(charCache, { recursive: true });
   const stateFile = path.join(charCache, "state.json");
   const state = fs.existsSync(stateFile) ? JSON.parse(fs.readFileSync(stateFile, "utf8")) : { charId, gender, keepBodyHair };
 
-  console.log(`\n========== [${charId}] START (${gender}, keepBodyHair=${keepBodyHair}, cache=${cacheKey || charId}) ==========`);
+  console.log(`\n========== [${charId}] START (${gender}, keepBodyHair=${keepBodyHair}, bodyViews=${bodyViews}, headViews=${headViews}, cache=${cacheKey || charId}) ==========`);
   const bodyGlb = path.join(charCache, "body_rigged.glb");
   const headGlb = path.join(charCache, "head_hd.glb");
 
   if (!GRAFT_ONLY) {
     // Run Meshy 7.1 Body (+Rig+Anim) AND Dedicated Ultra-HD Head IN PARALLEL in the cloud!
     await Promise.all([
-      buildBody(charId, bodySheet, isMale, charCache, state),
-      buildHead(charId, headSheet, charCache, state),
+      buildBody(charId, bodySheet, isMale, charCache, state, bodyViews),
+      buildHead(charId, headSheet, charCache, state, headViews),
     ]);
     if (MESHY_ONLY) {
       console.log(`========== [${charId}] MESHY CLOUD READY (${charCache}) ==========\n`);

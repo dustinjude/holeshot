@@ -8,7 +8,27 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { clamp } from '../race/core.generated.js';
 import { buildCoastalEnv, type CoursePalette } from '../render/palettes.ts';
+import { characterGroundBounceHex, prepCharacterMaterials } from '../render/skinMaterial.ts';
 import type { CastDef, HeroOutfitId, SlotId, StoryBridge, WaterfrontSpot } from '../story/bridge.ts';
+import {
+  buildSandbarWorld,
+  isInsideSandbarWalkable,
+  SANDBAR_CAST_SPOTS,
+  sandbarGroundY,
+  sandbarZoneLabel,
+  type SandbarRig,
+} from './sandbar.ts';
+import {
+  buildStiltsvilleWorld,
+  isInsideStiltsvilleWalkable,
+  STILTSVILLE_CAST_SPOTS,
+  STILT_Z,
+  stiltsvilleGroundY,
+  stiltsvilleZoneLabel,
+  type StiltsvilleRig,
+} from './stiltsville.ts';
+
+export type WorldLocationId = 'basin' | 'sandbar' | 'stiltsville';
 
 interface TimePalette extends CoursePalette {
   glow: number;
@@ -203,10 +223,13 @@ interface RigIdleData {
   head: THREE.Bone | null;
 }
 
+type PersonLod = '25k' | '12k' | 'full';
+
 interface ActiveNpc {
   cast: CastDef;
   spot: WaterfrontSpot;
   isObjective: boolean;
+  lod: PersonLod;
   group: THREE.Group;
   rigRoot: THREE.Object3D | null;
   rigData: RigIdleData | null;
@@ -423,7 +446,11 @@ export class WaterfrontWorld {
   private rimLight = new THREE.DirectionalLight(0x88dcff, 0.55);
   private fog = new THREE.FogExp2(0xcef2f8, 0.0022);
 
-  // Environment meshes
+  // Environment containers (shared sky + 3-light rig across The Basin, Haulover Sandbar & Stiltsville!)
+  private location: WorldLocationId = 'basin';
+  private basinGroup = new THREE.Group();
+  private sandbarRig: SandbarRig | null = null;
+  private stiltsvilleRig: StiltsvilleRig | null = null;
   private skyMat!: THREE.ShaderMaterial;
   private waterMat!: THREE.ShaderMaterial;
   private deckMat!: THREE.MeshStandardMaterial;
@@ -436,7 +463,10 @@ export class WaterfrontWorld {
   private hotspotRings: Array<{ def: HotspotDef; ring: THREE.Mesh; proxy: THREE.Mesh }> = [];
   private walkTargetRing: THREE.Mesh;
   private pickTargets: THREE.Object3D[] = [];
+  private npcPickTargets: THREE.Object3D[] = [];
   private walkFloorMeshes: THREE.Object3D[] = [];
+  private rippleTimer = 0;
+  private rippleCursor = 0;
 
   // Playable 3D Hero
   private heroGroup = new THREE.Group();
@@ -445,11 +475,19 @@ export class WaterfrontWorld {
   private heroMixer: THREE.AnimationMixer | null = null;
   private heroWalkAct: THREE.AnimationAction | null = null;
   private heroRunAct: THREE.AnimationAction | null = null;
+  private heroDanceAct: THREE.AnimationAction | null = null;
   private heroOutfitLoaded: HeroOutfitId | null = null;
   public heroX = 0.0;
   public heroZ = 1.6;
   public heroYaw = 0.0; // 0 = facing +Z (toward south pier / Nico / bay)
   private heroSpeed = 0;
+
+  // Live 3D Wardrobe Mirror & Pose Studio state
+  private stylePreviewActive = false;
+  private stylePose: 'stand' | 'strut' | 'dance' = 'stand';
+  private styleSpinYaw = 0;
+  private styleAutoSpin = false;
+  private styleCamYaw = 0;
 
   // Active Waterfront NPCs
   private npcContainer = new THREE.Group();
@@ -485,6 +523,7 @@ export class WaterfrontWorld {
     this.waterNoiseTex = makeWaterNoiseTex();
 
     this.scene.add(this.hemiLight, this.sunLight, this.rimLight);
+    this.scene.add(this.basinGroup);
     this.scene.add(this.npcContainer);
     this.heroGroup.position.set(this.heroX, 0, this.heroZ);
     this.scene.add(this.heroGroup);
@@ -658,7 +697,7 @@ export class WaterfrontWorld {
     const water = new THREE.Mesh(new THREE.PlaneGeometry(420, 420, 48, 48), this.waterMat);
     water.rotation.x = -Math.PI / 2;
     water.position.y = -1.15;
-    this.scene.add(water);
+    this.basinGroup.add(water);
   }
 
   private buildDockAndArchitecture(): void {
@@ -678,7 +717,7 @@ export class WaterfrontWorld {
     const addWalkDeck = (w: number, d: number, x: number, z: number, mat: THREE.Material) => {
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.42, d), mat);
       m.position.set(x, -0.21, z);
-      this.scene.add(m);
+      this.basinGroup.add(m);
       this.walkFloorMeshes.push(m);
     };
     addWalkDeck(14.0, 21.6, 0, 1.0, this.deckMat); // Main Basin Pier
@@ -690,7 +729,7 @@ export class WaterfrontWorld {
     const wallMat = new THREE.MeshStandardMaterial({ color: '#4c5660', roughness: 0.85, metalness: 0.04 });
     const shore = new THREE.Mesh(new THREE.BoxGeometry(78, 1.3, 18), wallMat);
     shore.position.set(0, -0.78, -30.2);
-    this.scene.add(shore);
+    this.basinGroup.add(shore);
 
     // Painted yellow safety stripe separating Bay 7 apron from Basin pier
     const stripe = new THREE.Mesh(
@@ -698,14 +737,14 @@ export class WaterfrontWorld {
       new THREE.MeshBasicMaterial({ color: '#f0c438' })
     );
     stripe.position.set(0, 0.012, -9.8);
-    this.scene.add(stripe);
+    this.basinGroup.add(stripe);
 
     // Timber curbs along open water edges
     const timberMat = new THREE.MeshStandardMaterial({ color: '#3b2b1e', roughness: 0.76, metalness: 0.04 });
     const addCurb = (w: number, d: number, cx: number, cz: number) => {
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.16, d), timberMat);
       m.position.set(cx, 0.08, cz);
-      this.scene.add(m);
+      this.basinGroup.add(m);
     };
     addCurb(0.28, 5.2, -6.86, 9.2);
     addCurb(0.28, 8.4, 6.86, 7.5);
@@ -723,7 +762,7 @@ export class WaterfrontWorld {
     );
     ramp.position.set(0, -0.5, 12.9);
     ramp.rotation.x = 0.34;
-    this.scene.add(ramp);
+    this.basinGroup.add(ramp);
 
     // Pilings & perimeter dock lanterns
     const pileGeo = new THREE.CylinderGeometry(0.2, 0.23, 2.5, 10);
@@ -737,14 +776,14 @@ export class WaterfrontWorld {
     pileCoords.forEach(([px, pz], idx) => {
       const p = new THREE.Mesh(pileGeo, timberMat);
       p.position.set(px, -0.25, pz);
-      this.scene.add(p);
+      this.basinGroup.add(p);
       const cap = new THREE.Mesh(capGeo, capMat);
       cap.position.set(px, 1.02, pz);
-      this.scene.add(cap);
+      this.basinGroup.add(cap);
       if (idx % 2 === 0) {
         const bulb = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.18, 8), this.lampMat);
         bulb.position.set(px, 0.88, pz);
-        this.scene.add(bulb);
+        this.basinGroup.add(bulb);
       }
     });
 
@@ -756,7 +795,7 @@ export class WaterfrontWorld {
       for (const sx of [-6.8, 6.8]) {
         const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.07, 5.2, 6), postMat);
         pole.position.set(sx, 2.6, sz);
-        this.scene.add(pole);
+        this.basinGroup.add(pole);
       }
       const pts: THREE.Vector3[] = [];
       for (let s = 0; s <= 10; s++) {
@@ -767,11 +806,11 @@ export class WaterfrontWorld {
         if (s > 0 && s < 10) {
           const b = new THREE.Mesh(bulbGeo, this.lampMat);
           b.position.set(bx, by - 0.09, sz);
-          this.scene.add(b);
+          this.basinGroup.add(b);
         }
       }
       const wire = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 14, 0.018, 4, false), wireMat);
-      this.scene.add(wire);
+      this.basinGroup.add(wire);
     }
 
     // Pulsing neon EQ bars for East Sound Stage
@@ -782,7 +821,7 @@ export class WaterfrontWorld {
         new THREE.MeshBasicMaterial({ color: eqCols[i] })
       );
       bar.position.set(11.15, 0.74, -6.2 + (i - 2) * 0.19);
-      this.scene.add(bar);
+      this.basinGroup.add(bar);
       this.eqBars.push({ mesh: bar, phase: i * 1.15 + 0.4 });
     }
 
@@ -800,7 +839,7 @@ export class WaterfrontWorld {
       );
       ring.rotation.x = -Math.PI / 2;
       ring.position.set(def.x, 0.025, def.z);
-      this.scene.add(ring);
+      this.basinGroup.add(ring);
 
       const proxy = new THREE.Mesh(
         new THREE.CylinderGeometry(1.3, 1.3, 2.0, 8),
@@ -808,7 +847,7 @@ export class WaterfrontWorld {
       );
       proxy.position.set(def.x, 1.0, def.z);
       proxy.userData.pick = { kind: 'hotspot', id: def.id, x: def.x, z: def.z };
-      this.scene.add(proxy);
+      this.basinGroup.add(proxy);
       this.pickTargets.push(proxy);
       this.hotspotRings.push({ def, ring, proxy });
     }
@@ -831,7 +870,7 @@ export class WaterfrontWorld {
         cl.position.set(cfg.x, cfg.y, cfg.z);
         cl.rotation.y = cfg.ry;
         cl.scale.set(cfg.sx, cfg.sy, 1.0);
-        this.scene.add(cl);
+        this.basinGroup.add(cl);
       }
     }).catch(() => {});
 
@@ -845,7 +884,7 @@ export class WaterfrontWorld {
         cl.position.set(cfg.x, -1.12, cfg.z);
         cl.rotation.y = cfg.ry;
         cl.scale.setScalar(cfg.sc);
-        this.scene.add(cl);
+        this.basinGroup.add(cl);
         this.yachts.push({ obj: cl, baseY: -1.12, phase: cfg.ph });
       }
     }).catch(() => {});
@@ -866,7 +905,7 @@ export class WaterfrontWorld {
         cl.position.set(x, -0.05, z);
         cl.rotation.y = ry;
         cl.scale.setScalar(sc);
-        this.scene.add(cl);
+        this.basinGroup.add(cl);
         this.palms.push({ obj: cl, phase: ry * 1.7 });
       }
     }).catch(() => {});
@@ -874,7 +913,7 @@ export class WaterfrontWorld {
     // Your docked Miami #40 Ski floating right beside the South Launch Slip!
     this.dockedSki.position.set(0, -1.04, 14.0);
     this.dockedSki.rotation.y = 0.28;
-    this.scene.add(this.dockedSki);
+    this.basinGroup.add(this.dockedSki);
     this.loader.load('/models/ski-miami/model.json', gl => {
       const m = gl.scene;
       m.traverse(o => {
@@ -943,39 +982,48 @@ export class WaterfrontWorld {
         cl.position.set(x, y, z);
         cl.rotation.y = ry;
         cl.scale.setScalar(scale);
-        this.scene.add(cl);
+        this.basinGroup.add(cl);
       })
       .catch(() => {});
   }
 
-  private loadPersonAsset(modelId: string, gender: 'male' | 'female'): Promise<LoadedPersonAsset> {
-    const key = `${modelId}:${gender}`;
+  private async loadGlbWithFallback(urls: string[]): Promise<{ gl: Awaited<ReturnType<GLTFLoader['loadAsync']>>; usedUrl: string }> {
+    let lastErr: unknown;
+    for (const u of urls) {
+      try {
+        const gl = await this.loader.loadAsync(u);
+        return { gl, usedUrl: u };
+      } catch (e) {
+        lastErr = e;
+      }
+    }
+    throw lastErr || new Error('Failed to load model');
+  }
+
+  private loadPersonAsset(
+    modelId: string,
+    gender: 'male' | 'female',
+    lod: PersonLod = '25k',
+    heightOverride?: number
+  ): Promise<LoadedPersonAsset> {
+    const targetH = heightOverride ?? (gender === 'male' ? 1.84 : 1.74);
+    const key = `${modelId}:${gender}:${lod}:${targetH.toFixed(2)}`;
     const cached = this.personCache.get(key);
     if (cached) return cached;
-    const p = this.loader.loadAsync(`/models/people/${modelId}/model.json`).then(gl => {
+    const urls =
+      lod === '12k'
+        ? [
+            `/models/people-lod/${modelId}/12k/model.json`,
+            `/models/people-lod/${modelId}/25k/model.json`,
+            `/models/people/${modelId}/model.json`,
+          ]
+        : lod === '25k'
+          ? [`/models/people-lod/${modelId}/25k/model.json`, `/models/people/${modelId}/model.json`]
+          : [`/models/people/${modelId}/model.json`];
+
+    const p = this.loadGlbWithFallback(urls).then(({ gl }) => {
       const root = gl.scene;
-      root.traverse(o => {
-        if ((o as THREE.Mesh).isMesh || (o as THREE.SkinnedMesh).isSkinnedMesh) {
-          o.frustumCulled = false;
-          const mesh = o as THREE.Mesh;
-          const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-          for (const mat of mats) {
-            if (!mat) continue;
-            const std = mat as THREE.MeshStandardMaterial;
-            if (std.map) {
-              std.map.colorSpace = THREE.SRGBColorSpace;
-              std.map.anisotropy = this.maxAniso;
-            }
-            if (typeof std.roughness === 'number') std.roughness = clamp(std.roughness, 0.46, 0.74);
-            if (typeof std.metalness === 'number' && std.metalness > 0.22) std.metalness = 0.22;
-            if (this.envTex) {
-              std.envMap = this.envTex;
-              std.envMapIntensity = 0.42;
-            }
-            std.needsUpdate = true;
-          }
-        }
-      });
+      prepCharacterMaterials(root, this.envTex, this.maxAniso);
       root.updateMatrixWorld(true);
       let bMinY = Infinity;
       let bMaxY = -Infinity;
@@ -987,7 +1035,6 @@ export class WaterfrontWorld {
           if (bv.y > bMaxY) bMaxY = bv.y;
         }
       });
-      const targetH = gender === 'male' ? 1.84 : 1.74;
       let sc = 1;
       let yOff = 0;
       if (Number.isFinite(bMinY) && bMaxY - bMinY > 0.4) {
@@ -1009,13 +1056,13 @@ export class WaterfrontWorld {
 
     this.sunLight.position.set(pal.sun[0] * 40, pal.sun[1] * 40, pal.sun[2] * 40);
     this.sunLight.color.set(pal.sunCol || '#fff4de');
-    this.sunLight.intensity = (pal.sunI ?? 0.85) * 2.15;
+    this.sunLight.intensity = (pal.sunI ?? 0.85) * 1.95;
     this.hemiLight.color.set(pal.ambientTint);
-    this.hemiLight.groundColor.set(pal.shal).lerp(new THREE.Color('#ffffff'), 0.22);
-    this.hemiLight.intensity = (pal.hemiI ?? 0.85) * 1.15;
+    this.hemiLight.groundColor.set(characterGroundBounceHex(slot));
+    this.hemiLight.intensity = (pal.hemiI ?? 0.85) * 1.18;
     this.rimLight.position.set(-pal.sun[0] * 30, 18, -pal.sun[2] * 30);
-    this.rimLight.color.set(slot === 'n' ? '#46e2ff' : slot === 'e' ? '#ff749c' : '#a8e6ff');
-    this.rimLight.intensity = slot === 'n' ? 1.24 : slot === 'e' ? 0.62 : 0.48;
+    this.rimLight.color.set(slot === 'n' ? '#46e2ff' : slot === 'e' ? '#ff8498' : '#b4e4ff');
+    this.rimLight.intensity = slot === 'n' ? 1.12 : slot === 'e' ? 0.50 : 0.36;
 
     this.skyMat.uniforms.uTop.value.set(pal.skyTop);
     this.skyMat.uniforms.uBot.value.set(pal.skyBot);
@@ -1041,14 +1088,133 @@ export class WaterfrontWorld {
     if (this.envTex) this.envTex.dispose();
     this.envTex = buildCoastalEnv(this.renderer, pal);
     this.scene.environment = this.envTex;
+    this.syncSandbarAtmosphere(slot);
+    this.syncStiltsvilleAtmosphere(slot);
+  }
+
+  private syncStiltsvilleAtmosphere(slot: SlotId): void {
+    if (!this.stiltsvilleRig) return;
+    const pal = SLOT_PALETTES[slot] || SLOT_PALETTES.e;
+    const wm = this.stiltsvilleRig.waterMat;
+    wm.uniforms.uDeep.value.set(pal.deep);
+    wm.uniforms.uShal.value.set(pal.shal);
+    wm.uniforms.uZen.value.set(pal.zen);
+    wm.uniforms.uHor.value.set(pal.hor);
+    wm.uniforms.uSun.value.set(pal.sun[0], pal.sun[1], pal.sun[2]).normalize();
+    wm.uniforms.uSunCol.value.set(pal.sunCol || '#fff4de');
+    wm.uniforms.uFogCol.value.set(pal.hor);
+    wm.uniforms.uFogD.value = pal.fog * 0.90;
+    wm.uniforms.uGlow.value = pal.glow;
+  }
+
+  private syncSandbarAtmosphere(slot: SlotId): void {
+    if (!this.sandbarRig) return;
+    const pal = SLOT_PALETTES[slot] || SLOT_PALETTES.a;
+    const wm = this.sandbarRig.waterMat;
+    wm.uniforms.uDeep.value.set(pal.deep);
+    wm.uniforms.uShal.value.set(pal.shal);
+    wm.uniforms.uZen.value.set(pal.zen);
+    wm.uniforms.uHor.value.set(pal.hor);
+    wm.uniforms.uSun.value.set(pal.sun[0], pal.sun[1], pal.sun[2]).normalize();
+    wm.uniforms.uSunCol.value.set(pal.sunCol || '#fff4de');
+    wm.uniforms.uFogCol.value.set(pal.hor);
+    wm.uniforms.uFogD.value = pal.fog * 0.92;
+    wm.uniforms.uGlow.value = pal.glow;
+
+    // Yacht party spotlight cones glow gently at Sunset and pop at Night!
+    const beamOp = slot === 'n' ? 0.16 : slot === 'e' ? 0.09 : 0.015;
+    for (const b of this.sandbarRig.partyBeams) {
+      (b.material as THREE.MeshBasicMaterial).opacity = beamOp;
+      b.visible = beamOp > 0.02;
+    }
+  }
+
+  public getLocation(): WorldLocationId {
+    return this.location;
+  }
+
+  public presentCastIds(): string[] {
+    return this.npcs.map(n => n.cast.id);
+  }
+
+  public activeCastList(): Array<{ cast: CastDef; spot: WaterfrontSpot; isObjective: boolean }> {
+    return this.npcs.map(n => ({ cast: n.cast, spot: n.spot, isObjective: n.isObjective }));
+  }
+
+  private groundY(x: number, z: number): number {
+    if (this.location === 'sandbar') return sandbarGroundY(x, z);
+    if (this.location === 'stiltsville') return stiltsvilleGroundY(x, z);
+    return 0;
+  }
+
+  private canWalk(x: number, z: number): boolean {
+    if (this.location === 'sandbar') return isInsideSandbarWalkable(x, z);
+    if (this.location === 'stiltsville') return isInsideStiltsvilleWalkable(x, z);
+    return isInsideWalkable(x, z);
+  }
+
+  public setLocation(loc: WorldLocationId, spawn?: { x: number; z: number; yaw?: number }): void {
+    if (loc === 'sandbar' && !this.sandbarRig) {
+      this.sandbarRig = buildSandbarWorld(
+        this.loader,
+        this.waterNoiseTex,
+        this.maxAniso,
+        () => this.envTex,
+        name => this.loadHubProp(name)
+      );
+      this.scene.add(this.sandbarRig.group);
+      this.syncSandbarAtmosphere(this.bridge.state.slot);
+    } else if (loc === 'stiltsville' && !this.stiltsvilleRig) {
+      this.stiltsvilleRig = buildStiltsvilleWorld(
+        this.loader,
+        this.waterNoiseTex,
+        this.maxAniso,
+        () => this.envTex,
+        name => this.loadHubProp(name)
+      );
+      this.scene.add(this.stiltsvilleRig.group);
+      this.syncStiltsvilleAtmosphere(this.bridge.state.slot);
+    }
+    this.location = loc;
+    this.basinGroup.visible = loc === 'basin';
+    if (this.sandbarRig) this.sandbarRig.group.visible = loc === 'sandbar';
+    if (this.stiltsvilleRig) this.stiltsvilleRig.group.visible = loc === 'stiltsville';
+
+    this.talkTargetId = null;
+    this.walkGoal = null;
+    this.walkTargetRing.visible = false;
+
+    if (loc === 'sandbar') {
+      this.heroX = spawn?.x ?? 0.0;
+      this.heroZ = spawn?.z ?? -9.6;
+      this.heroYaw = spawn?.yaw ?? 0.0;
+      this.camYaw = 0.05;
+      this.camPitch = 0.21;
+    } else if (loc === 'stiltsville') {
+      this.heroX = spawn?.x ?? 0.0;
+      this.heroZ = spawn?.z ?? -1.6;
+      this.heroYaw = spawn?.yaw ?? 0.0;
+      this.camYaw = 0.04;
+      this.camPitch = 0.20;
+    } else {
+      this.heroX = spawn?.x ?? 0.0;
+      this.heroZ = spawn?.z ?? 1.6;
+      this.heroYaw = spawn?.yaw ?? 0.0;
+      this.camYaw = 0.08;
+      this.camPitch = 0.24;
+    }
+    this.heroGroup.position.set(this.heroX, this.groundY(this.heroX, this.heroZ), this.heroZ);
+    this.heroGroup.rotation.y = this.heroYaw;
+    this.snapCamera();
+    this.syncCastForCurrentSlot();
   }
 
   public syncHeroOutfit(outfit: HeroOutfitId): void {
     if (this.heroOutfitLoaded === outfit) return;
     this.heroOutfitLoaded = outfit;
-    const gender: 'male' | 'female' = outfit === 'hero-f1' || outfit === 'hero-f2' ? 'female' : 'male';
+    const gender: 'male' | 'female' = outfit.startsWith('hero-f') ? 'female' : 'male';
     const want = outfit;
-    this.loadPersonAsset(outfit, gender)
+    this.loadPersonAsset(outfit, gender, '25k')
       .then(asset => {
         if (this.heroOutfitLoaded !== want) return;
         if (this.heroRig) {
@@ -1065,6 +1231,7 @@ export class WaterfrontWorld {
 
         const walkClip = asset.clips.find(c => /walk/i.test(c.name)) || asset.clips[0];
         const runClip = asset.clips.find(c => /run/i.test(c.name)) || walkClip;
+        const danceClip = asset.clips.find(c => /dance/i.test(c.name)) || null;
         // Extract natural planted standing pose with relaxed arms before attaching persistent mixer
         this.heroRigData = extractIdleRigData(clone, walkClip);
 
@@ -1072,6 +1239,7 @@ export class WaterfrontWorld {
         this.heroMixer = mixer;
         this.heroWalkAct = walkClip ? mixer.clipAction(walkClip) : null;
         this.heroRunAct = runClip ? mixer.clipAction(runClip) : null;
+        this.heroDanceAct = danceClip ? mixer.clipAction(danceClip) : null;
         if (this.heroWalkAct) {
           this.heroWalkAct.play();
           this.heroWalkAct.setEffectiveWeight(1.0);
@@ -1080,21 +1248,64 @@ export class WaterfrontWorld {
           this.heroRunAct.play();
           this.heroRunAct.setEffectiveWeight(0.0);
         }
+        if (this.heroDanceAct) {
+          this.heroDanceAct.play();
+          this.heroDanceAct.setEffectiveWeight(0.0);
+        }
       })
       .catch(() => {});
   }
 
+  private attachNpcRig(rec: ActiveNpc, asset: LoadedPersonAsset, idx: number): void {
+    if (rec.rigRoot) {
+      rec.group.remove(rec.rigRoot);
+      rec.rigRoot = null;
+    }
+    const cl = SkeletonUtils.clone(asset.scene);
+    cl.scale.setScalar(asset.scale);
+    cl.position.y = asset.yOffset;
+    cl.userData.baseY = asset.yOffset;
+    rec.group.add(cl);
+    rec.rigRoot = cl;
+    const danceClip = asset.clips.find(c => /dance/i.test(c.name));
+    const walkClip = asset.clips.find(c => /walk/i.test(c.name)) || asset.clips[0];
+    rec.rigData = extractIdleRigData(cl, walkClip);
+    rec.mixer = null;
+    rec.isDancing = false;
+    if (rec.spot.preferDance && danceClip) {
+      const mixer = new THREE.AnimationMixer(cl);
+      rec.mixer = mixer;
+      rec.isDancing = true;
+      const act = mixer.clipAction(danceClip);
+      act.play();
+      act.setEffectiveTimeScale(0.76);
+      act.setEffectiveWeight(1.0);
+      mixer.update((idx * 0.67) % 2.4);
+    }
+  }
+
   public syncCastForCurrentSlot(): void {
-    const present = this.bridge.presentOnWaterfront();
-    const key = `${this.bridge.state.slot}:${this.bridge.state.openingStep}:${present.map(p => p.cast.id + (p.isObjective ? '*' : '')).join(',')}`;
+    const present: Array<{ cast: CastDef; spot: WaterfrontSpot; isObjective: boolean }> =
+      this.location === 'sandbar'
+        ? SANDBAR_CAST_SPOTS.flatMap(entry => {
+            const c = this.bridge.getCast(entry.id);
+            return c ? [{ cast: c, spot: entry.spot, isObjective: entry.id === 'chloe' || entry.id === 'amara' }] : [];
+          })
+        : this.location === 'stiltsville'
+          ? STILTSVILLE_CAST_SPOTS.flatMap(entry => {
+              const c = this.bridge.getCast(entry.id);
+              return c ? [{ cast: c, spot: entry.spot, isObjective: entry.id === 'boyd' || entry.id === 'camille' }] : [];
+            })
+          : this.bridge.presentOnWaterfront();
+
+    const key = `${this.location}:${this.bridge.state.slot}:${this.bridge.state.openingStep}:${present.map(p => p.cast.id + (p.isObjective ? '*' : '')).join(',')}`;
     if (key === this.loadedSlotKey) return;
     this.loadedSlotKey = key;
 
     // Clear previous NPC visual containers & proxies cleanly
     for (const n of this.npcs) {
       this.npcContainer.remove(n.group);
-      const pi = this.pickTargets.indexOf(n.proxy);
-      if (pi >= 0) this.pickTargets.splice(pi, 1);
+      this.scene.remove(n.proxy);
       n.ring.geometry.dispose();
       (n.ring.material as THREE.Material).dispose();
       n.proxy.geometry.dispose();
@@ -1105,28 +1316,31 @@ export class WaterfrontWorld {
       }
     }
     this.npcs = [];
+    this.npcPickTargets = [];
 
     present.forEach(({ cast, spot, isObjective }, idx) => {
+      const gy = this.groundY(spot.x, spot.z);
       const g = new THREE.Group();
-      g.position.set(spot.x, 0, spot.z);
+      g.position.set(spot.x, gy, spot.z);
       g.rotation.y = spot.yaw;
 
+      const showBeacon = this.location === 'basin' && isObjective;
       const ring = new THREE.Mesh(
         new THREE.RingGeometry(0.58, 0.72, 24),
         new THREE.MeshBasicMaterial({
-          color: isObjective ? '#ffc62a' : cast.accent,
+          color: showBeacon ? '#ffc62a' : cast.accent,
           transparent: true,
-          opacity: isObjective ? 0.78 : 0.42,
+          opacity: showBeacon ? 0.78 : 0.42,
           side: THREE.DoubleSide,
           depthWrite: false,
         })
       );
       ring.rotation.x = -Math.PI / 2;
-      ring.position.y = 0.025;
+      ring.position.y = Math.max(0.025, gy < 0 ? -gy + 0.025 : 0.025);
       g.add(ring);
 
       let beacon: THREE.Mesh | null = null;
-      if (isObjective) {
+      if (showBeacon) {
         beacon = new THREE.Mesh(
           new THREE.OctahedronGeometry(0.22, 0),
           new THREE.MeshBasicMaterial({ color: '#ffc62a' })
@@ -1139,16 +1353,19 @@ export class WaterfrontWorld {
         new THREE.CylinderGeometry(0.55, 0.55, 1.9, 8),
         new THREE.MeshBasicMaterial({ visible: false })
       );
-      proxy.position.set(spot.x, 0.95, spot.z);
+      proxy.position.set(spot.x, gy + 0.95, spot.z);
       proxy.userData.pick = { kind: 'npc', id: cast.id, x: spot.x, z: spot.z };
       this.scene.add(proxy);
-      this.pickTargets.push(proxy);
+      this.npcPickTargets.push(proxy);
       this.npcContainer.add(g);
 
+      // Highlighted headliners load crisp 25k immediately; ambient cast loads phone-fast 12k
+      const initialLod: PersonLod = isObjective ? '25k' : '12k';
       const rec: ActiveNpc = {
         cast,
         spot,
-        isObjective,
+        isObjective: showBeacon,
+        lod: initialLod,
         group: g,
         rigRoot: null,
         rigData: null,
@@ -1164,28 +1381,11 @@ export class WaterfrontWorld {
       this.npcs.push(rec);
 
       const snapKey = key;
-      this.loadPersonAsset(cast.model3d, cast.gender)
+      this.loadPersonAsset(cast.model3d, cast.gender, initialLod, cast.height)
         .then(asset => {
           if (this.loadedSlotKey !== snapKey) return;
-          const cl = SkeletonUtils.clone(asset.scene);
-          cl.scale.setScalar(asset.scale);
-          cl.position.y = asset.yOffset;
-          cl.userData.baseY = asset.yOffset;
-          g.add(cl);
-          rec.rigRoot = cl;
-          const danceClip = asset.clips.find(c => /dance/i.test(c.name));
-          const walkClip = asset.clips.find(c => /walk/i.test(c.name)) || asset.clips[0];
-          rec.rigData = extractIdleRigData(cl, walkClip);
-          if (spot.preferDance && danceClip) {
-            const mixer = new THREE.AnimationMixer(cl);
-            rec.mixer = mixer;
-            rec.isDancing = true;
-            const act = mixer.clipAction(danceClip);
-            act.play();
-            act.setEffectiveTimeScale(0.76);
-            act.setEffectiveWeight(1.0);
-            mixer.update((idx * 0.67) % 2.4);
-          }
+          if (rec.lod !== initialLod && rec.rigRoot) return;
+          this.attachNpcRig(rec, asset, idx);
         })
         .catch(() => {});
     });
@@ -1193,12 +1393,84 @@ export class WaterfrontWorld {
 
   public setTalkTarget(npcId: string | null): void {
     this.talkTargetId = npcId;
-    if (npcId) this.walkGoal = null;
+    if (npcId) {
+      this.walkGoal = null;
+      const idx = this.npcs.findIndex(n => n.cast.id === npcId);
+      const rec = idx >= 0 ? this.npcs[idx] : null;
+      if (rec) {
+        const dHero = Math.hypot(rec.spot.x - this.heroX, rec.spot.z - this.heroZ);
+        if (dHero > 0.4 && dHero < 6.5) {
+          rec.yaw = Math.atan2(this.heroX - rec.spot.x, this.heroZ - rec.spot.z);
+        } else {
+          rec.yaw = rec.baseYaw;
+        }
+        rec.group.rotation.y = rec.yaw;
+        const dCam = Math.hypot(rec.spot.x - this.camPos.x, rec.spot.z - this.camPos.z);
+        if (dCam > 3.5) {
+          const gy = this.groundY(rec.spot.x, rec.spot.z);
+          const h = rec.cast.height ?? (rec.cast.gender === 'male' ? 1.84 : 1.74);
+          const fwdX = Math.sin(rec.yaw);
+          const fwdZ = Math.cos(rec.yaw);
+          const rightX = -fwdZ;
+          const rightZ = fwdX;
+          this.camPos.set(rec.spot.x + fwdX * 1.56 + rightX * 0.18, gy + h * 0.87, rec.spot.z + fwdZ * 1.56 + rightZ * 0.18);
+          this.camLook.set(rec.spot.x, gy + h * 0.75, rec.spot.z);
+          this.camera.position.copy(this.camPos);
+          this.camera.lookAt(this.camLook);
+        }
+        if (rec.lod === '12k') {
+          rec.lod = '25k';
+          const snapKey = this.loadedSlotKey;
+          this.loadPersonAsset(rec.cast.model3d, rec.cast.gender, '25k', rec.cast.height)
+            .then(asset => {
+              if (this.loadedSlotKey !== snapKey) return;
+              this.attachNpcRig(rec, asset, idx);
+            })
+            .catch(() => {});
+        }
+      }
+    }
+  }
+
+  public setStylePreview(active: boolean, pose?: 'stand' | 'strut' | 'dance'): void {
+    const wasActive = this.stylePreviewActive;
+    this.stylePreviewActive = active;
+    if (pose) this.stylePose = pose;
+    if (active && !wasActive) {
+      this.walkGoal = null;
+      this.walkTargetRing.visible = false;
+      this.styleCamYaw = this.heroYaw;
+      this.styleSpinYaw = 0;
+      this.styleAutoSpin = false;
+    } else if (!active) {
+      this.styleAutoSpin = false;
+      this.styleSpinYaw = 0;
+    }
+  }
+
+  public nudgeStyleSpin(deltaRad: number): void {
+    if (!this.stylePreviewActive) return;
+    this.styleAutoSpin = false;
+    this.styleSpinYaw += deltaRad;
+  }
+
+  public toggleStyleSpin(): boolean {
+    if (!this.stylePreviewActive) return false;
+    this.styleAutoSpin = !this.styleAutoSpin;
+    return this.styleAutoSpin;
+  }
+
+  public lodSummary(): { location: WorldLocationId; hero: PersonLod; npcs: Array<{ id: string; lod: PersonLod }> } {
+    return {
+      location: this.location,
+      hero: '25k',
+      npcs: this.npcs.map(n => ({ id: n.cast.id, lod: n.lod })),
+    };
   }
 
   public walkToPoint(x: number, z: number, arriveNpcId?: string, arriveHotspotId?: string): void {
     this.walkGoal = { x, z, arriveNpcId, arriveHotspotId };
-    this.walkTargetRing.position.set(x, 0.03, z);
+    this.walkTargetRing.position.set(x, Math.max(0.03, this.groundY(x, z) + 0.03), z);
     this.walkTargetRing.visible = true;
   }
 
@@ -1206,7 +1478,7 @@ export class WaterfrontWorld {
     this.heroX = x;
     this.heroZ = z;
     this.heroYaw = yaw;
-    this.heroGroup.position.set(x, 0, z);
+    this.heroGroup.position.set(x, this.groundY(x, z), z);
     this.heroGroup.rotation.y = yaw;
     this.walkGoal = null;
     this.walkTargetRing.visible = false;
@@ -1230,8 +1502,17 @@ export class WaterfrontWorld {
     this.ndc.set(nx * 2 - 1, -(ny * 2 - 1));
     this.raycaster.setFromCamera(this.ndc, this.camera);
 
+    const activePicks = [
+      ...this.npcPickTargets,
+      ...(this.location === 'sandbar' && this.sandbarRig
+        ? this.sandbarRig.pickTargets
+        : this.location === 'stiltsville' && this.stiltsvilleRig
+          ? this.stiltsvilleRig.pickTargets
+          : this.pickTargets),
+    ];
+
     // 1. Check NPCs & hotspots first
-    const hits = this.raycaster.intersectObjects(this.pickTargets, false);
+    const hits = this.raycaster.intersectObjects(activePicks, false);
     if (hits.length) {
       const pick = hits[0].object.userData.pick as { kind: 'npc' | 'hotspot'; id: string; x: number; z: number } | undefined;
       if (pick) {
@@ -1239,13 +1520,12 @@ export class WaterfrontWorld {
         if (d <= 3.1) {
           return { kind: pick.kind, id: pick.id };
         }
-        // Walk cleanly up to 1.6m in front of them
         const ang = Math.atan2(this.heroX - pick.x, this.heroZ - pick.z);
         const tx = pick.x + Math.sin(ang) * 1.55;
         const tz = pick.z + Math.cos(ang) * 1.55;
         this.walkToPoint(
-          isInsideWalkable(tx, tz) ? tx : pick.x,
-          isInsideWalkable(tx, tz) ? tz : pick.z,
+          this.canWalk(tx, tz) ? tx : pick.x,
+          this.canWalk(tx, tz) ? tz : pick.z,
           pick.kind === 'npc' ? pick.id : undefined,
           pick.kind === 'hotspot' ? pick.id : undefined
         );
@@ -1253,11 +1533,17 @@ export class WaterfrontWorld {
       }
     }
 
-    // 2. Otherwise check walkable dock floor
-    const floorHits = this.raycaster.intersectObjects(this.walkFloorMeshes, false);
+    // 2. Otherwise check walkable floor (Basin dock, Haulover Sandbar + Superyacht, or Stiltsville Stilt-House)
+    const floors =
+      this.location === 'sandbar' && this.sandbarRig
+        ? this.sandbarRig.walkFloors
+        : this.location === 'stiltsville' && this.stiltsvilleRig
+          ? this.stiltsvilleRig.walkFloors
+          : this.walkFloorMeshes;
+    const floorHits = this.raycaster.intersectObjects(floors, false);
     if (floorHits.length) {
       const pt = floorHits[0].point;
-      if (isInsideWalkable(pt.x, pt.z)) {
+      if (this.canWalk(pt.x, pt.z)) {
         this.walkToPoint(pt.x, pt.z);
         return { kind: 'walk' };
       }
@@ -1270,7 +1556,7 @@ export class WaterfrontWorld {
     for (const n of this.npcs) {
       const d = Math.hypot(n.spot.x - this.heroX, n.spot.z - this.heroZ);
       if (d <= 3.2 && (!best || (n.isObjective && !best.isObjective) || d < best.dist)) {
-        const storyBeat = this.bridge.storyBeatForNpc(n.cast.id);
+        const storyBeat = this.location === 'basin' ? this.bridge.storyBeatForNpc(n.cast.id) : null;
         best = {
           kind: 'npc',
           id: n.cast.id,
@@ -1283,7 +1569,13 @@ export class WaterfrontWorld {
     }
     if (best) return best;
 
-    for (const { def } of this.hotspotRings) {
+    const hotspots =
+      this.location === 'sandbar' && this.sandbarRig
+        ? this.sandbarRig.hotspotRings
+        : this.location === 'stiltsville' && this.stiltsvilleRig
+          ? this.stiltsvilleRig.hotspotRings
+          : this.hotspotRings;
+    for (const { def } of hotspots) {
       const d = Math.hypot(def.x - this.heroX, def.z - this.heroZ);
       if (d <= def.radius && (!best || d < best.dist)) {
         best = {
@@ -1299,6 +1591,8 @@ export class WaterfrontWorld {
   }
 
   public currentZoneLabel(): string {
+    if (this.location === 'sandbar') return sandbarZoneLabel(this.heroX, this.heroZ);
+    if (this.location === 'stiltsville') return stiltsvilleZoneLabel(this.heroX, this.heroZ);
     if (this.heroZ < -10.0) return 'BAY 7 · PADDOCK APRON';
     if (this.heroX < -6.6) return 'CAFÉ SERENO · VELVET DECK';
     if (this.heroX > 6.6) return 'EAST JETTY · SOUND STAGE';
@@ -1306,16 +1600,17 @@ export class WaterfrontWorld {
   }
 
   public snapCamera(): void {
+    const heroY = this.groundY(this.heroX, this.heroZ);
     const sy = Math.sin(this.camYaw);
     const cy = Math.cos(this.camYaw);
     const sp = Math.sin(this.camPitch);
     const cp = Math.cos(this.camPitch);
     this.camPos.set(
       this.heroX - sy * cp * this.camDist,
-      1.35 + sp * this.camDist,
+      heroY + 1.35 + sp * this.camDist,
       this.heroZ - cy * cp * this.camDist
     );
-    this.camLook.set(this.heroX, 1.32, this.heroZ);
+    this.camLook.set(this.heroX, heroY + 1.32, this.heroZ);
     this.camera.position.copy(this.camPos);
     this.camera.lookAt(this.camLook);
   }
@@ -1328,29 +1623,57 @@ export class WaterfrontWorld {
     height: number
   ): { arrived?: { kind: 'npc' | 'hotspot'; id: string } } {
     this.clock += dt;
-    this.waterMat.uniforms.uT.value = this.clock;
     this.camera.aspect = width / Math.max(1, height);
     this.camera.fov = width < height ? 50 : 44;
     this.camera.updateProjectionMatrix();
 
-    // Animate yachts, palms, docked ski, and sound-stage EQ bars
-    for (const y of this.yachts) {
-      y.obj.position.y = y.baseY + Math.sin(this.clock * 1.15 + y.phase) * 0.09;
-      y.obj.rotation.z = Math.sin(this.clock * 0.85 + y.phase) * 0.025;
-      y.obj.rotation.x = Math.cos(this.clock * 0.72 + y.phase) * 0.018;
-    }
-    for (const p of this.palms) {
-      p.obj.rotation.z = Math.sin(this.clock * 1.1 + p.phase) * 0.024;
-    }
-    this.dockedSki.position.y = -1.04 + Math.sin(this.clock * 1.9) * 0.06;
-    this.dockedSki.rotation.z = Math.sin(this.clock * 1.35) * 0.04;
-    for (const eq of this.eqBars) {
-      const s = 0.45 + 1.15 * Math.pow(0.5 + 0.5 * Math.sin(this.clock * 6.5 + eq.phase), 1.6);
-      eq.mesh.scale.y = s;
-    }
-    for (const h of this.hotspotRings) {
-      const pulse = 1 + 0.06 * Math.sin(this.clock * 3.2 + h.def.x);
-      h.ring.scale.setScalar(pulse);
+    if (this.location === 'sandbar' && this.sandbarRig) {
+      const sb = this.sandbarRig;
+      sb.waterMat.uniforms.uT.value = this.clock;
+      for (const b of sb.bobbers) {
+        b.obj.position.y = b.baseY + Math.sin(this.clock * b.freq + b.phase) * b.amp;
+        b.obj.rotation.z = Math.sin(this.clock * b.freq * 0.78 + b.phase) * (b.roll ?? 0.018);
+      }
+      for (const eq of sb.eqBars) {
+        eq.mesh.scale.y = 0.45 + 1.35 * Math.pow(0.5 + 0.5 * Math.sin(this.clock * 7.2 + eq.phase), 1.5);
+      }
+      sb.partyBeams.forEach((beam, idx) => {
+        beam.rotation.z = Math.sin(this.clock * 0.85 + idx * 1.4) * 0.24;
+      });
+      for (const h of sb.hotspotRings) {
+        h.ring.scale.setScalar(1 + 0.06 * Math.sin(this.clock * 3.2 + h.def.x));
+      }
+    } else if (this.location === 'stiltsville' && this.stiltsvilleRig) {
+      const st = this.stiltsvilleRig;
+      st.waterMat.uniforms.uT.value = this.clock;
+      for (const b of st.bobbers) {
+        b.obj.position.y = b.baseY + Math.sin(this.clock * b.freq + b.phase) * b.amp;
+        b.obj.rotation.z = Math.sin(this.clock * b.freq * 0.78 + b.phase) * (b.roll ?? 0.018);
+      }
+      for (const h of st.hotspotRings) {
+        h.ring.scale.setScalar(1 + 0.06 * Math.sin(this.clock * 3.2 + h.def.x));
+      }
+    } else {
+      this.waterMat.uniforms.uT.value = this.clock;
+      // Animate Basin yachts, palms, docked ski, and sound-stage EQ bars
+      for (const y of this.yachts) {
+        y.obj.position.y = y.baseY + Math.sin(this.clock * 1.15 + y.phase) * 0.09;
+        y.obj.rotation.z = Math.sin(this.clock * 0.85 + y.phase) * 0.025;
+        y.obj.rotation.x = Math.cos(this.clock * 0.72 + y.phase) * 0.018;
+      }
+      for (const p of this.palms) {
+        p.obj.rotation.z = Math.sin(this.clock * 1.1 + p.phase) * 0.024;
+      }
+      this.dockedSki.position.y = -1.04 + Math.sin(this.clock * 1.9) * 0.06;
+      this.dockedSki.rotation.z = Math.sin(this.clock * 1.35) * 0.04;
+      for (const eq of this.eqBars) {
+        const s = 0.45 + 1.15 * Math.pow(0.5 + 0.5 * Math.sin(this.clock * 6.5 + eq.phase), 1.6);
+        eq.mesh.scale.y = s;
+      }
+      for (const h of this.hotspotRings) {
+        const pulse = 1 + 0.06 * Math.sin(this.clock * 3.2 + h.def.x);
+        h.ring.scale.setScalar(pulse);
+      }
     }
 
     // Hero movement (joystick / keyboard overrides tap-to-walk)
@@ -1359,7 +1682,7 @@ export class WaterfrontWorld {
     let vz = 0;
     const mag = Math.hypot(moveX, moveY);
 
-    if (!this.talkTargetId) {
+    if (!this.talkTargetId && !this.stylePreviewActive) {
       if (mag > 0.08) {
         this.walkGoal = null;
         this.walkTargetRing.visible = false;
@@ -1396,12 +1719,12 @@ export class WaterfrontWorld {
     if (spdNow > 0.05) {
       const nx = this.heroX + vx * dt;
       const nz = this.heroZ + vz * dt;
-      if (isInsideWalkable(nx, nz)) {
+      if (this.canWalk(nx, nz)) {
         this.heroX = nx;
         this.heroZ = nz;
-      } else if (isInsideWalkable(nx, this.heroZ)) {
+      } else if (this.canWalk(nx, this.heroZ)) {
         this.heroX = nx;
-      } else if (isInsideWalkable(this.heroX, nz)) {
+      } else if (this.canWalk(this.heroX, nz)) {
         this.heroZ = nz;
       } else if (this.walkGoal) {
         this.walkGoal = null;
@@ -1414,32 +1737,91 @@ export class WaterfrontWorld {
       this.heroYaw += dYaw * Math.min(1, dt * 10);
     }
 
-    this.heroGroup.position.set(this.heroX, 0, this.heroZ);
-    this.heroGroup.rotation.y = this.heroYaw;
-
-    // Smooth Hero Idle ⇄ Walk ⇄ Run blending (weights always sum to 1.0 so Mixamo A-pose never bleeds through)
-    const moveBlend = clamp(this.heroSpeed / 1.9, 0, 1);
-    if (this.heroMixer && moveBlend > 0.015) {
-      const runW = clamp((this.heroSpeed - 2.6) / 1.5, 0, 1);
-      if (this.heroWalkAct) {
-        this.heroWalkAct.setEffectiveWeight(this.heroRunAct && this.heroRunAct !== this.heroWalkAct ? 1 - runW : 1);
-        this.heroWalkAct.setEffectiveTimeScale(0.75 + moveBlend * 0.42);
-      }
-      if (this.heroRunAct && this.heroRunAct !== this.heroWalkAct) {
-        this.heroRunAct.setEffectiveWeight(runW);
-        this.heroRunAct.setEffectiveTimeScale(0.86 + runW * 0.25);
-      }
-      this.heroMixer.update(dt);
-      if (this.heroRigData && moveBlend < 0.999) {
-        applyIdlePoseWithLife(this.heroRigData, this.clock, 0, 1 - moveBlend);
-      }
-    } else if (this.heroRigData) {
-      applyIdlePoseWithLife(this.heroRigData, this.clock, 0, 1.0);
+    if (this.stylePreviewActive && this.styleAutoSpin) {
+      this.styleSpinYaw += dt * 0.92;
     }
-    if (this.heroRig) {
-      this.heroRig.position.y =
-        (moveBlend < 0.1 ? Math.sin(this.clock * 1.85) * 0.006 : 0) +
-        (this.heroRig.userData.baseY ?? 0);
+
+    const heroY = this.groundY(this.heroX, this.heroZ);
+    this.heroGroup.position.set(this.heroX, heroY, this.heroZ);
+    this.heroGroup.rotation.y = this.stylePreviewActive ? this.heroYaw + this.styleSpinYaw : this.heroYaw;
+
+    // Ankle-deep turquoise wading ripples whenever walking through Haulover Sandbar shallows!
+    if (this.location === 'sandbar' && this.sandbarRig) {
+      const ripples = this.sandbarRig.ripples;
+      if (heroY < -0.02 && this.heroSpeed > 0.35 && ripples.length > 0) {
+        this.rippleTimer -= dt;
+        if (this.rippleTimer <= 0) {
+          const r = ripples[this.rippleCursor % ripples.length];
+          this.rippleCursor = (this.rippleCursor + 1) % ripples.length;
+          r.age = 0.001;
+          r.mesh.position.set(this.heroX, 0.014, this.heroZ);
+          r.mesh.scale.setScalar(0.85);
+          r.mesh.visible = true;
+          this.rippleTimer = 0.26;
+        }
+      }
+      for (const r of ripples) {
+        if (r.age <= 0) continue;
+        r.age += dt;
+        if (r.age >= r.maxAge) {
+          r.age = 0;
+          r.mesh.visible = false;
+        } else {
+          const p = r.age / r.maxAge;
+          r.mesh.scale.setScalar(0.85 + p * 3.4);
+          (r.mesh.material as THREE.MeshBasicMaterial).opacity = 0.52 * (1 - p);
+        }
+      }
+    }
+
+    // Smooth Hero Idle ⇄ Walk ⇄ Run (or Live 3D Wardrobe Mirror Stand / Strut / Dance)
+    const moveBlend = clamp(this.heroSpeed / 1.9, 0, 1);
+    if (this.stylePreviewActive) {
+      if (this.stylePose === 'dance' && this.heroMixer && this.heroDanceAct) {
+        if (this.heroWalkAct) this.heroWalkAct.setEffectiveWeight(0);
+        if (this.heroRunAct && this.heroRunAct !== this.heroWalkAct) this.heroRunAct.setEffectiveWeight(0);
+        this.heroDanceAct.setEffectiveWeight(1.0);
+        this.heroDanceAct.setEffectiveTimeScale(0.84);
+        this.heroMixer.update(dt);
+      } else if (this.stylePose === 'strut' && this.heroMixer && this.heroWalkAct) {
+        if (this.heroDanceAct) this.heroDanceAct.setEffectiveWeight(0);
+        if (this.heroRunAct && this.heroRunAct !== this.heroWalkAct) this.heroRunAct.setEffectiveWeight(0);
+        this.heroWalkAct.setEffectiveWeight(1.0);
+        this.heroWalkAct.setEffectiveTimeScale(0.95);
+        this.heroMixer.update(dt);
+      } else if (this.heroRigData) {
+        if (this.heroDanceAct) this.heroDanceAct.setEffectiveWeight(0);
+        applyIdlePoseWithLife(this.heroRigData, this.clock, 0, 1.0);
+      }
+      if (this.heroRig) {
+        this.heroRig.position.y =
+          (this.stylePose === 'stand' ? Math.sin(this.clock * 1.85) * 0.006 : 0) +
+          (this.heroRig.userData.baseY ?? 0);
+      }
+    } else {
+      if (this.heroDanceAct) this.heroDanceAct.setEffectiveWeight(0);
+      if (this.heroMixer && moveBlend > 0.015) {
+        const runW = clamp((this.heroSpeed - 2.6) / 1.5, 0, 1);
+        if (this.heroWalkAct) {
+          this.heroWalkAct.setEffectiveWeight(this.heroRunAct && this.heroRunAct !== this.heroWalkAct ? 1 - runW : 1);
+          this.heroWalkAct.setEffectiveTimeScale(0.75 + moveBlend * 0.42);
+        }
+        if (this.heroRunAct && this.heroRunAct !== this.heroWalkAct) {
+          this.heroRunAct.setEffectiveWeight(runW);
+          this.heroRunAct.setEffectiveTimeScale(0.86 + runW * 0.25);
+        }
+        this.heroMixer.update(dt);
+        if (this.heroRigData && moveBlend < 0.999) {
+          applyIdlePoseWithLife(this.heroRigData, this.clock, 0, 1 - moveBlend);
+        }
+      } else if (this.heroRigData) {
+        applyIdlePoseWithLife(this.heroRigData, this.clock, 0, 1.0);
+      }
+      if (this.heroRig) {
+        this.heroRig.position.y =
+          (moveBlend < 0.1 ? Math.sin(this.clock * 1.85) * 0.006 : 0) +
+          (this.heroRig.userData.baseY ?? 0);
+      }
     }
 
     // Animate NPCs + turn cleanly toward player when nearby or talking
@@ -1461,9 +1843,13 @@ export class WaterfrontWorld {
       }
       const d = Math.hypot(n.spot.x - this.heroX, n.spot.z - this.heroZ);
       const wantYaw =
-        d < 4.5 || isTalking
-          ? Math.atan2(this.heroX - n.spot.x, this.heroZ - n.spot.z)
-          : n.baseYaw;
+        isTalking
+          ? d > 0.4 && d < 6.5
+            ? Math.atan2(this.heroX - n.spot.x, this.heroZ - n.spot.z)
+            : n.baseYaw
+          : d < 4.5
+            ? Math.atan2(this.heroX - n.spot.x, this.heroZ - n.spot.z)
+            : n.baseYaw;
       let dy = wantYaw - n.yaw;
       while (dy > Math.PI) dy -= Math.PI * 2;
       while (dy < -Math.PI) dy += Math.PI * 2;
@@ -1472,22 +1858,44 @@ export class WaterfrontWorld {
       if (isTalking) talkNpc = n;
     }
 
-    // Smooth camera (cinematic Ultra-HD portrait close-up during 3D dialogue vs third-person follow)
+    // Hide any bystander NPC within 4.5m of the speaker during 3D portrait talk so nobody photobombs the close-up!
+    for (const n of this.npcs) {
+      n.group.visible =
+        !talkNpc ||
+        n === talkNpc ||
+        Math.hypot(n.spot.x - talkNpc.spot.x, n.spot.z - talkNpc.spot.z) > 4.5;
+    }
+
+    // Smooth camera (cinematic portrait during 3D dialogue, full-body Live Wardrobe Mirror in Style tab, else third-person follow)
     this.heroGroup.visible = !talkNpc;
     const desiredPos = new THREE.Vector3();
     const desiredLook = new THREE.Vector3();
     if (talkNpc) {
-      // Frame the NPC's 60k Ultra-HD face & upper torso cleanly above the bottom dialogue card!
+      // Frame the speaker's 25k Ultra-HD face & upper torso cleanly above the bottom dialogue card, scaled to true height & deck elevation!
+      const talkGy = this.groundY(talkNpc.spot.x, talkNpc.spot.z);
+      const h = talkNpc.cast.height ?? (talkNpc.cast.gender === 'male' ? 1.84 : 1.74);
       const fwdX = Math.sin(talkNpc.yaw);
       const fwdZ = Math.cos(talkNpc.yaw);
       const rightX = -fwdZ;
       const rightZ = fwdX;
       desiredPos.set(
-        talkNpc.spot.x + fwdX * 1.48 + rightX * 0.24,
-        1.52,
-        talkNpc.spot.z + fwdZ * 1.48 + rightZ * 0.24
+        talkNpc.spot.x + fwdX * 1.56 + rightX * 0.18,
+        talkGy + h * 0.87,
+        talkNpc.spot.z + fwdZ * 1.56 + rightZ * 0.18
       );
-      desiredLook.set(talkNpc.spot.x, 1.32, talkNpc.spot.z);
+      desiredLook.set(talkNpc.spot.x, talkGy + h * 0.75, talkNpc.spot.z);
+    } else if (this.stylePreviewActive) {
+      // Live 3D Wardrobe Mirror: frame full Hero cleanly in upper 56% above the bottom Style dock (works on pier, sandbar & superyacht deck!)
+      const isPortrait = height > width;
+      const dist = isPortrait ? 4.25 : 3.15;
+      const fx = Math.sin(this.styleCamYaw);
+      const fz = Math.cos(this.styleCamYaw);
+      desiredPos.set(
+        this.heroX + fx * dist,
+        heroY + 1.12,
+        this.heroZ + fz * dist
+      );
+      desiredLook.set(this.heroX, heroY + (isPortrait ? 0.34 : 0.62), this.heroZ);
     } else {
       const sy = Math.sin(this.camYaw);
       const cy = Math.cos(this.camYaw);
@@ -1495,12 +1903,12 @@ export class WaterfrontWorld {
       const cp = Math.cos(this.camPitch);
       desiredPos.set(
         this.heroX - sy * cp * this.camDist,
-        Math.max(0.85, 1.38 + sp * this.camDist),
+        heroY + Math.max(0.85, 1.38 + sp * this.camDist),
         this.heroZ - cy * cp * this.camDist
       );
-      desiredLook.set(this.heroX, 1.28, this.heroZ);
+      desiredLook.set(this.heroX, heroY + 1.28, this.heroZ);
     }
-    const camAlpha = Math.min(1, dt * (talkNpc ? 6.5 : 8.0));
+    const camAlpha = Math.min(1, dt * (talkNpc || this.stylePreviewActive ? 7.0 : 8.0));
     this.camPos.lerp(desiredPos, camAlpha);
     this.camLook.lerp(desiredLook, camAlpha);
     this.camera.position.copy(this.camPos);
@@ -1511,18 +1919,38 @@ export class WaterfrontWorld {
 
   /** Draws crisp zero-DOM projected NPC nameplates & story beacons onto #ov canvas. */
   public drawOverlay(ctx: CanvasRenderingContext2D, width: number, height: number, dpr: number): void {
+    const hideLabels = Boolean(this.talkTargetId || this.stylePreviewActive);
+    if (ctx.canvas.hidden !== hideLabels) ctx.canvas.hidden = hideLabels;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, width, height);
-    if (this.talkTargetId) return;
+    if (hideLabels) return;
 
     this.camera.updateMatrixWorld();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
+    const drawBadge = (wx: number, wy: number, wz: number, txt: string, bg: string, fg: string) => {
+      this.proj.set(wx, wy, wz);
+      this.proj.project(this.camera);
+      if (this.proj.z < -1 || this.proj.z > 1) return;
+      const sx = (this.proj.x * 0.5 + 0.5) * width;
+      const sy = (-this.proj.y * 0.5 + 0.5) * height;
+      if (sx < 30 || sx > width - 30 || sy < 56 || sy > height - 68) return;
+      ctx.font = '800 11px Inter, sans-serif';
+      const pw = ctx.measureText(txt).width + 16;
+      ctx.fillStyle = bg;
+      ctx.beginPath();
+      ctx.roundRect(sx - pw / 2, sy - 11, pw, 22, 11);
+      ctx.fill();
+      ctx.fillStyle = fg;
+      ctx.fillText(txt, sx, sy + 0.5);
+    };
+
     for (const n of this.npcs) {
       const dist = Math.hypot(n.spot.x - this.heroX, n.spot.z - this.heroZ);
-      if (dist > 22 && !n.isObjective) continue;
-      this.proj.set(n.spot.x, n.isObjective ? 2.55 : 2.08, n.spot.z);
+      if (dist > 24 && !n.isObjective) continue;
+      const gy = this.groundY(n.spot.x, n.spot.z);
+      this.proj.set(n.spot.x, gy + (n.isObjective ? 2.55 : 2.08), n.spot.z);
       this.proj.project(this.camera);
       if (this.proj.z < -1 || this.proj.z > 1) continue;
       const sx = (this.proj.x * 0.5 + 0.5) * width;
@@ -1548,25 +1976,21 @@ export class WaterfrontWorld {
       ctx.fillText(label, sx, sy + 0.5);
     }
 
-    // Project docked Miami #40 Ski label when looking south
-    const skiDist = Math.hypot(0 - this.heroX, 11.5 - this.heroZ);
-    if (skiDist < 22) {
-      this.proj.set(0, 1.35, 11.8);
-      this.proj.project(this.camera);
-      if (this.proj.z >= -1 && this.proj.z <= 1) {
-        const sx = (this.proj.x * 0.5 + 0.5) * width;
-        const sy = (-this.proj.y * 0.5 + 0.5) * height;
-        if (sx > 30 && sx < width - 30 && sy > 60 && sy < height - 70) {
-          const txt = 'MIAMI #40 · BOARD SKI';
-          ctx.font = '800 11px Inter, sans-serif';
-          const pw = ctx.measureText(txt).width + 16;
-          ctx.fillStyle = 'rgba(36, 216, 230, 0.92)';
-          ctx.beginPath();
-          ctx.roundRect(sx - pw / 2, sy - 11, pw, 22, 11);
-          ctx.fill();
-          ctx.fillStyle = '#071824';
-          ctx.fillText(txt, sx, sy + 0.5);
-        }
+    if (this.location === 'sandbar') {
+      const skiDist = Math.hypot(0 - this.heroX, -14.6 - this.heroZ);
+      if (skiDist < 24) {
+        drawBadge(0, 1.15, -14.6, 'MIAMI #40 · CRUISE / RACE', 'rgba(36, 216, 230, 0.92)', '#071824');
+      }
+    } else if (this.location === 'stiltsville') {
+      const skiDist = Math.hypot(-1.6 - this.heroX, STILT_Z - 11.4 - this.heroZ);
+      if (skiDist < 24) {
+        drawBadge(-1.6, 1.25, STILT_Z - 11.4, 'MIAMI #40 · CRUISE BAY', 'rgba(36, 216, 230, 0.92)', '#071824');
+      }
+    } else {
+      // Project docked Miami #40 Ski label when looking south on Basin pier
+      const skiDist = Math.hypot(0 - this.heroX, 11.5 - this.heroZ);
+      if (skiDist < 22) {
+        drawBadge(0, 1.35, 11.8, 'MIAMI #40 · BOARD SKI', 'rgba(36, 216, 230, 0.92)', '#071824');
       }
     }
   }
@@ -1575,6 +1999,8 @@ export class WaterfrontWorld {
     this.deckTex.dispose();
     this.apronTex.dispose();
     this.waterNoiseTex.dispose();
+    this.sandbarRig?.dispose();
+    this.stiltsvilleRig?.dispose();
     if (this.envTex) this.envTex.dispose();
   }
 }

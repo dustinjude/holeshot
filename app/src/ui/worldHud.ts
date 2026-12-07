@@ -15,17 +15,24 @@ import {
   type StoryBridge,
   type StoryChoice,
   type StoryPanel,
+  type WaterfrontSpot,
 } from '../story/bridge.ts';
-import type { NearbyContext } from '../world/waterfront.ts';
+import type { NearbyContext, WorldLocationId } from '../world/waterfront.ts';
 
 export type PhoneTab = 'today' | 'map' | 'people' | 'style' | 'race';
 
 export interface WorldHudCallbacks {
   onOpenQuickRace: (siteId?: string) => void;
+  onStartCruise: () => void;
   onLaunchStoryRace: (cfg: NonNullable<StoryChoice['launchDuel']>) => void;
   onWalkTo: (x: number, z: number, npcId?: string) => void;
   onTeleportTo: (x: number, z: number) => void;
+  onSwitchLocation: (loc: WorldLocationId, spawn?: { x: number; z: number; yaw?: number }) => void;
+  getLocation: () => WorldLocationId;
+  getActiveCast: () => Array<{ cast: CastDef; spot: WaterfrontSpot; isObjective: boolean }>;
   onSelectHeroOutfit: (outfit: HeroOutfitId) => void;
+  onStylePreviewChange: (active: boolean, pose?: 'stand' | 'strut' | 'dance') => void;
+  onStyleSpinToggle: () => boolean;
   onTalkStart: (npcId: string) => void;
   onTalkEnd: () => void;
   onSlotChanged: (slot: SlotId) => void;
@@ -49,7 +56,10 @@ export class WorldHud {
   private elPhoneBtn = document.getElementById('wPhoneBtn')!;
   private elPhoneMeta = document.getElementById('wPhoneMeta')!;
   private elPhoneDot = document.getElementById('wPhoneDot')!;
+  private elLocBtn = document.getElementById('wLocBtn')!;
+  private elCruiseBtn = document.getElementById('wCruiseBtn')!;
   private elRaceBtn = document.getElementById('wRaceBtn')!;
+  private elToast = document.getElementById('wToast')!;
   private elWorldPerf = document.getElementById('wPerf')!;
 
   private elCtxWrap = document.getElementById('wCtxWrap')!;
@@ -83,12 +93,16 @@ export class WorldHud {
   private elPhoneClose = document.getElementById('phoneClose')!;
 
   private activeTab: PhoneTab = 'today';
+  private styleFilter: 'all' | 'female' | 'male' = 'all';
+  private stylePose: 'stand' | 'strut' | 'dance' = 'stand';
+  private styleSpinning = false;
   private activeNpcId: string | null = null;
   private activeBeat: StoryBeat | null = null;
   private currentCtx: NearbyContext | null = null;
   private lastZone = '';
   private lastCtxKey = '';
   private lastPerfTs = 0;
+  private toastTimer: number | null = null;
 
   constructor(bridge: StoryBridge, cb: WorldHudCallbacks) {
     this.bridge = bridge;
@@ -96,6 +110,12 @@ export class WorldHud {
 
     this.elObjBtn.addEventListener('click', () => this.cb.onObjectiveTap());
     this.elPhoneBtn.addEventListener('click', () => this.openPhone('today'));
+    this.elLocBtn.addEventListener('click', () => {
+      const cur = this.cb.getLocation();
+      const next: WorldLocationId = cur === 'basin' ? 'sandbar' : cur === 'sandbar' ? 'stiltsville' : 'basin';
+      this.cb.onSwitchLocation(next);
+    });
+    this.elCruiseBtn.addEventListener('click', () => this.cb.onStartCruise());
     this.elRaceBtn.addEventListener('click', () => this.cb.onOpenQuickRace());
     this.elCtxBtn.addEventListener('click', () => {
       if (this.currentCtx) this.cb.onTriggerContext(this.currentCtx);
@@ -108,6 +128,7 @@ export class WorldHud {
       const btn = (e.target as HTMLElement).closest('button[data-tab]') as HTMLButtonElement | null;
       if (!btn) return;
       this.activeTab = (btn.dataset.tab as PhoneTab) || 'today';
+      this.syncStylePreviewState();
       this.renderPhone();
     });
 
@@ -118,8 +139,30 @@ export class WorldHud {
     this.syncTopBar();
   }
 
+  public showToast(msg: string, durationMs = 3600): void {
+    this.elToast.textContent = msg;
+    this.elToast.hidden = false;
+    if (this.toastTimer !== null) window.clearTimeout(this.toastTimer);
+    this.toastTimer = window.setTimeout(() => {
+      this.elToast.hidden = true;
+      this.toastTimer = null;
+    }, durationMs);
+  }
+
   public isOverlayOpen(): boolean {
     return !this.elTalkSheet.hidden || !this.elStorySheet.hidden || !this.elPhoneSheet.hidden;
+  }
+
+  public isStylePreviewOpen(): boolean {
+    return !this.elPhoneSheet.hidden && this.activeTab === 'style';
+  }
+
+  private syncStylePreviewState(): void {
+    const active = this.isStylePreviewOpen();
+    this.elPhoneSheet.classList.toggle('is-style-dock', active);
+    this.elWorldHud.classList.toggle('is-style-mirror', active);
+    if (!active) this.styleSpinning = false;
+    this.cb.onStylePreviewChange(active, this.stylePose);
   }
 
   public setVisible(visible: boolean): void {
@@ -129,6 +172,8 @@ export class WorldHud {
       this.elStorySheet.hidden = true;
       this.elPhoneSheet.hidden = true;
       this.elJoy.hidden = true;
+      this.elToast.hidden = true;
+      this.syncStylePreviewState();
     }
   }
 
@@ -136,10 +181,16 @@ export class WorldHud {
     const st = this.bridge.state;
     const sm = this.bridge.slotMeta();
     const obj = this.bridge.getObjective();
+    const loc = this.cb.getLocation();
+    const fac = this.bridge.factionLabel();
+    const cloutK = st.clout >= 1000 ? `${(st.clout / 1000).toFixed(1)}K` : String(st.clout);
+    const heatStr = st.heatBars > 0 ? ` · HEAT ${st.heatBars}/5` : '';
     this.elObjTxt.textContent = obj.label;
-    this.elPhoneMeta.textContent = `D${st.day} · ${sm.short} · $${st.cash.toLocaleString()}`;
-    this.elPhoneDot.hidden = st.openingStep >= 4;
-    this.elPhoneHeadMeta.textContent = `Day ${st.day} · ${sm.label} (${sm.hourLabel}) · $${st.cash.toLocaleString()} · ${st.energy}% EN`;
+    this.elPhoneMeta.textContent = `D${st.day} · ${fac.code !== 'none' ? fac.badge : sm.short} · $${st.cash.toLocaleString()}`;
+    this.elPhoneDot.hidden = Boolean(st.gates?.g5);
+    this.elPhoneHeadMeta.textContent = `D${st.day} ${sm.short} · ${fac.badge} · ${cloutK} CLOUT · $${st.cash.toLocaleString()}${heatStr}`;
+    this.elLocBtn.textContent = loc === 'basin' ? 'SANDBAR' : loc === 'sandbar' ? 'STILTS' : 'BASIN';
+    this.elLocBtn.classList.toggle('is-sandbar', loc !== 'basin');
   }
 
   public updateFrame(zone: string, ctx: NearbyContext | null, fps: number, draws: number): void {
@@ -183,34 +234,70 @@ export class WorldHud {
     if (!cast) return;
     this.closePhone();
     this.closeStory();
+
+    const api = this.bridge.getCityApi();
+    if (api?.ready() && api.person(npcId)) {
+      api.headless(true);
+      if (api.talkTo(npcId)) {
+        this.activeNpcId = npcId;
+        this.cb.onTalkStart(npcId);
+        return;
+      }
+    }
+
     this.activeNpcId = npcId;
     this.cb.onTalkStart(npcId);
     const rel = this.bridge.getRel(npcId);
     rel.met = true;
     this.bridge.save();
-    this.renderTalk(cast, cast.greetings[this.bridge.state.slot] || cast.greetings.a);
+
+    const lock = this.bridge.isLockedOut(npcId);
+    if (lock.locked) {
+      this.renderTalk(
+        cast,
+        `"I have nothing to say to you right now. Walk away."`,
+        true,
+        `FROZEN OUT · ${lock.reason || 'Give them space.'}`,
+        true
+      );
+    } else {
+      this.renderTalk(cast, this.bridge.getDynamicGreeting(npcId), false);
+    }
     this.elTalkSheet.hidden = false;
   }
 
-  private renderTalk(cast: CastDef, line: string, afterReply = false): void {
+  private renderTalk(cast: CastDef, line: string, afterReply = false, statusNote = '', isRefusal = false): void {
     const rel = this.bridge.getRel(cast.id);
+    const gate = this.bridge.checkGate(cast.id);
     this.elTalkName.textContent = cast.fullName;
-    this.elTalkRole.textContent = cast.role;
+    this.elTalkRole.textContent = gate.agenda ? `${cast.role} · ${gate.agenda}` : cast.role;
+    const gateHtml = gate.label
+      ? `<span class="gate-chip ${gate.open ? 'is-open' : 'is-shut'}">${gate.open ? '✓ GATE OPEN' : `🔒 ${esc(gate.label)}`}</span>`
+      : '';
     this.elTalkStats.innerHTML =
+      gateHtml +
       `<span>Bond <b>${rel.bond}</b></span>` +
       (cast.romance ? `<span>Spark <b>♥ ${rel.spark}</b></span>` : `<span>Trust <b>${rel.trust}</b></span>`);
     this.elTalkLine.textContent = line;
 
     this.elTalkOpts.innerHTML = '';
+    if (statusNote) {
+      const noteEl = document.createElement('div');
+      noteEl.className = `talk-status ${isRefusal ? 'is-refusal' : ''}`;
+      noteEl.textContent = statusNote;
+      this.elTalkOpts.appendChild(noteEl);
+    }
+
     if (!afterReply) {
       for (const r of cast.replies) {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = `talk-choice tone-${r.tone}`;
-        b.innerHTML = `<span class="tone-tag">${r.tone === 'flirt' ? 'FLIRT ♥' : r.tone.toUpperCase()}</span><span>${esc(r.text)}</span>`;
+        const warnGate = !gate.open && (r.tone === 'flirt' || r.tone === 'bold') ? ' · 🔒' : '';
+        b.innerHTML = `<span class="tone-tag">${r.tone === 'flirt' ? 'FLIRT ♥' : r.tone.toUpperCase()}${warnGate}</span><span>${esc(r.text)}</span>`;
         b.addEventListener('click', () => {
           const res = this.bridge.recordDialogueReply(cast.id, r);
-          this.renderTalk(cast, res.response, true);
+          this.renderTalk(cast, res.response, true, res.note || '', Boolean(res.refused));
         });
         this.elTalkOpts.appendChild(b);
       }
@@ -219,17 +306,52 @@ export class WorldHud {
         const hb = document.createElement('button');
         hb.type = 'button';
         hb.className = 'talk-choice tone-hangout';
-        hb.innerHTML = `<span class="tone-tag">HANGOUT</span><span>${esc(h.label)}<small>${esc(h.sub)}</small></span>`;
+        hb.innerHTML = `<span class="tone-tag">${gate.open ? 'HANGOUT' : '🔒 GATE'}</span><span>${esc(h.label)}<small>${esc(h.sub)}</small></span>`;
         hb.addEventListener('click', () => {
           const prevSlot = this.bridge.state.slot;
           const res = this.bridge.runHangout(cast.id);
           if (res.ok && this.bridge.state.slot !== prevSlot) {
             this.cb.onSlotChanged(this.bridge.state.slot);
           }
-          this.renderTalk(cast, res.msg, true);
+          if (res.ok && res.morningBeat) {
+            this.closeTalk();
+            this.openCustomBeat(res.morningBeat);
+            return;
+          }
+          this.renderTalk(cast, res.msg, true, res.ok ? '+260 Clout' : `GATE LOCKED · ${gate.label || ''}`, !res.ok);
         });
         this.elTalkOpts.appendChild(hb);
       }
+
+      // Live "Say it in your own words" AI input wired straight to /api/tour-talk
+      const form = document.createElement('form');
+      form.className = 'talk-live-row';
+      form.innerHTML =
+        `<input type="text" class="talk-live-in" maxlength="220" placeholder="Say something in your own words…" autocomplete="off" />` +
+        `<button type="submit" class="talk-live-btn">Say</button>`;
+      const inp = form.querySelector('input') as HTMLInputElement;
+      const btn = form.querySelector('button') as HTMLButtonElement;
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const txt = inp.value.trim();
+        if (!txt) return;
+        inp.disabled = true;
+        btn.disabled = true;
+        btn.textContent = '…';
+        const res = await this.bridge.sendLiveTalk(cast.id, txt, this.lastZone || 'The Basin');
+        if (this.activeNpcId !== cast.id) return;
+        if (res.walkedOut) {
+          this.renderTalk(cast, res.say, true, `${cast.name} froze you out for 2 days and walked off.`, true);
+          return;
+        }
+        const deltaParts: string[] = [];
+        if (res.bond) deltaParts.push(`Bond ${res.bond > 0 ? '+' : ''}${res.bond}`);
+        if (res.trust) deltaParts.push(`Trust ${res.trust > 0 ? '+' : ''}${res.trust}`);
+        if (res.spark) deltaParts.push(`Spark ${res.spark > 0 ? '+' : ''}${res.spark}`);
+        if (res.action && res.action !== 'none') deltaParts.push(res.actionTitle || res.action.replace(/_/g, ' '));
+        this.renderTalk(cast, res.say, false, deltaParts.join(' · '));
+      });
+      this.elTalkOpts.appendChild(form);
     } else {
       const done = document.createElement('button');
       done.type = 'button';
@@ -252,6 +374,10 @@ export class WorldHud {
   public openStoryBeat(beatId: string): void {
     const beat = STORY_BEATS[beatId];
     if (!beat) return;
+    this.openCustomBeat(beat);
+  }
+
+  public openCustomBeat(beat: StoryBeat): void {
     this.closePhone();
     this.closeTalk();
     this.activeBeat = beat;
@@ -332,12 +458,14 @@ export class WorldHud {
     this.closeStory();
     this.activeTab = tab;
     this.syncTopBar();
-    this.renderPhone();
     this.elPhoneSheet.hidden = false;
+    this.syncStylePreviewState();
+    this.renderPhone();
   }
 
   public closePhone(): void {
     this.elPhoneSheet.hidden = true;
+    this.syncStylePreviewState();
   }
 
   private renderPhone(): void {
@@ -349,45 +477,52 @@ export class WorldHud {
 
     if (this.activeTab === 'today') {
       const obj = this.bridge.getObjective();
-      const sponsorName =
-        st.sponsor === 'vos'
-          ? 'Vos Capital (Clause 14)'
-          : st.sponsor === 'halyard'
-            ? 'Halyard Marine (Clean)'
-            : st.sponsor === 'boyd'
-              ? 'Boyd Freight (Favor)'
-              : 'Unsigned · Bay 7 Privateer';
-
+      const fac = this.bridge.factionLabel();
       const slotBtns = SLOTS.map(
         s => `<button type="button" class="chip ${st.slot === s.id ? 'on' : ''}" data-slot="${s.id}">${s.short}</button>`
       ).join('');
+      const gates = st.gates || {};
+      const gatePills = [
+        ['G1 LANE', gates.g1 ? gates.g1.toUpperCase() : 'OPEN'],
+        ['G2 PIT', gates.g2 ? gates.g2.toUpperCase() : 'PENDING'],
+        ['G4 BOOK', gates.g4 ? gates.g4.toUpperCase() : 'PENDING'],
+        ['G5 END', gates.g5 ? gates.g5.toUpperCase() : 'PENDING'],
+      ]
+        .map(([k, v]) => `<span class="gate-pill ${v !== 'PENDING' && v !== 'OPEN' ? 'is-done' : ''}">${k}: <b>${esc(v)}</b></span>`)
+        .join('');
+      const rumors = (st.rumors || []).slice(0, 4);
 
       this.elPhoneBody.innerHTML = `
         <div class="ph-card ph-obj">
-          <div class="ph-k">CURRENT OBJECTIVE</div>
+          <div class="ph-k">ACTIVE STORY GATE / OBJECTIVE</div>
           <div class="ph-title">${esc(obj.label)}</div>
+          <div class="ph-gate-row">${gatePills}</div>
           <div class="ph-row">
             <button type="button" class="btn-primary ph-sm" id="phGoObj">${esc(obj.actionLabel || 'Go Now')}</button>
             <button type="button" class="btn-ghost ph-sm" id="phRest">Advance Time</button>
           </div>
         </div>
+        <div class="ph-stats-grid">
+          <div class="ph-stat"><span>FACTION LANE</span><b>${esc(fac.badge)}</b></div>
+          <div class="ph-stat"><span>MIAMI CLOUT</span><b>${st.clout.toLocaleString()}</b></div>
+          <div class="ph-stat"><span>BANKROLL</span><b>$${st.cash.toLocaleString()}</b></div>
+          <div class="ph-stat"><span>PATROL HEAT</span><b>${st.heatBars}/5 · ${st.racesWon}W</b></div>
+        </div>
         <div class="ph-card">
-          <div class="ph-k">MIAMI TIME OF DAY (LIGHTING &amp; CAST)</div>
+          <div class="ph-k">MIAMI TIME OF DAY (3D LIGHTING &amp; CAST)</div>
           <div class="chip-row" id="phSlotRow">${slotBtns}</div>
         </div>
-        <div class="ph-stats-grid">
-          <div class="ph-stat"><span>BANKROLL</span><b>$${st.cash.toLocaleString()}</b></div>
-          <div class="ph-stat"><span>ENERGY</span><b>${st.energy}%</b></div>
-          <div class="ph-stat"><span>RACES WON</span><b>${st.racesWon}/${st.racesRun}</b></div>
-          <div class="ph-stat"><span>BACKER</span><b>${esc(sponsorName.split(' ')[0])}</b></div>
+        <div class="ph-card">
+          <div class="ph-k">MIAMI FEED · RUMORS &amp; WITNESSES</div>
+          <ul class="ph-log">${rumors.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
         </div>
         <div class="ph-card">
           <div class="ph-k">JOURNAL</div>
-          <ul class="ph-log">${st.log.slice(0, 5).map(l => `<li>${esc(l)}</li>`).join('')}</ul>
+          <ul class="ph-log">${st.log.slice(0, 4).map(l => `<li>${esc(l)}</li>`).join('')}</ul>
         </div>
         <div class="ph-row">
           <button type="button" class="btn-accent ph-sm" id="phPinBtn">Pin 3D Spot / Report</button>
-          <a class="btn-ghost ph-sm" href="/">Plate One</a>
+          <a class="btn-ghost ph-sm" href="/plate-one">2D World Tour (9 Legs)</a>
         </div>
       `;
 
@@ -416,10 +551,11 @@ export class WorldHud {
     }
 
     if (this.activeTab === 'map') {
+      const curLoc = this.cb.getLocation();
       const groups: Array<{ k: 'waterfront' | 'landing' | 'inland'; title: string }> = [
-        { k: 'waterfront', title: 'HOME WATERFRONT (WALKABLE 3D)' },
+        { k: 'waterfront', title: 'WALKABLE 3D DISTRICTS & OPEN BAY (LIVE 3D)' },
         { k: 'landing', title: 'BISCAYNE BAY LANDINGS (RIDE OUT)' },
-        { k: 'inland', title: 'MIAMI INLAND SPOTS (STORY SCENES)' },
+        { k: 'inland', title: 'GATED MIAMI DISTRICTS (FACTION & CLOUT DOORS)' },
       ];
       for (const g of groups) {
         const sec = document.createElement('div');
@@ -427,22 +563,51 @@ export class WorldHud {
         sec.innerHTML = `<div class="ph-k">${g.title}</div>`;
         for (const d of MAP_DESTINATIONS.filter(x => x.group === g.k)) {
           const isStoryChela = d.id === 'casa' && st.openingStep === 2;
+          const door = this.bridge.checkDistrictDoor(d.id);
+          const isFeatured3D = d.location === 'sandbar' || d.location === 'stiltsville' || d.location === 'cruise';
+          const badge = !door.open
+            ? door.badge || 'LOCKED'
+            : door.badge
+              ? door.badge
+              : d.location === 'cruise'
+                ? 'RIDE 3D'
+                : d.location === 'sandbar' || d.location === 'stiltsville'
+                  ? curLoc === d.location
+                    ? 'HERE · 3D'
+                    : 'GO 3D'
+                  : d.group === 'waterfront'
+                    ? 'WALK 3D'
+                    : d.group === 'landing'
+                      ? 'RIDE'
+                      : 'ENTER';
           const card = document.createElement('button');
           card.type = 'button';
-          card.className = `ph-dest ${isStoryChela ? 'is-obj' : ''}`;
+          card.className = `ph-dest ${isStoryChela || isFeatured3D ? 'is-obj' : ''} ${!door.open ? 'is-locked' : ''}`;
           card.innerHTML = `
             <div class="pd-main">
-              <b>${isStoryChela ? '★ ' : ''}${esc(d.name)}</b>
-              <span>${esc(d.subtitle)}</span>
+              <b>${isStoryChela ? '★ ' : !door.open ? '🔒 ' : ''}${esc(d.name)}</b>
+              <span>${esc(!door.open && door.reason ? door.reason : d.subtitle)}</span>
             </div>
-            <span class="pd-go">${d.group === 'waterfront' ? 'WALK' : d.group === 'landing' ? 'RIDE' : 'VISIT'}</span>
+            <span class="pd-go">${esc(badge)}</span>
           `;
           card.addEventListener('click', () => {
+            if (!door.open) {
+              this.showToast(door.reason || 'District door locked.', 4200);
+              return;
+            }
             this.closePhone();
             if (d.id === 'casa' && st.openingStep === 2) {
               this.openStoryBeat('open_chela');
+            } else if (d.location === 'cruise') {
+              this.cb.onStartCruise();
+            } else if (d.location) {
+              this.cb.onSwitchLocation(d.location, d.walkSpot);
             } else if (d.walkSpot) {
-              this.cb.onTeleportTo(d.walkSpot.x, d.walkSpot.z);
+              if (this.cb.getLocation() !== 'basin') {
+                this.cb.onSwitchLocation('basin', d.walkSpot);
+              } else {
+                this.cb.onTeleportTo(d.walkSpot.x, d.walkSpot.z);
+              }
             } else if (d.storyBeatId) {
               this.openStoryBeat(d.storyBeatId);
             }
@@ -455,25 +620,41 @@ export class WorldHud {
     }
 
     if (this.activeTab === 'people') {
-      const present = this.bridge.presentOnWaterfront();
+      const curLoc = this.cb.getLocation();
+      const present = this.cb.getActiveCast();
       const presentIds = new Set(present.map(p => p.cast.id));
 
       const hereSec = document.createElement('div');
       hereSec.className = 'ph-sec';
-      hereSec.innerHTML = `<div class="ph-k">ON THE WATERFRONT RIGHT NOW (${present.length})</div>`;
+      const hereTitle =
+        curLoc === 'sandbar'
+          ? 'ON HAULOVER SANDBAR & YACHT RIGHT NOW'
+          : curLoc === 'stiltsville'
+            ? 'ON STILTSVILLE OFFSHORE DECK RIGHT NOW'
+            : 'ON THE WATERFRONT RIGHT NOW';
+      hereSec.innerHTML = `<div class="ph-k">${hereTitle} (${present.length})</div>`;
       for (const p of present) {
         const rel = this.bridge.getRel(p.cast.id);
+        const lock = this.bridge.isLockedOut(p.cast.id);
+        const gate = this.bridge.checkGate(p.cast.id);
+        const gateTxt = lock.locked
+          ? 'FROZEN 2D'
+          : gate.label
+            ? gate.open
+              ? '✓ Gate Open'
+              : `🔒 ${gate.label}`
+            : '';
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `ph-person ${p.isObjective ? 'is-obj' : ''}`;
+        btn.className = `ph-person ${p.isObjective ? 'is-obj' : ''} ${lock.locked ? 'is-locked' : ''}`;
         btn.innerHTML = `
           <div class="pp-main">
-            <b>${p.isObjective ? '★ ' : ''}${esc(p.cast.fullName)}</b>
+            <b>${p.isObjective ? '★ ' : lock.locked ? '❄ ' : ''}${esc(p.cast.fullName)}</b>
             <span>${esc(p.spot.zoneLabel)} · ${esc(p.cast.role)}</span>
           </div>
           <div class="pp-meta">
-            <em>Bond ${rel.bond}${p.cast.romance ? ` · ♥ ${rel.spark}` : ''}</em>
-            <span class="pd-go">WALK</span>
+            <em>Bond ${rel.bond}${p.cast.romance ? ` · ♥ ${rel.spark}` : ''}${gateTxt ? ` · ${esc(gateTxt)}` : ''}</em>
+            <span class="pd-go">${lock.locked ? 'COLD' : 'WALK'}</span>
           </div>
         `;
         btn.addEventListener('click', () => {
@@ -486,7 +667,11 @@ export class WorldHud {
 
       const awaySec = document.createElement('div');
       awaySec.className = 'ph-sec';
-      awaySec.innerHTML = `<div class="ph-k">ELSEWHERE IN MIAMI (CHANGE TIME SLOT TO MEET)</div>`;
+      awaySec.innerHTML = `<div class="ph-k">${
+        curLoc !== 'basin'
+          ? 'AT THE BASIN & AROUND MIAMI (SWITCH LOCATION OR TIME)'
+          : 'ELSEWHERE IN MIAMI (CHANGE TIME SLOT TO MEET)'
+      }</div>`;
       for (const c of CAST_ROSTER.filter(x => !presentIds.has(x.id))) {
         const slots = Object.keys(c.slots)
           .map(s => SLOTS.find(x => x.id === s)?.short || s)
@@ -508,10 +693,47 @@ export class WorldHud {
     if (this.activeTab === 'style') {
       const sec = document.createElement('div');
       sec.className = 'ph-sec';
-      sec.innerHTML = `<div class="ph-k">SOUTH BEACH 3D HERO WARDROBE (INSTANT SWAP)</div>`;
+      const womenCount = HERO_OUTFITS.filter(o => o.gender === 'female').length;
+      const menCount = HERO_OUTFITS.filter(o => o.gender === 'male').length;
+      const filtered =
+        this.styleFilter === 'all'
+          ? HERO_OUTFITS
+          : HERO_OUTFITS.filter(o => o.gender === this.styleFilter);
+      sec.innerHTML = `
+        <div class="ph-k">LIVE 3D MIRROR · ${HERO_OUTFITS.length} LOOKS (DRAG ABOVE TO ROTATE)</div>
+        <div class="ph-pose-row" id="phStylePose">
+          <button type="button" class="chip ${this.stylePose === 'stand' ? 'on' : ''}" data-pose="stand">Stand</button>
+          <button type="button" class="chip ${this.stylePose === 'strut' ? 'on' : ''}" data-pose="strut">Strut</button>
+          <button type="button" class="chip ${this.stylePose === 'dance' ? 'on' : ''}" data-pose="dance">Dance</button>
+          <button type="button" class="chip ${this.styleSpinning ? 'on' : ''}" data-spin="1">360° Spin ↺</button>
+        </div>
+        <div class="chip-row" id="phStyleFilter" style="margin-bottom:6px">
+          <button type="button" class="chip ${this.styleFilter === 'all' ? 'on' : ''}" data-sf="all">ALL (${HERO_OUTFITS.length})</button>
+          <button type="button" class="chip ${this.styleFilter === 'female' ? 'on' : ''}" data-sf="female">WOMEN (${womenCount})</button>
+          <button type="button" class="chip ${this.styleFilter === 'male' ? 'on' : ''}" data-sf="male">MEN (${menCount})</button>
+        </div>
+      `;
+      sec.querySelector('#phStylePose')?.addEventListener('click', e => {
+        const b = (e.target as HTMLElement).closest('button') as HTMLButtonElement | null;
+        if (!b) return;
+        if (b.dataset.pose) {
+          this.stylePose = b.dataset.pose as 'stand' | 'strut' | 'dance';
+          this.cb.onStylePreviewChange(true, this.stylePose);
+          this.renderPhone();
+        } else if (b.dataset.spin) {
+          this.styleSpinning = this.cb.onStyleSpinToggle();
+          this.renderPhone();
+        }
+      });
+      sec.querySelector('#phStyleFilter')?.addEventListener('click', e => {
+        const b = (e.target as HTMLElement).closest('button[data-sf]') as HTMLButtonElement | null;
+        if (!b) return;
+        this.styleFilter = (b.dataset.sf as 'all' | 'female' | 'male') || 'all';
+        this.renderPhone();
+      });
       const grid = document.createElement('div');
       grid.className = 'ph-style-grid';
-      for (const o of HERO_OUTFITS) {
+      for (const o of filtered) {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = `ph-outfit ${st.heroOutfit === o.id ? 'on' : ''}`;
