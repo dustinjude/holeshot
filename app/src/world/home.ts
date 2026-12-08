@@ -5,7 +5,7 @@
 // Dynamic 3D Race Trophy Pedestals + Guest Keepsake Mementos, Living-Room Couch, Wet Bar, Vinyl DJ Rig, & Candlelit Dinner Table).
 
 import * as THREE from 'three';
-import type { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import type { HomeTier } from '../story/bridge.ts';
 
 export interface HomeHotspotDef {
@@ -28,9 +28,9 @@ export interface SeatAnchorPair {
 
 export const HOME_COUCH_SEATS: SeatAnchorPair = {
   tableX: -2.75,
-  tableZ: 0.42,
-  hero: { x: -3.24, z: -0.46, yaw: 0.22, seatY: 0.72 },
-  guest: { x: -2.24, z: -0.44, yaw: -0.24, seatY: 0.72 },
+  tableZ: 0.86,
+  hero: { x: -3.28, z: -0.66, yaw: 0.24, seatY: 0.72 },
+  guest: { x: -2.28, z: -0.66, yaw: -0.26, seatY: 0.72 },
 };
 
 export const HOME_DINNER_SEATS: SeatAnchorPair = {
@@ -46,8 +46,8 @@ export const HOME_HOTSPOTS: readonly HomeHotspotDef[] = [
     kind: 'couch',
     label: 'Living-Room Couch · Sit & Lounge',
     sub: 'Sit together on the sectional overlooking Biscayne Bay',
-    x: -2.75,
-    z: 0.45,
+    x: -1.15,
+    z: -0.15,
     color: '#24d8e6',
     radius: 2.0,
   },
@@ -76,8 +76,8 @@ export const HOME_HOTSPOTS: readonly HomeHotspotDef[] = [
     kind: 'music',
     label: 'Vinyl DJ Rig · Drop Track & Dance',
     sub: 'Spin Miami bass on your loft speakers & dance together',
-    x: -5.15,
-    z: 1.35,
+    x: -4.65,
+    z: 1.45,
     color: '#00f5d4',
     radius: 1.9,
   },
@@ -86,7 +86,7 @@ export const HOME_HOTSPOTS: readonly HomeHotspotDef[] = [
     kind: 'bed',
     label: 'Bedroom Suite · Sleep Till Dawn',
     sub: 'Restore 100% Energy · Wake up at sunrise (guests stay over!)',
-    x: -2.55,
+    x: -2.35,
     z: -4.45,
     color: '#ff5286',
     radius: 2.1,
@@ -151,14 +151,16 @@ export function homeGroundY(x: number, z: number): number {
   return 0.72;
 }
 
-// Furniture footprints [cx, cz, halfW, halfD] so Hero & Houseguest walk cleanly around bed, island, couch & tables
+// Furniture footprints [cx, cz, halfW, halfD] so Hero & Houseguest walk cleanly around bed, island, couch, DJ booth & tables
 const HOME_OBSTACLES: ReadonlyArray<readonly [number, number, number, number]> = [
-  [-4.55, -4.85, 1.85, 1.45], // King Platform Bed
-  [3.65, -6.15, 2.35, 0.55],  // Trophy & Memento Display Cabinet
-  [3.85, -1.15, 1.15, 1.85],  // Kitchenette & Wet Bar Island
-  [-3.15, -1.25, 1.65, 0.55], // Sectional Sofa Backrest
-  [-4.45, -0.35, 0.52, 1.25], // Sectional Sofa Chaise Arm
-  [3.6, 5.35, 0.72, 0.72],    // Balcony Bistro Table Core
+  [-4.45, -4.95, 1.85, 1.48], // King Platform Bed
+  [3.75, -6.18, 2.38, 0.58],  // Trophy & Memento Display Cabinet
+  [3.85, -1.15, 1.18, 1.88],  // Kitchenette & Wet Bar Island + Stools
+  [-3.15, -1.10, 1.75, 0.72], // Sectional Sofa Seat & Backrest
+  [-4.42, -0.22, 0.65, 1.32], // Sectional Sofa Left Chaise Arm
+  [-2.75, 0.86, 0.96, 0.56],  // Calacatta Marble Coffee Table
+  [-5.75, 1.45, 0.75, 0.95],  // Vinyl DJ Booth Console
+  [3.6, 5.35, 0.82, 0.82],    // Balcony Bistro Table & Chairs
   [-4.35, 5.35, 1.55, 1.25],  // West Balcony Plunge Spa / Lounge Daybed
   [-4.65, 3.4, 2.05, 0.22],   // West Glass Slider Panel
   [4.65, 3.4, 2.05, 0.22],    // East Glass Slider Panel
@@ -186,103 +188,73 @@ export function homeZoneLabel(x: number, z: number, tierBadge = 'BOATHOUSE LOFT'
   return `YOUR HOME · ${tierBadge}`;
 }
 
+let sharedBistroLoader: GLTFLoader | null = null;
+function getBistroLoader(): GLTFLoader {
+  if (!sharedBistroLoader) sharedBistroLoader = new GLTFLoader();
+  return sharedBistroLoader;
+}
+
 /** Reusable 3D Candlelit Waterfront Bistro Table + Plated Entrees + Crystal Wine Glasses + Facing Chairs! */
-export function buildCandlelitDinnerTable(accentHex = '#ff9c5a'): THREE.Group {
+export function buildCandlelitDinnerTable(accentHex = '#ff9c5a', loader?: GLTFLoader): THREE.Group {
   const g = new THREE.Group();
-  const woodMat = new THREE.MeshStandardMaterial({ color: '#3e2c20', roughness: 0.48, metalness: 0.12 });
+  const fallback = new THREE.Group();
+  g.add(fallback);
+
+  const woodMat = new THREE.MeshStandardMaterial({ color: '#4a3324', roughness: 0.48, metalness: 0.12 });
   const brassMat = new THREE.MeshStandardMaterial({ color: '#d4af37', roughness: 0.28, metalness: 0.82 });
-  const linenMat = new THREE.MeshStandardMaterial({ color: '#f8f5ef', roughness: 0.74, metalness: 0.02 });
-  const plateMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.22, metalness: 0.05 });
-  const glassMat = new THREE.MeshStandardMaterial({
-    color: '#dff8ff',
-    roughness: 0.12,
-    metalness: 0.15,
-    transparent: true,
-    opacity: 0.68,
-  });
-  const wineMat = new THREE.MeshBasicMaterial({ color: '#facc15' });
+  const cushionMat = new THREE.MeshStandardMaterial({ color: '#1f2d3d', roughness: 0.72, metalness: 0.04 });
   const glowMat = new THREE.MeshBasicMaterial({ color: accentHex });
-  const cushionMat = new THREE.MeshStandardMaterial({ color: '#1a2d3d', roughness: 0.62, metalness: 0.05 });
 
-  // Pedestal base + column + round tabletop (top y = 0.74)
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.04, 18), brassMat);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.04, 16), brassMat);
   base.position.y = 0.02;
-  g.add(base);
-  const col = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, 0.70, 12), brassMat);
+  fallback.add(base);
+  const col = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, 0.70, 10), brassMat);
   col.position.y = 0.37;
-  g.add(col);
-  const top = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.045, 24), woodMat);
+  fallback.add(col);
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.045, 20), woodMat);
   top.position.y = 0.73;
-  g.add(top);
-  const cloth = new THREE.Mesh(new THREE.CylinderGeometry(0.54, 0.55, 0.015, 24), linenMat);
-  cloth.position.y = 0.756;
-  g.add(cloth);
+  fallback.add(top);
+  const flame = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.12, 10), glowMat);
+  flame.position.y = 0.84;
+  fallback.add(flame);
 
-  // Center warm glowing table lantern
-  const lanternBase = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.08, 0.04, 12), brassMat);
-  lanternBase.position.y = 0.78;
-  g.add(lanternBase);
-  const lanternFlame = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, 0.14, 12), glowMat);
-  lanternFlame.position.y = 0.87;
-  g.add(lanternFlame);
-  const lanternCap = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.05, 12), brassMat);
-  lanternCap.position.y = 0.96;
-  g.add(lanternCap);
-
-  // Two place settings (-X for Hero, +X for Date) with plates, entrees & champagne flutes!
-  const foodMatA = new THREE.MeshStandardMaterial({ color: '#e07a48', roughness: 0.55 });
-  const foodMatB = new THREE.MeshStandardMaterial({ color: '#4ade80', roughness: 0.65 });
   for (const dir of [-1, 1]) {
-    const px = dir * 0.33;
-    const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.12, 0.016, 18), plateMat);
-    plate.position.set(px, 0.77, 0);
-    g.add(plate);
-
-    const entree = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), foodMatA);
-    entree.scale.set(1.2, 0.45, 0.9);
-    entree.position.set(px - dir * 0.02, 0.79, -0.02);
-    g.add(entree);
-
-    const garnish = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 6), foodMatB);
-    garnish.scale.set(1, 0.5, 1);
-    garnish.position.set(px + dir * 0.035, 0.788, 0.035);
-    g.add(garnish);
-
-    // Stemmed crystal champagne / wine glass
-    const gz = dir * 0.18;
-    const gx = dir * 0.22;
-    const gFoot = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.035, 0.008, 10), glassMat);
-    gFoot.position.set(gx, 0.768, gz);
-    g.add(gFoot);
-    const gStem = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.085, 6), glassMat);
-    gStem.position.set(gx, 0.812, gz);
-    g.add(gStem);
-    const gBowl = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.018, 0.085, 12), glassMat);
-    gBowl.position.set(gx, 0.89, gz);
-    g.add(gBowl);
-    const gWine = new THREE.Mesh(new THREE.CylinderGeometry(0.029, 0.016, 0.05, 10), wineMat);
-    gWine.position.set(gx, 0.88, gz);
-    g.add(gWine);
-
-    // Facing bistro chair centered at x = dir * 0.66 (matches ±0.66 seat anchors!)
     const chair = new THREE.Group();
     chair.position.set(dir * 0.66, 0, 0);
     chair.rotation.y = dir < 0 ? Math.PI / 2 : -Math.PI / 2;
-    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.06, 0.46), cushionMat);
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.06, 0.42), cushionMat);
     seat.position.y = 0.43;
     chair.add(seat);
-    const back = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.44, 0.055), woodMat);
-    back.position.set(0, 0.68, -0.21);
+    const back = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.42, 0.05), woodMat);
+    back.position.set(0, 0.68, -0.20);
     chair.add(back);
-    for (const lx of [-0.19, 0.19]) {
-      for (const lz of [-0.19, 0.19]) {
-        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.018, 0.42, 6), woodMat);
-        leg.position.set(lx, 0.21, lz);
-        chair.add(leg);
-      }
-    }
-    g.add(chair);
+    fallback.add(chair);
   }
+
+  (loader ?? getBistroLoader())
+    .loadAsync('/models/hub/bistro-dinner-set/model.json')
+    .then(gl => {
+      const m = gl.scene;
+      m.traverse(o => {
+        if (!(o as THREE.Mesh).isMesh) return;
+        const mesh = o as THREE.Mesh;
+        const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        for (const mat of mats) {
+          const std = mat as THREE.MeshStandardMaterial;
+          if (!std) continue;
+          if (std.map) std.map.colorSpace = THREE.SRGBColorSpace;
+          if (/flame/i.test(std.name || '')) {
+            std.color.set(accentHex);
+            if (std.emissive) std.emissive.set(accentHex);
+          }
+          std.needsUpdate = true;
+        }
+      });
+      fallback.visible = false;
+      g.add(m);
+    })
+    .catch(() => {});
+
   return g;
 }
 
@@ -602,170 +574,152 @@ export function buildHomeWorld(
   exitSign.position.set(0, 3.18, -6.52);
   group.add(exitSign);
 
-  // ---------- 4. Living-Room L-Sectional Couch, Area Rug, Coffee Table & Vinyl DJ Rig ----------
-  const rugMat = new THREE.MeshStandardMaterial({ color: '#d8cab8', roughness: 0.88, metalness: 0.02 });
-  const rug = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.025, 3.4), rugMat);
-  rug.position.set(-2.85, 0.735, -0.1);
-  group.add(rug);
+  // ---------- 4. Architectural Home Loft Furniture Suite, Vinyl DJ Rig & Trophy Gallery ----------
+  let lastTier: HomeTier = 1;
+  let lastTrophies: readonly string[] = [];
+  let lastMementos: readonly string[] = [];
 
-  // Main sofa seat cushion (seat height = 0.72 + 0.43 = 1.15m) + backrest + left chaise
-  const sofaSeat = new THREE.Mesh(new THREE.BoxGeometry(3.1, 0.42, 1.05), sofaMat);
-  sofaSeat.position.set(-2.95, 0.93, -0.82);
-  group.add(sofaSeat);
-  const sofaBack = new THREE.Mesh(new THREE.BoxGeometry(3.15, 0.52, 0.28), sofaMat);
-  sofaBack.position.set(-2.95, 1.34, -1.25);
-  group.add(sofaBack);
-  const sofaChaise = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.42, 2.25), sofaMat);
-  sofaChaise.position.set(-4.38, 0.93, -0.22);
-  group.add(sofaChaise);
+  const loftSofaMats: THREE.MeshStandardMaterial[] = [];
+  const loftDuvetMats: THREE.MeshStandardMaterial[] = [];
+  const loftBarBodyMats: THREE.MeshStandardMaterial[] = [];
+  const loftBarTopMats: THREE.MeshStandardMaterial[] = [];
+  const loftCoveMats: THREE.MeshStandardMaterial[] = [];
+  let glbWestLounge: THREE.Object3D | null = null;
+  let glbTerraceSpa: THREE.Object3D | null = null;
 
-  // Accent throw pillows
-  const pillowMatA = new THREE.MeshStandardMaterial({ color: '#24d8e6', roughness: 0.55 });
-  const pillowMatB = new THREE.MeshStandardMaterial({ color: '#ff5286', roughness: 0.55 });
-  for (const [px, pz, pm] of [
-    [-4.1, -0.95, pillowMatA],
-    [-1.75, -0.95, pillowMatB],
-  ] as const) {
-    const pil = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.32, 0.18), pm);
-    pil.position.set(px, 1.28, pz);
-    pil.rotation.y = px < -3 ? 0.3 : -0.25;
-    group.add(pil);
-  }
+  const loftSuiteGroup = new THREE.Group();
+  loftSuiteGroup.position.set(0, 0.72, 0);
+  group.add(loftSuiteGroup);
 
-  // Low glass & teak coffee table in front of couch
-  const coffeeTable = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.34, 0.78), barBodyMat);
-  coffeeTable.position.set(-2.75, 0.89, 0.38);
-  group.add(coffeeTable);
-  const coffeeTop = new THREE.Mesh(new THREE.BoxGeometry(1.62, 0.04, 0.84), glassRailMat);
-  coffeeTop.position.set(-2.75, 1.08, 0.38);
-  group.add(coffeeTop);
-  const tableCandle = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.12, 10), coveLedMat);
-  tableCandle.position.set(-2.75, 1.16, 0.38);
-  group.add(tableCandle);
+  const applyLoftTierPalette = (tier: HomeTier) => {
+    const sofaHex = tier === 1 ? '#ffffff' : tier === 2 ? '#eef3f8' : '#e6d2cf';
+    const duvetHex = tier === 1 ? '#ffffff' : tier === 2 ? '#c8e4ec' : '#ebd9b4';
+    const bodyHex = tier === 1 ? '#ffffff' : tier === 2 ? '#d6dce6' : '#c8ced8';
+    const topHex = tier === 1 ? '#ffffff' : tier === 2 ? '#f8fafc' : '#f5e2ba';
+    const ledHex = tier === 1 ? '#ffbe66' : tier === 2 ? '#38d6e6' : '#fbbf24';
 
-  // Vinyl DJ Turntable Console & Pulsing Stereo EQ Towers (x: -5.95, z: 1.35)
-  const djDesk = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.88, 1.45), barBodyMat);
-  djDesk.position.set(-5.95, 1.16, 1.35);
-  group.add(djDesk);
-  const platterMat = new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.25, metalness: 0.75 });
-  for (const dz of [0.98, 1.72]) {
-    const vinyl = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.03, 18), platterMat);
-    vinyl.position.set(-5.92, 1.62, dz);
-    group.add(vinyl);
-    const label = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.07, 0.07, 0.035, 12),
-      new THREE.MeshBasicMaterial({ color: '#ffc62a' })
-    );
-    label.position.set(-5.92, 1.625, dz);
-    group.add(label);
-  }
+    if (tier === 1) {
+      interiorFloorMat.map = floorTexTimber;
+      interiorFloorMat.roughness = 0.48;
+      rearWallMat.color.set('#4a3228');
+    } else if (tier === 2) {
+      interiorFloorMat.map = floorTexMarble;
+      interiorFloorMat.roughness = 0.24;
+      rearWallMat.color.set('#1e293b');
+    } else {
+      interiorFloorMat.map = floorTexObsidian;
+      interiorFloorMat.roughness = 0.16;
+      rearWallMat.color.set('#0b1120');
+    }
+    interiorFloorMat.needsUpdate = true;
+
+    sofaMat.color.set(tier === 1 ? '#d8cfc4' : tier === 2 ? '#e2e8f0' : '#7f1d1d');
+    barBodyMat.color.set(tier === 1 ? '#4a3528' : tier === 2 ? '#1e293b' : '#111827');
+    barTopMat.color.set(tier === 1 ? '#ece7df' : tier === 2 ? '#f8fafc' : '#fde68a');
+    coveLedMat.color.set(ledHex);
+
+    for (const m of loftSofaMats) m.color.set(sofaHex);
+    for (const m of loftDuvetMats) m.color.set(duvetHex);
+    for (const m of loftBarBodyMats) m.color.set(bodyHex);
+    for (const m of loftBarTopMats) m.color.set(topHex);
+    for (const m of loftCoveMats) {
+      m.color.set(ledHex);
+      if (m.emissive) m.emissive.set(ledHex);
+    }
+
+    if (glbWestLounge) glbWestLounge.visible = tier === 1;
+    if (glbTerraceSpa) glbTerraceSpa.visible = tier >= 2;
+    tier3PenthouseCrown.visible = tier >= 3;
+  };
+
+  loader
+    .loadAsync('/models/hub/home-loft-furniture/model.json')
+    .then(gl => {
+      const m = gl.scene;
+      m.traverse(o => {
+        if (o.name === 'WestTerraceLounge') glbWestLounge = o;
+        if (o.name === 'TerraceSpa') glbTerraceSpa = o;
+        if (!(o as THREE.Mesh).isMesh) return;
+        const mesh = o as THREE.Mesh;
+        const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        for (const mat of mats) {
+          const std = mat as THREE.MeshStandardMaterial;
+          if (!std) continue;
+          if (std.map) {
+            std.map.colorSpace = THREE.SRGBColorSpace;
+            std.map.anisotropy = maxAniso;
+          }
+          const env = getEnv();
+          if (env) std.envMap = env;
+          const mname = std.name || '';
+          if (/mirror/i.test(mname)) std.envMapIntensity = 1.05;
+          else if (/brass|steel/i.test(mname)) std.envMapIntensity = 0.78;
+          else if (/bar_top|marble/i.test(mname)) std.envMapIntensity = 0.42;
+          else std.envMapIntensity = 0.22;
+
+          if (/mat_sofa/i.test(mname)) loftSofaMats.push(std);
+          else if (/mat_duvet/i.test(mname)) loftDuvetMats.push(std);
+          else if (/mat_bar_body/i.test(mname)) loftBarBodyMats.push(std);
+          else if (/mat_bar_top/i.test(mname)) loftBarTopMats.push(std);
+          else if (/mat_cove_led/i.test(mname)) loftCoveMats.push(std);
+          std.needsUpdate = true;
+        }
+      });
+      loftSuiteGroup.add(m);
+      applyLoftTierPalette(lastTier);
+    })
+    .catch(() => {});
+
+  // Real Tripo/Blender DJ Booth Console at (-5.75, 0.72, 1.45) facing East toward lounge
+  const djBoothAnchor = new THREE.Group();
+  djBoothAnchor.position.set(-5.75, 0.72, 1.45);
+  djBoothAnchor.rotation.y = Math.PI / 2;
+  group.add(djBoothAnchor);
+  loader
+    .loadAsync('/models/sandbar/dj-booth/model.json')
+    .then(gl => {
+      const m = gl.scene;
+      m.traverse(o => {
+        if (!(o as THREE.Mesh).isMesh) return;
+        const mats = Array.isArray((o as THREE.Mesh).material)
+          ? ((o as THREE.Mesh).material as THREE.Material[])
+          : [(o as THREE.Mesh).material];
+        for (const mat of mats) {
+          const std = mat as THREE.MeshStandardMaterial;
+          if (!std) continue;
+          if (std.map) std.map.colorSpace = THREE.SRGBColorSpace;
+          const env = getEnv();
+          if (env) std.envMap = env;
+          std.envMapIntensity = 0.35;
+          std.needsUpdate = true;
+        }
+      });
+      const bb = new THREE.Box3().setFromObject(m);
+      const sz = bb.getSize(new THREE.Vector3());
+      const span = Math.max(0.1, sz.x, sz.z);
+      const sc = 1.52 / span;
+      m.scale.setScalar(sc);
+      const bb2 = new THREE.Box3().setFromObject(m);
+      const c2 = bb2.getCenter(new THREE.Vector3());
+      m.position.set(-c2.x, -bb2.min.y, -c2.z);
+      djBoothAnchor.add(m);
+    })
+    .catch(() => {});
+
   const eqColors = ['#24d8e6', '#00f5d4', '#ff5286', '#ffc62a', '#24d8e6'];
   for (let i = 0; i < 5; i++) {
     const bar = new THREE.Mesh(
-      new THREE.BoxGeometry(0.07, 0.32, 0.11),
+      new THREE.BoxGeometry(0.05, 0.16, 0.08),
       new THREE.MeshBasicMaterial({ color: eqColors[i] })
     );
-    bar.position.set(-5.50, 1.28, 0.95 + i * 0.20);
+    bar.position.set(-5.25, 1.56, 1.05 + i * 0.20);
     group.add(bar);
     eqBars.push({ mesh: bar, phase: i * 1.1 });
   }
 
-  // ---------- 5. Bedroom Suite & Neon Full-Length Wardrobe Mirror ----------
-  const bedBase = new THREE.Mesh(new THREE.BoxGeometry(3.1, 0.34, 2.55), barBodyMat);
-  bedBase.position.set(-4.45, 0.89, -4.95);
-  group.add(bedBase);
-  const mattress = new THREE.Mesh(
-    new THREE.BoxGeometry(2.86, 0.26, 2.35),
-    new THREE.MeshStandardMaterial({ color: '#f3f4f6', roughness: 0.72 })
-  );
-  mattress.position.set(-4.45, 1.18, -4.92);
-  group.add(mattress);
-  const duvetMat = new THREE.MeshStandardMaterial({ color: '#1e3a5f', roughness: 0.65 });
-  const duvet = new THREE.Mesh(new THREE.BoxGeometry(2.90, 0.28, 1.55), duvetMat);
-  duvet.position.set(-4.45, 1.19, -4.50);
-  group.add(duvet);
-  const headboard = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.25, 0.18), sofaMat);
-  headboard.position.set(-4.45, 1.52, -6.46);
-  group.add(headboard);
-  const headGlow = new THREE.Mesh(new THREE.BoxGeometry(3.1, 0.06, 0.08), coveLedMat);
-  headGlow.position.set(-4.45, 2.18, -6.40);
-  group.add(headGlow);
-
-  // Full-length illuminated Wardrobe Mirror on West Bedroom Wall (x: -6.58, z: -2.35)
-  const mirrorFrame = new THREE.Mesh(
-    new THREE.BoxGeometry(0.12, 2.15, 1.15),
-    new THREE.MeshBasicMaterial({ color: '#ff6fa3' })
-  );
-  mirrorFrame.position.set(-6.62, 1.82, -2.35);
-  group.add(mirrorFrame);
-  const mirrorGlass = new THREE.Mesh(
-    new THREE.BoxGeometry(0.14, 1.98, 0.98),
-    new THREE.MeshStandardMaterial({ color: '#e2f4ff', roughness: 0.04, metalness: 0.94 })
-  );
-  mirrorGlass.position.set(-6.59, 1.82, -2.35);
-  group.add(mirrorGlass);
-
-  // ---------- 6. Kitchenette & Illuminated Wet Bar Island (x: 3.85, z: -1.15) ----------
-  const barIsland = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.98, 3.2), barBodyMat);
-  barIsland.position.set(3.85, 1.21, -1.15);
-  group.add(barIsland);
-  const barCounter = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.08, 3.36), barTopMat);
-  barCounter.position.set(3.82, 1.74, -1.15);
-  group.add(barCounter);
-  const barToeGlow = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 3.1), coveLedMat);
-  barToeGlow.position.set(3.20, 0.77, -1.15);
-  group.add(barToeGlow);
-
-  // Espresso machine + Chilled Champagne Bucket + Cocktail Glasses on Bar Island
-  const espresso = new THREE.Mesh(
-    new THREE.BoxGeometry(0.36, 0.36, 0.42),
-    new THREE.MeshStandardMaterial({ color: '#cbd5e1', roughness: 0.2, metalness: 0.85 })
-  );
-  espresso.position.set(4.05, 1.96, -2.05);
-  group.add(espresso);
-  const iceBucket = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.16, 0.12, 0.24, 14),
-    new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.18, metalness: 0.88 })
-  );
-  iceBucket.position.set(3.75, 1.90, -0.45);
-  group.add(iceBucket);
-  const bottle = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.04, 0.055, 0.34, 10),
-    new THREE.MeshStandardMaterial({ color: '#064e3b', roughness: 0.2, metalness: 0.3 })
-  );
-  bottle.position.set(3.75, 2.04, -0.45);
-  bottle.rotation.z = 0.18;
-  group.add(bottle);
-
-  for (const sz of [-1.75, -0.55]) {
-    const stoolStem = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 0.66, 8), trimMat);
-    stoolStem.position.set(2.88, 1.05, sz);
-    group.add(stoolStem);
-    const stoolSeat = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.18, 0.07, 14), sofaMat);
-    stoolSeat.position.set(2.88, 1.40, sz);
-    group.add(stoolSeat);
-  }
-
-  // ---------- 7. Dynamic 3D Championship Trophy & Guest Memento Display Wall (x: 3.75, z: -6.48) ----------
-  const trophyCase = new THREE.Mesh(new THREE.BoxGeometry(4.5, 2.45, 0.12), barBodyMat);
-  trophyCase.position.set(3.75, 1.95, -6.48);
-  group.add(trophyCase);
-  const trophySpotStrip = new THREE.Mesh(
-    new THREE.BoxGeometry(4.25, 0.06, 0.12),
-    new THREE.MeshBasicMaterial({ color: '#ffd75e' })
-  );
-  trophySpotStrip.position.set(3.75, 3.05, -5.98);
-  group.add(trophySpotStrip);
-
-  for (const sy of [1.45, 2.22]) {
-    const shelf = new THREE.Mesh(new THREE.BoxGeometry(4.28, 0.05, 0.48), barTopMat);
-    shelf.position.set(3.75, sy, -6.18);
-    group.add(shelf);
-  }
-
-  // 7 Physical 3D Gold/Silver Trophy Cups on Top Shelf (y = 2.25) — revealed dynamically as you win races!
-  const goldMat = new THREE.MeshStandardMaterial({ color: '#fbbf24', roughness: 0.18, metalness: 0.92 });
-  const silverMat = new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.22, metalness: 0.88 });
+  // ---------- 5. Dynamic 3D Championship Trophy & Guest Memento Display Shelves ----------
+  const goldMat = new THREE.MeshStandardMaterial({ color: '#d4af37', roughness: 0.22, metalness: 0.90 });
+  const silverMat = new THREE.MeshStandardMaterial({ color: '#cbd5e1', roughness: 0.26, metalness: 0.86 });
   const TROPHY_SLOTS: ReadonlyArray<{ key: string; x: number; accent: string }> = [
     { key: 'dawn_duel', x: 1.95, accent: '#24d8e6' },
     { key: 'havasu', x: 2.55, accent: '#f97316' },
@@ -779,68 +733,86 @@ export function buildHomeWorld(
   for (const ts of TROPHY_SLOTS) {
     const tg = new THREE.Group();
     tg.position.set(ts.x, 2.25, -6.14);
-    const mat = ts.key === 'podium' ? silverMat : goldMat;
-    const ped = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.11, 0.13, 0.10, 12),
-      new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.35 })
-    );
-    ped.position.y = 0.05;
-    tg.add(ped);
     const band = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.118, 0.118, 0.028, 12),
-      new THREE.MeshBasicMaterial({ color: ts.accent })
+      new THREE.CylinderGeometry(0.115, 0.125, 0.032, 16),
+      new THREE.MeshStandardMaterial({ color: ts.accent, roughness: 0.35, metalness: 0.45 })
     );
-    band.position.y = 0.08;
+    band.position.y = 0.016;
     tg.add(band);
-    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.055, 0.16, 10), mat);
-    stem.position.y = 0.18;
-    tg.add(stem);
-    const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.055, 0.24, 14), mat);
-    cup.position.y = 0.36;
-    tg.add(cup);
-    const orb = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), mat);
-    orb.position.y = 0.51;
-    tg.add(orb);
     tg.visible = false;
     group.add(tg);
     trophyMeshes.set(ts.key, tg);
   }
 
-  // 8 Physical 3D Guest Keepsake Mementos on Lower Shelf (y = 1.48) — revealed as characters visit your loft!
+  loader
+    .loadAsync('/models/trophy/model.json')
+    .then(gl => {
+      const proto = gl.scene;
+      proto.traverse(o => {
+        if (!(o as THREE.Mesh).isMesh) return;
+        const std = (o as THREE.Mesh).material as THREE.MeshStandardMaterial;
+        if (std && std.isMeshStandardMaterial) {
+          if (std.map) std.map.colorSpace = THREE.SRGBColorSpace;
+          const env = getEnv();
+          if (env) std.envMap = env;
+          std.envMapIntensity = 0.85;
+        }
+      });
+      const bb = new THREE.Box3().setFromObject(proto);
+      const h = Math.max(0.1, bb.getSize(new THREE.Vector3()).y);
+      const sc = 0.40 / h;
+      proto.scale.setScalar(sc);
+      const bb2 = new THREE.Box3().setFromObject(proto);
+      const c2 = bb2.getCenter(new THREE.Vector3());
+      proto.position.set(-c2.x, 0.032 - bb2.min.y, -c2.z);
+
+      for (const [, tg] of trophyMeshes) {
+        tg.add(proto.clone(true));
+      }
+    })
+    .catch(() => {
+      for (const ts of TROPHY_SLOTS) {
+        const tg = trophyMeshes.get(ts.key);
+        if (!tg) continue;
+        const m = ts.key === 'podium' ? silverMat : goldMat;
+        const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.045, 0.30, 14), m);
+        cup.position.y = 0.18;
+        tg.add(cup);
+      }
+    });
+
+  // 8 Refined Guest Keepsake Mementos on Lower Shelf (y = 1.48)
   const mementoMeshes: THREE.Group[] = [];
-  const mementoColors = ['#ff5286', '#24d8e6', '#facc15', '#c084fc', '#2de08b', '#fb7185', '#38bdf8', '#f59e0b'];
+  const mementoColors = ['#d97757', '#38bdf8', '#d4af37', '#a78bfa', '#34d399', '#fb7185', '#60a5fa', '#f59e0b'];
   for (let i = 0; i < 8; i++) {
     const mg = new THREE.Group();
     mg.position.set(2.0 + i * 0.5, 1.48, -6.12);
     const colMat = new THREE.MeshStandardMaterial({
       color: mementoColors[i],
-      roughness: 0.22,
-      metalness: 0.65,
+      roughness: 0.24,
+      metalness: 0.55,
     });
     if (i % 3 === 0) {
-      // Crystal decanter / sea-glass bottle keepsake
-      const b = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.075, 0.22, 10), colMat);
-      b.position.y = 0.11;
+      const b = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.072, 0.21, 14), colMat);
+      b.position.y = 0.105;
       mg.add(b);
-      const stopper = new THREE.Mesh(new THREE.SphereGeometry(0.038, 8, 8), goldMat);
-      stopper.position.y = 0.25;
+      const stopper = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), goldMat);
+      stopper.position.y = 0.235;
       mg.add(stopper);
     } else if (i % 3 === 1) {
-      // Framed gold vinyl / VIP plaque keepsake
-      const frame = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.26, 0.04), trimMat);
-      frame.position.y = 0.13;
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.24, 0.035), trimMat);
+      frame.position.y = 0.12;
       mg.add(frame);
-      const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.05, 14), colMat);
+      const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.045, 16), colMat);
       disc.rotation.x = Math.PI / 2;
-      disc.position.y = 0.13;
+      disc.position.y = 0.12;
       mg.add(disc);
     } else {
-      // Sculpted pearl / racing piston / heart charm on brass stand
-      const stand = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.04, 0.15), goldMat);
-      stand.position.y = 0.02;
+      const stand = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.035, 0.14), goldMat);
+      stand.position.y = 0.018;
       mg.add(stand);
-      const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.095, 0), colMat);
-      gem.position.y = 0.15;
+      const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.085, 1), colMat);
+      gem.position.y = 0.135;
       mg.add(gem);
     }
     mg.visible = false;
@@ -848,52 +820,30 @@ export function buildHomeWorld(
     mementoMeshes.push(mg);
   }
 
-  // ---------- 8. Private Waterfront Balcony Candlelit Bistro Table + Tier 2/3 Luxury Plunge Spa ----------
-  const balconyDinnerTable = buildCandlelitDinnerTable('#ffae52');
+  // ---------- 6. Waterfront Balcony Candlelit Bistro Table & Tier 3 Architectural Chandelier ----------
+  const balconyDinnerTable = buildCandlelitDinnerTable('#ffae52', loader);
   balconyDinnerTable.position.set(HOME_DINNER_SEATS.tableX, 0.72, HOME_DINNER_SEATS.tableZ);
   group.add(balconyDinnerTable);
 
-  // Starter Tier 1 West Balcony Lounge Chair + Potted Palm
-  const tier1WestLounge = new THREE.Group();
-  const chairBase = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.28, 1.75), sofaMat);
-  chairBase.position.set(-4.35, 0.86, 5.35);
-  tier1WestLounge.add(chairBase);
-  group.add(tier1WestLounge);
-
-  // Tier 2 & Tier 3 Upgraded Illuminated Turquoise Plunge Spa / Jacuzzi on West Terrace!
-  const luxurySpaGroup = new THREE.Group();
-  const spaShell = new THREE.Mesh(new THREE.BoxGeometry(2.85, 0.62, 2.25), barTopMat);
-  spaShell.position.set(-4.35, 1.03, 5.35);
-  luxurySpaGroup.add(spaShell);
-  const spaWater = new THREE.Mesh(
-    new THREE.BoxGeometry(2.48, 0.06, 1.88),
-    new THREE.MeshBasicMaterial({ color: '#18f2e6' })
-  );
-  spaWater.position.set(-4.35, 1.33, 5.35);
-  luxurySpaGroup.add(spaWater);
-  luxurySpaGroup.visible = false;
-  group.add(luxurySpaGroup);
-
-  // Tier 3 Championship Gold Penthouse Chandelier & Championship Banner
   const tier3PenthouseCrown = new THREE.Group();
   const haloRing = new THREE.Mesh(
-    new THREE.TorusGeometry(1.35, 0.045, 10, 36),
-    new THREE.MeshBasicMaterial({ color: '#ffd85e' })
+    new THREE.TorusGeometry(1.05, 0.032, 12, 36),
+    new THREE.MeshStandardMaterial({ color: '#d4af37', roughness: 0.22, metalness: 0.90, emissive: '#ffbe66', emissiveIntensity: 0.45 })
   );
   haloRing.rotation.x = Math.PI / 2;
-  haloRing.position.set(-1.2, 3.45, -1.2);
+  haloRing.position.set(-2.75, 3.38, -0.15);
   tier3PenthouseCrown.add(haloRing);
   const haloInner = new THREE.Mesh(
-    new THREE.TorusGeometry(0.82, 0.035, 8, 28),
-    new THREE.MeshBasicMaterial({ color: '#24d8e6' })
+    new THREE.TorusGeometry(0.62, 0.025, 10, 28),
+    new THREE.MeshStandardMaterial({ color: '#fef3c7', roughness: 0.28, emissive: '#ffcf70', emissiveIntensity: 0.65 })
   );
   haloInner.rotation.x = Math.PI / 2;
-  haloInner.position.set(-1.2, 3.25, -1.2);
+  haloInner.position.set(-2.75, 3.22, -0.15);
   tier3PenthouseCrown.add(haloInner);
   tier3PenthouseCrown.visible = false;
   group.add(tier3PenthouseCrown);
 
-  // ---------- 9. Your Personal Miami #40 Ski Moored at Your Private Backyard Canal Slip + Skyline ----------
+  // ---------- 7. Your Personal Miami #40 Ski Moored at Your Private Backyard Canal Slip + Skyline ----------
   const dockedSki = new THREE.Group();
   dockedSki.position.set(-1.35, 0.05, 12.95);
   dockedSki.rotation.y = Math.PI * 0.52;
@@ -901,13 +851,14 @@ export function buildHomeWorld(
   bobbers.push({ obj: dockedSki, baseY: 0.05, amp: 0.05, freq: 1.85, phase: 0.5, roll: 0.035 });
 
   loader
-    .loadAsync('/models/skis/player-40-miami/model.json')
+    .loadAsync('/models/ski-miami/model.json')
     .then(gl => {
       const m = gl.scene;
       m.traverse(o => {
         if ((o as THREE.Mesh).isMesh) {
           const mat = (o as THREE.Mesh).material as THREE.MeshStandardMaterial;
           if (mat && mat.isMeshStandardMaterial) {
+            if (mat.map) mat.map.colorSpace = THREE.SRGBColorSpace;
             mat.envMap = getEnv();
             mat.envMapIntensity = 0.85;
           }
@@ -948,7 +899,7 @@ export function buildHomeWorld(
     })
     .catch(() => {});
 
-  loadHubProp('palm-cluster')
+  loadHubProp('coastal-palm')
     .then(src => {
       for (const [px, pz, ry] of [
         [-8.6, 5.2, 0.4],
@@ -962,15 +913,15 @@ export function buildHomeWorld(
     })
     .catch(() => {});
 
-  // ---------- 10. Interactive Home Hotspot Rings ----------
+  // ---------- 8. Subtle Interactive Home Hotspot Markers ----------
   for (const def of HOME_HOTSPOTS) {
     const gy = homeGroundY(def.x, def.z);
     const ring = new THREE.Mesh(
-      new THREE.RingGeometry(0.58, 0.75, 26),
+      new THREE.RingGeometry(0.18, 0.25, 24),
       new THREE.MeshBasicMaterial({
         color: def.color,
         transparent: true,
-        opacity: 0.68,
+        opacity: 0.26,
         side: THREE.DoubleSide,
         depthWrite: false,
       })
@@ -990,7 +941,7 @@ export function buildHomeWorld(
     hotspotRings.push({ def, ring, proxy });
   }
 
-  let musicPlaying = true;
+  let musicPlaying = false;
   const rig: HomeRig = {
     group,
     waterMat,
@@ -1006,54 +957,17 @@ export function buildHomeWorld(
       musicPlaying = on;
     },
     syncProgress(tier: HomeTier, trophies: readonly string[], mementos: readonly string[]) {
-      // Transform interior architecture & furniture finishes across Tiers 1 -> 2 -> 3!
-      if (tier === 1) {
-        interiorFloorMat.map = floorTexTimber;
-        interiorFloorMat.roughness = 0.48;
-        rearWallMat.color.set('#4a3228');
-        sofaMat.color.set('#5c3c28');
-        duvetMat.color.set('#1e3a5f');
-        barBodyMat.color.set('#2b221c');
-        barTopMat.color.set('#d8cfc2');
-        coveLedMat.color.set('#ffbe66');
-        tier1WestLounge.visible = true;
-        luxurySpaGroup.visible = false;
-        tier3PenthouseCrown.visible = false;
-      } else if (tier === 2) {
-        interiorFloorMat.map = floorTexMarble;
-        interiorFloorMat.roughness = 0.24;
-        rearWallMat.color.set('#1e293b');
-        sofaMat.color.set('#e2e8f0');
-        duvetMat.color.set('#0e7490');
-        barBodyMat.color.set('#0f172a');
-        barTopMat.color.set('#f8fafc');
-        coveLedMat.color.set('#24d8e6');
-        tier1WestLounge.visible = false;
-        luxurySpaGroup.visible = true;
-        tier3PenthouseCrown.visible = false;
-      } else {
-        interiorFloorMat.map = floorTexObsidian;
-        interiorFloorMat.roughness = 0.16;
-        rearWallMat.color.set('#0b1120');
-        sofaMat.color.set('#7f1d1d');
-        duvetMat.color.set('#78350f');
-        barBodyMat.color.set('#090d16');
-        barTopMat.color.set('#fde68a');
-        coveLedMat.color.set('#fbbf24');
-        tier1WestLounge.visible = false;
-        luxurySpaGroup.visible = true;
-        tier3PenthouseCrown.visible = true;
-      }
-      interiorFloorMat.needsUpdate = true;
+      lastTier = tier;
+      lastTrophies = trophies;
+      lastMementos = mementos;
+      applyLoftTierPalette(tier);
 
-      // Mount physical 3D Race Trophy Cups onto the illuminated cabinet!
-      const tSet = new Set(trophies);
+      const tSet = new Set(lastTrophies);
       for (const [key, mesh] of trophyMeshes) {
         mesh.visible = tSet.has(key);
       }
 
-      // Display physical 3D Guest Keepsakes from characters who shared your living space!
-      const mCount = Math.min(mementoMeshes.length, mementos.length);
+      const mCount = Math.min(mementoMeshes.length, lastMementos.length);
       for (let i = 0; i < mementoMeshes.length; i++) {
         mementoMeshes[i].visible = i < mCount;
       }

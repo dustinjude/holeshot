@@ -255,15 +255,25 @@ interface RigIdleData {
   spine: THREE.Bone | null;
   spine1: THREE.Bone | null;
   spine2: THREE.Bone | null;
+  neck: THREE.Bone | null;
   head: THREE.Bone | null;
   lArm: THREE.Bone | null;
   rArm: THREE.Bone | null;
   lFore: THREE.Bone | null;
   rFore: THREE.Bone | null;
+  lHand: THREE.Bone | null;
+  rHand: THREE.Bone | null;
+  lMid: THREE.Bone | null;
+  rMid: THREE.Bone | null;
   lUpLeg: THREE.Bone | null;
   lLeg: THREE.Bone | null;
+  lFoot: THREE.Bone | null;
+  lToe: THREE.Bone | null;
   rUpLeg: THREE.Bone | null;
   rLeg: THREE.Bone | null;
+  rFoot: THREE.Bone | null;
+  rToe: THREE.Bone | null;
+  standHipY: number;
 }
 
 type PersonLod = '25k' | '12k' | 'full';
@@ -348,6 +358,135 @@ function applyRigSpaceBoneDelta(
   bone.updateMatrixWorld(true);
 }
 
+const _aimPB = new THREE.Vector3();
+const _aimPC = new THREE.Vector3();
+const _aimCurW = new THREE.Vector3();
+const _aimWantW = new THREE.Vector3();
+const _aimDeltaQ = new THREE.Quaternion();
+const _aimParentQ = new THREE.Quaternion();
+const _aimParentInvQ = new THREE.Quaternion();
+const _aimBoneQ = new THREE.Quaternion();
+
+/** Rotates `bone` with minimum twist so the segment `bone -> childBone` aims directly at `targetWorldPos`. */
+function aimBoneAtWorldTarget(
+  bone: THREE.Bone | null,
+  childBone: THREE.Bone | null,
+  targetWorldPos: THREE.Vector3
+): void {
+  if (!bone || !childBone) return;
+  bone.updateWorldMatrix(true, false);
+  childBone.updateWorldMatrix(true, false);
+  _aimPB.setFromMatrixPosition(bone.matrixWorld);
+  _aimPC.setFromMatrixPosition(childBone.matrixWorld);
+  _aimCurW.subVectors(_aimPC, _aimPB);
+  _aimWantW.subVectors(targetWorldPos, _aimPB);
+  if (_aimCurW.lengthSq() < 1e-8 || _aimWantW.lengthSq() < 1e-8) return;
+  _aimCurW.normalize();
+  _aimWantW.normalize();
+  _aimDeltaQ.setFromUnitVectors(_aimCurW, _aimWantW);
+  if (bone.parent) {
+    bone.parent.getWorldQuaternion(_aimParentQ);
+  } else {
+    _aimParentQ.identity();
+  }
+  _aimParentInvQ.copy(_aimParentQ).invert();
+  bone.getWorldQuaternion(_aimBoneQ);
+  _aimDeltaQ.multiply(_aimBoneQ);
+  bone.quaternion.copy(_aimParentInvQ.multiply(_aimDeltaQ));
+  bone.updateMatrixWorld(true);
+}
+
+const _twPB = new THREE.Vector3();
+const _twPC = new THREE.Vector3();
+const _twAx = new THREE.Vector3();
+const _twDQ = new THREE.Quaternion();
+const _twPQ = new THREE.Quaternion();
+const _twBQ = new THREE.Quaternion();
+
+/** Twists `bone` around the segment axis `bone -> childBone` by `angleRad` in world space (e.g. forearm pronation). */
+function twistBoneAroundSegment(
+  bone: THREE.Bone | null,
+  childBone: THREE.Bone | null,
+  angleRad: number
+): void {
+  if (!bone || !childBone) return;
+  bone.updateWorldMatrix(true, false);
+  childBone.updateWorldMatrix(true, false);
+  _twPB.setFromMatrixPosition(bone.matrixWorld);
+  _twPC.setFromMatrixPosition(childBone.matrixWorld);
+  _twAx.subVectors(_twPC, _twPB);
+  if (_twAx.lengthSq() < 1e-8) return;
+  _twAx.normalize();
+  _twDQ.setFromAxisAngle(_twAx, angleRad);
+  if (bone.parent) {
+    bone.parent.getWorldQuaternion(_twPQ);
+  } else {
+    _twPQ.identity();
+  }
+  bone.getWorldQuaternion(_twBQ);
+  _twDQ.multiply(_twBQ);
+  bone.quaternion.copy(_twPQ.invert().multiply(_twDQ));
+  bone.updateMatrixWorld(true);
+}
+
+const _ikPA = new THREE.Vector3();
+const _ikPB = new THREE.Vector3();
+const _ikPC = new THREE.Vector3();
+const _ikToT = new THREE.Vector3();
+const _ikDir = new THREE.Vector3();
+const _ikPerp = new THREE.Vector3();
+const _ikMidT = new THREE.Vector3();
+const _ikEndT = new THREE.Vector3();
+
+/** Exact world-space 2-bone analytic IK solver (hip->knee->foot or shoulder->elbow->hand). */
+function solve2BoneWorld(
+  rootBone: THREE.Bone | null,
+  midBone: THREE.Bone | null,
+  endBone: THREE.Bone | null,
+  targetWorld: THREE.Vector3,
+  poleDirWorld: THREE.Vector3
+): void {
+  if (!rootBone || !midBone || !endBone) return;
+  rootBone.updateWorldMatrix(true, true);
+  _ikPA.setFromMatrixPosition(rootBone.matrixWorld);
+  _ikPB.setFromMatrixPosition(midBone.matrixWorld);
+  _ikPC.setFromMatrixPosition(endBone.matrixWorld);
+  const l1 = _ikPA.distanceTo(_ikPB);
+  const l2 = _ikPB.distanceTo(_ikPC);
+  if (l1 < 1e-4 || l2 < 1e-4) return;
+
+  _ikToT.subVectors(targetWorld, _ikPA);
+  const rawD = _ikToT.length();
+  const maxD = (l1 + l2) * 0.992;
+  const minD = Math.abs(l1 - l2) + 0.02;
+  const d = Math.max(minD, Math.min(maxD, rawD));
+  if (rawD > 1e-5) {
+    _ikDir.copy(_ikToT).divideScalar(rawD);
+  } else {
+    _ikDir.set(0, -1, 0);
+  }
+
+  const cosA = clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1);
+  const sinA = Math.sqrt(Math.max(0, 1 - cosA * cosA));
+  _ikPerp.copy(poleDirWorld).addScaledVector(_ikDir, -poleDirWorld.dot(_ikDir));
+  if (_ikPerp.lengthSq() < 1e-6) {
+    _ikPerp.set(0, 0, 1).addScaledVector(_ikDir, -_ikDir.z);
+  }
+  _ikPerp.normalize();
+
+  _ikMidT.copy(_ikPA).addScaledVector(_ikDir, l1 * cosA).addScaledVector(_ikPerp, l1 * sinA);
+  _ikEndT.copy(_ikPA).addScaledVector(_ikDir, d);
+
+  aimBoneAtWorldTarget(rootBone, midBone, _ikMidT);
+  aimBoneAtWorldTarget(midBone, endBone, _ikEndT);
+}
+
+const _seatToW = new THREE.Vector3();
+const _seatDirKnee = new THREE.Vector3();
+const _seatDirElbowL = new THREE.Vector3();
+const _seatDirElbowR = new THREE.Vector3();
+const _hipSampleW = new THREE.Vector3();
+
 /**
  * Extracts a natural planted standing pose (arms relaxed at sides, feet planted) by slerping
  * 50/50 between walk(0) and walk(duration * 0.5) so opposing stride & arm swing cancel cleanly.
@@ -359,19 +498,28 @@ function extractIdleRigData(root: THREE.Object3D, walkClip?: THREE.AnimationClip
     if ((o as THREE.Bone).isBone) allBones.push(o as THREE.Bone);
   });
   const findBone = (rx: RegExp): THREE.Bone | null => allBones.find(b => rx.test(b.name || '')) || null;
-  const hips = findBone(/(?:^|:)hips$/i);
+  const hips = findBone(/hips$/i);
   const spine = findBone(/spine$/i);
   const spine1 = findBone(/spine0?1$/i);
   const spine2 = findBone(/spine0?2$/i);
-  const head = findBone(/(?:^|:)head$/i);
+  const neck = findBone(/neck$/i);
+  const head = findBone(/head$/i);
   const lArm = findBone(/leftarm$/i);
   const rArm = findBone(/rightarm$/i);
   const lFore = findBone(/leftforearm$/i);
   const rFore = findBone(/rightforearm$/i);
-  const lUpLeg = findBone(/leftupleg/i);
+  const lHand = findBone(/lefthand$/i);
+  const rHand = findBone(/righthand$/i);
+  const lMid = findBone(/lefthandmiddle4$/i);
+  const rMid = findBone(/righthandmiddle4$/i);
+  const lUpLeg = findBone(/leftupleg$/i);
   const lLeg = findBone(/leftleg$/i);
-  const rUpLeg = findBone(/rightupleg/i);
+  const lFoot = findBone(/leftfoot$/i);
+  const lToe = findBone(/lefttoebase$/i);
+  const rUpLeg = findBone(/rightupleg$/i);
   const rLeg = findBone(/rightleg$/i);
+  const rFoot = findBone(/rightfoot$/i);
+  const rToe = findBone(/righttoebase$/i);
   const idleQuats = new Map<THREE.Bone, THREE.Quaternion>();
 
   if (walkClip && allBones.length) {
@@ -396,7 +544,42 @@ function extractIdleRigData(root: THREE.Object3D, walkClip?: THREE.AnimationClip
     tmpMixer.uncacheRoot(root);
     for (const [b, q] of idleQuats) b.quaternion.copy(q);
   }
-  return { allBones, idleQuats, hips, spine, spine1, spine2, head, lArm, rArm, lFore, rFore, lUpLeg, lLeg, rUpLeg, rLeg };
+
+  const container = root.parent ?? root;
+  container.updateMatrixWorld(true);
+  let standHipY = 0.98;
+  if (hips) {
+    _hipSampleW.setFromMatrixPosition(hips.matrixWorld);
+    standHipY = container.worldToLocal(_hipSampleW).y;
+  }
+
+  return {
+    allBones,
+    idleQuats,
+    hips,
+    spine,
+    spine1,
+    spine2,
+    neck,
+    head,
+    lArm,
+    rArm,
+    lFore,
+    rFore,
+    lHand,
+    rHand,
+    lMid,
+    rMid,
+    lUpLeg,
+    lLeg,
+    lFoot,
+    lToe,
+    rUpLeg,
+    rLeg,
+    rFoot,
+    rToe,
+    standHipY,
+  };
 }
 
 /** Applies planted standing pose + gentle living breathing & head micro-sway with optional blend weight. */
@@ -435,7 +618,7 @@ function applyIdlePoseWithLife(rig: RigIdleData, clock: number, phase: number, b
   }
 }
 
-/** Poses a character (Hero or any of the 28 Cast) seated naturally in a dining chair or living-room sofa! */
+/** Poses a character (Hero or any of the 28 Cast) seated naturally in a dining chair or living-room sofa via 2-bone IK! */
 function applySeatedRigPose(
   rigRoot: THREE.Object3D,
   rig: RigIdleData,
@@ -446,40 +629,54 @@ function applySeatedRigPose(
   lookSign: number
 ): void {
   applyIdlePoseWithLife(rig, clock, phase, 1.0);
-  rigRoot.position.y = (rigRoot.userData.baseY ?? 0) - 0.28;
-  rigRoot.updateMatrixWorld(true);
+  const container = rigRoot.parent ?? rigRoot;
+  const targetHipH = kind === 'couch' ? 0.465 : 0.475;
+  rigRoot.position.y = (rigRoot.userData.baseY ?? 0) + (targetHipH - rig.standHipY);
+  container.updateMatrixWorld(true);
 
-  // Bend hips & knees cleanly onto 0.43m chair/couch cushion with shins vertical and feet planted
-  applyRigSpaceBoneDelta(rigRoot, rig.lUpLeg, -1.32, 0.05, 0.06);
-  applyRigSpaceBoneDelta(rigRoot, rig.rUpLeg, -1.32, -0.05, -0.06);
-  applyRigSpaceBoneDelta(rigRoot, rig.lLeg, 1.34, 0, 0);
-  applyRigSpaceBoneDelta(rigRoot, rig.rLeg, 1.34, 0, 0);
-
-  const talkWave = Math.sin(clock * 2.4 + phase);
+  const talkWave = Math.sin(clock * 2.1 + phase);
   if (kind === 'dinner') {
-    // Lean slightly forward across the candlelit waterfront bistro table
-    applyRigSpaceBoneDelta(rigRoot, rig.spine, 0.08, 0.02 * talkWave, 0);
-    applyRigSpaceBoneDelta(rigRoot, rig.spine1, 0.05, 0, 0);
-    applyRigSpaceBoneDelta(rigRoot, rig.head, -0.08 + 0.03 * Math.sin(clock * 1.9 + phase), 0.04 * talkWave, 0.03 * talkWave);
-    applyRigSpaceBoneDelta(rigRoot, rig.lArm, -0.44, 0.14, 0.08);
-    applyRigSpaceBoneDelta(rigRoot, rig.lFore, -0.84 + 0.08 * talkWave, 0.22, 0);
-    if (isToasting) {
-      // Raise champagne / wine flute across the candle lantern!
-      applyRigSpaceBoneDelta(rigRoot, rig.rArm, -0.96, -0.18, -0.12);
-      applyRigSpaceBoneDelta(rigRoot, rig.rFore, -0.58, -0.24, 0);
-    } else {
-      applyRigSpaceBoneDelta(rigRoot, rig.rArm, -0.46, -0.14, -0.08);
-      applyRigSpaceBoneDelta(rigRoot, rig.rFore, -0.86 - 0.10 * talkWave, -0.22, 0);
-    }
+    applyRigSpaceBoneDelta(rigRoot, rig.spine, 0.05, 0.015 * talkWave, 0);
+    applyRigSpaceBoneDelta(rigRoot, rig.spine1, 0.03, 0, 0);
+    applyRigSpaceBoneDelta(rigRoot, rig.head, -0.025 + 0.015 * Math.sin(clock * 1.8 + phase), 0.02 * talkWave, 0);
   } else {
-    // Relaxed living-room sectional lounge posture angled warmly toward partner on couch
-    applyRigSpaceBoneDelta(rigRoot, rig.spine, -0.09, lookSign * 0.08, 0);
-    applyRigSpaceBoneDelta(rigRoot, rig.spine1, -0.04, lookSign * 0.06, 0);
-    applyRigSpaceBoneDelta(rigRoot, rig.head, 0.05, lookSign * 0.22 + 0.04 * talkWave, lookSign * 0.04);
-    applyRigSpaceBoneDelta(rigRoot, rig.lArm, -0.26, 0.10, 0.12);
-    applyRigSpaceBoneDelta(rigRoot, rig.rArm, -0.26, -0.10, -0.12);
-    applyRigSpaceBoneDelta(rigRoot, rig.lFore, -0.68, 0.22, 0);
-    applyRigSpaceBoneDelta(rigRoot, rig.rFore, isToasting ? -0.95 : -0.68 - 0.12 * talkWave, -0.22, 0);
+    applyRigSpaceBoneDelta(rigRoot, rig.spine, -0.06, lookSign * 0.08, 0);
+    applyRigSpaceBoneDelta(rigRoot, rig.spine1, -0.03, lookSign * 0.06, 0);
+    applyRigSpaceBoneDelta(rigRoot, rig.head, 0.015, lookSign * 0.03 + 0.015 * talkWave, 0);
+  }
+  container.updateMatrixWorld(true);
+
+  const toW = (lx: number, ly: number, lz: number): THREE.Vector3 =>
+    _seatToW.set(lx, ly, lz).applyMatrix4(container.matrixWorld);
+
+  const footZ = kind === 'couch' ? 0.45 : 0.32;
+  _seatDirKnee.set(0, 0.35, 1.0).transformDirection(container.matrixWorld);
+  solve2BoneWorld(rig.lUpLeg, rig.lLeg, rig.lFoot, toW(+0.135, 0.088, footZ), _seatDirKnee);
+  solve2BoneWorld(rig.rUpLeg, rig.rLeg, rig.rFoot, toW(-0.135, 0.088, footZ), _seatDirKnee);
+  aimBoneAtWorldTarget(rig.lFoot, rig.lToe, toW(+0.135, 0.018, footZ + 0.15));
+  aimBoneAtWorldTarget(rig.rFoot, rig.rToe, toW(-0.135, 0.018, footZ + 0.15));
+
+  const handZ = kind === 'couch' ? 0.26 : 0.22;
+  _seatDirElbowL.set(+0.38, -0.75, -0.45).transformDirection(container.matrixWorld);
+  _seatDirElbowR.set(-0.38, -0.75, -0.45).transformDirection(container.matrixWorld);
+
+  solve2BoneWorld(rig.lArm, rig.lFore, rig.lHand, toW(+0.14, 0.545, handZ), _seatDirElbowL);
+  twistBoneAroundSegment(rig.lFore, rig.lHand, +1.35);
+  aimBoneAtWorldTarget(rig.lHand, rig.lMid, toW(+0.11, 0.50, handZ + 0.13));
+
+  if (isToasting) {
+    _seatDirElbowR.set(-0.46, -0.15, 0.22).transformDirection(container.matrixWorld);
+    solve2BoneWorld(rig.rArm, rig.rFore, rig.rHand, toW(-0.12, 0.92, 0.24), _seatDirElbowR);
+  } else {
+    solve2BoneWorld(
+      rig.rArm,
+      rig.rFore,
+      rig.rHand,
+      toW(-0.14, 0.545 + 0.010 * Math.max(0, talkWave), handZ),
+      _seatDirElbowR
+    );
+    twistBoneAroundSegment(rig.rFore, rig.rHand, -1.35);
+    aimBoneAtWorldTarget(rig.rHand, rig.rMid, toW(-0.11, 0.50, handZ + 0.13));
   }
 }
 
@@ -717,6 +914,7 @@ export class WaterfrontWorld {
     seats: SeatAnchorPair;
     toastUntil: number;
   } | null = null;
+  private homeDanceUntil = 0;
 
   // Navigation & Camera
   private camYaw = 0.08;
@@ -1087,7 +1285,7 @@ export class WaterfrontWorld {
     this.attachHubProp('team-hauler', 8.2, 0, -24.6, -0.16, 1);
 
     // 1. Café Sereno Waterfront Candlelit Bistro Dinner Table for Two (West Velvet Terrace overlooking moored yacht!)
-    const serenoDinnerTable = buildCandlelitDinnerTable('#ff8e52');
+    const serenoDinnerTable = buildCandlelitDinnerTable('#ff8e52', this.loader);
     serenoDinnerTable.position.set(-10.1, 0, 3.35);
     this.basinGroup.add(serenoDinnerTable);
 
@@ -1515,7 +1713,7 @@ export class WaterfrontWorld {
         () => this.envTex,
         name => this.loadHubProp(name)
       );
-      const sbDinner = buildCandlelitDinnerTable('#ff9c5a');
+      const sbDinner = buildCandlelitDinnerTable('#ff9c5a', this.loader);
       sbDinner.position.set(2.35, 0.78, 11.4);
       this.sandbarRig.group.add(sbDinner);
       this.scene.add(this.sandbarRig.group);
@@ -1528,7 +1726,7 @@ export class WaterfrontWorld {
         () => this.envTex,
         name => this.loadHubProp(name)
       );
-      const stDinner = buildCandlelitDinnerTable('#ff9c5a');
+      const stDinner = buildCandlelitDinnerTable('#ff9c5a', this.loader);
       stDinner.position.set(2.35, 1.45, 8.2);
       this.stiltsvilleRig.group.add(stDinner);
       this.scene.add(this.stiltsvilleRig.group);
@@ -1598,7 +1796,7 @@ export class WaterfrontWorld {
     this.heroOutfitLoaded = outfit;
     const gender: 'male' | 'female' = outfit.startsWith('hero-f') ? 'female' : 'male';
     const want = outfit;
-    this.loadPersonAsset(outfit, gender, '25k')
+    this.loadPersonAsset(outfit, gender, 'full')
       .then(asset => {
         if (this.heroOutfitLoaded !== want) return;
         if (this.heroRig) {
@@ -1694,9 +1892,9 @@ export class WaterfrontWorld {
               {
                 cast: homeArrival.guest,
                 spot: {
-                  x: -1.35,
-                  z: 0.85,
-                  yaw: -2.75,
+                  x: -1.05,
+                  z: 0.95,
+                  yaw: -2.85,
                   zone: 'bar',
                   zoneLabel: 'At Your Loft',
                 },
@@ -1799,15 +1997,16 @@ export class WaterfrontWorld {
               ? '#ffc62a'
               : cast.accent;
       const ring = new THREE.Mesh(
-        new THREE.RingGeometry(0.58, 0.72, 24),
+        new THREE.RingGeometry(isHomeGuest ? 0.18 : 0.58, isHomeGuest ? 0.24 : 0.72, 24),
         new THREE.MeshBasicMaterial({
           color: ringColor,
           transparent: true,
-          opacity: showBeacon || isComp || isHomeGuest ? 0.84 : 0.45,
+          opacity: isHomeGuest ? 0.22 : showBeacon || isComp ? 0.84 : 0.45,
           side: THREE.DoubleSide,
           depthWrite: false,
         })
       );
+      ring.visible = this.location !== 'home';
       ring.rotation.x = -Math.PI / 2;
       ring.position.y = 0.025;
       g.add(ring);
@@ -1832,8 +2031,8 @@ export class WaterfrontWorld {
       this.npcPickTargets.push(proxy);
       this.npcContainer.add(g);
 
-      // Highlighted headliners, active companions & houseguests load crisp 25k immediately
-      const initialLod: PersonLod = isObjective || isComp || isHomeGuest || this.location === 'home' ? '25k' : '12k';
+      // Highlighted headliners, active companions & houseguests load full crisp meshes immediately
+      const initialLod: PersonLod = isObjective || isComp || isHomeGuest || this.location === 'home' ? 'full' : '12k';
       const rec: ActiveNpc = {
         cast,
         spot,
@@ -2240,10 +2439,10 @@ export class WaterfrontWorld {
     const seats = this.getDinnerSeatsForWorld();
     const recIdx = this.npcs.findIndex(n => n.cast.id === npcId);
     const rec = recIdx >= 0 ? this.npcs[recIdx] : null;
-    if (rec && rec.lod === '12k') {
-      rec.lod = '25k';
+    if (rec && rec.lod !== 'full') {
+      rec.lod = 'full';
       const snapKey = this.loadedSlotKey;
-      this.loadPersonAsset(rec.cast.model3d, rec.cast.gender, '25k', rec.cast.height)
+      this.loadPersonAsset(rec.cast.model3d, rec.cast.gender, 'full', rec.cast.height)
         .then(asset => {
           if (this.loadedSlotKey !== snapKey) return;
           this.attachNpcRig(rec, asset, recIdx);
@@ -2276,7 +2475,7 @@ export class WaterfrontWorld {
         kind: 'dinner',
         npcId,
         seats,
-        toastUntil: this.clock + 2.0,
+        toastUntil: 0,
       };
       onSeated?.();
     };
@@ -2332,7 +2531,18 @@ export class WaterfrontWorld {
     this.talkTargetId = null;
     this.stylePreviewActive = false;
     const guestId = this.bridge.state.homeGuestId || '';
-    const rec = guestId ? this.npcs.find(n => n.cast.id === guestId) || null : null;
+    const recIdx = guestId ? this.npcs.findIndex(n => n.cast.id === guestId) : -1;
+    const rec = recIdx >= 0 ? this.npcs[recIdx] : null;
+    if (rec && rec.lod !== 'full') {
+      rec.lod = 'full';
+      const snapKey = this.loadedSlotKey;
+      this.loadPersonAsset(rec.cast.model3d, rec.cast.gender, 'full', rec.cast.height)
+        .then(asset => {
+          if (this.loadedSlotKey !== snapKey) return;
+          this.attachNpcRig(rec, asset, recIdx);
+        })
+        .catch(() => {});
+    }
     const seats = HOME_COUCH_SEATS;
 
     this.walkGoal = null;
@@ -2376,7 +2586,7 @@ export class WaterfrontWorld {
     }
   }
 
-  /** Stands Hero and Guest cleanly back onto walkable floor beside the table or living-room couch. */
+  /** Stands Hero and Guest cleanly back onto open walkable floor beside the table or living-room couch. */
   public endSeatedScene(): void {
     if (!this.seatedScene) return;
     const prev = this.seatedScene;
@@ -2385,20 +2595,28 @@ export class WaterfrontWorld {
     if (this.heroRig) {
       this.heroRig.position.y = this.heroRig.userData.baseY ?? 0;
     }
-    const standZ = prev.kind === 'couch' ? 0.35 : prev.seats.tableZ - 1.05;
-    if (this.canWalk(prev.seats.hero.x, standZ)) {
-      this.heroX = prev.seats.hero.x;
-      this.heroZ = standZ;
+    const hx = prev.kind === 'couch' ? -1.10 : prev.seats.hero.x;
+    const hz = prev.kind === 'couch' ? -0.15 : prev.seats.tableZ - 1.05;
+    if (this.canWalk(hx, hz)) {
+      this.heroX = hx;
+      this.heroZ = hz;
+    }
+    const gx = prev.kind === 'couch' ? -1.05 : prev.seats.guest.x;
+    const gz = prev.kind === 'couch' ? 0.95 : hz;
+    if (prev.kind === 'couch') {
+      this.heroYaw = Math.atan2(gx - this.heroX, gz - this.heroZ);
     }
     if (prev.npcId) {
       const rec = this.npcs.find(n => n.cast.id === prev.npcId);
       if (rec) {
         if (rec.rigRoot) rec.rigRoot.position.y = rec.rigRoot.userData.baseY ?? 0;
-        const gx = prev.seats.guest.x;
-        const gz = prev.kind === 'couch' ? 0.42 : standZ;
         if (this.canWalk(gx, gz)) {
           rec.x = gx;
           rec.z = gz;
+        }
+        if (prev.kind === 'couch') {
+          rec.yaw = Math.atan2(this.heroX - rec.x, this.heroZ - rec.z);
+          rec.baseYaw = rec.yaw;
         }
         if (this.companionNpcId === rec.cast.id && this.location !== 'home') {
           rec.mode = 'follow';
@@ -2412,6 +2630,7 @@ export class WaterfrontWorld {
     if (!this.homeRig) return false;
     const next = !this.homeRig.musicPlaying;
     this.homeRig.setMusicPlaying(next);
+    this.homeDanceUntil = next ? this.clock + 8.0 : 0;
     if (next) {
       this.endSeatedScene();
       for (const n of this.npcs) {
@@ -2638,10 +2857,10 @@ export class WaterfrontWorld {
         this.heroYaw = Math.atan2(rec.x - this.heroX, rec.z - this.heroZ);
         this.heroGroup.rotation.y = this.heroYaw;
 
-        if (rec.lod === '12k') {
-          rec.lod = '25k';
+        if (rec.lod !== 'full') {
+          rec.lod = 'full';
           const snapKey = this.loadedSlotKey;
-          this.loadPersonAsset(rec.cast.model3d, rec.cast.gender, '25k', rec.cast.height)
+          this.loadPersonAsset(rec.cast.model3d, rec.cast.gender, 'full', rec.cast.height)
             .then(asset => {
               if (this.loadedSlotKey !== snapKey) return;
               this.attachNpcRig(rec, asset, idx);
@@ -2684,7 +2903,7 @@ export class WaterfrontWorld {
   public lodSummary(): { location: WorldLocationId; hero: PersonLod; npcs: Array<{ id: string; lod: PersonLod }> } {
     return {
       location: this.location,
-      hero: '25k',
+      hero: 'full',
       npcs: this.npcs.map(n => ({ id: n.cast.id, lod: n.lod })),
     };
   }
@@ -3101,9 +3320,13 @@ export class WaterfrontWorld {
 
     // Smooth Hero Idle ⇄ Walk ⇄ Run (or Seated Dinner/Couch, Home Vinyl Dance, or Live 3D Wardrobe Mirror!)
     const moveBlend = clamp(this.heroSpeed / 1.9, 0, 1);
+    if (moveBlend >= 0.08 || this.seatedScene || this.talkTargetId) {
+      this.homeDanceUntil = 0;
+    }
     const homeGrooving = Boolean(
       this.location === 'home' &&
         this.homeRig?.musicPlaying &&
+        this.clock < this.homeDanceUntil &&
         moveBlend < 0.08 &&
         !this.seatedScene &&
         !this.talkTargetId
@@ -3259,6 +3482,7 @@ export class WaterfrontWorld {
         n.yaw = gs.yaw;
         n.group.position.set(gs.x, gs.seatY, gs.z);
         n.group.rotation.y = gs.yaw;
+        n.ring.visible = false;
         n.ring.position.y = 0.025;
         n.proxy.position.set(gs.x, gs.seatY + 0.95, gs.z);
         n.proxy.userData.pick.x = gs.x;
@@ -3279,6 +3503,7 @@ export class WaterfrontWorld {
         }
         continue;
       }
+      n.ring.visible = this.location !== 'home';
 
       const isTalking = this.talkTargetId === n.cast.id;
       const dHero = Math.hypot(n.x - this.heroX, n.z - this.heroZ);
@@ -3460,19 +3685,27 @@ export class WaterfrontWorld {
       if (this.seatedScene.kind === 'dinner') {
         const zOff = isPortrait
           ? this.location === 'home'
-            ? -1.92
+            ? -2.78
             : -5.15
           : this.location === 'home'
-            ? -1.86
+            ? -2.15
             : -2.85;
-        const xOff = this.location === 'home' ? (isPortrait ? -1.35 : -0.15) : 0.0;
-        desiredPos.set(seats.tableX + xOff, sy + 1.62, seats.tableZ + zOff);
-        desiredLook.set(seats.tableX, sy + (isPortrait ? 0.48 : 0.88), seats.tableZ);
+        const xOff = this.location === 'home' ? (isPortrait ? -0.12 : -0.10) : 0.0;
+        desiredPos.set(
+          seats.tableX + xOff,
+          sy + (this.location === 'home' ? (isPortrait ? 1.54 : 1.58) : 1.62),
+          seats.tableZ + zOff
+        );
+        desiredLook.set(
+          seats.tableX,
+          sy + (this.location === 'home' ? (isPortrait ? 0.68 : 0.82) : isPortrait ? 0.48 : 0.88),
+          seats.tableZ
+        );
       } else {
         // Living-Room Sectional Couch Two-Shot inside Your Home Loft!
         const midX = (seats.hero.x + seats.guest.x) * 0.5;
-        desiredPos.set(midX + 0.08, sy + 1.48, seats.hero.z + (isPortrait ? 3.35 : 2.55));
-        desiredLook.set(midX, sy + (isPortrait ? 0.78 : 0.90), seats.hero.z);
+        desiredPos.set(midX + 0.06, sy + (isPortrait ? 1.38 : 1.34), seats.hero.z + (isPortrait ? 3.45 : 2.75));
+        desiredLook.set(midX, sy + (isPortrait ? 0.65 : 0.74), seats.hero.z + 0.18);
       }
     } else if (talkNpc) {
       // Over-the-shoulder cinematic two-shot: Hero visible on left foreground, 25k speaker facing you with full upper-body gestures!
@@ -3629,13 +3862,14 @@ export class WaterfrontWorld {
       if (dist > 24 && !n.isObjective && !isComp && !isHomeGuest && !hasBubble) continue;
 
       const isSeated = Boolean(this.seatedScene && this.seatedScene.npcId === n.cast.id);
-      const gy = isSeated ? this.seatedScene!.seats.guest.seatY - 0.35 : this.groundY(n.x, n.z);
+      const gy = isSeated ? this.seatedScene!.seats.guest.seatY - 0.48 : this.groundY(n.x, n.z);
       this.proj.set(n.x, gy + (n.isObjective ? 2.55 : 2.08), n.z);
       this.proj.project(this.camera);
       if (this.proj.z < -1 || this.proj.z > 1) continue;
       const sx = (this.proj.x * 0.5 + 0.5) * width;
-      const sy = (-this.proj.y * 0.5 + 0.5) * height;
-      if (sx < -40 || sx > width + 40 || sy < 48 || sy > height - 60) continue;
+      const rawSy = (-this.proj.y * 0.5 + 0.5) * height;
+      if (sx < -40 || sx > width + 40 || rawSy < 48 || rawSy > height - 60) continue;
+      const sy = Math.max(hasBubble ? 172 : 140, rawSy);
 
       const label = n.isObjective
         ? `★ ${n.cast.name.toUpperCase()}`
@@ -3681,7 +3915,7 @@ export class WaterfrontWorld {
         ctx.font = '700 12px Inter, sans-serif';
         const bw = Math.min(width - 28, Math.max(110, ctx.measureText(raw).width + 22));
         const bx = clamp(sx, bw / 2 + 12, width - bw / 2 - 12);
-        const by = Math.max(66, sy - 32);
+        const by = Math.max(140, sy - 30);
         const bh = 28;
         const tone = n.speechBubble.tone;
         ctx.fillStyle =

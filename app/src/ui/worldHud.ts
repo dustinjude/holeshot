@@ -134,7 +134,7 @@ export class WorldHud {
     });
     this.elLocBtn.addEventListener('click', () => {
       const cur = this.cb.getLocation();
-      const next: WorldLocationId = cur === 'basin' ? 'sandbar' : cur === 'sandbar' ? 'stiltsville' : 'basin';
+      const next: WorldLocationId = cur === 'basin' || cur === 'home' ? 'sandbar' : cur === 'sandbar' ? 'stiltsville' : 'basin';
       this.cb.onSwitchLocation(next);
     });
     this.elCruiseBtn.addEventListener('click', () => this.cb.onStartCruise());
@@ -214,7 +214,7 @@ export class WorldHud {
     this.elPhoneHeadMeta.textContent = `D${st.day} ${sm.short} · ${fac.badge} · ${cloutK} CLOUT · $${st.cash.toLocaleString()}${heatStr}`;
     this.elHomeBtn.textContent = loc === 'home' ? 'PIER' : 'HOME';
     this.elHomeBtn.classList.toggle('is-active', loc === 'home');
-    this.elLocBtn.textContent = loc === 'basin' ? 'SANDBAR' : loc === 'sandbar' ? 'STILTS' : 'BASIN';
+    this.elLocBtn.textContent = loc === 'basin' || loc === 'home' ? 'SANDBAR' : loc === 'sandbar' ? 'STILTS' : 'BASIN';
     this.elLocBtn.classList.toggle('is-sandbar', loc !== 'basin');
   }
 

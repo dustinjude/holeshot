@@ -62,6 +62,135 @@ export function getSkinMicroBumpTex(): THREE.DataTexture {
   return tex;
 }
 
+const sanitizedHeadMaps = new WeakSet<THREE.Texture>();
+
+/**
+ * Replaces exterior black UV-atlas background gutters on HD head textures with
+ * neighboring UV edge skin color (4px inward dilation + warm skin fill) so mobile
+ * bilinear filtering & mipmaps never bleed a dark collar ring at the neck seam.
+ * Flood-fills strictly from image borders so pupils, lashes, and hair stay untouched.
+ */
+function sanitizeHeadBaseColorMap(tex: THREE.Texture | null | undefined): void {
+  if (!tex || sanitizedHeadMaps.has(tex) || typeof document === 'undefined') return;
+  const img = tex.image as
+    | (HTMLImageElement & { complete?: boolean })
+    | ImageBitmap
+    | HTMLCanvasElement
+    | undefined;
+  if (!img) return;
+  const w = (img as HTMLImageElement).naturalWidth || (img as { width?: number }).width || 0;
+  const h = (img as HTMLImageElement).naturalHeight || (img as { height?: number }).height || 0;
+  if (w < 8 || h < 8) return;
+  if ('complete' in img && img.complete === false) return;
+
+  try {
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return;
+    ctx.drawImage(img as CanvasImageSource, 0, 0, w, h);
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const d = imgData.data;
+    const nPix = w * h;
+    const isGutter = new Uint8Array(nPix);
+    const queue = new Int32Array(nPix);
+    let qh = 0;
+    let qt = 0;
+
+    const isDarkGutter = (idx: number): boolean => {
+      const o = idx * 4;
+      return d[o] <= 6 && d[o + 1] <= 6 && d[o + 2] <= 6;
+    };
+
+    const enqueueIfDark = (idx: number): void => {
+      if (!isGutter[idx] && isDarkGutter(idx)) {
+        isGutter[idx] = 1;
+        queue[qt++] = idx;
+      }
+    };
+
+    for (let x = 0; x < w; x++) {
+      enqueueIfDark(x);
+      enqueueIfDark((h - 1) * w + x);
+    }
+    for (let y = 1; y < h - 1; y++) {
+      enqueueIfDark(y * w);
+      enqueueIfDark(y * w + (w - 1));
+    }
+
+    if (qt === 0) {
+      sanitizedHeadMaps.add(tex);
+      return;
+    }
+
+    while (qh < qt) {
+      const idx = queue[qh++];
+      const x = idx % w;
+      const y = (idx - x) / w;
+      if (x > 0) enqueueIfDark(idx - 1);
+      if (x + 1 < w) enqueueIfDark(idx + 1);
+      if (y > 0) enqueueIfDark(idx - w);
+      if (y + 1 < h) enqueueIfDark(idx + w);
+    }
+
+    // 4-pass UV border edge dilation into gutter so adjacent island colors (skin or dark hair) bleed cleanly outward
+    let validMask = new Uint8Array(nPix);
+    for (let i = 0; i < nPix; i++) validMask[i] = isGutter[i] ? 0 : 1;
+    const nextMask = new Uint8Array(validMask);
+    const outCopy = new Uint8ClampedArray(d);
+
+    for (let pass = 0; pass < 4; pass++) {
+      let changed = false;
+      for (let y = 0; y < h; y++) {
+        const row = y * w;
+        for (let x = 0; x < w; x++) {
+          const idx = row + x;
+          if (validMask[idx]) continue;
+          let sumR = 0;
+          let sumG = 0;
+          let sumB = 0;
+          let cnt = 0;
+          if (x > 0 && validMask[idx - 1]) {
+            const o = (idx - 1) * 4;
+            sumR += d[o]; sumG += d[o + 1]; sumB += d[o + 2]; cnt++;
+          }
+          if (x + 1 < w && validMask[idx + 1]) {
+            const o = (idx + 1) * 4;
+            sumR += d[o]; sumG += d[o + 1]; sumB += d[o + 2]; cnt++;
+          }
+          if (y > 0 && validMask[idx - w]) {
+            const o = (idx - w) * 4;
+            sumR += d[o]; sumG += d[o + 1]; sumB += d[o + 2]; cnt++;
+          }
+          if (y + 1 < h && validMask[idx + w]) {
+            const o = (idx + w) * 4;
+            sumR += d[o]; sumG += d[o + 1]; sumB += d[o + 2]; cnt++;
+          }
+          if (cnt > 0) {
+            const o = idx * 4;
+            outCopy[o] = Math.round(sumR / cnt);
+            outCopy[o + 1] = Math.round(sumG / cnt);
+            outCopy[o + 2] = Math.round(sumB / cnt);
+            nextMask[idx] = 1;
+            changed = true;
+          }
+        }
+      }
+      d.set(outCopy);
+      validMask.set(nextMask);
+      if (!changed) break;
+    }
+
+    ctx.putImageData(imgData, 0, 0);
+    tex.image = canvas;
+    tex.needsUpdate = true;
+    sanitizedHeadMaps.add(tex);
+  } catch {
+    // Non-fatal fallback if texture canvas manipulation is unavailable
+  }
+}
+
 /** Applies natural matte-satin human skin calibration, anti-wax specular damping, and warm SSS wrap to a character rig. */
 export function prepCharacterMaterials(
   root: THREE.Object3D,
@@ -80,6 +209,7 @@ export function prepCharacterMaterials(
       const isHead = /head/i.test(std.name || '') || /head/i.test(mesh.name || '');
 
       if (std.map) {
+        if (isHead) sanitizeHeadBaseColorMap(std.map);
         std.map.colorSpace = THREE.SRGBColorSpace;
         std.map.anisotropy = maxAniso;
       }
@@ -88,10 +218,11 @@ export function prepCharacterMaterials(
       }
 
       // CRITICAL: Never shrink std.roughness below 1.0 when roughnessMap exists (roughness * roughnessMap.g)!
+      // Unify head & body base roughness (0.80) so there is zero reflectivity step at the neck seam.
       if (std.roughnessMap) {
         std.roughness = 1.0;
       } else {
-        std.roughness = isHead ? 0.84 : 0.78;
+        std.roughness = 0.80;
       }
 
       if (std.metalnessMap) {
@@ -100,11 +231,11 @@ export function prepCharacterMaterials(
         std.metalness = 0.04;
       }
 
-      // Gentle ambient environment reflection so skin never looks like shiny porcelain or candle wax
+      // Unified gentle ambient environment reflection for head & neck continuity
       if (envTex) {
         std.envMap = envTex;
       }
-      std.envMapIntensity = isHead ? 0.12 : 0.16;
+      std.envMapIntensity = 0.14;
 
       // Add subtle micro-pore bump on HD heads lacking baked normal maps to break up smooth wax highlights
       if (isHead && !std.normalMap && !std.bumpMap) {
@@ -112,12 +243,12 @@ export function prepCharacterMaterials(
         std.bumpScale = 0.0018;
       }
 
-      // Inject shared lightweight anti-wax specular damping + warm dermis subsurface scatter wrap
+      // Inject shared lightweight anti-wax specular damping + warm dermis subsurface scatter wrap (matched head & body)
       if (!(std.userData as { hsSkinPatched?: boolean }).hsSkinPatched) {
         (std.userData as { hsSkinPatched?: boolean }).hsSkinPatched = true;
-        const cacheKey = isHead ? 'hs_skin_head_v1' : 'hs_skin_body_v1';
-        const specDirect = isHead ? '0.28' : '0.40';
-        const specIndirect = isHead ? '0.26' : '0.38';
+        const cacheKey = 'hs_skin_unified_v2';
+        const specDirect = '0.32';
+        const specIndirect = '0.30';
         std.customProgramCacheKey = () => cacheKey;
         std.onBeforeCompile = shader => {
           shader.fragmentShader = shader.fragmentShader.replace(
