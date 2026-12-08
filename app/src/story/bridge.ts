@@ -313,6 +313,10 @@ export interface StoryState {
   ultimatums?: Array<{ who: string; label: string; dueDay: number; demand: string }>;
   inbox?: InboxMessage[];
   arcs?: Record<string, number>;
+  feedReactions?: Record<
+    string,
+    { stance: 'own' | 'clap' | 'cool'; youLine: string; replyFrom: string; replyLine: string }
+  >;
 }
 
 export const MAP_DESTINATIONS: readonly MapDestination[] = [
@@ -3606,6 +3610,820 @@ export const STORY_BEATS: Record<string, StoryBeat> = {
       },
     ],
   },
+
+  arc_camille_1: {
+    id: 'arc_camille_1',
+    title: 'Turn Three Exit Speed',
+    eyebrow: 'CHARACTER ARC · CAMILLE · I/III',
+    placeLabel: 'The Basin · East Pit Canopy',
+    panels: [
+      {
+        speaker: 'camille',
+        speakerName: 'Camille Laurent',
+        role: 'Pro Circuit Works Contender',
+        caption: 'Camille sets two waterproof telemetry tablets side-by-side on an overturned fuel drum, wind whipping her red-and-white kit.',
+        line: '"Everyone in Miami trims the nose high for straight-line bragging rights. Look at your turn-three trace — you carry five extra knots if you trust the chine."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Share #40’s raw GPS splits — learn European apex discipline',
+        tone: 'honest',
+        sub: '+Camille Trust +10 & Bond +8 · +300 Clout · Advances Late Apex Protocol',
+        effects: {
+          clout: 300,
+          trust: { camille: 10 },
+          bond: { camille: 8 },
+          spark: { camille: 6 },
+          arc: { id: 'camille_apex', stage: 1 },
+          log: 'Late Apex I/III: Traded open-book telemetry with Camille Laurent.',
+        },
+      },
+      {
+        label: 'Tease her: "Beat me to buoy three first, then lecture my chine"',
+        tone: 'wild',
+        sub: '+Camille Spark +9 · +$300 Side Split · +340 Clout · Advances Arc',
+        effects: {
+          cash: 300,
+          clout: 340,
+          bond: { camille: 7 },
+          spark: { camille: 9 },
+          arc: { id: 'camille_apex', stage: 1 },
+          log: 'Late Apex I/III: Challenged Camille’s works-team split on the Basin flats.',
+        },
+      },
+    ],
+  },
+  arc_camille_2: {
+    id: 'arc_camille_2',
+    title: 'Cross-Chop Wind Read',
+    eyebrow: 'CHARACTER ARC · CAMILLE · II/III',
+    placeLabel: 'Haulover Sandbar · Outer Cut',
+    panels: [
+      {
+        speaker: 'camille',
+        speakerName: 'Camille Laurent',
+        role: 'Pro Circuit Works Contender',
+        caption: 'Past the Haulover markers, three-foot southeast rollers stack against the outgoing tide while Camille idles right beside your rail.',
+        line: '"In Marseille, rough chop breaks half the grid before lap two. Ride off my hip through this cut — feel where the water goes soft."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Lock wing-to-wing through the Haulover rollers at 58 mph',
+        tone: 'bold',
+        sub: '+Camille Spark +10 & Trust +8 · +480 Clout · -8 Energy · Advances Arc',
+        effects: {
+          clout: 480,
+          energy: -8,
+          bond: { camille: 9 },
+          trust: { camille: 8 },
+          spark: { camille: 10 },
+          arc: { id: 'camille_apex', stage: 2 },
+          log: 'Late Apex II/III: Carved the Haulover outer rollers wing-to-wing with Camille.',
+        },
+      },
+      {
+        label: 'Pause in the turquoise lee & study the swell rhythm together',
+        tone: 'warm',
+        sub: '+Camille Spark +11 & Bond +9 · +360 Clout · Advances Arc',
+        effects: {
+          clout: 360,
+          bond: { camille: 9 },
+          trust: { camille: 9 },
+          spark: { camille: 11 },
+          arc: { id: 'camille_apex', stage: 2 },
+          log: 'Late Apex II/III: Read the emerald lee current with Camille.',
+        },
+      },
+    ],
+  },
+  arc_camille_3: {
+    id: 'arc_camille_3',
+    title: 'Works-Spec Handshake',
+    eyebrow: 'CHARACTER ARC · CAMILLE · III/III FINALE',
+    placeLabel: 'The Basin · Start Pier',
+    panels: [
+      {
+        speaker: 'camille',
+        speakerName: 'Camille Laurent',
+        role: 'Pro Circuit Works Contender',
+        caption: 'Camille clips a brushed-aluminum European works transponder onto your #40 steering column and leans in close enough to smell ocean salt.',
+        line: '"My factory engineer thinks I’m crazy giving a privateer our split mapping. Don’t waste it — put both of us on the front row."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Lock in Works Telemetry — claim +$200 Podium Bonus perk!',
+        tone: 'bold',
+        sub: 'PERK UNLOCKED: +$200 Bonus Purse on P1–P3 Finishes · +1 Tune Boost · +$900',
+        effects: {
+          cash: 900,
+          clout: 850,
+          tuneBoost: 1,
+          bond: { camille: 14 },
+          trust: { camille: 14 },
+          spark: { camille: 12 },
+          flag: 'perk_works_telemetry',
+          arc: { id: 'camille_apex', stage: 3 },
+          rumor: 'PADDOCK BUZZ: Camille Laurent shared European works telemetry directly with #40!',
+          log: 'Late Apex III/III Complete: Unlocked WORKS TELEMETRY (+$200 bonus purse on P1–P3 & +1 Tune Boost).',
+        },
+      },
+    ],
+  },
+
+  arc_dante_1: {
+    id: 'arc_dante_1',
+    title: 'Behind the Velvet Rope',
+    eyebrow: 'CHARACTER ARC · DANTE · I/III',
+    placeLabel: 'The Basin · Velvet Deck VIP',
+    panels: [
+      {
+        speaker: 'dante',
+        speakerName: 'Dante Reyes',
+        role: 'South Beach VIP Promoter',
+        caption: 'Gold chains catching neon magenta, Dante slides past two velvet stanchions and drops an embossed black wristband into your palm.',
+        line: '"Half these yacht brokers spend fifty grand just to get their logo photographed near a fast hull. Stand next to me for ten minutes and let ’em bid."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Work the VIP rail with Dante — turn charm into sponsor buzz',
+        tone: 'cool',
+        sub: '+$450 Promoter Split · +360 Clout · +Dante Bond & Spark · Advances Arc',
+        effects: {
+          cash: 450,
+          clout: 360,
+          bond: { dante: 9 },
+          spark: { dante: 8 },
+          trust: { dante: 7 },
+          arc: { id: 'dante_velvet', stage: 1 },
+          log: 'Velvet Rope I/III: Worked the VIP deck alongside Dante Reyes (+$450).',
+        },
+      },
+      {
+        label: 'Pull Dante off the rail: "Skip the brokers — pour us two cold ones"',
+        tone: 'warm',
+        sub: '+Dante Spark +11 · +Bond +9 · +280 Clout · Advances Arc',
+        effects: {
+          clout: 280,
+          bond: { dante: 9 },
+          spark: { dante: 11 },
+          trust: { dante: 8 },
+          arc: { id: 'dante_velvet', stage: 1 },
+          log: 'Velvet Rope I/III: Stole Dante away from the VIP crowd for private drinks.',
+        },
+      },
+    ],
+  },
+  arc_dante_2: {
+    id: 'arc_dante_2',
+    title: 'Gold Coast Bottle Coup',
+    eyebrow: 'CHARACTER ARC · DANTE · II/III',
+    placeLabel: 'Haulover Sandbar · Gold Coast 115',
+    panels: [
+      {
+        speaker: 'dante',
+        speakerName: 'Dante Reyes',
+        role: 'South Beach VIP Promoter',
+        caption: 'Altamar’s PR crew tried to buy out the Gold Coast stern cabana right before sunset — Dante grins while holding the DJ’s aux line.',
+        line: '"Nico’s people paid double to freeze #40 off the yacht deck. Watch how fast South Beach flips when you roll up beside me."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Pop magnum sparklers on the stern & steal the whole yacht crowd',
+        tone: 'wild',
+        sub: '+$600 Sponsor Tip · +560 Clout · +Dante Spark +9 · Advances Arc',
+        effects: {
+          cash: 600,
+          clout: 560,
+          bond: { dante: 9 },
+          spark: { dante: 9 },
+          grudge: { nico: 4 },
+          arc: { id: 'dante_velvet', stage: 2 },
+          log: 'Velvet Rope II/III: Hijacked the Gold Coast 115 sunset deck with Dante.',
+        },
+      },
+      {
+        label: 'Broker a quiet promoter truce & lock in VIP yacht passes',
+        tone: 'cool',
+        sub: '+$500 · +420 Clout · +Dante Trust +10 · Advances Arc',
+        effects: {
+          cash: 500,
+          clout: 420,
+          bond: { dante: 8 },
+          trust: { dante: 10 },
+          spark: { dante: 6 },
+          arc: { id: 'dante_velvet', stage: 2 },
+          log: 'Velvet Rope II/III: Locked in permanent VIP yacht access through Dante.',
+        },
+      },
+    ],
+  },
+  arc_dante_3: {
+    id: 'arc_dante_3',
+    title: 'Black Card on Biscayne',
+    eyebrow: 'CHARACTER ARC · DANTE · III/III FINALE',
+    placeLabel: 'Stiltsville · High-Roller Porch',
+    panels: [
+      {
+        speaker: 'dante',
+        speakerName: 'Dante Reyes',
+        role: 'South Beach VIP Promoter',
+        caption: 'Under Stiltsville lanterns, Dante flips a heavy obsidian VIP card across the felt and taps two fingers against your collar.',
+        line: '"Every tiki bar tab at Haulover runs on my house account now, and Boyd bumped your poker table rake 20%. You run South Beach after dark, cariño."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Claim the Obsidian Velvet VIP Pass!',
+        tone: 'wild',
+        sub: 'PERK UNLOCKED: $0 Sandbar Rounds & +20% Poker Payout · +$1,100 · +800 Clout',
+        effects: {
+          cash: 1100,
+          clout: 800,
+          bond: { dante: 13 },
+          trust: { dante: 12 },
+          spark: { dante: 13 },
+          flag: 'perk_velvet_vip',
+          arc: { id: 'dante_velvet', stage: 3 },
+          rumor: 'SOUTH BEACH VIP: Dante Reyes handed #40 the Obsidian Pass — tabs comped from Velvet to Haulover!',
+          log: 'Velvet Rope III/III Complete: Unlocked VELVET VIP ($0 Sandbar rounds & +20% poker payouts).',
+        },
+      },
+    ],
+  },
+
+  arc_kendra_1: {
+    id: 'arc_kendra_1',
+    title: 'Moonlight Cut Line',
+    eyebrow: 'CHARACTER ARC · KENDRA · I/III',
+    placeLabel: 'The Basin · Midnight Launch Slip',
+    panels: [
+      {
+        speaker: 'kendra',
+        speakerName: 'Kendra "Viper" Cruz',
+        role: 'Midnight Outlaw Racer',
+        caption: 'Cyan harness glowing under sodium pier lamps, Kendra leans over your #40 throttle lever with a razor-sharp smile.',
+        line: '"Nico always lifts half a breath before the port channel piling. He hated when I didn’t. Want to see the line he never figured out?"',
+      },
+    ],
+    choices: [
+      {
+        label: 'Follow Kendra dark down the cut — flat-out past the pilings',
+        tone: 'wild',
+        sub: '+Kendra Spark +11 · +$350 Outlaw Pot · +360 Clout · Heat +1 · Advances Arc',
+        effects: {
+          cash: 350,
+          clout: 360,
+          heat: 1,
+          bond: { kendra: 9 },
+          spark: { kendra: 11 },
+          grudge: { nico: 3 },
+          arc: { id: 'kendra_viper', stage: 1 },
+          log: 'Midnight Cut I/III: Ran the dark port channel flat-out behind Kendra.',
+        },
+      },
+      {
+        label: 'Ask Kendra about walking away from Altamar Racing first',
+        tone: 'honest',
+        sub: '+Kendra Trust +10 & Spark +8 · +280 Clout · Advances Arc',
+        effects: {
+          clout: 280,
+          bond: { kendra: 8 },
+          trust: { kendra: 10 },
+          spark: { kendra: 8 },
+          arc: { id: 'kendra_viper', stage: 1 },
+          log: 'Midnight Cut I/III: Heard Kendra’s real break from Altamar Racing.',
+        },
+      },
+    ],
+  },
+  arc_kendra_2: {
+    id: 'arc_kendra_2',
+    title: 'No-Buoy Flats Sprint',
+    eyebrow: 'CHARACTER ARC · KENDRA · II/III',
+    placeLabel: 'Stiltsville · Outer Channel',
+    panels: [
+      {
+        speaker: 'kendra',
+        speakerName: 'Kendra "Viper" Cruz',
+        role: 'Midnight Outlaw Racer',
+        caption: 'Two twin-hull outlaw runners flash green strobe sticks off Stiltsville pilings while Kendra idles beside you, laughing into the spray.',
+        line: '"Quarter-mile dead-stop drag across the moonlight flats. Take this purse and half the bay stops talking about Altamar."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Pin the kill switch & launch nose-to-nose with Viper',
+        tone: 'bold',
+        sub: '+$650 Drag Pot · +520 Clout · +Kendra Spark +10 · -10 Energy · Advances Arc',
+        effects: {
+          cash: 650,
+          clout: 520,
+          energy: -10,
+          bond: { kendra: 9 },
+          spark: { kendra: 10 },
+          trust: { kendra: 8 },
+          arc: { id: 'kendra_viper', stage: 2 },
+          log: 'Midnight Cut II/III: Swept the Stiltsville moonlight drag sprint with Kendra.',
+        },
+      },
+      {
+        label: 'Split the ignition timing trick before the strobe drops',
+        tone: 'cool',
+        sub: '+$450 · +1 Tune Boost · +Kendra Trust +10 · Advances Arc',
+        effects: {
+          cash: 450,
+          clout: 380,
+          tuneBoost: 1,
+          bond: { kendra: 8 },
+          trust: { kendra: 10 },
+          spark: { kendra: 7 },
+          arc: { id: 'kendra_viper', stage: 2 },
+          log: 'Midnight Cut II/III: Tuned Viper’s launch map onto #40 (+1 Tune Boost).',
+        },
+      },
+    ],
+  },
+  arc_kendra_3: {
+    id: 'arc_kendra_3',
+    title: 'Viper Ignition Key',
+    eyebrow: 'CHARACTER ARC · KENDRA · III/III FINALE',
+    placeLabel: 'The Basin · West Launch Pier',
+    panels: [
+      {
+        speaker: 'kendra',
+        speakerName: 'Kendra "Viper" Cruz',
+        role: 'Midnight Outlaw Racer',
+        caption: 'Right in view of Nico’s paddock hauler, Kendra plugs her custom titanium rev-map chip into #40 and hooks a finger into your jacket.',
+        line: '"My custom hole-shot timing map — zero hesitation off the elastic band. Go embarrass my ex in front of all of Miami, #40."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Flash Viper’s Launch Map — claim +2 Tune Boost & $1,400!',
+        tone: 'wild',
+        sub: 'PERK UNLOCKED: Viper Launch (+2 Tune Boost Heats) · +$1,400 · +900 Clout',
+        effects: {
+          cash: 1400,
+          clout: 900,
+          tuneBoost: 2,
+          bond: { kendra: 14 },
+          trust: { kendra: 12 },
+          spark: { kendra: 14 },
+          grudge: { nico: 6 },
+          flag: 'perk_viper_launch',
+          arc: { id: 'kendra_viper', stage: 3 },
+          rumor: 'MIDNIGHT WIRE: Kendra "Viper" Cruz flashed her outlaw launch map onto #40 right past Nico’s hauler!',
+          log: 'Midnight Cut III/III Complete: Unlocked VIPER LAUNCH (+2 Tune Boost heats & +$1,400 pot).',
+        },
+      },
+    ],
+  },
+
+  arc_yanet_1: {
+    id: 'arc_yanet_1',
+    title: 'Red Ink on Bay 7',
+    eyebrow: 'CHARACTER ARC · YANET · I/III',
+    placeLabel: 'The Basin · Bay 7 Apron',
+    panels: [
+      {
+        speaker: 'yanet',
+        speakerName: 'Yanet Morales',
+        role: 'Sister · Bay 7 Ledger Boss',
+        caption: 'Yanet slaps a stack of pink harbor invoices onto the workbench beside two steaming colada cups.',
+        line: '"Marina management slipped a thirty-day back-rent surcharge onto Bay 7 right when Vos Capital started asking questions. Sit down — we’re fixing our books."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Audit every line with Yanet & catch the double-billed slip fee',
+        tone: 'honest',
+        sub: '+$350 Refund Recovered · +Yanet Trust +10 & Bond +9 · Advances Bay 7 Books',
+        effects: {
+          cash: 350,
+          clout: 260,
+          bond: { yanet: 9 },
+          trust: { yanet: 10 },
+          arc: { id: 'yanet_ledger', stage: 1 },
+          log: 'Bay 7 Books I/III: Audited the harbor billing errors with Yanet (+$350 recovered).',
+        },
+      },
+      {
+        label: 'Promise Yanet your next podium purse goes straight to the bay',
+        tone: 'bold',
+        sub: '+Yanet Bond +10 · +320 Clout · +Energy +10 · Advances Arc',
+        effects: {
+          clout: 320,
+          energy: 10,
+          bond: { yanet: 10 },
+          trust: { yanet: 8 },
+          arc: { id: 'yanet_ledger', stage: 1 },
+          log: 'Bay 7 Books I/III: Pledged your racing winnings to keep Bay 7 independent.',
+        },
+      },
+    ],
+  },
+  arc_yanet_2: {
+    id: 'arc_yanet_2',
+    title: 'Harbor Lease Counter-Offer',
+    eyebrow: 'CHARACTER ARC · YANET · II/III',
+    placeLabel: 'The Basin · Café Sereno',
+    panels: [
+      {
+        speaker: 'yanet',
+        speakerName: 'Yanet Morales',
+        role: 'Sister · Bay 7 Ledger Boss',
+        caption: 'Yanet taps a neat binder across the café marble while parts distributors wave from the marina gate.',
+        line: '"With #40 pulling crowds every weekend, wholesale suppliers suddenly want our shop logo on their crates. Ready to squeeze them for family pricing?"',
+      },
+    ],
+    choices: [
+      {
+        label: 'Sign the Bay 7 Co-Op parts deal Yanet negotiated',
+        tone: 'cool',
+        sub: '+$500 Rebate · +400 Clout · +Yanet Trust +10 · Advances Bay 7 Books',
+        effects: {
+          cash: 500,
+          clout: 400,
+          bond: { yanet: 9 },
+          trust: { yanet: 10 },
+          arc: { id: 'yanet_ledger', stage: 2 },
+          log: 'Bay 7 Books II/III: Closed the wholesale parts co-op deal with Yanet.',
+        },
+      },
+      {
+        label: 'Bring Rory in too so Bay 7 shares the tooling discount',
+        tone: 'honest',
+        sub: '+$350 · +Yanet & Rory Trust +9 · +380 Clout · Advances Arc',
+        effects: {
+          cash: 350,
+          clout: 380,
+          bond: { yanet: 9, rory: 6 },
+          trust: { yanet: 9, rory: 9 },
+          arc: { id: 'yanet_ledger', stage: 2 },
+          log: 'Bay 7 Books II/III: Locked in co-op shop pricing for Yanet and Rory.',
+        },
+      },
+    ],
+  },
+  arc_yanet_3: {
+    id: 'arc_yanet_3',
+    title: 'Bay 7 Paid In Full',
+    eyebrow: 'CHARACTER ARC · YANET · III/III FINALE',
+    placeLabel: 'Your Home Loft · Above Bay 7',
+    panels: [
+      {
+        speaker: 'yanet',
+        speakerName: 'Yanet Morales',
+        role: 'Sister · Bay 7 Ledger Boss',
+        caption: 'Yanet raises a tiny porcelain cafecito cup in your loft kitchen and slides the stamped, debt-free Bay 7 shop deed across the counter.',
+        line: '"Zero liens, hermanito. Nobody in Miami can squeeze our family pit again — and every part you bolt onto #40 is 20% off wholesale from here out."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Toast Bay 7 Family Ownership — claim 20% Parts Discount!',
+        tone: 'warm',
+        sub: 'PERK UNLOCKED: 20% Off All Bay 7 Ski Parts Forever · +$1,000 · +750 Clout',
+        effects: {
+          cash: 1000,
+          clout: 750,
+          energy: 30,
+          bond: { yanet: 14, rory: 8 },
+          trust: { yanet: 14, rory: 8 },
+          flag: 'perk_family_ledger',
+          arc: { id: 'yanet_ledger', stage: 3 },
+          rumor: 'BAY 7 PAID OFF: Yanet Morales cleared the family slip deed — wholesale parts rolling straight into #40!',
+          log: 'Bay 7 Books III/III Complete: Unlocked FAMILY LEDGER (20% off all Bay 7 ski parts).',
+        },
+      },
+    ],
+  },
+
+  arc_quinn_1: {
+    id: 'arc_quinn_1',
+    title: 'Hot Mic on the Apron',
+    eyebrow: 'CHARACTER ARC · QUINN · I/III',
+    placeLabel: 'The Basin · Main Pier',
+    panels: [
+      {
+        speaker: 'quinn',
+        speakerName: 'Quinn Mercer',
+        role: 'Tour Docuseries Director',
+        caption: 'Quinn clips a tiny matte-black lav mic to your collar while her boom operator frames Bay 7 behind you.',
+        line: '"Network execs wanted Episode One to follow Nico’s factory hauler. Give me sixty seconds of unfiltered truth and I’ll cut the whole premiere around #40."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Speak raw about privateer grit — no polished sponsor lines',
+        tone: 'honest',
+        sub: '+Quinn Trust +10 & Spark +7 · +400 Clout · Advances Biscayne Cut',
+        effects: {
+          clout: 400,
+          bond: { quinn: 9 },
+          trust: { quinn: 10 },
+          spark: { quinn: 7 },
+          arc: { id: 'quinn_premiere', stage: 1 },
+          log: 'Biscayne Cut I/III: Gave Quinn an unscripted privateer cold-open.',
+        },
+      },
+      {
+        label: 'Look straight into her lens: "Tell Altamar we’re filming his sunset"',
+        tone: 'bold',
+        sub: '+480 Clout · +Quinn Spark +9 · +Nico Grudge +3 · Advances Arc',
+        effects: {
+          clout: 480,
+          bond: { quinn: 8 },
+          spark: { quinn: 9 },
+          grudge: { nico: 3 },
+          arc: { id: 'quinn_premiere', stage: 1 },
+          log: 'Biscayne Cut I/III: Dropped a viral rivalry soundbite for Quinn’s camera.',
+        },
+      },
+    ],
+  },
+  arc_quinn_2: {
+    id: 'arc_quinn_2',
+    title: 'Sunset Chase Reel',
+    eyebrow: 'CHARACTER ARC · QUINN · II/III',
+    placeLabel: 'Haulover Sandbar · Chase Boat',
+    panels: [
+      {
+        speaker: 'quinn',
+        speakerName: 'Quinn Mercer',
+        role: 'Tour Docuseries Director',
+        caption: 'A low-slung cinema drone hovers ten feet off the emerald wake as Quinn leans over the chase boat gunwale grinning.',
+        line: '"Golden hour’s got four minutes left! Carve right under the lens so the spray catches fire — then come sit beside me off the record."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Lay #40 on its rail & paint the drone lens with sunset spray',
+        tone: 'wild',
+        sub: '+$500 Appearance Fee · +580 Clout · +Quinn Spark +10 · Advances Arc',
+        effects: {
+          cash: 500,
+          clout: 580,
+          bond: { quinn: 9 },
+          spark: { quinn: 10 },
+          trust: { quinn: 8 },
+          arc: { id: 'quinn_premiere', stage: 2 },
+          log: 'Biscayne Cut II/III: Nailed the golden-hour chase reel for Quinn.',
+        },
+      },
+      {
+        label: 'Cut the engine early & spend golden hour off-camera with Quinn',
+        tone: 'warm',
+        sub: '+Quinn Spark +12 & Bond +10 · +420 Clout · Advances Arc',
+        effects: {
+          clout: 420,
+          bond: { quinn: 10 },
+          spark: { quinn: 12 },
+          trust: { quinn: 9 },
+          arc: { id: 'quinn_premiere', stage: 2 },
+          log: 'Biscayne Cut II/III: Traded the drone shot for quiet golden hour with Quinn.',
+        },
+      },
+    ],
+  },
+  arc_quinn_3: {
+    id: 'arc_quinn_3',
+    title: 'Season Premiere Cut',
+    eyebrow: 'CHARACTER ARC · QUINN · III/III FINALE',
+    placeLabel: 'The Basin · East Jetty Screening',
+    panels: [
+      {
+        speaker: 'quinn',
+        speakerName: 'Quinn Mercer',
+        role: 'Tour Docuseries Director',
+        caption: 'Projector light flickers across a white sail hung on East Jetty — the title card slams onto screen: HOLESHOT · MIAMI #40.',
+        line: '"Network greenlit six episodes before the credits even rolled. Everywhere you dock from now on, the cameras — and the clout — follow you."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Roll Credits with Quinn — claim Docuseries Star (+15% Clout)!',
+        tone: 'wild',
+        sub: 'PERK UNLOCKED: +15% Bonus Clout Everywhere · +$1,200 · +1,000 Clout',
+        effects: {
+          cash: 1200,
+          clout: 1000,
+          bond: { quinn: 14 },
+          trust: { quinn: 13 },
+          spark: { quinn: 13 },
+          flag: 'perk_docuseries_star',
+          arc: { id: 'quinn_premiere', stage: 3 },
+          rumor: 'STREAMING #1: Quinn Mercer’s Biscayne Cut premiere made #40 an overnight Miami star (+15% Clout)!',
+          log: 'Biscayne Cut III/III Complete: Unlocked DOCUSERIES STAR (+15% Clout across races & hangouts).',
+        },
+      },
+    ],
+  },
+
+  grp_bay7_colada: {
+    id: 'grp_bay7_colada',
+    title: 'Bay 7 Wrench & Colada',
+    eyebrow: 'LIVE 3D CREW HANGOUT · BAY 7',
+    placeLabel: 'The Basin · Bay 7 Apron',
+    panels: [
+      {
+        speaker: 'rory',
+        speakerName: 'Rory Callahan',
+        role: 'Lead Mechanic',
+        caption: 'Rory cracks open a fresh sleeve of tiny plastic cafecito cups while Yanet leans against #40’s transom and Marlo laughs across the hoist.',
+        line: '"Four cups of Cuban rocket fuel and a fresh intake check — this is how championships actually get built, kid."',
+      },
+      {
+        speaker: 'yanet',
+        speakerName: 'Yanet Morales',
+        role: 'Bay 7 Ledger Boss',
+        caption: 'Yanet holds up her cup with a proud smirk.',
+        line: '"Just don’t spill espresso on my invoice clipboard. Tell the crew what we’re gunning for next!"',
+      },
+    ],
+    choices: [
+      {
+        label: 'Toast Bay 7: "Plate One stays in this shop!"',
+        tone: 'bold',
+        sub: '+320 Clout · +Rory, Yanet & Marlo Bond +5 · Energy +20% · Hull 100%',
+        effects: {
+          clout: 320,
+          energy: 20,
+          bond: { rory: 5, yanet: 5, marlo: 5 },
+          trust: { rory: 5, yanet: 5 },
+          rumor: 'BAY 7 CREW: Rory, Yanet, Marlo & #40 locked in over morning colada at the Basin hoist.',
+          log: 'Crew Hangout (Bay 7): Shared cafecito & hull prep with Rory, Yanet & Marlo.',
+        },
+      },
+      {
+        label: 'Keep it humble: "Wouldn’t even be on the water without you three"',
+        tone: 'honest',
+        sub: '+260 Clout · +Trust +7 across crew · +Bond +6 · Energy +25%',
+        effects: {
+          clout: 260,
+          energy: 25,
+          bond: { rory: 6, yanet: 6, marlo: 6 },
+          trust: { rory: 7, yanet: 7, marlo: 5 },
+          log: 'Crew Hangout (Bay 7): Tightened family trust across the Bay 7 crew.',
+        },
+      },
+    ],
+  },
+  grp_velvet_table: {
+    id: 'grp_velvet_table',
+    title: 'Velvet Deck Champagne Table',
+    eyebrow: 'LIVE 3D CREW HANGOUT · VELVET DECK',
+    placeLabel: 'The Basin · Velvet Deck VIP',
+    panels: [
+      {
+        speaker: 'dante',
+        speakerName: 'Dante Reyes',
+        role: 'South Beach VIP Promoter',
+        caption: 'Sparklers hiss over the corner table as Vale lifts her 35mm lens, Zara swirls chilled rosé, and Marlo slides fresh glasses across.',
+        line: '"Look around, #40 — every sponsor rep on the boardwalk is trying to get a seat at YOUR booth tonight."',
+      },
+      {
+        speaker: 'vale',
+        speakerName: 'Valentina "Vale" Reyes',
+        role: 'Dockside Lens',
+        caption: 'Vale catches your eye over the rim of her glass.',
+        line: '"Give us a toast worth printing, hotshot."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Raise the magnum: "To fast hulls and louder Miami nights!"',
+        tone: 'wild',
+        sub: '+480 Clout · +Spark +6 & Bond +5 with Vale, Marlo, Dante & Zara',
+        effects: {
+          clout: 480,
+          bond: { vale: 5, marlo: 5, dante: 5, zara: 5 },
+          spark: { vale: 6, marlo: 6, dante: 6, zara: 6 },
+          rumor: 'VELVET VIP: #40 held court with Vale, Marlo, Dante & Zara under bottle sparklers on Velvet Deck!',
+          log: 'Crew Hangout (Velvet Deck): Lit up the VIP booth with Vale, Marlo, Dante & Zara.',
+        },
+      },
+      {
+        label: 'Keep the booth intimate & trade real dock stories all night',
+        tone: 'warm',
+        sub: '+360 Clout · +Trust +6 & Spark +7 across the table',
+        effects: {
+          clout: 360,
+          bond: { vale: 6, marlo: 6, dante: 5, zara: 4 },
+          trust: { vale: 6, marlo: 6, dante: 6, zara: 5 },
+          spark: { vale: 7, marlo: 7, dante: 6 },
+          log: 'Crew Hangout (Velvet Deck): Deepened sparks & trust at the Velvet VIP table.',
+        },
+      },
+    ],
+  },
+  grp_sandbar_flotilla: {
+    id: 'grp_sandbar_flotilla',
+    title: 'Haulover Yacht Flotilla',
+    eyebrow: 'LIVE 3D CREW HANGOUT · HAULOVER SANDBAR',
+    placeLabel: 'Haulover Sandbar · Gold Coast 115',
+    panels: [
+      {
+        speaker: 'quinn',
+        speakerName: 'Quinn Mercer',
+        role: 'Tour Docuseries Director',
+        caption: 'Bass thumps off turquoise shallows while Vale, Quinn, Camille, and Kendra lounge along the sunpad tossing cold limes across the rail.',
+        line: '"Four of the sharpest women on Biscayne on one yacht stern — and somehow #40 is holding center court."',
+      },
+      {
+        speaker: 'camille',
+        speakerName: 'Camille Laurent',
+        role: 'Works Contender',
+        caption: 'Camille laughs, squinting against the Atlantic glare while Kendra grins beside her.',
+        line: '"Enjoy the music now — tomorrow morning I still take the inside buoy."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Lead a cannonball & wake-splash challenge off the stern!',
+        tone: 'wild',
+        sub: '+580 Clout · +Spark +7 & Bond +6 with Vale, Quinn, Camille & Kendra',
+        effects: {
+          clout: 580,
+          energy: 10,
+          bond: { vale: 6, quinn: 6, camille: 6, kendra: 6 },
+          spark: { vale: 7, quinn: 7, camille: 7, kendra: 7 },
+          rumor: 'HAULOVER FLOTILLA: #40 turned Gold Coast 115 into a private party with Vale, Quinn, Camille & Kendra!',
+          log: 'Crew Hangout (Haulover): Hosted the Gold Coast 115 yacht flotilla.',
+        },
+      },
+      {
+        label: 'Swap championship stories under the cabana shade',
+        tone: 'cool',
+        sub: '+440 Clout · +Trust +7 & Bond +6 across crew · Energy +20%',
+        effects: {
+          clout: 440,
+          energy: 20,
+          bond: { vale: 6, quinn: 6, camille: 6, kendra: 6 },
+          trust: { vale: 6, quinn: 7, camille: 7, kendra: 6 },
+          spark: { vale: 5, quinn: 5, camille: 5, kendra: 5 },
+          log: 'Crew Hangout (Haulover): Built respect and sparks on the Gold Coast deck.',
+        },
+      },
+    ],
+  },
+  grp_stiltsville_felt: {
+    id: 'grp_stiltsville_felt',
+    title: 'Stiltsville Late-Night Felt',
+    eyebrow: 'LIVE 3D CREW HANGOUT · STILTSVILLE',
+    placeLabel: 'Stiltsville · Boyd’s Offshore Porch',
+    panels: [
+      {
+        speaker: 'boyd',
+        speakerName: 'Boyd Mercer',
+        role: 'Stiltsville Broker',
+        caption: 'Lantern light ripples across salt-worn cards as Boyd deals smoothly to Dante, Kendra, and a stony-eyed Nico across the green baize.',
+        line: '"No cameras out past the shoals. Put your nerve on the felt and let’s see who owns the bay after midnight."',
+      },
+      {
+        speaker: 'kendra',
+        speakerName: 'Kendra "Viper" Cruz',
+        role: 'Midnight Outlaw Racer',
+        caption: 'Kendra slides two chips forward with a wicked sideways glance at Nico.',
+        line: '"Careful, Nico — #40 doesn’t blink on the water or at the table."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Push all-in on a cold bluff straight into Nico’s stare',
+        tone: 'wild',
+        sub: '+$380 Side Pot · +520 Clout · +Boyd, Dante & Kendra Bond +6 · Nico Grudge +4',
+        effects: {
+          cash: 380,
+          clout: 520,
+          bond: { boyd: 6, dante: 6, kendra: 6 },
+          trust: { boyd: 7, dante: 5 },
+          spark: { kendra: 6, dante: 5 },
+          grudge: { nico: 4 },
+          rumor: 'STILTSVILLE FELT: #40 bluffed Nico off a late-night pot right under Boyd’s yellow porch lamps!',
+          log: 'Crew Hangout (Stiltsville): Cleared the offshore card table (+$380, +520 Clout).',
+        },
+      },
+      {
+        label: 'Play disciplined & trade offshore harbor intel with Boyd',
+        tone: 'cool',
+        sub: '+$240 · Heat -1 · +Trust +8 with Boyd, Dante & Nico',
+        effects: {
+          cash: 240,
+          clout: 340,
+          heat: -1,
+          bond: { boyd: 6, dante: 5, kendra: 5, nico: 4 },
+          trust: { boyd: 8, dante: 6, nico: 5 },
+          log: 'Crew Hangout (Stiltsville): Cooled Patrol Heat (-1) and earned offshore table respect.',
+        },
+      },
+    ],
+  },
 };
 
 export interface CastArcDef {
@@ -3669,6 +4487,123 @@ export const CAST_ARC_DEFS: readonly CastArcDef[] = [
     perkLabel: 'Giant Killer Status + $1,800',
     stageBeats: ['arc_nico_1', 'arc_nico_2', 'arc_nico_3'],
     stageLocations: ['basin', 'basin', 'basin'],
+  },
+  {
+    id: 'camille_apex',
+    title: 'Late Apex Protocol',
+    castId: 'camille',
+    castName: 'Camille Laurent',
+    perkId: 'perk_works_telemetry',
+    perkLabel: '+$200 Podium Purse Bonus',
+    stageBeats: ['arc_camille_1', 'arc_camille_2', 'arc_camille_3'],
+    stageLocations: ['basin', 'sandbar', 'basin'],
+  },
+  {
+    id: 'dante_velvet',
+    title: 'Velvet Rope Syndicate',
+    castId: 'dante',
+    castName: 'Dante Reyes',
+    perkId: 'perk_velvet_vip',
+    perkLabel: '$0 Sandbar Rounds & +20% Poker',
+    stageBeats: ['arc_dante_1', 'arc_dante_2', 'arc_dante_3'],
+    stageLocations: ['basin', 'sandbar', 'stiltsville'],
+  },
+  {
+    id: 'kendra_viper',
+    title: 'Midnight Cut',
+    castId: 'kendra',
+    castName: 'Kendra "Viper" Cruz',
+    perkId: 'perk_viper_launch',
+    perkLabel: 'Viper Launch (+2 Tune Boost)',
+    stageBeats: ['arc_kendra_1', 'arc_kendra_2', 'arc_kendra_3'],
+    stageLocations: ['basin', 'stiltsville', 'basin'],
+  },
+  {
+    id: 'yanet_ledger',
+    title: 'Bay 7 Books',
+    castId: 'yanet',
+    castName: 'Yanet Morales',
+    perkId: 'perk_family_ledger',
+    perkLabel: '20% Off All Bay 7 Parts',
+    stageBeats: ['arc_yanet_1', 'arc_yanet_2', 'arc_yanet_3'],
+    stageLocations: ['basin', 'basin', 'home'],
+  },
+  {
+    id: 'quinn_premiere',
+    title: 'Biscayne Cut',
+    castId: 'quinn',
+    castName: 'Quinn Mercer',
+    perkId: 'perk_docuseries_star',
+    perkLabel: '+15% Clout Everywhere',
+    stageBeats: ['arc_quinn_1', 'arc_quinn_2', 'arc_quinn_3'],
+    stageLocations: ['basin', 'sandbar', 'basin'],
+  },
+];
+
+export interface GroupHangoutDef {
+  id: string;
+  title: string;
+  location: WorldLocationId;
+  locLabel: string;
+  castIds: readonly string[];
+  castLabel: string;
+  cost: number;
+  vipFree?: boolean;
+  beatId: string;
+  bubbleLine: string;
+  sub: string;
+}
+
+export const GROUP_HANGOUT_DEFS: readonly GroupHangoutDef[] = [
+  {
+    id: 'bay7_colada',
+    title: 'Bay 7 Wrench & Colada',
+    location: 'basin',
+    locLabel: 'Basin · Bay 7',
+    castIds: ['rory', 'yanet', 'marlo'],
+    castLabel: 'Rory · Yanet · Marlo',
+    cost: 0,
+    beatId: 'grp_bay7_colada',
+    bubbleLine: '"Fresh Cuban cafecito at Bay 7!"',
+    sub: 'Free · Restores Hull 100% + Energy + Crew Trust',
+  },
+  {
+    id: 'velvet_table',
+    title: 'Velvet Deck VIP Table',
+    location: 'basin',
+    locLabel: 'Basin · Velvet',
+    castIds: ['vale', 'marlo', 'dante', 'zara'],
+    castLabel: 'Vale · Marlo · Dante · Zara',
+    cost: 80,
+    vipFree: true,
+    beatId: 'grp_velvet_table',
+    bubbleLine: '"Sparklers up for #40’s VIP booth!"',
+    sub: '+480 Clout · +Spark & Bond across 4 crew',
+  },
+  {
+    id: 'sandbar_flotilla',
+    title: 'Haulover Yacht Flotilla',
+    location: 'sandbar',
+    locLabel: 'Haulover Sandbar',
+    castIds: ['vale', 'quinn', 'camille', 'kendra'],
+    castLabel: 'Vale · Quinn · Camille · Kendra',
+    cost: 90,
+    vipFree: true,
+    beatId: 'grp_sandbar_flotilla',
+    bubbleLine: '"Turn Gold Coast 115 up for #40!"',
+    sub: '+580 Clout · +Spark across the stern deck',
+  },
+  {
+    id: 'stiltsville_felt',
+    title: 'Stiltsville Late-Night Felt',
+    location: 'stiltsville',
+    locLabel: 'Stiltsville Porch',
+    castIds: ['boyd', 'dante', 'kendra', 'nico'],
+    castLabel: 'Boyd · Dante · Kendra · Nico',
+    cost: 100,
+    beatId: 'grp_stiltsville_felt',
+    bubbleLine: '"Cards on the baize — #40’s in!"',
+    sub: 'High-stakes side pot OR cool Patrol Heat -1',
   },
 ];
 
@@ -3847,6 +4782,7 @@ function defaultState(): StoryState {
     tuneBoostRaces: 0,
     ultimatums: [],
     arcs: {},
+    feedReactions: {},
     inbox: [
       {
         id: 'init_rory_d1',
@@ -4612,6 +5548,8 @@ export class StoryBridge {
         ultimatums: Array.isArray(parsed.ultimatums) ? parsed.ultimatums.slice(0, 4) : [],
         inbox: Array.isArray(parsed.inbox) ? parsed.inbox.slice(0, 18) : base.inbox,
         arcs: parsed.arcs && typeof parsed.arcs === 'object' ? { ...parsed.arcs } : {},
+        feedReactions:
+          parsed.feedReactions && typeof parsed.feedReactions === 'object' ? { ...parsed.feedReactions } : {},
       };
     } catch {
       return base;
@@ -5175,12 +6113,14 @@ export class StoryBridge {
   }
 
   public buySandbarRound(presentIds: string[]): { ok: boolean; msg: string } {
-    const cost = 45;
-    if (this.state.cash < cost) {
+    const vipFree = Boolean(this.state.flags?.['perk_velvet_vip']);
+    const cost = vipFree ? 0 : 45;
+    if (cost > 0 && this.state.cash < cost) {
       return { ok: false, msg: `Need $${cost} cash for a champagne round at the Floating Tiki Bar.` };
     }
-    this.state.cash -= cost;
-    this.state.clout += 420;
+    if (cost > 0) this.state.cash -= cost;
+    const cloutGain = this.state.flags?.['perk_docuseries_star'] ? Math.round(420 * 1.15) : 420;
+    this.state.clout += cloutGain;
     this.state.energy = Math.min(100, this.state.energy + 15);
     for (const id of presentIds) {
       const r = this.getRel(id);
@@ -5188,11 +6128,13 @@ export class StoryBridge {
       r.spark += 5;
     }
     this.pushRumor('Haulover Feed: #40 popped bottles at the Floating Tiki Bar — Gold Coast stern deck turned up.');
-    this.pushLog(`Bought a Haulover Tiki Bar champagne round (-$${cost}, +420 Clout) · Spark +5!`);
+    this.pushLog(
+      `Bought a Haulover Tiki Bar champagne round (${cost === 0 ? 'Velvet VIP $0' : `-$${cost}`}, +${cloutGain} Clout) · Spark +5!`
+    );
     this.save();
     return {
       ok: true,
-      msg: `Champagne round popped! +420 Clout · Spark +5 with ${presentIds.length} crew · Energy +15%.`,
+      msg: `Champagne round popped! ${cost === 0 ? 'Velvet VIP ($0) · ' : ''}+${cloutGain} Clout · Spark +5 with ${presentIds.length} crew · Energy +15%.`,
     };
   }
 
@@ -5203,10 +6145,11 @@ export class StoryBridge {
     }
     this.state.cash -= wager;
     const win = Math.random() < 0.62;
-    const payout = win ? 340 : 0;
+    const basePayout = 340;
+    const payout = win ? (this.state.flags?.['perk_velvet_vip'] ? Math.round(basePayout * 1.2) : basePayout) : 0;
     if (win) {
       this.state.cash += payout;
-      this.state.clout += 300;
+      this.state.clout += this.state.flags?.['perk_docuseries_star'] ? Math.round(300 * 1.15) : 300;
     }
     for (const id of presentIds) {
       const r = this.getRel(id);
@@ -5214,7 +6157,7 @@ export class StoryBridge {
       if (id === 'boyd') r.trust = Math.min(100, r.trust + (win ? 5 : 3));
     }
     const msg = win
-      ? `Pulled an Ace at Boyd's Stiltsville table! Won +$${payout - wager} net · +300 Clout · Bond +4.`
+      ? `Pulled an Ace at Boyd's Stiltsville table! Won +$${payout - wager} net${this.state.flags?.['perk_velvet_vip'] ? ' (VIP +20%)' : ''} · Bond +4.`
       : `Boyd took the $${wager} pot with a quiet grin — earned +2 Bond & +3 Trust for backing your nerve.`;
     this.pushLog(msg);
     this.save();
@@ -5224,10 +6167,12 @@ export class StoryBridge {
   public awardCruiseStunt(feet: number, cash: number): void {
     this.state.cash += cash;
     const baseClout = Math.round(feet * 18);
-    const cloutGain = this.state.flags?.['perk_cover_star'] ? Math.round(baseClout * 1.25) : baseClout;
+    const mult =
+      (this.state.flags?.['perk_cover_star'] ? 1.25 : 1) * (this.state.flags?.['perk_docuseries_star'] ? 1.15 : 1);
+    const cloutGain = Math.round(baseClout * mult);
     this.state.clout += cloutGain;
     this.pushLog(
-      `Biscayne Big Air (${feet} ft off the wave ramp) · +$${cash} · +${cloutGain} Clout${this.state.flags?.['perk_cover_star'] ? ' (Cover Star +25%)' : ''}!`
+      `Biscayne Big Air (${feet} ft off the wave ramp) · +$${cash} · +${cloutGain} Clout${mult > 1 ? ' (Media Boost)' : ''}!`
     );
     this.save();
   }
@@ -5868,14 +6813,16 @@ export class StoryBridge {
     if (cur >= 3) {
       return { ok: false, msg: `${part.name} is already Stage 3 Pro-spec on #40.` };
     }
-    const price = part.cost[cur];
+    const rawPrice = part.cost[cur];
+    const hasFamilyDiscount = Boolean(this.state.flags?.['perk_family_ledger']);
+    const price = hasFamilyDiscount ? Math.round(rawPrice * 0.8) : rawPrice;
     if (this.state.cash < price) {
       return { ok: false, msg: `Need $${price.toLocaleString()} cash to bolt on ${part.name} Stage ${cur + 1}.` };
     }
     this.state.cash -= price;
     this.state.parts[partIdx] = cur + 1;
     this.state.clout += 120;
-    const msg = `Bolted ${part.name} Stage ${cur + 1} onto #40 (-$${price.toLocaleString()}, +120 Clout)!`;
+    const msg = `Bolted ${part.name} Stage ${cur + 1} onto #40 (-$${price.toLocaleString()}${hasFamilyDiscount ? ' · Bay 7 -20%' : ''}, +120 Clout)!`;
     this.pushLog(msg);
     this.save();
     return { ok: true, msg };
@@ -6016,6 +6963,26 @@ export class StoryBridge {
         if (stage === 1) return w >= 1 || r >= 2;
         if (stage === 2) return w >= 2 || r >= 3;
         return w >= 3 || r >= 5;
+      case 'camille_apex':
+        if (stage === 1) return r >= 1 || this.getRel('camille').bond >= 14 || d >= 2;
+        if (stage === 2) return r >= 2 || this.getRel('camille').trust >= 18 || d >= 2;
+        return w >= 2 || r >= 4;
+      case 'dante_velvet':
+        if (stage === 1) return r >= 1 || this.getRel('dante').bond >= 14 || d >= 2;
+        if (stage === 2) return r >= 2 || this.state.clout >= 3000 || d >= 2;
+        return w >= 2 || r >= 4;
+      case 'kendra_viper':
+        if (stage === 1) return r >= 1 || this.getRel('kendra').spark >= 14 || d >= 2;
+        if (stage === 2) return r >= 2 || (this.state.heatBars || 0) >= 1 || d >= 3;
+        return w >= 2 || r >= 4;
+      case 'yanet_ledger':
+        if (stage === 1) return r >= 1 || this.getRel('yanet').trust >= 16 || d >= 2;
+        if (stage === 2) return r >= 2 || d >= 2;
+        return w >= 2 || r >= 3 || d >= 3;
+      case 'quinn_premiere':
+        if (stage === 1) return r >= 1 || this.state.clout >= 2600 || d >= 2;
+        if (stage === 2) return r >= 2 || this.state.clout >= 3800 || d >= 2;
+        return w >= 2 || r >= 4;
       default:
         return false;
     }
@@ -6183,9 +7150,156 @@ export class StoryBridge {
           passFollowUp: 'Respect. Let’s talk face to face before Plate One.',
         },
       },
+      camille_apex: {
+        1: {
+          fromId: 'camille',
+          tone: 'warm',
+          text: 'Caught your turn-three GPS trace at the Basin. Bring #40 to East Pit Canopy — I can find you five knots on exit.',
+          goLabel: 'Study Telemetry w/ Camille',
+          passLabel: 'Save the trace for me',
+          passReply: 'Hold the tablet, Camille — grabbing water first.',
+          passFollowUp: 'Waiting by East Pit Canopy. Tap Go ★ on Late Apex Protocol anytime.',
+        },
+        2: {
+          fromId: 'camille',
+          tone: 'hype',
+          text: 'Southeast chop is stacking past Haulover markers. Come ride off my hip and feel how works hulls slice rollers.',
+          goLabel: 'Ride Outer Cut w/ Camille',
+          passLabel: 'Meet you past the buoys',
+          passReply: 'Keep your throttle warm — rolling out to Haulover soon.',
+          passFollowUp: 'Emerald water’s calling. Launch Late Apex II/III whenever you arrive.',
+        },
+        3: {
+          fromId: 'camille',
+          tone: 'warm',
+          text: 'Got a spare factory split-transponder with #40’s name on it at Start Pier. Come claim it before my engineer notices.',
+          goLabel: 'Claim Works Telemetry',
+          passLabel: 'Front row is ours',
+          passReply: 'On my way down Start Pier right now, Camille.',
+          passFollowUp: 'Transponder’s ready — unlocks +$200 bonus purse on every podium!',
+        },
+      },
+      dante_velvet: {
+        1: {
+          fromId: 'dante',
+          tone: 'warm',
+          text: 'Yacht brokers are asking who owns #40 on Velvet Deck. Step behind the velvet rope with me and turn heads into cash.',
+          goLabel: 'Hit Velvet VIP w/ Dante',
+          passLabel: 'Hold my wristband',
+          passReply: 'Keep that black wristband ready — swinging by soon.',
+          passFollowUp: 'Front booth stays open for you, cariño. Tap Go ★ on Velvet Rope Syndicate.',
+        },
+        2: {
+          fromId: 'dante',
+          tone: 'hype',
+          text: 'Altamar’s PR crew tried buying out Gold Coast 115 before sunset. Come steal the stern cabana back with me.',
+          goLabel: 'Crash Gold Coast w/ Dante',
+          passLabel: 'Queue the DJ drop',
+          passReply: 'Tell the DJ to save the drop — pulling up to Haulover.',
+          passFollowUp: 'Bottles are iced. Launch Stage II on the Sandbar whenever you’re ready.',
+        },
+        3: {
+          fromId: 'dante',
+          tone: 'warm',
+          text: 'Holding an Obsidian VIP Card for you on Stiltsville porch — comped Haulover rounds and +20% poker payout.',
+          goLabel: 'Claim Obsidian VIP Pass',
+          passLabel: 'Always run Miami dark',
+          passReply: 'Crossing the flats to Stiltsville now, Dante.',
+          passFollowUp: 'Card’s sitting beside chilled glasses on the porch.',
+        },
+      },
+      kendra_viper: {
+        1: {
+          fromId: 'kendra',
+          tone: 'hype',
+          text: 'Want to see the dark port-channel cut Nico always lifts off on? Meet me at Midnight Launch Slip.',
+          goLabel: 'Run the Cut w/ Kendra',
+          passLabel: 'Save the moonlight line',
+          passReply: 'Don’t start without me, Viper — on my way.',
+          passFollowUp: 'Running lights off by West Pier. Tap Go ★ on Midnight Cut anytime.',
+        },
+        2: {
+          fromId: 'kendra',
+          tone: 'hype',
+          text: 'Outlaw strobe drag across the Stiltsville flats tonight. Bring #40 and let’s clear the whole pot.',
+          goLabel: 'Line Up Outlaw Sprint',
+          passLabel: 'Kill switch ready',
+          passReply: 'Keep the strobe warm — coming out to Stiltsville.',
+          passFollowUp: 'Love that nerve. Launch Midnight Cut II/III when you dock.',
+        },
+        3: {
+          fromId: 'kendra',
+          tone: 'warm',
+          text: 'Brought my custom titanium launch-map chip to West Launch Pier — right where Nico can watch us flash #40.',
+          goLabel: 'Flash Viper Launch Map',
+          passLabel: 'Zero hesitation off green',
+          passReply: 'Walking to West Pier right now, Kendra.',
+          passFollowUp: 'Chip unlocks +2 Tune Boost heats & $1,400 pot — let’s light him up.',
+        },
+      },
+      yanet_ledger: {
+        1: {
+          fromId: 'yanet',
+          tone: 'cold',
+          text: 'Marina management tacked a bogus surcharge onto Bay 7. Get over to the apron — two cafecitos and red ink waiting.',
+          goLabel: 'Audit Bay 7 w/ Yanet',
+          passLabel: 'Save me a colada',
+          passReply: 'Pour my cup, sis — walking over to Bay 7 right now.',
+          passFollowUp: 'Don’t make me come drag you off Velvet Deck. Tap Go ★ on Bay 7 Books.',
+        },
+        2: {
+          fromId: 'yanet',
+          tone: 'warm',
+          text: 'Parts distributors suddenly want #40’s logo on their crates. Meet me at Café Sereno to squeeze wholesale pricing.',
+          goLabel: 'Close Parts Deal w/ Yanet',
+          passLabel: 'Family pricing only',
+          passReply: 'You’re the sharpest closer in Miami, Yanet — on my way.',
+          passFollowUp: 'Binder’s open at Sereno. Launch Bay 7 Books II/III anytime.',
+        },
+        3: {
+          fromId: 'yanet',
+          tone: 'warm',
+          text: 'Just picked up the stamped, debt-free Bay 7 deed! Meet me upstairs in your loft to celebrate 20% off parts forever.',
+          goLabel: 'Celebrate Deed at Loft',
+          passLabel: 'Bay 7 belongs to us!',
+          passReply: 'Heading up to the loft right now, sis!',
+          passFollowUp: 'Cafecito’s hot upstairs — come claim your permanent 20% parts discount!',
+        },
+      },
+      quinn_premiere: {
+        1: {
+          fromId: 'quinn',
+          tone: 'warm',
+          text: 'Network wants Episode One about Nico. Give me sixty seconds on a hot mic at Basin Pier and I’ll build the whole show around #40.',
+          goLabel: 'Mic Up w/ Quinn',
+          passLabel: 'Keep the lens rolling',
+          passReply: 'Zero scripts, pure salt — catch you on Main Pier.',
+          passFollowUp: 'Crew’s waiting on the planks. Launch Biscayne Cut I/III anytime.',
+        },
+        2: {
+          fromId: 'quinn',
+          tone: 'hype',
+          text: 'Four minutes of golden hour left at Haulover Sandbar and my chase-boat cinema drone is airborne. Paint the lens!',
+          goLabel: 'Shoot Chase Reel',
+          passLabel: 'Save me golden hour',
+          passReply: 'Rolling out to the Sandbar right now, Quinn!',
+          passFollowUp: 'Drone’s humming over the shallows. Tap Go ★ on Biscayne Cut II/III.',
+        },
+        3: {
+          fromId: 'quinn',
+          tone: 'hype',
+          text: 'Rough cut of HOLESHOT · MIAMI #40 is projecting onto the sail at East Jetty tonight. Come take your bow!',
+          goLabel: 'Watch Premiere w/ Quinn',
+          passLabel: 'Save front-row deck chairs',
+          passReply: 'Walking down to East Jetty right now, director.',
+          passFollowUp: 'Season greenlit — claim your permanent +15% Docuseries Star clout perk!',
+        },
+      },
     };
 
+    let pushed = 0;
     for (const def of CAST_ARC_DEFS) {
+      if (pushed >= 2) break;
       const cur = arcs[def.id] || 0;
       if (cur >= 3) continue;
       const next = (cur + 1) as 1 | 2 | 3;
@@ -6221,6 +7335,7 @@ export class StoryBridge {
           },
         ],
       });
+      pushed += 1;
     }
   }
 
@@ -6264,6 +7379,132 @@ export class StoryBridge {
         nextTitle: completed ? def.perkLabel : nextBeat?.title || `Stage ${stage + 1}`,
       };
     });
+  }
+
+  public getGroupHangoutStatuses(): Array<{
+    def: GroupHangoutDef;
+    doneToday: boolean;
+    effectiveCost: number;
+    canAfford: boolean;
+  }> {
+    const day = this.state.day || 1;
+    const vip = Boolean(this.state.flags?.['perk_velvet_vip']);
+    return GROUP_HANGOUT_DEFS.map(def => {
+      const doneToday = Boolean(this.state.flags?.[`grp_d${day}_${def.id}`]);
+      const effectiveCost = def.vipFree && vip ? 0 : def.cost;
+      return {
+        def,
+        doneToday,
+        effectiveCost,
+        canAfford: this.state.cash >= effectiveCost,
+      };
+    });
+  }
+
+  public startGroupHangout(id: string): {
+    ok: boolean;
+    msg: string;
+    def?: GroupHangoutDef;
+    costPaid?: number;
+  } {
+    const def = GROUP_HANGOUT_DEFS.find(g => g.id === id);
+    if (!def) return { ok: false, msg: 'Unknown crew hangout.' };
+    const day = this.state.day || 1;
+    const flagKey = `grp_d${day}_${def.id}`;
+    if (this.state.flags?.[flagKey]) {
+      return { ok: false, msg: `Already ran ${def.title} today — come back tomorrow!` };
+    }
+    const vip = Boolean(this.state.flags?.['perk_velvet_vip']);
+    const cost = def.vipFree && vip ? 0 : def.cost;
+    if (cost > 0 && this.state.cash < cost) {
+      return { ok: false, msg: `Need $${cost} cash for ${def.title}.` };
+    }
+    if (cost > 0) this.state.cash -= cost;
+    this.state.flags = this.state.flags || {};
+    this.state.flags[flagKey] = true;
+    if (def.id === 'bay7_colada') {
+      this.state.hullCondition = 100;
+      this.state.lossStreak = 0;
+    }
+    if (this.state.flags?.['perk_docuseries_star']) {
+      this.state.clout += 90;
+    }
+    this.save();
+    return {
+      ok: true,
+      msg: `Gathering ${def.castLabel} for ${def.title}!`,
+      def,
+      costPaid: cost,
+    };
+  }
+
+  public reactToRumor(
+    rumorText: string,
+    stance: 'own' | 'clap' | 'cool'
+  ): {
+    ok: boolean;
+    deltas: string[];
+    chime: 'bond' | 'warn' | 'click';
+    reaction?: { stance: 'own' | 'clap' | 'cool'; youLine: string; replyFrom: string; replyLine: string };
+  } {
+    const key = rumorText.trim();
+    if (!key) return { ok: false, deltas: [], chime: 'click' };
+    this.state.feedReactions = this.state.feedReactions || {};
+    if (this.state.feedReactions[key]) return { ok: false, deltas: [], chime: 'click' };
+
+    const deltas: string[] = [];
+    const docMult = this.state.flags?.['perk_docuseries_star'] ? 1.15 : 1;
+    let chime: 'bond' | 'warn' | 'click' = 'bond';
+    let youLine = '';
+    let replyFrom = 'Vale';
+    let replyLine = '';
+
+    if (stance === 'own') {
+      const cg = Math.round(120 * docMult);
+      this.state.clout += cg;
+      const topFlameId =
+        CAST_ROSTER.filter(c => c.romance)
+          .sort((a, b) => this.getRel(b.id).spark - this.getRel(a.id).spark)[0]?.id || 'vale';
+      const flame = this.getCast(topFlameId);
+      const r = this.getRel(topFlameId);
+      r.spark = Math.min(100, r.spark + 3);
+      r.bond = Math.min(100, r.bond + 2);
+      youLine = 'Let ’em talk — #40 owns every frame on Biscayne.';
+      replyFrom = flame?.name || 'Vale';
+      replyLine = 'Screenshotted that. Half the marina just hit repost.';
+      deltas.push(`+${cg} Clout`, `${replyFrom} Spark +3`);
+      chime = 'bond';
+    } else if (stance === 'clap') {
+      const cg = Math.round(150 * docMult);
+      this.state.clout += cg;
+      const nico = this.getRel('nico');
+      nico.grudge = Math.min(100, nico.grudge + 4);
+      const quinn = this.getRel('quinn');
+      quinn.bond = Math.min(100, quinn.bond + 3);
+      youLine = 'Tell the rumor mill to bring cash to the start buoy next time.';
+      replyFrom = 'Nico';
+      replyLine = 'Big caption for a privateer. See you on the inside line.';
+      deltas.push(`+${cg} Clout`, 'Nico Grudge +4');
+      chime = 'warn';
+    } else {
+      const cg = Math.round(75 * docMult);
+      this.state.clout += cg;
+      const hadHeat = (this.state.heatBars || 0) > 0;
+      if (hadHeat) this.state.heatBars = Math.max(0, (this.state.heatBars || 0) - 1);
+      this.getRel('rory').trust = Math.min(100, this.getRel('rory').trust + 3);
+      this.getRel('yanet').trust = Math.min(100, this.getRel('yanet').trust + 3);
+      youLine = 'Zero noise. Let the stopwatch settle everything on the bay.';
+      replyFrom = 'Rory';
+      replyLine = 'Smart head, kid. Keeps patrol off Bay 7 and sponsors smiling.';
+      deltas.push(`+${cg} Clout`, hadHeat ? 'Heat -1' : 'Rory/Yanet Trust +3');
+      chime = 'bond';
+    }
+
+    const reaction = { stance, youLine, replyFrom, replyLine };
+    this.state.feedReactions[key] = reaction;
+    this.pushLog(`Miami Feed (${stance.toUpperCase()}): "${youLine}" (${deltas.join(' · ')})`);
+    this.save();
+    return { ok: true, deltas, chime, reaction };
   }
 
   public checkDockDrama(ctx: {
@@ -6920,15 +8161,25 @@ export class StoryBridge {
       );
     }
 
-    const rawPurse = isStoryRace ? 0 : place === 1 ? 750 : place <= 3 ? 340 : 90;
+    const basePurse = isStoryRace ? 0 : place === 1 ? 750 : place <= 3 ? 340 : 90;
+    const worksBonus = !isStoryRace && place <= 3 && this.state.flags?.['perk_works_telemetry'] ? 200 : 0;
+    const rawPurse = basePurse + worksBonus;
     const rawFee = rawPurse > 0 && (this.state.heatBars || 0) >= 3 ? Math.round(rawPurse * 0.25) : 0;
     const patrolFee = this.state.flags?.['perk_boyd_cover'] ? Math.round(rawFee * 0.5) : rawFee;
     const purse = Math.max(0, rawPurse - patrolFee);
+    if (this.state.flags?.['perk_docuseries_star'] && place <= 3) {
+      this.state.clout += place === 1 ? 140 : 60;
+    }
     if (purse > 0) {
       this.state.cash += purse;
       if (place <= 3) {
-        const cloutShown = place === 1 ? Math.round(950 * (this.state.flags?.['perk_cover_star'] ? 1.25 : 1)) : Math.round(400 * (this.state.flags?.['perk_cover_star'] ? 1.25 : 1));
-        this.pushLog(`Finished P${place} on the bay (+$${purse}, +${cloutShown} Clout).`);
+        const mediaMult =
+          (this.state.flags?.['perk_cover_star'] ? 1.25 : 1) *
+          (this.state.flags?.['perk_docuseries_star'] ? 1.15 : 1);
+        const cloutShown = Math.round((place === 1 ? 950 : 400) * mediaMult);
+        this.pushLog(
+          `Finished P${place} on the bay (+$${purse}${worksBonus ? ' · Works +$200' : ''}, +${cloutShown} Clout).`
+        );
       }
     }
     if (patrolFee > 0) {

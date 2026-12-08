@@ -31,6 +31,7 @@ export interface WorldHudCallbacks {
   onTeleportTo: (x: number, z: number) => void;
   onSwitchLocation: (loc: WorldLocationId, spawn?: { x: number; z: number; yaw?: number }) => void;
   onWalkToSender?: (npcId: string, loc?: WorldLocationId) => void;
+  onStartGroupHangout?: (hangoutId: string) => void;
   onRefreshHomeGuest: () => void;
   onBuyPart: (idx: number) => { ok: boolean; msg: string };
   onSetTune: (idx: 0 | 1 | 2, val: number) => void;
@@ -1289,10 +1290,14 @@ export class WorldHud {
           }
         </div>
       `;
-      const arcStatuses = this.bridge.getCastArcStatuses();
+      const arcStatuses = this.bridge.getCastArcStatuses().slice().sort((a, b) => {
+        const score = (x: typeof a) => (x.readyBeatId ? 0 : x.stage > 0 && !x.completed ? 1 : x.completed ? 3 : 2);
+        return score(a) - score(b);
+      });
+      const readyArcCount = arcStatuses.filter(a => Boolean(a.readyBeatId)).length;
       const arcCardHtml = `
         <div class="ph-card">
-          <div class="ph-k">CHARACTER ARCS (${arcStatuses.length})</div>
+          <div class="ph-k">CHARACTER ARCS (${arcStatuses.length}${readyArcCount ? ` · ${readyArcCount} READY` : ''})</div>
           <div class="ph-arc-list">
             ${arcStatuses
               .map(a => {
@@ -1317,11 +1322,57 @@ export class WorldHud {
           </div>
         </div>
       `;
+      const groupList = this.bridge.getGroupHangoutStatuses();
+      const groupCardHtml = `
+        <div class="ph-card">
+          <div class="ph-k">CREW HANGOUTS (${groupList.length} LIVE 3D MEETUPS)</div>
+          <div class="ph-arc-list">
+            ${groupList
+              .map(g => {
+                const priceTag = g.effectiveCost === 0 ? (g.def.cost > 0 ? 'VIP $0' : 'FREE') : `$${g.effectiveCost}`;
+                const btnHtml = g.doneToday
+                  ? `<span class="ph-arc-perk">DONE</span>`
+                  : `<button type="button" class="${g.canAfford ? 'btn-accent' : 'btn-ghost'} ph-arc-go" data-group-id="${esc(g.def.id)}">Gather · ${priceTag}</button>`;
+                return `<div class="ph-arc-row ${g.doneToday ? 'is-done' : 'is-ready'}">
+                  <div class="ph-arc-main">
+                    <div class="ph-arc-top">
+                      <b>${esc(g.def.title)}</b>
+                      <span class="ph-arc-badge ${g.doneToday ? 'done' : 'ready'}">${esc(g.def.locLabel)}</span>
+                    </div>
+                    <div class="ph-arc-sub">${esc(g.def.castLabel)} · ${esc(g.def.sub)}</div>
+                  </div>
+                  ${btnHtml}
+                </div>`;
+              })
+              .join('')}
+          </div>
+        </div>
+      `;
       if (unreadIds.size > 0) {
         this.bridge.markInboxRead();
         this.syncTopBar();
       }
       const rumors = (st.rumors || []).slice(0, 4);
+      const feedReactions = st.feedReactions || {};
+      const feedHtml = rumors.length
+        ? `<div class="ph-feed-list">${rumors
+            .map((r, idx) => {
+              const rx = feedReactions[r.trim()];
+              const body = rx
+                ? `<div class="ph-sms-sent"><b>You:</b> ${esc(rx.youLine)}</div>
+                   <div class="ph-sms-followup"><b>${esc(rx.replyFrom)}:</b> ${esc(rx.replyLine)}</div>`
+                : `<div class="ph-feed-actions">
+                     <button type="button" class="ph-feed-btn tone-warm" data-feed-idx="${idx}" data-stance="own">Own It 🔥</button>
+                     <button type="button" class="ph-feed-btn tone-spicy" data-feed-idx="${idx}" data-stance="clap">Clap Back ⚡</button>
+                     <button type="button" class="ph-feed-btn tone-cool" data-feed-idx="${idx}" data-stance="cool">Play Cool 🧊</button>
+                   </div>`;
+              return `<div class="ph-feed-card ${rx ? 'is-reacted' : ''}">
+                <div class="ph-feed-text">${esc(r)}</div>
+                ${body}
+              </div>`;
+            })
+            .join('')}</div>`
+        : `<div class="ph-inbox-body" style="opacity:0.7">No paddock chatter yet.</div>`;
 
       this.elPhoneBody.innerHTML = `
         <div class="ph-card ph-obj">
@@ -1341,14 +1392,15 @@ export class WorldHud {
         </div>
         ${inboxCardHtml}
         ${arcCardHtml}
+        ${groupCardHtml}
         ${ultCardHtml}
         <div class="ph-card">
           <div class="ph-k">MIAMI TIME OF DAY (3D LIGHTING &amp; CAST)</div>
           <div class="chip-row" id="phSlotRow">${slotBtns}</div>
         </div>
         <div class="ph-card">
-          <div class="ph-k">MIAMI FEED · RUMORS &amp; WITNESSES</div>
-          <ul class="ph-log">${rumors.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
+          <div class="ph-k">MIAMI FEED · REACT TO DOCK DRAMA</div>
+          ${feedHtml}
         </div>
         <div class="ph-card">
           <div class="ph-k">JOURNAL</div>
@@ -1429,6 +1481,30 @@ export class WorldHud {
           }
           this.closePhone();
           this.openStoryBeat(beatId);
+        });
+      });
+      this.elPhoneBody.querySelectorAll('button[data-group-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = (btn as HTMLButtonElement).dataset.groupId;
+          if (!id) return;
+          this.cb.onStartGroupHangout?.(id);
+        });
+      });
+      this.elPhoneBody.querySelectorAll('button[data-feed-idx][data-stance]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const el = btn as HTMLButtonElement;
+          const idx = Number(el.dataset.feedIdx);
+          const stance = el.dataset.stance as 'own' | 'clap' | 'cool';
+          const text = rumors[idx];
+          if (!text) return;
+          const res = this.bridge.reactToRumor(text, stance);
+          if (!res.ok) return;
+          this.cb.onChime?.(res.chime);
+          if (res.deltas.length) {
+            this.popDelta(res.deltas.slice(0, 2).join(' · '), res.chime === 'warn' ? 'warn' : 'pos');
+          }
+          this.syncTopBar();
+          this.renderPhone();
         });
       });
       this.elPhoneBody.querySelectorAll('button[data-inbox-beat]').forEach(btn => {
@@ -1847,16 +1923,17 @@ export class WorldHud {
           .filter(Boolean)
           .join(' · ');
 
+      const familyDisc = Boolean(st.flags?.['perk_family_ledger']);
       const partsHtml = PARTS.map((p, idx) => {
         const lvl = partsArr[idx] || 0;
         const max = lvl >= 3;
-        const cost = max ? 0 : p.cost[lvl];
+        const cost = max ? 0 : familyDisc ? Math.round(p.cost[lvl] * 0.8) : p.cost[lvl];
         const canBuy = !max && st.cash >= cost;
         return `
           <div class="ph-part-row">
             <div class="ph-part-info">
               <b>${esc(p.name)} <span style="color:var(--cyan)">L${lvl}/3</span></b>
-              <span>${esc(fmtPartFx(p.fx))} / lvl</span>
+              <span>${esc(fmtPartFx(p.fx))} / lvl${familyDisc && !max ? ' · -20%' : ''}</span>
             </div>
             <button type="button" class="${canBuy ? 'btn-accent' : 'btn-ghost'}" data-buypart="${idx}" ${max ? 'disabled' : ''}>
               ${max ? 'MAX' : `$${cost.toLocaleString()}`}

@@ -2562,6 +2562,71 @@ export class WaterfrontWorld {
     }
   }
 
+  /** Gathers 3–4 crew members around Hero in a live 3D semicircle, celebrates, then triggers onReady! */
+  public stageGroupHangout(castIds: readonly string[], bubbleLine: string, onReady: () => void): void {
+    this.walkGoal = null;
+    this.walkTargetRing.visible = false;
+    this.talkTargetId = null;
+
+    const picked: ActiveNpc[] = [];
+    const wanted = new Set(castIds);
+    for (const n of this.npcs) {
+      if (wanted.has(n.cast.id) && n.mode !== 'cold' && n.mode !== 'walk_away') {
+        picked.push(n);
+      }
+    }
+    if (picked.length < 3) {
+      const extras = this.npcs
+        .filter(n => !picked.includes(n) && n.mode !== 'cold' && n.mode !== 'walk_away')
+        .sort(
+          (a, b) =>
+            Math.hypot(a.x - this.heroX, a.z - this.heroZ) - Math.hypot(b.x - this.heroX, b.z - this.heroZ)
+        );
+      for (const n of extras) {
+        picked.push(n);
+        if (picked.length >= 4) break;
+      }
+    }
+
+    const baseAng = this.heroYaw;
+    const spread = [-0.72, -0.24, 0.24, 0.72];
+    picked.slice(0, 4).forEach((n, idx) => {
+      const ang = baseAng + (spread[idx] ?? 0);
+      const tx = this.heroX + Math.sin(ang) * 2.15;
+      const tz = this.heroZ + Math.cos(ang) * 2.15;
+      n.peerId = null;
+      n.mode = 'escort';
+      n.celebrateUntil = this.clock + 5.2;
+      n.gesture = { kind: 'hype', t: 0, dur: 3.4 };
+      if (idx === 0) {
+        n.speechBubble = { text: bubbleLine, until: this.clock + 4.5, tone: 'hype' };
+      } else if (idx === 1) {
+        n.speechBubble = { text: '"Cheers to #40!"', until: this.clock + 4.2, tone: 'warm' };
+      }
+      if (this.canWalk(tx, tz)) {
+        n.goal = {
+          x: tx,
+          z: tz,
+          speed: 2.9,
+          onArrive: () => {
+            n.mode = 'idle';
+            n.baseYaw = Math.atan2(this.heroX - n.x, this.heroZ - n.z);
+          },
+        };
+      } else {
+        n.baseYaw = Math.atan2(this.heroX - n.x, this.heroZ - n.z);
+      }
+    });
+
+    if (picked[0]) {
+      this.actionCam = { npcId: picked[0].cast.id, until: this.clock + 2.4, kind: 'escort' };
+    }
+    this.scheduleSceneTimer(() => {
+      this.actionCam = null;
+      onReady();
+    }, 1500);
+  }
+
   private getSkiSlipPoint(): { x: number; z: number } {
     if (this.location === 'home') return { x: -1.35, z: 10.35 };
     if (this.location === 'sandbar') return { x: -1.4, z: -11.8 };

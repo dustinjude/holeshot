@@ -1034,6 +1034,35 @@ const worldHud = new WorldHud(story, {
       worldHud.openTalk(npcId);
     }
   },
+  onStartGroupHangout(hangoutId) {
+    const res = story.startGroupHangout(hangoutId);
+    if (!res.ok || !res.def) {
+      audio.uiChime('warn');
+      worldHud.showToast(res.msg, 3400);
+      return;
+    }
+    const wf = getWaterfront();
+    worldHud.closePhone();
+    clearInputs();
+    if (wf.getLocation() !== res.def.location) {
+      flashSceneCurtain(220);
+      wf.setLocation(res.def.location);
+    }
+    syncRaceGarage();
+    wf.syncWorldState();
+    worldHud.syncTopBar();
+    audio.uiChime(res.costPaid ? 'cash' : 'bond');
+    if (res.costPaid && res.costPaid > 0) {
+      worldHud.popDelta(`-$${res.costPaid} · Crew Gathering`, 'pos');
+    } else {
+      worldHud.popDelta(`${res.def.title}`, 'pos');
+    }
+    worldHud.showToast(res.msg, 2800);
+    dramaCheckCd = 14;
+    wf.stageGroupHangout(res.def.castIds, res.def.bubbleLine, () => {
+      worldHud.openStoryBeat(res.def!.beatId);
+    });
+  },
   getLocation() {
     return waterfrontInst ? waterfrontInst.getLocation() : 'basin';
   },
@@ -1928,6 +1957,8 @@ declare global {
       replySms: (msgId: string, replyId: string) => ReturnType<typeof story.replyToInbox>;
       triggerDrama: (force?: boolean) => boolean;
       arcs: () => ReturnType<typeof story.getCastArcStatuses>;
+      groups: () => ReturnType<typeof story.getGroupHangoutStatuses>;
+      reactFeed: (rumorText: string, stance: 'own' | 'clap' | 'cool') => ReturnType<typeof story.reactToRumor>;
     };
     __nextCruise?: {
       enter: () => void;
@@ -2042,6 +2073,8 @@ window.__nextWorld = {
   replySms: (msgId, replyId) => story.replyToInbox(msgId, replyId),
   triggerDrama: (force = true) => tryTriggerDockDrama(force),
   arcs: () => story.getCastArcStatuses(),
+  groups: () => story.getGroupHangoutStatuses(),
+  reactFeed: (rumorText, stance) => story.reactToRumor(rumorText, stance),
 };
 
 window.__nextCruise = {
