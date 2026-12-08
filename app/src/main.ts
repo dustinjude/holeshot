@@ -90,7 +90,17 @@ const calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion:
 const bootModeParam = new URLSearchParams(location.search).get('mode');
 let appMode: AppMode = bootModeParam === 'race' ? 'race' : bootModeParam === 'cruise' ? 'cruise' : 'waterfront';
 let activeStoryDuel: ActiveStoryDuel | null = null;
+let raceOutcomeRecorded = false;
 let width = window.innerWidth;
+
+function syncRaceGarage(): void {
+  session.setGarageMod(
+    story.state.parts,
+    story.state.tune,
+    story.state.hullCondition ?? 100,
+    (story.state.tuneBoostRaces || 0) > 0
+  );
+}
 let height = window.innerHeight;
 let dpr = Math.min(2, window.devicePixelRatio || 1);
 let raceEnvTex: THREE.Texture | null = null;
@@ -288,11 +298,7 @@ function enterCruiseMode(passengerOverride?: string | null): void {
     passengerOverride !== undefined
       ? passengerOverride
       : waterfront.getCompanionId() || (waterfront.getLocation() === 'home' ? story.state.homeGuestId : null);
-  if (comp !== undefined && comp !== null) {
-    bayCruise.setPassenger(comp);
-  } else if (passengerOverride === null) {
-    bayCruise.setPassenger(null);
-  }
+  bayCruise.setPassenger(comp ?? null);
 
   document.getElementById('hud')!.hidden = true;
   document.getElementById('setup')!.hidden = true;
@@ -322,7 +328,8 @@ function dockFromCruise(loc: WorldLocationId): void {
     home: `Your ${story.homeTierMeta().name} Canal Slip`,
   };
   const passId = bayCruise.getPassenger();
-  const rideMsg = story.recordCruiseRide(passId, dockLabels[loc]);
+  const realCruise = bayCruise.distanceTraveled >= 35 || bayCruise.isInsideDock(loc);
+  const rideMsg = realCruise ? story.recordCruiseRide(passId, dockLabels[loc]) : null;
   if (passId) {
     if (loc === 'home') {
       story.setHomeGuest(passId);
@@ -338,6 +345,8 @@ function dockFromCruise(loc: WorldLocationId): void {
 function enterRaceSetupMode(siteId?: string): void {
   appMode = 'race';
   activeStoryDuel = null;
+  session.setStoryDuel(null);
+  raceOutcomeRecorded = false;
   replayPlayer = null;
   showResults = false;
   session.paused = false;
@@ -348,7 +357,7 @@ function enterRaceSetupMode(siteId?: string): void {
   releaseTurbo();
   ovCanvas.hidden = false;
 
-  session.setHullCondition(story.state.hullCondition ?? 100);
+  syncRaceGarage();
   if (siteId) {
     session.configure({ siteId }, true);
     saveCfg(session.cfg);
@@ -363,6 +372,7 @@ function enterRaceSetupMode(siteId?: string): void {
 function launchStoryDuelRace(duel: ActiveStoryDuel): void {
   appMode = 'race';
   activeStoryDuel = duel;
+  raceOutcomeRecorded = false;
   replayPlayer = null;
   showResults = false;
   session.paused = false;
@@ -373,10 +383,21 @@ function launchStoryDuelRace(duel: ActiveStoryDuel): void {
   releaseTurbo();
   ovCanvas.hidden = false;
 
-  session.setHullCondition(story.state.hullCondition ?? 100);
-  const duelPacePatch: Partial<RaceSession['cfg']> =
-    session.pace < 0.95 ? { diff: '3' } : {};
-  session.configure({ siteId: duel.siteId, ...duelPacePatch }, true);
+  const duelPace =
+    duel.winBeatId === 'open_dawn_win'
+      ? 0.56
+      : duel.winBeatId === 'gate2_water_win'
+        ? 0.76
+        : duel.winBeatId === 'gate4_cross_win'
+          ? 0.88
+          : 0.72;
+  syncRaceGarage();
+  session.setStoryDuel({
+    rivalId: duel.rivalId,
+    rivalName: duel.rivalName,
+    paceOverride: duelPace,
+  });
+  session.configure({ siteId: duel.siteId }, true);
   // Set exact written lap count (e.g. 1-lap Dawn Duel vs Nico) before HUD banner sync without touching core.js
   startFreshRace(undefined, Math.max(1, duel.laps));
 }
@@ -595,7 +616,7 @@ elPinSubmit.addEventListener('click', async () => {
 
 // ---------- Step 1 World HUD Callbacks ----------
 function engageNpc(npcId: string): void {
-  const storyBeat = waterfront.getLocation() === 'basin' ? story.storyBeatForNpc(npcId) : null;
+  const storyBeat = story.storyBeatForNpc(npcId, waterfront.getLocation());
   if (storyBeat) {
     worldHud.openStoryBeat(storyBeat.id);
     return;
@@ -856,6 +877,32 @@ const worldHud = new WorldHud(story, {
     worldHud.syncTopBar();
     worldHud.showToast(r.msg, 4600);
   },
+  onRefreshHomeGuest() {
+    waterfront.syncWorldState();
+    waterfront.syncCastForCurrentSlot();
+    worldHud.syncTopBar();
+    const gName = story.state.homeGuestId ? story.getCast(story.state.homeGuestId)?.name || 'Guest' : 'Loft';
+    worldHud.showToast(`🚪 ${gName} welcomed upstairs into your ${story.homeTierMeta().name}!`, 3800);
+  },
+  onBuyPart(idx: number) {
+    const r = story.buyPart(idx);
+    syncRaceGarage();
+    waterfront.syncWorldState();
+    worldHud.syncTopBar();
+    return r;
+  },
+  onSetTune(idx: 0 | 1 | 2, val: number) {
+    story.setTune(idx, val);
+    syncRaceGarage();
+    worldHud.syncTopBar();
+  },
+  onWrenchHull() {
+    const r = story.wrenchHullAtBay7();
+    syncRaceGarage();
+    waterfront.syncWorldState();
+    worldHud.syncTopBar();
+    return r;
+  },
   onInviteCompanion(npcId, boardSkiNow) {
     if (!npcId) {
       waterfront.setCompanion(null);
@@ -885,11 +932,12 @@ const worldHud = new WorldHud(story, {
     else engageHotspot(ctx.id);
   },
   onObjectiveTap() {
-    if (waterfront.getLocation() !== 'basin') {
-      waterfront.setLocation('basin');
+    const obj = story.getObjective();
+    const targetLoc = obj.targetLocation || 'basin';
+    if (waterfront.getLocation() !== targetLoc) {
+      waterfront.setLocation(targetLoc);
       worldHud.syncTopBar();
     }
-    const obj = story.getObjective();
     if (obj.targetNpcId) {
       const liveNpc = waterfront.activeCastList().find(p => p.cast.id === obj.targetNpcId);
       const tx = liveNpc ? liveNpc.spot.x : obj.targetSpot?.x ?? 0;
@@ -957,6 +1005,8 @@ const hud = new RaceHud({
     hud.rebuildSetup(session);
   },
   onStart() {
+    syncRaceGarage();
+    raceOutcomeRecorded = false;
     startFreshRace();
   },
   onPause() {
@@ -974,7 +1024,9 @@ const hud = new RaceHud({
     hud.syncScreens(session, showResults);
   },
   onRestart() {
-    startFreshRace();
+    syncRaceGarage();
+    raceOutcomeRecorded = false;
+    startFreshRace(undefined, activeStoryDuel?.laps);
   },
   onToSetup() {
     enterRaceSetupMode();
@@ -991,7 +1043,7 @@ document.getElementById('resWaterfrontBtn')!.addEventListener('click', () => {
   const duel = activeStoryDuel;
   if (duel) {
     const won = session.place() === 1;
-    enterWaterfrontMode(won ? duel.winBeatId : duel.loseBeatId);
+    enterWaterfrontMode((won ? duel.winBeatId : duel.loseBeatId) || undefined);
   } else {
     enterWaterfrontMode();
   }
@@ -1260,9 +1312,31 @@ function runStep(stepInp: PlayerInput): void {
       } catch {}
     } else if (ev.kind === 'finish') {
       autoDeltaLast = ev.autoDelta;
-      if (!replayPlayer) {
-        saveCfg(session.cfg);
-        story.recordRaceResult(ev.place, !!activeStoryDuel, session.site.id);
+      if (!replayPlayer && !raceOutcomeRecorded) {
+        raceOutcomeRecorded = true;
+        const duel = activeStoryDuel;
+        if (!duel) saveCfg(session.cfg);
+        const trophyKey = duel
+          ? duel.winBeatId === 'open_dawn_win'
+            ? 'dawn_duel'
+            : duel.siteId
+          : session.site.id;
+        const res = story.recordRaceResult(ev.place, !!duel, session.site.id, trophyKey, duel?.rivalId);
+        if (duel && !duel.winBeatId && duel.stake > 0) {
+          if (ev.place === 1) {
+            story.state.cash += duel.stake;
+            story.state.clout += 350;
+            story.pushLog(`Won $${duel.stake.toLocaleString()} side action off ${duel.rivalName}!`);
+          } else {
+            const loss = Math.min(story.state.cash, Math.round(duel.stake * 0.5));
+            story.state.cash -= loss;
+            story.pushLog(`Paid $${loss.toLocaleString()} live-chat duel stake to ${duel.rivalName}.`);
+          }
+          story.save();
+        }
+        if (res.patrolFee) {
+          worldHud.showToast(`🚨 Patrol Heat skimmed -$${res.patrolFee} citation off purse!`, 4200);
+        }
       }
     }
   }

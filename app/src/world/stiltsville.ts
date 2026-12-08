@@ -87,7 +87,7 @@ export const STILTSVILLE_CAST_SPOTS: readonly StiltsvilleCastPlacement[] = [
   // Elevated Sunset Porch (y = 1.45) — South panoramic deck, West Poker Lounge & East Rum Bar!
   { id: 'boyd',    spot: { x: -3.2, z:  4.9, yaw:  2.75, zone: 'basin', zoneLabel: "Stiltsville · Boyd's High-Roller Deck" } },
   { id: 'camille', spot: { x: -1.3, z:  4.2, yaw:  2.95, zone: 'basin', zoneLabel: 'Stiltsville · South Sunset Rail', preferDance: true } },
-  { id: 'sienna',  spot: { x:  1.6, z:  4.4, yaw: -2.85, zone: 'basin', zoneLabel: 'Stiltsville · South Sunset Deck', preferDance: true } },
+  { id: 'sienna',  spot: { x: -0.2, z:  4.3, yaw: -3.05, zone: 'basin', zoneLabel: 'Stiltsville · South Sunset Deck' } },
   { id: 'marlo',   spot: { x:  3.6, z:  5.8, yaw: -2.15, zone: 'bar',   zoneLabel: 'Stiltsville · Offshore Rum Bar' } },
   { id: 'lux',     spot: { x:  5.5, z:  9.5, yaw: -2.6,  zone: 'bar',   zoneLabel: 'Stiltsville · East Breezeway', preferDance: true } },
   { id: 'rory',    spot: { x: -5.6, z:  9.4, yaw:  2.5,  zone: 'bay7',  zoneLabel: 'Stiltsville · West Breezeway' } },
@@ -95,7 +95,7 @@ export const STILTSVILLE_CAST_SPOTS: readonly StiltsvilleCastPlacement[] = [
   { id: 'nour',    spot: { x:  0.2, z:  6.4, yaw:  Math.PI, zone: 'bar', zoneLabel: 'Stiltsville · Saloon Doors' } },
 
   // Floating Timber Launch Dock (y = 0.24) — right beside your tethered Miami #40 ski!
-  { id: 'ari',     spot: { x:  3.0, z: -1.2, yaw: -2.2,  zone: 'basin', zoneLabel: 'Stiltsville · Floating Launch Dock' } },
+  { id: 'ari',     spot: { x:  3.4, z: -2.4, yaw: -2.2,  zone: 'basin', zoneLabel: 'Stiltsville · Floating Launch Dock' } },
 ];
 
 /** Exact walkable surface elevation anywhere on Stiltsville (Floating Dock -> Boarding Stairs -> Wraparound Porch). */

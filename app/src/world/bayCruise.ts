@@ -311,8 +311,9 @@ export class BayCruiseWorld {
   private heroRig: SeatedRiderRig | null = null;
   private passengerRig: SeatedRiderRig | null = null;
   private loadedHeroOutfit: HeroOutfitId | null = null;
-  private passengerId: string | null = 'vale';
+  private passengerId: string | null = null;
   private loadedPassengerKey: string | null = '__init__';
+  public distanceTraveled = 0;
   private personAssetCache = new Map<string, Promise<{ scene: THREE.Group; clips: THREE.AnimationClip[]; scale: number }>>();
 
   // Dynamic twin wake ribbons & spray droplets
@@ -1076,12 +1077,19 @@ export class BayCruiseWorld {
     this.roll = 0;
     this.pitch = 0;
     this.boostFuel = 1.0;
+    this.distanceTraveled = 0;
 
     for (let i = 0; i < this.wakePtsL.length; i++) {
       this.wakePtsL[i].set(this.skiX, 0.05, this.skiZ);
       this.wakePtsR[i].set(this.skiX, 0.05, this.skiZ);
     }
     this.snapCamera();
+  }
+
+  public isInsideDock(loc: WorldLocationId): boolean {
+    const d = BAY_DOCKS.find(k => k.id === loc);
+    if (!d) return false;
+    return Math.hypot(this.skiX - d.dockX, this.skiZ - d.dockZ) <= d.radius + 2;
   }
 
   public snapCamera(): void {
@@ -1141,8 +1149,11 @@ export class BayCruiseWorld {
     const grip = this.inAir ? 1.2 : brake > 0.3 ? 6.2 : 4.6;
     this.velX += (fx * this.speed - this.velX) * Math.min(1, dt * grip);
     this.velZ += (fz * this.speed - this.velZ) * Math.min(1, dt * grip);
+    const prevX = this.skiX;
+    const prevZ = this.skiZ;
     this.skiX += this.velX * dt;
     this.skiZ += this.velZ * dt;
+    this.distanceTraveled += Math.hypot(this.skiX - prevX, this.skiZ - prevZ);
 
     // Soft open-bay perimeter keep-in (radius 255m around Biscayne Bay center)
     const bayR = Math.hypot(this.skiX, this.skiZ);

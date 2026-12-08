@@ -25,6 +25,7 @@
 import { GoogleGenAI, ThinkingLevel, Type, type GenerateContentParameters, type GenerateContentResponse } from "@google/genai";
 import type { Config } from "@netlify/functions";
 import talkcast from "../lib/talkcast.json" with { type: "json" };
+import talkcastNext from "../lib/talkcast-next.json" with { type: "json" };
 
 type Person = {
   n: string; full?: string; age?: number; role: string; v: string; know: string[]; cold: string; mood: Record<string, string>;
@@ -34,7 +35,14 @@ type Person = {
   agenda?: string; gate?: { stat?: string; min?: number; refusal?: string }; turnOn?: string[]; dealbreaker?: string[];
 };
 type Cast = Record<string, Record<string, Person>>;
-let CAST = talkcast as unknown as Cast;
+const baseCast = talkcast as unknown as Cast;
+let CAST: Cast = {
+  ...baseCast,
+  mia: {
+    ...(talkcastNext as unknown as Cast).mia,
+    ...(baseCast.mia || {}),
+  },
+};
 // Tests swap in a cast compiled from the fixture packs; the deployed function always uses the built file.
 export function useCast(c: Cast) { CAST = c; }
 const env = (k: string): string | undefined => (globalThis as any).Netlify?.env?.get(k) ?? process.env[k];

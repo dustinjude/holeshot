@@ -163,6 +163,8 @@ const OBSTACLES: ReadonlyArray<readonly [number, number, number, number]> = [
   [11.8, -6.2, 2.0, 2.9], // East Sound Stage
   [-4.1, -7.2, 1.5, 1.4], // Bay 7 inner workbench
   [3.9, -7.2, 1.4, 1.4], // East pit canopy core
+  [-10.1, 3.35, 0.72, 0.72], // Café Sereno candlelit table
+  [-7.4, -13.3, 1.15, 0.75], // Bay 7 Loft vestibule pavilion
 ];
 
 export interface HotspotDef {
@@ -1289,31 +1291,75 @@ export class WaterfrontWorld {
     serenoDinnerTable.position.set(-10.1, 0, 3.35);
     this.basinGroup.add(serenoDinnerTable);
 
-    // 2. Upstairs Bay 7 Home Loft Door & Neon Stairwell Portal (-7.4, -13.2)
+    // 2. Upstairs Bay 7 Home Loft Architectural Entry Vestibule (-7.4, -13.3)
     const homePortal = new THREE.Group();
     homePortal.position.set(-7.4, 0, -13.3);
-    const portalFrame = new THREE.Mesh(
-      new THREE.BoxGeometry(1.75, 2.55, 0.35),
-      new THREE.MeshStandardMaterial({ color: '#1a2330', roughness: 0.35, metalness: 0.65 })
-    );
-    portalFrame.position.y = 1.28;
-    homePortal.add(portalFrame);
-    const portalDoor = new THREE.Mesh(
-      new THREE.BoxGeometry(1.42, 2.28, 0.38),
-      new THREE.MeshStandardMaterial({ color: '#4a2c24', roughness: 0.45, metalness: 0.25 })
-    );
-    portalDoor.position.y = 1.16;
+    const vestibuleMat = new THREE.MeshStandardMaterial({ color: '#1b2430', roughness: 0.34, metalness: 0.72 });
+    const portalTimberMat = new THREE.MeshStandardMaterial({ color: '#5c3c28', roughness: 0.52, metalness: 0.14 });
+    const doorGlassMat = new THREE.MeshStandardMaterial({
+      color: '#ffbe66',
+      emissive: '#ff9642',
+      emissiveIntensity: 0.42,
+      roughness: 0.22,
+      metalness: 0.18,
+    });
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.14, 1.35), vestibuleMat);
+    plinth.position.y = 0.07;
+    homePortal.add(plinth);
+    const housing = new THREE.Mesh(new THREE.BoxGeometry(2.15, 2.72, 1.05), portalTimberMat);
+    housing.position.set(0, 1.50, -0.12);
+    homePortal.add(housing);
+    for (const cx of [-0.94, 0.94]) {
+      const col = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.76, 0.22), vestibuleMat);
+      col.position.set(cx, 1.52, 0.46);
+      homePortal.add(col);
+    }
+    const canopy = new THREE.Mesh(new THREE.BoxGeometry(2.45, 0.14, 0.85), vestibuleMat);
+    canopy.position.set(0, 2.86, 0.24);
+    homePortal.add(canopy);
+    const portalDoor = new THREE.Mesh(new THREE.BoxGeometry(1.48, 2.38, 0.12), doorGlassMat);
+    portalDoor.position.set(0, 1.34, 0.41);
     homePortal.add(portalDoor);
+    const handleBar = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.02, 0.02, 0.65, 8),
+      new THREE.MeshStandardMaterial({ color: '#facc15', roughness: 0.2, metalness: 0.9 })
+    );
+    handleBar.position.set(0.56, 1.18, 0.50);
+    homePortal.add(handleBar);
     const portalNeon = new THREE.Mesh(
-      new THREE.BoxGeometry(1.62, 0.14, 0.42),
+      new THREE.BoxGeometry(1.78, 0.08, 0.08),
       new THREE.MeshBasicMaterial({ color: '#ff5286' })
     );
-    portalNeon.position.y = 2.46;
+    portalNeon.position.set(0, 2.75, 0.65);
     homePortal.add(portalNeon);
+    const plaqueTex = (() => {
+      const cv = document.createElement('canvas');
+      cv.width = 512;
+      cv.height = 96;
+      const g = cv.getContext('2d')!;
+      g.fillStyle = '#0c1824';
+      g.fillRect(0, 0, 512, 96);
+      g.strokeStyle = '#ff5286';
+      g.lineWidth = 4;
+      g.strokeRect(4, 4, 504, 88);
+      g.fillStyle = '#fef3c7';
+      g.font = 'bold 22px system-ui, -apple-system, sans-serif';
+      g.textAlign = 'center';
+      g.fillText('BAY 7 LOFT · PRIVATE #40 RESIDENCE', 256, 56);
+      const tx = new THREE.CanvasTexture(cv);
+      tx.colorSpace = THREE.SRGBColorSpace;
+      return tx;
+    })();
+    const plaque = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.72, 0.30),
+      new THREE.MeshBasicMaterial({ map: plaqueTex })
+    );
+    plaque.position.set(0, 2.58, 0.68);
+    homePortal.add(plaque);
     this.basinGroup.add(homePortal);
 
-    // 3. Dynamic Championship WIN Transformation Props (#40 P1 Pennant Towers + Bay 7 Gold Trophy Table!)
-    const goldChampMat = new THREE.MeshStandardMaterial({ color: '#fbbf24', roughness: 0.18, metalness: 0.92 });
+    // 3. Dynamic Championship WIN Transformation Props (#40 P1 Pennant Towers + Bay 7 Gold Trophy Pedestal!)
+    const goldChampMat = new THREE.MeshStandardMaterial({ color: '#d4af37', roughness: 0.18, metalness: 0.92 });
     const poleChampMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.35, metalness: 0.75 });
     for (const [bx, bz] of [
       [-2.75, 8.9],
@@ -1337,16 +1383,42 @@ export class WaterfrontWorld {
       goldTrim.position.set(bx + (bx < 0 ? 0.4 : -0.4), 3.65, bz);
       this.winPropsGroup.add(goldTrim);
     }
-    // Bay 7 Winner's Trophy Pedestal & Gleaming 3D Gold Championship Cup
+    // Bay 7 Winner's Trophy Pedestal & Real 3D Gold Championship Cup
     const winPed = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.40, 0.96, 16), poleChampMat);
     winPed.position.set(-2.55, 0.48, -5.5);
     this.winPropsGroup.add(winPed);
-    const winCupStem = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.11, 0.24, 12), goldChampMat);
-    winCupStem.position.set(-2.55, 1.08, -5.5);
-    this.winPropsGroup.add(winCupStem);
-    const winCupBowl = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.09, 0.36, 16), goldChampMat);
-    winCupBowl.position.set(-2.55, 1.34, -5.5);
-    this.winPropsGroup.add(winCupBowl);
+    const winTrophyAnchor = new THREE.Group();
+    winTrophyAnchor.position.set(-2.55, 0.96, -5.5);
+    this.winPropsGroup.add(winTrophyAnchor);
+    this.loader
+      .loadAsync('/models/trophy/model.json')
+      .then(gl => {
+        const tm = gl.scene;
+        tm.traverse(o => {
+          if (!(o as THREE.Mesh).isMesh) return;
+          const std = (o as THREE.Mesh).material as THREE.MeshStandardMaterial;
+          if (std && std.isMeshStandardMaterial) {
+            if (std.map) std.map.colorSpace = THREE.SRGBColorSpace;
+            if (this.envTex) std.envMap = this.envTex;
+            std.envMapIntensity = 0.85;
+          }
+        });
+        const bb = new THREE.Box3().setFromObject(tm);
+        const sc = 0.56 / Math.max(0.1, bb.getSize(new THREE.Vector3()).y);
+        tm.scale.setScalar(sc);
+        const bb2 = new THREE.Box3().setFromObject(tm);
+        const c2 = bb2.getCenter(new THREE.Vector3());
+        tm.position.set(-c2.x, -bb2.min.y, -c2.z);
+        winTrophyAnchor.add(tm);
+      })
+      .catch(() => {
+        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.11, 0.24, 12), goldChampMat);
+        stem.position.y = 0.12;
+        winTrophyAnchor.add(stem);
+        const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.09, 0.36, 16), goldChampMat);
+        bowl.position.y = 0.38;
+        winTrophyAnchor.add(bowl);
+      });
     this.winPropsGroup.visible = false;
     this.basinGroup.add(this.winPropsGroup);
 
@@ -1714,7 +1786,7 @@ export class WaterfrontWorld {
         name => this.loadHubProp(name)
       );
       const sbDinner = buildCandlelitDinnerTable('#ff9c5a', this.loader);
-      sbDinner.position.set(2.35, 0.78, 11.4);
+      sbDinner.position.set(1.55, 0.78, 9.4);
       this.sandbarRig.group.add(sbDinner);
       this.scene.add(this.sandbarRig.group);
       this.syncSandbarAtmosphere(this.bridge.state.slot);
@@ -1727,7 +1799,7 @@ export class WaterfrontWorld {
         name => this.loadHubProp(name)
       );
       const stDinner = buildCandlelitDinnerTable('#ff9c5a', this.loader);
-      stDinner.position.set(2.35, 1.45, 8.2);
+      stDinner.position.set(2.1, 1.45, 5.1);
       this.stiltsvilleRig.group.add(stDinner);
       this.scene.add(this.stiltsvilleRig.group);
       this.syncStiltsvilleAtmosphere(this.bridge.state.slot);
@@ -1885,6 +1957,7 @@ export class WaterfrontWorld {
       homeArrival = this.bridge.activateScheduledHomeGuest();
     }
 
+    const obj = this.bridge.getObjective();
     const present: Array<{ cast: CastDef; spot: WaterfrontSpot; isObjective: boolean }> =
       this.location === 'home'
         ? homeArrival.guest
@@ -1910,7 +1983,11 @@ export class WaterfrontWorld {
           : this.location === 'stiltsville'
             ? STILTSVILLE_CAST_SPOTS.flatMap(entry => {
                 const c = this.bridge.getCast(entry.id);
-                return c ? [{ cast: c, spot: entry.spot, isObjective: entry.id === 'boyd' || entry.id === 'camille' }] : [];
+                const isObj =
+                  obj.targetLocation === 'stiltsville' && obj.targetNpcId
+                    ? obj.targetNpcId === entry.id
+                    : entry.id === 'boyd' || entry.id === 'camille';
+                return c ? [{ cast: c, spot: entry.spot, isObjective: isObj }] : [];
               })
             : [...this.bridge.presentOnWaterfront()];
 
@@ -1934,7 +2011,8 @@ export class WaterfrontWorld {
 
     const lockSig = present.map(p => (this.bridge.isLockedOut(p.cast.id).locked ? `${p.cast.id}!` : p.cast.id)).join(',');
     const homeGuestSig = this.location === 'home' ? this.bridge.state.homeGuestId || 'solo' : '';
-    const key = `${this.location}:${this.bridge.state.slot}:${this.bridge.state.openingStep}:${this.companionNpcId || ''}:${homeGuestSig}:${lockSig}:${present.map(p => (p.isObjective ? '*' : '')).join('')}`;
+    const objSig = `${obj.targetLocation || ''}:${obj.targetNpcId || ''}`;
+    const key = `${this.location}:${this.bridge.state.slot}:${this.bridge.state.openingStep}:${objSig}:${this.companionNpcId || ''}:${homeGuestSig}:${lockSig}:${present.map(p => (p.isObjective ? '*' : '')).join('')}`;
     if (key === this.loadedSlotKey) {
       if (this.location === 'home' && homeArrival.justArrived && homeArrival.guest) {
         const gRec = this.npcs.find(n => n.cast.id === homeArrival.guest!.id);
@@ -1986,7 +2064,9 @@ export class WaterfrontWorld {
       g.position.set(sx, gy, sz);
       g.rotation.y = spot.yaw;
 
-      const showBeacon = this.location === 'basin' && isObjective;
+      const showBeacon =
+        isObjective &&
+        (this.location === 'basin' || (this.location === 'stiltsville' && obj.targetLocation === 'stiltsville'));
       const ringColor = isCold
         ? '#60a5fa'
         : isHomeGuest
@@ -2402,18 +2482,18 @@ export class WaterfrontWorld {
     if (this.location === 'home') return HOME_DINNER_SEATS;
     if (this.location === 'sandbar') {
       return {
-        tableX: 2.35,
-        tableZ: 11.4,
-        hero: { x: 1.69, z: 11.4, yaw: Math.PI / 2, seatY: 0.78 },
-        guest: { x: 3.01, z: 11.4, yaw: -Math.PI / 2, seatY: 0.78 },
+        tableX: 1.55,
+        tableZ: 9.4,
+        hero: { x: 0.89, z: 9.4, yaw: Math.PI / 2, seatY: 0.78 },
+        guest: { x: 2.21, z: 9.4, yaw: -Math.PI / 2, seatY: 0.78 },
       };
     }
     if (this.location === 'stiltsville') {
       return {
-        tableX: 2.35,
-        tableZ: 8.2,
-        hero: { x: 1.69, z: 8.2, yaw: Math.PI / 2, seatY: 1.45 },
-        guest: { x: 3.01, z: 8.2, yaw: -Math.PI / 2, seatY: 1.45 },
+        tableX: 2.1,
+        tableZ: 5.1,
+        hero: { x: 1.44, z: 5.1, yaw: Math.PI / 2, seatY: 1.45 },
+        guest: { x: 2.76, z: 5.1, yaw: -Math.PI / 2, seatY: 1.45 },
       };
     }
     return {
@@ -2795,7 +2875,7 @@ export class WaterfrontWorld {
       wantTag = id === 'amara' || id === 'vale' || id === 'vos' || id === 'paloma' ? 'yacht_vip' : 'tiki';
     } else if (this.location === 'stiltsville') {
       wantTag = id === 'boyd' || id === 'rory' ? 'poker' : 'bar';
-    } else if (id === 'amara' || id === 'soraya' || id === 'zara' || id === 'sunny') {
+    } else if (id === 'amara' || id === 'soraya' || id === 'zara' || id === 'lux') {
       wantTag = 'stage';
     } else if (id === 'rory' || id === 'yanet' || id === 'mateo') {
       wantTag = 'bay7';
@@ -3046,7 +3126,7 @@ export class WaterfrontWorld {
       const d = Math.hypot(n.x - this.heroX, n.z - this.heroZ);
       const effectiveDist = this.companionNpcId === n.cast.id ? d + 1.3 : d;
       if (d <= 3.2 && (!best || (n.isObjective && !best.isObjective) || effectiveDist < best.dist)) {
-        const storyBeat = this.location === 'basin' ? this.bridge.storyBeatForNpc(n.cast.id) : null;
+        const storyBeat = this.bridge.storyBeatForNpc(n.cast.id, this.location);
         const isCold = n.mode === 'cold' || this.bridge.isLockedOut(n.cast.id).locked;
         const isHomeGuest = this.location === 'home' && this.bridge.state.homeGuestId === n.cast.id;
         const isComp = this.companionNpcId === n.cast.id && !isHomeGuest;
@@ -3629,6 +3709,7 @@ export class WaterfrontWorld {
       }
 
       if (n.beacon) {
+        n.beacon.visible = !this.talkTargetId && !this.stylePreviewActive;
         n.beacon.rotation.y = this.clock * 2.2;
         n.beacon.position.y = 2.22 + Math.sin(this.clock * 3.4) * 0.12;
       }
@@ -3950,7 +4031,7 @@ export class WaterfrontWorld {
         3.65,
         2.75,
         -6.1,
-        `🏆 TROPHY WALL (${trophies}/7) · ${this.bridge.homeTierMeta().badge}`,
+        `🏆 TROPHY WALL (${trophies}/13) · ${this.bridge.homeTierMeta().badge}`,
         'rgba(255, 198, 42, 0.94)',
         '#071824'
       );

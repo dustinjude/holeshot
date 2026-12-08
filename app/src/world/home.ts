@@ -720,24 +720,45 @@ export function buildHomeWorld(
   // ---------- 5. Dynamic 3D Championship Trophy & Guest Memento Display Shelves ----------
   const goldMat = new THREE.MeshStandardMaterial({ color: '#d4af37', roughness: 0.22, metalness: 0.90 });
   const silverMat = new THREE.MeshStandardMaterial({ color: '#cbd5e1', roughness: 0.26, metalness: 0.86 });
-  const TROPHY_SLOTS: ReadonlyArray<{ key: string; x: number; accent: string }> = [
-    { key: 'dawn_duel', x: 1.95, accent: '#24d8e6' },
-    { key: 'havasu', x: 2.55, accent: '#f97316' },
-    { key: 'pattaya', x: 3.15, accent: '#ec4899' },
-    { key: 'bayou', x: 3.75, accent: '#22c55e' },
-    { key: 'daytona', x: 4.35, accent: '#38bdf8' },
-    { key: 'arena', x: 4.95, accent: '#a855f7' },
-    { key: 'podium', x: 5.55, accent: '#94a3b8' },
+  const TROPHY_SLOTS: ReadonlyArray<{ key: string; x: number; y: number; accent: string }> = [
+    { key: 'dawn_duel', x: 1.95, y: 2.25, accent: '#24d8e6' },
+    { key: 'havasu', x: 2.55, y: 2.25, accent: '#f97316' },
+    { key: 'pattaya', x: 3.15, y: 2.25, accent: '#ec4899' },
+    { key: 'bayou', x: 3.75, y: 2.25, accent: '#22c55e' },
+    { key: 'redrock', x: 4.35, y: 2.25, accent: '#fb7185' },
+    { key: 'daytona', x: 4.95, y: 2.25, accent: '#38bdf8' },
+    { key: 'stormhead', x: 5.55, y: 2.25, accent: '#f59e0b' },
+    { key: 'arena', x: 2.15, y: 1.865, accent: '#a855f7' },
+    { key: 'glacier', x: 2.75, y: 1.865, accent: '#67e8f9' },
+    { key: 'lagoon', x: 3.35, y: 1.865, accent: '#2dd4bf' },
+    { key: 'river', x: 3.95, y: 1.865, accent: '#60a5fa' },
+    { key: 'cayman', x: 4.55, y: 1.865, accent: '#facc15' },
+    { key: 'podium', x: 5.15, y: 1.865, accent: '#cbd5e1' },
   ];
+
+  // Sleek middle oak + brass trophy shelf mounted between memento gallery (y=1.48) and crown shelf (y=2.25)
+  const midShelfBoard = new THREE.Mesh(
+    new THREE.BoxGeometry(4.1, 0.045, 0.36),
+    new THREE.MeshStandardMaterial({ color: '#3b281d', roughness: 0.42, metalness: 0.14 })
+  );
+  midShelfBoard.position.set(3.75, 1.842, -6.16);
+  group.add(midShelfBoard);
+  const midShelfLip = new THREE.Mesh(
+    new THREE.BoxGeometry(4.12, 0.018, 0.025),
+    goldMat
+  );
+  midShelfLip.position.set(3.75, 1.842, -5.97);
+  group.add(midShelfLip);
+
   const trophyMeshes = new Map<string, THREE.Group>();
   for (const ts of TROPHY_SLOTS) {
     const tg = new THREE.Group();
-    tg.position.set(ts.x, 2.25, -6.14);
+    tg.position.set(ts.x, ts.y, -6.14);
     const band = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.115, 0.125, 0.032, 16),
+      new THREE.CylinderGeometry(0.115, 0.125, 0.028, 16),
       new THREE.MeshStandardMaterial({ color: ts.accent, roughness: 0.35, metalness: 0.45 })
     );
-    band.position.y = 0.016;
+    band.position.y = 0.014;
     tg.add(band);
     tg.visible = false;
     group.add(tg);
@@ -760,11 +781,11 @@ export function buildHomeWorld(
       });
       const bb = new THREE.Box3().setFromObject(proto);
       const h = Math.max(0.1, bb.getSize(new THREE.Vector3()).y);
-      const sc = 0.40 / h;
+      const sc = 0.34 / h;
       proto.scale.setScalar(sc);
       const bb2 = new THREE.Box3().setFromObject(proto);
       const c2 = bb2.getCenter(new THREE.Vector3());
-      proto.position.set(-c2.x, 0.032 - bb2.min.y, -c2.z);
+      proto.position.set(-c2.x, 0.028 - bb2.min.y, -c2.z);
 
       for (const [, tg] of trophyMeshes) {
         tg.add(proto.clone(true));
@@ -775,8 +796,8 @@ export function buildHomeWorld(
         const tg = trophyMeshes.get(ts.key);
         if (!tg) continue;
         const m = ts.key === 'podium' ? silverMat : goldMat;
-        const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.045, 0.30, 14), m);
-        cup.position.y = 0.18;
+        const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.042, 0.26, 14), m);
+        cup.position.y = 0.16;
         tg.add(cup);
       }
     });

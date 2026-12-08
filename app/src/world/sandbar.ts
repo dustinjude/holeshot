@@ -82,8 +82,8 @@ export interface SandbarCastPlacement {
 
 export const SANDBAR_CAST_SPOTS: readonly SandbarCastPlacement[] = [
   // Superyacht Aft Party Deck (y = 0.78) — DJ booth & open VIP dance floor!
-  { id: 'amara',  spot: { x:  0.0, z: 12.15, yaw: Math.PI, zone: 'stage', zoneLabel: 'Gold Coast 115 · DJ Deck', preferDance: true } },
-  { id: 'paloma', spot: { x:  3.1, z:  9.4,  yaw: -2.55,   zone: 'bar',   zoneLabel: 'Gold Coast 115 · VIP Lounge', preferDance: true } },
+  { id: 'amara',  spot: { x:  0.0, z: 12.25, yaw: Math.PI, zone: 'stage', zoneLabel: 'Gold Coast 115 · DJ Deck', preferDance: true } },
+  { id: 'paloma', spot: { x:  3.4, z:  8.5,  yaw: -2.45,   zone: 'bar',   zoneLabel: 'Gold Coast 115 · VIP Lounge', preferDance: true } },
   { id: 'kendra', spot: { x: -3.1, z:  9.4,  yaw:  2.55,   zone: 'bar',   zoneLabel: 'Gold Coast 115 · Champagne Bar', preferDance: true } },
   { id: 'vos',    spot: { x:  1.75,z: 13.7,  yaw: -2.85,   zone: 'bar',   zoneLabel: 'Gold Coast 115 · VIP Table' } },
   { id: 'vale',   spot: { x: -1.85,z: 13.7,  yaw:  2.85,   zone: 'bar',   zoneLabel: 'Gold Coast 115 · Saloon Deck' } },

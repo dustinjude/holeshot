@@ -2016,4 +2016,209 @@ html, body {
   color: #ff94b8;
 }
 
+/* ==================== PASS 3: TALK CLEANUP, GATE PILLS & BAY 7 GARAGE ==================== */
+#worldHud.is-talking .w-top,
+#worldHud.is-talking .w-perf {
+  display: none;
+}
+
+.talk-head {
+  flex-wrap: wrap;
+}
+
+.talk-stats {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.talk-live-in {
+  font-size: 16px;
+}
+
+.talk-choice.tone-beat {
+  border-color: rgba(255, 198, 42, 0.85);
+  background: linear-gradient(135deg, rgba(64, 44, 12, 0.96), rgba(16, 36, 52, 0.96));
+}
+
+.talk-choice.tone-beat .tone-tag {
+  background: rgba(255, 198, 42, 0.28);
+  color: var(--gold);
+}
+
+.ph-gate-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gate-pill {
+  padding: 4px 8px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: rgba(8, 22, 34, 0.92);
+  color: var(--muted);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.gate-pill.done {
+  border-color: rgba(45, 224, 139, 0.65);
+  background: rgba(45, 224, 139, 0.16);
+  color: var(--green);
+}
+
+.gate-pill.hot {
+  border-color: rgba(255, 198, 42, 0.72);
+  color: var(--gold);
+}
+
+.ph-ult-card {
+  border-color: rgba(255, 82, 134, 0.68);
+  background: linear-gradient(145deg, rgba(48, 14, 28, 0.92), rgba(12, 26, 40, 0.94));
+}
+
+.ph-garage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ph-part-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: rgba(8, 22, 34, 0.88);
+}
+
+.ph-part-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.ph-part-info b {
+  font-size: 12.5px;
+  color: var(--foam);
+}
+
+.ph-part-info span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.ph-tune-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: rgba(8, 22, 34, 0.88);
+}
+
+.ph-tune-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--foam);
+}
+
+.ph-tune-btns {
+  display: grid;
+  grid-template-columns: auto repeat(5, 1fr) auto;
+  align-items: center;
+  gap: 4px;
+}
+
+.ph-tune-end {
+  font-size: 10px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.ph-tune-btns button {
+  padding: 4px 0;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: rgba(14, 34, 48, 0.9);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ph-tune-btns button.on {
+  border-color: var(--cyan);
+  background: rgba(36, 216, 230, 0.22);
+  color: var(--cyan);
+}
+
+.talk-opts {
+  max-height: 40vh;
+}
+
+.talk-live-row {
+  position: sticky;
+  bottom: 0;
+  padding: 5px 0 2px;
+  background: rgba(7, 20, 30, 0.96);
+}
+
+@media (max-width: 560px) {
+  .w-top {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 6px;
+  }
+  .w-top-left,
+  .w-top-right {
+    display: contents;
+  }
+  .w-zone {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .w-phone-btn {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .w-top-btns {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+  .w-top-btns button {
+    padding: 6px 4px;
+    font-size: 13px;
+    text-align: center;
+  }
+  .w-obj {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    width: 100%;
+    padding: 5px 10px;
+  }
+}
+
+
+
 

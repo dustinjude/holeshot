@@ -8,6 +8,8 @@ import {
   CRAFTS,
   LEVELS,
   SITES,
+  RIDER_ID,
+  garageMod,
   NOMOD,
   clamp,
   makeWorld,
@@ -208,6 +210,7 @@ export class RaceSession {
   private whiteFlagged = false;
   private pCfg: PlayerCfg = { aids: false, rate: 3.6, lock: 1.0, help: 0.25 };
   private playerMod = { ...NOMOD };
+  public duelConfig: { rivalId: string; rivalName?: string; paceOverride?: number } | null = null;
 
   constructor(initial?: Partial<RaceConfig>) {
     this.cfg = {
@@ -230,22 +233,49 @@ export class RaceSession {
     this.buildGrid(this.cfg.seed);
   }
 
-  public setHullCondition(pct = 100): void {
-    const c = clamp(pct, 25, 100);
-    if (c >= 92) {
-      this.playerMod = { ...NOMOD };
-      return;
-    }
-    // Worn hull/intake from tough finishes trims top-end & hookup until wrenched back to 100% at Bay 7 with Rory
-    const wear = (92 - c) / 67;
-    this.playerMod = {
-      top: +(1 - 0.045 * wear).toFixed(4),
-      acc: +(1 - 0.05 * wear).toFixed(4),
-      launch: +(1 - 0.06 * wear).toFixed(4),
-      turn: +(1 - 0.03 * wear).toFixed(4),
-      stab: +(1 - 0.06 * wear).toFixed(4),
-      calm: 1,
+  public setStoryDuel(duel: { rivalId: string; rivalName?: string; paceOverride?: number } | null): void {
+    this.duelConfig = duel ? { ...duel } : null;
+  }
+
+  public setGarageMod(
+    parts?: number[],
+    tune?: [number, number, number],
+    hullPct = 100,
+    tuneBoost = false
+  ): void {
+    const hasCustom = Boolean((parts && parts.some(v => v > 0)) || (tune && tune.some(v => v !== 0)));
+    const gm = hasCustom ? garageMod(parts || null, tune || null, null) : { ...NOMOD };
+    const topNorm = hasCustom ? gm.top / 0.95 : 1;
+    let mod = {
+      top: +topNorm.toFixed(4),
+      acc: +gm.acc.toFixed(4),
+      launch: +gm.launch.toFixed(4),
+      turn: +gm.turn.toFixed(4),
+      stab: +gm.stab.toFixed(4),
+      calm: +gm.calm.toFixed(4),
     };
+    if (tuneBoost) {
+      mod.top = +(mod.top * 1.025).toFixed(4);
+      mod.acc = +(mod.acc * 1.03).toFixed(4);
+      mod.launch = +(mod.launch * 1.03).toFixed(4);
+    }
+    const c = clamp(hullPct, 25, 100);
+    if (c < 92) {
+      const wear = (92 - c) / 67;
+      mod = {
+        top: +(mod.top * (1 - 0.045 * wear)).toFixed(4),
+        acc: +(mod.acc * (1 - 0.05 * wear)).toFixed(4),
+        launch: +(mod.launch * (1 - 0.06 * wear)).toFixed(4),
+        turn: +(mod.turn * (1 - 0.03 * wear)).toFixed(4),
+        stab: +(mod.stab * (1 - 0.06 * wear)).toFixed(4),
+        calm: mod.calm,
+      };
+    }
+    this.playerMod = mod;
+  }
+
+  public setHullCondition(pct = 100): void {
+    this.setGarageMod(undefined, undefined, pct, false);
   }
 
   public get pace(): number {
@@ -273,25 +303,49 @@ export class RaceSession {
   public buildGrid(seed = randomSeed()): void {
     this.cfg.seed = seed >>> 0;
     const rng = makeRng(this.cfg.seed);
-    this.racePace = this.pace;
-
-    // Deterministic Fisher-Yates grid draw (same 10 riders as Plate One, player on front row)
-    const others: number[] = [];
-    for (let i = 0; i < RACERS.length; i++) {
-      if (i !== this.cfg.riderIdx) others.push(i);
-    }
-    for (let i = others.length - 1; i > 0; i--) {
-      const j = Math.floor(rng.next() * (i + 1));
-      const tmp = others[i];
-      others[i] = others[j];
-      others[j] = tmp;
-    }
-    const frontSlot = Math.floor(rng.next() * 5);
-    const order = others.slice();
-    order.splice(frontSlot, 0, this.cfg.riderIdx);
+    this.racePace = this.duelConfig?.paceOverride ?? this.pace;
 
     this.wd = makeWorld(this.site, this.cfg.rev);
-    this.pl = gridUp(this.wd, this.cfg.riderIdx, this.cfg.craftIdx, this.racePace, this.playerMod, NOMOD, order);
+    if (this.duelConfig) {
+      const rivalRi = RIDER_ID.indexOf(this.duelConfig.rivalId);
+      const targetRi = rivalRi >= 0 ? rivalRi : 11;
+      const pool: number[] = [];
+      for (let i = 0; i < RACERS.length; i++) {
+        if (i !== this.cfg.riderIdx && i !== targetRi) pool.push(i);
+      }
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(rng.next() * (i + 1));
+        const tmp = pool[i];
+        pool[i] = pool[j];
+        pool[j] = tmp;
+      }
+      const order = [this.cfg.riderIdx, targetRi, ...pool.slice(0, 4)];
+      this.pl = gridUp(this.wd, this.cfg.riderIdx, this.cfg.craftIdx, this.racePace, this.playerMod, NOMOD, order, {
+        field: order,
+        grid12: false,
+      });
+      if (rivalRi < 0 && this.duelConfig.rivalName && this.wd.skis[1]) {
+        const fullName = this.duelConfig.rivalName;
+        this.wd.skis[1].name = fullName.split(/\s+/)[0] || fullName;
+        this.wd.skis[1].full = fullName;
+      }
+    } else {
+      // Deterministic Fisher-Yates grid draw (same 10 riders as Plate One, player on front row)
+      const others: number[] = [];
+      for (let i = 0; i < RACERS.length; i++) {
+        if (i !== this.cfg.riderIdx) others.push(i);
+      }
+      for (let i = others.length - 1; i > 0; i--) {
+        const j = Math.floor(rng.next() * (i + 1));
+        const tmp = others[i];
+        others[i] = others[j];
+        others[j] = tmp;
+      }
+      const frontSlot = Math.floor(rng.next() * 5);
+      const order = others.slice();
+      order.splice(frontSlot, 0, this.cfg.riderIdx);
+      this.pl = gridUp(this.wd, this.cfg.riderIdx, this.cfg.craftIdx, this.racePace, this.playerMod, NOMOD, order);
+    }
     this.pl.base = 'models/ski-miami/';
     this.pl.stamp = true;
 
