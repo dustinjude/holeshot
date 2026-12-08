@@ -169,11 +169,26 @@ export interface StoryPanel {
   line?: string;
 }
 
+export type WorldLocationId = 'basin' | 'sandbar' | 'stiltsville' | 'home';
+
+export interface InboxMessage {
+  id: string;
+  fromId: string;
+  fromName: string;
+  text: string;
+  day: number;
+  slot: SlotId;
+  read: boolean;
+  beatId?: string;
+  tone?: 'warm' | 'cold' | 'hype';
+}
+
 export interface StoryChoice {
   label: string;
   tone?: 'bold' | 'cool' | 'honest' | 'funny' | 'wild';
   sub?: string;
   cost?: number;
+  spendSlot?: boolean;
   launchDuel?: {
     rivalId: string;
     rivalName: string;
@@ -253,11 +268,13 @@ export interface StoryState {
   lossStreak: number;
   hullCondition: number;
   pendingPostRaceWorldEvent: 'win' | 'podium' | 'loss' | null;
-  // Bay 7 Ski Upgrades, Tuning Bench & Consequence Ultimatums
+  pendingAutoHomeUpgrade?: HomeTier | null;
+  // Bay 7 Ski Upgrades, Tuning Bench, Consequence Ultimatums & Phone Inbox
   parts?: number[];
   tune?: [number, number, number];
   tuneBoostRaces?: number;
   ultimatums?: Array<{ who: string; label: string; dueDay: number; demand: string }>;
+  inbox?: InboxMessage[];
 }
 
 export const MAP_DESTINATIONS: readonly MapDestination[] = [
@@ -542,7 +559,7 @@ export const CAST_ROSTER: readonly CastDef[] = [
     model3d: 'marlo',
     slots: {
       a: { x: 3.6, z: 5.4, yaw: -2.2, zone: 'basin', zoneLabel: 'South Yacht Slip' },
-      e: { x: -10.8, z: 2.8, yaw: 1.0, zone: 'bar', zoneLabel: 'Velvet Deck' },
+      e: { x: -11.55, z: 2.05, yaw: 1.0, zone: 'bar', zoneLabel: 'Velvet Deck' },
       n: { x: -8.6, z: 3.4, yaw: 1.5, zone: 'bar', zoneLabel: 'Velvet Deck' },
     },
     offLocation: 'Coconut Grove Marina (The Lantern)',
@@ -2338,6 +2355,7 @@ export const STORY_BEATS: Record<string, StoryBeat> = {
       {
         label: 'Eat a full plate & recharge (+30 Energy · 1 slot)',
         tone: 'honest',
+        spendSlot: true,
         effects: { energy: 30, log: 'Recharged at Chela’s table (+30 Energy).' },
       },
       {
@@ -3093,10 +3111,24 @@ function defaultState(): StoryState {
     lossStreak: 0,
     hullCondition: 100,
     pendingPostRaceWorldEvent: null,
+    pendingAutoHomeUpgrade: null,
     parts: new Array(PARTS.length).fill(0),
     tune: [0, 0, 0],
     tuneBoostRaces: 0,
     ultimatums: [],
+    inbox: [
+      {
+        id: 'init_rory_d1',
+        fromId: 'rory',
+        fromName: 'Rory',
+        text: 'Dawn glass on Biscayne. Nico Altamar is already running his mouth on the Basin Pier — line up #40 and shut him up.',
+        day: 1,
+        slot: 'm',
+        read: false,
+        beatId: 'open_dawn',
+        tone: 'hype',
+      },
+    ],
   };
 }
 
@@ -3180,6 +3212,7 @@ export class StoryBridge {
   public state: StoryState;
   private listeners = new Set<() => void>();
   private sceneCloseListeners = new Set<(beatId: string) => void>();
+  private inboxListeners = new Set<(msg: InboxMessage) => void>();
   private cityUnsubChange: (() => void) | null = null;
   private cityUnsubClose: (() => void) | null = null;
   private talkHistory = new Map<string, Array<{ r: 'me' | 'npc'; t: string }>>();
@@ -3187,6 +3220,57 @@ export class StoryBridge {
   constructor() {
     this.state = this.load();
     this.attachCityApi();
+  }
+
+  public onInboxMessage(fn: (msg: InboxMessage) => void): () => void {
+    this.inboxListeners.add(fn);
+    return () => this.inboxListeners.delete(fn);
+  }
+
+  public pushInbox(
+    fromId: string,
+    text: string,
+    opts?: { beatId?: string; tone?: 'warm' | 'cold' | 'hype'; silent?: boolean }
+  ): InboxMessage | null {
+    const clean = text.trim();
+    if (!clean) return null;
+    if (!this.state.inbox) this.state.inbox = [];
+    if (this.state.inbox.some(m => m.fromId === fromId && m.text === clean)) return null;
+    const c = this.getCast(fromId);
+    const msg: InboxMessage = {
+      id: `sms_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+      fromId,
+      fromName: c?.name || fromId.toUpperCase(),
+      text: clean,
+      day: this.state.day,
+      slot: this.state.slot,
+      read: false,
+      beatId: opts?.beatId,
+      tone: opts?.tone,
+    };
+    this.state.inbox.unshift(msg);
+    if (this.state.inbox.length > 18) this.state.inbox.length = 18;
+    this.save();
+    if (!opts?.silent) {
+      for (const fn of this.inboxListeners) fn(msg);
+    }
+    return msg;
+  }
+
+  public unreadInboxCount(): number {
+    return (this.state.inbox || []).filter(m => !m.read).length;
+  }
+
+  public markInboxRead(id?: string): void {
+    if (!this.state.inbox?.length) return;
+    let changed = false;
+    for (const m of this.state.inbox) {
+      if ((!id || m.id === id) && !m.read) {
+        m.read = true;
+        changed = true;
+      }
+    }
+    if (changed) this.save();
   }
 
   public getCityApi(): CityApi | null {
@@ -3382,8 +3466,11 @@ export class StoryBridge {
     if (npcId === 'yanet') {
       if (st.heatBars >= 3) return `"Patrol's flagging our hull number (${st.heatBars}/5 Heat). Sleep low or hit Miami River for a respray."`;
       if (st.gates?.g5 === 'fall') return `"Northwake wire cleared. Chela’s roof is finally dry for good, hermanito."`;
+      if (st.gates?.g5 === 'crown') return `"Champions' names in ink, receipts stacked in Chrome — guess we actually made it."`;
     }
     if (npcId === 'marlo') {
+      if (st.flags['mia_marlo_sunday']) return '"Still saving Sunday at Chela’s for 7 o’clock — and yes, I’m baking that flan myself."';
+      if (st.flags['mia_marlo_buzzed']) return '"Left me buzzing at Abuela’s table, huh? Bold strategy, Captain."';
       if (st.winStreak >= 2) return `"${st.winStreak} wins deep and suddenly you look serious out there. Try not to let it go to your head."`;
       if (rel.spark >= 30) return '"Everyone on Velvet Deck knows how I look at you, Captain. Keep earning it."';
     }
@@ -3393,13 +3480,16 @@ export class StoryBridge {
       if (st.sponsor === 'vos') return '"Vos dressed you in chrome and sent you south? Cute."';
     }
     if (npcId === 'vos') {
+      if (st.gates?.g5 === 'crown') return '"Crown champion under Brickell glass. Nobody owns Biscayne louder than us."';
       if (st.sponsor === 'vos') return '"Our chrome hull owns the cameras this week. Just remember who holds Clause 14."';
       if (st.heatBars >= 3) return '"Sloppy heat draws federal eyes, darlin’. Clean up your hull before stepping into The Thirty-Ninth."';
     }
     if (npcId === 'lux') {
+      if (st.gates?.g5 === 'phantom') return '"Ten wins and zero cameras — Brickell loves a ghost story more than a billboard."';
       if (st.clout >= 4500) return '"Your number is lighting up Brickell Tonight — skip the velvet rope, booth’s yours."';
     }
     if (npcId === 'kendra') {
+      if (st.gates?.g5 === 'burn') return '"You torched Altamar’s whole rulebook on live feed — now THAT’S my kind of outlaw."';
       if (wonNico) return '"Saw you put Nico in your wash. Careful — he cries to his showroom lawyers next."';
     }
     if (npcId === 'amara' && st.winStreak >= 2) {
@@ -3414,18 +3504,68 @@ export class StoryBridge {
     if (npcId === 'paloma' && st.gates?.g4 === 'cross') {
       return '"You clipped Boyd’s book in front of everybody, mi amor. Respect on Calle Ocho just doubled."';
     }
+    if (npcId === 'marisa' && st.racesWon >= 2) {
+      return '"Two checkered flags already? Works scouts are sharpening their pens, #40."';
+    }
+    if (npcId === 'sienna' && st.winStreak >= 2) {
+      return '"Back-to-back flags? Next time celebrate with a full barrel roll off my wake!"';
+    }
+    if (npcId === 'dalia' && (st.hullCondition ?? 100) < 88) {
+      return '"I hear your hull shuddering from the pier — take care of your shoulders AND #40 before lining up."';
+    }
+    if (npcId === 'jali' && st.sponsor === 'halyard') {
+      return '"Street Indie stays pure. Drop by the East Booth — I clipped a fresh track for Bay 7."';
+    }
+    if (npcId === 'nour' && st.racesWon >= 3) {
+      return '"Three wins on the ledger — Doha’s charter plane already has Bay 7 stenciled on a crate."';
+    }
+    if (npcId === 'quinn' && st.gates?.g2 === 'expose') {
+      return '"That pit sabotage tape broke forty thousand views before lunch. Best season opener I’ve cut."';
+    }
+    if (npcId === 'hap' && st.gates?.g4 === 'fix') {
+      return '"Boyd’s cash burns hot, kid. Stay out of the deep pockets next heat."';
+    }
+    if (npcId === 'yoyi' && st.racesWon > 0) {
+      return '"Hialeah group chat’s blowing up! Whole block’s rocking #40 stickers now, bro!"';
+    }
+    if (npcId === 'mateo' && (st.parts || []).some(l => l >= 2)) {
+      return '"Stage 2 hardware humming on #40! Feels like she’s finally cutting water like carbon."';
+    }
+    if (npcId === 'ari' && st.heatBars >= 3) {
+      return '"Patrol boats have been sweeping the seagrass channel — keep your wake calm near the markers."';
+    }
+    if (npcId === 'teo' && st.racesWon >= 2) {
+      return '"Container space’s ready whenever Bay 7 punches the Europe manifest."';
+    }
+    if (npcId === 'soraya' && st.clout >= 3600) {
+      return '"Haulover charters keep dropping your name on the bow — get out on the water!"';
+    }
+    if (npcId === 'dante' && st.cash >= 10000) {
+      return '"Five figures sitting in your pocket — Lowlight bottle service just got way more interesting, cariño."';
+    }
+    if (npcId === 'zara' && st.racesWon > 0) {
+      return '"Winning looks way hotter on you than garage grease, #40. Don’t make Vale hog the front row."';
+    }
     return cast.greetings[st.slot] || cast.greetings.a;
   }
 
   public getMorningBeat(npcId: string): StoryBeat | null {
     const cast = this.getCast(npcId);
-    const m = PHASE_C_CAST[npcId]?.morning;
-    if (!cast || !m) return null;
+    if (!cast || !cast.romance) return null;
+    const homeMeta = this.homeTierMeta();
+    const m = PHASE_C_CAST[npcId]?.morning || {
+      caption: `Pink Biscayne dawn pours across your ${homeMeta.name} glass wall while espresso cools on the table and ${cast.name} leans into the morning breeze.`,
+      line: `"Best sunrise in Miami, #40. Last night was trouble — ready to make today worse?"`,
+      choices: [
+        { t: `Pull ${cast.name} close by the terrace`, spark: 7, bond: 5, energy: 10, r: `Shared a quiet sunrise on the balcony with ${cast.name}.` },
+        { t: `Double-shot cafecito & hit the water (+Energy · +Clout)`, spark: 4, bond: 4, clout: 220, energy: 25, r: `Started dawn refreshed alongside ${cast.name}.` },
+      ],
+    };
     return {
       id: `morning_${npcId}`,
       title: `Morning After · ${cast.name}`,
       eyebrow: `DAY ${this.state.day} · SUNRISE AFTER-HOURS`,
-      placeLabel: 'Behind Closed Doors · Miami',
+      placeLabel: `${homeMeta.name} · Biscayne Dawn`,
       panels: [
         {
           speaker: npcId,
@@ -3443,7 +3583,7 @@ export class StoryBridge {
           bond: c.bond ? { [npcId]: c.bond } : undefined,
           clout: c.clout,
           energy: c.energy,
-          rumor: c.clout ? `Miami Blind Item: #40 spotted leaving ${cast.name}'s place after sunrise.` : undefined,
+          rumor: c.clout ? `Miami Blind Item: #40 and ${cast.name} spotted on the Bay 7 terrace at sunrise.` : undefined,
           log: c.r,
         },
       })),
@@ -3679,6 +3819,10 @@ export class StoryBridge {
         lossStreak: typeof parsed.lossStreak === 'number' ? parsed.lossStreak : 0,
         hullCondition: typeof parsed.hullCondition === 'number' ? parsed.hullCondition : 100,
         pendingPostRaceWorldEvent: parsed.pendingPostRaceWorldEvent ?? null,
+        pendingAutoHomeUpgrade:
+          parsed.pendingAutoHomeUpgrade === 2 || parsed.pendingAutoHomeUpgrade === 3
+            ? parsed.pendingAutoHomeUpgrade
+            : null,
         parts:
           Array.isArray(parsed.parts) && parsed.parts.length === PARTS.length
             ? parsed.parts.map(v => Math.max(0, Math.min(3, Math.round(Number(v) || 0))))
@@ -3693,6 +3837,7 @@ export class StoryBridge {
             : [0, 0, 0],
         tuneBoostRaces: typeof parsed.tuneBoostRaces === 'number' ? Math.max(0, parsed.tuneBoostRaces) : 0,
         ultimatums: Array.isArray(parsed.ultimatums) ? parsed.ultimatums.slice(0, 4) : [],
+        inbox: Array.isArray(parsed.inbox) ? parsed.inbox.slice(0, 18) : base.inbox,
       };
     } catch {
       return base;
@@ -3721,6 +3866,7 @@ export class StoryBridge {
   }
 
   public resetStory(): void {
+    this.talkHistory.clear();
     this.state = defaultState();
     this.save();
   }
@@ -3910,12 +4056,15 @@ export class StoryBridge {
     const out: Array<{ cast: CastDef; spot: WaterfrontSpot; isObjective: boolean }> = [];
 
     for (const cast of CAST_ROSTER) {
+      const isObj = basinObjId === cast.id;
+      if (!isObj && this.state.homeGuestId === cast.id) continue;
+      if (!isObj && cast.id === 'boyd' && this.state.gates?.g4 === 'cross') continue;
       const spot = cast.slots[slot];
       if (!spot) continue;
-      if (cityPresentIds && cityPresentIds.size > 0 && !cityPresentIds.has(cast.id) && basinObjId !== cast.id) {
+      if (cityPresentIds && cityPresentIds.size > 0 && !cityPresentIds.has(cast.id) && !isObj) {
         continue;
       }
-      out.push({ cast, spot, isObjective: basinObjId === cast.id });
+      out.push({ cast, spot, isObjective: isObj });
     }
     if (cityPresentIds && out.length < 4) {
       for (const id of cityPresentIds) {
@@ -3935,11 +4084,12 @@ export class StoryBridge {
         out.unshift({ cast: c, spot: fallbackSpot, isObjective: true });
       }
     }
+    // Every entry below exists in that slot's cast.slots[slot], and the 4-slot union guarantees 28/28 cast reachable on The Basin.
     const FEATURED_BY_SLOT: Record<SlotId, string[]> = {
-      m: ['nico', 'rory', 'vale', 'yanet', 'kendra', 'hector', 'chloe', 'camille', 'dalia', 'soraya', 'marisa'],
-      a: ['nico', 'chloe', 'soraya', 'paloma', 'zara', 'dante', 'amara', 'yanet', 'camille', 'jali', 'lux'],
-      e: ['nico', 'paloma', 'chloe', 'zara', 'vos', 'kendra', 'soraya', 'dante', 'amara', 'vale', 'camille'],
-      n: ['nico', 'amara', 'hector', 'vos', 'kendra', 'paloma', 'dante', 'zara', 'soraya', 'chloe', 'lux'],
+      m: ['nico', 'rory', 'mateo', 'ari', 'hap', 'vale', 'yanet', 'camille', 'sienna', 'dalia', 'kendra', 'hector'],
+      a: ['nico', 'rory', 'marlo', 'marisa', 'quinn', 'yoyi', 'hap', 'camille', 'sienna', 'yanet', 'vos', 'amara'],
+      e: ['teo', 'rory', 'vale', 'marlo', 'jali', 'nour', 'lux', 'marisa', 'dalia', 'yanet', 'paloma', 'zara'],
+      n: ['boyd', 'nico', 'vale', 'jali', 'nour', 'quinn', 'yoyi', 'lux', 'kendra', 'dante', 'soraya', 'chloe'],
     };
     const rank = FEATURED_BY_SLOT[slot] || [];
     out.sort((a, b) => {
@@ -3951,17 +4101,255 @@ export class StoryBridge {
       return pa - pb;
     });
 
-    return out.slice(0, 11);
+    return out.slice(0, 12);
   }
 
   /** Returns an active story beat if talking to this NPC triggers one right now. */
-  public storyBeatForNpc(npcId: string, loc?: 'basin' | 'sandbar' | 'stiltsville' | 'home'): StoryBeat | null {
+  public storyBeatForNpc(npcId: string, loc?: WorldLocationId): StoryBeat | null {
     const obj = this.getObjective();
     if (loc && obj.targetLocation && obj.targetLocation !== loc) return null;
     if (obj.targetNpcId === npcId && obj.beatId && STORY_BEATS[obj.beatId]) {
       return STORY_BEATS[obj.beatId];
     }
     return null;
+  }
+
+  private enforceOverdueUltimatums(): void {
+    const cur = this.state.ultimatums || [];
+    if (!cur.length) return;
+    const overdue = cur.filter(u => u.dueDay < this.state.day);
+    if (!overdue.length) return;
+    this.state.ultimatums = cur.filter(u => u.dueDay >= this.state.day);
+    for (const u of overdue) {
+      const c = this.getCast(u.who);
+      const rel = this.getRel(u.who);
+      rel.grudge = Math.min(100, rel.grudge + 18);
+      this.state.heatBars = Math.min(5, (this.state.heatBars || 0) + 1);
+      this.state.lockouts[u.who] = {
+        untilDay: this.state.day + 2,
+        reason: `Missed Day ${u.dueDay} deadline (${u.label}).`,
+      };
+      this.pushRumor(`Dock Fallout: #40 ducked ${c?.name || u.who}'s ultimatum — Marine Patrol heat ticked up.`);
+      this.pushLog(`MISSED ULTIMATUM (${c?.name || u.who}): +1 Patrol Heat, +18 Grudge, frozen out 2 days.`);
+      this.pushInbox(
+        u.who,
+        `Deadline passed, #40. Word's already around the Basin — don't bother knocking till things cool off.`,
+        { tone: 'cold' }
+      );
+    }
+  }
+
+  private checkGateReadyTexts(): void {
+    const st = this.state;
+    if (st.openingStep < 4) return;
+    if (!st.gates?.g2 && !st.flags['sms_g2_ready']) {
+      const g2Ready = st.day >= 2 || st.racesRun >= 2 || st.clout >= 3200;
+      if (g2Ready) {
+        st.flags['sms_g2_ready'] = true;
+        this.pushInbox(
+          'rory',
+          'Get back to Bay 7 fast — somebody snuck in before dawn and sliced #40’s fuel line.',
+          { beatId: 'gate2_sabotage', tone: 'cold' }
+        );
+      }
+    }
+    if (st.gates?.g2 && !st.gates?.g4 && !st.flags['sms_g4_ready']) {
+      const g4Ready = st.day >= 3 || st.racesWon >= 2 || st.clout >= 5500;
+      if (g4Ready) {
+        st.flags['sms_g4_ready'] = true;
+        this.pushInbox(
+          'boyd',
+          'Meet me on the Stiltsville porch, Captain. Forty grand on the table if we see eye to eye.',
+          { beatId: 'gate4_book', tone: 'hype' }
+        );
+      }
+    }
+    if (st.gates?.g4 && !st.gates?.g5 && !st.flags['sms_g5_ready']) {
+      const g5Ready = st.day >= 4 || st.racesWon >= 3 || st.clout >= 8000;
+      if (g5Ready) {
+        st.flags['sms_g5_ready'] = true;
+        this.pushInbox(
+          'rory',
+          'Season Finals ledger is open at Bay 7. Step up and pick how #40 closes Miami.',
+          { beatId: 'gate5_finale', tone: 'hype' }
+        );
+      }
+    }
+  }
+
+  /** Context-aware overheard 3D speech bubble as you walk past NPCs on Basin, Sandbar, or Stiltsville. */
+  public getAmbientBark(
+    npcId: string,
+    opts: { companionId?: string | null; location: WorldLocationId }
+  ): { text: string; tone: 'warm' | 'cold' | 'hype' } | null {
+    const cast = this.getCast(npcId);
+    if (!cast) return null;
+    const st = this.state;
+    const rel = this.getRel(npcId);
+
+    const activeUlt = (st.ultimatums || []).find(u => u.who === npcId && u.dueDay >= st.day);
+    if (activeUlt) {
+      return { text: `"Tick-tock on our deal, #40 — ${activeUlt.label}."`, tone: 'cold' };
+    }
+    if (rel.grudge >= 50) {
+      return { text: `"Keep rolling past my slip, #40."`, tone: 'cold' };
+    }
+
+    const comp = opts.companionId && opts.companionId !== npcId ? this.getCast(opts.companionId) : null;
+    if (comp) {
+      if (npcId === 'zara' && comp.id === 'vale') {
+        return { text: `"Seriously, Valentina? Dragging your favorite racer around the boardwalk?"`, tone: 'cold' };
+      }
+      if (npcId === 'vale' && comp.id === 'zara') {
+        return { text: `"Didn't see your cover contract out on the bay, Zara."`, tone: 'cold' };
+      }
+      if (npcId === 'nico' && comp.id === 'kendra') {
+        return { text: `"Playing pit-lane tour guide for my ex, privateer?"`, tone: 'cold' };
+      }
+      if (npcId === 'kendra' && comp.id === 'nico') {
+        return { text: `"Trading trash talk with Nico now? Cute."`, tone: 'warm' };
+      }
+      if (cast.romance && rel.spark >= 18) {
+        return { text: `"Already claimed #40's time slot, ${comp.name}?"`, tone: 'warm' };
+      }
+    }
+
+    if ((st.hullCondition ?? 100) < 75 && (npcId === 'rory' || npcId === 'mateo' || npcId === 'hector' || npcId === 'dalia')) {
+      return {
+        text:
+          npcId === 'rory'
+            ? `"Intake grate's sitting at ${st.hullCondition}% — bring #40 up to Bay 7!"`
+            : `"That hull sounds rough off chop! Let Bay 7 wrench it."`,
+        tone: 'hype',
+      };
+    }
+    if (st.heatBars >= 3 && (npcId === 'yanet' || npcId === 'boyd' || npcId === 'ari' || npcId === 'vos')) {
+      return {
+        text:
+          npcId === 'boyd'
+            ? `"River Yard can wipe that ${st.heatBars}/5 patrol ping for four hundred."`
+            : `"Marine Patrol's watching #40 closely (${st.heatBars}/5 Heat) — stay clean."`,
+        tone: 'cold',
+      };
+    }
+    if (st.winStreak >= 2 && (npcId === 'nico' || npcId === 'soraya' || npcId === 'chloe' || npcId === 'yoyi')) {
+      return {
+        text:
+          npcId === 'nico'
+            ? `"${st.winStreak} flags and counting? Let's run it on the lagoon right now."`
+            : `"🔥 ${st.winStreak} straight wins on Biscayne! Whole pier's talking #40!"`,
+        tone: npcId === 'nico' ? 'cold' : 'hype',
+      };
+    }
+    if (opts.location === 'sandbar' && (npcId === 'amara' || npcId === 'chloe' || npcId === 'paloma')) {
+      return {
+        text:
+          npcId === 'amara'
+            ? `"Bass is live on the stern! Come grab the mic or hit the water!"`
+            : `"Haulover sun hits different — come squeeze into the cabana!"`,
+        tone: 'warm',
+      };
+    }
+    if (opts.location === 'stiltsville' && (npcId === 'boyd' || npcId === 'camille' || npcId === 'sienna')) {
+      return {
+        text:
+          npcId === 'boyd'
+            ? `"Clear water out to Key Biscayne. Step onto the porch, Captain."`
+            : `"Clean sunset lines over the flats — come join us at the rail."`,
+        tone: 'warm',
+      };
+    }
+    if (st.rumors?.[0] && Math.random() < 0.4) {
+      const feedLine = st.rumors[0].replace(/^[^:]+:\s*/, '');
+      return {
+        text: `"Heard the Feed? ${feedLine.slice(0, 56)}${feedLine.length > 56 ? '…' : ''}"`,
+        tone: 'warm',
+      };
+    }
+    const g = cast.greetings[st.slot] || cast.greetings.a;
+    return { text: `"${g.slice(0, 58)}${g.length > 58 ? '…' : ''}"`, tone: rel.bond >= 20 ? 'warm' : 'hype' };
+  }
+
+  /** Distinct in-character passenger reaction lines while riding tandem on Miami #40 across Biscayne Bay. */
+  public getCruiseQuip(
+    npcId: string,
+    kind: 'launch' | 'big_air' | 'turbo' | 'dock',
+    feet = 12
+  ): string {
+    const cast = this.getCast(npcId);
+    const name = (cast?.name || npcId).toUpperCase();
+    const quips: Record<string, Partial<Record<'launch' | 'big_air' | 'turbo' | 'dock', string>>> = {
+      nico: {
+        launch: `NICO: "Alright privateer, show me what #40's hull really pulls."`,
+        big_air: `NICO: "${feet} FEET OFF THAT WAKE! OKAY, YOU GOT NERVE!"`,
+        turbo: `NICO: "SEVENTY-FIVE PLUS! DON'T BLINK ON MY LINE!"`,
+        dock: `NICO: "Smooth touchdown. Still faster on my crimson rig."`,
+      },
+      vale: {
+        launch: `VALE: "Hold steady — ruining my gloss was NOT part of this deal!"`,
+        big_air: `VALE: "OH MY GOD — ${feet} FT AIR! TELL ME CAMERAS CAUGHT THAT!"`,
+        turbo: `VALE: "FAST AS HELL! HANG ON BEFORE WE LAUNCH OVER BRICKELL!"`,
+        dock: `VALE: "Salt in my hair and adrenaline at max — best ride in Miami."`,
+      },
+      camille: {
+        launch: `CAMILLE: "Pin the trim level — let's run clean across the chop!"`,
+        big_air: `CAMILLE: "${feet} FT LANDED FLAT! PROPER HULL CONTROL!"`,
+        turbo: `CAMILLE: "SHE RUNS LIKE A WORKS HULL ON FULL BOOST!"`,
+        dock: `CAMILLE: "Sharp dock entry. Ready for two real heats now?"`,
+      },
+      sienna: {
+        launch: `SIENNA: "HUNT THOSE RAMPS! LET'S THROW #40 SKY-HIGH!"`,
+        big_air: `SIENNA: "YEAHH! ${feet} FEET! DO IT AGAIN OFF THE BIG SWELL!"`,
+        turbo: `SIENNA: "PIN IT! THAT'S HAULOVER FREESTYLE SPEED!"`,
+        dock: `SIENNA: "Wildest ride on the bay! Same time tomorrow!"`,
+      },
+      chloe: {
+        launch: `CHLOE: "WHEEE!! DO NOT LET GO OF THAT THROTTLE, #40!"`,
+        big_air: `CHLOE: "${feet} FEET IN THE SKY!! I'M HANGING ON TIGHT!"`,
+        turbo: `CHLOE: "PINK SPRAY EVERYWHERE — GO FASTER!!"`,
+        dock: `CHLOE: "Best chauffeur in South Beach — come buy me a punch!"`,
+      },
+      amara: {
+        launch: `AMARA: "TURN THIS BAY INTO OUR OWN PRIVATE STAGE!"`,
+        big_air: `AMARA: "${feet} FT! FELT THAT BEAT DROP RIGHT IN MY CHEST!"`,
+        turbo: `AMARA: "PURE ADRENALINE! THIS SKI SCREAMS ON BOOST!"`,
+        dock: `AMARA: "Back on the deck hot — whole crowd saw us tearing across the bay!"`,
+      },
+      marlo: {
+        launch: `MARLO: "Just like last summer on the Grove channel… lean into it."`,
+        big_air: `MARLO: "${feet} FEET! STILL RECKLESS AS EVER, CAPTAIN!"`,
+        turbo: `MARLO: "HOLDING MY BREATH AND MY GRIP — DON'T EASE UP NOW!"`,
+        dock: `MARLO: "Missed tearing up open water with you, #40."`,
+      },
+      rory: {
+        launch: `RORY: "Listen to that impeller hook up — clean bite right off the slip!"`,
+        big_air: `RORY: "${feet} FT CLEAR AND CLEAN RE-ENTRY! NICE HULL TRIM!"`,
+        turbo: `RORY: "THAT TUNE IS SINGING — SEVENTY-EIGHT MPH ON GLASS!"`,
+        dock: `RORY: "Brought her back in one piece, boss."`,
+      },
+      boyd: {
+        launch: `BOYD: "Smooth hand on the bars, Captain. Keep us out of shallow seagrass."`,
+        big_air: `BOYD: "Dramatic. ${feet} feet off Biscayne chop — glad I own a good tailor."`,
+        turbo: `BOYD: "Clean smuggling pace, if a man ever needed government-cut speed."`,
+        dock: `BOYD: "Quiet arrival. Just how Stiltsville prefers it."`,
+      },
+    };
+    const hit = quips[npcId]?.[kind];
+    if (hit) return hit;
+    if (kind === 'big_air') {
+      return cast?.romance
+        ? `${name}: "${feet} FEET IN THE AIR! HANGING ON TO YOU WITH EVERYTHING!"`
+        : `${name}: "CLEAN ${feet} FT JUMP! #40 SLICES BISCAYNE CHOP LIKE BUTTER!"`;
+    }
+    if (kind === 'turbo') {
+      return cast?.romance
+        ? `${name}: "FULL BOOST! DON'T LET OFF NOW, #40!"`
+        : `${name}: "WIDE OPEN ACROSS THE BAY — THIS SKI FLIES!"`;
+    }
+    if (kind === 'dock') {
+      return `${name}: "Best run across Biscayne today — let's step ashore!"`;
+    }
+    return `${name}: "Biscayne looks unbeatable behind #40!"`;
   }
 
   public advanceSlot(restBonus = 0): void {
@@ -3973,20 +4361,33 @@ export class StoryBridge {
       this.state.pushes = {};
       this.state.energy = Math.min(100, Math.max(80, this.state.energy + 45 + restBonus));
       this.pushLog(`Day ${this.state.day} · Dawn breaks over Biscayne Bay.`);
+      this.enforceOverdueUltimatums();
     } else {
       this.state.slot = order[idx + 1];
       if (restBonus > 0) this.state.energy = Math.min(100, this.state.energy + restBonus);
+    }
+    if (this.state.scheduledHomeGuestId) {
+      const g = this.getCast(this.state.scheduledHomeGuestId);
+      if (g) {
+        this.pushInbox(
+          g.id,
+          `Already upstairs at your ${this.homeTierMeta().name} — door's unlocked. Pour something when you get here.`,
+          { tone: 'warm' }
+        );
+      }
     }
     if (window.TOUR_BRIDGE?.advanceSlot) {
       try {
         window.TOUR_BRIDGE.advanceSlot();
       } catch {}
     }
+    this.checkGateReadyTexts();
     this.save();
   }
 
   public setSlot(slot: SlotId): void {
     this.state.slot = slot;
+    this.checkGateReadyTexts();
     this.save();
   }
 
@@ -4060,6 +4461,7 @@ export class StoryBridge {
   }
 
   public applyChoice(choice: StoryChoice): void {
+    if (choice.cost && this.state.cash < choice.cost) return;
     const fx = choice.effects;
     if (fx) {
       if (fx.cash) this.state.cash = Math.max(0, this.state.cash + fx.cash);
@@ -4075,8 +4477,12 @@ export class StoryBridge {
       if (fx.flag) {
         this.state.flags[fx.flag] = true;
         if (fx.flag === 'mia_nico_dawn_won' && this.state.flags['mia_nico_high_stakes']) {
-          this.state.cash += 300;
-          this.pushLog('Collected the $300 high-stakes side pot from Nico!');
+          this.state.cash += 350;
+          this.pushLog('Collected the $350 high-stakes side pot from Nico!');
+        } else if (fx.flag === 'mia_nico_owe200' && this.state.flags['mia_nico_high_stakes']) {
+          const paid = Math.min(this.state.cash, 350);
+          this.state.cash -= paid;
+          this.pushLog(`Settled $${paid} high-stakes dawn duel side pot with Nico.`);
         }
       }
       if (fx.bond) {
@@ -4115,6 +4521,37 @@ export class StoryBridge {
     if (choice.advanceSlotTo) {
       this.state.slot = choice.advanceSlotTo;
     }
+    if (choice.spendSlot) {
+      this.advanceSlot();
+    }
+    if (fx?.gate) {
+      if (fx.gate.id === 'g1' && fx.gate.route === 'vos') {
+        this.pushInbox(
+          'yanet',
+          'Clause 14 on that VOS deal stays live until Doha — stay sharp and do NOT give Vos leverage.',
+          { tone: 'cold' }
+        );
+      } else if (fx.gate.id === 'g1' && fx.gate.route === 'boyd') {
+        this.pushInbox(
+          'rory',
+          'River cash fixes today’s bills, not tomorrow’s patrol radar. Keep the hull cool at night.',
+          { tone: 'cold' }
+        );
+      } else if (fx.gate.id === 'g2' && fx.gate.route === 'expose') {
+        this.pushInbox(
+          'quinn',
+          'That Bay 7 clip just blew up the Feed. Watch your slip — Altamar lawyers are fuming.',
+          { tone: 'hype' }
+        );
+      } else if (fx.gate.id === 'g4' && fx.gate.route === 'cross') {
+        this.pushInbox(
+          'boyd',
+          'You burned my book in front of Biscayne Bay, Captain. Stay out of Miami River Yard.',
+          { tone: 'cold' }
+        );
+      }
+    }
+    this.checkGateReadyTexts();
     this.save();
   }
 
@@ -4194,16 +4631,20 @@ export class StoryBridge {
     if (h.energy && this.state.energy < h.energy) return { ok: false, msg: 'Low energy — rest or eat at Chela’s.' };
     if (h.cost) this.state.cash -= h.cost;
     if (h.energy) this.state.energy = Math.max(0, this.state.energy - h.energy);
+    if (cast.id === 'hap' || cast.id === 'chloe') {
+      this.state.energy = Math.min(100, this.state.energy + 8);
+    }
     if (h.cash) this.state.cash += h.cash;
-    this.state.clout += 260;
+    const cloutGain = cast.id === 'quinn' ? 300 : 260;
+    this.state.clout += cloutGain;
     const rel = this.getRel(npcId);
     rel.met = true;
     rel.bond = Math.min(100, rel.bond + h.bond);
     if (h.trust) rel.trust = Math.min(100, rel.trust + h.trust);
     if (h.spark) rel.spark = Math.min(100, rel.spark + h.spark);
-    this.pushLog(`${h.label} (+${h.bond} Bond${h.spark ? `, +${h.spark} Spark` : ''}, +260 Clout).`);
+    this.pushLog(`${h.label} (+${h.bond} Bond${h.spark ? `, +${h.spark} Spark` : ''}, +${cloutGain} Clout).`);
     this.advanceSlot();
-    const morningBeat = cast.romance && rel.spark >= 22 ? this.getMorningBeat(npcId) : null;
+    const morningBeat = this.state.slot === 'm' && cast.romance && rel.spark >= 22 ? this.getMorningBeat(npcId) : null;
     return { ok: true, msg: h.response, morningBeat };
   }
 
@@ -4346,12 +4787,12 @@ export class StoryBridge {
 
     // course === 'invite_home'
     const homeMeta = this.homeTierMeta();
-    const readyForHome = gate.open && (rel.bond >= 16 || (cast.romance && rel.spark >= 14));
+    const readyForHome = gate.open || rel.bond >= 18 || (cast.romance && rel.spark >= 14);
     if (!readyForHome) {
       this.save();
       return {
         line: `"Easy," ${cast.name} laughs softly, tapping your knuckles across the table. "Dinner was great — win one more heat or build what we have first, then show me that loft."`,
-        note: `Not ready yet · Needs ${gate.open ? '16+ Bond / 14+ Spark' : gate.label || 'open gate'}`,
+        note: `Not ready yet · Needs ${gate.open ? '18+ Bond / 14+ Spark' : gate.label || 'open gate'}`,
         acceptedHome: false,
       };
     }
@@ -4471,6 +4912,11 @@ export class StoryBridge {
     const guest = this.state.homeGuestId ? this.getCast(this.state.homeGuestId) || null : null;
     const rel = guest ? this.getRel(guest.id) : null;
     const homeMeta = this.homeTierMeta();
+    const trophyCount = (this.state.trophies || []).length;
+    const rivalMementoId = guest?.romance
+      ? (this.state.homeMementos || []).find(id => id !== guest.id && this.getCast(id)?.romance)
+      : undefined;
+    const rivalMemento = rivalMementoId ? this.getCast(rivalMementoId) : undefined;
 
     if (activity === 'couch') {
       this.state.energy = Math.min(100, this.state.energy + 18);
@@ -4479,11 +4925,16 @@ export class StoryBridge {
         if (guest.romance) rel.spark = Math.min(100, rel.spark + 6);
         this.pushLog(`Lounged on the ${homeMeta.name} sectional with ${guest.name} (+5 Bond).`);
         this.save();
+        const guestLine = rivalMemento
+          ? `"Nice sectional… though whose ${rivalMemento.name} keepsake is that glowing on your shelf, #40?"`
+          : homeMeta.tier >= 3
+            ? `"A whole private Penthouse above Biscayne, and all those cups shining on the wall… dangerous company, #40."`
+            : guest.romance
+              ? `"Could stay right here in your ${homeMeta.name} watching the bay lights all night."`
+              : `"Man, having your own quiet spot above Bay 7 changes everything."`;
         return {
           msg: `Lounging with ${guest.name} · Bond +5${guest.romance ? ' · Spark +6' : ''} · Energy +18%`,
-          guestLine: guest.romance
-            ? `"Could stay right here on this couch watching the bay lights all night."`
-            : `"Man, having your own quiet spot above Bay 7 changes everything."`,
+          guestLine,
         };
       }
       this.save();
@@ -4498,12 +4949,15 @@ export class StoryBridge {
         if (guest.romance) rel.spark = Math.min(100, rel.spark + 5);
         this.pushLog(`Poured drinks at your loft bar with ${guest.name} (+4 Bond, +5 Trust).`);
         this.save();
+        const guestLine =
+          this.state.slot === 'm'
+            ? `"Best Cuban cafecito on Biscayne — right in your ${homeMeta.name}."`
+            : trophyCount >= 2
+              ? `"Cheers to ${trophyCount} trophies on the oak wall — and nobody catching #40 next heat."`
+              : `"Top-shelf pour and zero paparazzi. Cheers to #40."`;
         return {
           msg: `Loft Bar Toast with ${guest.name} · Bond +4 · Trust +5`,
-          guestLine:
-            this.state.slot === 'm'
-              ? `"Best Cuban cafecito on Biscayne — right in your own kitchen."`
-              : `"Top-shelf pour and zero paparazzi. Cheers to #40."`,
+          guestLine,
         };
       }
       this.save();
@@ -4520,8 +4974,8 @@ export class StoryBridge {
         return {
           msg: `Living-Room Vinyl Set with ${guest.name} · Bond +5${guest.romance ? ' · Spark +7' : ''}`,
           guestLine: guest.romance
-            ? `"Turn it up — nobody watching tonight except the skyline."`
-            : `"That bassline hits clean off the water!"`,
+            ? `"Turn that sunset bass up — nobody watching inside ${homeMeta.name} except the bay."`
+            : `"That vinyl bassline hits clean right off the glass!"`,
         };
       }
       this.save();
@@ -4535,7 +4989,9 @@ export class StoryBridge {
         this.save();
         return {
           msg: `Bay Terrace Overlook with ${guest.name} · Bond +4${guest.romance ? ' · Spark +6' : ''}`,
-          guestLine: `"Look at #40 floating right below your balcony… whole bay feels like ours from up here."`,
+          guestLine: rivalMemento
+            ? `"Look at #40 right below us… make sure I'm the only name you bring back up here next week."`
+            : `"Look at #40 floating right below your balcony… whole bay feels like ours from up here."`,
         };
       }
       this.save();
@@ -4550,6 +5006,8 @@ export class StoryBridge {
     const cooledHeat = (this.state.heatBars || 0) > 0;
     if (cooledHeat) this.state.heatBars = Math.max(0, (this.state.heatBars || 0) - 1);
     const heatNote = cooledHeat ? ` · Patrol Heat cooled (${this.state.heatBars}/5)` : '';
+    this.enforceOverdueUltimatums();
+    this.checkGateReadyTexts();
     if (guest && rel) {
       rel.bond = Math.min(100, rel.bond + 7);
       if (guest.romance) {
@@ -4562,7 +5020,7 @@ export class StoryBridge {
         const morningBeat = rel.spark >= 20 ? this.getMorningBeat(guest.id) : null;
         return {
           msg: `Day ${this.state.day} Dawn · ${guest.name} stayed over! Energy 100% · Spark +9${heatNote}`,
-          guestLine: `"Morning, sleepyhead… sunrise off your balcony looks Unreal."`,
+          guestLine: `"Morning, sleepyhead… sunrise off your balcony looks unreal."`,
           morningBeat,
           wokeAtDawn: true,
         };
@@ -4659,6 +5117,8 @@ export class StoryBridge {
     const kind = this.state.pendingPostRaceWorldEvent;
     if (!kind) return null;
     this.state.pendingPostRaceWorldEvent = null;
+    const upg = this.state.pendingAutoHomeUpgrade;
+    this.state.pendingAutoHomeUpgrade = null;
     const place = this.state.lastRacePlace || (kind === 'win' ? 1 : kind === 'podium' ? 2 : 6);
     this.save();
     return {
@@ -4667,6 +5127,7 @@ export class StoryBridge {
       winStreak: this.state.winStreak || 0,
       lossStreak: this.state.lossStreak || 0,
       newTrophy: kind === 'win' ? this.state.lastRaceSite || 'havasu' : undefined,
+      autoHomeUpgrade: upg ? this.homeTierMeta(upg) : undefined,
     };
   }
 
@@ -4723,10 +5184,34 @@ export class StoryBridge {
       const totalWins = this.state.racesWon;
       if (totalWins >= 6 && (this.state.homeTier || 1) < 3) {
         this.state.homeTier = 3;
+        this.state.pendingAutoHomeUpgrade = 3;
         this.pushLog('🏆 6 Race Wins! Unlocked the Plate One Championship Penthouse Suite for free!');
+        this.pushInbox(
+          'vale',
+          'Six flags and a Penthouse Suite overlooking Biscayne Bay? Leave my door key under the espresso machine tonight.',
+          { tone: 'warm' }
+        );
       } else if (totalWins >= 3 && (this.state.homeTier || 1) < 2) {
         this.state.homeTier = 2;
+        this.state.pendingAutoHomeUpgrade = 2;
         this.pushLog('🏆 3 Race Wins! Unlocked the South Beach Neon Glass Loft upgrade for free!');
+        this.pushInbox(
+          'rory',
+          'Three checkered flags! Landlord handed over the Neon Glass Loft keys above Bay 7 — go mount those cups.',
+          { tone: 'hype' }
+        );
+      } else if (this.state.winStreak >= 2) {
+        this.pushInbox(
+          'nico',
+          `${this.state.winStreak} flags straight? Enjoy the Feed hype while my father pulls crates out of Altamar R&D.`,
+          { tone: 'cold' }
+        );
+      } else if (this.state.racesWon === 1) {
+        this.pushInbox(
+          'vale',
+          'Watched that P1 run from the marina rail — stop by Velvet Deck tonight and brag in person.',
+          { tone: 'warm' }
+        );
       }
     } else if (place <= 3) {
       this.state.winStreak = 0;
@@ -4736,6 +5221,11 @@ export class StoryBridge {
       if (!this.state.trophies.includes('podium')) this.state.trophies.push('podium');
       this.state.clout += 400;
       this.pushRumor(`RACE FEED: #40 battles onto the P${place} podium — crowd watching Bay 7.`);
+      this.pushInbox(
+        'rory',
+        `Solid P${place} hardware! Swing by Bay 7 to dial trim or grab an impeller upgrade and steal P1 next heat.`,
+        { tone: 'hype' }
+      );
     } else {
       // Visible World Consequence for Losing (P4–P10)!
       this.state.winStreak = 0;
@@ -4747,6 +5237,11 @@ export class StoryBridge {
         `SLUMP FEED: #40 washed out in P${place} — Nico Altamar holding court on the Basin Pier while Bay 7 inspects hull damage.`
       );
       this.pushLog(`Tough P${place} finish (-180 Clout, Hull ${this.state.hullCondition}% — wrench #40 with Rory at Bay 7!).`);
+      this.pushInbox(
+        'rory',
+        `P${place} rattled the intake grate down to ${this.state.hullCondition}%. Hit Bay 7 right now so we can wrench #40 back to 100%.`,
+        { tone: 'cold' }
+      );
     }
 
     const rawPurse = isStoryRace ? 0 : place === 1 ? 750 : place <= 3 ? 340 : 90;
@@ -4761,6 +5256,7 @@ export class StoryBridge {
     if (patrolFee > 0) {
       this.pushLog(`Patrol Heat docked -$${patrolFee} citation fee from race purse (${this.state.heatBars}/5 Heat).`);
     }
+    this.checkGateReadyTexts();
     this.save();
     return patrolFee > 0 ? { purse, patrolFee } : { purse };
   }

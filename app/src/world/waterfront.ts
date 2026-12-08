@@ -297,6 +297,7 @@ interface ActiveNpc {
   goal: NpcWalkGoal | null;
   gesture: { kind: NpcReactionKind; t: number; dur: number } | null;
   speechBubble: { text: string; until: number; tone: 'warm' | 'cold' | 'hype' } | null;
+  lastBarkAt?: number;
   peerId: string | null;
   celebrateUntil: number;
   isObjective: boolean;
@@ -905,6 +906,8 @@ export class WaterfrontWorld {
   private strollTimer = 2.4;
   private strollCursor = 0;
   private peerChatTimer = 1.6;
+  private ambientBarkGlobalCd = 4.5;
+  private pendingSceneTimers: number[] = [];
   private actionCam: {
     npcId: string;
     until: number;
@@ -1776,7 +1779,43 @@ export class WaterfrontWorld {
     return isInsideWalkable(x, z);
   }
 
+  public cancelPendingSceneTimers(): void {
+    for (const id of this.pendingSceneTimers) window.clearTimeout(id);
+    this.pendingSceneTimers = [];
+  }
+
+  private scheduleSceneTimer(fn: () => void, ms: number): void {
+    const id = window.setTimeout(() => {
+      this.pendingSceneTimers = this.pendingSceneTimers.filter(t => t !== id);
+      fn();
+    }, ms);
+    this.pendingSceneTimers.push(id);
+  }
+
+  public getAudioContextInfo(): {
+    location: WorldLocationId;
+    musicActive: boolean;
+    djProximity01: number;
+  } {
+    const loc = this.location;
+    if (loc === 'home') {
+      return { location: loc, musicActive: Boolean(this.homeRig?.musicPlaying), djProximity01: 0 };
+    }
+    if (loc === 'sandbar') {
+      // Gold Coast 115 aft DJ booth sits near (0, 12.25)
+      const d = Math.hypot(this.heroX - 0, this.heroZ - 12.25);
+      return { location: loc, musicActive: false, djProximity01: clamp(1 - d / 18, 0, 1) };
+    }
+    if (loc === 'basin') {
+      // Basin East Jetty Sound Stage sits near (10.2, -3.2)
+      const d = Math.hypot(this.heroX - 10.2, this.heroZ - -3.2);
+      return { location: loc, musicActive: false, djProximity01: clamp(1 - d / 16, 0, 1) };
+    }
+    return { location: loc, musicActive: false, djProximity01: 0 };
+  }
+
   public setLocation(loc: WorldLocationId, spawn?: { x: number; z: number; yaw?: number }): void {
+    this.cancelPendingSceneTimers();
     if (loc === 'sandbar' && !this.sandbarRig) {
       this.sandbarRig = buildSandbarWorld(
         this.loader,
@@ -1977,16 +2016,19 @@ export class WaterfrontWorld {
           : []
         : this.location === 'sandbar'
           ? SANDBAR_CAST_SPOTS.flatMap(entry => {
+              if (this.bridge.state.homeGuestId === entry.id) return [];
               const c = this.bridge.getCast(entry.id);
               return c ? [{ cast: c, spot: entry.spot, isObjective: entry.id === 'chloe' || entry.id === 'amara' }] : [];
             })
           : this.location === 'stiltsville'
             ? STILTSVILLE_CAST_SPOTS.flatMap(entry => {
-                const c = this.bridge.getCast(entry.id);
                 const isObj =
                   obj.targetLocation === 'stiltsville' && obj.targetNpcId
                     ? obj.targetNpcId === entry.id
                     : entry.id === 'boyd' || entry.id === 'camille';
+                if (!isObj && this.bridge.state.homeGuestId === entry.id) return [];
+                if (!isObj && entry.id === 'rory' && this.bridge.state.flags['mia_boyd_fixed']) return [];
+                const c = this.bridge.getCast(entry.id);
                 return c ? [{ cast: c, spot: entry.spot, isObjective: isObj }] : [];
               })
             : [...this.bridge.presentOnWaterfront()];
@@ -2259,12 +2301,13 @@ export class WaterfrontWorld {
         }
       }
     } else if (kind === 'refuse' || kind === 'cold') {
-      // Physically recoil / step 0.52m backward and angle shoulder coldly away!
-      rec.mode = 'cold';
+      // Physically recoil / step backward; reserve locked-out blue 'cold' state strictly for 'cold' lockouts
+      rec.mode = kind === 'cold' ? 'cold' : 'idle';
       this.syncNpcRingTint(rec);
+      const stepDist = kind === 'cold' ? 0.52 : 0.40;
       if (d > 0.1 && d < 4.5) {
-        const nx = rec.x - (dx / d) * 0.52;
-        const nz = rec.z - (dz / d) * 0.52;
+        const nx = rec.x - (dx / d) * stepDist;
+        const nz = rec.z - (dz / d) * stepDist;
         if (this.canWalk(nx, nz)) {
           rec.goal = { x: nx, z: nz, speed: 1.45 };
         }
@@ -2344,9 +2387,9 @@ export class WaterfrontWorld {
     let heroDone = false;
     let npcDone = false;
     let fired = false;
-    const finishTogether = () => {
-      if (fired || (!heroDone && !npcDone)) return;
-      if (!heroDone || !npcDone) return;
+    const finishTogether = (force = false) => {
+      if (fired) return;
+      if (!force && (!heroDone || !npcDone)) return;
       fired = true;
       // Face each other warmly at the venue and groove/celebrate!
       rec.yaw = Math.atan2(this.heroX - rec.x, this.heroZ - rec.z);
@@ -2379,6 +2422,7 @@ export class WaterfrontWorld {
     this.walkTargetRing.position.set(venue.x, Math.max(0.03, this.groundY(venue.x, venue.z) + 0.03), venue.z);
     this.walkTargetRing.visible = true;
     this.actionCam = { npcId, until: this.clock + 5.0, kind: 'escort' };
+    this.scheduleSceneTimer(() => finishTogether(true), 4500);
   }
 
   /** Physically runs BOTH Hero and Rival down the pier to the #40 launch slip before dropping into a Duel Race! */
@@ -2411,7 +2455,7 @@ export class WaterfrontWorld {
     this.walkTargetRing.position.set(slip.x, Math.max(0.03, this.groundY(slip.x, slip.z) + 0.03), slip.z);
     this.walkTargetRing.visible = true;
     // Safety fallback timer so even from far across the paddock the race always launches smoothly within 2.3s
-    window.setTimeout(triggerLaunch, 2300);
+    this.scheduleSceneTimer(triggerLaunch, 2300);
   }
 
   /** Physically jogs BOTH Hero and Companion to the #40 dock slip and boards tandem Biscayne Bay Cruise! */
@@ -2443,7 +2487,7 @@ export class WaterfrontWorld {
     };
     this.walkTargetRing.position.set(slip.x, Math.max(0.03, this.groundY(slip.x, slip.z) + 0.03), slip.z);
     this.walkTargetRing.visible = true;
-    window.setTimeout(finishBoard, 2400);
+    this.scheduleSceneTimer(finishBoard, 2400);
   }
 
   /** Makes nearby NPCs turn toward Hero, step closer, and dance/cheer when bottles pop or cards hit! */
@@ -2602,7 +2646,7 @@ export class WaterfrontWorld {
     this.walkTargetRing.position.set(seats.tableX, Math.max(0.03, seats.hero.seatY + 0.03), seats.tableZ);
     this.walkTargetRing.visible = true;
     this.actionCam = { npcId, until: this.clock + 3.2, kind: 'escort' };
-    window.setTimeout(takeSeats, 2100);
+    this.scheduleSceneTimer(takeSeats, 2100);
   }
 
   /** Physically sits Hero (and your Houseguest if inside your Home Loft!) side-by-side on your living-room couch! */
@@ -2729,7 +2773,7 @@ export class WaterfrontWorld {
     return next;
   }
 
-  /** Stages a physical Post-Race Win Parade OR Post-Loss Rival Pier Takeover & Bay 7 Hull Crunch! */
+  /** Stages a physical Post-Race Win Parade, Podium Cheer, OR Post-Loss Rival Pier Takeover! */
   public triggerPostRaceWorldReception(ev: {
     kind: 'win' | 'podium' | 'loss';
     place: number;
@@ -2753,9 +2797,11 @@ export class WaterfrontWorld {
       ];
       for (const n of this.npcs) {
         if (n.cast.id === 'nico') {
-          n.mode = 'cold';
+          n.mode = 'idle';
+          n.goal = null;
           n.baseYaw = 0.4;
           n.yaw = 0.4;
+          n.gesture = { kind: 'refuse', t: 0, dur: 2.2 };
           n.speechBubble = {
             text: `"Lucky water out there, #40. Don't get comfortable."`,
             until: this.clock + 6.5,
@@ -2789,12 +2835,39 @@ export class WaterfrontWorld {
           cheerIdx++;
         }
       }
+    } else if (ev.kind === 'podium') {
+      this.teleportHero(0.0, 6.2, Math.PI);
+      this.setCameraYaw(Math.PI + 0.1, 0.22);
+      let cheerIdx = 0;
+      const spots: Array<[number, number]> = [
+        [-1.55, 4.8],
+        [1.55, 4.8],
+        [-2.1, 5.8],
+      ];
+      for (const n of this.npcs) {
+        if (n.cast.id === 'nico' || n.mode === 'cold' || cheerIdx >= spots.length) continue;
+        const [tx, tz] = spots[cheerIdx];
+        n.mode = 'idle';
+        n.goal = { x: tx, z: tz, speed: 2.4 };
+        n.celebrateUntil = this.clock + 5.5;
+        n.gesture = { kind: 'warm', t: 0, dur: 2.8 };
+        if (cheerIdx === 0) {
+          n.speechBubble = {
+            text: `"P${ev.place} trophy hardware! One step closer to the crown, #40!"`,
+            until: this.clock + 5.8,
+            tone: 'hype',
+          };
+        }
+        cheerIdx++;
+      }
     } else if (ev.kind === 'loss') {
       // Nico takes center court on the pier flexing while Rory calls you up to Bay 7 hazard cones to wrench #40!
       this.teleportHero(-1.8, -1.6, 0.22);
       this.setCameraYaw(0.18, 0.23);
       const nico = this.npcs.find(n => n.cast.id === 'nico');
       if (nico) {
+        nico.goal = null;
+        nico.mode = 'idle';
         nico.x = 0.0;
         nico.z = 3.2;
         nico.yaw = Math.PI;
@@ -2809,6 +2882,8 @@ export class WaterfrontWorld {
       }
       const rory = this.npcs.find(n => n.cast.id === 'rory');
       if (rory) {
+        rory.goal = null;
+        rory.mode = 'idle';
         rory.x = -3.8;
         rory.z = -4.2;
         rory.yaw = 0.2;
@@ -3538,13 +3613,44 @@ export class WaterfrontWorld {
               partner = b;
             }
           }
-          if (partner) {
+            if (partner) {
             a.peerId = partner.cast.id;
             partner.peerId = a.cast.id;
             if (!a.gesture) a.gesture = { kind: 'peer', t: 0, dur: 2.2 };
           } else {
             a.peerId = null;
           }
+        }
+      }
+
+      // Context-aware ambient 3D walk-by banter & overheard dockside chatter
+      this.ambientBarkGlobalCd -= dt;
+      if (this.ambientBarkGlobalCd <= 0 && !this.talkTargetId && !this.seatedScene) {
+        let bestNpc: ActiveNpc | null = null;
+        let bestDist = Infinity;
+        for (const n of this.npcs) {
+          if (n.mode === 'cold' || n.mode === 'walk_away' || this.bridge.isLockedOut(n.cast.id).locked) continue;
+          if (n.speechBubble && this.clock < n.speechBubble.until) continue;
+          if (this.clock - (n.lastBarkAt ?? -99) < 24) continue;
+          const d = Math.hypot(n.x - this.heroX, n.z - this.heroZ);
+          const maxR = n.peerId ? 8.5 : 4.6;
+          if (d <= maxR && d < bestDist) {
+            bestDist = d;
+            bestNpc = n;
+          }
+        }
+        if (bestNpc) {
+          const bark = this.bridge.getAmbientBark(bestNpc.cast.id, {
+            companionId: this.companionNpcId,
+            location: this.location,
+          });
+          if (bark) {
+            bestNpc.speechBubble = { text: bark.text, until: this.clock + 4.4, tone: bark.tone };
+            bestNpc.lastBarkAt = this.clock;
+            this.ambientBarkGlobalCd = 6.5;
+          }
+        } else {
+          this.ambientBarkGlobalCd = 1.6;
         }
       }
     }
@@ -3906,13 +4012,14 @@ export class WaterfrontWorld {
   }
 
   /** Draws crisp zero-DOM projected NPC nameplates, companion/cold badges & 3D speech bubbles onto #ov canvas. */
-  public drawOverlay(ctx: CanvasRenderingContext2D, width: number, height: number, dpr: number): void {
+  public drawOverlay(ctx: CanvasRenderingContext2D, width: number, height: number, dpr: number, topSafePx = 140): void {
     const hideLabels = Boolean(this.talkTargetId || this.stylePreviewActive || this.seatedScene?.kind === 'dinner');
     if (ctx.canvas.hidden !== hideLabels) ctx.canvas.hidden = hideLabels;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, width, height);
     if (hideLabels) return;
 
+    const minY = Math.max(96, topSafePx);
     this.camera.updateMatrixWorld();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -3922,8 +4029,9 @@ export class WaterfrontWorld {
       this.proj.project(this.camera);
       if (this.proj.z < -1 || this.proj.z > 1) return;
       const sx = (this.proj.x * 0.5 + 0.5) * width;
-      const sy = (-this.proj.y * 0.5 + 0.5) * height;
-      if (sx < 30 || sx > width - 30 || sy < 56 || sy > height - 68) return;
+      const rawSy = (-this.proj.y * 0.5 + 0.5) * height;
+      if (sx < 30 || sx > width - 30 || rawSy < 40 || rawSy > height - 68) return;
+      const sy = Math.max(minY, rawSy);
       ctx.font = '800 11px Inter, sans-serif';
       const pw = ctx.measureText(txt).width + 16;
       ctx.fillStyle = bg;
@@ -3933,6 +4041,9 @@ export class WaterfrontWorld {
       ctx.fillStyle = fg;
       ctx.fillText(txt, sx, sy + 0.5);
     };
+
+    type BubbleSpec = { sx: number; sy: number; dist: number; text: string; tone: 'warm' | 'cold' | 'hype' };
+    const bubbleQueue: BubbleSpec[] = [];
 
     for (const n of this.npcs) {
       const hasBubble = Boolean(n.speechBubble && this.clock < n.speechBubble.until);
@@ -3949,8 +4060,8 @@ export class WaterfrontWorld {
       if (this.proj.z < -1 || this.proj.z > 1) continue;
       const sx = (this.proj.x * 0.5 + 0.5) * width;
       const rawSy = (-this.proj.y * 0.5 + 0.5) * height;
-      if (sx < -40 || sx > width + 40 || rawSy < 48 || rawSy > height - 60) continue;
-      const sy = Math.max(hasBubble ? 172 : 140, rawSy);
+      if (sx < -40 || sx > width + 40 || rawSy < 42 || rawSy > height - 60) continue;
+      const sy = Math.max(minY + (hasBubble ? 32 : 0), rawSy);
 
       const label = n.isObjective
         ? `★ ${n.cast.name.toUpperCase()}`
@@ -3992,29 +4103,51 @@ export class WaterfrontWorld {
       ctx.fillText(label, sx, sy + 0.5);
 
       if (hasBubble && n.speechBubble) {
-        const raw = n.speechBubble.text.length > 64 ? `${n.speechBubble.text.slice(0, 62)}…` : n.speechBubble.text;
-        ctx.font = '700 12px Inter, sans-serif';
-        const bw = Math.min(width - 28, Math.max(110, ctx.measureText(raw).width + 22));
-        const bx = clamp(sx, bw / 2 + 12, width - bw / 2 - 12);
-        const by = Math.max(140, sy - 30);
-        const bh = 28;
-        const tone = n.speechBubble.tone;
-        ctx.fillStyle =
-          tone === 'cold'
-            ? 'rgba(15, 28, 48, 0.95)'
-            : tone === 'hype'
-              ? 'rgba(8, 34, 42, 0.95)'
-              : 'rgba(10, 24, 36, 0.95)';
-        ctx.beginPath();
-        ctx.roundRect(bx - bw / 2, by - bh / 2, bw, bh, 10);
-        ctx.fill();
-        ctx.strokeStyle =
-          tone === 'cold' ? '#60a5fa' : tone === 'hype' ? '#2de08b' : '#24d8e6';
-        ctx.lineWidth = 1.4;
-        ctx.stroke();
-        ctx.fillStyle = '#f8fafc';
-        ctx.fillText(raw, bx, by + 0.5, bw - 16);
+        bubbleQueue.push({
+          sx,
+          sy,
+          dist,
+          text: n.speechBubble.text,
+          tone: n.speechBubble.tone,
+        });
       }
+    }
+
+    bubbleQueue.sort((a, b) => a.dist - b.dist);
+    const placedBubbles: Array<[number, number, number, number]> = [];
+    let drawnBubbles = 0;
+    for (const b of bubbleQueue) {
+      if (drawnBubbles >= 2) break;
+      const raw = b.text.length > 64 ? `${b.text.slice(0, 62)}…` : b.text;
+      ctx.font = '700 12px Inter, sans-serif';
+      const bw = Math.min(width - 28, Math.max(110, ctx.measureText(raw).width + 22));
+      const bh = 28;
+      const bx = clamp(b.sx, bw / 2 + 12, width - bw / 2 - 12);
+      const baseBy = Math.max(minY, b.sy - 30);
+      const candidates = [baseBy, baseBy + 34, Math.max(minY, baseBy - 34)];
+      const overlaps = (x: number, y: number) =>
+        placedBubbles.some(
+          ([x0, y0, x1, y1]) => x - bw / 2 - 4 < x1 && x + bw / 2 + 4 > x0 && y - bh / 2 - 4 < y1 && y + bh / 2 + 4 > y0
+        );
+      const by = candidates.find(cy => cy >= minY && cy <= height - 80 && !overlaps(bx, cy));
+      if (by == null) continue;
+      placedBubbles.push([bx - bw / 2, by - bh / 2, bx + bw / 2, by + bh / 2]);
+      drawnBubbles += 1;
+
+      ctx.fillStyle =
+        b.tone === 'cold'
+          ? 'rgba(15, 28, 48, 0.95)'
+          : b.tone === 'hype'
+            ? 'rgba(8, 34, 42, 0.95)'
+            : 'rgba(10, 24, 36, 0.95)';
+      ctx.beginPath();
+      ctx.roundRect(bx - bw / 2, by - bh / 2, bw, bh, 10);
+      ctx.fill();
+      ctx.strokeStyle = b.tone === 'cold' ? '#60a5fa' : b.tone === 'hype' ? '#2de08b' : '#24d8e6';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillText(raw, bx, by + 0.5, bw - 16);
     }
 
     const guestOrCompId =

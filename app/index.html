@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#071824" />
-  <title>HOLESHOT · Next (Step 1 · Miami Waterfront)</title>
+  <title>HOLESHOT · Biscayne Bay</title>
   <link rel="icon" href="data:," />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,6 +15,7 @@
 <body>
   <canvas id="gl"></canvas>
   <canvas id="ov"></canvas>
+  <div id="sceneCurtain" class="scene-curtain" hidden></div>
 
   <!-- ==================== STEP 1: MIAMI WATERFRONT HUD ==================== -->
   <div id="worldHud">
@@ -45,6 +46,12 @@
 
     <!-- Transient World Action Toast (Sandbar Arrival, Tiki Champagne Round, DJ Lighting Flip) -->
     <div id="wToast" class="w-toast" hidden></div>
+    <button id="wSmsBanner" class="w-sms-banner" type="button" hidden>
+      <span class="w-sms-pill">SMS</span>
+      <span id="wSmsFrom" class="w-sms-from"></span>
+      <span id="wSmsText" class="w-sms-text"></span>
+    </button>
+    <div id="wDeltaStack" class="w-delta-stack" aria-live="polite"></div>
 
     <!-- Bottom Context Action Pill (when near an NPC, docked ski, or waterfront hotspot) -->
     <div id="wCtxWrap" class="w-ctx-wrap" hidden>
@@ -137,7 +144,10 @@
           <div class="eyebrow">HOLESHOT PHONE · MIAMI</div>
           <div id="phoneHeadMeta" class="phone-meta">Day 1 · Morning · $6,000</div>
         </div>
-        <button id="phoneClose" class="btn-sm" type="button">Close</button>
+        <div class="phone-head-actions">
+          <button id="phSoundBtn" class="ph-sound-btn" type="button" aria-label="Toggle Sound">🔊</button>
+          <button id="phoneClose" class="btn-sm" type="button">Close</button>
+        </div>
       </div>
       <div id="phoneBody" class="phone-body"></div>
       <nav id="phoneTabs" class="phone-tabs">
@@ -193,6 +203,10 @@
     </div>
 
     <!-- Center race callout flash (2, 1, GO!, HOLESHOT, FULL FLOW, MISSED BUOY) -->
+    <div id="raceRadio" class="race-radio" hidden>
+      <span id="raceRadioFrom" class="race-radio-from"></span>
+      <p id="raceRadioLine" class="race-radio-line"></p>
+    </div>
     <div id="flash" class="flash"></div>
 
     <!-- Touch side-pad visual feedback -->
@@ -205,7 +219,7 @@
   <!-- Race Setup / Free-Play Launcher Overlay -->
   <div id="setup" class="sheet-wrap" hidden>
     <div class="setup-head">
-      <div class="eyebrow">HOLESHOT NEXT · FREE PLAY · /n/</div>
+      <div class="eyebrow">HOLESHOT · MIAMI CIRCUIT</div>
       <h1>BAY RACE</h1>
       <p id="setupSub" class="sub">Plate One physics · modern Three.js · Dustin #40 on Miami hull</p>
     </div>
@@ -280,6 +294,7 @@
     <div class="modal-card result-card">
       <div class="eyebrow" id="resEyebrow">CHECKERED FLAG</div>
       <h2 id="resTitle">1st PLACE</h2>
+      <div id="resStoryBanner" class="res-story-banner" hidden></div>
       <div id="resStats" class="res-stats"></div>
       <ol id="resBoard" class="res-board"></ol>
       <div class="launch-row">

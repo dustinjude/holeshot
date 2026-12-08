@@ -9,8 +9,8 @@ import { OceanSystem } from './render/water.ts';
 import { SkiFleetRenderer } from './render/skis.ts';
 import { CourseRenderer } from './render/course.ts';
 import { RaceCamera } from './render/camera.ts';
-import { RaceHud } from './ui/hud.ts';
-import { StoryBridge, type HeroOutfitId, type SlotId, type StoryChoice } from './story/bridge.ts';
+import { RaceHud, type ResultSummary } from './ui/hud.ts';
+import { StoryBridge, type HeroOutfitId, type InboxMessage, type SlotId, type StoryChoice } from './story/bridge.ts';
 import { WaterfrontWorld, type NearbyContext, type WorldLocationId } from './world/waterfront.ts';
 import { BayCruiseWorld, CRUISE_PASSENGERS, type BayDockDef } from './world/bayCruise.ts';
 import { WorldHud, type PhoneTab } from './ui/worldHud.ts';
@@ -75,23 +75,77 @@ raceScene.add(hemiLight, sunLight, rimLight);
 const session = new RaceSession(loadSavedCfg());
 const audio = new RaceAudio();
 audio.enabled = session.cfg.sound;
+audio.attachLifecycle();
+window.addEventListener('pointerdown', () => audio.wake(), { passive: true });
+document.body.classList.toggle('is-debug', new URLSearchParams(location.search).get('debug') === '1');
 const recorder = new ReplayRecorder();
 const ocean = new OceanSystem(raceScene);
 const fleet = new SkiFleetRenderer(raceScene, renderer);
 const course = new CourseRenderer(raceScene, renderer);
 const raceCam = new RaceCamera();
 
-// ---------- Step 1: Walkable 3D Miami Waterfront, Open-Bay Cruise & Story Bridge ----------
+// ---------- Step 1: Lazy 3D Miami Waterfront, Open-Bay Cruise & Story Bridge ----------
 const story = new StoryBridge();
-const waterfront = new WaterfrontWorld(renderer, story);
-const bayCruise = new BayCruiseWorld(renderer, story);
+let waterfrontInst: WaterfrontWorld | null = null;
+let bayCruiseInst: BayCruiseWorld | null = null;
+function getWaterfront(): WaterfrontWorld {
+  if (!waterfrontInst) waterfrontInst = new WaterfrontWorld(renderer, story);
+  return waterfrontInst;
+}
+function getBayCruise(): BayCruiseWorld {
+  if (!bayCruiseInst) bayCruiseInst = new BayCruiseWorld(renderer, story);
+  return bayCruiseInst;
+}
 
 const calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 const bootModeParam = new URLSearchParams(location.search).get('mode');
 let appMode: AppMode = bootModeParam === 'race' ? 'race' : bootModeParam === 'cruise' ? 'cruise' : 'waterfront';
 let activeStoryDuel: ActiveStoryDuel | null = null;
 let raceOutcomeRecorded = false;
+let lastFinishSummary: ResultSummary | undefined;
+let lastRubRadioAt = -10;
+let holeshotRadioFired = false;
+let cruiseTurboQuipCd = 0;
+let cruisePerimeterWarnCd = 0;
+let pendingSmsBanner: InboxMessage | null = null;
 let width = window.innerWidth;
+
+function flushPendingSmsBanner(): void {
+  if (!pendingSmsBanner || appMode !== 'waterfront' || worldHud.isOverlayOpen()) return;
+  const msg = pendingSmsBanner;
+  pendingSmsBanner = null;
+  worldHud.showSmsBanner(msg);
+  audio.uiChime('sms');
+}
+
+const elCurtain = document.getElementById('sceneCurtain');
+let curtainTimer: number | null = null;
+function flashSceneCurtain(durationMs = 260): void {
+  if (!elCurtain) return;
+  if (curtainTimer !== null) window.clearTimeout(curtainTimer);
+  elCurtain.hidden = false;
+  void elCurtain.offsetWidth;
+  elCurtain.classList.add('is-on');
+  curtainTimer = window.setTimeout(() => {
+    elCurtain.classList.remove('is-on');
+    curtainTimer = window.setTimeout(() => {
+      elCurtain.hidden = true;
+      curtainTimer = null;
+    }, 260);
+  }, durationMs);
+}
+
+function isStoryDuelWon(duel: ActiveStoryDuel): boolean {
+  if (session.place() === 1) return true;
+  const rows = session.standings();
+  const myRow = rows.find(r => r.ski.me);
+  const rivalSki = session.wd.skis[1];
+  const rivalRow =
+    rows.find(r => r.ski === rivalSki) ||
+    rows.find(r => r.ski.full === duel.rivalName || r.ski.name === duel.rivalName);
+  if (myRow && rivalRow) return myRow.place < rivalRow.place;
+  return false;
+}
 
 function syncRaceGarage(): void {
   session.setGarageMod(
@@ -142,7 +196,8 @@ function showCruiseFlash(msg: string, ms = 2400): void {
 }
 
 function renderCruisePassBar(): void {
-  const cur = bayCruise.getPassenger();
+  const bc = getBayCruise();
+  const cur = bc.getPassenger();
   const preset = CRUISE_PASSENGERS.find(p => p.id === cur);
   const cast = cur ? story.getCast(cur) : undefined;
   const label = cur ? (preset?.label || cast?.name || cur).toUpperCase() : '';
@@ -158,14 +213,31 @@ function renderCruisePassBar(): void {
   for (const p of options) {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = `c-pass-opt ${cur === p.id ? 'on' : ''}`;
-    b.textContent = p.label;
+    const locked = p.id ? story.isLockedOut(p.id).locked : false;
+    const rel = p.id ? story.getRel(p.id) : null;
+    const gate = p.id ? story.checkGate(p.id) : null;
+    const blocked = Boolean(
+      p.id && (locked || (rel && rel.grudge >= 35) || (gate && !gate.open && rel && rel.bond < 14))
+    );
+    b.className = `c-pass-opt ${cur === p.id ? 'on' : ''}${blocked ? ' is-locked' : ''}`;
+    b.textContent = blocked ? `🔒 ${p.label}` : p.label;
     b.addEventListener('click', () => {
-      bayCruise.setPassenger(p.id);
-      waterfront.setCompanion(p.id);
+      if (blocked && p.id) {
+        audio.uiChime('warn');
+        const reason = locked
+          ? `❄ ${p.label} froze you out right now.`
+          : rel && rel.grudge >= 35
+            ? `Tension with ${p.label} is too high right now.`
+            : `🔒 Earn ${gate?.label || 'Bond 14+'} before riding #40 together.`;
+        showCruiseFlash(reason, 2600);
+        return;
+      }
+      bc.setPassenger(p.id);
+      waterfrontInst?.setCompanion(p.id);
       renderCruisePassBar();
       elCPassBar.hidden = true;
-      showCruiseFlash(p.id ? `${p.label.toUpperCase()} HOPPED ON #40!` : 'RIDING SOLO ON #40', 1800);
+      showCruiseFlash(p.id ? story.getCruiseQuip(p.id, 'launch') : 'RIDING SOLO ON #40', 2400);
+      audio.uiChime('click');
     });
     elCPassBar.appendChild(b);
   }
@@ -180,7 +252,7 @@ elCTimeBtn.addEventListener('click', () => {
   const order: SlotId[] = ['m', 'a', 'e', 'n'];
   const next = order[(order.indexOf(story.state.slot) + 1) % order.length];
   story.setSlot(next);
-  bayCruise.applySlotAtmosphere(next);
+  getBayCruise().applySlotAtmosphere(next);
   elCTimeBtn.textContent = story.slotMeta().short;
 });
 
@@ -234,13 +306,53 @@ function applyCourseScene(): void {
   raceSceneBuilt = true;
 }
 
+function playPendingPostRaceReception(): void {
+  const postEv = story.consumePostRaceWorldEvent();
+  if (!postEv) return;
+  const wf = getWaterfront();
+  if (wf.getLocation() !== 'basin') wf.setLocation('basin');
+  wf.applySlotAtmosphere(story.state.slot);
+  wf.syncCastForCurrentSlot();
+  wf.syncWorldState();
+  worldHud.syncTopBar();
+  wf.triggerPostRaceWorldReception(postEv);
+  if (postEv.autoHomeUpgrade) {
+    audio.uiChime('cash');
+    worldHud.popDelta(`FREE UPGRADE · ${postEv.autoHomeUpgrade.badge}!`, 'pos');
+    worldHud.showToast(
+      `🏆 EARNED FREE LOFT UPGRADE! ${postEv.autoHomeUpgrade.name} unlocked above Bay 7!`,
+      5600
+    );
+    return;
+  }
+  if (postEv.kind === 'win') {
+    audio.uiChime('cash');
+    worldHud.showToast(
+      `🏆 P1 VICTORY! New 3D Gold Cup mounted in your Loft & #40 Pennants hoisted!`,
+      5000
+    );
+  } else if (postEv.kind === 'loss') {
+    audio.uiChime('warn');
+    worldHud.showToast(
+      `🔧 P${postEv.place} Finish — Hull at ${story.state.hullCondition}%! Head to Bay 7 to wrench #40 with Rory.`,
+      5000
+    );
+  } else {
+    audio.uiChime('bond');
+    worldHud.showToast(`🥈 P${postEv.place} Podium Finish! +400 Clout`, 4000);
+  }
+}
+
 // ---------- Mode Switching (Waterfront ⇄ Biscayne Cruise ⇄ Race) ----------
-function enterWaterfrontMode(postRaceBeatId?: string): void {
+function enterWaterfrontMode(postRaceBeatId?: string, withCurtain = true): void {
+  if (withCurtain) flashSceneCurtain(220);
   appMode = 'waterfront';
   activeStoryDuel = null;
+  session.setStoryDuel(null);
   replayPlayer = null;
   showResults = false;
   session.paused = false;
+  hud.clearRadio();
   clearInputs();
   audio.frame(session.pl, 'setup', true, false);
 
@@ -253,52 +365,47 @@ function enterWaterfrontMode(postRaceBeatId?: string): void {
   elCPassBar.hidden = true;
   releaseTurbo();
 
-  const postEv = story.consumePostRaceWorldEvent();
-  if (postEv && !postRaceBeatId && waterfront.getLocation() !== 'basin') {
-    waterfront.setLocation('basin');
+  const wf = getWaterfront();
+  wf.cancelPendingSceneTimers();
+  if (!postRaceBeatId && story.state.pendingPostRaceWorldEvent && wf.getLocation() !== 'basin') {
+    wf.setLocation('basin');
   }
 
-  waterfront.applySlotAtmosphere(story.state.slot);
-  waterfront.syncHeroOutfit(story.state.heroOutfit);
-  waterfront.syncCastForCurrentSlot();
-  waterfront.syncWorldState();
+  wf.applySlotAtmosphere(story.state.slot);
+  wf.syncHeroOutfit(story.state.heroOutfit);
+  wf.syncCastForCurrentSlot();
+  wf.syncWorldState();
   worldHud.setVisible(true);
   worldHud.syncTopBar();
 
   if (postRaceBeatId) {
     worldHud.openStoryBeat(postRaceBeatId);
-  } else if (postEv) {
-    waterfront.triggerPostRaceWorldReception(postEv);
-    if (postEv.kind === 'win') {
-      worldHud.showToast(
-        `🏆 P1 VICTORY! New 3D Gold Cup mounted in your Loft & #40 Pennants hoisted!`,
-        5000
-      );
-    } else if (postEv.kind === 'loss') {
-      worldHud.showToast(
-        `🔧 P${postEv.place} Finish — Hull at ${story.state.hullCondition}%! Head to Bay 7 to wrench #40 with Rory.`,
-        5000
-      );
-    } else {
-      worldHud.showToast(`🥈 P${postEv.place} Podium Finish! +400 Clout`, 4000);
-    }
+  } else {
+    playPendingPostRaceReception();
+    flushPendingSmsBanner();
   }
 }
 
-function enterCruiseMode(passengerOverride?: string | null): void {
+function enterCruiseMode(passengerOverride?: string | null, withCurtain = true): void {
+  if (withCurtain) flashSceneCurtain(240);
   appMode = 'cruise';
   activeStoryDuel = null;
+  session.setStoryDuel(null);
   replayPlayer = null;
   showResults = false;
   session.paused = false;
+  hud.clearRadio();
+  waterfrontInst?.cancelPendingSceneTimers();
   clearInputs();
   audio.frame(session.pl, 'setup', true, false);
 
   const comp =
     passengerOverride !== undefined
       ? passengerOverride
-      : waterfront.getCompanionId() || (waterfront.getLocation() === 'home' ? story.state.homeGuestId : null);
-  bayCruise.setPassenger(comp ?? null);
+      : waterfrontInst?.getCompanionId() ||
+        (waterfrontInst?.getLocation() === 'home' ? story.state.homeGuestId : null);
+  const bc = getBayCruise();
+  bc.setPassenger(comp ?? null);
 
   document.getElementById('hud')!.hidden = true;
   document.getElementById('setup')!.hidden = true;
@@ -310,36 +417,41 @@ function enterCruiseMode(passengerOverride?: string | null): void {
   elCPassBar.hidden = true;
   elCDockWrap.hidden = true;
   cruiseNearbyDock = null;
+  cruiseTurboQuipCd = 0;
+  cruisePerimeterWarnCd = 0;
 
-  bayCruise.enterFrom(waterfront.getLocation(), story.state.heroOutfit, story.state.slot);
+  bc.enterFrom(waterfrontInst ? waterfrontInst.getLocation() : 'basin', story.state.heroOutfit, story.state.slot);
   renderCruisePassBar();
-  const activePass = bayCruise.getPassenger();
+  const activePass = bc.getPassenger();
   if (activePass) {
-    const c = story.getCast(activePass);
-    if (c) showCruiseFlash(`${c.name.toUpperCase()} RIDING #40 WITH YOU!`, 2400);
+    showCruiseFlash(story.getCruiseQuip(activePass, 'launch'), 2500);
   }
 }
 
 function dockFromCruise(loc: WorldLocationId): void {
+  const bc = getBayCruise();
+  const wf = getWaterfront();
   const dockLabels: Record<WorldLocationId, string> = {
     basin: 'The Basin Home Pier',
     sandbar: 'Haulover Sandbar & Gold Coast 115',
     stiltsville: "Stiltsville · Boyd's Offshore Deck",
     home: `Your ${story.homeTierMeta().name} Canal Slip`,
   };
-  const passId = bayCruise.getPassenger();
-  const realCruise = bayCruise.distanceTraveled >= 35 || bayCruise.isInsideDock(loc);
+  const passId = bc.getPassenger();
+  const realCruise = bc.distanceTraveled >= 35 || (loc !== bc.originDockId && bc.isInsideDock(loc));
   const rideMsg = realCruise ? story.recordCruiseRide(passId, dockLabels[loc]) : null;
   if (passId) {
     if (loc === 'home') {
       story.setHomeGuest(passId);
     } else {
-      waterfront.setCompanion(passId, `"Best ride on Biscayne — let's check this deck out!"`);
+      wf.setCompanion(passId, `"Best ride on Biscayne — let's check this deck out!"`);
     }
   }
-  waterfront.setLocation(loc);
+  audio.uiChime('dock');
+  wf.setLocation(loc);
   enterWaterfrontMode();
-  worldHud.showToast(rideMsg || `Docked at ${dockLabels[loc]}`, 4000);
+  const quip = passId && realCruise ? story.getCruiseQuip(passId, 'dock') : null;
+  worldHud.showToast(rideMsg || quip || `Docked at ${dockLabels[loc]}`, 4200);
 }
 
 function enterRaceSetupMode(siteId?: string): void {
@@ -347,9 +459,11 @@ function enterRaceSetupMode(siteId?: string): void {
   activeStoryDuel = null;
   session.setStoryDuel(null);
   raceOutcomeRecorded = false;
+  lastFinishSummary = undefined;
   replayPlayer = null;
   showResults = false;
   session.paused = false;
+  hud.clearRadio();
   clearInputs();
   worldHud.setVisible(false);
   elCruiseHud.hidden = true;
@@ -370,12 +484,15 @@ function enterRaceSetupMode(siteId?: string): void {
 }
 
 function launchStoryDuelRace(duel: ActiveStoryDuel): void {
+  flashSceneCurtain(240);
   appMode = 'race';
   activeStoryDuel = duel;
   raceOutcomeRecorded = false;
+  lastFinishSummary = undefined;
   replayPlayer = null;
   showResults = false;
   session.paused = false;
+  hud.clearRadio();
   clearInputs();
   worldHud.setVisible(false);
   elCruiseHud.hidden = true;
@@ -513,8 +630,13 @@ let pinThumb = '';
 function captureThumb(): string {
   try {
     if (appMode === 'race') renderer.render(raceScene, raceCam.camera);
-    else if (appMode === 'cruise') renderer.render(bayCruise.scene, bayCruise.camera);
-    else renderer.render(waterfront.scene, waterfront.camera);
+    else if (appMode === 'cruise') {
+      const bc = getBayCruise();
+      renderer.render(bc.scene, bc.camera);
+    } else {
+      const wf = getWaterfront();
+      renderer.render(wf.scene, wf.camera);
+    }
     const c = document.createElement('canvas');
     const tw = 360;
     const th = Math.round((tw * glCanvas.height) / Math.max(1, glCanvas.width));
@@ -575,7 +697,9 @@ elPinOverlay.addEventListener('pointerdown', e => {
   pinWorld =
     appMode === 'race'
       ? raceCam.pickWorld(nx, ny, raceScene)
-      : { x: +waterfront.heroX.toFixed(1), y: 0, z: +waterfront.heroZ.toFixed(1) };
+      : appMode === 'cruise'
+        ? { x: +getBayCruise().skiX.toFixed(1), y: 0, z: +getBayCruise().skiZ.toFixed(1) }
+        : { x: +getWaterfront().heroX.toFixed(1), y: 0, z: +getWaterfront().heroZ.toFixed(1) };
 
   elPinCrosshair.style.left = `${x}px`;
   elPinCrosshair.style.top = `${y}px`;
@@ -616,7 +740,8 @@ elPinSubmit.addEventListener('click', async () => {
 
 // ---------- Step 1 World HUD Callbacks ----------
 function engageNpc(npcId: string): void {
-  const storyBeat = story.storyBeatForNpc(npcId, waterfront.getLocation());
+  const wf = getWaterfront();
+  const storyBeat = story.storyBeatForNpc(npcId, wf.getLocation());
   if (storyBeat) {
     worldHud.openStoryBeat(storyBeat.id);
     return;
@@ -625,45 +750,57 @@ function engageNpc(npcId: string): void {
 }
 
 function runHomeAction(action: 'couch' | 'drinks' | 'music' | 'balcony' | 'sleep'): void {
+  const wf = getWaterfront();
   const res = story.runHomeActivity(action);
-  waterfront.syncWorldState();
+  wf.syncWorldState();
   worldHud.syncTopBar();
 
   if (action === 'couch') {
-    waterfront.startCouchScene(res.guestLine);
+    wf.startCouchScene(res.guestLine);
+    audio.uiChime('bond');
+    worldHud.popDelta(story.state.homeGuestId ? 'Bond +5 · Energy +18%' : 'Energy +18%', 'pos');
     worldHud.showToast(res.msg, 4200);
     return;
   }
   if (action === 'drinks') {
-    waterfront.endSeatedScene();
-    waterfront.teleportHero(1.85, -1.15, 1.55);
+    wf.endSeatedScene();
+    wf.teleportHero(1.85, -1.15, 1.55);
     const guestId = story.state.homeGuestId;
     if (guestId) {
-      waterfront.triggerNpcReaction(guestId, 'hype', res.guestLine || `"Cheers to #40!"`);
+      wf.triggerNpcReaction(guestId, 'hype', res.guestLine || `"Cheers to #40!"`);
     }
+    audio.uiChime('bond');
+    worldHud.popDelta(guestId ? 'Bond +4 · Trust +5' : 'Energy +20%', 'pos');
     worldHud.showToast(res.msg, 4200);
     return;
   }
   if (action === 'music') {
-    const playing = waterfront.toggleHomeMusic(res.guestLine);
+    const playing = wf.toggleHomeMusic(res.guestLine);
+    audio.uiChime(playing ? 'bond' : 'click');
+    if (playing) worldHud.popDelta('+90 Clout · Vinyl Spin', 'pos');
     worldHud.showToast(playing ? res.msg : 'Turntable paused · Quiet bay breeze', 3800);
     return;
   }
   if (action === 'balcony') {
-    waterfront.endSeatedScene();
-    waterfront.teleportHero(0.0, 5.2, 0.0);
+    wf.endSeatedScene();
+    wf.teleportHero(0.0, 5.2, 0.0);
     const guestId = story.state.homeGuestId;
     if (guestId && res.guestLine) {
-      waterfront.triggerNpcReaction(guestId, 'flirt', res.guestLine);
+      wf.triggerNpcReaction(guestId, 'flirt', res.guestLine);
     }
+    audio.uiChime('bond');
+    if (guestId) worldHud.popDelta('Terrace · Bond +4', 'pos');
     worldHud.showToast(res.msg, 4000);
     return;
   }
   // action === 'sleep' — Woke up at Dawn (Day + 1)!
-  waterfront.endSeatedScene();
-  waterfront.applySlotAtmosphere(story.state.slot);
-  waterfront.syncCastForCurrentSlot();
-  waterfront.teleportHero(-1.2, -3.4, 0.15);
+  flashSceneCurtain(300);
+  wf.endSeatedScene();
+  wf.applySlotAtmosphere(story.state.slot);
+  wf.syncCastForCurrentSlot();
+  wf.teleportHero(-1.2, -3.4, 0.15);
+  audio.uiChime('dock');
+  worldHud.popDelta(`Day ${story.state.day} Dawn · Energy 100%`, 'pos');
   worldHud.syncTopBar();
   worldHud.showToast(res.msg, 4800);
   if (res.morningBeat) {
@@ -672,24 +809,29 @@ function runHomeAction(action: 'couch' | 'drinks' | 'music' | 'balcony' | 'sleep
 }
 
 function engageHotspot(id: string): void {
+  const wf = getWaterfront();
   if (id === 'stand_up_couch') {
-    waterfront.endSeatedScene();
+    wf.endSeatedScene();
     return;
   }
   if (id === 'board_companion_cruise') {
     const comp =
-      waterfront.getCompanionId() || (waterfront.getLocation() === 'home' ? story.state.homeGuestId : null);
+      wf.getCompanionId() || (wf.getLocation() === 'home' ? story.state.homeGuestId : null);
     if (comp) {
-      waterfront.boardSkiTogether(comp, `"Hop on #40 — Biscayne's wide open!"`, pid => enterCruiseMode(pid));
+      wf.boardSkiTogether(comp, `"Hop on #40 — Biscayne's wide open!"`, pid => enterCruiseMode(pid));
     } else {
       enterCruiseMode();
     }
   } else if (id === 'home_door') {
-    waterfront.setLocation('home');
+    flashSceneCurtain(220);
+    audio.uiChime('dock');
+    wf.setLocation('home');
     worldHud.syncTopBar();
     worldHud.showToast(`🏠 Welcome home · ${story.homeTierMeta().name}`, 3800);
   } else if (id === 'home_exit') {
-    waterfront.setLocation('basin', { x: -7.2, z: -11.2, yaw: 0 });
+    flashSceneCurtain(220);
+    audio.uiChime('dock');
+    wf.setLocation('basin', { x: -7.2, z: -11.2, yaw: 0 });
     worldHud.syncTopBar();
     worldHud.showToast('Stepped out onto Bay 7 & The Basin Pier', 3200);
   } else if (id === 'home_couch') {
@@ -698,6 +840,8 @@ function engageHotspot(id: string): void {
     runHomeAction('drinks');
   } else if (id === 'home_music') {
     runHomeAction('music');
+  } else if (id === 'home_balcony') {
+    runHomeAction('balcony');
   } else if (id === 'home_bed') {
     runHomeAction('sleep');
   } else if (id === 'home_dinner') {
@@ -705,11 +849,14 @@ function engageHotspot(id: string): void {
     if (guestId) {
       const din = story.inviteToDinner(guestId);
       if (din.ok) {
+        audio.uiChime('bond');
+        worldHud.popDelta('-$45 · Balcony Dinner', 'pos');
         worldHud.showToast(din.msg, 3600);
-        waterfront.startDinnerScene(guestId, din.openingLine, () => {
+        wf.startDinnerScene(guestId, din.openingLine, () => {
           worldHud.openDinnerMenu(guestId, din.openingLine);
         });
       } else {
+        audio.uiChime('warn');
         worldHud.showToast(din.msg, 3800);
       }
     } else {
@@ -727,8 +874,11 @@ function engageHotspot(id: string): void {
   } else if (id === 'bay7') {
     if ((story.state.hullCondition ?? 100) < 92) {
       const r = story.wrenchHullAtBay7();
-      waterfront.syncWorldState();
-      waterfront.celebrateNearbyCrowd(`"#40 hull & intake dialed back to 100%!"`);
+      syncRaceGarage();
+      wf.syncWorldState();
+      wf.celebrateNearbyCrowd(`"#40 hull & intake dialed back to 100%!"`);
+      audio.uiChime('cash');
+      worldHud.popDelta('Hull 100% · Rory +5', 'pos');
       worldHud.syncTopBar();
       worldHud.showToast(r.msg, 4600);
     } else {
@@ -739,14 +889,22 @@ function engageHotspot(id: string): void {
   } else if (id === 'gate') {
     worldHud.openPhone('map');
   } else if (id === 'sb_basin') {
-    waterfront.setLocation('basin');
+    flashSceneCurtain(220);
+    audio.uiChime('dock');
+    wf.setLocation('basin');
     worldHud.syncTopBar();
     worldHud.showToast('Docked back at The Basin Home Pier');
   } else if (id === 'sb_race') {
     enterRaceSetupMode('daytona');
   } else if (id === 'sb_tiki') {
-    const r = story.buySandbarRound(waterfront.presentCastIds());
-    if (r.ok) waterfront.celebrateNearbyCrowd(`"Champagne round on #40!"`);
+    const r = story.buySandbarRound(wf.presentCastIds());
+    if (r.ok) {
+      wf.celebrateNearbyCrowd(`"Champagne round on #40!"`);
+      audio.uiChime('cash');
+      worldHud.popDelta('-$120 · +240 Clout', 'pos');
+    } else {
+      audio.uiChime('warn');
+    }
     worldHud.syncTopBar();
     worldHud.showToast(r.msg, 4200);
   } else if (id === 'sb_cabana') {
@@ -755,9 +913,10 @@ function engageHotspot(id: string): void {
     const cur = story.state.slot;
     const next: SlotId = cur === 'a' ? 'e' : cur === 'e' ? 'n' : 'a';
     story.setSlot(next);
-    waterfront.applySlotAtmosphere(next);
-    waterfront.syncCastForCurrentSlot();
-    waterfront.celebrateNearbyCrowd(`"Turn the Gold Coast decks up!"`);
+    wf.applySlotAtmosphere(next);
+    wf.syncCastForCurrentSlot();
+    wf.celebrateNearbyCrowd(`"Turn the Gold Coast decks up!"`);
+    audio.uiChime('click');
     worldHud.syncTopBar();
     worldHud.showToast(`Gold Coast 115 · ${story.slotMeta().label} Party Vibe`);
   } else if (id === 'st_cruise') {
@@ -765,16 +924,22 @@ function engageHotspot(id: string): void {
   } else if (id === 'st_race') {
     enterRaceSetupMode('bayou');
   } else if (id === 'st_poker') {
-    const r = story.playStiltsvillePoker(waterfront.presentCastIds());
-    if (r.ok) waterfront.celebrateNearbyCrowd(`"High-roller hand on Boyd's deck!"`);
+    const r = story.playStiltsvillePoker(wf.presentCastIds());
+    if (r.ok) {
+      wf.celebrateNearbyCrowd(`"High-roller hand on Boyd's deck!"`);
+      audio.uiChime('cash');
+    } else {
+      audio.uiChime('warn');
+    }
     worldHud.syncTopBar();
     worldHud.showToast(r.msg, 4400);
   } else if (id === 'st_bar') {
     const order: SlotId[] = ['m', 'a', 'e', 'n'];
     const next = order[(order.indexOf(story.state.slot) + 1) % order.length];
     story.setSlot(next);
-    waterfront.applySlotAtmosphere(next);
-    waterfront.syncCastForCurrentSlot();
+    wf.applySlotAtmosphere(next);
+    wf.syncCastForCurrentSlot();
+    audio.uiChime('click');
     worldHud.syncTopBar();
     worldHud.showToast(`Stiltsville · ${story.slotMeta().label} Offshore Vibe`);
   } else if (id === 'st_mirror') {
@@ -790,22 +955,25 @@ const worldHud = new WorldHud(story, {
     enterCruiseMode();
   },
   onLaunchStoryRace(duel, speakerId) {
-    const rivalId = speakerId || 'nico';
-    const rivalName = story.getCast(rivalId)?.name || 'Rival';
+    const rivalId = duel.rivalId || speakerId || 'nico';
+    const rivalName = story.getCast(rivalId)?.name || duel.rivalName || 'Rival';
     worldHud.showToast(`${rivalName} is heading to the #40 Launch Slip!`, 2400);
-    waterfront.startDuelSprintToSlip(rivalId, `"Last one to the slip eats wake!"`, () => {
+    getWaterfront().startDuelSprintToSlip(rivalId, `"Last one to the slip eats wake!"`, () => {
       launchStoryDuelRace(duel);
     });
   },
   onWalkTo(x, z, npcId) {
-    const ang = Math.atan2(waterfront.heroX - x, waterfront.heroZ - z);
-    waterfront.walkToPoint(x + Math.sin(ang) * 1.5, z + Math.cos(ang) * 1.5, npcId);
+    const wf = getWaterfront();
+    const ang = Math.atan2(wf.heroX - x, wf.heroZ - z);
+    wf.walkToPoint(x + Math.sin(ang) * 1.5, z + Math.cos(ang) * 1.5, npcId);
   },
   onTeleportTo(x, z) {
-    waterfront.teleportHero(x, z);
+    getWaterfront().teleportHero(x, z);
   },
   onSwitchLocation(loc, spawn) {
-    waterfront.setLocation(loc, spawn);
+    flashSceneCurtain(220);
+    audio.uiChime('dock');
+    getWaterfront().setLocation(loc, spawn);
     worldHud.syncTopBar();
     worldHud.showToast(
       loc === 'home'
@@ -818,39 +986,40 @@ const worldHud = new WorldHud(story, {
     );
   },
   getLocation() {
-    return waterfront.getLocation();
+    return waterfrontInst ? waterfrontInst.getLocation() : 'basin';
   },
   getActiveCast() {
-    return waterfront.activeCastList();
+    return waterfrontInst ? waterfrontInst.activeCastList() : [];
   },
   onSelectHeroOutfit(outfit: HeroOutfitId) {
-    waterfront.syncHeroOutfit(outfit);
-    bayCruise.syncHeroOutfit(outfit);
+    if (waterfrontInst) waterfrontInst.syncHeroOutfit(outfit);
+    if (bayCruiseInst) bayCruiseInst.syncHeroOutfit(outfit);
   },
   onStylePreviewChange(active, pose) {
-    waterfront.setStylePreview(active, pose);
+    if (waterfrontInst || active) getWaterfront().setStylePreview(active, pose);
     if (active) clearInputs();
   },
   onStyleSpinToggle() {
-    return waterfront.toggleStyleSpin();
+    return getWaterfront().toggleStyleSpin();
   },
   onTalkStart(npcId) {
-    waterfront.setTalkTarget(npcId);
+    getWaterfront().setTalkTarget(npcId);
     clearInputs();
   },
   onTalkEnd() {
-    waterfront.setTalkTarget(null);
+    waterfrontInst?.setTalkTarget(null);
   },
   onNpcReaction(npcId, kind, bubbleText) {
-    waterfront.triggerNpcReaction(npcId, kind, bubbleText);
+    waterfrontInst?.triggerNpcReaction(npcId, kind, bubbleText);
   },
   onNpcWalkOut(npcId, bubbleText) {
-    waterfront.walkOffNpc(npcId, bubbleText);
+    waterfrontInst?.walkOffNpc(npcId, bubbleText);
   },
   onStartHangoutWalk(npcId, bubbleText, morningBeat) {
-    waterfront.applySlotAtmosphere(story.state.slot);
-    waterfront.startEscortHangout(npcId, bubbleText, () => {
-      waterfront.syncCastForCurrentSlot();
+    const wf = getWaterfront();
+    wf.applySlotAtmosphere(story.state.slot);
+    wf.startEscortHangout(npcId, bubbleText, () => {
+      wf.syncCastForCurrentSlot();
       if (morningBeat) {
         worldHud.openCustomBeat(morningBeat);
       }
@@ -858,28 +1027,34 @@ const worldHud = new WorldHud(story, {
   },
   onStartDinnerScene(npcId, openingLine) {
     clearInputs();
-    waterfront.startDinnerScene(npcId, openingLine, () => {
+    getWaterfront().startDinnerScene(npcId, openingLine, () => {
       worldHud.openDinnerMenu(npcId, openingLine);
     });
   },
   onSeatedToast(bubbleText) {
-    waterfront.triggerSeatedToast(bubbleText);
+    waterfrontInst?.triggerSeatedToast(bubbleText);
   },
   onEndSeatedScene() {
-    waterfront.endSeatedScene();
+    waterfrontInst?.endSeatedScene();
   },
   onRunHomeAction(action) {
     runHomeAction(action);
   },
   onUpgradeHome() {
+    const prevTier = story.state.homeTier || 1;
     const r = story.upgradeHome();
-    waterfront.syncWorldState();
+    getWaterfront().syncWorldState();
     worldHud.syncTopBar();
+    audio.uiChime(r.ok && (story.state.homeTier || 1) > prevTier ? 'cash' : 'warn');
+    if (r.ok && (story.state.homeTier || 1) > prevTier) {
+      worldHud.popDelta(`Upgraded · Tier ${story.state.homeTier}/3!`, 'pos');
+    }
     worldHud.showToast(r.msg, 4600);
   },
   onRefreshHomeGuest() {
-    waterfront.syncWorldState();
-    waterfront.syncCastForCurrentSlot();
+    const wf = getWaterfront();
+    wf.syncWorldState();
+    wf.syncCastForCurrentSlot();
     worldHud.syncTopBar();
     const gName = story.state.homeGuestId ? story.getCast(story.state.homeGuestId)?.name || 'Guest' : 'Loft';
     worldHud.showToast(`🚪 ${gName} welcomed upstairs into your ${story.homeTierMeta().name}!`, 3800);
@@ -887,7 +1062,7 @@ const worldHud = new WorldHud(story, {
   onBuyPart(idx: number) {
     const r = story.buyPart(idx);
     syncRaceGarage();
-    waterfront.syncWorldState();
+    waterfrontInst?.syncWorldState();
     worldHud.syncTopBar();
     return r;
   },
@@ -899,33 +1074,36 @@ const worldHud = new WorldHud(story, {
   onWrenchHull() {
     const r = story.wrenchHullAtBay7();
     syncRaceGarage();
-    waterfront.syncWorldState();
+    waterfrontInst?.syncWorldState();
     worldHud.syncTopBar();
     return r;
   },
   onInviteCompanion(npcId, boardSkiNow) {
+    const wf = getWaterfront();
     if (!npcId) {
-      waterfront.setCompanion(null);
+      wf.setCompanion(null);
       return;
     }
     const c = story.getCast(npcId);
     if (boardSkiNow) {
       worldHud.showToast(`Heading to Miami #40 with ${c?.name || npcId}…`, 2400);
-      waterfront.boardSkiTogether(npcId, `"Let's go — Miami #40 is ours!"`, pid => enterCruiseMode(pid));
+      wf.boardSkiTogether(npcId, `"Let's go — Miami #40 is ours!"`, pid => enterCruiseMode(pid));
     } else {
-      waterfront.setCompanion(npcId, `"Lead the way — I'm right with you."`);
+      wf.setCompanion(npcId, `"Lead the way — I'm right with you."`);
       worldHud.showToast(`${c?.name || npcId} is walking with you · Head to #40 to ride together!`, 3800);
     }
   },
   getCompanionId() {
-    return waterfront.getCompanionId();
+    return waterfrontInst ? waterfrontInst.getCompanionId() : null;
   },
   onFocusBeatSpeaker(npcId, bubbleText) {
-    return waterfront.focusSpeakerForBeat(npcId, bubbleText);
+    return waterfrontInst ? waterfrontInst.focusSpeakerForBeat(npcId, bubbleText) : false;
   },
   onSlotChanged(slot: SlotId) {
-    waterfront.applySlotAtmosphere(slot);
-    waterfront.syncCastForCurrentSlot();
+    if (waterfrontInst) {
+      waterfrontInst.applySlotAtmosphere(slot);
+      waterfrontInst.syncCastForCurrentSlot();
+    }
   },
   onTriggerContext(ctx: NearbyContext) {
     if (ctx.kind === 'npc') engageNpc(ctx.id);
@@ -934,33 +1112,91 @@ const worldHud = new WorldHud(story, {
   onObjectiveTap() {
     const obj = story.getObjective();
     const targetLoc = obj.targetLocation || 'basin';
-    if (waterfront.getLocation() !== targetLoc) {
-      waterfront.setLocation(targetLoc);
+    const wf = getWaterfront();
+    if (wf.getLocation() !== targetLoc) {
+      flashSceneCurtain(220);
+      wf.setLocation(targetLoc);
       worldHud.syncTopBar();
     }
     if (obj.targetNpcId) {
-      const liveNpc = waterfront.activeCastList().find(p => p.cast.id === obj.targetNpcId);
+      const liveNpc = wf.activeCastList().find(p => p.cast.id === obj.targetNpcId);
       const tx = liveNpc ? liveNpc.spot.x : obj.targetSpot?.x ?? 0;
       const tz = liveNpc ? liveNpc.spot.z : obj.targetSpot?.z ?? 3;
-      const d = Math.hypot(tx - waterfront.heroX, tz - waterfront.heroZ);
+      const d = Math.hypot(tx - wf.heroX, tz - wf.heroZ);
       if (d < 3.4) engageNpc(obj.targetNpcId);
-      else waterfront.walkToPoint(tx, tz - 1.5, obj.targetNpcId);
+      else wf.walkToPoint(tx, tz - 1.5, obj.targetNpcId);
     } else if (obj.beatId) {
       worldHud.openStoryBeat(obj.beatId);
     } else if (obj.targetSpot) {
-      waterfront.walkToPoint(obj.targetSpot.x, obj.targetSpot.z, undefined, 'launch');
+      wf.walkToPoint(obj.targetSpot.x, obj.targetSpot.z, undefined, 'launch');
     }
   },
   onOpenReport() {
     openReportOverlay();
   },
+  onSyncWorld() {
+    syncRaceGarage();
+    if (waterfrontInst) {
+      waterfrontInst.syncWorldState();
+      waterfrontInst.syncCastForCurrentSlot();
+    }
+    worldHud.syncTopBar();
+  },
+  onStoryReset() {
+    activeStoryDuel = null;
+    session.setStoryDuel(null);
+    lastFinishSummary = undefined;
+    syncRaceGarage();
+    if (waterfrontInst) {
+      waterfrontInst.cancelPendingSceneTimers();
+      waterfrontInst.endSeatedScene();
+      waterfrontInst.setCompanion(null);
+      waterfrontInst.setLocation('basin');
+      waterfrontInst.applySlotAtmosphere(story.state.slot);
+      waterfrontInst.syncHeroOutfit(story.state.heroOutfit);
+      waterfrontInst.syncCastForCurrentSlot();
+      waterfrontInst.syncWorldState();
+    }
+    bayCruiseInst?.setPassenger(null);
+    worldHud.syncTopBar();
+  },
+  onToggleSound() {
+    session.configure({ sound: !session.cfg.sound });
+    audio.setEnabled(session.cfg.sound);
+    saveCfg(session.cfg);
+    hud.rebuildSetup(session);
+    return session.cfg.sound;
+  },
+  isSoundEnabled() {
+    return session.cfg.sound;
+  },
+  onChime(kind) {
+    audio.uiChime(kind);
+  },
 });
 
 story.onSceneClose(() => {
-  waterfront.applySlotAtmosphere(story.state.slot);
-  waterfront.syncCastForCurrentSlot();
-  waterfront.syncWorldState();
+  if (waterfrontInst) {
+    waterfrontInst.applySlotAtmosphere(story.state.slot);
+    waterfrontInst.syncCastForCurrentSlot();
+    waterfrontInst.syncWorldState();
+  }
   worldHud.syncTopBar();
+  if (appMode === 'waterfront' && !worldHud.isOverlayOpen()) {
+    if (story.state.pendingPostRaceWorldEvent) {
+      playPendingPostRaceReception();
+    }
+    flushPendingSmsBanner();
+  }
+});
+
+story.onInboxMessage(msg => {
+  if (appMode === 'waterfront' && !worldHud.isOverlayOpen()) {
+    worldHud.showSmsBanner(msg);
+    audio.uiChime('sms');
+  } else {
+    pendingSmsBanner = msg;
+  }
 });
 
 // ---------- Step 0 Race HUD Callbacks ----------
@@ -999,8 +1235,8 @@ const hud = new RaceHud({
   },
   onToggleSound() {
     session.configure({ sound: !session.cfg.sound });
-    audio.enabled = session.cfg.sound;
-    if (audio.enabled) audio.wake();
+    audio.setEnabled(session.cfg.sound);
+    worldHud.syncSoundBtn(session.cfg.sound);
     saveCfg(session.cfg);
     hud.rebuildSetup(session);
   },
@@ -1024,6 +1260,12 @@ const hud = new RaceHud({
     hud.syncScreens(session, showResults);
   },
   onRestart() {
+    if (activeStoryDuel && raceOutcomeRecorded) {
+      activeStoryDuel = null;
+      session.setStoryDuel(null);
+      enterRaceSetupMode();
+      return;
+    }
     syncRaceGarage();
     raceOutcomeRecorded = false;
     startFreshRace(undefined, activeStoryDuel?.laps);
@@ -1042,7 +1284,7 @@ document.getElementById('pauseWaterfrontBtn')!.addEventListener('click', () => e
 document.getElementById('resWaterfrontBtn')!.addEventListener('click', () => {
   const duel = activeStoryDuel;
   if (duel) {
-    const won = session.place() === 1;
+    const won = isStoryDuelWon(duel);
     enterWaterfrontMode((won ? duel.winBeatId : duel.loseBeatId) || undefined);
   } else {
     enterWaterfrontMode();
@@ -1054,7 +1296,11 @@ function startFreshRace(seed?: number, lapsOverride?: number): void {
   worldHud.setVisible(false);
   replayPlayer = null;
   showResults = false;
+  lastFinishSummary = undefined;
+  lastRubRadioAt = -10;
+  holeshotRadioFired = false;
   autoDeltaLast = 0;
+  hud.clearRadio();
   clearInputs();
   session.startCountdown(seed);
   if (typeof lapsOverride === 'number' && lapsOverride >= 1) {
@@ -1065,6 +1311,14 @@ function startFreshRace(seed?: number, lapsOverride?: number): void {
   hud.syncScreens(session, false);
   audio.init();
   audio.wake();
+  if (activeStoryDuel) {
+    hud.showRadio(
+      activeStoryDuel.rivalName.toUpperCase(),
+      `"Hold your line off the band, #40 — first to the buoy owns the bay."`,
+      session.clock,
+      3.6
+    );
+  }
 }
 
 // ---------- Unified Pointer & Keyboard Listeners ----------
@@ -1123,6 +1377,7 @@ glCanvas.addEventListener('pointerdown', e => {
 
 window.addEventListener('pointermove', e => {
   if (appMode === 'waterfront') {
+    const wf = getWaterfront();
     if (wJoyPtr && wJoyPtr.id === e.pointerId) {
       wJoyPtr.x = e.clientX;
       wJoyPtr.y = e.clientY;
@@ -1133,9 +1388,9 @@ window.addEventListener('pointermove', e => {
       wOrbitPtr.x = e.clientX;
       wOrbitPtr.y = e.clientY;
       if (worldHud.isStylePreviewOpen()) {
-        waterfront.nudgeStyleSpin(dx * 0.012);
+        wf.nudgeStyleSpin(dx * 0.012);
       } else if (wOrbitPtr.moved > 8) {
-        waterfront.orbitBy(dx, dy);
+        wf.orbitBy(dx, dy);
       }
     }
     return;
@@ -1147,6 +1402,7 @@ window.addEventListener('pointermove', e => {
 
 const endPtr = (e: PointerEvent) => {
   if (appMode === 'waterfront') {
+    const wf = getWaterfront();
     if (wJoyPtr && wJoyPtr.id === e.pointerId) {
       const moved = Math.hypot(wJoyPtr.x - wJoyPtr.x0, wJoyPtr.y - wJoyPtr.y0);
       const sx = wJoyPtr.x0;
@@ -1155,7 +1411,7 @@ const endPtr = (e: PointerEvent) => {
       worldHud.setJoystick(false);
       // Short tap even in left zone acts as Tap-to-Walk / Tap-to-Talk!
       if (moved < 10 && !worldHud.isOverlayOpen()) {
-        const hit = waterfront.handleTap(sx / Math.max(1, width), sy / Math.max(1, height));
+        const hit = wf.handleTap(sx / Math.max(1, width), sy / Math.max(1, height));
         if (hit.kind === 'npc' && hit.id) engageNpc(hit.id);
         else if (hit.kind === 'hotspot' && hit.id) engageHotspot(hit.id);
       }
@@ -1167,7 +1423,7 @@ const endPtr = (e: PointerEvent) => {
       const sy = wOrbitPtr.y0;
       wOrbitPtr = null;
       if (moved < 12 && dtTap < 340 && !worldHud.isOverlayOpen()) {
-        const hit = waterfront.handleTap(sx / Math.max(1, width), sy / Math.max(1, height));
+        const hit = wf.handleTap(sx / Math.max(1, width), sy / Math.max(1, height));
         if (hit.kind === 'npc' && hit.id) engageNpc(hit.id);
         else if (hit.kind === 'hotspot' && hit.id) engageHotspot(hit.id);
       }
@@ -1189,7 +1445,7 @@ window.addEventListener('keydown', e => {
       return;
     }
     if (appMode === 'cruise') {
-      dockFromCruise(waterfront.getLocation());
+      dockFromCruise(waterfrontInst ? waterfrontInst.getLocation() : 'basin');
       return;
     }
     if (appMode === 'waterfront') {
@@ -1231,7 +1487,7 @@ window.addEventListener('keydown', e => {
     else if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') keys.up = true;
     else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') keys.down = true;
     else if (e.key === 'e' || e.key === 'E' || e.key === ' ') {
-      const ctx = waterfront.getNearbyContext();
+      const ctx = getWaterfront().getNearbyContext();
       if (ctx) {
         if (ctx.kind === 'npc') engageNpc(ctx.id);
         else engageHotspot(ctx.id);
@@ -1286,11 +1542,11 @@ if (appMode === 'race') {
   hud.syncScreens(session, false);
   worldHud.setVisible(false);
 } else if (appMode === 'cruise') {
-  enterCruiseMode();
+  enterCruiseMode(undefined, false);
 } else {
-  enterWaterfrontMode();
+  enterWaterfrontMode(undefined, false);
   if (bootLocParam === 'sandbar' || bootLocParam === 'stiltsville' || bootLocParam === 'home') {
-    waterfront.setLocation(bootLocParam);
+    getWaterfront().setLocation(bootLocParam);
     worldHud.syncTopBar();
   }
 }
@@ -1306,7 +1562,33 @@ function runStep(stepInp: PlayerInput): void {
   for (const ev of events) {
     hud.handleEvent(ev, session.clock);
     audio.handleEvent(ev);
-    if (ev.kind === 'buzz') {
+    if (ev.kind === 'flash' && ev.text.includes('HOLESHOT') && !holeshotRadioFired) {
+      holeshotRadioFired = true;
+      hud.showRadio(
+        'RORY · BAY 7 RADIO',
+        '"CLEAN HOLESHOT! Keep #40 pinned on the inside buoy!"',
+        session.clock,
+        3.8
+      );
+    } else if (ev.kind === 'rub' && session.clock - lastRubRadioAt > 6) {
+      lastRubRadioAt = session.clock;
+      const who = activeStoryDuel ? activeStoryDuel.rivalName.toUpperCase() : 'PACK RADIO';
+      hud.showRadio(
+        who,
+        activeStoryDuel
+          ? '"Watch the gunwale, privateer — you are in my wash!"'
+          : '"Rubbing hulls on the apex — keep her upright!"',
+        session.clock,
+        3.0
+      );
+    } else if (ev.kind === 'white_flag') {
+      hud.showRadio(
+        'RORY · BAY 7 RADIO',
+        '"WHITE FLAG! One lap left — empty the tank!"',
+        session.clock,
+        4.0
+      );
+    } else if (ev.kind === 'buzz') {
       try {
         navigator.vibrate?.(ev.ms);
       } catch {}
@@ -1316,24 +1598,55 @@ function runStep(stepInp: PlayerInput): void {
         raceOutcomeRecorded = true;
         const duel = activeStoryDuel;
         if (!duel) saveCfg(session.cfg);
+        const duelWon = duel ? isStoryDuelWon(duel) : undefined;
         const trophyKey = duel
           ? duel.winBeatId === 'open_dawn_win'
             ? 'dawn_duel'
             : duel.siteId
           : session.site.id;
         const res = story.recordRaceResult(ev.place, !!duel, session.site.id, trophyKey, duel?.rivalId);
+        if (duel && duelWon && ev.place > 1 && story.state.ultimatums?.length) {
+          story.state.ultimatums = story.state.ultimatums.filter(
+            u => !(u.demand === 'beat' && u.who === duel.rivalId)
+          );
+          story.save();
+        }
+        let stakeDelta = 0;
         if (duel && !duel.winBeatId && duel.stake > 0) {
-          if (ev.place === 1) {
+          if (duelWon) {
+            stakeDelta = duel.stake;
             story.state.cash += duel.stake;
             story.state.clout += 350;
             story.pushLog(`Won $${duel.stake.toLocaleString()} side action off ${duel.rivalName}!`);
           } else {
             const loss = Math.min(story.state.cash, Math.round(duel.stake * 0.5));
+            stakeDelta = -loss;
             story.state.cash -= loss;
             story.pushLog(`Paid $${loss.toLocaleString()} live-chat duel stake to ${duel.rivalName}.`);
           }
           story.save();
         }
+        lastFinishSummary = duel
+          ? {
+              purse: res.purse,
+              stakeDelta,
+              patrolFee: res.patrolFee,
+              duelWon,
+              rivalName: duel.rivalName,
+              hasStoryBeat: Boolean(duelWon ? duel.winBeatId : duel.loseBeatId),
+              lockRematch: true,
+              bannerText: `${duelWon ? '✓ WON' : '✕ LOST'} DUEL vs ${duel.rivalName.toUpperCase()}${
+                stakeDelta > 0
+                  ? ` · +$${stakeDelta.toLocaleString()}`
+                  : stakeDelta < 0
+                    ? ` · -$${Math.abs(stakeDelta).toLocaleString()}`
+                    : ''
+              }`,
+            }
+          : {
+              purse: res.purse,
+              patrolFee: res.patrolFee,
+            };
         if (res.patrolFee) {
           worldHud.showToast(`🚨 Patrol Heat skimmed -$${res.patrolFee} citation off purse!`, 4200);
         }
@@ -1350,21 +1663,29 @@ function frame(ts: number): void {
 
   if (appMode === 'waterfront') {
     const dt = !elPinOverlay.hidden ? 0 : rawDt;
+    const wf = getWaterfront();
     const { mx, my } = readWaterfrontMove();
-    const res = waterfront.update(dt, mx, my, width, height);
+    const res = wf.update(dt, mx, my, width, height);
     if (res.arrived) {
       if (res.arrived.kind === 'npc') engageNpc(res.arrived.id);
       else engageHotspot(res.arrived.id);
     }
-    renderer.render(waterfront.scene, waterfront.camera);
+    renderer.render(wf.scene, wf.camera);
     lastDraws = renderer.info.render.calls;
-    waterfront.drawOverlay(ovCtx, width, height, dpr);
-    worldHud.updateFrame(waterfront.currentZoneLabel(), waterfront.getNearbyContext(), fpsAvg, lastDraws);
+    const topSafePx = Math.max(
+      122,
+      Math.ceil((document.querySelector('#worldHud .w-top')?.getBoundingClientRect().bottom || 110) + 12)
+    );
+    wf.drawOverlay(ovCtx, width, height, dpr, topSafePx);
+    const ac = wf.getAudioContextInfo();
+    audio.worldFrame(dt, ac.location, ac.musicActive, ac.djProximity01, Boolean(elPinOverlay.hidden));
+    worldHud.updateFrame(wf.currentZoneLabel(), wf.getNearbyContext(), fpsAvg, lastDraws);
     return;
   }
 
   if (appMode === 'cruise') {
     const dt = !elPinOverlay.hidden ? 0 : rawDt;
+    const bc = getBayCruise();
     let touchL = false;
     let touchR = false;
     for (const x of ptrs.values()) {
@@ -1373,13 +1694,19 @@ function frame(ts: number): void {
     }
     const brk = keys.brake || (touchL && touchR) ? 1 : 0;
     const steer = brk ? 0 : (keys.right || touchR ? 1 : 0) - (keys.left || touchL ? 1 : 0);
-    const thr = brk ? 0 : keys.up || touchL || touchR || cruiseTurboBtnDown || keys.turbo ? 1 : 0.65;
+    const thr = brk ? 0 : keys.up || keys.turbo || cruiseTurboBtnDown ? 1 : touchL || touchR ? 0.55 : 0;
     const turbo = keys.turbo || cruiseTurboBtnDown;
 
-    const info = bayCruise.update(dt, steer, thr, brk, turbo, width, height);
-    renderer.render(bayCruise.scene, bayCruise.camera);
+    const info = bc.update(dt, steer, thr, brk, turbo, width, height);
+    renderer.render(bc.scene, bc.camera);
     lastDraws = renderer.info.render.calls;
-    bayCruise.drawOverlay(ovCtx, width, height, dpr);
+    bc.drawOverlay(ovCtx, width, height, dpr);
+    audio.cruiseFrame(info.speedMps, thr, turbo && info.boostPct > 2, info.airFt >= 1, Boolean(elPinOverlay.hidden));
+    if (info.landedStrength) audio.playSplash(info.landedStrength);
+
+    if (cruiseTurboQuipCd > 0) cruiseTurboQuipCd -= dt;
+    if (cruisePerimeterWarnCd > 0) cruisePerimeterWarnCd -= dt;
+    const passId = bc.getPassenger();
 
     elCMph.textContent = String(info.mph);
     elCBoostFill.style.transform = `scaleX(${(info.boostPct / 100).toFixed(2)})`;
@@ -1391,7 +1718,19 @@ function frame(ts: number): void {
     }
     if (info.stuntBonus) {
       story.awardCruiseStunt(info.stuntBonus.feet, info.stuntBonus.cash);
-      showCruiseFlash(`BIG AIR · ${info.stuntBonus.feet} FT · +$${info.stuntBonus.cash}!`, 2600);
+      audio.uiChime('cash');
+      showCruiseFlash(
+        passId
+          ? `${story.getCruiseQuip(passId, 'big_air', info.stuntBonus.feet)} · +$${info.stuntBonus.cash}`
+          : `BIG AIR · ${info.stuntBonus.feet} FT · +$${info.stuntBonus.cash}!`,
+        2600
+      );
+    } else if (turbo && info.mph >= 64 && cruiseTurboQuipCd <= 0 && passId) {
+      cruiseTurboQuipCd = 9;
+      showCruiseFlash(story.getCruiseQuip(passId, 'turbo'), 2400);
+    } else if (info.perimeterTurn && cruisePerimeterWarnCd <= 0) {
+      cruisePerimeterWarnCd = 5;
+      showCruiseFlash('OPEN ATLANTIC SWELL — TURNING BACK INTO BISCAYNE BAY', 2400);
     }
     cruiseNearbyDock = info.nearbyDock;
     if (info.nearbyDock) {
@@ -1426,7 +1765,7 @@ function frame(ts: number): void {
       }
       if (session.mode === 'done' && !showResults && session.resReadyAt > 0 && session.clock >= session.resReadyAt) {
         showResults = true;
-        hud.showResults(session, autoDeltaLast);
+        hud.showResults(session, autoDeltaLast, lastFinishSummary);
       }
     }
   }
@@ -1553,9 +1892,9 @@ declare global {
 
 window.__nextWorld = {
   mode: () => appMode,
-  location: () => waterfront.getLocation(),
+  location: () => getWaterfront().getLocation(),
   setLocation(loc, spawn) {
-    waterfront.setLocation(loc, spawn);
+    getWaterfront().setLocation(loc, spawn);
     worldHud.syncTopBar();
   },
   engageHotspot(id) {
@@ -1564,13 +1903,14 @@ window.__nextWorld = {
   state: () => story.state,
   setSlot(slot) {
     story.setSlot(slot);
-    waterfront.applySlotAtmosphere(slot);
-    waterfront.syncCastForCurrentSlot();
+    const wf = getWaterfront();
+    wf.applySlotAtmosphere(slot);
+    wf.syncCastForCurrentSlot();
     worldHud.syncTopBar();
   },
   setOutfit(outfit) {
     story.setHeroOutfit(outfit);
-    waterfront.syncHeroOutfit(outfit);
+    getWaterfront().syncHeroOutfit(outfit);
   },
   openPhone(tab = 'today') {
     worldHud.openPhone(tab);
@@ -1587,10 +1927,10 @@ window.__nextWorld = {
     worldHud.openStoryBeat(beatId);
   },
   teleport(x, z, yaw = 0) {
-    waterfront.teleportHero(x, z, yaw);
+    getWaterfront().teleportHero(x, z, yaw);
   },
   setCameraYaw(yaw, pitch) {
-    waterfront.setCameraYaw(yaw, pitch);
+    getWaterfront().setCameraYaw(yaw, pitch);
   },
   enterRace(siteId) {
     enterRaceSetupMode(siteId);
@@ -1606,7 +1946,7 @@ window.__nextWorld = {
     r.bond = Math.max(25, r.bond);
     story.state.cash = Math.max(200, story.state.cash);
     const din = story.inviteToDinner(npcId);
-    waterfront.startDinnerScene(npcId, din.openingLine || `"Cheers to #40!"`, () => {
+    getWaterfront().startDinnerScene(npcId, din.openingLine || `"Cheers to #40!"`, () => {
       if (openDrawer) worldHud.openDinnerMenu(npcId, din.openingLine || `"Cheers to #40!"`);
     });
   },
@@ -1618,7 +1958,7 @@ window.__nextWorld = {
     r.bond = Math.max(25, r.bond);
     const res = story.inviteOverToHome(npcId, goNow);
     if (res.ok && goNow) {
-      waterfront.setLocation('home');
+      getWaterfront().setLocation('home');
       worldHud.syncTopBar();
     }
     return res;
@@ -1626,7 +1966,7 @@ window.__nextWorld = {
   upgradeHome() {
     story.state.cash = Math.max(6000, story.state.cash);
     const r = story.upgradeHome();
-    waterfront.syncWorldState();
+    getWaterfront().syncWorldState();
     worldHud.syncTopBar();
     return r;
   },
@@ -1634,8 +1974,8 @@ window.__nextWorld = {
     story.recordRaceResult(place, false, siteId);
     enterWaterfrontMode();
   },
-  perf: () => ({ fps: Math.round(fpsAvg), draws: lastDraws, zone: waterfront.currentZoneLabel() }),
-  lodSummary: () => waterfront.lodSummary(),
+  perf: () => ({ fps: Math.round(fpsAvg), draws: lastDraws, zone: getWaterfront().currentZoneLabel() }),
+  lodSummary: () => getWaterfront().lodSummary(),
   cityApi: () => ({ attached: story.attachCityApi(), live: story.isCityApiLive() }),
 };
 
@@ -1644,32 +1984,33 @@ window.__nextCruise = {
     enterCruiseMode();
   },
   setPassenger(id) {
-    bayCruise.setPassenger(id);
+    getBayCruise().setPassenger(id);
     renderCruisePassBar();
   },
   setSlot(slot) {
     story.setSlot(slot);
-    bayCruise.applySlotAtmosphere(slot);
+    getBayCruise().applySlotAtmosphere(slot);
     elCTimeBtn.textContent = story.slotMeta().short;
   },
   setOutfit(outfit) {
     story.setHeroOutfit(outfit);
-    bayCruise.syncHeroOutfit(outfit);
+    getBayCruise().syncHeroOutfit(outfit);
   },
   teleport(x, z, yaw, speedMps = 22, airY = 0) {
-    bayCruise.teleportForTest(x, z, yaw, speedMps, airY);
+    getBayCruise().teleportForTest(x, z, yaw, speedMps, airY);
   },
   dock(loc) {
     dockFromCruise(loc);
   },
   state() {
+    const bc = getBayCruise();
     return {
       mode: appMode,
-      x: +bayCruise.skiX.toFixed(2),
-      y: +bayCruise.skiY.toFixed(2),
-      z: +bayCruise.skiZ.toFixed(2),
-      yaw: +bayCruise.skiYaw.toFixed(3),
-      passenger: bayCruise.getPassenger(),
+      x: +bc.skiX.toFixed(2),
+      y: +bc.skiY.toFixed(2),
+      z: +bc.skiZ.toFixed(2),
+      yaw: +bc.skiYaw.toFixed(3),
+      passenger: bc.getPassenger(),
       nearbyDock: cruiseNearbyDock ? cruiseNearbyDock.id : null,
       slot: story.state.slot,
       heroOutfit: story.state.heroOutfit,

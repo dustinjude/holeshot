@@ -46,9 +46,15 @@ export class RaceAudio {
   private lp: BiquadFilterNode | null = null;
   private eg: GainNode | null = null;
   private wg: GainNode | null = null;
+  private ambGain: GainNode | null = null;
   private prevThr = 0;
   private prevAir = false;
+  private prevCruiseAir = false;
+  private prevCruiseBoost = false;
   private bovT = 0;
+  private djAcc = 0;
+  private djStep = 0;
+  private lifecycleBound = false;
   public enabled = true;
 
   public init(): void {
@@ -73,8 +79,10 @@ export class RaceAudio {
 
       const eg = ac.createGain();
       const wg = ac.createGain();
+      const ambGain = ac.createGain();
       eg.gain.value = 0;
       wg.gain.value = 0;
+      ambGain.gain.value = 0;
 
       const o1 = ac.createOscillator();
       const o2 = ac.createOscillator();
@@ -125,6 +133,19 @@ export class RaceAudio {
       wg.connect(master);
       ns.start();
 
+      // Gentle low-pass ambient surf & marina breeze layer
+      const ambSrc = ac.createBufferSource();
+      ambSrc.buffer = buf;
+      ambSrc.loop = true;
+      const ambLp = ac.createBiquadFilter();
+      ambLp.type = 'lowpass';
+      ambLp.frequency.value = 420;
+      ambLp.Q.value = 0.5;
+      ambSrc.connect(ambLp);
+      ambLp.connect(ambGain);
+      ambGain.connect(master);
+      ambSrc.start();
+
       this.ac = ac;
       this.master = master;
       this.buf = buf;
@@ -134,6 +155,7 @@ export class RaceAudio {
       this.lp = lp;
       this.eg = eg;
       this.wg = wg;
+      this.ambGain = ambGain;
     } catch {
       this.ac = null;
     }
@@ -146,6 +168,43 @@ export class RaceAudio {
       try {
         void this.ac.resume();
       } catch {}
+    }
+  }
+
+  public attachLifecycle(): void {
+    if (this.lifecycleBound) return;
+    this.lifecycleBound = true;
+    const onVis = () => {
+      if (!this.ac || !this.master) return;
+      try {
+        const t = this.ac.currentTime;
+        if (document.hidden) {
+          this.eg?.gain.setTargetAtTime(0, t, 0.02);
+          this.wg?.gain.setTargetAtTime(0, t, 0.02);
+          this.ambGain?.gain.setTargetAtTime(0, t, 0.02);
+          this.master.gain.setTargetAtTime(0, t, 0.02);
+          if (this.ac.state === 'running') void this.ac.suspend();
+        } else if (this.enabled) {
+          this.master.gain.setTargetAtTime(0.8, t, 0.04);
+          if (this.ac.state !== 'running') void this.ac.resume();
+        }
+      } catch {}
+    };
+    document.addEventListener('visibilitychange', onVis);
+    window.addEventListener('pagehide', onVis);
+  }
+
+  public setEnabled(on: boolean): void {
+    this.enabled = on;
+    if (!on && this.ac) {
+      try {
+        const t = this.ac.currentTime;
+        this.eg?.gain.setTargetAtTime(0, t, 0.025);
+        this.wg?.gain.setTargetAtTime(0, t, 0.025);
+        this.ambGain?.gain.setTargetAtTime(0, t, 0.025);
+      } catch {}
+    } else if (on) {
+      this.wake();
     }
   }
 
@@ -167,6 +226,7 @@ export class RaceAudio {
         t,
         roll ? ROLL_OUT : air ? 0.02 : 0.1
       );
+      this.ambGain?.gain.setTargetAtTime(0, t, 0.04);
       if (live && t - this.bovT > 0.55) {
         if ((this.prevThr > 0.72 && pl.thr < 0.28 && pl.rpm > 5000) || (!this.prevAir && air && pl.v > 145)) {
           this.bovT = t;
@@ -176,6 +236,178 @@ export class RaceAudio {
       this.prevThr = pl.thr;
       this.prevAir = air;
     } catch {}
+  }
+
+  public cruiseFrame(speedMps: number, throttle: number, boosting: boolean, inAir: boolean, active: boolean): void {
+    if (!this.ac || !this.o1 || !this.o2 || !this.drive || !this.lp || !this.eg || !this.wg) return;
+    try {
+      const live = active && this.enabled && !document.hidden && this.ac.state === 'running';
+      const t = this.ac.currentTime;
+      const spd01 = clamp(speedMps / 35, 0, 1);
+      const rpm = 2100 + spd01 * 5600 + (boosting ? 750 : 0);
+      const f = (rpm / 60) * 1.5 * (inAir ? AIR_REV : 1);
+      this.o1.frequency.setTargetAtTime(f, t, 0.045);
+      this.o2.frequency.setTargetAtTime(f * 1.004, t, 0.045);
+      this.drive.gain.setTargetAtTime(0.55 + 1.05 * Math.max(throttle, spd01 * 0.65) + (boosting ? 0.35 : 0), t, 0.05);
+      this.lp.frequency.setTargetAtTime((580 + rpm * 0.24) * (inAir ? 1.35 : 1), t, 0.05);
+      this.eg.gain.setTargetAtTime(live ? ENG_G * 0.85 + ENG_THR * Math.max(throttle, spd01 * 0.5) : 0, t, 0.06);
+      this.wg.gain.setTargetAtTime(live && !inAir ? WATER_G * Math.min(1, spd01 * 1.15) : 0, t, inAir ? 0.025 : 0.1);
+      this.ambGain?.gain.setTargetAtTime(live ? 0.008 : 0, t, 0.08);
+      if (live && t - this.bovT > 0.55 && ((!this.prevCruiseAir && inAir && speedMps > 14) || (this.prevCruiseBoost && !boosting && speedMps > 18))) {
+        this.bovT = t;
+        this.hit({ f: 2550, q: 4.2, g: 0.2, att: 0.005, dec: 0.095, f0: 1700, f1: 950, sw: 0.075, sg: 0.04 });
+      }
+      this.prevCruiseAir = inAir;
+      this.prevCruiseBoost = boosting;
+    } catch {}
+  }
+
+  public playSplash(intensity01: number): void {
+    if (!this.enabled || !this.ac || this.ac.state !== 'running') return;
+    const k = clamp(intensity01, 0.35, 1.35);
+    this.hit({
+      f: 880,
+      q: 0.7,
+      g: SPLASH_G * k,
+      att: 0.006,
+      dec: 0.2 + 0.08 * k,
+      f0: 175,
+      f1: 68,
+      sw: 0.09,
+      sg: SLAP_G * Math.min(1, k),
+    });
+  }
+
+  public worldFrame(
+    dt: number,
+    loc: 'basin' | 'sandbar' | 'stiltsville' | 'home',
+    musicActive: boolean,
+    djProximity01: number,
+    active: boolean
+  ): void {
+    if (!this.ac || !this.eg || !this.wg) return;
+    try {
+      const live = active && this.enabled && !document.hidden && this.ac.state === 'running';
+      const t = this.ac.currentTime;
+      this.eg.gain.setTargetAtTime(0, t, 0.04);
+      this.wg.gain.setTargetAtTime(0, t, 0.04);
+      const ambLevel = !live ? 0 : loc === 'home' ? 0.008 : loc === 'sandbar' ? 0.022 : 0.017;
+      this.ambGain?.gain.setTargetAtTime(ambLevel, t, 0.14);
+
+      const djLevel = live ? clamp(musicActive ? 0.85 : djProximity01, 0, 1) : 0;
+      if (djLevel > 0.08) {
+        this.djAcc += dt;
+        const stepSec = 0.125; // 120 BPM 8th-note groove
+        if (this.djAcc >= stepSec) {
+          this.djAcc = Math.min(this.djAcc - stepSec, stepSec);
+          this.playDjStep(this.djStep, djLevel);
+          this.djStep = (this.djStep + 1) % 8;
+        }
+      } else {
+        this.djAcc = 0;
+      }
+    } catch {}
+  }
+
+  private playDjStep(step: number, level: number): void {
+    if (!this.ac || !this.master || !this.buf) return;
+    try {
+      const ac = this.ac;
+      const t = ac.currentTime;
+      const l = clamp(level, 0.08, 1);
+      // Warm four-on-the-floor kick on steps 0, 2, 4, 6
+      if (step % 2 === 0) {
+        const ko = ac.createOscillator();
+        const kg = ac.createGain();
+        ko.type = 'sine';
+        ko.frequency.setValueAtTime(64, t);
+        ko.frequency.exponentialRampToValueAtTime(34, t + 0.09);
+        kg.gain.setValueAtTime(0.001, t);
+        kg.gain.linearRampToValueAtTime(0.14 * l, t + 0.006);
+        kg.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+        ko.connect(kg);
+        kg.connect(this.master);
+        ko.start(t);
+        ko.stop(t + 0.16);
+      } else {
+        // Soft crisp offbeat hi-hat
+        const hs = ac.createBufferSource();
+        const hp = ac.createBiquadFilter();
+        const hg = ac.createGain();
+        hs.buffer = this.buf;
+        hs.loop = true;
+        hp.type = 'highpass';
+        hp.frequency.value = 6400;
+        hg.gain.setValueAtTime(0.032 * l, t);
+        hg.gain.exponentialRampToValueAtTime(0.001, t + 0.035);
+        hs.connect(hp);
+        hp.connect(hg);
+        hg.connect(this.master);
+        hs.start(t, Math.random() * 0.8);
+        hs.stop(t + 0.045);
+      }
+      // Lush low-pass F-minor-9 syncopated sunset bassline/stab
+      const notes = [87.31, 0, 103.83, 130.81, 0, 174.61, 155.56, 130.81];
+      const f = notes[step % notes.length];
+      if (f > 0) {
+        const bo = ac.createOscillator();
+        const lp = ac.createBiquadFilter();
+        const bg = ac.createGain();
+        bo.type = 'triangle';
+        bo.frequency.value = f;
+        lp.type = 'lowpass';
+        lp.frequency.value = 480;
+        bg.gain.setValueAtTime(0.001, t);
+        bg.gain.linearRampToValueAtTime(0.075 * l, t + 0.012);
+        bg.gain.exponentialRampToValueAtTime(0.001, t + 0.19);
+        bo.connect(lp);
+        lp.connect(bg);
+        bg.connect(this.master);
+        bo.start(t);
+        bo.stop(t + 0.21);
+      }
+    } catch {}
+  }
+
+  public uiChime(kind: 'sms' | 'cash' | 'bond' | 'warn' | 'dock' | 'click'): void {
+    if (!this.enabled) return;
+    this.wake();
+    if (!this.ac || !this.master || this.ac.state !== 'running') return;
+    const tone = (f: number, delay: number, dur: number, vol: number, type: OscillatorType = 'sine') => {
+      try {
+        const t = this.ac!.currentTime + delay;
+        const o = this.ac!.createOscillator();
+        const g = this.ac!.createGain();
+        o.type = type;
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(vol, t + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        o.connect(g);
+        g.connect(this.master!);
+        o.start(t);
+        o.stop(t + dur + 0.02);
+      } catch {}
+    };
+    if (kind === 'sms') {
+      tone(784, 0, 0.09, 0.09, 'triangle');
+      tone(1046.5, 0.085, 0.13, 0.1, 'triangle');
+    } else if (kind === 'cash') {
+      tone(880, 0, 0.08, 0.085, 'triangle');
+      tone(1108.7, 0.065, 0.09, 0.085, 'triangle');
+      tone(1318.5, 0.13, 0.14, 0.09, 'sine');
+    } else if (kind === 'bond') {
+      tone(523.25, 0, 0.11, 0.075, 'sine');
+      tone(783.99, 0.09, 0.15, 0.08, 'sine');
+    } else if (kind === 'warn') {
+      tone(210, 0, 0.11, 0.085, 'sawtooth');
+      tone(165, 0.11, 0.15, 0.085, 'sawtooth');
+    } else if (kind === 'dock') {
+      tone(659.25, 0, 0.22, 0.09, 'triangle');
+      tone(987.77, 0.12, 0.24, 0.075, 'sine');
+    } else {
+      tone(620, 0, 0.045, 0.04, 'sine');
+    }
   }
 
   public handleEvent(e: RaceEvent): void {

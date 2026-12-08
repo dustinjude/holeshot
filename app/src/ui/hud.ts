@@ -36,9 +36,47 @@ export interface HudCallbacks {
   onOpenReport: () => void;
 }
 
+export interface ResultSummary {
+  purse?: number;
+  stakeDelta?: number;
+  patrolFee?: number;
+  duelWon?: boolean;
+  rivalName?: string;
+  hasStoryBeat?: boolean;
+  bannerText?: string;
+  lockRematch?: boolean;
+}
+
 export class RaceHud {
   private elHud = byId('hud');
   private elSetup = byId('setup');
+  private elRadio = document.getElementById('raceRadio');
+  private elRadioFrom = document.getElementById('raceRadioFrom');
+  private elRadioLine = document.getElementById('raceRadioLine');
+  private elResBanner = document.getElementById('resStoryBanner');
+  private elHudSub = document.querySelector('#hud .hud-sub') as HTMLElement | null;
+  private radioUntil = 0;
+  private subBottomCache = 0;
+
+  public showRadio(from: string, line: string, clock: number, dur = 4.2): void {
+    if (!this.elRadio || !this.elRadioFrom || !this.elRadioLine) return;
+    this.elRadioFrom.textContent = from;
+    this.elRadioLine.textContent = line;
+    this.elRadio.hidden = false;
+    this.radioUntil = clock + dur;
+  }
+
+  public clearRadio(): void {
+    this.radioUntil = 0;
+    if (this.elRadio) this.elRadio.hidden = true;
+  }
+
+  private getHudSubBottom(): number {
+    if (this.elHud.hidden) return this.subBottomCache || 102;
+    const b = this.elHudSub?.getBoundingClientRect().bottom || 0;
+    if (b > 40) this.subBottomCache = Math.ceil(b);
+    return this.subBottomCache || 102;
+  }
   private elPause = byId('pause');
   private elResult = byId('result');
   private elPos = byId('hPos');
@@ -73,6 +111,8 @@ export class RaceHud {
   private elResTitle = byId('resTitle');
   private elResStats = byId('resStats');
   private elResBoard = byId('resBoard');
+  private elResWaterfrontBtn = byId('resWaterfrontBtn');
+  private elAgainBtn = byId('againBtn');
 
   private ovCanvas = byId<HTMLCanvasElement>('ov');
   private ctx: CanvasRenderingContext2D;
@@ -169,6 +209,7 @@ export class RaceHud {
 
   public syncScreens(session: RaceSession, showResults: boolean, pinning = false): void {
     const inSetup = session.mode === 'setup';
+    if (inSetup) this.clearRadio();
     this.elSetup.hidden = !inSetup;
     this.elHud.hidden = inSetup || pinning;
     this.elPause.hidden = !session.paused || pinning;
@@ -190,11 +231,31 @@ export class RaceHud {
     }
   }
 
-  public showResults(session: RaceSession, autoDelta: number): void {
+  public showResults(session: RaceSession, autoDelta: number, summary?: ResultSummary): void {
+    this.clearRadio();
     const p = session.place();
     const lapLbl = `${session.wd.laps} ${session.wd.laps === 1 ? 'LAP' : 'LAPS'}`;
     this.elResEyebrow.textContent = `${session.site.name.toUpperCase()} · ${lapLbl}`;
     this.elResTitle.textContent = p === 1 ? '1st PLACE · VICTORY' : `${ordinal(p).toUpperCase()} PLACE`;
+
+    if (this.elResBanner) {
+      if (summary?.bannerText) {
+        this.elResBanner.textContent = summary.bannerText;
+        this.elResBanner.hidden = false;
+        this.elResBanner.classList.toggle('is-win', summary.duelWon === true);
+        this.elResBanner.classList.toggle('is-loss', summary.duelWon === false);
+      } else if (summary?.purse != null) {
+        this.elResBanner.textContent = `Purse +$${summary.purse.toLocaleString()}${summary.patrolFee ? ` (-$${summary.patrolFee.toLocaleString()} Patrol citation)` : ''}`;
+        this.elResBanner.hidden = false;
+        this.elResBanner.classList.toggle('is-win', p <= 3);
+        this.elResBanner.classList.toggle('is-loss', p > 3);
+      } else {
+        this.elResBanner.hidden = true;
+        this.elResBanner.classList.remove('is-win', 'is-loss');
+      }
+    }
+    this.elResWaterfrontBtn.textContent = summary?.hasStoryBeat ? 'Continue Story →' : 'Dock at Waterfront';
+    this.elAgainBtn.hidden = Boolean(summary?.lockRematch);
 
     const st = session.stats;
     const startTxt = st.jumped ? 'Jumped' : st.late ? 'Late' : st.react != null ? `${st.react.toFixed(3)}s` : '—';
@@ -300,6 +361,11 @@ export class RaceHud {
       this.elFlash.className = 'flash';
       this.flashUntil = 0;
     }
+    if (this.radioUntil && session.clock > this.radioUntil) {
+      this.clearRadio();
+    }
+
+    const safeTop = Math.max(102, this.getHudSubBottom() + 8);
 
     // Wide Turn Callout Banner (from v2, driven by core.js turn buoys!)
     const cue = session.nextTurnCue();
@@ -334,7 +400,7 @@ export class RaceHud {
         const d = Math.hypot(s.x - pl.x, s.y - pl.y);
         if (d > 1000 || d < 36) continue;
         const p = cam.project(s.x, fleet.getSkiY(s) + 27, s.y, width, height);
-        if (!p || p[0] < 24 || p[0] > width - 24 || p[1] < 102 || p[1] > height * 0.78) continue;
+        if (!p || p[0] < 24 || p[0] > width - 24 || p[1] < safeTop || p[1] > height * 0.78) continue;
         const tx = `#${s.num} ${s.name.toUpperCase()}`;
         const w = ctx.measureText(tx).width + 12;
         const x0 = p[0] - w / 2;
@@ -379,10 +445,10 @@ export class RaceHud {
     }
 
     // Crisp corner course minimap
-    this.drawMinimap(session, width);
+    this.drawMinimap(session, width, safeTop);
   }
 
-  private drawMinimap(session: RaceSession, width: number): void {
+  private drawMinimap(session: RaceSession, width: number, safeTop = 96): void {
     const ctx = this.ctx;
     const path = session.wd.path;
     if (!path.length) return;
@@ -400,7 +466,7 @@ export class RaceHud {
     const mw = 84;
     const mh = 104;
     const mx = width - mw - 12;
-    const my = 96;
+    const my = Math.max(96, safeTop);
     const pad = 10;
     const sc = Math.min((mw - pad * 2) / Math.max(1, x1 - x0), (mh - pad * 2) / Math.max(1, y1 - y0));
     const ox = mx + mw / 2 - ((x0 + x1) / 2) * sc;

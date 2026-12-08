@@ -5,7 +5,7 @@
 //   node tools/next/replay.mjs --self-test             # Record a scripted race, reload, replay, assert 0.000 diff!
 import { chromium } from 'playwright';
 import { createServer } from 'node:http';
-import { readFileSync, existsSync, writeFileSync } from 'node:fs';
+import { createReadStream, readFileSync, existsSync } from 'node:fs';
 import { join, extname, normalize, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -37,7 +37,7 @@ function startStatic(port = 4199) {
       return;
     }
     res.writeHead(200, { 'content-type': TYPES[extname(f)] || 'application/octet-stream', 'cache-control': 'no-store' });
-    res.end(readFileSync(f));
+    createReadStream(f).on('error', () => res.end()).pipe(res);
   });
   return new Promise(ok => srv.listen(port, '127.0.0.1', () => ok({ srv, url: `http://127.0.0.1:${port}` })));
 }
@@ -69,8 +69,9 @@ async function main() {
       hasTouch: true,
       isMobile: true,
     });
+    await ctx.route(u => u.hostname.includes('fonts.'), r => r.abort());
     const page = await ctx.newPage();
-    await page.goto(`${url}/n/`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${url}/n/?mode=race`, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => !!window.__nextRace, { timeout: 15000 });
 
     if (selfTest) {
@@ -90,10 +91,11 @@ async function main() {
         const clip = api.getClip('Self-test deterministic 120Hz replay');
         return { st, clip };
       });
+      await page.close();
 
       // 2. Reload a brand-new page and replay purely from clip.raceCfg + clip.inputs30s
       const page2 = await ctx.newPage();
-      await page2.goto(`${url}/n/`, { waitUntil: 'domcontentloaded' });
+      await page2.goto(`${url}/n/?mode=race`, { waitUntil: 'domcontentloaded' });
       await page2.waitForFunction(() => !!window.__nextRace, { timeout: 15000 });
       const rep = await page2.evaluate(({ raceCfg, inputs30s }) => {
         return window.__nextRace.replaySync(raceCfg, inputs30s);

@@ -10,7 +10,7 @@ import type { HomeTier } from '../story/bridge.ts';
 
 export interface HomeHotspotDef {
   id: string;
-  kind: 'couch' | 'drinks' | 'dinner' | 'music' | 'bed' | 'trophies' | 'mirror' | 'cruise' | 'exit';
+  kind: 'couch' | 'drinks' | 'dinner' | 'music' | 'bed' | 'trophies' | 'mirror' | 'balcony' | 'cruise' | 'exit';
   label: string;
   sub: string;
   x: number;
@@ -110,6 +110,16 @@ export const HOME_HOTSPOTS: readonly HomeHotspotDef[] = [
     z: -2.35,
     color: '#c084fc',
     radius: 1.85,
+  },
+  {
+    id: 'home_balcony',
+    kind: 'balcony',
+    label: 'Bayfront Balcony · Overlook Sunset',
+    sub: 'Take in Biscayne Bay & check your skyline view together',
+    x: 0.85,
+    z: 5.15,
+    color: '#24d8e6',
+    radius: 2.0,
   },
   {
     id: 'home_cruise',

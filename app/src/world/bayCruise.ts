@@ -1,6 +1,7 @@
 // HOLESHOT Next — Live 3D Open-Bay Biscayne Free-Roam PWC Cruise ("CRUISE BISCAYNE BAY")
 // Ride your actual 3D Miami #40 hull with your equipped 3D Hero (all 14 looks) + optional 3D Tandem Passenger
-// across sunlit turquoise Biscayne Bay between all 3 live walkable 3D worlds:
+// across sunlit turquoise Biscayne Bay between all 4 live walkable 3D worlds:
+//   - YOUR HOME · BAY 7 LOFT SLIP (West Canal Dock)
 //   - THE BASIN & BAY 7 (South-West Marina)
 //   - HAULOVER SANDBAR & GOLD COAST 115 (North Sandbar & Superyacht)
 //   - STILTSVILLE · BOYD'S OFFSHORE DECK (East Historic Stilt-Houses)
@@ -277,10 +278,13 @@ function makeWaterNoiseTex(): THREE.CanvasTexture {
 
 export interface CruiseFrameInfo {
   mph: number;
+  speedMps: number;
   boostPct: number;
   airFt: number;
   nearbyDock: BayDockDef | null;
   stuntBonus?: { feet: number; cash: number };
+  landedStrength?: number;
+  perimeterTurn?: boolean;
 }
 
 export class BayCruiseWorld {
@@ -314,6 +318,7 @@ export class BayCruiseWorld {
   private passengerId: string | null = null;
   private loadedPassengerKey: string | null = '__init__';
   public distanceTraveled = 0;
+  public originDockId: WorldLocationId = 'basin';
   private personAssetCache = new Map<string, Promise<{ scene: THREE.Group; clips: THREE.AnimationClip[]; scale: number }>>();
 
   // Dynamic twin wake ribbons & spray droplets
@@ -345,6 +350,7 @@ export class BayCruiseWorld {
   private inAir = false;
   private peakAirY = 0;
   private rampCooldown = 0;
+  private landingKick = 0;
   private roll = 0;
   private pitch = 0;
   private steerSmooth = 0;
@@ -354,6 +360,8 @@ export class BayCruiseWorld {
   // Chase camera
   private camPos = new THREE.Vector3();
   private camLook = new THREE.Vector3();
+  private tmpPos = new THREE.Vector3();
+  private tmpLook = new THREE.Vector3();
   private proj = new THREE.Vector3();
 
   constructor(renderer: THREE.WebGLRenderer, bridge: StoryBridge) {
@@ -864,7 +872,7 @@ export class BayCruiseWorld {
         return wrap;
       });
 
-    // 1. Glowing floating Dock Rings + vertical light beacons at all 3 Biscayne Bay Landings!
+    // 1. Glowing floating Dock Rings + vertical light beacons at all 4 Biscayne Bay Landings!
     for (const def of BAY_DOCKS) {
       const ring = new THREE.Mesh(
         new THREE.RingGeometry(4.5, 6.2, 36),
@@ -888,6 +896,55 @@ export class BayCruiseWorld {
       beacon.position.set(def.dockX, 17, def.dockZ);
       this.scene.add(beacon);
       this.dockRings.push({ def, ring, beacon });
+    }
+
+    // 1b. Private Home Waterfront Canal Slip & Bay 7 Glass Loft Building at (-136, -16)!
+    {
+      const homeLandmark = new THREE.Group();
+      homeLandmark.position.set(-136, 0, -16);
+      homeLandmark.rotation.y = 1.45;
+      const bulkhead = new THREE.Mesh(
+        new THREE.BoxGeometry(24, 1.8, 18),
+        new THREE.MeshStandardMaterial({ color: '#475569', roughness: 0.85 })
+      );
+      bulkhead.position.set(0, 0.5, -2);
+      homeLandmark.add(bulkhead);
+
+      const timberSlip = new THREE.Mesh(
+        new THREE.BoxGeometry(7.5, 0.35, 11),
+        new THREE.MeshStandardMaterial({ color: '#8f6949', roughness: 0.75 })
+      );
+      timberSlip.position.set(0, 0.25, 10.5);
+      homeLandmark.add(timberSlip);
+
+      const loftBody = new THREE.Mesh(
+        new THREE.BoxGeometry(15, 7.6, 11),
+        new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.42, metalness: 0.35 })
+      );
+      loftBody.position.set(0, 4.9, -2.5);
+      homeLandmark.add(loftBody);
+
+      const glassWall = new THREE.Mesh(
+        new THREE.PlaneGeometry(13.2, 5.2),
+        new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.15, metalness: 0.75, emissive: '#ff5286', emissiveIntensity: 0.18 })
+      );
+      glassWall.position.set(0, 4.8, 3.05);
+      homeLandmark.add(glassWall);
+
+      const trimNeon = new THREE.Mesh(
+        new THREE.BoxGeometry(15.2, 0.28, 11.2),
+        new THREE.MeshBasicMaterial({ color: '#ff5286' })
+      );
+      trimNeon.position.set(0, 8.75, -2.5);
+      homeLandmark.add(trimNeon);
+
+      const terraceRail = new THREE.Mesh(
+        new THREE.BoxGeometry(15.2, 0.22, 4.4),
+        new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.3, metalness: 0.6 })
+      );
+      terraceRail.position.set(0, 1.5, 4.8);
+      homeLandmark.add(terraceRail);
+      this.scene.add(homeLandmark);
     }
 
     // 2. Real 3D Haulover Sandbar Island & 115ft Gold Coast Superyacht at (0, -140)!
@@ -1059,6 +1116,7 @@ export class BayCruiseWorld {
     this.applySlotAtmosphere(slot);
     this.syncHeroOutfit(heroOutfit);
     this.syncPassengerMesh();
+    this.originDockId = loc;
 
     const dock = BAY_DOCKS.find(d => d.id === loc) || BAY_DOCKS[0];
     // Spawn just outside the dock ring pointing out toward open Biscayne Bay!
@@ -1074,6 +1132,7 @@ export class BayCruiseWorld {
     this.vy = 0;
     this.inAir = false;
     this.peakAirY = 0;
+    this.landingKick = 0;
     this.roll = 0;
     this.pitch = 0;
     this.boostFuel = 1.0;
@@ -1134,8 +1193,8 @@ export class BayCruiseWorld {
     if (boosting) this.boostFuel = Math.max(0, this.boostFuel - dt * 0.32);
     else this.boostFuel = Math.min(1, this.boostFuel + dt * 0.16);
 
-    // Liquid water-weighted PWC physics: smooth handlebar rate + real sponson carve & lateral water momentum
-    const targetSpeed = brake > 0.3 ? 3.5 : boosting ? 34.5 : throttle > 0.1 ? 26.8 : 18.5;
+    // Liquid water-weighted PWC physics: idle cruise (18.5), carve (23.0), full throttle (26.8), turbo (34.5)
+    const targetSpeed = brake > 0.3 ? 3.5 : boosting ? 34.5 : throttle > 0.7 ? 26.8 : throttle > 0.1 ? 23.0 : 18.5;
     const accelRate = brake > 0.3 ? 22 : boosting ? 18 : 11;
     this.speed += (targetSpeed - this.speed) * Math.min(1, dt * (accelRate / 12));
 
@@ -1144,8 +1203,8 @@ export class BayCruiseWorld {
     const turnRate = (this.inAir ? 0.42 : 1.48) * (0.45 + 0.55 * clamp(this.speed / 24, 0.2, 1));
     this.skiYaw -= this.steerSmooth * turnRate * dt;
 
-    const fx = Math.sin(this.skiYaw);
-    const fz = Math.cos(this.skiYaw);
+    let fx = Math.sin(this.skiYaw);
+    let fz = Math.cos(this.skiYaw);
     const grip = this.inAir ? 1.2 : brake > 0.3 ? 6.2 : 4.6;
     this.velX += (fx * this.speed - this.velX) * Math.min(1, dt * grip);
     this.velZ += (fz * this.speed - this.velZ) * Math.min(1, dt * grip);
@@ -1155,20 +1214,36 @@ export class BayCruiseWorld {
     this.skiZ += this.velZ * dt;
     this.distanceTraveled += Math.hypot(this.skiX - prevX, this.skiZ - prevZ);
 
-    // Soft open-bay perimeter keep-in (radius 255m around Biscayne Bay center)
+    // Soft open-bay perimeter turn-back & keep-in around Biscayne Bay center
+    let perimeterTurn = false;
     const bayR = Math.hypot(this.skiX, this.skiZ);
+    if (bayR > 246) {
+      perimeterTurn = true;
+      const toCenterYaw = Math.atan2(-this.skiX, -this.skiZ);
+      let diff = toCenterYaw - this.skiYaw;
+      while (diff > Math.PI) diff -= Math.PI * 2;
+      while (diff < -Math.PI) diff += Math.PI * 2;
+      this.skiYaw += diff * Math.min(1, dt * 1.4);
+      fx = Math.sin(this.skiYaw);
+      fz = Math.cos(this.skiYaw);
+    }
     if (bayR > 255) {
       const pull = (bayR - 255) / bayR;
       this.skiX -= this.skiX * pull;
       this.skiZ -= this.skiZ * pull;
     }
+    if (this.skiX < -121 && this.skiZ > -28 && this.skiZ < -4) {
+      this.skiX = -121;
+      this.speed *= 0.85;
+    }
 
-    // Check Big-Air Wave-Jump Ramps!
+    // Check Big-Air Wave-Jump Ramps (aligned approach only!)
     const waveY = this.waveHeightAt(this.skiX, this.skiZ);
     if (!this.inAir && this.rampCooldown <= 0 && this.speed > 13) {
       for (const r of BAY_RAMPS) {
         const d = Math.hypot(this.skiX - r.x, this.skiZ - r.z);
-        if (d < 5.6) {
+        const dot = fx * Math.sin(r.yaw) + fz * Math.cos(r.yaw);
+        if (d < 5.6 && dot > 0.35) {
           this.inAir = true;
           this.vy = clamp(8.5 + (this.speed - 13) * 0.36, 9.0, 15.8);
           this.peakAirY = 0;
@@ -1180,6 +1255,7 @@ export class BayCruiseWorld {
     }
 
     let stuntBonus: CruiseFrameInfo['stuntBonus'];
+    let landedStrength: number | undefined;
     if (this.inAir) {
       this.vy -= 21.5 * dt;
       this.skiY += this.vy * dt;
@@ -1189,6 +1265,8 @@ export class BayCruiseWorld {
         this.inAir = false;
         this.vy = 0;
         this.spawnSpray(14, 1.65);
+        this.landingKick = clamp(this.peakAirY * 0.22, 0.15, 0.75);
+        landedStrength = clamp(this.peakAirY / 4.0, 0.35, 1.0);
         const feet = Math.round(this.peakAirY * 3.28);
         if (feet >= 6) {
           const cash = Math.min(350, 75 + feet * 8);
@@ -1198,6 +1276,7 @@ export class BayCruiseWorld {
     } else {
       this.skiY += (waveY - this.skiY) * Math.min(1, dt * 12);
     }
+    this.landingKick *= Math.exp(-dt * 8);
 
     // Dynamic carve roll & speed/air pitch
     const wantRoll = -this.steerSmooth * (this.inAir ? 0.2 : 0.38) * clamp(this.speed / 22, 0.25, 1.1);
@@ -1216,40 +1295,30 @@ export class BayCruiseWorld {
     if (this.heroRig) this.poseSeatedRider(this.heroRig, this.steerSmooth, speedFrac, airLift);
     if (this.passengerRig) this.poseSeatedRider(this.passengerRig, this.steerSmooth, speedFrac, airLift);
 
-    // Update wake ribbon & spray plumes
+    // Update wake ribbon every frame (pinching cleanly underwater while airborne so jumps never streak)
     const rx = -fz;
     const rz = fx;
     const wakeW = 0.65 + speedFrac * 0.35;
-    if (!this.inAir) {
-      for (let i = this.wakePtsL.length - 1; i > 0; i--) {
-        this.wakePtsL[i].copy(this.wakePtsL[i - 1]);
-        this.wakePtsR[i].copy(this.wakePtsR[i - 1]);
-        // Gently widen trailing wake V
-        const spread = 0.075 * dt * 60;
-        const cx = (this.wakePtsL[i].x + this.wakePtsR[i].x) * 0.5;
-        const cz = (this.wakePtsL[i].z + this.wakePtsR[i].z) * 0.5;
-        this.wakePtsL[i].x += (this.wakePtsL[i].x - cx) * spread * 0.04;
-        this.wakePtsL[i].z += (this.wakePtsL[i].z - cz) * spread * 0.04;
-        this.wakePtsR[i].x += (this.wakePtsR[i].x - cx) * spread * 0.04;
-        this.wakePtsR[i].z += (this.wakePtsR[i].z - cz) * spread * 0.04;
-      }
-      const sternX = this.skiX - fx * 1.65;
-      const sternZ = this.skiZ - fz * 1.65;
+    for (let i = this.wakePtsL.length - 1; i > 0; i--) {
+      this.wakePtsL[i].copy(this.wakePtsL[i - 1]);
+      this.wakePtsR[i].copy(this.wakePtsR[i - 1]);
+      const spread = 0.075 * dt * 60;
+      const cx = (this.wakePtsL[i].x + this.wakePtsR[i].x) * 0.5;
+      const cz = (this.wakePtsL[i].z + this.wakePtsR[i].z) * 0.5;
+      this.wakePtsL[i].x += (this.wakePtsL[i].x - cx) * spread * 0.04;
+      this.wakePtsL[i].z += (this.wakePtsL[i].z - cz) * spread * 0.04;
+      this.wakePtsR[i].x += (this.wakePtsR[i].x - cx) * spread * 0.04;
+      this.wakePtsR[i].z += (this.wakePtsR[i].z - cz) * spread * 0.04;
+    }
+    const sternX = this.skiX - fx * 1.65;
+    const sternZ = this.skiZ - fz * 1.65;
+    if (this.inAir) {
+      this.wakePtsL[0].set(sternX, -0.25, sternZ);
+      this.wakePtsR[0].set(sternX, -0.25, sternZ);
+    } else {
       const wy = Math.max(0.06, waveY + 0.08);
       this.wakePtsL[0].set(sternX - rx * wakeW, wy, sternZ - rz * wakeW);
       this.wakePtsR[0].set(sternX + rx * wakeW, wy, sternZ + rz * wakeW);
-
-      const posArr = this.wakePosAttr.array as Float32Array;
-      for (let i = 0; i < this.wakePtsL.length; i++) {
-        const k = i * 6;
-        posArr[k] = this.wakePtsL[i].x;
-        posArr[k + 1] = this.wakePtsL[i].y;
-        posArr[k + 2] = this.wakePtsL[i].z;
-        posArr[k + 3] = this.wakePtsR[i].x;
-        posArr[k + 4] = this.wakePtsR[i].y;
-        posArr[k + 5] = this.wakePtsR[i].z;
-      }
-      this.wakePosAttr.needsUpdate = true;
 
       this.sprayTimer -= dt;
       if (this.sprayTimer <= 0 && (Math.abs(this.steerSmooth) > 0.35 || boosting || this.speed > 18)) {
@@ -1257,6 +1326,17 @@ export class BayCruiseWorld {
         this.sprayTimer = boosting ? 0.05 : 0.09;
       }
     }
+    const posArr = this.wakePosAttr.array as Float32Array;
+    for (let i = 0; i < this.wakePtsL.length; i++) {
+      const k = i * 6;
+      posArr[k] = this.wakePtsL[i].x;
+      posArr[k + 1] = this.wakePtsL[i].y;
+      posArr[k + 2] = this.wakePtsL[i].z;
+      posArr[k + 3] = this.wakePtsR[i].x;
+      posArr[k + 4] = this.wakePtsR[i].y;
+      posArr[k + 5] = this.wakePtsR[i].z;
+    }
+    this.wakePosAttr.needsUpdate = true;
 
     for (const d of this.sprayDrops) {
       if (d.life <= 0) continue;
@@ -1296,22 +1376,22 @@ export class BayCruiseWorld {
     this.camera.updateProjectionMatrix();
 
     const camDist = 7.6 + (boosting ? 1.0 : 0) + airLift * 1.3;
-    const desiredPos = new THREE.Vector3(
+    this.tmpPos.set(
       this.skiX - fx * camDist,
-      Math.max(2.3, this.skiY + 2.85 + airLift * 0.5),
+      Math.max(2.1, this.skiY + 2.85 + airLift * 0.5 - this.landingKick * 0.45),
       this.skiZ - fz * camDist
     );
-    const desiredLook = new THREE.Vector3(
+    this.tmpLook.set(
       this.skiX + fx * 7.2,
-      this.skiY + 1.15,
+      this.skiY + 1.15 - this.landingKick * 0.15,
       this.skiZ + fz * 7.2
     );
-    this.camPos.lerp(desiredPos, Math.min(1, dt * 5.2));
-    this.camLook.lerp(desiredLook, Math.min(1, dt * 8.5));
+    this.camPos.lerp(this.tmpPos, Math.min(1, dt * 5.2));
+    this.camLook.lerp(this.tmpLook, Math.min(1, dt * 8.5));
     this.camera.position.copy(this.camPos);
     this.camera.lookAt(this.camLook);
 
-    // Check if player cruised into any of the 3 Dock Rings!
+    // Check if player cruised into any of the 4 Dock Rings!
     let nearbyDock: BayDockDef | null = null;
     for (const d of BAY_DOCKS) {
       const dist = Math.hypot(this.skiX - d.dockX, this.skiZ - d.dockZ);
@@ -1323,10 +1403,13 @@ export class BayCruiseWorld {
 
     return {
       mph: Math.round(this.speed * 2.237),
+      speedMps: this.speed,
       boostPct: Math.round(this.boostFuel * 100),
       airFt: this.inAir ? Math.max(0, Math.round(this.skiY * 3.28)) : 0,
       nearbyDock,
       stuntBonus,
+      landedStrength,
+      perimeterTurn,
     };
   }
 
@@ -1375,7 +1458,7 @@ export class BayCruiseWorld {
       ctx.fillText(txt, sx, sy + 0.5);
     };
 
-    // Project all 3 live Biscayne Bay Landings with real distance (lowering label smoothly when pulling in!)
+    // Project all 4 live Biscayne Bay Landings with real distance (lowering label smoothly when pulling in!)
     for (const d of BAY_DOCKS) {
       const distM = Math.round(Math.hypot(d.dockX - this.skiX, d.dockZ - this.skiZ));
       const labelY = Math.min(11.5, Math.max(4.8, distM * 0.16));

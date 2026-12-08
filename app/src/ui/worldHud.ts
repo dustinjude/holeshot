@@ -11,6 +11,7 @@ import {
   STORY_BEATS,
   type CastDef,
   type HeroOutfitId,
+  type InboxMessage,
   type SlotId,
   type StoryBeat,
   type StoryBridge,
@@ -55,6 +56,11 @@ export interface WorldHudCallbacks {
   onTriggerContext: (ctx: NearbyContext) => void;
   onObjectiveTap: () => void;
   onOpenReport: () => void;
+  onSyncWorld?: () => void;
+  onStoryReset?: () => void;
+  onToggleSound?: () => boolean;
+  isSoundEnabled?: () => boolean;
+  onChime?: (kind: 'sms' | 'cash' | 'bond' | 'warn' | 'dock' | 'click') => void;
 }
 
 function esc(s: string): string {
@@ -77,6 +83,10 @@ export class WorldHud {
   private elCruiseBtn = document.getElementById('wCruiseBtn')!;
   private elRaceBtn = document.getElementById('wRaceBtn')!;
   private elToast = document.getElementById('wToast')!;
+  private elSmsBanner = document.getElementById('wSmsBanner') as HTMLButtonElement | null;
+  private elSmsFrom = document.getElementById('wSmsFrom');
+  private elSmsText = document.getElementById('wSmsText');
+  private elDeltaStack = document.getElementById('wDeltaStack');
   private elWorldPerf = document.getElementById('wPerf')!;
 
   private elCtxWrap = document.getElementById('wCtxWrap')!;
@@ -107,6 +117,7 @@ export class WorldHud {
   private elPhoneTabs = document.getElementById('phoneTabs')!;
   private elPhoneBody = document.getElementById('phoneBody')!;
   private elPhoneHeadMeta = document.getElementById('phoneHeadMeta')!;
+  private elSoundBtn = document.getElementById('phSoundBtn') as HTMLButtonElement | null;
   private elPhoneClose = document.getElementById('phoneClose')!;
 
   private activeTab: PhoneTab = 'today';
@@ -121,6 +132,8 @@ export class WorldHud {
   private lastCtxKey = '';
   private lastPerfTs = 0;
   private toastTimer: number | null = null;
+  private smsTimer: number | null = null;
+  private activeSmsBeatId: string | null = null;
   private resetArmedUntil = 0;
   private pendingLiveDeal: { npcId: string; action: string; title: string; stake: number } | null = null;
 
@@ -130,6 +143,22 @@ export class WorldHud {
 
     this.elObjBtn.addEventListener('click', () => this.cb.onObjectiveTap());
     this.elPhoneBtn.addEventListener('click', () => this.openPhone('today'));
+    this.elSmsBanner?.addEventListener('click', () => {
+      const beatId = this.activeSmsBeatId;
+      this.hideSmsBanner();
+      this.cb.onChime?.('click');
+      if (beatId && STORY_BEATS[beatId]) {
+        this.openStoryBeat(beatId);
+      } else {
+        this.openPhone('today');
+      }
+    });
+    this.elSoundBtn?.addEventListener('click', () => {
+      const on = this.cb.onToggleSound ? this.cb.onToggleSound() : true;
+      this.syncSoundBtn(on);
+      this.cb.onChime?.('click');
+    });
+    this.syncSoundBtn(this.cb.isSoundEnabled ? this.cb.isSoundEnabled() : true);
     this.elHomeBtn.addEventListener('click', () => {
       const cur = this.cb.getLocation();
       if (cur === 'home') {
@@ -167,6 +196,48 @@ export class WorldHud {
     this.syncTopBar();
   }
 
+  public syncSoundBtn(on: boolean): void {
+    if (!this.elSoundBtn) return;
+    this.elSoundBtn.textContent = on ? '🔊' : '🔇';
+    this.elSoundBtn.classList.toggle('is-muted', !on);
+  }
+
+  public hideSmsBanner(): void {
+    if (this.smsTimer !== null) {
+      window.clearTimeout(this.smsTimer);
+      this.smsTimer = null;
+    }
+    if (!this.elSmsBanner) return;
+    this.elSmsBanner.classList.remove('is-on');
+    this.elSmsBanner.hidden = true;
+    this.activeSmsBeatId = null;
+  }
+
+  public showSmsBanner(msg: InboxMessage): void {
+    if (!this.elSmsBanner || !this.elSmsFrom || !this.elSmsText) return;
+    this.elSmsFrom.textContent = msg.fromName;
+    this.elSmsText.textContent = msg.text;
+    this.activeSmsBeatId = msg.beatId || null;
+    this.elSmsBanner.hidden = false;
+    void this.elSmsBanner.offsetWidth;
+    this.elSmsBanner.classList.add('is-on');
+    if (this.smsTimer !== null) window.clearTimeout(this.smsTimer);
+    this.smsTimer = window.setTimeout(() => this.hideSmsBanner(), 5200);
+    this.syncTopBar();
+  }
+
+  public popDelta(text: string, tone: 'pos' | 'neg' | 'warn' = 'pos'): void {
+    if (!this.elDeltaStack) return;
+    while (this.elDeltaStack.children.length >= 4) {
+      this.elDeltaStack.firstElementChild?.remove();
+    }
+    const el = document.createElement('div');
+    el.className = `w-delta-chip ${tone}`;
+    el.textContent = text;
+    this.elDeltaStack.appendChild(el);
+    window.setTimeout(() => el.remove(), 1700);
+  }
+
   public showToast(msg: string, durationMs = 3600): void {
     this.elToast.textContent = msg;
     this.elToast.hidden = false;
@@ -202,6 +273,7 @@ export class WorldHud {
       this.elPhoneSheet.hidden = true;
       this.elJoy.hidden = true;
       this.elToast.hidden = true;
+      this.hideSmsBanner();
       this.activeNpcId = null;
       this.dinnerModeActive = false;
       this.pendingLiveDeal = null;
@@ -217,9 +289,10 @@ export class WorldHud {
     const fac = this.bridge.factionLabel();
     const cloutK = st.clout >= 1000 ? `${(st.clout / 1000).toFixed(1)}K` : String(st.clout);
     const heatStr = st.heatBars > 0 ? ` · HEAT ${st.heatBars}/5` : '';
+    const unread = this.bridge.unreadInboxCount();
     this.elObjTxt.textContent = obj.label;
     this.elPhoneMeta.textContent = `D${st.day} · ${fac.code !== 'none' ? fac.badge : sm.short} · $${st.cash.toLocaleString()}`;
-    this.elPhoneDot.hidden = Boolean(st.gates?.g5);
+    this.elPhoneDot.hidden = unread === 0 && Boolean(st.gates?.g5);
     this.elPhoneHeadMeta.textContent = `D${st.day} ${sm.short} · ${fac.badge} · ${cloutK} CLOUT · $${st.cash.toLocaleString()}${heatStr}`;
     this.elHomeBtn.textContent = loc === 'home' ? 'PIER' : 'HOME';
     this.elHomeBtn.classList.toggle('is-active', loc === 'home');
@@ -339,11 +412,23 @@ export class WorldHud {
         const res = this.bridge.completeDinnerCourse(npcId, c.id);
         if (c.id === 'toast') {
           this.cb.onSeatedToast(`"To #40 — cheers!"`);
+          this.popDelta('+120 Clout · Bond +4', 'pos');
+          this.cb.onChime?.('bond');
+        } else if (c.id === 'order') {
+          this.popDelta('Energy 100% · Bond +4', 'pos');
+          this.cb.onChime?.('bond');
+        } else if (c.id === 'realtalk') {
+          this.popDelta('Trust +6 · Bond +5', 'pos');
+          this.cb.onChime?.('bond');
         } else if (c.id === 'invite_home' && res.acceptedHome) {
+          this.popDelta('Heading Home · +5 Bond', 'pos');
+          this.cb.onChime?.('bond');
           this.closeTalk();
           this.cb.onSwitchLocation('home');
           this.showToast(`🏠 Back at your ${homeMeta.name} with ${cast.name}!`, 4400);
           return;
+        } else if (c.id === 'invite_home' && !res.acceptedHome) {
+          this.cb.onChime?.('warn');
         }
         this.openDinnerMenu(npcId, res.line, res.note);
       });
@@ -368,18 +453,17 @@ export class WorldHud {
     this.closeStory();
     this.dinnerModeActive = false;
     this.pendingLiveDeal = null;
-    this.elWorldHud.classList.add('is-talking');
 
     const api = this.bridge.getCityApi();
     if (api?.ready() && api.person(npcId)) {
       api.headless(true);
       if (api.talkTo(npcId)) {
         this.activeNpcId = npcId;
-        this.cb.onTalkStart(npcId);
         return;
       }
     }
 
+    this.elWorldHud.classList.add('is-talking');
     this.activeNpcId = npcId;
     this.cb.onTalkStart(npcId);
     const rel = this.bridge.getRel(npcId);
@@ -462,9 +546,12 @@ export class WorldHud {
           if (activeUlt.demand === 'pay') {
             const pay = this.bridge.payUltimatum(cast.id, 500);
             if (!pay.ok) {
+              this.cb.onChime?.('warn');
               this.showToast(pay.msg, 3600);
               return;
             }
+            this.popDelta('-$500 · Grudge -15', 'neg');
+            this.cb.onChime?.('cash');
             this.syncTopBar();
             this.renderTalk(cast, `"Smart call settling up cleanly, #40."`, true, pay.msg, false);
           } else {
@@ -586,16 +673,30 @@ export class WorldHud {
         const warnGate = !gate.open && (r.tone === 'flirt' || r.tone === 'bold') ? ' · 🔒' : '';
         b.innerHTML = `<span class="tone-tag">${r.tone === 'flirt' ? 'FLIRT ♥' : r.tone.toUpperCase()}${warnGate}</span><span>${esc(r.text)}</span>`;
         b.addEventListener('click', () => {
+          const prevBond = rel.bond;
+          const prevSpark = rel.spark;
+          const prevGrudge = rel.grudge;
           const res = this.bridge.recordDialogueReply(cast.id, r);
+          const afterRel = this.bridge.getRel(cast.id);
+          const db = afterRel.bond - prevBond;
+          const ds = afterRel.spark - prevSpark;
+          const dg = afterRel.grudge - prevGrudge;
           if (res.lockedOut) {
+            this.popDelta('Frozen Out 2D!', 'neg');
+            this.cb.onChime?.('warn');
             this.closeTalk();
             this.showToast(`❄ ${cast.name} froze you out for 2 days and walked off!`, 4600);
             this.cb.onNpcWalkOut(cast.id, res.response);
             return;
           }
           if (res.refused) {
+            this.popDelta(dg > 0 ? `Tension +${dg}` : 'Refused', 'neg');
+            this.cb.onChime?.('warn');
             this.cb.onNpcReaction(cast.id, 'refuse');
           } else {
+            const parts = [db > 0 ? `Bond +${db}` : '', ds > 0 ? `Spark +${ds}` : ''].filter(Boolean).join(' · ');
+            if (parts) this.popDelta(parts, 'pos');
+            this.cb.onChime?.('bond');
             const reactKind: NpcReactionKind =
               r.tone === 'flirt' ? 'flirt' : r.tone === 'bold' ? 'bold' : r.tone === 'playful' ? 'hype' : 'warm';
             this.cb.onNpcReaction(cast.id, reactKind);
@@ -629,10 +730,13 @@ export class WorldHud {
         dinnerBtn.addEventListener('click', () => {
           const res = this.bridge.inviteToDinner(cast.id);
           if (!res.ok) {
+            this.cb.onChime?.('warn');
             this.cb.onNpcReaction(cast.id, 'refuse');
             this.renderTalk(cast, res.openingLine || res.msg, true, res.msg, true);
             return;
           }
+          this.popDelta('-$45 · +180 Clout', 'pos');
+          this.cb.onChime?.('bond');
           this.closeTalk();
           this.showToast(res.msg, 3800);
           this.cb.onStartDinnerScene(cast.id, res.openingLine);
@@ -651,10 +755,13 @@ export class WorldHud {
           homeNowBtn.addEventListener('click', () => {
             const res = this.bridge.inviteOverToHome(cast.id, true);
             if (!res.ok) {
+              this.cb.onChime?.('warn');
               this.cb.onNpcReaction(cast.id, 'refuse');
               this.renderTalk(cast, res.line, true, res.note, true);
               return;
             }
+            this.popDelta(`Bond +4${cast.romance ? ' · Spark +5' : ''}`, 'pos');
+            this.cb.onChime?.('bond');
             this.closeTalk();
             this.cb.onSwitchLocation('home');
             this.showToast(`🏠 ${cast.name} came up to your ${this.bridge.homeTierMeta().name}!`, 4200);
@@ -670,10 +777,13 @@ export class WorldHud {
           homeNextBtn.addEventListener('click', () => {
             const res = this.bridge.inviteOverToHome(cast.id, false);
             if (!res.ok) {
+              this.cb.onChime?.('warn');
               this.cb.onNpcReaction(cast.id, 'refuse');
               this.renderTalk(cast, res.line, true, res.note, true);
               return;
             }
+            this.popDelta(`Bond +4${cast.romance ? ' · Spark +5' : ''}`, 'pos');
+            this.cb.onChime?.('bond');
             this.cb.onNpcReaction(cast.id, cast.romance ? 'flirt' : 'warm', `"See you upstairs at your loft!"`);
             this.renderTalk(cast, res.line, true, res.note, false);
           });
@@ -690,14 +800,19 @@ export class WorldHud {
           hb.className = 'talk-choice tone-hangout';
           hb.innerHTML = `<span class="tone-tag">${gate.open ? 'HANGOUT' : '🔒 GATE'}</span><span>${esc(h.label)}<small>${esc(h.sub)}</small></span>`;
           hb.addEventListener('click', () => {
+            const prevClout = this.bridge.state.clout;
             const res = this.bridge.runHangout(cast.id);
             if (!res.ok) {
+              this.cb.onChime?.('warn');
               this.cb.onNpcReaction(cast.id, 'refuse');
               this.renderTalk(cast, res.msg, true, `LOCKED · ${gate.label || res.msg}`, true);
               return;
             }
+            const dc = Math.max(0, this.bridge.state.clout - prevClout);
+            this.popDelta(`+${dc} Clout`, 'pos');
+            this.cb.onChime?.('bond');
             this.closeTalk();
-            this.showToast(`${h.label} · +260 Clout`, 4400);
+            this.showToast(`${h.label} · +${dc} Clout`, 4400);
             this.cb.onStartHangoutWalk(cast.id, res.msg, res.morningBeat);
           });
           this.elTalkOpts.appendChild(hb);
@@ -721,6 +836,7 @@ export class WorldHud {
             return;
           }
           if (!canInvite) {
+            this.cb.onChime?.('warn');
             this.cb.onNpcReaction(cast.id, 'refuse');
             this.renderTalk(
               cast,
@@ -741,6 +857,7 @@ export class WorldHud {
         rideBtn.innerHTML = `<span class="tone-tag">${canInvite ? 'RIDE #40' : '🔒'}</span><span>Hop on #40 🌊</span>`;
         rideBtn.addEventListener('click', () => {
           if (!canInvite) {
+            this.cb.onChime?.('warn');
             this.cb.onNpcReaction(cast.id, 'refuse');
             this.renderTalk(
               cast,
@@ -778,34 +895,61 @@ export class WorldHud {
         const res = await this.bridge.sendLiveTalk(cast.id, txt, this.lastZone || 'The Basin');
         if (this.activeNpcId !== cast.id) return;
         if (res.walkedOut) {
+          this.popDelta('Walked Out · 2D Lock', 'neg');
+          this.cb.onChime?.('warn');
           this.closeTalk();
           this.showToast(`❄ ${cast.name} froze you out for 2 days and walked off!`, 4600);
           this.cb.onNpcWalkOut(cast.id, res.say);
           return;
         }
 
+        const isNeg =
+          (res.bond ?? 0) < 0 ||
+          (res.grudge ?? 0) > 0 ||
+          ['walk_out', 'revoke_access', 'issue_ultimatum', 'tip_heat', 'spread_rumor', 'defect_or_betray'].includes(
+            res.action || ''
+          );
         const askedDinner = /\b(dinner|grab food|eat with me|table for two)\b/i.test(txt);
         const askedHome = /\b(come over|my house|my place|my loft|back to my)\b/i.test(txt);
-        if ((res.bond ?? 0) >= 0 && (res.action === 'date' || askedDinner) && !inHome && (gate.open || rel.bond >= 16)) {
+        if (
+          !isNeg &&
+          (res.action === 'date' || (askedDinner && (res.bond ?? 0) > 0)) &&
+          !inHome &&
+          (gate.open || rel.bond >= 16)
+        ) {
           const din = this.bridge.inviteToDinner(cast.id);
           if (din.ok) {
+            this.popDelta('-$45 · +180 Clout', 'pos');
+            this.cb.onChime?.('bond');
             this.closeTalk();
             this.showToast(din.msg, 3800);
             this.cb.onStartDinnerScene(cast.id, res.say || din.openingLine);
             return;
           }
         }
-        if ((res.bond ?? 0) >= 0 && askedHome && !inHome && (gate.open || rel.bond >= 18) && res.action !== 'secret_invite') {
+        if (
+          !isNeg &&
+          askedHome &&
+          (res.bond ?? 0) > 0 &&
+          !inHome &&
+          (gate.open || rel.bond >= 18) &&
+          res.action !== 'secret_invite'
+        ) {
           const hm = this.bridge.inviteOverToHome(cast.id, false);
           if (hm.ok) {
+            this.popDelta(`Bond +4${cast.romance ? ' · Spark +5' : ''}`, 'pos');
+            this.cb.onChime?.('bond');
             this.cb.onNpcReaction(cast.id, 'flirt', `"I'll be waiting upstairs at your loft!"`);
             this.renderTalk(cast, res.say, false, hm.note);
             return;
           }
         }
 
-        if ((res.bond ?? 0) < 0) {
-          this.cb.onNpcReaction(cast.id, 'refuse');
+        let chimed = false;
+        if (isNeg) {
+          this.cb.onNpcReaction(cast.id, res.action === 'tip_heat' ? 'cold' : 'refuse');
+          this.cb.onChime?.('warn');
+          chimed = true;
         } else if (res.action === 'walk_with_me') {
           this.cb.onNpcReaction(cast.id, 'warm');
           this.cb.onInviteCompanion(cast.id, false);
@@ -827,29 +971,44 @@ export class WorldHud {
           };
         } else if (res.action === 'secret_invite') {
           this.cb.onNpcReaction(cast.id, 'flirt');
+          this.cb.onSyncWorld?.();
+          this.cb.onChime?.('bond');
+          chimed = true;
           this.showToast(`🔑 ${cast.name} slipped you a Loft invite — check Home!`, 4400);
         } else if (res.action === 'free_repair') {
           this.cb.onNpcReaction(cast.id, 'warm');
+          this.cb.onSyncWorld?.();
+          this.popDelta('Hull 100%', 'pos');
+          this.cb.onChime?.('cash');
+          chimed = true;
           this.showToast(`🔧 ${cast.name} wrenched #40 hull intake to 100%!`, 4200);
         } else if (res.action === 'tune_boost') {
           this.cb.onNpcReaction(cast.id, 'hype');
+          this.cb.onSyncWorld?.();
+          this.popDelta('+2.5% Boost (2R)', 'pos');
+          this.cb.onChime?.('cash');
+          chimed = true;
           this.showToast(`⚡ ${cast.name} dialed +2.5% boost for your next 2 races!`, 4400);
         } else if (res.action === 'sponsor_deal') {
           this.cb.onNpcReaction(cast.id, 'hype');
+          this.cb.onSyncWorld?.();
+          this.popDelta('Sponsor Deal!', 'pos');
+          this.cb.onChime?.('cash');
+          chimed = true;
           this.showToast(`💵 ${cast.name} backed #40 with a paddock deal!`, 4400);
-        } else if (res.action === 'tip_heat') {
-          this.cb.onNpcReaction(cast.id, 'cold');
-          this.showToast(`🚨 ${cast.name} tipped off Marine Patrol (+1 Heat)!`, 4400);
-        } else if (res.action === 'issue_ultimatum') {
-          this.cb.onNpcReaction(cast.id, 'bold');
-          this.showToast(`⚠ ${cast.name} issued an ultimatum!`, 4400);
-        } else if (res.action === 'spread_rumor') {
-          this.cb.onNpcReaction(cast.id, 'refuse');
-          this.showToast(`📰 Miami Feed blind item from ${cast.name}…`, 3800);
         } else if ((res.spark ?? 0) > 0) {
           this.cb.onNpcReaction(cast.id, 'flirt');
         } else {
           this.cb.onNpcReaction(cast.id, 'warm');
+        }
+        if (res.action === 'tip_heat') {
+          this.popDelta('+1 Patrol Heat!', 'warn');
+          this.showToast(`🚨 ${cast.name} tipped off Marine Patrol (+1 Heat)!`, 4400);
+        } else if (res.action === 'issue_ultimatum') {
+          this.popDelta('Ultimatum!', 'warn');
+          this.showToast(`⚠ ${cast.name} issued an ultimatum!`, 4400);
+        } else if (res.action === 'spread_rumor') {
+          this.showToast(`📰 Miami Feed blind item from ${cast.name}…`, 3800);
         }
         this.syncTopBar();
         const deltaParts: string[] = [];
@@ -857,6 +1016,10 @@ export class WorldHud {
         if (res.trust) deltaParts.push(`Trust ${res.trust > 0 ? '+' : ''}${res.trust}`);
         if (res.spark) deltaParts.push(`Spark ${res.spark > 0 ? '+' : ''}${res.spark}`);
         if (res.grudge) deltaParts.push(`Tension +${res.grudge}`);
+        if (deltaParts.length) {
+          this.popDelta(deltaParts.join(' · '), isNeg ? 'neg' : 'pos');
+          if (!chimed) this.cb.onChime?.(isNeg ? 'warn' : 'bond');
+        }
         if (res.action && res.action !== 'none') deltaParts.push(res.actionTitle || res.action.replace(/_/g, ' '));
         this.renderTalk(cast, res.say, false, deltaParts.join(' · '));
       });
@@ -947,22 +1110,47 @@ export class WorldHud {
     for (const ch of choices) {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = `story-btn ${ch.launchDuel ? 'is-race' : ''}`;
+      const canAfford = !ch.cost || this.bridge.state.cash >= ch.cost;
+      b.className = `story-btn ${ch.launchDuel ? 'is-race' : ''}${!canAfford ? ' is-locked' : ''}`;
+      if (!canAfford) b.disabled = true;
+      const subTxt = (ch.sub ? ch.sub : '') + (!canAfford && ch.cost ? ` · Need $${ch.cost.toLocaleString()}` : '');
       b.innerHTML =
         `<span class="sb-main">${esc(ch.label)}</span>` +
-        (ch.sub ? `<span class="sb-sub">${esc(ch.sub)}</span>` : '');
+        (subTxt ? `<span class="sb-sub">${esc(subTxt)}</span>` : '');
       b.addEventListener('click', () => {
+        if (ch.cost && this.bridge.state.cash < ch.cost) {
+          this.cb.onChime?.('warn');
+          this.showToast(`Need $${ch.cost.toLocaleString()} cash!`, 3200);
+          return;
+        }
         if (ch.launchDuel) {
           if (ch.effects || ch.markOpeningStep != null || ch.advanceSlotTo) {
             this.bridge.applyChoice(ch);
           }
           const duel = ch.launchDuel;
           this.closeStory(true);
-          this.cb.onLaunchStoryRace(duel, speakerId);
+          this.cb.onLaunchStoryRace(duel, duel.rivalId || speakerId);
           return;
         }
         const prevSlot = this.bridge.state.slot;
+        const prevCash = this.bridge.state.cash;
+        const prevClout = this.bridge.state.clout;
+        const prevHeat = this.bridge.state.heatBars || 0;
         this.bridge.applyChoice(ch);
+        const dcash = this.bridge.state.cash - prevCash;
+        const dclout = this.bridge.state.clout - prevClout;
+        const dheat = (this.bridge.state.heatBars || 0) - prevHeat;
+        if (dcash !== 0) {
+          this.popDelta(`${dcash > 0 ? '+' : '-'}$${Math.abs(dcash).toLocaleString()}`, dcash > 0 ? 'pos' : 'neg');
+          this.cb.onChime?.('cash');
+        } else if (dheat > 0) {
+          this.popDelta(`+${dheat} Patrol Heat`, 'warn');
+          this.cb.onChime?.('warn');
+        } else if (dclout !== 0) {
+          this.popDelta(`${dclout > 0 ? '+' : ''}${dclout} Clout`, dclout > 0 ? 'pos' : 'neg');
+          this.cb.onChime?.('bond');
+        }
+        this.cb.onSyncWorld?.();
         if (speakerId) {
           const hasGrudge = Boolean(ch.effects?.grudge && Object.keys(ch.effects.grudge).length > 0);
           this.cb.onNpcReaction(speakerId, hasGrudge ? 'refuse' : ch.tone === 'bold' ? 'hype' : 'warm');
@@ -993,11 +1181,15 @@ export class WorldHud {
     }
   }
 
+  private renderingPhone = false;
+
   // ---------- Slide-Up South Beach Phone ----------
   public openPhone(tab: PhoneTab = 'today'): void {
     this.closeTalk();
     this.closeStory();
+    this.hideSmsBanner();
     this.activeTab = tab;
+    this.syncSoundBtn(this.cb.isSoundEnabled ? this.cb.isSoundEnabled() : true);
     this.syncTopBar();
     this.elPhoneSheet.hidden = false;
     this.syncStylePreviewState();
@@ -1010,6 +1202,9 @@ export class WorldHud {
   }
 
   private renderPhone(): void {
+    if (this.renderingPhone) return;
+    this.renderingPhone = true;
+    try {
     for (const b of this.elPhoneTabs.querySelectorAll('button[data-tab]')) {
       b.classList.toggle('on', (b as HTMLElement).dataset.tab === this.activeTab);
     }
@@ -1048,6 +1243,38 @@ export class WorldHud {
                .join('')}
            </div>`
         : '';
+      const inboxAll = (st.inbox || []).slice(0, 6);
+      const unreadIds = new Set(inboxAll.filter(m => !m.read).map(m => m.id));
+      const inboxCardHtml = `
+        <div class="ph-card">
+          <div class="ph-k">INBOX (${inboxAll.length})</div>
+          ${
+            inboxAll.length
+              ? `<div class="ph-inbox-list">${inboxAll
+                  .map(m => {
+                    const smMsg = SLOTS.find(s => s.id === m.slot)?.short || m.slot;
+                    const openBtn =
+                      m.beatId && STORY_BEATS[m.beatId]
+                        ? `<button type="button" class="btn-accent" data-inbox-beat="${esc(m.beatId)}">Open</button>`
+                        : '';
+                    return `<div class="ph-inbox-card ${unreadIds.has(m.id) ? 'is-unread' : ''}">
+                      <div class="ph-inbox-row">
+                        <span class="ph-inbox-from">${esc(m.fromName)}</span>
+                        <span class="ph-inbox-meta">D${m.day} ${esc(smMsg)}${unreadIds.has(m.id) ? ' · NEW' : ''}</span>
+                      </div>
+                      <div class="ph-inbox-body">${esc(m.text)}</div>
+                      ${openBtn ? `<div class="ph-row" style="margin-top:6px">${openBtn}</div>` : ''}
+                    </div>`;
+                  })
+                  .join('')}</div>`
+              : `<div class="ph-inbox-body" style="opacity:0.7">No texts yet — check back after hitting the dock or bay.</div>`
+          }
+        </div>
+      `;
+      if (unreadIds.size > 0) {
+        this.bridge.markInboxRead();
+        this.syncTopBar();
+      }
       const rumors = (st.rumors || []).slice(0, 4);
 
       this.elPhoneBody.innerHTML = `
@@ -1066,6 +1293,7 @@ export class WorldHud {
           <div class="ph-stat"><span>BANKROLL</span><b>$${st.cash.toLocaleString()}</b></div>
           <div class="ph-stat"><span>ENERGY · HEAT</span><b>${st.energy}% · ${st.heatBars}/5</b></div>
         </div>
+        ${inboxCardHtml}
         ${ultCardHtml}
         <div class="ph-card">
           <div class="ph-k">MIAMI TIME OF DAY (3D LIGHTING &amp; CAST)</div>
@@ -1089,6 +1317,15 @@ export class WorldHud {
         this.closePhone();
         this.cb.onObjectiveTap();
       });
+      this.elPhoneBody.querySelectorAll('button[data-inbox-beat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = (btn as HTMLButtonElement).dataset.inboxBeat;
+          if (id && STORY_BEATS[id]) {
+            this.closePhone();
+            this.openStoryBeat(id);
+          }
+        });
+      });
       this.elPhoneBody.querySelectorAll('button[data-ultwho]').forEach(btn => {
         btn.addEventListener('click', () => {
           const el = btn as HTMLButtonElement;
@@ -1096,6 +1333,12 @@ export class WorldHud {
           const dem = el.dataset.ultdem!;
           if (dem === 'pay') {
             const res = this.bridge.payUltimatum(who, 500);
+            if (!res.ok) {
+              this.cb.onChime?.('warn');
+            } else {
+              this.popDelta('-$500 · Grudge -15', 'neg');
+              this.cb.onChime?.('cash');
+            }
             this.syncTopBar();
             this.showToast(res.msg, 3800);
             this.renderPhone();
@@ -1548,13 +1791,21 @@ export class WorldHud {
       });
       skiCard.querySelector('#phWrenchHull')?.addEventListener('click', () => {
         const res = this.cb.onWrenchHull();
+        this.popDelta(res.ok ? 'Hull 100% · Rory +5' : 'Wait', res.ok ? 'pos' : 'warn');
+        this.cb.onChime?.(res.ok ? 'cash' : 'warn');
         this.showToast(res.msg, 3800);
         this.renderPhone();
       });
       skiCard.querySelectorAll('button[data-buypart]').forEach(btn => {
         btn.addEventListener('click', () => {
           const idx = Number((btn as HTMLButtonElement).dataset.buypart);
+          const prevCash = this.bridge.state.cash;
           const res = this.cb.onBuyPart(idx);
+          const spent = prevCash - this.bridge.state.cash;
+          if (res.ok && spent > 0) {
+            this.popDelta(`-$${spent.toLocaleString()} · +120 Clout`, 'pos');
+          }
+          this.cb.onChime?.(res.ok ? 'cash' : 'warn');
           this.showToast(res.msg, 3600);
           this.renderPhone();
         });
@@ -1581,6 +1832,8 @@ export class WorldHud {
         this.bridge.resetStory();
         this.cb.onSlotChanged(this.bridge.state.slot);
         this.cb.onSelectHeroOutfit(this.bridge.state.heroOutfit);
+        this.cb.onStoryReset?.();
+        this.cb.onChime?.('click');
         this.closePhone();
         this.showToast('Season reset to Day 1 Dawn.', 3400);
       });
@@ -1611,6 +1864,9 @@ export class WorldHud {
         sec.appendChild(b);
       }
       this.elPhoneBody.appendChild(sec);
+    }
+    } finally {
+      this.renderingPhone = false;
     }
   }
 }
