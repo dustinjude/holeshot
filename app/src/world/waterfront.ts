@@ -911,7 +911,7 @@ export class WaterfrontWorld {
   private actionCam: {
     npcId: string;
     until: number;
-    kind: 'walk_away' | 'escort' | 'sprint_slip';
+    kind: 'walk_away' | 'escort' | 'sprint_slip' | 'confront';
   } | null = null;
   private seatedScene: {
     kind: 'dinner' | 'couch';
@@ -2423,6 +2423,53 @@ export class WaterfrontWorld {
     this.walkTargetRing.visible = true;
     this.actionCam = { npcId, until: this.clock + 5.0, kind: 'escort' };
     this.scheduleSceneTimer(() => finishTogether(true), 4500);
+  }
+
+  /** Physically walks an NPC up to Hero for a live 3D confrontation, framing both before firing onArrive. */
+  public startConfrontationWalk(npcId: string, bubbleText: string, onArrive: () => void): void {
+    const rec = this.npcs.find(n => n.cast.id === npcId);
+    if (!rec) {
+      onArrive();
+      return;
+    }
+    this.walkGoal = null;
+    this.walkTargetRing.visible = false;
+    this.talkTargetId = null;
+
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      rec.goal = null;
+      rec.mode = 'idle';
+      rec.yaw = Math.atan2(this.heroX - rec.x, this.heroZ - rec.z);
+      rec.baseYaw = rec.yaw;
+      this.heroYaw = Math.atan2(rec.x - this.heroX, rec.z - this.heroZ);
+      this.actionCam = null;
+      onArrive();
+    };
+
+    const ang = Math.atan2(rec.x - this.heroX, rec.z - this.heroZ);
+    let tx = this.heroX + Math.sin(ang) * 1.45;
+    let tz = this.heroZ + Math.cos(ang) * 1.45;
+    if (!this.canWalk(tx, tz)) {
+      const altX = this.heroX + Math.sin(this.heroYaw) * 1.45;
+      const altZ = this.heroZ + Math.cos(this.heroYaw) * 1.45;
+      if (this.canWalk(altX, altZ)) {
+        tx = altX;
+        tz = altZ;
+      } else {
+        tx = rec.x;
+        tz = rec.z;
+      }
+    }
+
+    rec.mode = 'escort';
+    rec.peerId = null;
+    rec.speechBubble = { text: bubbleText, until: this.clock + 4.0, tone: 'cold' };
+    rec.goal = { x: tx, z: tz, speed: 3.1, onArrive: finish };
+    this.actionCam = { npcId, until: this.clock + 3.2, kind: 'confront' };
+    this.scheduleSceneTimer(finish, 3000);
   }
 
   /** Physically runs BOTH Hero and Rival down the pier to the #40 launch slip before dropping into a Duel Race! */

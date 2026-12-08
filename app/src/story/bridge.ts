@@ -171,6 +171,36 @@ export interface StoryPanel {
 
 export type WorldLocationId = 'basin' | 'sandbar' | 'stiltsville' | 'home';
 
+export interface InboxReplyAction {
+  type: 'open_beat' | 'meet_at_loft' | 'walk_to_sender' | 'book_duel' | 'advance_arc' | 'none';
+  beatId?: string;
+  arcId?: string;
+  stage?: number;
+  npcId?: string;
+  duelId?: string;
+  locationId?: WorldLocationId;
+}
+
+export interface InboxReplyOption {
+  id: string;
+  label: string;
+  tone?: 'warm' | 'bold' | 'cool' | 'spicy';
+  replyLine: string;
+  followUp?: string;
+  effects?: {
+    cash?: number;
+    clout?: number;
+    heat?: number;
+    energy?: number;
+    bond?: Record<string, number>;
+    trust?: Record<string, number>;
+    spark?: Record<string, number>;
+    grudge?: Record<string, number>;
+    flag?: string;
+  };
+  action?: InboxReplyAction;
+}
+
 export interface InboxMessage {
   id: string;
   fromId: string;
@@ -180,12 +210,17 @@ export interface InboxMessage {
   slot: SlotId;
   read: boolean;
   beatId?: string;
+  arcId?: string;
   tone?: 'warm' | 'cold' | 'hype';
+  replies?: InboxReplyOption[];
+  repliedId?: string;
+  repliedLabel?: string;
+  followUpLine?: string;
 }
 
 export interface StoryChoice {
   label: string;
-  tone?: 'bold' | 'cool' | 'honest' | 'funny' | 'wild';
+  tone?: 'bold' | 'cool' | 'honest' | 'funny' | 'wild' | 'warm';
   sub?: string;
   cost?: number;
   spendSlot?: boolean;
@@ -207,6 +242,8 @@ export interface StoryChoice {
     gate?: { id: 'g1' | 'g2' | 'g4' | 'g5'; route: string };
     sponsor?: 'vos' | 'halyard' | 'boyd';
     flag?: string;
+    arc?: { id: string; stage: number };
+    tuneBoost?: number;
     bond?: Record<string, number>;
     trust?: Record<string, number>;
     spark?: Record<string, number>;
@@ -275,6 +312,7 @@ export interface StoryState {
   tuneBoostRaces?: number;
   ultimatums?: Array<{ who: string; label: string; dueDay: number; demand: string }>;
   inbox?: InboxMessage[];
+  arcs?: Record<string, number>;
 }
 
 export const MAP_DESTINATIONS: readonly MapDestination[] = [
@@ -2940,7 +2978,699 @@ export const STORY_BEATS: Record<string, StoryBeat> = {
       },
     ],
   },
+  arc_vale_1: {
+    id: 'arc_vale_1',
+    title: 'Cover Call Sheet',
+    eyebrow: 'CHARACTER ARC · VALE & ZARA · I/III',
+    placeLabel: 'Haulover Sandbar · Yacht Deck',
+    panels: [
+      {
+        speaker: 'vale',
+        speakerName: 'Valentina "Vale" Reyes',
+        role: 'Dockside Lens',
+        caption: 'Vale shields her 35mm camera from the salt spray while Zara Voss waves a glossy Vice Current dummy issue across the sandbar.',
+        line: '"Zara wants chrome studio lighting and fake champagne. I want you coming out of a 55 mph hole shot with bay spray on your visor."',
+      },
+      {
+        speaker: 'zara',
+        speakerName: 'Zara Voss',
+        role: 'Vice Current Editor',
+        caption: 'Zara drops her sunglasses, checking both you and Vale.',
+        line: '"Make up your mind, #40. Raw dock grit or South Beach platinum — who owns your first cover story?"',
+      },
+    ],
+    choices: [
+      {
+        label: 'Shoot raw at sunrise with Vale — salt on the hull',
+        tone: 'honest',
+        sub: '+Vale Bond & Spark · +$250 · +250 Clout · Advances Cover War',
+        effects: {
+          cash: 250,
+          clout: 250,
+          bond: { vale: 8, zara: 2 },
+          spark: { vale: 7 },
+          trust: { vale: 8 },
+          arc: { id: 'vale_zara', stage: 1 },
+          log: 'Cover War I/III: Picked Vale’s sunrise wet-hull lens over the studio script.',
+        },
+      },
+      {
+        label: 'Pitch Zara the double-spread yacht feature',
+        tone: 'cool',
+        sub: '+Zara Bond & Spark · +$400 · +320 Clout · Advances Cover War',
+        effects: {
+          cash: 400,
+          clout: 320,
+          bond: { zara: 8, vale: 2 },
+          spark: { zara: 7 },
+          trust: { zara: 7 },
+          arc: { id: 'vale_zara', stage: 1 },
+          log: 'Cover War I/III: Booked Zara’s high-gloss Vice Current feature.',
+        },
+      },
+      {
+        label: 'Split-screen shoot: let both lenses duel on Biscayne',
+        tone: 'wild',
+        sub: '+Both Bonds · +360 Clout · -8 Energy · Advances Cover War',
+        effects: {
+          clout: 360,
+          energy: -8,
+          bond: { vale: 6, zara: 6 },
+          spark: { vale: 5, zara: 5 },
+          arc: { id: 'vale_zara', stage: 1 },
+          log: 'Cover War I/III: Set Vale & Zara head-to-head shooting your bay wake.',
+        },
+      },
+    ],
+  },
+  arc_vale_2: {
+    id: 'arc_vale_2',
+    title: 'Sunset Proof Sheets',
+    eyebrow: 'CHARACTER ARC · VALE & ZARA · II/III',
+    placeLabel: 'Haulover Sandbar · Lagoon',
+    panels: [
+      {
+        speaker: 'zara',
+        speakerName: 'Zara Voss',
+        role: 'Vice Current Editor',
+        caption: 'An offshore syndicate blog leaked half-edited proof sheets trying to pin a staged crash rumor on you.',
+        line: '"My publisher wants to pull the spread before Friday unless we shoot a real wake stunt tonight to shut the rumor mill down."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Throw a clean sunset spray turn for the finale frame',
+        tone: 'bold',
+        sub: '+$500 · +480 Clout · +Vale & Zara Trust · Advances Cover War',
+        effects: {
+          cash: 500,
+          clout: 480,
+          trust: { vale: 8, zara: 8 },
+          bond: { vale: 6, zara: 6 },
+          arc: { id: 'vale_zara', stage: 2 },
+          log: 'Cover War II/III: Nailed the sunset spray shot — proof sheets cleared print.',
+        },
+      },
+      {
+        label: 'Cut an exclusive dock confession with Vale',
+        tone: 'honest',
+        sub: '+$350 · +420 Clout · +Vale Spark +8 · Advances Cover War',
+        effects: {
+          cash: 350,
+          clout: 420,
+          bond: { vale: 9, zara: 4 },
+          spark: { vale: 8 },
+          arc: { id: 'vale_zara', stage: 2 },
+          log: 'Cover War II/III: Killed the leak with an unfiltered Vale dockside portrait.',
+        },
+      },
+    ],
+  },
+  arc_vale_3: {
+    id: 'arc_vale_3',
+    title: 'Newsstand Crown',
+    eyebrow: 'CHARACTER ARC · VALE & ZARA · III/III FINALE',
+    placeLabel: 'Marina Sound Stage',
+    panels: [
+      {
+        speaker: 'vale',
+        speakerName: 'Valentina "Vale" Reyes',
+        role: 'Dockside Lens',
+        caption: 'Fresh stacks of Vice Current hit the Marina bar — your teal cowl splitting a four-foot Biscayne wake fills the entire cover.',
+        line: '"Zara kept my darkroom grain and gave you the back foldout too. Every sponsor on South Beach knows #40 now."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Sign the print proofs — claim Cover Star perk!',
+        tone: 'wild',
+        sub: 'PERK UNLOCKED: +25% Race & Stunt Clout · +$1,200 · +900 Clout',
+        effects: {
+          cash: 1200,
+          clout: 900,
+          bond: { vale: 12, zara: 10 },
+          spark: { vale: 8, zara: 8 },
+          trust: { vale: 10, zara: 10 },
+          flag: 'perk_cover_star',
+          arc: { id: 'vale_zara', stage: 3 },
+          rumor: 'NEWSSTANDS: #40 leads the Vice Current double cover — sponsor clout surges +25%!',
+          log: 'Cover War III/III Complete: Unlocked COVER STAR PERK (+25% Race & Stunt Clout).',
+        },
+      },
+    ],
+  },
+
+  arc_rory_1: {
+    id: 'arc_rory_1',
+    title: 'Late Light in Bay 7',
+    eyebrow: 'CHARACTER ARC · RORY · I/III',
+    placeLabel: 'Basin Bay 7 Pit',
+    panels: [
+      {
+        speaker: 'rory',
+        speakerName: 'Rory Callahan',
+        role: 'Lead Mechanic',
+        caption: 'Under a humming halogen drop-light, Rory unrolls a salt-stained impeller blueprint signed in faded blue grease pencil.',
+        line: '"Your old man sketched this scoop angle twenty years ago. Never got the bronze wear-ring machined before he hung it up. Want to build it?"',
+      },
+    ],
+    choices: [
+      {
+        label: 'Clear the bench & blueprint it tonight with Rory',
+        tone: 'honest',
+        sub: '+Rory Trust & Bond · +1 Tune Boost · Advances Bay 7 Blueprint',
+        effects: {
+          clout: 220,
+          tuneBoost: 1,
+          trust: { rory: 10 },
+          bond: { rory: 9 },
+          arc: { id: 'rory_bay7', stage: 1 },
+          log: 'Bay 7 Blueprint I/III: Pulled the vintage intake drawings with Rory (+1 Tune Boost).',
+        },
+      },
+      {
+        label: 'Push full race spec — strip every ounce of dead weight',
+        tone: 'bold',
+        sub: '+$250 Sponsor Prep · +1 Tune Boost · -10 Energy · Advances Arc',
+        effects: {
+          cash: 250,
+          energy: -10,
+          tuneBoost: 1,
+          trust: { rory: 8 },
+          bond: { rory: 8 },
+          arc: { id: 'rory_bay7', stage: 1 },
+          log: 'Bay 7 Blueprint I/III: Stripped the hull for clean top-end (+1 Tune Boost).',
+        },
+      },
+    ],
+  },
+  arc_rory_2: {
+    id: 'arc_rory_2',
+    title: 'Impeller Tolerance',
+    eyebrow: 'CHARACTER ARC · RORY · II/III',
+    placeLabel: 'Basin Bay 7 Pit',
+    panels: [
+      {
+        speaker: 'rory',
+        speakerName: 'Rory Callahan',
+        role: 'Lead Mechanic',
+        caption: 'Lathe shavings glitter across the rubber mat as Rory gauges the clearance down to three thousandths of an inch.',
+        line: '"If we run too tight, salt grit locks the pump. Run it right on the edge and #40 hooks out of the starting gate like a railgun."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Pull an all-night hand-lap on the bronze wear ring',
+        tone: 'bold',
+        sub: '+Rory Trust +10 · +400 Clout · -10 Energy · Advances Bay 7 Blueprint',
+        effects: {
+          clout: 400,
+          energy: -10,
+          trust: { rory: 10 },
+          bond: { rory: 8 },
+          arc: { id: 'rory_bay7', stage: 2 },
+          log: 'Bay 7 Blueprint II/III: Hand-lapped the bronze pump ring with Rory.',
+        },
+      },
+      {
+        label: 'Use shop crane spare titanium shims cleanly',
+        tone: 'cool',
+        sub: '+$300 Stipend Refund · +Rory Trust +8 · Advances Bay 7 Blueprint',
+        effects: {
+          cash: 300,
+          clout: 300,
+          trust: { rory: 8 },
+          bond: { rory: 7 },
+          arc: { id: 'rory_bay7', stage: 2 },
+          log: 'Bay 7 Blueprint II/III: Shimmed the nozzle cone cleanly to zero wobble.',
+        },
+      },
+    ],
+  },
+  arc_rory_3: {
+    id: 'arc_rory_3',
+    title: 'Dialed Past Zero',
+    eyebrow: 'CHARACTER ARC · RORY · III/III FINALE',
+    placeLabel: 'Basin Bay 7 Pit',
+    panels: [
+      {
+        speaker: 'rory',
+        speakerName: 'Rory Callahan',
+        role: 'Lead Mechanic',
+        caption: 'Rory torques the final titanium head nut, wipes his knuckles on a red rag, and tosses you the #40 lanyard.',
+        line: '"Fourteen thousand RPM steady on the water dyno. Your dad would grin ear to ear. Go hunt the bay, kid."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Fire the Bay 7 Spec Hull — claim Blueprint perk!',
+        tone: 'bold',
+        sub: 'PERK UNLOCKED: +3 Tune Boost Races & Full Rest · +$800 · +750 Clout',
+        effects: {
+          cash: 800,
+          clout: 750,
+          energy: 40,
+          tuneBoost: 3,
+          trust: { rory: 14 },
+          bond: { rory: 12 },
+          flag: 'perk_bay7_blueprint',
+          arc: { id: 'rory_bay7', stage: 3 },
+          rumor: 'BAY 7: Rory’s legacy intake spec woke up #40 — rivals are checking hole-shot times.',
+          log: 'Bay 7 Blueprint III/III Complete: Unlocked BAY 7 BLUEPRINT (+3 Tune Boost races & fresh hull).',
+        },
+      },
+    ],
+  },
+
+  arc_marlo_1: {
+    id: 'arc_marlo_1',
+    title: 'Lantern Slip Manifest',
+    eyebrow: 'CHARACTER ARC · MARLO · I/III',
+    placeLabel: 'The Basin · Velvet Pier',
+    panels: [
+      {
+        speaker: 'marlo',
+        speakerName: 'Marlo Vance',
+        role: 'Velvet Hostess',
+        caption: 'Marlo sits on an overturned crate behind the Lantern Bar with two damp clipboards, rubbing tired eyes under amber string lights.',
+        line: '"Dock wholesalers jacked slip ice and bar tabs 40% overnight. They think nobody notices a quiet pier crew getting squeezed out."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Back Marlo’s invoice audit & put your #40 stamp on the lease',
+        tone: 'honest',
+        sub: '+Marlo Bond & Trust +9 · +280 Clout · Advances Old Tide, New Wake',
+        effects: {
+          clout: 280,
+          bond: { marlo: 9 },
+          trust: { marlo: 9 },
+          spark: { marlo: 6 },
+          arc: { id: 'marlo_lantern', stage: 1 },
+          log: 'Old Tide I/III: Put #40’s paddock weight behind Marlo’s pier lease.',
+        },
+      },
+      {
+        label: 'Pay down a chunk of the ice ledger upfront',
+        tone: 'warm',
+        sub: 'Cost $150 · +Marlo Bond +12 & Spark +9 · Advances Arc',
+        cost: 150,
+        effects: {
+          cash: -150,
+          clout: 340,
+          bond: { marlo: 12 },
+          trust: { marlo: 11 },
+          spark: { marlo: 9 },
+          arc: { id: 'marlo_lantern', stage: 1 },
+          log: 'Old Tide I/III: Covered Marlo’s slip ice invoice cleanly.',
+        },
+      },
+    ],
+  },
+  arc_marlo_2: {
+    id: 'arc_marlo_2',
+    title: 'Haulover Cove Quiet',
+    eyebrow: 'CHARACTER ARC · MARLO · II/III',
+    placeLabel: 'Haulover Sandbar · Cove',
+    panels: [
+      {
+        speaker: 'marlo',
+        speakerName: 'Marlo Vance',
+        role: 'Velvet Hostess',
+        caption: 'Beyond the party speakers, calm emerald shallow water laps against the hulls while Marlo lets her shoulders drop.',
+        line: '"Everyone out here asks what I’m pouring or who’s winning. You’re the only person in Miami who actually stayed after closing time."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Promise her a quiet dinner away from the paddock noise',
+        tone: 'warm',
+        sub: '+Marlo Spark +11 · +Bond +9 · +360 Clout · Advances Arc',
+        effects: {
+          clout: 360,
+          bond: { marlo: 9 },
+          trust: { marlo: 9 },
+          spark: { marlo: 11 },
+          arc: { id: 'marlo_lantern', stage: 2 },
+          log: 'Old Tide II/III: Shared the quiet cove sunset with Marlo.',
+        },
+      },
+      {
+        label: 'Toast to building a real Basin crew together',
+        tone: 'cool',
+        sub: '+Marlo Trust +11 · +$350 Tip Split · +320 Clout · Advances Arc',
+        effects: {
+          cash: 350,
+          clout: 320,
+          bond: { marlo: 8 },
+          trust: { marlo: 11 },
+          spark: { marlo: 7 },
+          arc: { id: 'marlo_lantern', stage: 2 },
+          log: 'Old Tide II/III: Locked in the Velvet Pier alliance with Marlo.',
+        },
+      },
+    ],
+  },
+  arc_marlo_3: {
+    id: 'arc_marlo_3',
+    title: 'Keys to Lantern Slip',
+    eyebrow: 'CHARACTER ARC · MARLO · III/III FINALE',
+    placeLabel: 'Your Home Loft · Balcony',
+    panels: [
+      {
+        speaker: 'marlo',
+        speakerName: 'Marlo Vance',
+        role: 'Velvet Hostess',
+        caption: 'Marlo sets a warm takeaway box and a hammered brass Lantern House card onto your loft kitchen counter.',
+        line: '"Wholesalers backed off once Velvet hit record dock nights. As far as Lantern House is concerned, your table never sees a check again."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Take the Brass Lantern Pass — pull her close',
+        tone: 'warm',
+        sub: 'PERK UNLOCKED: $0 Dinner Dates Forever · +$700 · +700 Clout',
+        effects: {
+          cash: 700,
+          clout: 700,
+          bond: { marlo: 14 },
+          trust: { marlo: 14 },
+          spark: { marlo: 14 },
+          flag: 'perk_lantern_pass',
+          arc: { id: 'marlo_lantern', stage: 3 },
+          rumor: 'VELVET PIER: Marlo cleared the pier squeeze — #40 holds the brass Lantern Pass.',
+          log: 'Old Tide III/III Complete: Unlocked LANTERN PASS ($0 home dinner dates).',
+        },
+      },
+    ],
+  },
+
+  arc_boyd_1: {
+    id: 'arc_boyd_1',
+    title: 'Waterline Marker',
+    eyebrow: 'CHARACTER ARC · BOYD · I/III',
+    placeLabel: 'Stiltsville · Stilt Porch',
+    panels: [
+      {
+        speaker: 'boyd',
+        speakerName: 'Boyd Mercer',
+        role: 'Stiltsville Broker',
+        caption: 'Boyd taps a waterproof ledger against the bleached timber railing as snook circle under the yellow floodlights.',
+        line: '"Everybody brings me bravado on this porch, #40. What I respect is a rider who knows when to run dark across the flats."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Run a quiet night buoy courier run for Boyd',
+        tone: 'cool',
+        sub: '+$450 · +Heat +1 · +Boyd Trust +9 · Advances Stiltsville Pressure',
+        effects: {
+          cash: 450,
+          heat: 1,
+          clout: 280,
+          bond: { boyd: 7 },
+          trust: { boyd: 9 },
+          arc: { id: 'boyd_ledger', stage: 1 },
+          log: 'Stiltsville I/III: Cleared Boyd’s shallow-flats marker run cleanly.',
+        },
+      },
+      {
+        label: 'Hold the porch & play straight poker with his captains',
+        tone: 'honest',
+        sub: '+$300 · Heat +0 · +Boyd Bond +8 · Advances Stiltsville Pressure',
+        effects: {
+          cash: 300,
+          clout: 240,
+          bond: { boyd: 8 },
+          trust: { boyd: 7 },
+          arc: { id: 'boyd_ledger', stage: 1 },
+          log: 'Stiltsville I/III: Won clean seat credit at Boyd’s stilt table.',
+        },
+      },
+    ],
+  },
+  arc_boyd_2: {
+    id: 'arc_boyd_2',
+    title: 'Channel Sweep',
+    eyebrow: 'CHARACTER ARC · BOYD · II/III',
+    placeLabel: 'Stiltsville · Channel Dock',
+    panels: [
+      {
+        speaker: 'boyd',
+        speakerName: 'Boyd Mercer',
+        role: 'Stiltsville Broker',
+        caption: 'A patrol spotlight sweeps across the shoal markers two hundred yards west while Boyd’s lookouts kill the deck lanterns.',
+        line: '"Patrol’s tagging hulls leaving Stiltsville. We either scrub their buoy log quietly or draw their wake North."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Decoy patrol away through the finger shoals at 60 mph',
+        tone: 'wild',
+        sub: '+$650 · +520 Clout · Heat -1 · +Boyd Trust +10 · Advances Arc',
+        effects: {
+          cash: 650,
+          clout: 520,
+          heat: -1,
+          bond: { boyd: 8 },
+          trust: { boyd: 10 },
+          arc: { id: 'boyd_ledger', stage: 2 },
+          log: 'Stiltsville II/III: Lost the patrol cutter in the finger flats.',
+        },
+      },
+      {
+        label: 'Go dark beside Boyd’s pilings & let them pass',
+        tone: 'cool',
+        sub: '+$400 · Heat -2 · +Boyd Bond +9 · Advances Arc',
+        effects: {
+          cash: 400,
+          clout: 340,
+          heat: -2,
+          bond: { boyd: 9 },
+          trust: { boyd: 8 },
+          arc: { id: 'boyd_ledger', stage: 2 },
+          log: 'Stiltsville II/III: Rode silent under the pilings (-2 Patrol Heat).',
+        },
+      },
+    ],
+  },
+  arc_boyd_3: {
+    id: 'arc_boyd_3',
+    title: 'Ghost Slip Charter',
+    eyebrow: 'CHARACTER ARC · BOYD · III/III FINALE',
+    placeLabel: 'Stiltsville · Backroom',
+    panels: [
+      {
+        speaker: 'boyd',
+        speakerName: 'Boyd Mercer',
+        role: 'Stiltsville Broker',
+        caption: 'Boyd slides a laminated offshore dock registry across the card felt and drops a heavy envelope beside it.',
+        line: '"My lawyers handle every channel citation from Key Biscayne to Haulover now. Consider your patrol fees cut in half for good."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Pocket the Charter — claim Boyd Cover perk!',
+        tone: 'cool',
+        sub: 'PERK UNLOCKED: 50% Reduced Patrol Fee · +$1,400 · Heat -2 · +700 Clout',
+        effects: {
+          cash: 1400,
+          clout: 700,
+          heat: -2,
+          bond: { boyd: 12 },
+          trust: { boyd: 12 },
+          flag: 'perk_boyd_cover',
+          arc: { id: 'boyd_ledger', stage: 3 },
+          rumor: 'STILTSVILLE: #40 holds Boyd Mercer’s Ghost Slip Charter — patrol fines halved!',
+          log: 'Stiltsville III/III Complete: Unlocked BOYD COVER (50% lower patrol fees).',
+        },
+      },
+    ],
+  },
+
+  arc_nico_1: {
+    id: 'arc_nico_1',
+    title: 'Carbon Cowl Inspection',
+    eyebrow: 'CHARACTER ARC · NICO ALTAMAR · I/III',
+    placeLabel: 'The Basin · Paddock Slip',
+    panels: [
+      {
+        speaker: 'nico',
+        speakerName: 'Nico Altamar',
+        role: 'Defending Champion',
+        caption: 'Nico snaps the hood off his #1 Altamar factory hull, revealing a mirror-polished carbon intake plenum.',
+        line: '"Look close, rookie. Most challengers think it’s money. Look at the water line — it’s weight balance after mile three. Think you can touch it?"',
+      },
+    ],
+    choices: [
+      {
+        label: 'Respect the engineering — compare choppy trim notes',
+        tone: 'cool',
+        sub: '+Nico Bond & Trust +8 · +320 Clout · Advances Altamar R&D',
+        effects: {
+          clout: 320,
+          bond: { nico: 8 },
+          trust: { nico: 8 },
+          arc: { id: 'nico_rematch', stage: 1 },
+          log: 'Altamar R&D I/III: Traded factory trim geometry notes with Nico.',
+        },
+      },
+      {
+        label: 'Call out the carbon flash — beat you on stock fiberglass',
+        tone: 'bold',
+        sub: '+420 Clout · +$250 Side Bet · +Grudge · Advances Altamar R&D',
+        effects: {
+          cash: 250,
+          clout: 420,
+          bond: { nico: 5 },
+          grudge: { nico: 5 },
+          arc: { id: 'nico_rematch', stage: 1 },
+          log: 'Altamar R&D I/III: Needle-checked Nico Altamar right in front of his pit crew.',
+        },
+      },
+    ],
+  },
+  arc_nico_2: {
+    id: 'arc_nico_2',
+    title: 'Stopwatch Stake',
+    eyebrow: 'CHARACTER ARC · NICO ALTAMAR · II/III',
+    placeLabel: 'The Basin · Start Pontoon',
+    panels: [
+      {
+        speaker: 'nico',
+        speakerName: 'Nico Altamar',
+        role: 'Defending Champion',
+        caption: 'Nico holds up two brass stopwatches at dusk while the Basin gantry lights reflect in black bay water.',
+        line: '"Sector two sweepers separate tourists from title contenders. Put your name on a split time with me right now."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Throw down a full-throttle timed split in traffic',
+        tone: 'wild',
+        sub: '+$550 · +540 Clout · +Nico Bond +7 · Advances Altamar R&D',
+        effects: {
+          cash: 550,
+          clout: 540,
+          bond: { nico: 7 },
+          trust: { nico: 7 },
+          arc: { id: 'nico_rematch', stage: 2 },
+          log: 'Altamar R&D II/III: Matched Nico’s Sector 2 stopwatch split to the hundredth.',
+        },
+      },
+      {
+        label: 'Trade GPS lines over cold espresso on the pontoon',
+        tone: 'honest',
+        sub: '+$350 · +420 Clout · +Nico Trust +10 · Advances Altamar R&D',
+        effects: {
+          cash: 350,
+          clout: 420,
+          bond: { nico: 9 },
+          trust: { nico: 10 },
+          arc: { id: 'nico_rematch', stage: 2 },
+          log: 'Altamar R&D II/III: Decoded Nico’s buoy entry apex cleanly.',
+        },
+      },
+    ],
+  },
+  arc_nico_3: {
+    id: 'arc_nico_3',
+    title: 'Peer on Biscayne',
+    eyebrow: 'CHARACTER ARC · NICO ALTAMAR · III/III FINALE',
+    placeLabel: 'Basin Main Pier · Champions Slip',
+    panels: [
+      {
+        speaker: 'nico',
+        speakerName: 'Nico Altamar',
+        role: 'Defending Champion',
+        caption: 'Nico walks down the center plank without his crew, stopping shoulder-to-shoulder beside your #40 transom.',
+        line: '"No more rookie talk, #40. You earn this water every heat. When the #1 plate’s on the line, I want nobody beside me except you."',
+      },
+    ],
+    choices: [
+      {
+        label: 'Shake Nico’s hand — Giant Killer unlocked!',
+        tone: 'bold',
+        sub: 'PERK UNLOCKED: Giant Killer · +$1,800 · +1,100 Clout · +1 Tune Boost',
+        effects: {
+          cash: 1800,
+          clout: 1100,
+          tuneBoost: 1,
+          bond: { nico: 14 },
+          trust: { nico: 14 },
+          flag: 'perk_giant_killer',
+          arc: { id: 'nico_rematch', stage: 3 },
+          rumor: 'TITLE ROW: Nico Altamar called #40 an equal on the Main Pier — Giant Killer status!',
+          log: 'Altamar R&D III/III Complete: Unlocked GIANT KILLER (+$1,800, +1,100 Clout, +1 Tune Boost).',
+        },
+      },
+    ],
+  },
 };
+
+export interface CastArcDef {
+  id: string;
+  title: string;
+  castId: string;
+  castName: string;
+  perkId: string;
+  perkLabel: string;
+  stageBeats: readonly [string, string, string];
+  stageLocations: readonly [WorldLocationId, WorldLocationId, WorldLocationId];
+}
+
+export const CAST_ARC_DEFS: readonly CastArcDef[] = [
+  {
+    id: 'vale_zara',
+    title: 'Cover War',
+    castId: 'vale',
+    castName: 'Vale & Zara',
+    perkId: 'perk_cover_star',
+    perkLabel: '+25% Race & Stunt Clout',
+    stageBeats: ['arc_vale_1', 'arc_vale_2', 'arc_vale_3'],
+    stageLocations: ['sandbar', 'sandbar', 'basin'],
+  },
+  {
+    id: 'rory_bay7',
+    title: 'Bay 7 Blueprint',
+    castId: 'rory',
+    castName: 'Rory Callahan',
+    perkId: 'perk_bay7_blueprint',
+    perkLabel: '+3 Tune Boost & Fresh Hull',
+    stageBeats: ['arc_rory_1', 'arc_rory_2', 'arc_rory_3'],
+    stageLocations: ['basin', 'basin', 'basin'],
+  },
+  {
+    id: 'marlo_lantern',
+    title: 'Old Tide, New Wake',
+    castId: 'marlo',
+    castName: 'Marlo Vance',
+    perkId: 'perk_lantern_pass',
+    perkLabel: '$0 Lantern Dinner Dates',
+    stageBeats: ['arc_marlo_1', 'arc_marlo_2', 'arc_marlo_3'],
+    stageLocations: ['basin', 'sandbar', 'home'],
+  },
+  {
+    id: 'boyd_ledger',
+    title: 'Stiltsville Pressure',
+    castId: 'boyd',
+    castName: 'Boyd Mercer',
+    perkId: 'perk_boyd_cover',
+    perkLabel: '50% Lower Patrol Fee',
+    stageBeats: ['arc_boyd_1', 'arc_boyd_2', 'arc_boyd_3'],
+    stageLocations: ['stiltsville', 'stiltsville', 'stiltsville'],
+  },
+  {
+    id: 'nico_rematch',
+    title: 'Altamar R&D',
+    castId: 'nico',
+    castName: 'Nico Altamar',
+    perkId: 'perk_giant_killer',
+    perkLabel: 'Giant Killer Status + $1,800',
+    stageBeats: ['arc_nico_1', 'arc_nico_2', 'arc_nico_3'],
+    stageLocations: ['basin', 'basin', 'basin'],
+  },
+];
 
 export interface PhaseCCastMeta {
   agenda: string;
@@ -3116,6 +3846,7 @@ function defaultState(): StoryState {
     tune: [0, 0, 0],
     tuneBoostRaces: 0,
     ultimatums: [],
+    arcs: {},
     inbox: [
       {
         id: 'init_rory_d1',
@@ -3127,6 +3858,34 @@ function defaultState(): StoryState {
         read: false,
         beatId: 'open_dawn',
         tone: 'hype',
+        replies: [
+          {
+            id: 'rory_d1_bay7',
+            label: 'Meet me at Bay 7',
+            tone: 'bold',
+            replyLine: 'Walk down to #40 slip — I’m coming to the Basin Pier now.',
+            followUp: 'Bay 7 hoist is humming. Walk right over when you hit the dock.',
+            effects: { trust: { rory: 3 }, clout: 40 },
+            action: { type: 'walk_to_sender', npcId: 'rory', locationId: 'basin' },
+          },
+          {
+            id: 'rory_d1_callout',
+            label: 'Tell Nico I’m taking #1',
+            tone: 'spicy',
+            replyLine: 'Tell Altamar to frame that #1 cowl — today it’s mine.',
+            followUp: 'Haha! Just saw him scowl across the pier. Opening scene is live!',
+            effects: { clout: 75, grudge: { nico: 2 } },
+            action: { type: 'open_beat', beatId: 'open_dawn' },
+          },
+          {
+            id: 'rory_d1_warm',
+            label: 'Thanks Chief — prepping first',
+            tone: 'cool',
+            replyLine: 'Copy Chief. Checking my wetsuit and fuel mix first.',
+            followUp: 'Smart. Ping me or tap Bay 7 anytime you want tuning.',
+            effects: { bond: { rory: 3 } },
+          },
+        ],
       },
     ],
   };
@@ -3230,15 +3989,23 @@ export class StoryBridge {
   public pushInbox(
     fromId: string,
     text: string,
-    opts?: { beatId?: string; tone?: 'warm' | 'cold' | 'hype'; silent?: boolean }
+    opts?: {
+      id?: string;
+      beatId?: string;
+      arcId?: string;
+      tone?: 'warm' | 'cold' | 'hype';
+      silent?: boolean;
+      replies?: InboxReplyOption[];
+    }
   ): InboxMessage | null {
     const clean = text.trim();
     if (!clean) return null;
     if (!this.state.inbox) this.state.inbox = [];
+    if (opts?.id && this.state.inbox.some(m => m.id === opts.id)) return null;
     if (this.state.inbox.some(m => m.fromId === fromId && m.text === clean)) return null;
     const c = this.getCast(fromId);
     const msg: InboxMessage = {
-      id: `sms_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+      id: opts?.id || `sms_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
       fromId,
       fromName: c?.name || fromId.toUpperCase(),
       text: clean,
@@ -3246,7 +4013,9 @@ export class StoryBridge {
       slot: this.state.slot,
       read: false,
       beatId: opts?.beatId,
+      arcId: opts?.arcId,
       tone: opts?.tone,
+      replies: opts?.replies,
     };
     this.state.inbox.unshift(msg);
     if (this.state.inbox.length > 18) this.state.inbox.length = 18;
@@ -3255,6 +4024,10 @@ export class StoryBridge {
       for (const fn of this.inboxListeners) fn(msg);
     }
     return msg;
+  }
+
+  public pendingReplyInboxCount(): number {
+    return (this.state.inbox || []).filter(m => !m.read || Boolean(m.replies?.length && !m.repliedId)).length;
   }
 
   public unreadInboxCount(): number {
@@ -3838,6 +4611,7 @@ export class StoryBridge {
         tuneBoostRaces: typeof parsed.tuneBoostRaces === 'number' ? Math.max(0, parsed.tuneBoostRaces) : 0,
         ultimatums: Array.isArray(parsed.ultimatums) ? parsed.ultimatums.slice(0, 4) : [],
         inbox: Array.isArray(parsed.inbox) ? parsed.inbox.slice(0, 18) : base.inbox,
+        arcs: parsed.arcs && typeof parsed.arcs === 'object' ? { ...parsed.arcs } : {},
       };
     } catch {
       return base;
@@ -4107,9 +4881,16 @@ export class StoryBridge {
   /** Returns an active story beat if talking to this NPC triggers one right now. */
   public storyBeatForNpc(npcId: string, loc?: WorldLocationId): StoryBeat | null {
     const obj = this.getObjective();
-    if (loc && obj.targetLocation && obj.targetLocation !== loc) return null;
-    if (obj.targetNpcId === npcId && obj.beatId && STORY_BEATS[obj.beatId]) {
+    if ((!loc || !obj.targetLocation || obj.targetLocation === loc) && obj.targetNpcId === npcId && obj.beatId && STORY_BEATS[obj.beatId]) {
       return STORY_BEATS[obj.beatId];
+    }
+    const arcs = this.getCastArcStatuses();
+    for (const arc of arcs) {
+      if (!arc.readyBeatId) continue;
+      const matchesNpc = arc.def.castId === npcId || (arc.def.id === 'vale_zara' && npcId === 'zara');
+      if (!matchesNpc) continue;
+      if (loc && arc.readyLoc && arc.readyLoc !== loc) continue;
+      if (STORY_BEATS[arc.readyBeatId]) return STORY_BEATS[arc.readyBeatId];
     }
     return null;
   }
@@ -4382,12 +5163,14 @@ export class StoryBridge {
       } catch {}
     }
     this.checkGateReadyTexts();
+    this.checkCastArcTriggers();
     this.save();
   }
 
   public setSlot(slot: SlotId): void {
     this.state.slot = slot;
     this.checkGateReadyTexts();
+    this.checkCastArcTriggers();
     this.save();
   }
 
@@ -4440,8 +5223,12 @@ export class StoryBridge {
 
   public awardCruiseStunt(feet: number, cash: number): void {
     this.state.cash += cash;
-    this.state.clout += Math.round(feet * 18);
-    this.pushLog(`Biscayne Big Air (${feet} ft off the wave ramp) · +$${cash} · +${Math.round(feet * 18)} Clout!`);
+    const baseClout = Math.round(feet * 18);
+    const cloutGain = this.state.flags?.['perk_cover_star'] ? Math.round(baseClout * 1.25) : baseClout;
+    this.state.clout += cloutGain;
+    this.pushLog(
+      `Biscayne Big Air (${feet} ft off the wave ramp) · +$${cash} · +${cloutGain} Clout${this.state.flags?.['perk_cover_star'] ? ' (Cover Star +25%)' : ''}!`
+    );
     this.save();
   }
 
@@ -4483,7 +5270,18 @@ export class StoryBridge {
           const paid = Math.min(this.state.cash, 350);
           this.state.cash -= paid;
           this.pushLog(`Settled $${paid} high-stakes dawn duel side pot with Nico.`);
+        } else if (fx.flag === 'perk_bay7_blueprint') {
+          this.state.hullCondition = 100;
+          this.state.lossStreak = 0;
+          this.state.energy = 100;
         }
+      }
+      if (fx.tuneBoost) {
+        this.state.tuneBoostRaces = (this.state.tuneBoostRaces || 0) + fx.tuneBoost;
+      }
+      if (fx.arc) {
+        this.state.arcs = this.state.arcs || {};
+        this.state.arcs[fx.arc.id] = Math.max(this.state.arcs[fx.arc.id] || 0, fx.arc.stage);
       }
       if (fx.bond) {
         for (const [k, v] of Object.entries(fx.bond)) {
@@ -4707,15 +5505,16 @@ export class StoryBridge {
         openingLine: gate.refusal || `"Win something on the water first — then you can buy me dinner."`,
       };
     }
-    const cost = 45;
-    if (this.state.cash < cost) {
+    const lanternFree = !!this.state.flags?.['perk_lantern_pass'];
+    const cost = lanternFree ? 0 : 45;
+    if (cost > 0 && this.state.cash < cost) {
       return {
         ok: false,
         msg: `Need $${cost} cash to cover a waterfront dinner table for two.`,
         openingLine: `"Check your wallet first, captain — Sereno doesn't run tabs."`,
       };
     }
-    this.state.cash -= cost;
+    if (cost > 0) this.state.cash -= cost;
     this.state.energy = Math.min(100, this.state.energy + 25);
     rel.met = true;
     rel.bond = Math.min(100, rel.bond + 5);
@@ -4723,14 +5522,16 @@ export class StoryBridge {
     else rel.trust = Math.min(100, rel.trust + 5);
     this.state.clout += 180;
     this.pushRumor(`Spotted: #40 and ${cast.name} at a candlelit waterfront table overlooking Biscayne Bay.`);
-    this.pushLog(`Sat down for waterfront dinner with ${cast.name} (-$${cost}, +5 Bond, Energy +25%).`);
+    this.pushLog(
+      `Sat down for waterfront dinner with ${cast.name} (${cost === 0 ? 'Lantern Pass $0' : `-$${cost}`}, +5 Bond, Energy +25%).`
+    );
     this.save();
     const openingLine = cast.romance
       ? `"Best table on the water," ${cast.name} smiles across the lantern glow, fingers brushing her glass. "Alright, #40 — impress me."`
       : `${cast.name} leans across the waterfront table as the lantern flickers off the bay. "Good call getting off the loud pier. What's on your mind?"`;
     return {
       ok: true,
-      msg: `Seated for dinner with ${cast.name} · -$${cost} · +180 Clout`,
+      msg: `Seated for dinner with ${cast.name} · ${cost === 0 ? 'Lantern Pass ($0)' : `-$${cost}`} · +180 Clout`,
       openingLine,
     };
   }
@@ -5008,6 +5809,7 @@ export class StoryBridge {
     const heatNote = cooledHeat ? ` · Patrol Heat cooled (${this.state.heatBars}/5)` : '';
     this.enforceOverdueUltimatums();
     this.checkGateReadyTexts();
+    this.checkCastArcTriggers();
     if (guest && rel) {
       rel.bond = Math.min(100, rel.bond + 7);
       if (guest.romance) {
@@ -5106,6 +5908,749 @@ export class StoryBridge {
     return { ok: true, msg };
   }
 
+  public replyToInbox(
+    msgId: string,
+    replyId: string
+  ): {
+    ok: boolean;
+    msg?: InboxMessage;
+    reply?: InboxReplyOption;
+    deltas: string[];
+    chime: 'sms' | 'cash' | 'bond' | 'warn' | 'click';
+    action?: InboxReplyAction;
+  } {
+    const msg = (this.state.inbox || []).find(m => m.id === msgId);
+    if (!msg || !msg.replies?.length || msg.repliedId) {
+      return { ok: false, deltas: [], chime: 'click' };
+    }
+    const rep = msg.replies.find(r => r.id === replyId);
+    if (!rep) return { ok: false, deltas: [], chime: 'click' };
+
+    msg.read = true;
+    msg.repliedId = rep.id;
+    msg.repliedLabel = rep.replyLine;
+    msg.followUpLine = rep.followUp;
+
+    const deltas: string[] = [];
+    let chime: 'sms' | 'cash' | 'bond' | 'warn' | 'click' = 'sms';
+    const eff = rep.effects;
+    if (eff) {
+      if (eff.cash) {
+        this.state.cash = Math.max(0, this.state.cash + eff.cash);
+        deltas.push(`${eff.cash > 0 ? '+' : '-'}$${Math.abs(eff.cash)}`);
+        chime = 'cash';
+      }
+      if (eff.clout) {
+        this.state.clout += eff.clout;
+        deltas.push(`+${eff.clout} Clout`);
+      }
+      if (eff.energy) {
+        this.state.energy = Math.max(0, Math.min(100, this.state.energy + eff.energy));
+        deltas.push(`Energy ${eff.energy > 0 ? `+${eff.energy}` : eff.energy}%`);
+      }
+      if (eff.heat) {
+        this.state.heatBars = Math.max(0, Math.min(5, (this.state.heatBars || 0) + eff.heat));
+        deltas.push(`Heat ${eff.heat > 0 ? `+${eff.heat}` : eff.heat}`);
+        if (eff.heat > 0) chime = 'warn';
+      }
+      if (eff.flag) {
+        this.state.flags = this.state.flags || {};
+        this.state.flags[eff.flag] = true;
+      }
+      const addRel = (rec: Record<string, number> | undefined, field: 'bond' | 'trust' | 'spark' | 'grudge', label: string) => {
+        if (!rec) return;
+        for (const [id, v] of Object.entries(rec)) {
+          const r = this.getRel(id);
+          r[field] = Math.max(0, Math.min(100, r[field] + v));
+          const c = this.getCast(id);
+          deltas.push(`${c?.name.split(' ')[0] || id} ${label} ${v > 0 ? `+${v}` : v}`);
+          if (v > 0 && (field === 'bond' || field === 'spark' || field === 'trust')) chime = 'bond';
+          if (field === 'grudge' && v > 0) chime = 'warn';
+        }
+      };
+      addRel(eff.bond, 'bond', 'Bond');
+      addRel(eff.trust, 'trust', 'Trust');
+      addRel(eff.spark, 'spark', 'Spark');
+      addRel(eff.grudge, 'grudge', 'Grudge');
+    }
+
+    if (rep.action?.type === 'advance_arc' && rep.action.arcId && rep.action.stage) {
+      this.state.arcs = this.state.arcs || {};
+      this.state.arcs[rep.action.arcId] = Math.max(this.state.arcs[rep.action.arcId] || 0, rep.action.stage);
+    }
+
+    this.pushLog(`Texted ${msg.fromName}: "${rep.replyLine}"${deltas.length ? ` (${deltas.join(' · ')})` : ''}`);
+    this.save();
+    return {
+      ok: true,
+      msg,
+      reply: rep,
+      deltas,
+      chime,
+      action: rep.action,
+    };
+  }
+
+  private isArcStageReady(def: CastArcDef, stage: 1 | 2 | 3): boolean {
+    const r = this.state.racesRun || 0;
+    const w = this.state.racesWon || 0;
+    const d = this.state.day || 1;
+    switch (def.id) {
+      case 'vale_zara':
+        if (stage === 1) return r >= 1 || d >= 2;
+        if (stage === 2) return r >= 2 || this.state.clout >= 3200 || d >= 2;
+        return w >= 2 || r >= 3;
+      case 'rory_bay7':
+        if (stage === 1) return r >= 1 || this.getRel('rory').trust >= 36 || d >= 2;
+        if (stage === 2) return r >= 2 || d >= 2;
+        return w >= 2 || r >= 4;
+      case 'marlo_lantern':
+        if (stage === 1) return r >= 1 || this.getRel('marlo').bond >= 24 || d >= 2;
+        if (stage === 2) return r >= 2 || this.getRel('marlo').bond >= 30 || d >= 2;
+        return w >= 2 || this.getRel('marlo').spark >= 34 || d >= 3;
+      case 'boyd_ledger':
+        if (stage === 1) return r >= 1 || (this.state.heatBars || 0) >= 1 || d >= 2;
+        if (stage === 2) return r >= 2 || d >= 3;
+        return w >= 2 || r >= 4;
+      case 'nico_rematch':
+        if (stage === 1) return w >= 1 || r >= 2;
+        if (stage === 2) return w >= 2 || r >= 3;
+        return w >= 3 || r >= 5;
+      default:
+        return false;
+    }
+  }
+
+  public checkCastArcTriggers(): void {
+    const arcs = this.state.arcs || {};
+    const prompts: Record<
+      string,
+      Record<
+        1 | 2 | 3,
+        {
+          fromId: string;
+          tone: 'warm' | 'cold' | 'hype';
+          text: string;
+          goLabel: string;
+          passLabel: string;
+          passReply: string;
+          passFollowUp: string;
+        }
+      >
+    > = {
+      vale_zara: {
+        1: {
+          fromId: 'vale',
+          tone: 'warm',
+          text: 'Zara Voss is holding a Vice Current cover slot at Haulover Sandbar — she wants gloss, I want salt spray. Pick a side?',
+          goLabel: 'Head to Sandbar Cover Call',
+          passLabel: 'Save me a Sunset Frame',
+          passReply: 'Save me the sunset frame — finishing dock business first.',
+          passFollowUp: 'Holding the roll for you at the Sandbar yacht deck. Tap Go ★ on Cover War whenever you pull up.',
+        },
+        2: {
+          fromId: 'zara',
+          tone: 'cold',
+          text: 'Someone leaked half-cut proof sheets of your #40 turn at Haulover. Meet us on the lagoon to shut the rumor mill down.',
+          goLabel: 'Launch Sunset Shoot',
+          passLabel: 'Tell Vale keep rolling',
+          passReply: 'Tell Vale keep the shutter warm — nobody stages my wake.',
+          passFollowUp: 'Vale’s grinning. Come claim the Sunset Proof Sheets scene on the Sandbar.',
+        },
+        3: {
+          fromId: 'vale',
+          tone: 'hype',
+          text: 'First box of Vice Current magazines just dropped by the Marina Sound Stage! Your cowl fills the cover.',
+          goLabel: 'Claim Magazine Cover',
+          passLabel: 'Frame one for Bay 7',
+          passReply: 'Save the first print for Bay 7 — swinging by shortly!',
+          passFollowUp: 'Keeping two fresh issues under the counter. Come sign proofs for your Cover Star perk.',
+        },
+      },
+      rory_bay7: {
+        1: {
+          fromId: 'rory',
+          tone: 'warm',
+          text: 'Pulled an old roll out of your dad’s locker in Bay 7. Think I found two extra mph hiding inside the intake scoop.',
+          goLabel: 'Check Blueprint in Bay 7',
+          passLabel: 'Pour the cafecito',
+          passReply: 'Keep that blueprint open Chief — grabbing wrench gloves.',
+          passFollowUp: 'On the lathe right now under the drop light. Open Bay 7 Blueprint whenever you’re by the Basin.',
+        },
+        2: {
+          fromId: 'rory',
+          tone: 'hype',
+          text: 'Bronze pump ring is on the mandrel now. Need your eye on clearances before we lock the tolerance at .003.',
+          goLabel: 'Dial Tolerance Now',
+          passLabel: 'Set it dead-tight',
+          passReply: 'Cut it dead-tight Chief, I want instant launch.',
+          passFollowUp: 'Haha my kind of answer. Swing into Bay 7 to sign off Stage II.',
+        },
+        3: {
+          fromId: 'rory',
+          tone: 'hype',
+          text: 'Fourteen grand RPM steady on the water dyno. Titanium heads torqued — Bay 7 Spec #40 is waiting for you.',
+          goLabel: 'Fire Bay 7 Spec Now',
+          passLabel: 'See you on the hoist',
+          passReply: 'Legend, Chief. On my way to claim that tune.',
+          passFollowUp: 'Lanyard’s hanging on the wheel. Tap Go ★ for your +3 Tune Boost perk!',
+        },
+      },
+      marlo_lantern: {
+        1: {
+          fromId: 'marlo',
+          tone: 'warm',
+          text: 'Lantern Slip distributors bumped pier ice and slip fees 40% overnight. Could use #40’s signature on our co-op sheet at the Basin.',
+          goLabel: 'Back Marlo at Pier',
+          passLabel: 'On your corner tonight',
+          passReply: 'Nobody squeezes Velvet Pier while #40’s docked here.',
+          passFollowUp: 'Needed to hear that, captain. Meet me on the Velvet deck anytime.',
+        },
+        2: {
+          fromId: 'marlo',
+          tone: 'warm',
+          text: 'Brought calm thermos tea out to the far side of Haulover Sandbar. Come get away from dock rumors for ten minutes?',
+          goLabel: 'Meet Marlo at Cove',
+          passLabel: 'Save a seat in the stern',
+          passReply: 'Hold a spot on the sandbar stern — rolling out soon.',
+          passFollowUp: 'Sand’s warm and speakers are far away. Pull up to Haulover whenever you’re free.',
+        },
+        3: {
+          fromId: 'marlo',
+          tone: 'warm',
+          text: 'Got good news from Lantern House and something brass for your kitchen counter. Meet me up at your loft?',
+          goLabel: 'See Marlo at Loft',
+          passLabel: 'Door’s unlocked for you',
+          passReply: 'Door’s open for you, Marlo — heading up right behind you.',
+          passFollowUp: 'Brought warm pastels and a Lantern Pass. Come collect upstairs.',
+        },
+      },
+      boyd_ledger: {
+        1: {
+          fromId: 'boyd',
+          tone: 'cold',
+          text: 'Word on Stiltsville porch is #40 knows how to read shallow markers in the dark. Come pour a drink and earn a real mark.',
+          goLabel: 'Meet Boyd at Stiltsville',
+          passLabel: 'I run any shoal cleanly',
+          passReply: 'Name the buoy marker, Boyd. #40 doesn’t scrape.',
+          passFollowUp: 'Cool head. Step onto Stiltsville porch when you want real action.',
+        },
+        2: {
+          fromId: 'boyd',
+          tone: 'cold',
+          text: 'Patrol cutter’s sweeping Stiltsville pilings tonight. Need a fast ski to draw their wake north cleanly.',
+          goLabel: 'Run Channel Sweep',
+          passLabel: 'Watch my taillight disappear',
+          passReply: 'Keep dock lights dark — I’ll rattle their radar.',
+          passFollowUp: 'Slick. Step onto Stiltsville deck to pick your play.',
+        },
+        3: {
+          fromId: 'boyd',
+          tone: 'warm',
+          text: 'My channel attorneys stamped your registration. Come by Stiltsville backroom and cut your harbor patrol fines in half permanently.',
+          goLabel: 'Claim Ghost Charter',
+          passLabel: 'Cleanest paper in Miami',
+          passReply: 'Appreciated, Boyd — coming across the flats now.',
+          passFollowUp: 'Charter’s waiting beside a cold rum on the back felt.',
+        },
+      },
+      nico_rematch: {
+        1: {
+          fromId: 'nico',
+          tone: 'hype',
+          text: 'Got the carbon cowl off #1 over at Basin North Slip. Come look at what separates Altamar R&D from garage builds.',
+          goLabel: 'Inspect #1 with Nico',
+          passLabel: 'Paint don’t win turns',
+          passReply: 'Carbon’s cute, Altamar. Wait till you see Bay 7’s hull.',
+          passFollowUp: 'Big talk for a yellow-plate hull. Walk over to North Slip when you’re brave.',
+        },
+        2: {
+          fromId: 'nico',
+          tone: 'hype',
+          text: 'Two stopwatches sitting on the Basin start pontoon. Let’s put our Sector 2 times side-by-side.',
+          goLabel: 'Line Up Stopwatch',
+          passLabel: 'Zero lift through buoys',
+          passReply: 'Click both watches — I’m running wide open.',
+          passFollowUp: 'Right answer. Hit the start pontoon for Stage II.',
+        },
+        3: {
+          fromId: 'nico',
+          tone: 'warm',
+          text: 'Meet me alone at the Champions Slip end of Main Pier. Time we settle what #40 means to Biscayne Bay.',
+          goLabel: 'Meet Nico on Main Pier',
+          passLabel: 'Always ready, Champion',
+          passReply: 'Walking the Main Pier right now, Nico.',
+          passFollowUp: 'Respect. Let’s talk face to face before Plate One.',
+        },
+      },
+    };
+
+    for (const def of CAST_ARC_DEFS) {
+      const cur = arcs[def.id] || 0;
+      if (cur >= 3) continue;
+      const next = (cur + 1) as 1 | 2 | 3;
+      if (!this.isArcStageReady(def, next)) continue;
+      const smsId = `arc_sms_${def.id}_${next}`;
+      if ((this.state.inbox || []).some(m => m.id === smsId)) continue;
+      const p = prompts[def.id]?.[next];
+      if (!p) continue;
+      const beatId = def.stageBeats[next - 1];
+      const loc = def.stageLocations[next - 1];
+      this.pushInbox(p.fromId, p.text, {
+        id: smsId,
+        arcId: def.id,
+        beatId,
+        tone: p.tone,
+        replies: [
+          {
+            id: `${smsId}_go`,
+            label: p.goLabel,
+            tone: 'bold',
+            replyLine: p.goLabel,
+            followUp: `See you there — launching ${def.title} (${next}/3).`,
+            effects: { bond: { [p.fromId]: 2 }, clout: 40 },
+            action: { type: 'open_beat', beatId, locationId: loc, npcId: p.fromId, arcId: def.id, stage: next },
+          },
+          {
+            id: `${smsId}_later`,
+            label: p.passLabel,
+            tone: 'warm',
+            replyLine: p.passReply,
+            followUp: p.passFollowUp,
+            effects: { trust: { [p.fromId]: 2 } },
+          },
+        ],
+      });
+    }
+  }
+
+  public getCastArcStatuses(): Array<{
+    def: CastArcDef;
+    stage: number;
+    total: 3;
+    completed: boolean;
+    perkActive: boolean;
+    readyBeatId: string | null;
+    readyLoc: WorldLocationId | null;
+    nextTitle: string;
+  }> {
+    const arcs = this.state.arcs || {};
+    return CAST_ARC_DEFS.map(def => {
+      const stage = Math.max(0, Math.min(3, arcs[def.id] || 0));
+      const completed = stage >= 3;
+      const perkActive = Boolean(this.state.flags?.[def.perkId]);
+      const nextIdx = stage as 0 | 1 | 2;
+      let readyBeatId: string | null = null;
+      let readyLoc: WorldLocationId | null = null;
+      if (!completed) {
+        const nextNum = (stage + 1) as 1 | 2 | 3;
+        const smsId = `arc_sms_${def.id}_${nextNum}`;
+        const unlocked =
+          this.isArcStageReady(def, nextNum) || Boolean((this.state.inbox || []).some(m => m.id === smsId));
+        if (unlocked) {
+          readyBeatId = def.stageBeats[nextIdx];
+          readyLoc = def.stageLocations[nextIdx];
+        }
+      }
+      const nextBeat = !completed ? STORY_BEATS[def.stageBeats[nextIdx]] : null;
+      return {
+        def,
+        stage,
+        total: 3,
+        completed,
+        perkActive,
+        readyBeatId,
+        readyLoc,
+        nextTitle: completed ? def.perkLabel : nextBeat?.title || `Stage ${stage + 1}`,
+      };
+    });
+  }
+
+  public checkDockDrama(ctx: {
+    loc: WorldLocationId;
+    companionId?: string | null;
+    guestId?: string | null;
+    npcsHere: string[];
+    force?: boolean;
+  }): { initiatorId: string; walkUp: boolean; walkLine: string; beat: StoryBeat } | null {
+    const flags = (this.state.flags ||= {});
+    const day = this.state.day || 1;
+
+    // 1. Loft Jealousy — bringing someone home while another romance memento/spark lingers
+    if (ctx.loc === 'home' && ctx.guestId) {
+      const guest = this.getCast(ctx.guestId);
+      const dramaKey = `drama_d${day}_loft_jealousy_${ctx.guestId}`;
+      if (guest?.romance && !flags[dramaKey]) {
+        const otherMemento = (this.state.homeMementos || []).find(
+          id => id !== guest.id && Boolean(this.getCast(id)?.romance)
+        );
+        const otherSparkId = Object.entries(this.state.rels || {}).find(
+          ([id, r]) => id !== guest.id && Boolean(this.getCast(id)?.romance) && r.spark >= 24
+        )?.[0];
+        const rivalId = otherMemento || otherSparkId;
+        const rival = rivalId ? this.getCast(rivalId) : null;
+        if (rival || ctx.force) {
+          const rivalName = rival?.name || 'half the Basin paddock';
+          return {
+            initiatorId: guest.id,
+            walkUp: false,
+            walkLine: 'Hold on — whose is that?',
+            beat: {
+              id: `drama_loft_jealousy_${guest.id}`,
+              title: `${guest.name} Notices Something`,
+              eyebrow: 'LOFT CONFRONTATION · JEALOUSY',
+              placeLabel: `${this.homeTierMeta().name} · Above Bay 7`,
+              panels: [
+                {
+                  speaker: guest.id,
+                  speakerName: guest.name,
+                  role: guest.role,
+                  caption: `${guest.name} pauses beside your oak display shelf, fingers brushing the edge of a spare helmet visor and a salt-faded laminate.`,
+                  line: `"Funny," ${guest.name} murmurs, turning back toward you with half a smile. "Saw ${rivalName} checking your wake on the dock — and now I’m standing in your loft. Tell me straight: where do I actually stand?"`,
+                },
+              ],
+              choices: [
+                {
+                  label: `"Right here with me, ${guest.name.split(' ')[0]} — nobody else holds that key."`,
+                  tone: 'warm',
+                  sub: `+${guest.name.split(' ')[0]} Spark +10 · Trust +8 · Bond +6`,
+                  effects: {
+                    spark: { [guest.id]: 10 },
+                    trust: { [guest.id]: 8 },
+                    bond: { [guest.id]: 6 },
+                    flag: dramaKey,
+                    rumor: `LOFT WORD: ${guest.name} and #40 closed the balcony curtains over clear terms.`,
+                    log: `Loft Moment: Reassured ${guest.name} clearly (+10 Spark, +8 Trust).`,
+                  },
+                },
+                {
+                  label: `"I keep it real on the water and honest up here — one day at a time."`,
+                  tone: 'honest',
+                  sub: `+Trust +6 · +220 Clout · Keeps both bonds balanced`,
+                  effects: {
+                    trust: { [guest.id]: 6 },
+                    bond: { [guest.id]: 4 },
+                    clout: 220,
+                    flag: dramaKey,
+                    log: `Loft Talk: Kept things honest with ${guest.name} (+220 Clout).`,
+                  },
+                },
+                {
+                  label: `"Only ring I’m chasing right now is Plate One out on the bay."`,
+                  tone: 'cool',
+                  sub: `${guest.name.split(' ')[0]} Spark -3 · +260 Clout · Heat cools drama`,
+                  effects: {
+                    spark: { [guest.id]: -3 },
+                    clout: 260,
+                    flag: dramaKey,
+                    log: `Loft Exchange: Stayed locked on Plate One with ${guest.name} (+260 Clout).`,
+                  },
+                },
+              ],
+            },
+          };
+        }
+      }
+    }
+
+    // 2. Pier Love-Triangle — walking Basin or Sandbar with a romance companion while another romantic flame watches
+    if ((ctx.loc === 'basin' || ctx.loc === 'sandbar') && ctx.companionId) {
+      const comp = this.getCast(ctx.companionId);
+      const dramaKey = `drama_d${day}_pier_triangle`;
+      if (comp?.romance && !flags[dramaKey]) {
+        const otherId = ctx.npcsHere.find(id => {
+          if (id === comp.id) return false;
+          const c = this.getCast(id);
+          if (!c?.romance) return false;
+          const r = this.getRel(id);
+          return ctx.force || r.spark >= 12 || r.bond >= 14;
+        });
+        const other = otherId ? this.getCast(otherId) : null;
+        if (other) {
+          return {
+            initiatorId: other.id,
+            walkUp: true,
+            walkLine: `Hey, #40 — hold up a second.`,
+            beat: {
+              id: `drama_pier_triangle_${other.id}`,
+              title: 'Crossed Wakes on the Pier',
+              eyebrow: 'LIVE 3D DOCK DRAMA · LOVE TRIANGLE',
+              placeLabel: ctx.loc === 'sandbar' ? 'Haulover Sandbar Yacht Deck' : 'The Basin Main Pier',
+              panels: [
+                {
+                  speaker: other.id,
+                  speakerName: other.name,
+                  role: other.role,
+                  caption: `${other.name} cuts cleanly across the planks just as ${comp.name} laughs beside your elbow.`,
+                  line: `"Whoa — slow cruise, #40," ${other.name} says, eyes flickering from your wrist straight to ${comp.name}. "Didn’t realize I was already yesterday’s heat."`,
+                },
+                {
+                  speaker: comp.id,
+                  speakerName: comp.name,
+                  role: comp.role,
+                  caption: `${comp.name} lifts an eyebrow, crossing arms loosely while waiting for you to call the shot.`,
+                  line: `"Alright, captain — handle your deck."`,
+                },
+              ],
+              choices: [
+                {
+                  label: `Back ${comp.name.split(' ')[0]}’s hand right here on the planks`,
+                  tone: 'bold',
+                  sub: `${comp.name.split(' ')[0]} Spark +9 · ${other.name.split(' ')[0]} Spark -4 & Grudge +3`,
+                  effects: {
+                    spark: { [comp.id]: 9, [other.id]: -4 },
+                    bond: { [comp.id]: 6 },
+                    grudge: { [other.id]: 3 },
+                    clout: 240,
+                    flag: dramaKey,
+                    rumor: `DOCK SPARKS: ${comp.name} walked right down the pier beside #40 under ${other.name}’s stare.`,
+                    log: `Pier Confrontation: Stood beside ${comp.name} against ${other.name}.`,
+                  },
+                },
+                {
+                  label: `Calm both & tell ${other.name.split(' ')[0]} "we’re talking races, step in"`,
+                  tone: 'cool',
+                  sub: `+Both Bond +4 · +Trust +4 · +200 Clout`,
+                  effects: {
+                    bond: { [comp.id]: 4, [other.id]: 4 },
+                    trust: { [other.id]: 4 },
+                    clout: 200,
+                    flag: dramaKey,
+                    log: `Pier Confrontation: Kept peace cleanly between ${comp.name} and ${other.name}.`,
+                  },
+                },
+                {
+                  label: `Flirt straight through it: "Relax — biscuits are hotter out on the bay"`,
+                  tone: 'wild',
+                  sub: `+320 Clout · Spark +4/+4 · Spicy Dock Whisper`,
+                  effects: {
+                    clout: 320,
+                    spark: { [comp.id]: 4, [other.id]: 4 },
+                    flag: dramaKey,
+                    log: `Pier Confrontation: Owned the triangle rumor across the boardwalk (+320 Clout).`,
+                  },
+                },
+              ],
+            },
+          };
+        }
+      }
+    }
+
+    // 3. Rival Pier Ambush — Nico or Boyd cutting across your slip on Basin
+    const dramaKey = `drama_d${day}_rival_ambush`;
+    if (ctx.loc === 'basin' && (this.state.racesRun >= 1 || ctx.force) && !flags[dramaKey]) {
+      const nicoHere = ctx.npcsHere.includes('nico') && !this.isLockedOut('nico').locked;
+      const boydHere = ctx.npcsHere.includes('boyd') && !this.isLockedOut('boyd').locked;
+      const nicoTrig = nicoHere && (this.getRel('nico').grudge >= 8 || (this.state.winStreak || 0) >= 1 || this.state.racesWon >= 1 || ctx.force);
+      const boydTrig = !nicoTrig && boydHere && ((this.state.heatBars || 0) >= 2 || Boolean(this.state.gates?.g2));
+      const rivalId = nicoTrig ? 'nico' : boydTrig ? 'boyd' : null;
+      const rival = rivalId ? this.getCast(rivalId) : null;
+      if (rival) {
+        const isNico = rival.id === 'nico';
+        return {
+          initiatorId: rival.id,
+          walkUp: true,
+          walkLine: isNico ? 'Hold up, #40.' : 'Minute of your time, kid.',
+          beat: {
+            id: `drama_rival_ambush_${rival.id}`,
+            title: isNico ? 'Nico Blocks the Apron' : 'Boyd Drops a Quiet Warning',
+            eyebrow: 'LIVE 3D DOCK AMBUSH',
+            placeLabel: 'The Basin · Concrete Slip',
+            panels: [
+              {
+                speaker: rival.id,
+                speakerName: rival.name,
+                role: rival.role,
+                caption: `${rival.name} steps out from the fuel canopy straight into your lane, dock lanyard looped tight around two fingers.`,
+                line: isNico
+                  ? `"Everybody on Biscayne keeps saying #40 caught a fluke tailwind. Let’s see how loud your impeller sounds when nobody’s drafting for you."`
+                  : `"Harbor Patrol’s sniffing slip tags since yesterday’s heat. Either you play smart with Stiltsville cover or they chain your transom."`,
+              },
+            ],
+            choices: [
+              {
+                label: isNico ? `"Line #1 up on the buoys right now — no excuses."` : `"Tell patrol #40 pays zero tribute — let ’em chase."`,
+                tone: 'wild',
+                sub: `+360 Clout · Grudge +5 · Paddock buzz surges`,
+                effects: {
+                  clout: 360,
+                  grudge: { [rival.id]: 5 },
+                  flag: dramaKey,
+                  rumor: `PIER STANDOFF: #40 went chest-to-chest with ${rival.name} under the Basin gantry!`,
+                  log: `Dock Ambush: Backed down zero inches against ${rival.name} (+360 Clout).`,
+                },
+              },
+              {
+                label: isNico ? `"Keep talking — my trophy shelf’s getting heavy."` : `"Appreciated, Boyd — keep the flats quiet tonight."`,
+                tone: 'cool',
+                sub: `+260 Clout · Trust +5 · ${isNico ? 'Nico Bond +4' : 'Heat -1'}`,
+                effects: {
+                  clout: 260,
+                  trust: { [rival.id]: 5 },
+                  bond: { [rival.id]: 4 },
+                  heat: isNico ? 0 : -1,
+                  flag: dramaKey,
+                  log: `Dock Ambush: Read ${rival.name} cleanly on the apron.`,
+                },
+              },
+              {
+                label: `"Out of the lane — got water to run."`,
+                tone: 'honest',
+                sub: `Energy +10 · Rory Trust +5 · +180 Clout`,
+                effects: {
+                  energy: 10,
+                  clout: 180,
+                  trust: { rory: 5 },
+                  flag: dramaKey,
+                  log: `Dock Ambush: Shrugged off ${rival.name} and saved stamina for the bay.`,
+                },
+              },
+            ],
+          },
+        };
+      }
+    }
+
+    return null;
+  }
+
+  public getRaceRadioLine(ctx: {
+    phase: 'prestart' | 'holeshot' | 'rub' | 'white_flag' | 'finish_win' | 'finish_loss';
+    rivalId?: string;
+    siteName?: string;
+    leadDelta?: number;
+    place?: number;
+  }): { from: string; line: string } {
+    const rid = (ctx.rivalId || 'nico').toLowerCase();
+    const roryStreak = this.state.winStreak || 0;
+    const rel = this.getRel(rid);
+    const cast = this.getCast(rid);
+    const site = ctx.siteName || 'Biscayne Bay';
+
+    const rivalLines: Record<
+      string,
+      Partial<Record<'prestart' | 'holeshot' | 'rub' | 'white_flag' | 'finish_win' | 'finish_loss', string>>
+    > = {
+      nico: {
+        prestart:
+          rel.grudge >= 15
+            ? '"Stay out of my spray zone, #40 — today you eat wake."'
+            : '"Show me that Bay 7 holeshot off the green flag, kid."',
+        holeshot: '"Not bad off the mat — let’s see you hold it through chop!"',
+        rub: '"Rubbing hulls at sixty?! Keep your elbows inside the rail, rookie!"',
+        white_flag: '"White flag! Everything on the pin right here on Biscayne!"',
+        finish_win: '"Damn... clean pass at the gantry. Plate One’s watching you now."',
+        finish_loss: '"Altamar factory power, baby! Meet me back at the Basin for a rematch."',
+      },
+      camille: {
+        prestart: '"European sprint rules won’t save you on open bay swells — show me precision."',
+        holeshot: '"Clean launch! Let’s dance around buoy three together."',
+        rub: '"Mon dieu — bold line, #40! Keep your keel clean."',
+        white_flag: '"Final lap — nose to nose till the lighthouse!"',
+        finish_win: '"Magnifique! Nobody slices choppy wakes faster than you."',
+        finish_loss: '"Tight apex beats pure horsepower — come study my wake line tonight."',
+      },
+      boyd: {
+        prestart: '"Book’s open across Stiltsville flats, kid — don’t lift off the trigger."',
+        holeshot: '"Hot jump! Half the yacht betting rail just leaned forward."',
+        rub: '"Trade fiberglass on your own nickel, #40 — keep my paint whole!"',
+        white_flag: '"Money lap! Watch that inside channel wake!"',
+        finish_win: '"Well I’ll be damned — paying every ticket on #40 tonight."',
+        finish_loss: '"House always takes the last quarter mile, rookie. Double or nothing next time."',
+      },
+      dante: {
+        prestart: '"Stay off my chine — I brake for zero marshals out here."',
+        holeshot: '"Fast jump won’t save you when I slam inside at Turn Two!"',
+        rub: '"Boom! That’s South Beach contact — hold your rail if you can!"',
+        white_flag: '"One lap! Wide open throttle or step off the bay!"',
+        finish_win: '"Ha! Kid’s got teeth after all — respect the hit!"',
+        finish_loss: '"Ate my wake wall! Hit Bay 7 and tighten up your hull!"',
+      },
+      vale: {
+        prestart: '"Stay wide around buoy two — I want clean frame light on our wake!"',
+        holeshot: '"Ooh look at that roost off #40 — killer shot!!"',
+        rub: '"Whoa, elbows up!! Keeping that close call for the magazine!"',
+        white_flag: '"White flag! Give me full spray down the gantry straight!"',
+        finish_win: '"P1!! Hold that fist up at the finish buoy for the camera!"',
+        finish_loss: '"Beat you to the slip, hotshot — espresso on you back at Velvet Pier."',
+      },
+      zara: {
+        prestart: '"VIP yachts are timing our split right now — keep up with platinum spec."',
+        holeshot: '"Impressive launch, darling — catch me if you can."',
+        rub: '"Excuse me?! Watch the satin carbon trim!"',
+        white_flag: '"Final lap — front cover or runner-up, #40!"',
+        finish_win: '"Ruthless speed. Meet me after trophies — headline’s yours."',
+        finish_loss: '"Style beats noise every time. Better polish Bay 7’s tune."',
+      },
+      kendra: {
+        prestart: '"Every drag tree light belongs to me — catch that trigger finger."',
+        holeshot: '"Zero-zero reaction?! Who calibrated your finger?!"',
+        rub: '"Watch the twin sponson wakes — tight quarter!"',
+        white_flag: '"White flag sprint! Let’s see what fourteen grand RPM sounds like!"',
+        finish_win: '"Cleanest tree-to-flag drive I’ve seen all season!"',
+        finish_loss: '"Nobody pulls Kendra on the straights. Rematch anytime."',
+      },
+      marlo: {
+        prestart: '"Careful out there, captain — just promise you’ll beat me back to Velvet Slip."',
+        holeshot: '"Look at you fly across the glass!"',
+        rub: '"Hey! Easy on my starboard gelcoat, #40!"',
+        white_flag: '"Final lap across Biscayne — bring it home clean!"',
+        finish_win: '"Champion of the bay! Drinks are waiting at Lantern Slip!"',
+        finish_loss: '"Told you I know these shoals blindfolded — dinner’s still on though."',
+      },
+    };
+
+    const spec = rivalLines[rid]?.[ctx.phase];
+    const fromRival = spec && (ctx.phase === 'prestart' || ctx.phase === 'rub' || ctx.phase === 'finish_win' || ctx.phase === 'finish_loss' || Math.random() < 0.6);
+    if (fromRival && spec) {
+      return { from: `${(cast?.name || rid).toUpperCase()} · RADIO`, line: spec };
+    }
+
+    if (ctx.phase === 'prestart') {
+      return {
+        from: 'RORY · BAY 7',
+        line:
+          (this.state.tuneBoostRaces || 0) > 0
+            ? `Bay 7 boost armed (${this.state.tuneBoostRaces} heats left) — pin it on green at ${site}!`
+            : roryStreak >= 2
+              ? `${roryStreak}-win streak on the transom, kid! Nail that green flag at ${site}!`
+              : `Trigger clean off the tree — hug the inside buoy and breathe over the wakes!`,
+      };
+    }
+    if (ctx.phase === 'holeshot') {
+      return {
+        from: 'RORY · BAY 7',
+        line: 'HOLESHOT CLEAN!! #40 is hooked up like a slingshot — pin that elbow down into Turn 1!',
+      };
+    }
+    if (ctx.phase === 'rub') {
+      return {
+        from: 'RORY · BAY 7',
+        line: 'Paint swap!! Keep the nose light across that chop — don’t give them an inch of Apex!',
+      };
+    }
+    if (ctx.phase === 'white_flag') {
+      const leadStr =
+        ctx.leadDelta !== undefined && ctx.leadDelta > 0.35
+          ? `You got +${ctx.leadDelta.toFixed(1)}s breathing room — bring P1 home clean!`
+          : `Dead even at the flag!! Tuck down and empty the trigger!!`;
+      return { from: 'RORY · BAY 7', line: `WHITE FLAG · FINAL LAP! ${leadStr}` };
+    }
+    if (ctx.phase === 'finish_win') {
+      return {
+        from: 'RORY · BAY 7',
+        line: roryStreak >= 1
+          ? `P1 ON ${site.toUpperCase()}!! That’s ${roryStreak + 1} straight — Marina pier is erupting!!`
+          : `CHECKERED FLAG P1!! Welcome to the front of the pack, #40!!`,
+      };
+    }
+    return {
+      from: 'RORY · BAY 7',
+      line: `Flag’s down (P${ctx.place || 2}). Bring #40 back to Bay 7 — we’ll wrench her sharper for the next run.`,
+    };
+  }
+
   public consumePostRaceWorldEvent(): {
     kind: 'win' | 'podium' | 'loss';
     place: number;
@@ -5157,8 +6702,10 @@ export class StoryBridge {
       const isNewTrophy = !this.state.trophies.includes(trophyKey);
       if (isNewTrophy) this.state.trophies.push(trophyKey);
 
+      const cloutMult = this.state.flags?.['perk_cover_star'] ? 1.25 : 1;
       const streakBonus = Math.min(600, (this.state.winStreak - 1) * 200);
-      this.state.clout += 950 + streakBonus;
+      const winClout = Math.round((950 + streakBonus) * cloutMult);
+      this.state.clout += winClout;
       this.pushRumor(
         `CHAMPION FEED: #40 dominates P1 (${this.state.winStreak > 1 ? `${this.state.winStreak}-WIN STREAK!` : 'Gold Cup mounted at Bay 7 Loft'})!`
       );
@@ -5189,7 +6736,28 @@ export class StoryBridge {
         this.pushInbox(
           'vale',
           'Six flags and a Penthouse Suite overlooking Biscayne Bay? Leave my door key under the espresso machine tonight.',
-          { tone: 'warm' }
+          {
+            tone: 'warm',
+            replies: [
+              {
+                id: 'vale_p6_loft',
+                label: 'Door’s open — meet me up there',
+                tone: 'warm',
+                replyLine: 'Just left the Penthouse unlocked — beat you to the balcony.',
+                followUp: 'Omw upstairs right now with cold champagne, champion.',
+                effects: { spark: { vale: 5 }, bond: { vale: 4 } },
+                action: { type: 'meet_at_loft', npcId: 'vale' },
+              },
+              {
+                id: 'vale_p6_deck',
+                label: 'Drinks at Velvet first',
+                tone: 'cool',
+                replyLine: 'Let Velvet Pier toast #40 first — saving the key for later.',
+                followUp: 'Smart move — saving my brightest lipstick for the celebration.',
+                effects: { clout: 60, bond: { vale: 3 } },
+              },
+            ],
+          }
         );
       } else if (totalWins >= 3 && (this.state.homeTier || 1) < 2) {
         this.state.homeTier = 2;
@@ -5198,33 +6766,120 @@ export class StoryBridge {
         this.pushInbox(
           'rory',
           'Three checkered flags! Landlord handed over the Neon Glass Loft keys above Bay 7 — go mount those cups.',
-          { tone: 'hype' }
+          {
+            tone: 'hype',
+            replies: [
+              {
+                id: 'rory_p3_walk',
+                label: 'See you on the hoist Chief',
+                tone: 'bold',
+                replyLine: 'Could not have touched 3 flags without Bay 7 tuning, Chief.',
+                followUp: 'You earned every bolt of it, kid. Walk over when you hit the dock.',
+                effects: { trust: { rory: 4 }, bond: { rory: 3 } },
+                action: { type: 'walk_to_sender', npcId: 'rory', locationId: 'basin' },
+              },
+              {
+                id: 'rory_p3_toast',
+                label: 'First pour upstairs is yours',
+                tone: 'warm',
+                replyLine: 'First cold beer in the Neon Glass Loft has your name on it.',
+                followUp: 'Be up after I scrub grease off these knuckles!',
+                effects: { bond: { rory: 5 } },
+              },
+            ],
+          }
         );
       } else if (this.state.winStreak >= 2) {
         this.pushInbox(
           'nico',
           `${this.state.winStreak} flags straight? Enjoy the Feed hype while my father pulls crates out of Altamar R&D.`,
-          { tone: 'cold' }
+          {
+            tone: 'cold',
+            replies: [
+              {
+                id: 'nico_stk_clap',
+                label: 'Bring all that carbon to Biscayne',
+                tone: 'spicy',
+                replyLine: 'Send Altamar’s invoice to P2 — stock #40 takes factory hardware all week.',
+                followUp: 'Save that line for Turn One, rookie. You just bought yourself a war.',
+                effects: { clout: 80, grudge: { nico: 3 } },
+              },
+              {
+                id: 'nico_stk_dock',
+                label: 'Meet me on Basin Pier',
+                tone: 'bold',
+                replyLine: 'Stop texting from the hauler and step onto the Basin planks.',
+                followUp: 'Right behind you at #1 slip.',
+                effects: { clout: 40 },
+                action: { type: 'walk_to_sender', npcId: 'nico', locationId: 'basin' },
+              },
+            ],
+          }
         );
       } else if (this.state.racesWon === 1) {
         this.pushInbox(
           'vale',
           'Watched that P1 run from the marina rail — stop by Velvet Deck tonight and brag in person.',
-          { tone: 'warm' }
+          {
+            tone: 'warm',
+            replies: [
+              {
+                id: 'vale_w1_walk',
+                label: 'Walking to Velvet Deck now',
+                tone: 'warm',
+                replyLine: 'Coming down Velvet Pier right now — save me the corner stool.',
+                followUp: 'Right here beside the orange buoys — hurry up, champion.',
+                effects: { spark: { vale: 4 }, bond: { vale: 3 } },
+                action: { type: 'walk_to_sender', npcId: 'vale', locationId: 'basin' },
+              },
+              {
+                id: 'vale_w1_loft',
+                label: 'Come see my Bay 7 loft instead',
+                tone: 'spicy',
+                replyLine: 'Skip the crowd — come celebrate upstairs at my Bay 7 loft.',
+                followUp: 'Bold move right after your first win! Wait for me upstairs.',
+                effects: { spark: { vale: 6 }, bond: { vale: 4 } },
+                action: { type: 'meet_at_loft', npcId: 'vale' },
+              },
+            ],
+          }
         );
       }
     } else if (place <= 3) {
+      const cloutMult = this.state.flags?.['perk_cover_star'] ? 1.25 : 1;
       this.state.winStreak = 0;
       this.state.lossStreak = 0;
       this.state.hullCondition = Math.max(82, (this.state.hullCondition ?? 100) - 8);
       this.state.pendingPostRaceWorldEvent = 'podium';
       if (!this.state.trophies.includes('podium')) this.state.trophies.push('podium');
-      this.state.clout += 400;
+      const podClout = Math.round(400 * cloutMult);
+      this.state.clout += podClout;
       this.pushRumor(`RACE FEED: #40 battles onto the P${place} podium — crowd watching Bay 7.`);
       this.pushInbox(
         'rory',
         `Solid P${place} hardware! Swing by Bay 7 to dial trim or grab an impeller upgrade and steal P1 next heat.`,
-        { tone: 'hype' }
+        {
+          tone: 'hype',
+          replies: [
+            {
+              id: `rory_pod_${this.state.racesRun}`,
+              label: 'Dial trim with me at Bay 7',
+              tone: 'bold',
+              replyLine: 'Walking to Bay 7 right now — let’s wake up the mid-range.',
+              followUp: 'Propeller puller’s already on the bench. Meet me there.',
+              effects: { trust: { rory: 3 } },
+              action: { type: 'walk_to_sender', npcId: 'rory', locationId: 'basin' },
+            },
+            {
+              id: `rory_pod_p1_${this.state.racesRun}`,
+              label: 'Taking P1 next heat',
+              tone: 'cool',
+              replyLine: 'Podium was warmup — next flag belongs to #40.',
+              followUp: 'That’s what I want to hear. Keep that trigger pinned.',
+              effects: { clout: 40, bond: { rory: 2 } },
+            },
+          ],
+        }
       );
     } else {
       // Visible World Consequence for Losing (P4–P10)!
@@ -5240,23 +6895,49 @@ export class StoryBridge {
       this.pushInbox(
         'rory',
         `P${place} rattled the intake grate down to ${this.state.hullCondition}%. Hit Bay 7 right now so we can wrench #40 back to 100%.`,
-        { tone: 'cold' }
+        {
+          tone: 'cold',
+          replies: [
+            {
+              id: `rory_fix_${this.state.racesRun}`,
+              label: 'Walking to Bay 7 hoist now',
+              tone: 'bold',
+              replyLine: 'Coming to the hoist Chief — let’s inspect the wear ring.',
+              followUp: 'Got the impact gun warm. Step right up to Bay 7.',
+              effects: { trust: { rory: 4 } },
+              action: { type: 'walk_to_sender', npcId: 'rory', locationId: 'basin' },
+            },
+            {
+              id: `rory_fix_grit_${this.state.racesRun}`,
+              label: 'Never lifting off next heat',
+              tone: 'cool',
+              replyLine: 'Salt wash won’t shake me — fix the intake and queue us back.',
+              followUp: 'That’s my rider. Hull’ll be tight in twenty.',
+              effects: { bond: { rory: 3 } },
+            },
+          ],
+        }
       );
     }
 
     const rawPurse = isStoryRace ? 0 : place === 1 ? 750 : place <= 3 ? 340 : 90;
-    const patrolFee = rawPurse > 0 && (this.state.heatBars || 0) >= 3 ? Math.round(rawPurse * 0.25) : 0;
+    const rawFee = rawPurse > 0 && (this.state.heatBars || 0) >= 3 ? Math.round(rawPurse * 0.25) : 0;
+    const patrolFee = this.state.flags?.['perk_boyd_cover'] ? Math.round(rawFee * 0.5) : rawFee;
     const purse = Math.max(0, rawPurse - patrolFee);
     if (purse > 0) {
       this.state.cash += purse;
       if (place <= 3) {
-        this.pushLog(`Finished P${place} on the bay (+$${purse}, +${place === 1 ? 950 : 400} Clout).`);
+        const cloutShown = place === 1 ? Math.round(950 * (this.state.flags?.['perk_cover_star'] ? 1.25 : 1)) : Math.round(400 * (this.state.flags?.['perk_cover_star'] ? 1.25 : 1));
+        this.pushLog(`Finished P${place} on the bay (+$${purse}, +${cloutShown} Clout).`);
       }
     }
     if (patrolFee > 0) {
-      this.pushLog(`Patrol Heat docked -$${patrolFee} citation fee from race purse (${this.state.heatBars}/5 Heat).`);
+      this.pushLog(
+        `Patrol Heat docked -$${patrolFee} citation fee from race purse (${this.state.heatBars}/5 Heat${this.state.flags?.['perk_boyd_cover'] ? ' · Boyd Cover 50% off' : ''}).`
+      );
     }
     this.checkGateReadyTexts();
+    this.checkCastArcTriggers();
     this.save();
     return patrolFee > 0 ? { purse, patrolFee } : { purse };
   }

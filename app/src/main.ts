@@ -428,6 +428,33 @@ function enterCruiseMode(passengerOverride?: string | null, withCurtain = true):
   }
 }
 
+let dramaCheckCd = 2.4;
+
+function tryTriggerDockDrama(force = false): boolean {
+  if (appMode !== 'waterfront' || worldHud.isOverlayOpen() || !elPinOverlay.hidden) return false;
+  if (!force && story.state.openingStep < 3) return false;
+  const wf = getWaterfront();
+  const hit = story.checkDockDrama({
+    loc: wf.getLocation(),
+    companionId: wf.getCompanionId(),
+    guestId: story.state.homeGuestId,
+    npcsHere: wf.presentCastIds(),
+    force,
+  });
+  if (!hit) return false;
+  dramaCheckCd = 18;
+  audio.uiChime('warn');
+  clearInputs();
+  if (hit.walkUp) {
+    wf.startConfrontationWalk(hit.initiatorId, hit.walkLine, () => {
+      worldHud.openCustomBeat(hit.beat);
+    });
+  } else {
+    worldHud.openCustomBeat(hit.beat);
+  }
+  return true;
+}
+
 function dockFromCruise(loc: WorldLocationId): void {
   const bc = getBayCruise();
   const wf = getWaterfront();
@@ -450,6 +477,7 @@ function dockFromCruise(loc: WorldLocationId): void {
   audio.uiChime('dock');
   wf.setLocation(loc);
   enterWaterfrontMode();
+  dramaCheckCd = 1.8;
   const quip = passId && realCruise ? story.getCruiseQuip(passId, 'dock') : null;
   worldHud.showToast(rideMsg || quip || `Docked at ${dockLabels[loc]}`, 4200);
 }
@@ -828,6 +856,7 @@ function engageHotspot(id: string): void {
     wf.setLocation('home');
     worldHud.syncTopBar();
     worldHud.showToast(`🏠 Welcome home · ${story.homeTierMeta().name}`, 3800);
+    dramaCheckCd = 1.8;
   } else if (id === 'home_exit') {
     flashSceneCurtain(220);
     audio.uiChime('dock');
@@ -850,7 +879,8 @@ function engageHotspot(id: string): void {
       const din = story.inviteToDinner(guestId);
       if (din.ok) {
         audio.uiChime('bond');
-        worldHud.popDelta('-$45 · Balcony Dinner', 'pos');
+        const freePass = Boolean(story.state.flags?.['perk_lantern_pass']);
+        worldHud.popDelta(freePass ? 'Lantern Pass ($0) · Balcony Dinner' : '-$45 · Balcony Dinner', 'pos');
         worldHud.showToast(din.msg, 3600);
         wf.startDinnerScene(guestId, din.openingLine, () => {
           worldHud.openDinnerMenu(guestId, din.openingLine);
@@ -974,6 +1004,7 @@ const worldHud = new WorldHud(story, {
     flashSceneCurtain(220);
     audio.uiChime('dock');
     getWaterfront().setLocation(loc, spawn);
+    dramaCheckCd = 1.8;
     worldHud.syncTopBar();
     worldHud.showToast(
       loc === 'home'
@@ -984,6 +1015,24 @@ const worldHud = new WorldHud(story, {
             ? "Docked at Stiltsville · Climb aboard Boyd's Offshore Deck!"
             : 'Back at The Basin Home Pier'
     );
+  },
+  onWalkToSender(npcId, loc) {
+    const wf = getWaterfront();
+    if (loc && wf.getLocation() !== loc) {
+      flashSceneCurtain(220);
+      audio.uiChime('dock');
+      wf.setLocation(loc);
+      worldHud.syncTopBar();
+    }
+    dramaCheckCd = 1.8;
+    const hit = wf.activeCastList().find(item => item.cast.id === npcId);
+    if (hit) {
+      const ang = Math.atan2(wf.heroX - hit.spot.x, wf.heroZ - hit.spot.z);
+      wf.walkToPoint(hit.spot.x + Math.sin(ang) * 1.5, hit.spot.z + Math.cos(ang) * 1.5, npcId);
+      worldHud.showToast(`Walking over to ${hit.cast.name}…`, 2600);
+    } else {
+      worldHud.openTalk(npcId);
+    }
   },
   getLocation() {
     return waterfrontInst ? waterfrontInst.getLocation() : 'basin';
@@ -1090,6 +1139,7 @@ const worldHud = new WorldHud(story, {
       wf.boardSkiTogether(npcId, `"Let's go — Miami #40 is ours!"`, pid => enterCruiseMode(pid));
     } else {
       wf.setCompanion(npcId, `"Lead the way — I'm right with you."`);
+      dramaCheckCd = 1.8;
       worldHud.showToast(`${c?.name || npcId} is walking with you · Head to #40 to ride together!`, 3800);
     }
   },
@@ -1311,14 +1361,12 @@ function startFreshRace(seed?: number, lapsOverride?: number): void {
   hud.syncScreens(session, false);
   audio.init();
   audio.wake();
-  if (activeStoryDuel) {
-    hud.showRadio(
-      activeStoryDuel.rivalName.toUpperCase(),
-      `"Hold your line off the band, #40 — first to the buoy owns the bay."`,
-      session.clock,
-      3.6
-    );
-  }
+  const preRadio = story.getRaceRadioLine({
+    phase: 'prestart',
+    rivalId: activeStoryDuel?.rivalId,
+    siteName: session.site.name,
+  });
+  hud.showRadio(preRadio.from, preRadio.line, session.clock, 3.8);
 }
 
 // ---------- Unified Pointer & Keyboard Listeners ----------
@@ -1564,30 +1612,27 @@ function runStep(stepInp: PlayerInput): void {
     audio.handleEvent(ev);
     if (ev.kind === 'flash' && ev.text.includes('HOLESHOT') && !holeshotRadioFired) {
       holeshotRadioFired = true;
-      hud.showRadio(
-        'RORY · BAY 7 RADIO',
-        '"CLEAN HOLESHOT! Keep #40 pinned on the inside buoy!"',
-        session.clock,
-        3.8
-      );
+      const holeRadio = story.getRaceRadioLine({
+        phase: 'holeshot',
+        rivalId: activeStoryDuel?.rivalId,
+        siteName: session.site.name,
+      });
+      hud.showRadio(holeRadio.from, holeRadio.line, session.clock, 3.8);
     } else if (ev.kind === 'rub' && session.clock - lastRubRadioAt > 6) {
       lastRubRadioAt = session.clock;
-      const who = activeStoryDuel ? activeStoryDuel.rivalName.toUpperCase() : 'PACK RADIO';
-      hud.showRadio(
-        who,
-        activeStoryDuel
-          ? '"Watch the gunwale, privateer — you are in my wash!"'
-          : '"Rubbing hulls on the apex — keep her upright!"',
-        session.clock,
-        3.0
-      );
+      const rubRadio = story.getRaceRadioLine({
+        phase: 'rub',
+        rivalId: activeStoryDuel?.rivalId,
+        siteName: session.site.name,
+      });
+      hud.showRadio(rubRadio.from, rubRadio.line, session.clock, 3.0);
     } else if (ev.kind === 'white_flag') {
-      hud.showRadio(
-        'RORY · BAY 7 RADIO',
-        '"WHITE FLAG! One lap left — empty the tank!"',
-        session.clock,
-        4.0
-      );
+      const wfRadio = story.getRaceRadioLine({
+        phase: 'white_flag',
+        rivalId: activeStoryDuel?.rivalId,
+        siteName: session.site.name,
+      });
+      hud.showRadio(wfRadio.from, wfRadio.line, session.clock, 4.0);
     } else if (ev.kind === 'buzz') {
       try {
         navigator.vibrate?.(ev.ms);
@@ -1605,6 +1650,13 @@ function runStep(stepInp: PlayerInput): void {
             : duel.siteId
           : session.site.id;
         const res = story.recordRaceResult(ev.place, !!duel, session.site.id, trophyKey, duel?.rivalId);
+        const finRadio = story.getRaceRadioLine({
+          phase: ev.place === 1 ? 'finish_win' : 'finish_loss',
+          rivalId: duel?.rivalId,
+          siteName: session.site.name,
+          place: ev.place,
+        });
+        hud.showRadio(finRadio.from, finRadio.line, session.clock, 4.6);
         if (duel && duelWon && ev.place > 1 && story.state.ultimatums?.length) {
           story.state.ultimatums = story.state.ultimatums.filter(
             u => !(u.demand === 'beat' && u.who === duel.rivalId)
@@ -1680,6 +1732,13 @@ function frame(ts: number): void {
     const ac = wf.getAudioContextInfo();
     audio.worldFrame(dt, ac.location, ac.musicActive, ac.djProximity01, Boolean(elPinOverlay.hidden));
     worldHud.updateFrame(wf.currentZoneLabel(), wf.getNearbyContext(), fpsAvg, lastDraws);
+    if (dt > 0 && !worldHud.isOverlayOpen()) {
+      dramaCheckCd -= dt;
+      if (dramaCheckCd <= 0) {
+        dramaCheckCd = 4.5;
+        tryTriggerDockDrama(false);
+      }
+    }
     return;
   }
 
@@ -1866,6 +1925,9 @@ declare global {
       perf: () => { fps: number; draws: number; zone: string };
       lodSummary: () => { location: WorldLocationId; hero: string; npcs: Array<{ id: string; lod: string }> };
       cityApi: () => { attached: boolean; live: boolean };
+      replySms: (msgId: string, replyId: string) => ReturnType<typeof story.replyToInbox>;
+      triggerDrama: (force?: boolean) => boolean;
+      arcs: () => ReturnType<typeof story.getCastArcStatuses>;
     };
     __nextCruise?: {
       enter: () => void;
@@ -1977,6 +2039,9 @@ window.__nextWorld = {
   perf: () => ({ fps: Math.round(fpsAvg), draws: lastDraws, zone: getWaterfront().currentZoneLabel() }),
   lodSummary: () => getWaterfront().lodSummary(),
   cityApi: () => ({ attached: story.attachCityApi(), live: story.isCityApiLive() }),
+  replySms: (msgId, replyId) => story.replyToInbox(msgId, replyId),
+  triggerDrama: (force = true) => tryTriggerDockDrama(force),
+  arcs: () => story.getCastArcStatuses(),
 };
 
 window.__nextCruise = {

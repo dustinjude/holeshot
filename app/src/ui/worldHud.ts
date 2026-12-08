@@ -30,6 +30,7 @@ export interface WorldHudCallbacks {
   onWalkTo: (x: number, z: number, npcId?: string) => void;
   onTeleportTo: (x: number, z: number) => void;
   onSwitchLocation: (loc: WorldLocationId, spawn?: { x: number; z: number; yaw?: number }) => void;
+  onWalkToSender?: (npcId: string, loc?: WorldLocationId) => void;
   onRefreshHomeGuest: () => void;
   onBuyPart: (idx: number) => { ok: boolean; msg: string };
   onSetTune: (idx: 0 | 1 | 2, val: number) => void;
@@ -289,10 +290,10 @@ export class WorldHud {
     const fac = this.bridge.factionLabel();
     const cloutK = st.clout >= 1000 ? `${(st.clout / 1000).toFixed(1)}K` : String(st.clout);
     const heatStr = st.heatBars > 0 ? ` · HEAT ${st.heatBars}/5` : '';
-    const unread = this.bridge.unreadInboxCount();
+    const pendingSms = this.bridge.pendingReplyInboxCount();
     this.elObjTxt.textContent = obj.label;
     this.elPhoneMeta.textContent = `D${st.day} · ${fac.code !== 'none' ? fac.badge : sm.short} · $${st.cash.toLocaleString()}`;
-    this.elPhoneDot.hidden = unread === 0 && Boolean(st.gates?.g5);
+    this.elPhoneDot.hidden = pendingSms === 0 && Boolean(st.gates?.g5);
     this.elPhoneHeadMeta.textContent = `D${st.day} ${sm.short} · ${fac.badge} · ${cloutK} CLOUT · $${st.cash.toLocaleString()}${heatStr}`;
     this.elHomeBtn.textContent = loc === 'home' ? 'PIER' : 'HOME';
     this.elHomeBtn.classList.toggle('is-active', loc === 'home');
@@ -1243,6 +1244,7 @@ export class WorldHud {
                .join('')}
            </div>`
         : '';
+      this.bridge.checkCastArcTriggers();
       const inboxAll = (st.inbox || []).slice(0, 6);
       const unreadIds = new Set(inboxAll.filter(m => !m.read).map(m => m.id));
       const inboxCardHtml = `
@@ -1253,8 +1255,23 @@ export class WorldHud {
               ? `<div class="ph-inbox-list">${inboxAll
                   .map(m => {
                     const smMsg = SLOTS.find(s => s.id === m.slot)?.short || m.slot;
+                    const repliesHtml =
+                      m.replies?.length && !m.repliedId
+                        ? `<div class="ph-sms-replies">${m.replies
+                            .map(
+                              r =>
+                                `<button type="button" class="ph-sms-btn tone-${esc(r.tone || 'cool')}" data-sms-id="${esc(m.id)}" data-reply-id="${esc(r.id)}">${esc(r.label)}</button>`
+                            )
+                            .join('')}</div>`
+                        : m.repliedId
+                          ? `<div class="ph-sms-sent"><b>You:</b> ${esc(m.repliedLabel || '')}</div>${
+                              m.followUpLine
+                                ? `<div class="ph-sms-followup"><b>${esc(m.fromName)}:</b> ${esc(m.followUpLine)}</div>`
+                                : ''
+                            }`
+                          : '';
                     const openBtn =
-                      m.beatId && STORY_BEATS[m.beatId]
+                      m.beatId && STORY_BEATS[m.beatId] && (!m.replies?.length || Boolean(m.repliedId))
                         ? `<button type="button" class="btn-accent" data-inbox-beat="${esc(m.beatId)}">Open</button>`
                         : '';
                     return `<div class="ph-inbox-card ${unreadIds.has(m.id) ? 'is-unread' : ''}">
@@ -1263,12 +1280,41 @@ export class WorldHud {
                         <span class="ph-inbox-meta">D${m.day} ${esc(smMsg)}${unreadIds.has(m.id) ? ' · NEW' : ''}</span>
                       </div>
                       <div class="ph-inbox-body">${esc(m.text)}</div>
+                      ${repliesHtml}
                       ${openBtn ? `<div class="ph-row" style="margin-top:6px">${openBtn}</div>` : ''}
                     </div>`;
                   })
                   .join('')}</div>`
               : `<div class="ph-inbox-body" style="opacity:0.7">No texts yet — check back after hitting the dock or bay.</div>`
           }
+        </div>
+      `;
+      const arcStatuses = this.bridge.getCastArcStatuses();
+      const arcCardHtml = `
+        <div class="ph-card">
+          <div class="ph-k">CHARACTER ARCS (${arcStatuses.length})</div>
+          <div class="ph-arc-list">
+            ${arcStatuses
+              .map(a => {
+                const badge = a.completed ? '3/3 ★' : `${a.stage}/3`;
+                const actionHtml = a.completed
+                  ? `<span class="ph-arc-perk">ACTIVE</span>`
+                  : a.readyBeatId && STORY_BEATS[a.readyBeatId]
+                    ? `<button type="button" class="btn-accent ph-arc-go" data-arc-beat="${esc(a.readyBeatId)}" data-arc-loc="${esc(a.readyLoc || 'basin')}">Go ★</button>`
+                    : `<span class="ph-arc-wait">RACE / DAY</span>`;
+                return `<div class="ph-arc-row ${a.completed ? 'is-done' : a.readyBeatId ? 'is-ready' : ''}">
+                  <div class="ph-arc-main">
+                    <div class="ph-arc-top">
+                      <b>${esc(a.def.title)}</b>
+                      <span class="ph-arc-badge ${a.completed ? 'done' : a.readyBeatId ? 'ready' : ''}">${badge}</span>
+                    </div>
+                    <div class="ph-arc-sub">${esc(a.def.castName)} · ${esc(a.nextTitle)}</div>
+                  </div>
+                  ${actionHtml}
+                </div>`;
+              })
+              .join('')}
+          </div>
         </div>
       `;
       if (unreadIds.size > 0) {
@@ -1294,6 +1340,7 @@ export class WorldHud {
           <div class="ph-stat"><span>ENERGY · HEAT</span><b>${st.energy}% · ${st.heatBars}/5</b></div>
         </div>
         ${inboxCardHtml}
+        ${arcCardHtml}
         ${ultCardHtml}
         <div class="ph-card">
           <div class="ph-k">MIAMI TIME OF DAY (3D LIGHTING &amp; CAST)</div>
@@ -1316,6 +1363,73 @@ export class WorldHud {
       this.elPhoneBody.querySelector('#phGoObj')?.addEventListener('click', () => {
         this.closePhone();
         this.cb.onObjectiveTap();
+      });
+      this.elPhoneBody.querySelectorAll('button[data-sms-id][data-reply-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const el = btn as HTMLButtonElement;
+          const msgId = el.dataset.smsId!;
+          const replyId = el.dataset.replyId!;
+          const res = this.bridge.replyToInbox(msgId, replyId);
+          if (!res.ok) return;
+          this.cb.onChime?.(res.chime);
+          if (res.deltas.length) {
+            this.popDelta(res.deltas.slice(0, 2).join(' · '), res.chime === 'warn' ? 'warn' : 'pos');
+          }
+          this.syncTopBar();
+          const act = res.action;
+          if (act?.type === 'open_beat' && act.beatId && STORY_BEATS[act.beatId]) {
+            if (act.locationId && act.locationId !== this.cb.getLocation()) {
+              this.cb.onSwitchLocation(act.locationId);
+            }
+            this.closePhone();
+            this.openStoryBeat(act.beatId);
+            return;
+          }
+          if (act?.type === 'meet_at_loft') {
+            const inv = this.bridge.inviteOverToHome(act.npcId || res.msg!.fromId, false, true);
+            this.showToast(inv.note || 'Guest waiting upstairs at your loft!', 3800);
+            this.renderPhone();
+            return;
+          }
+          if (act?.type === 'walk_to_sender') {
+            this.closePhone();
+            this.cb.onWalkToSender?.(act.npcId || res.msg!.fromId, act.locationId);
+            return;
+          }
+          if (act?.type === 'book_duel') {
+            const targetId = act.npcId || res.msg!.fromId;
+            const c = this.bridge.getCast(targetId);
+            this.closePhone();
+            this.cb.onLaunchStoryRace(
+              {
+                rivalId: targetId,
+                rivalName: c?.fullName || targetId,
+                siteId: 'lagoon',
+                laps: 1,
+                stake: 400,
+                winBeatId: '',
+                loseBeatId: '',
+              },
+              targetId
+            );
+            return;
+          }
+          this.showToast(`Replied to ${res.msg!.fromName}`, 2600);
+          this.renderPhone();
+        });
+      });
+      this.elPhoneBody.querySelectorAll('button[data-arc-beat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const el = btn as HTMLButtonElement;
+          const beatId = el.dataset.arcBeat;
+          const loc = el.dataset.arcLoc as WorldLocationId | undefined;
+          if (!beatId || !STORY_BEATS[beatId]) return;
+          if (loc && loc !== this.cb.getLocation()) {
+            this.cb.onSwitchLocation(loc);
+          }
+          this.closePhone();
+          this.openStoryBeat(beatId);
+        });
       });
       this.elPhoneBody.querySelectorAll('button[data-inbox-beat]').forEach(btn => {
         btn.addEventListener('click', () => {

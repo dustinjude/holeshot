@@ -2397,7 +2397,7 @@ body:not(.is-debug) .w-perf {
 
 .race-radio {
   position: absolute;
-  top: calc(108px + var(--safe-t));
+  top: calc(148px + var(--safe-t));
   left: max(14px, var(--safe-l));
   z-index: 16;
   width: min(310px, calc(100vw - 146px));
@@ -2507,6 +2507,175 @@ body:not(.is-debug) .w-perf {
     grid-column: 1 / -1;
   }
   .race-radio {
-    top: calc(104px + var(--safe-t));
+    top: calc(148px + var(--safe-t));
   }
 }
+
+/* Pass 5 — Two-Way SMS Quick Replies & Character Arcs */
+.ph-sms-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.ph-sms-btn {
+  min-height: 32px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  background: rgba(12, 34, 52, 0.9);
+  color: #dffaff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.ph-sms-btn.tone-bold {
+  border-color: rgba(255, 198, 42, 0.52);
+  background: rgba(58, 44, 14, 0.88);
+  color: #ffe9a8;
+}
+
+.ph-sms-btn.tone-warm {
+  border-color: rgba(255, 118, 178, 0.5);
+  background: rgba(56, 20, 42, 0.86);
+  color: #ffd8eb;
+}
+
+.ph-sms-btn.tone-spicy {
+  border-color: rgba(255, 92, 92, 0.55);
+  background: rgba(62, 18, 26, 0.88);
+  color: #ffd3d6;
+}
+
+.ph-sms-btn.tone-cool {
+  border-color: rgba(45, 224, 139, 0.48);
+  background: rgba(14, 48, 38, 0.86);
+  color: #caffea;
+}
+
+.ph-sms-sent {
+  margin-top: 7px;
+  margin-left: 18px;
+  padding: 6px 10px;
+  border-radius: 10px 10px 3px 10px;
+  background: rgba(0, 148, 180, 0.25);
+  border: 1px solid rgba(0, 229, 255, 0.26);
+  color: #e4fcff;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.ph-sms-followup {
+  margin-top: 5px;
+  margin-right: 18px;
+  padding: 6px 10px;
+  border-radius: 10px 10px 10px 3px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f3f7fb;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.ph-arc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.ph-arc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ph-arc-row.is-ready {
+  border-color: rgba(255, 198, 42, 0.45);
+  background: rgba(255, 198, 42, 0.09);
+}
+
+.ph-arc-row.is-done {
+  border-color: rgba(45, 224, 139, 0.42);
+  background: rgba(45, 224, 139, 0.08);
+}
+
+.ph-arc-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.ph-arc-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.ph-arc-top b {
+  color: #fff;
+  font-weight: 700;
+}
+
+.ph-arc-badge {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #cfe3f4;
+}
+
+.ph-arc-badge.ready {
+  background: rgba(255, 198, 42, 0.25);
+  color: #ffe28a;
+}
+
+.ph-arc-badge.done {
+  background: rgba(45, 224, 139, 0.24);
+  color: #9effcc;
+}
+
+.ph-arc-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  color: rgba(235, 245, 255, 0.74);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ph-arc-go {
+  min-height: 32px;
+  padding: 5px 11px !important;
+  flex-shrink: 0;
+  font-size: 12px !important;
+}
+
+.ph-arc-perk {
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(45, 224, 139, 0.2);
+  color: #88f7c0;
+}
+
+.ph-arc-wait {
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(220, 236, 250, 0.56);
+  padding: 4px 6px;
+}
+
