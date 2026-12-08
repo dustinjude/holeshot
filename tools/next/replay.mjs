@@ -117,7 +117,7 @@ async function main() {
     if (fileIdx >= 0) {
       clip = JSON.parse(readFileSync(argv[fileIdx + 1], 'utf8'));
     } else {
-      const apiUrl = `https://holeshotgame.netlify.app/api/pin/${code.toUpperCase()}`;
+      const apiUrl = `https://holeshotgame-692789068628.us-central1.run.app/api/pin/${code.toUpperCase()}`;
       const r = await fetch(apiUrl);
       if (!r.ok) throw new Error(`Failed to fetch ${apiUrl}: HTTP ${r.status}`);
       clip = await r.json();

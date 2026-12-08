@@ -39,17 +39,17 @@ export type FeelKey = 'low' | 'mid' | 'high';
 export type ControlMode = 'hold' | 'slide';
 export type CameraMode = 'chase' | 'helmet';
 
-// Upgraded response curves: overcomes high-speed dig damping (1 - 0.3*q) for crisp, twitchy buoy flicks
+// Authentic Plate One water-weighted bar response curves (matches src/game/shell.js FEEL & SLIDE)
 export const FEEL_MAP: Record<FeelKey, readonly [number, number]> = {
-  low: [5.0, 1.08],
-  mid: [7.6, 1.32],
-  high: [10.8, 1.45],
+  low: [2.6, 0.8],
+  mid: [3.6, 1.0],
+  high: [5.2, 1.15],
 };
 
 export const SLIDE_MAP: Record<FeelKey, number> = {
-  low: 58,
-  mid: 42,
-  high: 30,
+  low: 74,
+  mid: 58,
+  high: 44,
 };
 
 export interface RaceConfig {
@@ -207,6 +207,7 @@ export class RaceSession {
   private touchT = -9;
   private whiteFlagged = false;
   private pCfg: PlayerCfg = { aids: false, rate: 3.6, lock: 1.0, help: 0.25 };
+  private playerMod = { ...NOMOD };
 
   constructor(initial?: Partial<RaceConfig>) {
     this.cfg = {
@@ -214,9 +215,9 @@ export class RaceSession {
       rev: initial?.rev ?? false,
       riderIdx: initial?.riderIdx ?? 9, // Dustin #40
       craftIdx: initial?.craftIdx ?? 0, // Sea-Doo 325 (Miami hull)
-      diff: initial?.diff ?? 'auto',
-      autoPace: initial?.autoPace ?? 0.68,
-      aids: initial?.aids ?? true,
+      diff: initial?.diff ?? '3', // Plate One default: Pro rivals (pace 1.0)
+      autoPace: initial?.autoPace ?? 0.92,
+      aids: initial?.aids ?? false, // Plate One default: direct control, zero auto-steer rail pulling
       feel: initial?.feel ?? 'mid',
       ctrl: initial?.ctrl ?? 'hold',
       cam: initial?.cam ?? 'chase',
@@ -229,9 +230,27 @@ export class RaceSession {
     this.buildGrid(this.cfg.seed);
   }
 
+  public setHullCondition(pct = 100): void {
+    const c = clamp(pct, 25, 100);
+    if (c >= 92) {
+      this.playerMod = { ...NOMOD };
+      return;
+    }
+    // Worn hull/intake from tough finishes trims top-end & hookup until wrenched back to 100% at Bay 7 with Rory
+    const wear = (92 - c) / 67;
+    this.playerMod = {
+      top: +(1 - 0.045 * wear).toFixed(4),
+      acc: +(1 - 0.05 * wear).toFixed(4),
+      launch: +(1 - 0.06 * wear).toFixed(4),
+      turn: +(1 - 0.03 * wear).toFixed(4),
+      stab: +(1 - 0.06 * wear).toFixed(4),
+      calm: 1,
+    };
+  }
+
   public get pace(): number {
     if (this.cfg.diff === 'auto') return this.cfg.autoPace;
-    return LEVELS[Number(this.cfg.diff)]?.pace ?? 0.68;
+    return LEVELS[Number(this.cfg.diff)]?.pace ?? 1.0;
   }
 
   public configure(patch: Partial<RaceConfig>, rebuild = false): void {
@@ -272,7 +291,7 @@ export class RaceSession {
     order.splice(frontSlot, 0, this.cfg.riderIdx);
 
     this.wd = makeWorld(this.site, this.cfg.rev);
-    this.pl = gridUp(this.wd, this.cfg.riderIdx, this.cfg.craftIdx, this.racePace, NOMOD, NOMOD, order);
+    this.pl = gridUp(this.wd, this.cfg.riderIdx, this.cfg.craftIdx, this.racePace, this.playerMod, NOMOD, order);
     this.pl.base = 'models/ski-miami/';
     this.pl.stamp = true;
 
@@ -476,8 +495,10 @@ export class RaceSession {
       this.pl.brk = 0;
     } else if (this.mode === 'done') {
       this.bandT += dt;
-      // Cruise smoothly after flag
+      // Cruise smoothly down the lane centre after the checkered flag (matches shell.js line 2109)
       this.pl.ai = true;
+      this.pl.skill = 0.8;
+      this.pl.laneT = 0;
     }
 
     simStep(this.wd, dt);
@@ -600,6 +621,9 @@ export class RaceSession {
         this.mode = 'done';
         this.finT = pl.fin;
         this.resReadyAt = this.clock + 1.5;
+        pl.ai = true;
+        pl.skill = 0.8;
+        pl.laneT = 0;
         const p = this.place();
         const winT = Math.min(...this.wd.skis.map(s => s.fin ?? 999));
         const margin = p === 1
@@ -632,10 +656,9 @@ export class RaceSession {
   }
 
   private adjustAuto(place: number, margin: number): number {
-    const e = 0.012 * (margin + AUTO_AIM);
+    const e = 0.016 * (margin + AUTO_AIM);
     const was = this.cfg.autoPace;
-    let d = place === 1 ? clamp(e, 0.01, was < 0.7 ? 0.12 : 0.08) : clamp(e, -0.08, 0);
-    if (was > 0.78) d *= 0.5;
+    const d = place === 1 ? clamp(e, 0.02, 0.12) : clamp(e, -0.09, -0.01);
     this.cfg.autoPace = clamp(was + d, 0, 1);
     return this.cfg.autoPace - was;
   }

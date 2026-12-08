@@ -338,6 +338,8 @@ export class BayCruiseWorld {
   public skiY = 0;
   public skiYaw = 0.72;
   private speed = 10; // m/s (1 m/s ~ 2.237 mph; max cruise ~ 28 m/s = 63 mph, turbo ~ 35 m/s = 78 mph)
+  private velX = 0;
+  private velZ = 0;
   private vy = 0;
   private inAir = false;
   private peakAirY = 0;
@@ -1066,6 +1068,8 @@ export class BayCruiseWorld {
     this.skiY = 0;
     this.skiYaw = dock.launchYaw;
     this.speed = 14;
+    this.velX = fx * 14;
+    this.velZ = fz * 14;
     this.vy = 0;
     this.inAir = false;
     this.peakAirY = 0;
@@ -1094,6 +1098,8 @@ export class BayCruiseWorld {
     this.skiZ = z;
     this.skiYaw = yaw;
     this.speed = speedMps;
+    this.velX = Math.sin(yaw) * speedMps;
+    this.velZ = Math.cos(yaw) * speedMps;
     this.skiY = airY;
     this.inAir = airY > 0.2;
     this.vy = airY > 0.2 ? 4.5 : 0;
@@ -1120,19 +1126,23 @@ export class BayCruiseWorld {
     if (boosting) this.boostFuel = Math.max(0, this.boostFuel - dt * 0.32);
     else this.boostFuel = Math.min(1, this.boostFuel + dt * 0.16);
 
-    // Responsive, carve-happy Biscayne Bay PWC cruise physics
+    // Liquid water-weighted PWC physics: smooth handlebar rate + real sponson carve & lateral water momentum
     const targetSpeed = brake > 0.3 ? 3.5 : boosting ? 34.5 : throttle > 0.1 ? 26.8 : 18.5;
     const accelRate = brake > 0.3 ? 22 : boosting ? 18 : 11;
     this.speed += (targetSpeed - this.speed) * Math.min(1, dt * (accelRate / 12));
 
-    this.steerSmooth += (steer - this.steerSmooth) * Math.min(1, dt * 10);
-    const turnRate = (this.inAir ? 0.55 : 1.72) * (0.45 + 0.55 * clamp(this.speed / 24, 0.2, 1));
+    const backToCenter = Math.abs(steer) < Math.abs(this.steerSmooth) || steer * this.steerSmooth < 0;
+    this.steerSmooth += (steer - this.steerSmooth) * Math.min(1, dt * (backToCenter ? 7.8 : 4.6));
+    const turnRate = (this.inAir ? 0.42 : 1.48) * (0.45 + 0.55 * clamp(this.speed / 24, 0.2, 1));
     this.skiYaw -= this.steerSmooth * turnRate * dt;
 
     const fx = Math.sin(this.skiYaw);
     const fz = Math.cos(this.skiYaw);
-    this.skiX += fx * this.speed * dt;
-    this.skiZ += fz * this.speed * dt;
+    const grip = this.inAir ? 1.2 : brake > 0.3 ? 6.2 : 4.6;
+    this.velX += (fx * this.speed - this.velX) * Math.min(1, dt * grip);
+    this.velZ += (fz * this.speed - this.velZ) * Math.min(1, dt * grip);
+    this.skiX += this.velX * dt;
+    this.skiZ += this.velZ * dt;
 
     // Soft open-bay perimeter keep-in (radius 255m around Biscayne Bay center)
     const bayR = Math.hypot(this.skiX, this.skiZ);
@@ -1175,16 +1185,16 @@ export class BayCruiseWorld {
         }
       }
     } else {
-      this.skiY += (waveY - this.skiY) * Math.min(1, dt * 14);
+      this.skiY += (waveY - this.skiY) * Math.min(1, dt * 12);
     }
 
     // Dynamic carve roll & speed/air pitch
-    const wantRoll = -this.steerSmooth * (this.inAir ? 0.22 : 0.42) * clamp(this.speed / 22, 0.25, 1.15);
+    const wantRoll = -this.steerSmooth * (this.inAir ? 0.2 : 0.38) * clamp(this.speed / 22, 0.25, 1.1);
     const wantPitch = this.inAir
       ? clamp(-this.vy * 0.032, -0.34, 0.28)
       : -0.05 - clamp((this.speed - 14) / 28, 0, 0.14) - (boosting ? 0.06 : 0);
-    this.roll += (wantRoll - this.roll) * Math.min(1, dt * 9);
-    this.pitch += (wantPitch - this.pitch) * Math.min(1, dt * 8);
+    this.roll += (wantRoll - this.roll) * Math.min(1, dt * 7.5);
+    this.pitch += (wantPitch - this.pitch) * Math.min(1, dt * 7.5);
 
     this.skiRoot.position.set(this.skiX, this.skiY, this.skiZ);
     this.skiRoot.rotation.set(this.pitch, this.skiYaw, this.roll, 'YXZ');
@@ -1268,25 +1278,25 @@ export class BayCruiseWorld {
     this.waterMesh.position.x = Math.round(this.skiX / step) * step;
     this.waterMesh.position.z = Math.round(this.skiZ / step) * step;
 
-    // Smooth cinematic chase camera (dynamic FOV kick during Turbo & Big Air!)
+    // Smooth wake-locked chase camera (zero sideways camera strafe so turns carve naturally through the wake)
     this.camera.aspect = width / Math.max(1, height);
-    const wantFov = (width < height ? 56 : 50) + (boosting ? 7 : 0) + airLift * 5;
+    const wantFov = (width < height ? 56 : 50) + (boosting ? 6 : 0) + airLift * 5;
     this.camera.fov += (wantFov - this.camera.fov) * Math.min(1, dt * 6);
     this.camera.updateProjectionMatrix();
 
-    const camDist = 7.4 + (boosting ? 1.1 : 0) + airLift * 1.4;
+    const camDist = 7.6 + (boosting ? 1.0 : 0) + airLift * 1.3;
     const desiredPos = new THREE.Vector3(
-      this.skiX - fx * camDist + rx * this.steerSmooth * 1.15,
+      this.skiX - fx * camDist,
       Math.max(2.3, this.skiY + 2.85 + airLift * 0.5),
-      this.skiZ - fz * camDist + rz * this.steerSmooth * 1.15
+      this.skiZ - fz * camDist
     );
     const desiredLook = new THREE.Vector3(
-      this.skiX + fx * 6.8,
+      this.skiX + fx * 7.2,
       this.skiY + 1.15,
-      this.skiZ + fz * 6.8
+      this.skiZ + fz * 7.2
     );
-    this.camPos.lerp(desiredPos, Math.min(1, dt * 7.5));
-    this.camLook.lerp(desiredLook, Math.min(1, dt * 9.0));
+    this.camPos.lerp(desiredPos, Math.min(1, dt * 5.2));
+    this.camLook.lerp(desiredLook, Math.min(1, dt * 8.5));
     this.camera.position.copy(this.camPos);
     this.camera.lookAt(this.camLook);
 

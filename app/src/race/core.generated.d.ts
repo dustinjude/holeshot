@@ -178,6 +178,8 @@ export interface Ski {
   lap: number;
   tn: number;
   tl: number;
+  laneT: number;
+  laneNow: number;
   fin: number | null;
   top: number;
   acc: number;

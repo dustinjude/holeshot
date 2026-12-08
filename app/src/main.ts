@@ -18,7 +18,7 @@ import { WorldHud, type PhoneTab } from './ui/worldHud.ts';
 type AppMode = 'waterfront' | 'race' | 'cruise';
 type ActiveStoryDuel = NonNullable<StoryChoice['launchDuel']>;
 
-const SAVE_KEY = 'holeshot.next.cfg1';
+const SAVE_KEY = 'holeshot.next.cfg2';
 
 function loadSavedCfg(): Partial<RaceSession['cfg']> {
   try {
@@ -348,6 +348,7 @@ function enterRaceSetupMode(siteId?: string): void {
   releaseTurbo();
   ovCanvas.hidden = false;
 
+  session.setHullCondition(story.state.hullCondition ?? 100);
   if (siteId) {
     session.configure({ siteId }, true);
     saveCfg(session.cfg);
@@ -372,7 +373,10 @@ function launchStoryDuelRace(duel: ActiveStoryDuel): void {
   releaseTurbo();
   ovCanvas.hidden = false;
 
-  session.configure({ siteId: duel.siteId }, true);
+  session.setHullCondition(story.state.hullCondition ?? 100);
+  const duelPacePatch: Partial<RaceSession['cfg']> =
+    session.pace < 0.95 ? { diff: '3' } : {};
+  session.configure({ siteId: duel.siteId, ...duelPacePatch }, true);
   // Set exact written lap count (e.g. 1-lap Dawn Duel vs Nico) before HUD banner sync without touching core.js
   startFreshRace(undefined, Math.max(1, duel.laps));
 }
@@ -1256,8 +1260,10 @@ function runStep(stepInp: PlayerInput): void {
       } catch {}
     } else if (ev.kind === 'finish') {
       autoDeltaLast = ev.autoDelta;
-      saveCfg(session.cfg);
-      story.recordRaceResult(ev.place, !!activeStoryDuel, session.site.id);
+      if (!replayPlayer) {
+        saveCfg(session.cfg);
+        story.recordRaceResult(ev.place, !!activeStoryDuel, session.site.id);
+      }
     }
   }
 }
@@ -1600,6 +1606,7 @@ window.__nextCruise = {
 
 window.__nextRace = {
   start(patch) {
+    session.setHullCondition(100);
     if (patch) session.configure(patch, true);
     startFreshRace(patch?.seed);
   },
@@ -1653,6 +1660,7 @@ window.__nextRace = {
     if (session.pl.hold > 8) session.pl.hold = Math.max(0, 0.1 - session.wd.t);
   },
   replaySync(cfg, inputs, upToTick) {
+    session.setHullCondition(100);
     session.configure(
       {
         siteId: cfg.siteId,

@@ -142,7 +142,7 @@ export class RaceHud {
       this.elDiffStrip.appendChild(b);
     }
 
-    const feelLabel = session.cfg.feel === 'high' ? 'Twitchy' : session.cfg.feel === 'low' ? 'Calm' : 'Quick';
+    const feelLabel = session.cfg.feel === 'high' ? 'Quick' : session.cfg.feel === 'low' ? 'Calm' : 'Normal';
     const mkOptRow = (parent: HTMLElement) => {
       parent.textContent = '';
       const defs: Array<[string, boolean, () => void]> = [

@@ -6,11 +6,11 @@ import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { VMAX, clamp, type Ski, type World } from '../race/core.generated.js';
 import type { OceanSystem } from './water.ts';
 
-const BANK = 0.74;
-const BANK_MAX = 0.68;
-const BANK_LIFT = 0.34;
-const LEAN_IN = 0.28;
-const HIP_IN = 2.05;
+const BANK = 0.6;
+const BANK_MAX = 0.6;
+const BANK_LIFT = 0.3;
+const LEAN_IN = 0.2;
+const HIP_IN = 1.6;
 
 const RIG = {
   hip: [-4, 9.9] as const,
@@ -833,7 +833,7 @@ export class SkiFleetRenderer {
     const boneAt = (name: string, out: THREE.Vector3) =>
       out.setFromMatrixPosition(B[name].matrixWorld).applyMatrix4(this.mInv);
 
-    const barYaw = -steer * 0.44;
+    const barYaw = vis.hullMesh ? 0 : -steer * 0.42;
     const sinBar = Math.sin(barYaw);
     const cosBar = Math.cos(barYaw);
 
@@ -841,26 +841,27 @@ export class SkiFleetRenderer {
       const sd = i ? 1 : -1;
       const side = i ? 'Right' : 'Left';
       boneAt(side + 'Arm', this.vS);
-      this.vH.set(
-        vis.barPos.x + sinBar * sd * vis.gz,
-        vis.barPos.y + 0.32 - sd * lean * 0.18 + 0.05 * chopPump,
-        cosBar * sd * vis.gz
-      );
+      const gx = vis.barPos.x + sinBar * sd * vis.gz;
+      const gy = vis.barPos.y + 0.3 - sd * lean * 0.14;
+      const gz = cosBar * sd * vis.gz;
       if (i && ch > 0) {
+        const up = 4.6 + Math.sin(clock * 11) * 0.9;
         this.vH.set(
-          this.vS.x + 0.8 + Math.sin(clock * 9) * 0.5,
-          this.vS.y + 5.0 + Math.cos(clock * 9) * 0.45,
-          this.vS.z + 0.7
+          this.vS.x + (gx - this.vS.x) * (1 - ch) + 0.8 * ch,
+          this.vS.y + (gy - this.vS.y) * (1 - ch) + up * ch,
+          this.vS.z + (gz - this.vS.z) * (1 - ch) + 0.7 * ch
         );
+      } else {
+        this.vH.set(gx, gy, gz);
       }
       this.solveKnee(
         this.vS,
         this.vH,
         src.ua,
         src.fa,
-        -0.28 - sd * steer * 0.22,
-        0.36 - sd * lean * 0.24,
-        sd * (0.94 + Math.abs(lean) * 0.26),
+        -0.25,
+        0.4,
+        sd * 0.9,
         this.vMid
       );
       this.aimBone(B[side + 'Arm'], this.vSub.copy(this.vMid).sub(this.vS), vis.root);
@@ -873,9 +874,9 @@ export class SkiFleetRenderer {
         this.vA,
         src.th,
         src.sn,
-        0.82,
-        0.54,
-        sd * (0.32 + Math.max(0, sd * lean) * 0.38),
+        0.8,
+        0.55,
+        sd * 0.3,
         this.vMid
       );
       this.aimBone(B[side + 'UpLeg'], this.vSub.copy(this.vMid).sub(this.vJ), vis.root);
@@ -905,28 +906,18 @@ export class SkiFleetRenderer {
       const sn = Math.sin(s.h);
       const sq = Math.min(1, s.v / VMAX);
 
-      // Smooth organic kinematics & damped harmonic landing/buoyancy springs
+      // Clean, natural rider kinematics aligned directly with core.js s.lean & s.steer
       if (stepDt > 0) {
         const accelRaw = clamp((s.v - vis.prevV) / stepDt / 260, -1, 1);
         vis.prevV = s.v;
-        vis.rAccel += (accelRaw - vis.rAccel) * Math.min(1, stepDt * 7.5);
-        vis.rSteer += (s.steer - vis.rSteer) * Math.min(1, stepDt * 16);
-        const targetLean = clamp(s.lean * 1.15 + s.steer * 0.24, -1.25, 1.25);
-        vis.rLean += (targetLean - vis.rLean) * Math.min(1, stepDt * 11);
-
-        if (s.lands !== vis.prevLands) {
-          vis.prevLands = s.lands;
-          const hit = clamp((s.land || 12) * 0.14, 1.4, 5.8);
-          vis.hullSquatV -= hit * 1.15;
-          vis.rSquatV -= hit * 1.85;
-        }
-        vis.hullSquatV += (-72 * vis.hullSquat - 9.5 * vis.hullSquatV) * stepDt;
-        vis.hullSquat = clamp(vis.hullSquat + vis.hullSquatV * stepDt, -2.4, 1.6);
-        vis.rSquatV += (-94 * vis.rSquat - 11.2 * vis.rSquatV) * stepDt;
-        vis.rSquat = clamp(vis.rSquat + vis.rSquatV * stepDt, -1.35, 0.85);
-
-        const wantYawSlip = clamp((s.slip || 0) * 0.0024, -0.18, 0.18) * (0.25 + 0.75 * sq);
-        vis.yawSlip += (wantYawSlip - vis.yawSlip) * Math.min(1, stepDt * 12);
+        vis.rAccel += (accelRaw - vis.rAccel) * Math.min(1, stepDt * 6.5);
+        vis.rSteer += (s.steer - vis.rSteer) * Math.min(1, stepDt * 10);
+        vis.rLean += (clamp(s.lean, -1, 1) - vis.rLean) * Math.min(1, stepDt * 9);
+        vis.hullSquat = 0;
+        vis.hullSquatV = 0;
+        vis.rSquat = 0;
+        vis.rSquatV = 0;
+        vis.yawSlip = 0;
       }
 
       const hf = ocean.waterY(wd, s.x + c * 13, s.y + sn * 13, camX, camZ, clock);
@@ -936,27 +927,14 @@ export class SkiFleetRenderer {
 
       const hop = s.air > 0 ? Math.max(0, s.z - s.hw) : 0;
       const up = (2.2 * hop) / (1 + hop / 30);
-      const idleRock = 1 - 0.75 * sq;
-      const idleRoll = Math.sin(clock * 2.3 + s.seed * 1.7) * 0.032 * idleRock;
-      const idlePitch = Math.cos(clock * 1.9 + s.seed * 1.3) * 0.022 * idleRock;
 
-      let pt =
-        Math.atan2(hf - hb, 26) * 0.92 +
-        0.03 +
-        0.055 * sq * s.thr +
-        Math.max(0, vis.rAccel) * 0.068 -
-        s.brk * 0.088 +
-        clamp(vis.hullSquatV * 0.014, -0.08, 0.08) +
-        idlePitch;
-      if (s.air > 0) pt += 0.075 + clamp(s.vz * 0.0055, -0.11, 0.17);
-      const rl = clamp(
-        s.lean * BANK + s.steer * 0.08 * sq - Math.atan2(hr - hl, 16) * 0.82 + idleRoll,
-        -BANK_MAX,
-        BANK_MAX
-      );
+      // Authentic Plate One r3.js hull pitch, carve bank & water-riding height
+      let pt = Math.atan2(hf - hb, 26) * 0.9 + 0.03 + 0.05 * sq * s.thr;
+      if (s.air > 0) pt += 0.07 + clamp(s.vz * 0.005, -0.1, 0.16);
+      const rl = clamp(s.lean * BANK - Math.atan2(hr - hl, 16) * 0.8, -BANK_MAX, BANK_MAX);
       if (stepDt > 0) {
-        vis.gp += (pt - vis.gp) * Math.min(1, stepDt * 12);
-        vis.gr += (rl - vis.gr) * Math.min(1, stepDt * 13);
+        vis.gp += (pt - vis.gp) * Math.min(1, stepDt * 10);
+        vis.gr += (rl - vis.gr) * Math.min(1, stepDt * 10);
       }
 
       const wy = (hf + hb + hr + hl) * 0.25;
@@ -964,15 +942,14 @@ export class SkiFleetRenderer {
         wy +
         up -
         0.5 +
-        vis.hullSquat * 0.7 +
-        s.rough * sq * Math.sin(clock * 26 + s.seed) * 0.52 +
+        s.rough * sq * Math.sin(clock * 29 + s.seed) * 0.5 +
         Math.abs(Math.sin(vis.gr)) * s.sh.B * BANK_LIFT;
       vis.root.position.set(s.x, hullY, s.y);
-      vis.root.rotation.set(vis.gr, -s.h - (s.spinV || 0) + vis.yawSlip, vis.gp, 'YZX');
+      vis.root.rotation.set(vis.gr, -s.h - (s.spinV || 0), vis.gp, 'YZX');
       this.skiYMap.set(s, hullY);
 
-      vis.shadow.position.set(s.x + c * 2, wy + 0.25, s.y + sn * 2);
-      vis.shadow.rotation.set(-Math.PI / 2, 0, -s.h + vis.yawSlip);
+      vis.shadow.position.set(s.x + c * 2, wy + 0.2, s.y + sn * 2);
+      vis.shadow.rotation.set(-Math.PI / 2, 0, -s.h);
 
       if (s.me) {
         vis.root.visible = !isHelmet;
@@ -990,11 +967,8 @@ export class SkiFleetRenderer {
       }
 
       if (stepDt > 0) {
-        const wantStand =
-          s.air > 0 || s.soft > 0
-            ? 1
-            : clamp(s.rough * sq * 1.25 + s.brk * 0.35 + Math.abs(vis.rLean) * 0.22 * sq, 0, 0.78);
-        vis.gy += (wantStand - vis.gy) * Math.min(1, stepDt * (s.air > 0 ? 13 : 6.5));
+        const wantStand = s.air > 0 || s.soft > 0 ? 1 : Math.min(0.6, s.rough * sq * 1.2);
+        vis.gy += (wantStand - vis.gy) * Math.min(1, stepDt * (s.air > 0 ? 12 : 5));
       }
       if (vis.root.visible && vis.rider) {
         const d2 = (s.x - camX) * (s.x - camX) + (s.y - camZ) * (s.y - camZ);
