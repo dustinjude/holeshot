@@ -1,6 +1,8 @@
+import type { SplitTrace } from '../race/splitTrace.ts';
+import { StartingDock } from './startingDock.ts';
 // Zero-thrash DOM HUD + 2D overlay canvas (minimap, rival nameplates, offscreen markers).
 // Updates DOM nodes strictly when formatted text or classes actually change.
-import { clamp, type Ski } from '../race/core.generated.js';
+import { MPH, clamp, type Ski } from '../race/core.generated.js';
 import {
   SITES,
   LEVELS,
@@ -95,6 +97,8 @@ export class RaceHud {
   private elTurnDir = byId('turnDir');
   private elTurnLabel = byId('turnLabel');
   private elTurnDist = byId('turnDist');
+  private elDelta = byId('bestDelta');
+  private elComparison = byId('comparison');
   private elBanner = byId('banner');
   private elBanTitle = byId('banTitle');
   private elBanHint = byId('banHint');
@@ -125,9 +129,11 @@ export class RaceHud {
   private padLOn = false;
   private padROn = false;
   private cb: HudCallbacks;
+  private dock: StartingDock;
 
   constructor(cb: HudCallbacks) {
     this.cb = cb;
+    this.dock = new StartingDock(cb);
     this.ctx = this.ovCanvas.getContext('2d')!;
     byId('goBtn').addEventListener('click', () => cb.onStart());
     byId('pauseBtn').addEventListener('click', () => cb.onPause());
@@ -153,6 +159,7 @@ export class RaceHud {
   }
 
   public rebuildSetup(session: RaceSession): void {
+    this.dock.sync(session);
     // Course selector chips
     this.elCourseStrip.textContent = '';
     for (const site of SITES) {
@@ -210,6 +217,7 @@ export class RaceHud {
 
   public syncScreens(session: RaceSession, showResults: boolean, pinning = false): void {
     const inSetup = session.mode === 'setup';
+    this.elHud.classList.toggle('sprint', !!session.sprint);
     byId('lapLabel').textContent = session.sprint ? 'TURN' : 'LAP';
     if (inSetup) this.clearRadio();
     this.elSetup.hidden = !inSetup;
@@ -220,20 +228,25 @@ export class RaceHud {
 
     if (session.mode === 'count' && !pinning) {
       this.elBanner.hidden = false;
+      if (session.countT === 0) {
+        this.elFlash.className = 'flash';
+        this.flashUntil = 0;
+      }
       const lapLbl = session.sprint ? 'SPRINT · TURN 1' : `${session.wd.laps} ${session.wd.laps === 1 ? 'LAP' : 'LAPS'}`;
       this.setText(this.elBanTitle, `${session.site.name.toUpperCase()} · ${lapLbl}`);
       this.setText(
         this.elBanHint,
         session.cfg.ctrl === 'hold'
-          ? 'Tap the moment the band drops. Hold left/right to steer, both sides to brake.'
-          : 'Tap the moment the band drops. Slide thumb to steer, second thumb to brake.'
+          ? 'Tap on GO. Hold left or right to steer. Both to brake.'
+          : 'Tap on GO. Slide to steer. Second finger to brake.'
       );
     } else {
       this.elBanner.hidden = true;
     }
   }
 
-  public showResults(session: RaceSession, autoDelta: number, summary?: ResultSummary): void {
+  public showResults(session: RaceSession, autoDelta: number, summary?: ResultSummary, trace?: SplitTrace | null): void {
+    this.elComparison.hidden = true;
     this.clearRadio();
     const p = session.place();
     const lapLbl = `${session.wd.laps} ${session.wd.laps === 1 ? 'LAP' : 'LAPS'}`;
@@ -266,7 +279,28 @@ export class RaceHud {
     if (session.sprint) {
       const {rank, reason, gap, best, record, splits} = session.sprint;
       const sec = (v: number) => v.toFixed(3) + ' s';
-      this.elResEyebrow.textContent = session.site.name + ' · Turn 1 practice';
+      this.elResEyebrow.textContent = session.site.name + '  /  Turn 1 sprint';
+      if (trace?.delta != null && trace.previous != null) {
+        const signed = (v: number) => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(3) + 's';
+        const rows: [string, number][] = [];
+        if (trace.previousReact != null && st.react != null) {
+          const launch = st.react - trace.previousReact;
+          rows.push(['Reaction', launch], ['On water', trace.delta - launch]);
+        }
+        rows.push(['Total', trace.delta]);
+        const label = document.createElement('span');
+        label.textContent = 'vs ' + (record ? 'previous ' : '') + 'best';
+        this.elComparison.replaceChildren(label);
+        for (const [name, value] of rows) {
+          const col = document.createElement('div');
+          const b = document.createElement('b');
+          b.textContent = signed(value);
+          b.className = value < 0 ? 'faster' : 'slower';
+          col.append(name, b);
+          this.elComparison.append(col);
+        }
+        this.elComparison.hidden = false;
+      }
       this.elResTitle.textContent = !rank ? 'No time' : rank === 1 ? 'Holeshot!' : ordinal(rank) + ' place';
       this.elResStats.innerHTML = [
         ['SPLIT', rank ? sec(session.finT) : '—'], ['START', startTxt],
@@ -298,7 +332,7 @@ export class RaceHud {
     this.elResStats.innerHTML = [
       ['TIME', fmtTime(session.finT)],
       ['START', startTxt],
-      ['TOP SPEED', `${Math.round(st.vmax * 79.8 / 260)} mph`],
+      ['TOP SPEED', `${Math.round(st.vmax * MPH)} mph`],
       ['CLEAN BUOYS', `${st.clean}/${Math.max(st.clean, st.turns)}`],
       ['BEST LAP', st.bestLap > 0 ? fmtTime(st.bestLap) : '—'],
       ['RIVALS', paceNote],
@@ -318,7 +352,7 @@ export class RaceHud {
 
   public handleEvent(e: RaceEvent, clock: number): void {
     if (e.kind === 'flash') {
-      this.setText(this.elFlash, e.text);
+      this.setText(this.elFlash, /^\d+\.\d{3}$/.test(e.text) ? e.text + 's' : e.text);
       const cls = 'flash on' + (e.tone ? ` ${e.tone}` : '');
       if (this.elFlash.className !== cls) this.elFlash.className = cls;
       this.flashUntil = clock + e.ms / 1000;
@@ -345,7 +379,8 @@ export class RaceHud {
     height: number,
     dpr: number,
     fps: number,
-    draws: number
+    draws: number,
+    trace: SplitTrace | null
   ): void {
     const ctx = this.ctx;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -358,6 +393,12 @@ export class RaceHud {
 
     const pl = session.pl;
     const racing = session.mode === 'race';
+    const delta = trace?.delta;
+    this.elDelta.hidden = delta == null || !racing;
+    if (delta != null && racing) {
+      this.elDelta.classList.toggle('ahead', delta < 0);
+      this.setText(this.elDelta, (delta < 0 ? '−' : '+') + Math.abs(delta).toFixed(2) + 's  /  BEST');
+    }
     const t = session.mode === 'done' ? session.finT : racing ? session.wd.t : 0;
 
     const place = session.mode === 'done' && session.sprint
@@ -367,7 +408,7 @@ export class RaceHud {
     this.setText(this.elPosN, `/${session.wd.skis.length}`);
     this.setText(this.elLap, session.sprint ? '1' : String(clamp(pl.lap + 1, 1, session.wd.laps)));
     this.setText(this.elLapN, session.sprint ? '' : `/${session.wd.laps}`);
-    this.setText(this.elTime, fmtTime(t));
+    this.setText(this.elTime, session.sprint ? t.toFixed(2) : fmtTime(t));
     this.setText(this.elMph, String(session.mph()));
     this.setText(this.elRpm, `${(Math.round(pl.rpm / 50) * 50).toLocaleString('en-US')} RPM`);
     this.setText(this.elPerf, `${Math.round(fps)} FPS · ${draws} DRW`);
@@ -400,7 +441,7 @@ export class RaceHud {
       this.clearRadio();
     }
 
-    const safeTop = Math.max(102, this.getHudSubBottom() + 8);
+    const safeTop = this.getHudSubBottom() + 8;
 
     // Wide Turn Callout Banner (from v2, driven by core.js turn buoys!)
     const cue = session.nextTurnCue();
@@ -411,7 +452,7 @@ export class RaceHud {
       this.setText(this.elTurnDir, arrows);
       const word = cue.severity === 3 ? 'HAIRPIN' : cue.severity === 2 ? 'SHARP' : 'SWEEP';
       this.setText(this.elTurnLabel, `${cue.right ? 'RIGHT' : 'LEFT'} ${word}`);
-      this.setText(this.elTurnDist, `${Math.round(cue.dist * 0.45)}m`);
+      this.setText(this.elTurnDist, `${Math.round(cue.dist * MPH * .44704)}m`);
     } else {
       this.elTurnCue.hidden = true;
     }
@@ -423,7 +464,7 @@ export class RaceHud {
     }
 
     // Projected rival nameplates (up to 4 nearest in frame, zero overlap!)
-    if (racing || session.mode === 'count') {
+    if (racing) {
       const near = session.ais
         .slice()
         .sort((a, b) => Math.hypot(a.x - pl.x, a.y - pl.y) - Math.hypot(b.x - pl.x, b.y - pl.y));
@@ -480,7 +521,7 @@ export class RaceHud {
     }
 
     // Crisp corner course minimap
-    this.drawMinimap(session, width, safeTop);
+    if (!session.sprint && height > 480) this.drawMinimap(session, width, safeTop);
   }
 
   private drawMinimap(session: RaceSession, width: number, safeTop = 96): void {
@@ -535,7 +576,7 @@ export class RaceHud {
       ctx.arc(ox + s.x * sc, oy + s.y * sc, 2.3, 0, Math.PI * 2);
       ctx.fill();
     }
-    ctx.fillStyle = '#24d8e6';
+    ctx.fillStyle = '#ff552b';
     ctx.strokeStyle = '#ffffff';
     ctx.lineWidth = 1.5;
     ctx.beginPath();

@@ -7,6 +7,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { FRONT, TAU, clamp, hash, type World } from '../race/core.generated.js';
+import { datePalm, gateFrame, paddock } from './paddock.ts';
 import type { CoursePalette } from './palettes.ts';
 import type { OceanSystem } from './water.ts';
 
@@ -172,7 +173,7 @@ export class CourseRenderer {
     return p;
   }
 
-  public build(wd: World, pal: CoursePalette): void {
+  public build(wd: World, pal: CoursePalette, preview = false): void {
     this.clearSite();
     const S = (this.root = new THREE.Group());
     this.scene.add(S);
@@ -187,8 +188,28 @@ export class CourseRenderer {
     const sandCol = new THREE.Color(pal.sand);
     const topCol = new THREE.Color(pal.top);
     const rockCol = new THREE.Color(pal.rock);
-    const moundGeo = new THREE.ConeGeometry(1, 1, 14);
-    moundGeo.translate(0, 0.42, 0);
+    // Match the groundHeight cross section so poles and awnings meet the sand.
+    // Inland banks consist of hundreds of overlapping discs. Keep the fine
+    // profile for the open beaches and simplify the distant island infill.
+    const moundSegments=site.shore ? 14 : 9;
+    const moundProfile=site.shore ? [
+      new THREE.Vector2(1,-.2), new THREE.Vector2(.921,.06), new THREE.Vector2(.8,.45),
+      new THREE.Vector2(.55,1), new THREE.Vector2(0,1.03)
+    ] : [new THREE.Vector2(1,-.2),new THREE.Vector2(.8,.45),
+      new THREE.Vector2(.55,1),new THREE.Vector2(0,1.02)];
+    const moundGeo = new THREE.LatheGeometry(moundProfile,moundSegments);
+    const shoreRGB: number[] = [];
+    const wet = new THREE.Color(pal.wet);
+    const pos = moundGeo.getAttribute('position');
+    for (let i=0;i<pos.count;i++) {
+      const j=Math.floor(i/moundProfile.length)%moundSegments, h=pos.getY(i);
+      const r=1-.036*hash(j,6,71);
+      pos.setXYZ(i,pos.getX(i)*r,h,pos.getZ(i)*r);
+      const c=sandCol.clone().lerp(wet,clamp(1-h*2,0,1));
+      c.multiplyScalar(.84+.16*hash(j,i%moundProfile.length,81));
+      shoreRGB.push(c.r,c.g,c.b);
+    }
+    moundGeo.setAttribute('color',new THREE.Float32BufferAttribute(shoreRGB,3));
     const butteGeo = new THREE.CylinderGeometry(0.62, 1.0, 1, 10);
     butteGeo.translate(0, 0.45, 0);
 
@@ -245,7 +266,7 @@ export class CourseRenderer {
       S.add(im);
     };
 
-    const matSand = new THREE.MeshStandardMaterial({ color: sandCol, roughness: 0.88, metalness: 0.02 });
+    const matSand = new THREE.MeshStandardMaterial({ vertexColors:true, roughness: 0.88, metalness: 0.02 });
     const matTop = new THREE.MeshStandardMaterial({ color: sandCol.clone().lerp(topCol, 0.7), roughness: 0.85, metalness: 0.02 });
     const matRock = new THREE.MeshStandardMaterial({ color: rockCol, roughness: 0.9, metalness: 0.05 });
     addInst(moundGeo, matSand, mA);
@@ -302,49 +323,39 @@ export class CourseRenderer {
     bgGeo.setAttribute('color', new THREE.Float32BufferAttribute(hCol, 3));
     S.add(new THREE.Mesh(bgGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, fog: false })));
 
-    // 3. Instanced shore pit tents & beach foliage
+    // 3. Batched pit crews and instanced palm grove
     if (site.shore) {
-      const tents: Array<{ x: number; y: number; z: number; sx: number; a: number; col: THREE.Color }> = [];
+      const bays: Array<{x:number,y:number,z:number,id:number}> = [];
       const trees: Array<{ x: number; y: number; z: number; sx: number; a: number }> = [];
-      const tentCols = ['#e4392c', '#1f5fd6', '#ffc62a', '#2de0b0', '#ff8a3c', '#f4f6f3'];
       const sx = site.shore.x;
-      const y0 = PATH[0].y - 1500;
-      const y1 = PATH[0].y + 800;
-      let q = 0;
-      for (let y = y0; y < y1; y += 64) {
-        q++;
-        const x = sx + 150 + (hash(q, 3, 21) - 0.5) * 34;
-        if (hash(q, 4, 21) < 0.72 && inLand(wd, x, y, 36)) {
-          tents.push({
-            x,
-            y: Math.max(0, groundHeight(wd, x, y)) + 8,
-            z: y,
-            sx: 15,
-            a: (hash(q, 6, 21) - 0.5) * 0.3,
-            col: new THREE.Color(tentCols[q % tentCols.length]),
-          });
+      for (let q=0; q<43; q++) {
+        const z = PATH[0].y - 1580 + q*56;
+        const x = sx + 125 + (hash(q,3,21)-.5)*22;
+        const atLandmark = wd.marks.some(m => m.y != null && Math.abs(m.y-z)<58);
+        if (!atLandmark && hash(q,4,21)<.78 && inLand(wd,x,z,68)) {
+          bays.push({x,y:Math.max(0,groundHeight(wd,x,z)),z,id:q});
         }
-        const tx = sx - 120 + (hash(q, 7, 21) - 0.5) * 240;
-        if (hash(q, 8, 21) < 0.55 && inLand(wd, tx, y + 22, 34)) {
-          trees.push({
-            x: tx,
-            y: Math.max(0, groundHeight(wd, tx, y + 22)),
-            z: y + 22,
-            sx: 22 + hash(q, 9, 21) * 14,
-            a: hash(q, 11, 21) * TAU,
-          });
+        const tx = sx - 120 + (hash(q,7,21)-.5)*296;
+        if (hash(q,8,21)<.68 && inLand(wd,tx,z,34)) {
+          trees.push({x:tx,y:Math.max(0,groundHeight(wd,tx,z)),z,
+            sx:.69+hash(q,9,21)*.74,a:hash(q,11,21)*TAU});
         }
       }
-      const tentGeo = new THREE.ConeGeometry(1.15, 0.9, 4);
-      addInst(tentGeo, new THREE.MeshStandardMaterial({ roughness: 0.7 }), tents);
-      // Trunks anchor the canopy and its mirrored silhouette in low rail shots.
-      const trunks = new THREE.CylinderGeometry(.045, .081, 1.65, 6);
-      trunks.translate(0, .39, 0);
-      addInst(trunks, new THREE.MeshStandardMaterial({color: 0x524438, roughness: .94}), trees);
-      const canopyGeo = new THREE.DodecahedronGeometry(0.65, 1);
-      canopyGeo.translate(0, 1.35, 0);
-      addInst(canopyGeo, new THREE.MeshStandardMaterial({ color: new THREE.Color(pal.tree), roughness: 0.8 }), trees);
+      if (bays.length) S.add(paddock(bays, (x,z)=>groundHeight(wd,x,z)));
+      // A lower, more distant line of fronds breaks up the open inland bank.
+      for (let j=0;j<16;j++) {
+        const x=sx-310-hash(j,4,15)*190;
+        const z=PATH[0].y-1600+j*147+hash(j,3,15)*28;
+        if (inLand(wd,x,z,32)) trees.push({x,z,y:groundHeight(wd,x,z),
+          sx:.52+hash(j,7,15)*.44,a:hash(j,6,15)*TAU});
+      }
+      addInst(datePalm(pal.tree), new THREE.MeshLambertMaterial({
+        vertexColors:true, side:THREE.DoubleSide
+      }),trees);
     }
+
+    // The rotating dock view only needs the coast and the paddock.
+    if (preview) return;
 
     // 4. Lane boundary float lines (single InstancedMesh!)
     const fl: FloatPoint[] = [];
@@ -361,8 +372,13 @@ export class CourseRenderer {
       }
     }
     this.floats = fl;
-    const flGeo = new THREE.IcosahedronGeometry(1, 1);
-    const flMat = new THREE.MeshStandardMaterial({ roughness: 0.32, metalness: 0.05, emissive: new THREE.Color(0x282828) });
+    // Dark contact strip, welded seam and rounded top, still a single draw.
+    const profile = [[.59,-.70,.41],[1,-.04,.25],[.996,.06,.63],[.93,.37,1],[.55,.73,1],[0,.82,.92]];
+    const flGeo = new THREE.LatheGeometry(profile.map(([r,y])=>new THREE.Vector2(r,y)),7);
+    const vinyl = new Float32Array(flGeo.getAttribute('position').count*3);
+    for (let i=0;i<vinyl.length;i++) vinyl[i] = profile[Math.floor(i/3)%profile.length][2];
+    flGeo.setAttribute('color', new THREE.BufferAttribute(vinyl,3));
+    const flMat = new THREE.MeshStandardMaterial({ vertexColors:true, roughness: 0.33, metalness: 0.03 });
     this.floatMesh = new THREE.InstancedMesh(flGeo, flMat, fl.length);
     this.floatMesh.frustumCulled = false;
     fl.forEach((f, i) => this.floatMesh!.setColorAt(i, f.col));
@@ -393,42 +409,17 @@ export class CourseRenderer {
       const halfSpan = p.w + 26;
       const archH = Math.max(76, Math.min(112, p.w * 0.72));
       const arch = new THREE.Group();
-      const steelM = new THREE.MeshStandardMaterial({
-        color: 0x16222c,
-        roughness: 0.32,
-        metalness: 0.72,
-        envMap: this.envMap,
-      });
-      const accentM = new THREE.MeshStandardMaterial({
-        color: g.right ? 0xffc62a : 0xff3a2d,
-        emissive: g.right ? 0xffa800 : 0xff2218,
-        emissiveIntensity: 0.85,
-        roughness: 0.25,
-      });
+      const frame = gateFrame(halfSpan,archH,g.right);
       const signM = new THREE.MeshBasicMaterial({
         map: g.right ? this.archTexR : this.archTexL,
         side: THREE.DoubleSide,
       });
-      // Floating dark pontoon footings + vertical carbon towers strictly outside [-p.w, +p.w]
-      for (const sd of [-1, 1]) {
-        const px = sd * halfSpan;
-        const pontoon = new THREE.Mesh(new THREE.CylinderGeometry(7.5, 8.5, 7, 10), steelM);
-        pontoon.position.set(px, 2, 0);
-        const tower = new THREE.Mesh(new THREE.BoxGeometry(5.5, archH, 5.5), steelM);
-        tower.position.set(px, archH * 0.5 + 3, 0);
-        const stripe = new THREE.Mesh(new THREE.BoxGeometry(6.2, archH * 0.82, 1.4), accentM);
-        stripe.position.set(px, archH * 0.52 + 3, 0);
-        arch.add(pontoon, tower, stripe);
-      }
-      // Overhead chevron span beam
-      const span = new THREE.Mesh(new THREE.BoxGeometry(halfSpan * 2 + 8, 12, 4.8), steelM);
-      span.position.set(0, archH + 6, 0);
       const bannerF = new THREE.Mesh(new THREE.PlaneGeometry(halfSpan * 1.45, 11.2), signM);
       bannerF.position.set(0, archH + 6, 2.65);
       const bannerB = new THREE.Mesh(new THREE.PlaneGeometry(halfSpan * 1.45, 11.2), signM);
       bannerB.position.set(0, archH + 6, -2.65);
       bannerB.rotation.y = Math.PI;
-      arch.add(span, bannerF, bannerB);
+      arch.add(frame, bannerF, bannerB);
       placeAcross(arch, p.x, p.y, p.h);
       S.add(arch);
 
@@ -491,12 +482,19 @@ export class CourseRenderer {
       finHost.position.set(f.x, 0, f.y);
       finHost.rotation.y = -Math.atan2(f.tx, -f.ty);
       S.add(finHost);
+      const fbFinish = new THREE.Group();
+      for (const side of [-1,1]) {
+        const pole = new THREE.Mesh(new THREE.BoxGeometry(4,59,4), new THREE.MeshStandardMaterial({color:0x282827}));
+        pole.position.set(side*w,28,0);
+        fbFinish.add(pole);
+      }
       const fbBanner = new THREE.Mesh(
         new THREE.PlaneGeometry(w * 2, 16),
         new THREE.MeshBasicMaterial({ map: this.chkTex, side: THREE.DoubleSide })
       );
       fbBanner.position.set(0, 54, 0);
-      finHost.add(fbBanner);
+      fbFinish.add(fbBanner);
+      finHost.add(fbFinish);
       this.loadProp('/models/race/finish-gantry/')
         .then(src => {
           if (this.root !== S) return;
@@ -504,7 +502,7 @@ export class CourseRenderer {
           const sy = clamp(w / 82, 0.95, 1.55);
           cl.scale.set(w / 50, sy, sy);
           finHost.add(cl);
-          fbBanner.visible = false;
+          fbFinish.visible = false;
         })
         .catch(() => {});
     }
@@ -519,13 +517,17 @@ export class CourseRenderer {
         S.add(host);
         this.loadProp('/models/race/race-tower/')
           .then(src => {
-            if (this.root === S) host.add(src.clone(true));
+            if (this.root === S) {
+              host.add(src.clone(true));
+              flag.visible = true;
+            }
           })
           .catch(() => {});
         const flag = new THREE.Mesh(
           new THREE.PlaneGeometry(22, 14),
           new THREE.MeshBasicMaterial({ map: this.chkTex, side: THREE.DoubleSide })
         );
+        flag.visible = false;
         flag.position.set(m.x + 11, y + 91, m.y);
         S.add(flag);
       } else if (m.t === 'light' && m.x != null && m.y != null) {
@@ -675,10 +677,7 @@ export class CourseRenderer {
         const mats = Array.isArray(m.material) ? m.material : [m.material];
         for (const mat of mats) {
           if (!mat) continue;
-          const anyMat = mat as THREE.MeshBasicMaterial;
-          if (anyMat.map !== this.archTexL && anyMat.map !== this.archTexR && anyMat.map !== this.chkTex) {
-            if (!(m.geometry?.userData?.shared)) mat.dispose();
-          }
+          if (!(m.geometry?.userData?.shared)) mat.dispose();
         }
       }
     });

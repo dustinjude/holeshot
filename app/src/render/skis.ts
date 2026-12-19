@@ -502,9 +502,9 @@ export class SkiFleetRenderer {
       });
   }
 
-  public syncFleet(wd: World, apex = false): void {
+  public syncFleet(wd: World, apex = false, preview = false): void {
     this.clearFleet();
-    for (const s of wd.skis) {
+    for (const s of preview ? [wd.pl] : wd.skis) {
       const root = new THREE.Group();
       const fallbackGroup = makeFallbackSki(s);
       root.add(fallbackGroup);
@@ -879,6 +879,7 @@ export class SkiFleetRenderer {
       // Authentic Plate One r3.js hull pitch, carve bank & water-riding height
       let pt = Math.atan2(hf - hb, 26) * 0.9 + 0.03 + 0.05 * sq * s.thr;
       if (s.air > 0) pt += 0.07 + clamp(s.vz * 0.005, -0.1, 0.16);
+      if (isSetup) pt = clamp(pt, -.05, .065);
       const rl = clamp(s.lean * BANK - Math.atan2(hr - hl, 16) * 0.8, -BANK_MAX, BANK_MAX);
       if (stepDt > 0) {
         vis.gp += (pt - vis.gp) * Math.min(1, stepDt * 10);
@@ -924,7 +925,7 @@ export class SkiFleetRenderer {
           (Math.hypot(dx,dz) < 27 ||
            (fw > 0 && fw < Math.hypot(wd.pl.x-camX,wd.pl.y-camZ)-20 &&
             Math.abs(-dx*camFz + dz*camFx) < 11));
-        const visible = film ? !blocksLens : isSetup || fw > (isHelmet ? 16 : 62) || fw < -30;
+        const visible = film ? !blocksLens : fw > (isHelmet ? 16 : 62) || fw < -30;
         if (blocksLens) this.skiYMap.delete(s);
         vis.root.visible = visible;
         vis.shadow.visible = visible;

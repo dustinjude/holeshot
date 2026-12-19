@@ -22,22 +22,22 @@ export interface CoursePalette {
 
 export const PALETTES: Record<string, CoursePalette> = {
   havasu: {
-    zen: '#405b76',
-    hor: '#aab6c0',
-    deep: '#092332',
-    shal: '#35605d',
+    zen: '#193754',
+    hor: '#e8b699',
+    deep: '#061f2b',
+    shal: '#21605f',
     sand: '#e2cc98',
     wet: '#be9f68',
     top: '#c4aa6e',
     tree: '#728b42',
     rock: '#b08256',
     far: '#ae8464',
-    fog: 0.000145,
-    cloud: 0.47,
-    sun: [0.58, 0.57, -0.69],
-    sunCol: '#fff0d4',
-    sunI: 0.76,
-    hemiI: 0.665,
+    fog: 0.000168,
+    cloud: 0.43,
+    sun: [-0.24, 0.20, -0.95],
+    sunCol: '#ffd297',
+    sunI: 1.02,
+    hemiI: 0.73,
   },
   pattaya: {
     zen: '#1058c4',
@@ -208,15 +208,27 @@ export function buildCoastalEnv(renderer: THREE.WebGLRenderer, pal: CoursePalett
     if (!x) return null;
     const g = x.createLinearGradient(0, 0, 0, 128);
     g.addColorStop(0, pal.zen);
-    g.addColorStop(0.38, pal.hor);
-    g.addColorStop(0.49, pal.sunCol || '#fffdf2');
+    const desert = pal === PALETTES.havasu;
+    if (desert) {
+      g.addColorStop(0.36, '#7593ae');
+      g.addColorStop(0.46, pal.hor);
+      g.addColorStop(0.50, '#715650');
+    } else {
+      g.addColorStop(0.38, pal.hor);
+      g.addColorStop(0.49, pal.sunCol || '#fffdf2');
+    }
     g.addColorStop(0.54, pal.shal);
     g.addColorStop(1, pal.deep);
     x.fillStyle = g;
     x.fillRect(0, 0, 256, 128);
     x.fillStyle = 'rgba(255,252,235,0.92)';
     x.beginPath();
-    x.ellipse(128, 44, 24, 10, 0, 0, Math.PI * 2);
+    if (desert) {
+      // Match the warm strip of light on the gelcoat to the low sun.
+      const [sx, sy, sz] = pal.sun;
+      x.ellipse(128 + Math.atan2(sz, sx) * 128 / Math.PI,
+        64 - Math.atan2(sy, Math.hypot(sx, sz)) * 128 / Math.PI, 13, 4, 0, 0, Math.PI * 2);
+    } else x.ellipse(128, 44, 24, 10, 0, 0, Math.PI * 2);
     x.fill();
 
     const tex = new THREE.CanvasTexture(c);

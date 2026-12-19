@@ -207,6 +207,7 @@
       <span id="raceRadioFrom" class="race-radio-from"></span>
       <p id="raceRadioLine" class="race-radio-line"></p>
     </div>
+    <div id="bestDelta" hidden></div>
     <div id="flash" class="flash"></div>
 
     <!-- Touch side-pad visual feedback -->
@@ -216,36 +217,56 @@
     </div>
   </div>
 
-  <!-- Race Setup / Free-Play Launcher Overlay -->
-  <div id="setup" class="sheet-wrap" hidden>
-    <div class="setup-head">
-      <div class="eyebrow">HOLESHOT · MIAMI CIRCUIT</div>
-      <h1>BAY RACE</h1>
-      <p id="setupSub" class="sub">Plate One physics · modern Three.js · Dustin #40 on Miami hull</p>
+  <!-- Live starting dock. The open middle of the screen rotates the ski. -->
+  <section id="setup" hidden aria-label="Race setup">
+    <nav class="race-nav">
+      <button id="setupWaterfrontBtn" type="button"><svg viewBox="0 0 24 24"><path d="M10 5l-7 7 7 7M3 12h18"/></svg>Miami</button>
+      <button id="raceSound" type="button" aria-label="Sound">
+        <svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="audible" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="muted" d="M17 9l6 6m-6 0l6-6"/></svg>
+      </button>
+      <button id="tuneBtn" type="button" aria-label="Race settings" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>
+      </button>
+    </nav>
+    <div class="race-brand">
+      <h1><img id="raceMark" width="504" height="88" src="./src/ui/holeshot.svg" alt="Holeshot" /></h1>
+      <div class="driver"><b id="driverNum">40</b><span id="driverName">D. Charrier</span><i></i>Factory 40</div>
     </div>
-
-    <div class="setup-dock">
-      <div class="row-label">COURSE</div>
-      <div id="courseStrip" class="chip-row scroll-x"></div>
-
-      <div class="row-grid">
-        <div>
-          <div class="row-label">RIVALS</div>
-          <div id="diffStrip" class="chip-row"></div>
-        </div>
-        <div>
-          <div class="row-label">AIDS &amp; VIEW</div>
-          <div id="optStrip" class="chip-row"></div>
-        </div>
+    <div class="spin-hint"><svg viewBox="0 0 28 18"><path d="M5 6C-7 15 34 15 23 6M10 9l5 4-5 4"/></svg>Drag to rotate</div>
+    <div class="race-actions">
+      <div class="track-row">
+        <button id="pickTrack" aria-haspopup="dialog" type="button">
+          <span id="trackIndex"></span>
+          <strong id="trackName"></strong>
+          <span id="trackDetail"></span>
+        </button>
+        <canvas id="trackMap" width="230" height="172" aria-hidden="true"></canvas>
       </div>
-
-      <button id="sprintBtn" type="button" class="btn-accent">Holeshot sprint · Factory 40</button>
-      <div class="launch-row">
-        <button id="goBtn" class="btn-primary" type="button">DROP THE BAND</button>
-        <button id="setupWaterfrontBtn" class="btn-ghost" type="button">Waterfront</button>
+      <div class="track-foot">
+        <button id="tracksBtn" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M2 5h3m3 0h14M2 12h3m3 0h14M2 19h3m3 0h14"/></svg>Courses</button>
+        <button id="prevTrack" aria-label="Previous course" type="button"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+        <button id="nextTrack" aria-label="Next course" type="button"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
       </div>
+      <button id="sprintBtn" type="button"><span>Holeshot sprint</span><small id="sprintBest"></small>
+        <svg viewBox="0 0 24 24"><path d="M3 4l7 8-7 8M12 4l7 8-7 8"/></svg>
+      </button>
+      <button id="goBtn" type="button">Full race</button>
     </div>
-  </div>
+    <dialog id="setupMenu" aria-labelledby="menuTitle">
+      <div class="menu-head"><h2 id="menuTitle">Race settings</h2>
+        <button id="closeMenu" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      </div>
+      <div id="circuitPicker">
+        <p id="setupSub"></p>
+        <div id="courseStrip"></div>
+      </div>
+      <div id="rideSettings">
+        <h3>Rivals</h3><div id="diffStrip" class="chip-row"></div>
+        <h3>Controls &amp; view</h3><div id="optStrip" class="chip-row"></div>
+        <p id="steeringHelp"></p>
+      </div>
+    </dialog>
+  </section>
 
   <!-- Pause Overlay -->
   <div id="pause" class="modal-backdrop" hidden>
@@ -292,7 +313,8 @@
 
   <!-- Finish Results Sheet -->
   <section id="film" hidden aria-label="Sprint replay">
-    <div class="film-info"><strong>SPRINT REPLAY</strong><span id="filmTime"></span></div>
+    <div class="film-info"><strong>Drag to orbit</strong><span id="filmTime"></span>
+      <button id="filmPhoto" type="button" aria-haspopup="dialog">Photo</button></div>
     <input id="filmSeek" type="range" step="any" aria-label="Replay time in seconds">
     <div class="film-buttons">
       <button id="filmPlay" type="button">Pause</button>
@@ -302,12 +324,20 @@
     </div>
   </section>
 
+  <dialog id="photoSheet" aria-label="Race photo">
+    <img id="racePrint" alt="Your sprint replay with course, speed and split" hidden />
+    <p id="photoError" hidden>Couldn’t capture this frame. Try a different camera.</p>
+    <div><button id="closePhoto" type="button">Back to replay</button>
+      <a id="savePhoto" hidden>Save photo</a></div>
+  </dialog>
+
   <div id="result" class="modal-backdrop" hidden>
     <div class="modal-card result-card">
       <div class="eyebrow" id="resEyebrow">CHECKERED FLAG</div>
       <h2 id="resTitle">1st PLACE</h2>
       <div id="resStoryBanner" class="res-story-banner" hidden></div>
       <div id="resStats" class="res-stats"></div>
+      <div id="comparison" hidden></div>
       <button id="watchSprint" class="btn-accent" type="button" hidden>Watch replay</button>
       <ol id="resBoard" class="res-board"></ol>
       <div class="launch-row">
