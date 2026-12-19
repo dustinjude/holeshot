@@ -165,7 +165,7 @@
   <div id="hud" hidden>
     <div class="hud-top">
       <div class="metric"><span class="k">POS</span><b id="hPos">1</b><small id="hPosN">/10</small></div>
-      <div class="metric"><span class="k">LAP</span><b id="hLap">1</b><small id="hLapN">/3</small></div>
+      <div class="metric"><span class="k" id="lapLabel">LAP</span><b id="hLap">1</b><small id="hLapN">/3</small></div>
       <div class="metric metric-time"><span class="k">TIME</span><b id="hTime">0:00.0</b></div>
       <div class="metric"><span class="k">MPH</span><b id="hMph">0</b></div>
     </div>
@@ -239,6 +239,7 @@
         </div>
       </div>
 
+      <button id="sprintBtn" type="button" class="btn-accent">Holeshot sprint · Factory 40</button>
       <div class="launch-row">
         <button id="goBtn" class="btn-primary" type="button">DROP THE BAND</button>
         <button id="setupWaterfrontBtn" class="btn-ghost" type="button">Waterfront</button>

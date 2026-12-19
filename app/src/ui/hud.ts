@@ -204,11 +204,13 @@ export class RaceHud {
     mkOptRow(this.elOptStrip);
     mkOptRow(this.elPauseOpts);
 
+    byId('sprintBtn').hidden = !session.wd.turns.length;
     this.elSetupSub.textContent = `${session.site.name} · ${session.site.sub}`;
   }
 
   public syncScreens(session: RaceSession, showResults: boolean, pinning = false): void {
     const inSetup = session.mode === 'setup';
+    byId('lapLabel').textContent = session.sprint ? 'TURN' : 'LAP';
     if (inSetup) this.clearRadio();
     this.elSetup.hidden = !inSetup;
     this.elHud.hidden = inSetup || pinning;
@@ -218,7 +220,7 @@ export class RaceHud {
 
     if (session.mode === 'count' && !pinning) {
       this.elBanner.hidden = false;
-      const lapLbl = `${session.wd.laps} ${session.wd.laps === 1 ? 'LAP' : 'LAPS'}`;
+      const lapLbl = session.sprint ? 'SPRINT · TURN 1' : `${session.wd.laps} ${session.wd.laps === 1 ? 'LAP' : 'LAPS'}`;
       this.setText(this.elBanTitle, `${session.site.name.toUpperCase()} · ${lapLbl}`);
       this.setText(
         this.elBanHint,
@@ -259,6 +261,36 @@ export class RaceHud {
 
     const st = session.stats;
     const startTxt = st.jumped ? 'Jumped' : st.late ? 'Late' : st.react != null ? `${st.react.toFixed(3)}s` : '—';
+    this.elResult.classList.toggle('sprint', !!session.sprint);
+    this.elAgainBtn.textContent = session.sprint ? 'Retry sprint' : 'Race Again';
+    if (session.sprint) {
+      const {rank, reason, gap, best, record, splits} = session.sprint;
+      const sec = (v: number) => v.toFixed(3) + ' s';
+      this.elResEyebrow.textContent = session.site.name + ' · Turn 1 practice';
+      this.elResTitle.textContent = !rank ? 'No time' : rank === 1 ? 'Holeshot!' : ordinal(rank) + ' place';
+      this.elResStats.innerHTML = [
+        ['SPLIT', rank ? sec(session.finT) : '—'], ['START', startTxt],
+        ['GAP', rank ? (gap ? '+' + sec(gap) : 'Leader') : '—'],
+        [record ? 'NEW BEST' : 'BEST', best ? sec(best) : '—'],
+      ].map(([k,v]) => `<div class="stat-box"><span>${k}</span><b>${v}</b></div>`).join('');
+      this.elResBoard.replaceChildren();
+      const note = document.createElement('li');
+      note.textContent = reason || (st.jumped || st.late || st.off ? 'Stay on course and react to GO to set a best.' : 'Turn 1 splits');
+      this.elResBoard.append(note);
+      for (const [ski, time] of [...splits].sort((a,b) => a[1]-b[1])) {
+        if (!rank || time > session.finT) continue;
+        const li = document.createElement('li');
+        if (ski.me) li.className = 'me';
+        for (const label of [String(this.elResBoard.childElementCount), `#${ski.num} ${ski.name}`, sec(time)]) {
+          const cell = document.createElement('span');
+          cell.textContent = label;
+          li.append(cell);
+        }
+        this.elResBoard.append(li);
+      }
+      this.elResult.hidden = false;
+      return;
+    }
     const paceNote =
       session.cfg.diff === 'auto'
         ? `${paceName(session.cfg.autoPace)}${autoDelta > 0.005 ? ' ↑' : autoDelta < -0.005 ? ' ↓' : ''}`
@@ -328,10 +360,13 @@ export class RaceHud {
     const racing = session.mode === 'race';
     const t = session.mode === 'done' ? session.finT : racing ? session.wd.t : 0;
 
-    this.setText(this.elPos, String(racing || session.mode === 'done' ? session.place() : 1));
+    const place = session.mode === 'done' && session.sprint
+      ? session.sprint.rank || '—'
+      : racing || session.mode === 'done' ? session.place() : 1;
+    this.setText(this.elPos, String(place));
     this.setText(this.elPosN, `/${session.wd.skis.length}`);
-    this.setText(this.elLap, String(clamp(pl.lap + 1, 1, session.wd.laps)));
-    this.setText(this.elLapN, `/${session.wd.laps}`);
+    this.setText(this.elLap, session.sprint ? '1' : String(clamp(pl.lap + 1, 1, session.wd.laps)));
+    this.setText(this.elLapN, session.sprint ? '' : `/${session.wd.laps}`);
     this.setText(this.elTime, fmtTime(t));
     this.setText(this.elMph, String(session.mph()));
     this.setText(this.elRpm, `${(Math.round(pl.rpm / 50) * 50).toLocaleString('en-US')} RPM`);

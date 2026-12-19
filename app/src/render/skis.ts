@@ -1,6 +1,7 @@
 // Real 3D watercraft & rigged riders in modern Three.js (0.187) with proper sRGB textures,
 // PMREM reflections, SkeletonUtils cloning, exact r3.js BANK/pitch/roll/IK pose, and zero shared-material bleed.
 import * as THREE from 'three';
+import { factory40 } from './factory40.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { VMAX, clamp, type Ski, type World } from '../race/core.generated.js';
@@ -91,6 +92,7 @@ interface SkiVisual {
   ski: Ski;
   root: THREE.Group;
   shadow: THREE.Mesh;
+  factory: THREE.Group | null;
   fallbackGroup: THREE.Group;
   hullMesh: THREE.Mesh | null;
   hullKey: string;
@@ -563,7 +565,7 @@ export class SkiFleetRenderer {
       });
   }
 
-  public syncFleet(wd: World): void {
+  public syncFleet(wd: World, apex = false): void {
     this.clearFleet();
     for (const s of wd.skis) {
       const root = new THREE.Group();
@@ -587,6 +589,7 @@ export class SkiFleetRenderer {
         ski: s,
         root,
         shadow,
+        factory: null,
         fallbackGroup,
         hullMesh: null,
         hullKey: '',
@@ -615,6 +618,24 @@ export class SkiFleetRenderer {
         prevV: s.v || 0,
         offscreenX: null,
       });
+      if (apex) {
+        const v = this.visuals[this.visuals.length - 1];
+        const {root: body, F} = factory40(s, this.maxAniso);
+        const len = s.sh.L + s.sh.S, cx = (s.sh.L - s.sh.S) / 2;
+        body.scale.setScalar(len);
+        body.position.set(cx, -1.2, 0);
+        root.add(body);
+        v.factory = body;
+        // Keep the temporary rider visible until the animated rig arrives.
+        fallbackGroup.children.slice(0, 3).forEach(part => part.visible = false);
+        v.hx = cx + len * (F.barX - .19);
+        v.hy = body.position.y + len * F.seatTop + 1.08;
+        v.fx = cx + len * (F.barX - .14);
+        v.fy = body.position.y + len * F.floorY + 1.6;
+        v.fz = clamp(len * F.footZ, 2.45, 5.8);
+        v.gz = clamp(len * F.gripZ, 2.45, 5.9);
+        v.barPos.set(cx + len * F.barX, body.position.y + len * F.barY - 1, 0);
+      }
     }
     this.attachAvailableModels();
   }
@@ -624,7 +645,7 @@ export class SkiFleetRenderer {
       const s = vis.ski;
       const bi = s.me || s.base === 'models/ski-miami/' ? 3 : BASE_OF_MARK[s.sh.mark] ?? 0;
       const hullAsset = this.hullCache.get(bi);
-      if (hullAsset && !vis.hullMesh) {
+      if (hullAsset && !vis.hullMesh && !vis.factory) {
         const len = s.sh.L + s.sh.S;
         const cx = (s.sh.L - s.sh.S) * 0.5;
         const y0 = -1.2;
@@ -706,7 +727,7 @@ export class SkiFleetRenderer {
           vis.root.add(root);
           vis.rider = { root, mesh, bones, rest, src: wantSrc };
           vis.riderSrc = wantSrc;
-          if (vis.hullMesh) vis.fallbackGroup.visible = false;
+          if (vis.hullMesh || vis.factory) vis.fallbackGroup.visible = false;
         }
       }
     }
@@ -833,7 +854,7 @@ export class SkiFleetRenderer {
     const boneAt = (name: string, out: THREE.Vector3) =>
       out.setFromMatrixPosition(B[name].matrixWorld).applyMatrix4(this.mInv);
 
-    const barYaw = vis.hullMesh ? 0 : -steer * 0.42;
+    const barYaw = vis.hullMesh || vis.factory ? 0 : -steer * 0.42;
     const sinBar = Math.sin(barYaw);
     const cosBar = Math.cos(barYaw);
 
@@ -994,6 +1015,12 @@ export class SkiFleetRenderer {
       const pm = v.backPlate.material as THREE.MeshBasicMaterial;
       pm.map?.dispose();
       pm.dispose();
+      v.factory?.traverse(o => {
+        if (!(o instanceof THREE.Mesh)) return;
+        o.geometry.dispose();
+        o.material.map?.dispose();
+        o.material.dispose();
+      });
       v.fallbackGroup.traverse(o => {
         if ((o as THREE.Mesh).isMesh) {
           (o as THREE.Mesh).geometry.dispose();
