@@ -1,7 +1,8 @@
 import { angDiff, clamp, type World } from './core.generated.js';
 
 // Record at 30 Hz from the fixed 120 Hz clock, independent of display speed.
-const fields = ['x','y','h','v','vx','vy','lean','steer','thr','rough','air','z','hw','vz','soft','slip','lands','land','spinV','rpm'] as const;
+const fields = ['x','y','h','v','vx','vy','lean','steer','thr','brk','rough','air','z','hw','vz','soft','slip','lands','land','spinV','rpm'] as const;
+const airIndex = fields.indexOf('air'), speedIndex = fields.indexOf('v'), headingIndex = fields.indexOf('h');
 const stride = fields.length;
 const capacity = 2701;
 export const shots = ['Auto','Rail','Heli','Chase','Bow'] as const;
@@ -69,14 +70,14 @@ export class SprintFilm {
     for (let j = this.index; j >= 0; j -= 2) {
       const {clock,data} = this.frame(j);
       if (this.clock-clock > 2.4) break;
-      if (data[k+3] > 28 && data[k+10] <= 0) push(data[k],data[k+1],data[k+2],clock);
+      if (data[k+speedIndex] > 28 && data[k+airIndex] <= 0) push(data[k],data[k+1],data[k+headingIndex],clock);
     }
   }
 
   camera(mode: Shot, tall: boolean) {
     const f = (this.at-this.begin)/(this.end-this.begin);
     const shot = mode !== 'Auto' ? mode : f < .21 ? 'Bow' : f < .41 ? 'Rail' : f < .61 ? 'Heli' : f < .87 ? 'Chase' : 'Heli';
-    const offset = this.playerOffset+2;
+    const offset = this.playerOffset+headingIndex;
     let u=0, v=0;
     for (let j=-7; j<=7; j++) {
       const alpha = this.frame(clamp(this.index+j,0,this.count-1)).data[offset], weight=8-Math.abs(j);

@@ -46,8 +46,13 @@ const race = new RaceSession({});
 const tape = new SprintFilm(race.wd);
 for (let i=0;i<=3000;i++) {
   race.wd.t = i/30;
+  race.pl.brk = i === 1500 ? 1 : 0;
   tape.record(race.wd,i/30,i*4,false);
 }
 assert.equal(tape.begin,10);
 assert.equal(tape.end,100);
+tape.seek(50);
+assert.equal(tape.world.pl.brk,1);
+tape.seek(49);
+assert.equal(tape.world.pl.brk,0);
 console.log('Film checks passed for', SITES.length, 'courses and the 90 second buffer.');
