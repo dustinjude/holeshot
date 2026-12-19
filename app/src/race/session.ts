@@ -23,6 +23,7 @@ import {
   type PlayerInput,
   type PlayerCfg,
 } from './core.generated.js';
+import { Sprint } from './sprint.ts';
 import { makeRng, randomSeed } from './rng.ts';
 
 export const STEP = 1 / 120;
@@ -157,6 +158,7 @@ export class RaceSession {
   public tick = 0;
   public countT = 0;
   public card = 0;
+  public sprint: Sprint | null = null;
   public finT = 0;
   public bandT = 0;
   public racePace = 0.68;
@@ -368,6 +370,7 @@ export class RaceSession {
     this.tick = 0;
     this.countT = 0;
     this.card = 0;
+    this.sprint = null;
     this.finT = 0;
     this.bandT = 0;
     this.taps = 0;
@@ -414,8 +417,9 @@ export class RaceSession {
     this.syncPlayerCfg();
   }
 
-  public startCountdown(seed?: number): void {
+  public startCountdown(seed?: number, sprint = false): void {
     this.buildGrid(seed ?? randomSeed());
+    if (sprint && this.wd.turns.length) this.sprint = new Sprint(this.wd, this.pl);
     this.mode = 'count';
     this.paused = false;
   }
@@ -564,7 +568,7 @@ export class RaceSession {
       if (pl.v > this.stats.vmax) this.stats.vmax = pl.v;
 
       // Holeshot at Turn 1
-      if (this.st.turn1 == null && this.st.at > 0) {
+      if (!this.sprint && this.st.turn1 == null && this.st.at > 0) {
         let lead: Ski | null = null;
         for (const s of this.wd.skis) {
           if (s.lap * N + s.idx >= this.st.at && (!lead || s.lap * N + s.idx > lead.lap * N + lead.idx)) {
@@ -589,7 +593,18 @@ export class RaceSession {
       }
 
       // Flow & missed buoy (exact core.js flowStep)
+      const previousGate = pl.tn;
       const f = flowStep(pl, this.wd, true);
+      if (this.sprint?.step(dt, pl, pl.tn !== previousGate)) {
+        const split = this.sprint.splits.get(pl);
+        this.finT = split && Number.isFinite(split) ? split : this.wd.t;
+        this.mode = 'done';
+        this.resReadyAt = this.clock + .45;
+        const win = this.sprint.rank === 1;
+        ev.push({kind: 'flash', text: win ? 'HOLESHOT!' : this.sprint.reason || 'Turn 1', tone: win ? 'now' : '', ms: 420});
+        // Practice never emits a season finish or adjusts the difficulty.
+        return ev;
+      }
       if (f > 0 || f === -2) this.stats.turns++;
       if (f === 1) {
         this.stats.clean++;

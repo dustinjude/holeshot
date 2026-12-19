@@ -12,6 +12,7 @@ export interface PathPt {
 }
 
 export interface TurnBuoy {
+  d: number;
   x: number;
   y: number;
   idx: number;

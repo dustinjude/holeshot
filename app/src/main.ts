@@ -301,7 +301,7 @@ function applyCourseScene(): void {
 
   ocean.syncSite(session.wd, pal);
   course.build(session.wd, pal);
-  fleet.syncFleet(session.wd);
+  fleet.syncFleet(session.wd, !!session.sprint);
   raceCam.snapToPlayer(session);
   raceSceneBuilt = true;
 }
@@ -1347,7 +1347,7 @@ const hud = new RaceHud({
     }
     syncRaceGarage();
     raceOutcomeRecorded = false;
-    startFreshRace(undefined, activeStoryDuel?.laps);
+    startFreshRace(undefined, activeStoryDuel?.laps, !!session.sprint && !activeStoryDuel);
   },
   onToSetup() {
     enterRaceSetupMode();
@@ -1370,7 +1370,13 @@ document.getElementById('resWaterfrontBtn')!.addEventListener('click', () => {
   }
 });
 
-function startFreshRace(seed?: number, lapsOverride?: number): void {
+document.getElementById('sprintBtn')!.addEventListener('click', () => {
+  if (session.mode !== 'setup' || activeStoryDuel || !session.wd.turns.length) return;
+  syncRaceGarage();
+  startFreshRace(undefined, undefined, true);
+});
+
+function startFreshRace(seed?: number, lapsOverride?: number, sprint = false): void {
   appMode = 'race';
   worldHud.setVisible(false);
   replayPlayer = null;
@@ -1381,7 +1387,7 @@ function startFreshRace(seed?: number, lapsOverride?: number): void {
   autoDeltaLast = 0;
   hud.clearRadio();
   clearInputs();
-  session.startCountdown(seed);
+  session.startCountdown(seed, sprint);
   if (typeof lapsOverride === 'number' && lapsOverride >= 1) {
     session.wd.laps = lapsOverride;
   }
@@ -1390,6 +1396,10 @@ function startFreshRace(seed?: number, lapsOverride?: number): void {
   hud.syncScreens(session, false);
   audio.init();
   audio.wake();
+  if (session.sprint) {
+    hud.showRadio('Factory 40', 'Practice · Beat the field to the first buoy. No purse.', session.clock, 3.8);
+    return;
+  }
   const preRadio = story.getRaceRadioLine({
     phase: 'prestart',
     rivalId: activeStoryDuel?.rivalId,
@@ -1639,6 +1649,7 @@ function runStep(stepInp: PlayerInput): void {
   for (const ev of events) {
     hud.handleEvent(ev, session.clock);
     audio.handleEvent(ev);
+    if (session.sprint) continue;
     if (ev.kind === 'flash' && ev.text.includes('HOLESHOT') && !holeshotRadioFired) {
       holeshotRadioFired = true;
       const holeRadio = story.getRaceRadioLine({
@@ -1853,6 +1864,11 @@ function frame(ts: number): void {
       }
       if (session.mode === 'done' && !showResults && session.resReadyAt > 0 && session.clock >= session.resReadyAt) {
         showResults = true;
+        if (session.sprint && !replayPlayer) {
+          const c = session.cfg;
+          session.sprint.saveBest(`holeshot.sprint.${c.siteId}.${c.rev}.${c.craftIdx}`, session.finT,
+            session.stats.react != null && !session.stats.off && !session.stats.jumped && !session.stats.late);
+        }
         hud.showResults(session, autoDeltaLast, lastFinishSummary);
       }
     }
