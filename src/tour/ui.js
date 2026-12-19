@@ -225,6 +225,7 @@ function hereView(){
     const wSub=(hereN?hereN+" around · ":"")+"Roam, wrench, hang out & talk live · Free";
     h.push(`<button type="button" class="hub-hero" id="here-walk3" data-x="${xa(()=>walk3Open())}" aria-label="${esc(placeVerb)}"><span><b>${esc(placeVerb)}</b><small>${esc(wSub)}</small></span><em>3D →</em></button>`);
   }
+  h.push(`<a href="/n/" id="go3dLink" class="row-b" style="justify-content:center;text-decoration:none;color:var(--accent)"><b>3D Miami ▸</b></a>`);
   const wait=[];
   for(const m of S.inbox){const tx=TEXTS[m.id];if(!tx)continue;const k=tx.k;
     wait.push(`<button type="button" class="row-b msg" data-x="${xa(()=>showText(m.id))}" aria-label="Text from ${esc(whoName(k))}">${P[k]?faceStub(k,"flat",30):""}<span>Text from ${esc(whoName(k))}</span></button>`)}
