@@ -1,4 +1,6 @@
 import './styles.css';
+import { SprintFilm } from './race/film.ts';
+import { FilmControls } from './ui/filmControls.ts';
 import * as THREE from 'three';
 import { clamp, type PlayerInput } from './race/core.generated.js';
 import { RaceSession, STEP, SLIDE_MAP, type DifficultyKey } from './race/session.ts';
@@ -83,6 +85,16 @@ const ocean = new OceanSystem(raceScene);
 const fleet = new SkiFleetRenderer(raceScene, renderer);
 const course = new CourseRenderer(raceScene, renderer);
 const raceCam = new RaceCamera();
+const filmUI = new FilmControls();
+let film: SprintFilm | null = null;
+const watch = document.getElementById('watchSprint')!;
+watch.onclick = () => {
+  if (film?.ready && showResults && session.sprint) {
+    clearInputs();
+    audio.frame(session.pl,'done',true,true);
+    filmUI.open(film,calm);
+  }
+};
 
 // ---------- Step 1: Lazy 3D Miami Waterfront, Open-Bay Cruise & Story Bridge ----------
 const story = new StoryBridge();
@@ -160,6 +172,10 @@ let dpr = Math.min(2, window.devicePixelRatio || 1);
 let raceEnvTex: THREE.Texture | null = null;
 let raceSceneBuilt = false;
 let fpsAvg = 60;
+// Give the launch priority. After a sustained slowdown, skip the extra pass
+// for the rest of this run instead of toggling reflections on and off.
+let reflectField = true;
+let slowFrames = 0;
 let lastDraws = 0;
 let showResults = false;
 let autoDeltaLast = 0;
@@ -302,6 +318,10 @@ function applyCourseScene(): void {
   ocean.syncSite(session.wd, pal);
   course.build(session.wd, pal);
   fleet.syncFleet(session.wd, !!session.sprint);
+  reflectField = true;
+  slowFrames = 0;
+  film = session.sprint ? new SprintFilm(session.wd) : null;
+  watch.hidden = true;
   raceCam.snapToPlayer(session);
   raceSceneBuilt = true;
 }
@@ -1525,6 +1545,10 @@ window.addEventListener('pointerup', endPtr);
 window.addEventListener('pointercancel', endPtr);
 
 window.addEventListener('keydown', e => {
+  if (filmUI.active) {
+    if (e.key === 'Escape') filmUI.close();
+    return;
+  }
   if (e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLInputElement) return;
   if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') {
     if (!elPinOverlay.hidden) {
@@ -1642,7 +1666,11 @@ let acc = 0;
 let lastTs = performance.now();
 
 function runStep(stepInp: PlayerInput): void {
+  const wasRacing = session.mode === 'race';
   const events = session.step(stepInp, STEP);
+  if (film && (session.mode === 'race' || (wasRacing && session.mode === 'done'))) {
+    film.record(session.wd,session.clock,session.tick,session.mode === 'done');
+  }
   if (!replayPlayer && (session.mode === 'count' || session.mode === 'race')) {
     recorder.recordStep(session, stepInp, fpsAvg, lastDraws);
   }
@@ -1847,6 +1875,28 @@ function frame(ts: number): void {
   }
 
   if (!raceSceneBuilt) applyCourseScene();
+  if (filmUI.active) {
+    const tape = filmUI.active;
+    const shot = filmUI.advance(rawDt, width < height);
+    const cam = raceCam.camera;
+    cam.position.set(shot.x, shot.y, shot.z);
+    cam.lookAt(shot.tx, shot.ty, shot.tz);
+    cam.fov = shot.lens;
+    cam.aspect = width / height;
+    cam.updateProjectionMatrix();
+    cam.updateMatrixWorld();
+    ocean.sky.position.copy(cam.position);
+    ocean.uniforms.uPx.value = glCanvas.height / (2*Math.tan(cam.fov*Math.PI/360));
+    const dx = tape.world.pl.x-shot.x, dz = tape.world.pl.y-shot.z;
+    const length = Math.hypot(dx,dz) || 1;
+    const {skiYs} = fleet.update(tape.world,ocean,tape.clock,0,shot.x,shot.z,
+      dx/length,dz/length,false,false,shot.y);
+    course.update(tape.world,ocean,tape.clock,tape.at,shot.x,shot.z);
+    ocean.updateEffects(tape.world,tape.clock,0,shot.x,shot.z,false,skiYs,tape,true);
+    ocean.mirror(renderer,raceScene,cam,fleet.shadowGroup,shot.shot !== 'Heli');
+    renderer.render(raceScene,cam);
+    return;
+  }
 
   if (!session.paused) {
     if (session.mode === 'setup') {
@@ -1869,6 +1919,7 @@ function frame(ts: number): void {
           session.sprint.saveBest(`holeshot.sprint.${c.siteId}.${c.rev}.${c.craftIdx}`, session.finT,
             session.stats.react != null && !session.stats.off && !session.stats.jumped && !session.stats.late);
         }
+        watch.hidden = !film?.ready;
         hud.showResults(session, autoDeltaLast, lastFinishSummary);
       }
     }
@@ -1896,9 +1947,16 @@ function frame(ts: number): void {
     raceCam.cx,
     raceCam.cz,
     session.mode === 'race' && session.cfg.aids,
-    skiYs
+    skiYs,
+    undefined,
+    fpsAvg > 44
   );
-
+  if (session.mode === 'count' || session.mode === 'race') {
+    slowFrames = rawDt > 1/36 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+    if (slowFrames >= 12) reflectField = false;
+  }
+  ocean.mirror(renderer,raceScene,raceCam.camera,fleet.shadowGroup,
+    session.mode === 'setup' || (reflectField && session.mode !== 'done'));
   renderer.render(raceScene, raceCam.camera);
   lastDraws = renderer.info.render.calls;
   audio.frame(session.pl, session.mode, session.paused, showResults);

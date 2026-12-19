@@ -288,8 +288,8 @@ export class CourseRenderer {
     for (let i = 0; i < segs; i++) {
       const a0 = (i / segs) * TAU;
       const a1 = ((i + 1) / segs) * TAU;
-      const h0 = 120 + hash(i, 1, 91) * 260 + Math.sin(a0 * 5) * 85;
-      const h1 = 120 + hash((i + 1) % segs, 1, 91) * 260 + Math.sin(a1 * 5) * 85;
+      const h0 = site.id === 'havasu' ? 0 : 120 + hash(i, 1, 91) * 260 + Math.sin(a0 * 5) * 85;
+      const h1 = site.id === 'havasu' ? 0 : 120 + hash((i + 1) % segs, 1, 91) * 260 + Math.sin(a1 * 5) * 85;
       const x0 = cx + Math.cos(a0) * ringR;
       const z0 = cz + Math.sin(a0) * ringR;
       const x1 = cx + Math.cos(a1) * ringR;
@@ -337,7 +337,11 @@ export class CourseRenderer {
       }
       const tentGeo = new THREE.ConeGeometry(1.15, 0.9, 4);
       addInst(tentGeo, new THREE.MeshStandardMaterial({ roughness: 0.7 }), tents);
-      const canopyGeo = new THREE.DodecahedronGeometry(0.65, 0);
+      // Trunks anchor the canopy and its mirrored silhouette in low rail shots.
+      const trunks = new THREE.CylinderGeometry(.045, .081, 1.65, 6);
+      trunks.translate(0, .39, 0);
+      addInst(trunks, new THREE.MeshStandardMaterial({color: 0x524438, roughness: .94}), trees);
+      const canopyGeo = new THREE.DodecahedronGeometry(0.65, 1);
       canopyGeo.translate(0, 1.35, 0);
       addInst(canopyGeo, new THREE.MeshStandardMaterial({ color: new THREE.Color(pal.tree), roughness: 0.8 }), trees);
     }

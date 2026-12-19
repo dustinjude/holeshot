@@ -411,7 +411,7 @@ export class SkiFleetRenderer {
   private scene: THREE.Scene;
   private loader = new GLTFLoader();
   private skiGroup = new THREE.Group();
-  private shadowGroup = new THREE.Group();
+  readonly shadowGroup = new THREE.Group();
   private shadowGeo = new THREE.PlaneGeometry(1, 1);
   private shadowMat: THREE.MeshBasicMaterial;
   private plateGeo = new THREE.PlaneGeometry(1, 1);
@@ -774,10 +774,9 @@ export class SkiFleetRenderer {
     return out.set(a.x + dx * al + (px / pl) * h, a.y + dy * al + (py / pl) * h, a.z + dz * al + (pz / pl) * h);
   }
 
-  private poseRiggedRider(vis: SkiVisual, sq: number, clock: number): void {
+  private poseRiggedRider(vis: SkiVisual, s: Ski, sq: number, clock: number): void {
     const K = vis.rider;
     if (!K) return;
-    const s = vis.ski;
     const B = K.bones;
     const src = K.src;
     for (const n in B) B[n].quaternion.copy(K.rest[n]);
@@ -915,14 +914,16 @@ export class SkiFleetRenderer {
     camFx: number,
     camFz: number,
     isHelmet: boolean,
-    isSetup: boolean
+    isSetup: boolean,
+    filmHeight?: number
   ): { skiYs: Map<Ski, number>; offscreen: Array<{ ski: Ski; sideX: number }> } {
     const offscreen: Array<{ ski: Ski; sideX: number }> = [];
     this.skiYMap.clear();
     const stepDt = dt > 0 ? Math.min(0.05, dt) : 0;
 
-    for (const vis of this.visuals) {
-      const s = vis.ski;
+    const film = filmHeight != null;
+    for (const [i, vis] of this.visuals.entries()) {
+      const s = film ? wd.skis[i] : vis.ski;
       const c = Math.cos(s.h);
       const sn = Math.sin(s.h);
       const sq = Math.min(1, s.v / VMAX);
@@ -958,6 +959,15 @@ export class SkiFleetRenderer {
         vis.gr += (rl - vis.gr) * Math.min(1, stepDt * 10);
       }
 
+      if (film) {
+        // Scrubbing must not inherit bank or rider motion from a later frame.
+        vis.gp = pt;
+        vis.gr = rl;
+        vis.rLean = clamp(s.lean, -1, 1);
+        vis.rSteer = s.steer;
+        vis.rAccel = 0;
+        vis.gy = s.air > 0 || s.soft > 0 ? 1 : Math.min(.6, s.rough * sq * 1.2);
+      }
       const wy = (hf + hb + hr + hl) * 0.25;
       const hullY =
         wy +
@@ -979,7 +989,13 @@ export class SkiFleetRenderer {
         const dx = s.x - camX;
         const dz = s.y - camZ;
         const fw = dx * camFx + dz * camFz;
-        const visible = isSetup || fw > (isHelmet ? 16 : 62) || fw < -30;
+        // A close tracking lens can otherwise pass through a rival's hull or rider.
+        const blocksLens = filmHeight != null && filmHeight < 45 &&
+          (Math.hypot(dx,dz) < 27 ||
+           (fw > 0 && fw < Math.hypot(wd.pl.x-camX,wd.pl.y-camZ)-20 &&
+            Math.abs(-dx*camFz + dz*camFx) < 11));
+        const visible = film ? !blocksLens : isSetup || fw > (isHelmet ? 16 : 62) || fw < -30;
+        if (blocksLens) this.skiYMap.delete(s);
         vis.root.visible = visible;
         vis.shadow.visible = visible;
         if (!visible) {
@@ -994,7 +1010,7 @@ export class SkiFleetRenderer {
       if (vis.root.visible && vis.rider) {
         const d2 = (s.x - camX) * (s.x - camX) + (s.y - camZ) * (s.y - camZ);
         if (s.me || isSetup || d2 < 560 * 560) {
-          this.poseRiggedRider(vis, sq, clock);
+          this.poseRiggedRider(vis, s, sq, clock);
         }
       }
     }
