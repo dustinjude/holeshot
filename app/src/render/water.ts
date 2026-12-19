@@ -1,3 +1,4 @@
+import type { SprintFilm } from '../race/film.ts';
 // Modern Three.js (0.187) ocean, sky dome, wake foam ribbon, racing-line chevrons, and spray particles.
 // Uses the exact WAVE_GLSL equation from core.js (waveH) so skis sit directly on the simulated wave height.
 import * as THREE from 'three';
@@ -8,7 +9,7 @@ const WAKE_SPREAD = 20;
 const WAKE_FADE = 1.9;
 const WAKE_MAX_VERTS = 10 * 44 * 12;
 const GUIDE_N = 16;
-const SPRAY_MAX = 1200;
+const SPRAY_MAX = 13400;
 
 const WAVE_GLSL = /* glsl */ `
 uniform vec3 uWk[4];
@@ -47,6 +48,39 @@ uniform vec3 uHor;
 uniform float uFogD;
 vec3 fogged(vec3 c, float d){
   return mix(c, uHor, 1.0 - exp(-uFogD * uFogD * d * d));
+}
+`;
+
+function makeTurbulence(){
+  const D=256, data=new Uint8Array(D*D*4), fade=(x:number)=>x*x*(3-2*x);
+  const grid=(x:number,y:number,n:number)=>{
+    const u=x*n/D,v=y*n/D,i=u|0,j=v|0,a=fade(u-i),b=fade(v-j);
+    const k=(p:number,q:number)=>hash(p%n,q%n,218+n);
+    return ((1-a)*k(i,j)+a*k(i+1,j))*(1-b)+((1-a)*k(i,j+1)+a*k(i+1,j+1))*b;
+  };
+  for(let y=0;y<D;y++) for(let x=0;x<D;x++){
+    const i=(x+y*D)*4;
+    data[i]=255*(.54*grid(x,y,4)+.29*grid(x,y,8)+.17*grid(x,y,16));
+    data[i+1]=255*(.54*grid(x,y,16)+.3*grid(x,y,32)+.16*grid(x,y,64));
+    data[i+2]=255*(.65*grid(x,y,64)+.35*hash(x,y,7)); data[i+3]=255;
+  }
+  const tex=new THREE.DataTexture(data,D,D,THREE.RGBAFormat);
+  tex.wrapS=tex.wrapT=THREE.RepeatWrapping; tex.magFilter=THREE.LinearFilter; tex.minFilter=THREE.LinearMipmapLinearFilter;
+  tex.generateMipmaps=true; tex.needsUpdate=true; return tex;
+}
+
+// The visible skyline and its reflection use one cylindrical projection.
+const RANGE_GLSL = /* glsl */ `
+uniform sampler2D uRange;
+uniform float uHasRange;
+vec3 shoreline(vec3 view, vec3 sky, float blur) {
+  if (uHasRange < 0.5) return sky;
+  float az = atan(view.x, -view.z + 0.00001);
+  float x = 1.0 - abs(mod(0.513 + az * 0.63661977, 2.0) - 1.0);
+  float y = clamp(view.y, 0.0, 0.999);
+  vec2 uv = vec2(x, clamp(0.069 + 2.77 * asin(y), 0.072, 0.997));
+  vec3 rangeColor = texture2D(uRange, uv, blur).rgb;
+  return mix(mix(rangeColor, uHor, 0.14), sky, smoothstep(0.205, 0.335, y));
 }
 `;
 
@@ -158,23 +192,27 @@ export class OceanSystem {
   private gp = new Float32Array(GUIDE_N * 12 * 3);
   private gc = new Float32Array(GUIDE_N * 12 * 4);
   private pp = new Float32Array(SPRAY_MAX * 3);
-  private ps = new Float32Array(SPRAY_MAX);
-  private pa = new Float32Array(SPRAY_MAX);
-  private pv = new Float32Array(SPRAY_MAX * 3);
-  private pl = new Float32Array(SPRAY_MAX);
-  private pm = new Float32Array(SPRAY_MAX);
-  private pz = new Float32Array(SPRAY_MAX * 2);
-  private pk = new Float32Array(SPRAY_MAX);
-  private pi = 0;
+  private drops = new Float32Array(SPRAY_MAX * 4);
+  private seeds = Float32Array.from({length: 2480 * 7}, (_, i) => hash(i,54,178));
+  private reflection = new THREE.WebGLRenderTarget(256, 512, {stencilBuffer:false});
+  private mirrorCamera = new THREE.PerspectiveCamera();
+  private flip = new THREE.Matrix4().makeScale(1,-1,1);
+  private clearColor = new THREE.Color();
   private wakes = new WeakMap<Ski, WakeBuf>();
-  private lastLands = new WeakMap<Ski, number>();
   private guideOffs: Float32Array | null = null;
   private guidePathRef: unknown = null;
+  private range: THREE.Texture | null = null;
+  private rangeReady = false;
+  private havasu = false;
+  private turbulence = makeTurbulence();
   private detTex: THREE.CanvasTexture;
 
   constructor(scene: THREE.Scene) {
     this.detTex = makeDetailTexture();
     const u: Record<string, THREE.IUniform> = {
+      uMirror: { value: this.reflection.texture },
+      uMirrorVP: { value: new THREE.Matrix4() },
+      uMirrorMix: { value: 0 },
       uT: { value: 0 },
       uWk: { value: [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()] },
       uWa: { value: [new THREE.Vector2(), new THREE.Vector2(), new THREE.Vector2(), new THREE.Vector2()] },
@@ -190,6 +228,9 @@ export class OceanSystem {
       uSunCol: { value: new THREE.Color('#fff4de') },
       uFogD: { value: 0.00021 },
       uDet: { value: this.detTex },
+      uNoise: { value: this.turbulence },
+      uRange: { value: null },
+      uHasRange: { value: 0 },
       uShore: { value: new THREE.Vector2(0, 0) },
       uPx: { value: 600 },
     };
@@ -218,9 +259,13 @@ void main(){
           FOG_GLSL +
           /* glsl */ `
 uniform vec3 uDeep, uShal, uZen, uSun, uSunCol;
+uniform sampler2D uNoise;
+${RANGE_GLSL}
 uniform sampler2D uDet;
 uniform vec2 uShore;
-uniform float uChop, uAmp;
+uniform float uChop, uAmp, uMirrorMix;
+uniform sampler2D uMirror;
+uniform mat4 uMirrorVP;
 varying vec3 vW;
 varying float vH;
 void main(){
@@ -228,29 +273,56 @@ void main(){
   float d = length(V);
   V /= max(d, 0.001);
   float fd = waveF(vW.xz);
-  vec2 g = waveG(vW.xz) * fd;
-  vec3 t1 = texture2D(uDet, vW.xz * 0.0135 + vec2(uT * 0.048, uT * 0.032)).rgb;
-  vec3 t2 = texture2D(uDet, vW.zx * 0.0044 + vec2(-uT * 0.022, uT * 0.015)).rgb;
-  vec3 t3 = texture2D(uDet, vW.xz * 0.0310 + vec2(uT * 0.075, -uT * 0.045)).rgb;
-  float nearM = 1.0 - smoothstep(220.0, 1150.0, d);
-  g += ((t1.rg - 0.5) * 0.54 + (t2.rg - 0.5) * 0.78 + (t3.rg - 0.5) * 0.34 * nearM) * (0.46 + uChop);
-  vec3 n = normalize(vec3(-g.x, 1.0, -g.y));
-  float nv = max(dot(n, V), 0.0);
-  float fres = 0.03 + 0.97 * pow(1.0 - nv, 4.6);
-  vec3 R = reflect(-V, n);
-  R.y = abs(R.y);
-  vec3 sky = mix(uHor, uZen, pow(R.y, 0.52));
-  float sh = uShore.y * smoothstep(560.0, 40.0, vW.x - uShore.x);
-  float crest = clamp(vH / max(uAmp, 1.0), -1.0, 1.0);
-  vec3 body = mix(uDeep, uShal, clamp(0.14 + 0.54 * nv * nv + 0.58 * sh + 0.16 * max(0.0, crest) * fd, 0.0, 1.0));
-  float sss = pow(max(dot(V, -uSun), 0.0), 3.0) * 0.35 + max(0.0, crest) * 0.55;
-  body += mix(uShal, vec3(0.08, 0.85, 0.82), 0.45) * clamp(sss * fd * (0.28 + 0.36 * uChop), 0.0, 0.42);
-  vec3 col = mix(body, sky, fres * 0.86);
-  float sd = max(dot(R, uSun), 0.0);
-  col += uSunCol * (pow(sd, 560.0) * 2.2 + pow(sd, 64.0) * 0.30 + pow(sd, 14.0) * 0.08);
-  float lace = t1.b * 0.52 + t2.b * 0.30 + t3.b * 0.18;
-  float foam = (smoothstep(0.36, 0.90, crest) * smoothstep(0.45, 0.65, lace) * (0.35 + uChop * 1.15) + smoothstep(0.64, 0.82, lace) * uChop * 0.30) * fd;
-  col = mix(col, vec3(0.92, 0.97, 1.0), clamp(foam, 0.0, 0.84));
+  vec2 slope=waveG(vW.xz)*fd;
+  vec2 p=vW.xz;
+  // A short wind chop modulates the racing waves. Keep the height field shared
+  // with the simulation and let only sub-grid wavelets change the optical normal.
+  vec2 axis=mat2(.93969,.34202,-.34202,.93969)*p;
+  vec2 l0=axis*vec2(.0047,.0071)+vec2(.0054,-.029)*uT;
+  vec2 l1=axis.yx*vec2(.021,.0088)+vec2(.059,-.012)*uT;
+  vec3 band0=texture2D(uDet,l0).rgb;
+  vec3 band1=texture2D(uDet,l1+.065*band0.gr).rgb;
+  vec3 band2=texture2D(uDet,axis*vec2(.029,.059)+.077*band1.rg+vec2(-.03,.127)*uT).rgb;
+  vec3 micro=texture2D(uDet,axis*vec2(.051,.168)+.076*band2.rg+vec2(.056,-.32)*uT).rgb;
+  vec3 f=texture2D(uNoise,axis*vec2(.003,.008)+.014*uT).rgb;
+  vec3 grain=texture2D(uNoise,axis*vec2(.092,.18)+.068*band2.gb+vec2(.03,-.15)*uT).rgb;
+  float wind=(.61+.48*f.g)*(.84+.46*uChop)*(1.-.28*smoothstep(150.,880.,d));
+  vec2 chop=(band0.rg-.5)*.414+(band1.gr-.5)*.344+(band2.rg-.5)*.264+(micro.rg-.5)*.154;
+  vec2 g=.81*slope+wind*(chop+vec2(grain.r-.5,grain.g-.5)*.104);
+  vec3 n=normalize(vec3(-g.x,1.,-g.y));
+  float nv=clamp(dot(n,V),0.,1.);
+  float fres=.023+.95*pow(1.-nv,4.85);
+  vec3 R=reflect(-V,n);
+  R.y=abs(R.y);
+  float sd=clamp(dot(R,uSun),0.,1.);
+  float wave=clamp(vH/uAmp,-1.,1.)*fd;
+  float shore=uShore.y*(1.-smoothstep(0.,380.,p.x-uShore.x));
+  float depth=clamp(.21+.19*nv+.28*wave+shore*.43+.27*(f.r-.5)+.22*(band1.b-.5),.0,1.);
+  vec3 volume=mix(uDeep,uShal,depth);
+  float scatter=max(0.,.38*wave+.36*dot(n,uSun)+.25*band0.b-.29);
+  volume+=vec3(.039,.137,.146)*scatter;
+  vec3 env=shoreline(R,mix(uHor,uZen,pow(R.y,.48)),1.2);
+  float fac=clamp(.055+.71*pow(1.-nv,3.32)+.081*fres,0.,.896);
+  vec3 col=mix(volume,env,fac);
+  if(uMirrorMix>.5){
+    vec4 mp=uMirrorVP*vec4(p.x,0.,p.y,1.);
+    vec2 uv=mp.xy/mp.w*.5+.5;
+    vec2 tangent=normalize(vec2(V.z,-V.x)+.00001);
+    vec2 dv=vec2(dot(g,tangent)*.086,dot(g,V.xz)*.217+.0045*vH);
+    uv+=dv*min(1.,180./max(1.,d));
+    vec2 smear=vec2(.0024,.0054);
+    vec4 image=texture2D(uMirror,clamp(uv,.001,.999))*.52+
+      texture2D(uMirror,clamp(uv-smear,.001,.999))*.24+texture2D(uMirror,clamp(uv+smear,.001,.999))*.24;
+    float mask=smoothstep(.001,.034,min(min(uv.x,uv.y),min(1.-uv.x,1.-uv.y)));
+    float mixK=clamp(fac*1.21+.081,0.,.753);
+    col=mix(col,mix(volume,image.rgb,.89),image.a*mask*mixK);
+  }
+  float w=dot(band2.rgb,vec3(.38,.34,.28))+.39*(grain.b-.5);
+  float sparkle=pow(sd,330.)*smoothstep(.48,.675,w);
+  float flash=pow(sd,3600.)*1.43+pow(sd,105.)*.063+.72*sparkle;
+  col+=uSunCol*flash;
+  float crest=smoothstep(.46,.87,wave)*smoothstep(.46,.74,w+.28*(f.g-.5));
+  col=mix(col,vec3(.79,.85,.865),min(.52,crest));
   gl_FragColor = vec4(fogged(col, d), 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -278,6 +350,7 @@ void main(){
         fragmentShader: /* glsl */ `
 uniform vec3 uZen, uHor, uSun, uSunCol;
 uniform float uT, uCloud;
+${RANGE_GLSL}
 varying vec3 vD;
 float hsh(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float vn(vec2 p){
@@ -297,7 +370,7 @@ void main(){
   float th = 0.74 - 0.24 * uCloud;
   float cm = smoothstep(th, th + 0.16, c) * smoothstep(0.01, 0.17, d.y);
   vec3 cCol = mix(mix(uHor, vec3(0.92, 0.96, 1.0), 0.72), mix(vec3(1.0, 0.99, 0.96), uSunCol, 0.32), clamp(0.45 + 0.55 * pow(s, 3.0), 0.0, 1.0));
-  col = mix(col, cCol, cm * 0.82);
+  col = shoreline(d, mix(col, cCol, cm * 0.82), 0.0);
   gl_FragColor = vec4(col, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -341,11 +414,11 @@ varying vec2 vA;
 varying vec3 vW;
 void main(){
   float n = texture2D(uDet, vW.xz * 0.025).b * 0.58 + texture2D(uDet, vW.zx * 0.074).b * 0.42;
-  float e = smoothstep(1.0, 0.28, abs(vA.y));
+  float e = 1.0 - smoothstep(0.28, 1.0, abs(vA.y));
   float rail = smoothstep(0.45, 0.88, abs(vA.y)) * 0.35;
   float a = vA.x * e * (0.22 + 0.78 * smoothstep(0.36, 0.60, n + 0.14 * vA.x + rail));
   vec3 c = mix(vec3(0.75, 0.95, 1.0), vec3(0.96, 0.99, 1.0), clamp(vA.x * 0.75 + n * 0.35, 0.0, 1.0));
-  gl_FragColor = vec4(fogged(c, distance(cameraPosition, vW)), a * 0.82);
+  gl_FragColor = vec4(fogged(c, distance(cameraPosition, vW)), a * 0.67);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`,
@@ -390,8 +463,8 @@ void main(){ gl_FragColor = vC; }`,
     // Spray particles
     const pg = new THREE.BufferGeometry();
     pg.setAttribute('position', new THREE.BufferAttribute(this.pp, 3).setUsage(THREE.DynamicDrawUsage));
-    pg.setAttribute('aS', new THREE.BufferAttribute(this.ps, 1).setUsage(THREE.DynamicDrawUsage));
-    pg.setAttribute('aA', new THREE.BufferAttribute(this.pa, 1).setUsage(THREE.DynamicDrawUsage));
+    pg.setAttribute('aK', new THREE.BufferAttribute(this.drops, 4).setUsage(THREE.DynamicDrawUsage));
+    pg.setDrawRange(0,0);
     this.spray = new THREE.Points(
       pg,
       new THREE.ShaderMaterial({
@@ -399,23 +472,31 @@ void main(){ gl_FragColor = vC; }`,
         transparent: true,
         depthWrite: false,
         vertexShader: /* glsl */ `
-attribute float aS, aA;
-uniform float uPx;
-varying float vA;
-void main(){
-  vec4 mv = viewMatrix * vec4(position, 1.0);
-  float d = max(1.0, -mv.z);
-  float ps = aS * uPx / d;
-  vA = aA * clamp(0.093 * d / max(aS, 0.1), 0.25, 1.0);
-  gl_PointSize = min(ps, uPx * 0.20);
-  gl_Position = projectionMatrix * mv;
-}`,
-        fragmentShader: /* glsl */ `
-varying float vA;
-void main(){
-  float r = length(gl_PointCoord - 0.5);
-  gl_FragColor = vec4(0.95, 0.985, 1.0, vA * smoothstep(0.5, 0.12, r));
-}`,
+        uniform float uPx;attribute vec4 aK; varying vec3 vK;
+        void main(){
+          vec4 pos=viewMatrix*vec4(position,1.);
+          gl_Position=projectionMatrix*pos;
+          float d=aK.y*uPx/max(1.,-pos.z);
+          gl_PointSize=clamp(d,1.05,52.);
+          vK=vec3(aK.x*smoothstep(.13,1.,d)*smoothstep(4.,24.,-pos.z),aK.z,aK.w);
+        }`,
+      fragmentShader: /* glsl */ `
+        uniform sampler2D uNoise;uniform vec3 uSunCol;varying vec3 vK;
+        void main(){
+          vec2 a=gl_PointCoord-.5;
+          float d=dot(a,a);if(d>.25)discard;
+          float fine=step(.7,vK.z);
+          float mask=1.-smoothstep(.0,.249,d);
+          float k=1.;
+          if(fine<.5){
+            vec3 f=texture2D(uNoise,a*.42+vec2(vK.y,vK.y*.37)).rgb;
+            k=.10+smoothstep(.34,.72,dot(f,vec3(.34,.39,.27))+.09*(.5-d));
+            mask*=mask;
+          }
+          vec3 c=mix(vec3(.672,.766,.804),vec3(.968,.979,.977),.53*vK.y+.47*fine);
+          c*=mix(vec3(1.),uSunCol,.41);
+          gl_FragColor=vec4(c,mask*k*vK.x);
+        }`,
       })
     );
     this.spray.frustumCulled = false;
@@ -425,6 +506,16 @@ void main(){
 
   public syncSite(wd: World, pal: CoursePalette): void {
     const u = this.uniforms;
+    this.havasu = wd.site.id === 'havasu';
+    if (this.havasu && !this.range) {
+      this.range = new THREE.TextureLoader().load(new URL('./havasu.jpg',import.meta.url).href, () => {
+        this.rangeReady = true;
+        u.uHasRange.value = this.havasu ? 1 : 0;
+      });
+      this.range.colorSpace = THREE.SRGBColorSpace;
+      u.uRange.value = this.range;
+    }
+    u.uHasRange.value = this.havasu && this.rangeReady ? 1 : 0;
     (u.uDeep.value as THREE.Color).set(pal.deep);
     (u.uShal.value as THREE.Color).set(pal.shal);
     (u.uZen.value as THREE.Color).set(pal.zen);
@@ -460,9 +551,8 @@ void main(){
       else uz[i].set(0, 0, 1, 0);
     }
 
-    this.pa.fill(0);
-    this.ps.fill(0);
-    this.pl.fill(0);
+    this.wakes = new WeakMap();
+    this.spray.geometry.setDrawRange(0,0);
     this.guidePathRef = null;
   }
 
@@ -472,19 +562,36 @@ void main(){
     return f > 0 ? waveH(x, z, clock, wd.env.waves, false, wd.env.zones) * (f * f * (3 - 2 * f)) : 0;
   }
 
-  private emitSpray(x: number, y: number, z: number, vx: number, vy: number, vz: number, s0: number, s1: number, life: number, a: number): void {
-    const i = (this.pi = (this.pi + 1) % SPRAY_MAX);
-    this.pp[i * 3] = x;
-    this.pp[i * 3 + 1] = y;
-    this.pp[i * 3 + 2] = z;
-    this.pv[i * 3] = vx;
-    this.pv[i * 3 + 1] = vy;
-    this.pv[i * 3 + 2] = vz;
-    this.pz[i * 2] = s0;
-    this.pz[i * 2 + 1] = s1;
-    this.pl[i] = 1;
-    this.pm[i] = life;
-    this.pk[i] = a;
+  // Project a reflected view through the same wind-distorted normals as the sky.
+  mirror(gl: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera,
+         shadows: THREE.Group, active: boolean): void {
+    const u = this.uniforms;
+    u.uMirrorMix.value = 0;
+    if (!active) return;
+    const target = this.reflection, m = this.mirrorCamera;
+    const tall = camera.aspect < 1;
+    target.setSize(tall ? 256 : 512, tall ? 512 : 288);
+    m.matrixAutoUpdate = false;
+    m.matrix.copy(this.flip).multiply(camera.matrixWorld).multiply(this.flip);
+    m.matrixWorld.copy(m.matrix);
+    m.matrixWorldInverse.copy(m.matrix).invert();
+    m.projectionMatrix.copy(this.flip).multiply(camera.projectionMatrix).multiply(this.flip);
+    m.projectionMatrixInverse.copy(m.projectionMatrix).invert();
+    u.uMirrorVP.value.multiplyMatrices(m.projectionMatrix,m.matrixWorldInverse);
+    const hidden = [this.water,this.sky,this.guide,this.wake,shadows,this.spray].filter(o=>o.visible);
+    const old = gl.getRenderTarget(), alpha = gl.getClearAlpha();
+    gl.getClearColor(this.clearColor);
+    try {
+      for (const o of hidden) o.visible = false;
+      gl.setRenderTarget(target);
+      gl.setClearColor(0,0);
+      gl.render(scene,m);
+    } finally {
+      gl.setRenderTarget(old);
+      gl.setClearColor(this.clearColor,alpha);
+      for (const o of hidden) o.visible = true;
+    }
+    u.uMirrorMix.value = 1;
   }
 
   public updateEffects(
@@ -494,7 +601,9 @@ void main(){
     camX: number,
     camZ: number,
     showGuide: boolean,
-    skiYs: Map<Ski, number>
+    skiYs: Map<Ski, number>,
+    film?: SprintFilm,
+    detailed = false
   ): void {
     this.uniforms.uT.value = clock;
     this.water.position.set(camX, 0, camZ);
@@ -518,7 +627,19 @@ void main(){
         };
         this.wakes.set(s, wb);
       }
-      if (s.v > 28 && s.air <= 0 && clock - wb.lastT >= 0.055) {
+      if (film) {
+        const trail = wb;
+        trail.m = 0;
+        film.trail(wd.skis.indexOf(s), (x,z,h,time) => {
+          const j = trail.m++;
+          const c = Math.cos(h), b = Math.sin(h);
+          trail.x[j] = x - c*(s.sh.S+1);
+          trail.y[j] = z - b*(s.sh.S+1);
+          trail.nx[j] = -b;
+          trail.ny[j] = c;
+          trail.t[j] = time;
+        });
+      } else if (s.v > 28 && s.air <= 0 && clock - wb.lastT >= 0.055) {
         wb.lastT = clock;
         const c = Math.cos(s.h);
         const sn = Math.sin(s.h);
@@ -622,98 +743,53 @@ void main(){
       (gg.attributes.aC as THREE.BufferAttribute).needsUpdate = true;
     }
 
-    // 3. Spray particles (roost + carve sheets + landing burst)
-    if (dt > 0) {
-      for (const s of wd.skis) {
-        const dx = s.x - camX;
-        const dz = s.y - camZ;
-        if (dx * dx + dz * dz > 1300 * 1300) continue;
-        const c = Math.cos(s.h);
-        const sn = Math.sin(s.h);
-        const q = Math.min(1, s.v / VMAX);
-        const y = skiYs.get(s) ?? 0;
-        const prevLand = this.lastLands.get(s) ?? s.lands;
-        if (s.lands !== prevLand) {
-          this.lastLands.set(s, s.lands);
-          const count = Math.min(26, Math.round(8 + s.land * 0.4));
-          for (let k = 0; k < count; k++) {
-            const ang = (k / count) * TAU + (Math.random() - 0.5) * 0.3;
-            const spd = 25 + Math.random() * (25 + s.land * 0.9);
-            this.emitSpray(
-              s.x + Math.cos(ang) * 7,
-              y + 1,
-              s.y + Math.sin(ang) * 7,
-              s.vx * 0.35 + Math.cos(ang) * spd,
-              22 + Math.random() * (18 + s.land * 0.5),
-              s.vy * 0.35 + Math.sin(ang) * spd,
-              5,
-              19,
-              0.42 + Math.random() * 0.25,
-              0.55
-            );
-          }
-        }
-        if (s.air <= 0 && s.v > 45) {
-          // Pump rooster tail
-          if (Math.random() < dt * (24 + 34 * q * s.thr)) {
-            this.emitSpray(
-              s.x - c * (s.sh.S + 2),
-              y + 1.5,
-              s.y - sn * (s.sh.S + 2),
-              s.vx * 0.2 - c * (30 + 60 * q),
-              12 + 22 * q * s.thr + Math.random() * 8,
-              s.vy * 0.2 - sn * (30 + 60 * q),
-              3.6,
-              14,
-              0.32 + Math.random() * 0.2,
-              0.44
-            );
-          }
-          // Carve wall spray on outside chine
-          if (Math.abs(s.lean) > 0.35 && Math.random() < dt * 55 * Math.abs(s.lean)) {
-            const out = s.lean > 0 ? -1 : 1;
-            const nx = -sn * out;
-            const ny = c * out;
-            this.emitSpray(
-              s.x - c * 4 + nx * s.sh.B,
-              y + 1,
-              s.y - sn * 4 + ny * s.sh.B,
-              s.vx * 0.3 + nx * (45 + 55 * q),
-              18 + 20 * q,
-              s.vy * 0.3 + ny * (45 + 55 * q),
-              4.2,
-              16,
-              0.36 + Math.random() * 0.2,
-              0.52
-            );
-          }
-        }
+    // Ballistic droplets use the recorded clock, so a paused or rewound spray stays in place.
+    const g = this.spray.geometry, positions = g.attributes.position, K = g.attributes.aK;
+    const r = this.seeds, hi = detailed;
+    let k = 0;
+    for (const s of wd.skis) {
+      const dist = Math.hypot(s.x-camX,s.y-camZ);
+      if (s.v < 26 || dist > 560 || (film && !skiYs.has(s))) continue;
+      const c=Math.cos(s.h),b=Math.sin(s.h),v=clamp((s.v-26)/157,0,1);
+      const count=hi?(s.me?2450:dist<186?1060:dist<350?510:155):(s.me?1020:dist<200?405:165);
+      const clear=s.air>0?Math.min(.65,s.air*2.05):0;
+      const h0=(skiYs.get(s) ?? 0)+1.34,impact=clamp(s.soft/.3,0,1)*Math.min(1,s.land/60);
+      for(let i=0;i<count&&k<SPRAY_MAX;i++){
+        const j=i*7,side=i%2?1:-1;
+        const bubble=r[j+5],fine=bubble>.7,jet=r[j+6]>.77;
+        const u=(clock*(1.51+r[j])+.131*s.seed+r[j+1])%1;
+        if(u<clear)continue;
+        const scale=(1-side*s.lean*.7)*(1+.34*impact)*v;
+        const age=u*(jet?.58:.51);
+        const rate=.56+.54*r[j+3];
+        const surf=1+.123*Math.cos((clock-age)*30+side*3.2+s.seed);
+        const f=(jet?-17.5:3.1-r[j+2]*15.9)-age*s.v*(jet?.73+.29*r[j+3]:.38+.28*r[j+2]);
+        const z=jet?(r[j+2]-.5)*(3.+age*36.):side*(s.sh.B*(.76+.16*r[j])+(4.7+Number(hi)*1.8+age*(32+31*r[j+3]))*age*2.8*scale+age*19.*scale);
+        const p=jet?(.62+.42*r[j+4])*39*v:(.45+r[j+4]*.73)*scale*43*(2.-rate);
+        const y=(jet?.7:1.31)+age*p*surf-87*age*age;
+        if(y<.04)continue;
+        const x=s.x+c*f-b*z,zz=s.y+b*f+c*z;
+        const sz=fine?.074+.263*r[j+3]:.64+2.56*r[j+4]+5.5*u*u;
+        const opacity=(fine?.88:.52)*v*(1-u*u)*(.76+.49*r[j+1])*(hi?1:1.24);
+        positions.setXYZ(k,x,h0+y-(s.air>0?Math.max(0,s.z-s.hw):0),zz);
+        K.setXYZW(k++,opacity,sz,r[j+3],bubble);
       }
-
-      for (let i = 0; i < SPRAY_MAX; i++) {
-        if (this.pl[i] <= 0) continue;
-        this.pl[i] -= dt / Math.max(0.05, this.pm[i]);
-        if (this.pl[i] <= 0) {
-          this.pa[i] = 0;
-          this.ps[i] = 0;
-          continue;
-        }
-        this.pv[i * 3 + 1] -= 95 * dt;
-        this.pp[i * 3] += this.pv[i * 3] * dt;
-        this.pp[i * 3 + 1] += this.pv[i * 3 + 1] * dt;
-        this.pp[i * 3 + 2] += this.pv[i * 3 + 2] * dt;
-        const u = 1 - this.pl[i];
-        this.ps[i] = this.pz[i * 2] + (this.pz[i * 2 + 1] - this.pz[i * 2]) * u;
-        this.pa[i] = this.pk[i] * Math.sin(Math.min(1, u * 4) * Math.PI * 0.5) * this.pl[i];
+    }
+    this.spray.visible = k > 0;
+    g.setDrawRange(0,k);
+    for (const attr of [positions, K] as THREE.BufferAttribute[]) {
+      attr.clearUpdateRanges();
+      if (k) {
+        attr.addUpdateRange(0, k * attr.itemSize);
+        attr.needsUpdate = true;
       }
-      const pg = this.spray.geometry;
-      (pg.attributes.position as THREE.BufferAttribute).needsUpdate = true;
-      (pg.attributes.aS as THREE.BufferAttribute).needsUpdate = true;
-      (pg.attributes.aA as THREE.BufferAttribute).needsUpdate = true;
     }
   }
 
   public dispose(): void {
+    this.range?.dispose();
+    this.turbulence.dispose();
+    this.reflection.dispose();
     this.detTex.dispose();
     this.water.geometry.dispose();
     (this.water.material as THREE.Material).dispose();

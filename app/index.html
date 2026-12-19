@@ -291,12 +291,24 @@
   </div>
 
   <!-- Finish Results Sheet -->
+  <section id="film" hidden aria-label="Sprint replay">
+    <div class="film-info"><strong>SPRINT REPLAY</strong><span id="filmTime"></span></div>
+    <input id="filmSeek" type="range" step="any" aria-label="Replay time in seconds">
+    <div class="film-buttons">
+      <button id="filmPlay" type="button">Pause</button>
+      <button id="filmCamera" type="button" title="Change replay camera">Auto</button>
+      <button id="filmSpeed" type="button" title="Change playback speed">1×</button>
+      <button id="filmExit" type="button">Results</button>
+    </div>
+  </section>
+
   <div id="result" class="modal-backdrop" hidden>
     <div class="modal-card result-card">
       <div class="eyebrow" id="resEyebrow">CHECKERED FLAG</div>
       <h2 id="resTitle">1st PLACE</h2>
       <div id="resStoryBanner" class="res-story-banner" hidden></div>
       <div id="resStats" class="res-stats"></div>
+      <button id="watchSprint" class="btn-accent" type="button" hidden>Watch replay</button>
       <ol id="resBoard" class="res-board"></ol>
       <div class="launch-row">
         <button id="resWaterfrontBtn" class="btn-primary" type="button">Dock at Waterfront</button>
