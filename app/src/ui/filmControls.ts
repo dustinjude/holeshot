@@ -93,25 +93,26 @@ export class FilmControls {
     document.getElementById('watchSprint')!.focus({preventScroll:true});
   }
 
-  advance(dt: number, tall: boolean) {
+  advance(dt: number, aspect: number) {
+    const tall = aspect < 1;
     const f = this.active!;
     if (this.playing) f.seek(f.at + dt*this.speed);
     if (f.at >= f.end) this.playing = false;
     const camera = f.camera(this.mode,tall);
     this.toggle.textContent = this.playing ? 'Pause' : f.at >= f.end ? 'Restart' : 'Play';
-    this.angle.textContent = this.mode === 'Auto' ? 'Auto · '+camera.shot : camera.shot;
+    this.angle.textContent = this.orbit ? 'Orbit ↺' : this.mode === 'Auto' ? 'Auto · '+camera.shot : camera.shot;
     this.seek.value = String(f.at);
     this.time.textContent = f.at.toFixed(2)+' / '+f.end.toFixed(2)+' s';
     if (this.orbit) {
       // Stay attached to the rider when the user scrubs or resumes playback.
-      this.angle.textContent = 'Orbit ↺';
       const p = f.world.pl;
       const yaw = p.h + this.orbit.yaw;
       const radius = 79 * Math.cos(this.orbit.pitch);
       const lift = p.air > 0 ? Math.max(0,p.z-p.hw) : 0;
       const target = 8 + 2.2 * lift / (1 + lift/30);
       return {
-        shot:'Orbit', lens:tall ? 55 : 30,
+        // Fit at least 49 course units horizontally for a broadside hull.
+        shot:'Orbit', lens:Math.max(30, Math.atan(49 / (158 * aspect)) * 360 / Math.PI),
         x:p.x+Math.cos(yaw)*radius, z:p.y+Math.sin(yaw)*radius, y:target+79*Math.sin(this.orbit.pitch),
         tx:p.x, ty:target, tz:p.y,
       };

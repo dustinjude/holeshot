@@ -1898,8 +1898,16 @@ function frame(ts: number): void {
   if (!raceSceneBuilt) applyCourseScene();
   if (filmUI.active) {
     const tape = filmUI.active;
-    const shot = filmUI.advance(rawDt, width < height);
+    const shot = filmUI.advance(rawDt, width / height);
     const cam = raceCam.camera;
+    // A low shot can be below the next crest, particularly on Stormhead.
+    const surface = ocean.waterY(tape.world,shot.x,shot.z,shot.x,shot.z,tape.clock);
+    if (shot.shot === 'Orbit') {
+      const riderWater = ocean.waterY(tape.world,shot.tx,shot.tz,shot.x,shot.z,tape.clock);
+      shot.ty += riderWater;
+      shot.y += riderWater;
+    }
+    shot.y = Math.max(shot.y, surface + 3);
     cam.position.set(shot.x, shot.y, shot.z);
     cam.lookAt(shot.tx, shot.ty, shot.tz);
     cam.fov = shot.lens;
