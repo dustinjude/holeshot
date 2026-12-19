@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#070b12">
+  <title>HOLESHOT · Miami Bayfront</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <canvas id="gl"></canvas>
+  <canvas id="fx2d"></canvas>
+
+  <!-- Portrait One-Handed GTA HUD (Instant-Play, Top 25% Strictly Read-Only) -->
+  <div id="hud" class="hud">
+    <!-- Top Bar (Strictly Read-Only Telemetry: Active Gold Mission, Live Miami Clock, Cash, Tour Rank, Wanted Stars) -->
+    <div class="hud-top">
+      <div class="hud-left">
+        <div id="hud-zone" class="zone-pill">BAYFRONT MARINA</div>
+        <div id="hud-story" class="story-pill">
+          <div class="story-kicker" id="hud-story-ch">★ CH.1 · MAIN MISSION</div>
+          <div class="story-title" id="hud-story-title">Meet Rory at Pit Row</div>
+          <div class="story-sub" id="hud-story-sub">Talk to Rory at Pit Row for your Pro Tour Wildcard</div>
+        </div>
+        <div id="hud-obj" class="obj-pill" hidden></div>
+      </div>
+      <div class="hud-right">
+        <div class="stat-top-row">
+          <span id="hud-rank" class="rank-badge">#6 PRO</span>
+          <div class="stat-cash" id="hud-cash">$1,800</div>
+        </div>
+        <div class="stat-clock" id="hud-clock">DAY 1 · 3:45 PM</div>
+        <div class="stat-meta">
+          <span id="hud-next-ev">QUAL IN 1h 45m</span>
+          <span class="dot">·</span>
+          <span id="hud-time">CHOP</span>
+        </div>
+        <div id="hud-stars" class="stars" aria-label="Wanted level"></div>
+      </div>
+    </div>
+
+    <!-- Incoming Character Text / Call Alert Banner (Read-Only) -->
+    <div id="alert-banner" class="alert-banner" hidden>
+      <div class="alert-dot" id="alert-dot"></div>
+      <div class="alert-copy">
+        <b id="alert-from">RORY · TEXT ALERT</b>
+        <span id="alert-text">Gate opens in 45m—bring your hull to the gantry.</span>
+      </div>
+    </div>
+
+    <!-- Read-Only Live GPS Directional Compass Pill -->
+    <div id="nav-pill" class="nav-pill" hidden>
+      <span id="nav-arrow" class="nav-arrow">▲</span>
+      <b id="nav-label">RORY · PIT ROW</b>
+      <span id="nav-dist">18m</span>
+    </div>
+
+    <!-- Read-Only Race / Chase / Stunt Telemetry Banner -->
+    <div id="banner" class="banner" hidden></div>
+
+    <!-- Impossible-to-Miss Turn Apex Callout (Flashes within 70m of Turn Arch) -->
+    <div id="apex-cue" class="apex-cue" hidden>◀ SHARP LEFT</div>
+
+    <!-- 3-2-1 Holeshot Launch Rev Gauge (works with Auto-Steer screen hold, Boost, Gas, or Space) -->
+    <div id="holeshot-box" class="holeshot-box" hidden>
+      <div class="hs-lbl">HOLD SCREEN OR BOOST IN GREEN FOR HOLESHOT!</div>
+      <div class="hs-track">
+        <div class="hs-sweet"></div>
+        <div id="hs-fill" class="hs-fill"></div>
+      </div>
+    </div>
+
+    <!-- Tactile iPhone Auto-Steer Thumb Pads (non-passive, iOS-safe, plus full-screen half-tap support!) -->
+    <button id="steer-l" class="steer-pad left" type="button" hidden>◀<span>LEFT</span></button>
+    <button id="steer-r" class="steer-pad right" type="button" hidden>▶<span>RIGHT</span></button>
+
+    <div id="race-hud" class="race-hud" hidden>
+      <div class="rh-pos" id="rh-pos">1ST<span>/6</span></div>
+      <div class="rh-mid">
+        <div id="rh-lap">LAP 1 / 2</div>
+        <div id="rh-time">0:00.0</div>
+      </div>
+      <div id="rh-split" class="rh-split" hidden>-0.4s CAMILLE</div>
+    </div>
+
+    <!-- Crate Smash & Ramp Run Read-Only HUD -->
+    <div id="crate-hud" class="crate-hud" hidden>
+      <span id="cr-count">📦 0/16</span>
+      <span id="cr-lives">❤️❤️❤️</span>
+      <span id="cr-time">1:15</span>
+      <b id="cr-score">0 PTS</b>
+    </div>
+
+    <!-- 1,000-Ft Pro Christmas-Tree Drag Overlay -->
+    <div id="drag-hud" class="drag-hud" hidden>
+      <div class="drag-tree">
+        <div id="dt-stage" class="dt-bulb stage"></div>
+        <div id="dt-a1" class="dt-bulb amber"></div>
+        <div id="dt-a2" class="dt-bulb amber"></div>
+        <div id="dt-a3" class="dt-bulb amber"></div>
+        <div id="dt-go" class="dt-bulb green"></div>
+        <div id="dt-foul" class="dt-bulb red"></div>
+      </div>
+      <div class="drag-info">
+        <div id="drag-title" class="drag-title">1,000-FT PRO DRAG</div>
+        <div id="drag-status" class="drag-status">HOLD STEADY · WAIT FOR GREEN</div>
+        <div class="drag-bars">
+          <div class="drag-bar-row"><span>YOU</span><div class="drag-track"><div id="drag-you-fill" class="drag-fill you"></div></div><b id="drag-ft">0 FT</b></div>
+          <div class="drag-bar-row"><span id="drag-riv-lbl">RIVAL</span><div class="drag-track"><div id="drag-riv-fill" class="drag-fill riv"></div></div><b id="drag-rt">--</b></div>
+        </div>
+        <div class="drag-trims">
+          <span class="trim-lbl">TRIM SHIFTS:</span>
+          <span id="dt-t1" class="trim-dot">1</span>
+          <span id="dt-t2" class="trim-dot">2</span>
+          <span id="dt-t3" class="trim-dot">3</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" hidden></div>
+
+    <!-- Touch Thumbstick Visual -->
+    <div id="stick-base" class="stick-base" hidden>
+      <div id="stick-knob" class="stick-knob"></div>
+    </div>
+
+    <!-- Bottom 40% One-Handed Thumb Zone (All Interactive Controls >= 48x48px) -->
+    <div class="hud-bot">
+      <!-- Bottom-Left: Quick Utility Chips + Ski Speedo/Flow/Slide + Rotating Circular GTA Mini-Map -->
+      <div class="bot-left">
+        <div class="bot-chips">
+          <button id="rh-quit" class="chip-btn danger" type="button" hidden>EXIT EVENT</button>
+          <button id="btn-pulse-quick" class="chip-btn pulse" type="button" hidden>🔥 LIVE INVITE</button>
+          <button id="btn-skip-quick" class="chip-btn gold" type="button">⏭ SKIP TO EVENT</button>
+          <button id="btn-gps-clear" class="chip-btn" type="button" hidden>GPS ✕</button>
+          <button id="comp-pill" class="chip-btn" type="button" hidden></button>
+        </div>
+        <div id="ski-hud" class="ski-hud" hidden>
+          <div class="ski-mph"><b id="ski-mph">0</b><span>MPH</span></div>
+          <div class="ski-flow-row">
+            <span class="ski-flow-lbl">FLOW</span>
+            <span id="ski-flow-stars" class="ski-flow-stars">☆☆☆☆☆</span>
+          </div>
+          <div class="ski-boost-track" title="Boost"><div id="ski-boost-fill" class="ski-boost-fill"></div></div>
+          <div class="ski-slide-track" title="Slide-Boost Charge"><div id="ski-slide-fill" class="ski-slide-fill"></div></div>
+          <div id="ski-air" class="ski-air" hidden>AIR!</div>
+        </div>
+        <div class="radar-wrap" id="radar-wrap">
+          <canvas id="radar" width="220" height="220"></canvas>
+          <div class="radar-n">N</div>
+        </div>
+      </div>
+
+      <!-- Bottom-Right Contextual Thumb Arc -->
+      <div class="act-col">
+        <div class="act-row-sm">
+          <button id="btn-play-modes" class="fab sm play-fab" type="button" title="Race & Play Modes">🏁</button>
+          <button id="btn-genie" class="fab sm genie" type="button" title="Genie 4 Live World">✨</button>
+          <button id="btn-cam" class="fab sm" type="button" title="Camera">CAM</button>
+          <button id="btn-phone" class="fab sm phone" type="button" title="Miami Phone">📱<span id="phone-badge" class="phone-badge" hidden>1</span></button>
+        </div>
+
+        <!-- On-Foot Contextual Actions -->
+        <div id="foot-acts" class="act-main">
+          <button id="btn-world" class="act-pill world" type="button" hidden>
+            <b id="btn-w-main">BUY ROUND</b>
+            <span id="btn-w-sub">Vice Bar · $150</span>
+          </button>
+          <button id="btn-interact" class="act-pill" type="button" hidden>
+            <b id="btn-int-main">TALK</b>
+            <span id="btn-int-sub">Camille</span>
+          </button>
+          <button id="btn-ride" class="act-pill ride" type="button" hidden>
+            <b>RIDE SKI</b>
+            <span>Launch into Bay</span>
+          </button>
+        </div>
+
+        <!-- On-Ski Controls: Default Auto-Steer Boost Button + Optional 1-Hand Ride Pad + Optional 2-Thumb Pedals -->
+        <div id="ski-acts" class="ski-acts" hidden>
+          <button id="btn-dock" class="act-pill dock" type="button" hidden>
+            <b>STEP OFF</b>
+            <span id="btn-dock-sub">Marina Pier</span>
+          </button>
+          <button id="btn-drag-tap" class="drag-tap-btn" type="button" hidden>
+            <b id="drag-tap-main">WAIT FOR GREEN</b>
+            <span id="drag-tap-sub">TAP TO LAUNCH / SHIFT TRIM</span>
+          </button>
+          <div id="auto-steer-bar" class="auto-steer-bar" hidden>
+            <button id="btn-auto-brake" class="auto-brk-btn" type="button">BRAKE</button>
+            <button id="btn-auto-boost" class="auto-bst-btn" type="button">⚡<br>BOOST</button>
+          </div>
+          <div id="ride-pad" class="ride-pad" aria-label="Single-thumb ride pad" hidden>
+            <div class="rp-up">▲ BOOST</div>
+            <div class="rp-mid">◀ CARVE ▶</div>
+            <div class="rp-dn">▼ BRAKE</div>
+            <div id="ride-knob" class="ride-knob">HOLD</div>
+          </div>
+          <div id="ski-pedals" class="ski-pedals" hidden>
+            <button id="btn-brake" class="pedal brk" type="button">CARVE</button>
+            <button id="btn-boost" class="pedal bst" type="button">BOOST</button>
+            <button id="btn-gas" class="pedal gas" type="button">GAS</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1-Tap Play Modes Launcher Sheet (Pro Circuit 3 Courses, 1000-ft Drag, Crate Smash, Midnight Run) -->
+  <div id="play-modal" class="game-modal" hidden>
+    <div class="game-modal-card">
+      <div class="gm-head">
+        <div>
+          <div class="gm-kicker">🏁 INSTANT ACTION · BISCAYNE BAY</div>
+          <h3>Choose Your Event</h3>
+        </div>
+        <button id="play-close" class="icon-btn" type="button">✕</button>
+      </div>
+      <div id="play-body" class="gm-body"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Stiltsville High-Stakes Reef Dice Modal -->
+  <div id="dice-modal" class="game-modal" hidden>
+    <div class="game-modal-card dice-card">
+      <div class="gm-head">
+        <div>
+          <div class="gm-kicker">🎲 STILTSVILLE VELVET DECK</div>
+          <h3>High-Stakes Reef Dice</h3>
+        </div>
+        <button id="dice-close" class="icon-btn" type="button">✕</button>
+      </div>
+      <div class="dice-stage">
+        <div id="die-1" class="neon-die">6</div>
+        <div id="die-2" class="neon-die">5</div>
+      </div>
+      <div id="dice-status" class="dice-status">7 or 11 wins 2.2× · 2, 3, 12 busts · Otherwise hit your POINT!</div>
+      <div id="dice-stakes" class="dice-stakes"></div>
+      <div class="dice-actions">
+        <button id="dice-roll" class="podium-btn" type="button">🎲 ROLL BONES ($500)</button>
+        <button id="dice-cashout" class="chip-btn gold" type="button" hidden>TAKE SAFE PUSH</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Branching Mature Story Scene Modal -->
+  <div id="scene-modal" class="game-modal" hidden>
+    <div class="game-modal-card scene-card">
+      <div class="scene-head">
+        <img id="scene-pic" class="scene-pic" alt="">
+        <div>
+          <div id="scene-kicker" class="gm-kicker">THE LANTERN · PRIVATE DECK</div>
+          <h3 id="scene-title">Old Keys, New Stakes</h3>
+          <div id="scene-loc" class="scene-loc">The Lantern Mega-Yacht</div>
+        </div>
+        <button id="scene-close" class="icon-btn" type="button">✕</button>
+      </div>
+      <p id="scene-prose" class="scene-prose"></p>
+      <blockquote id="scene-quote" class="scene-quote"></blockquote>
+      <div id="scene-choices" class="scene-choices"></div>
+    </div>
+  </div>
+
+  <!-- Offline Connectivity Indicator -->
+  <div id="offline-pill" class="offline-pill" hidden>OFFLINE · LOCAL SAVE ONLY</div>
+
+  <!-- Post-Race Podium & Live Pro Tour Standings Modal -->
+  <div id="podium-modal" class="podium-modal" hidden>
+    <div class="podium-card">
+      <div class="podium-kicker" id="pod-kicker">MIAMI PRO TOUR OFFICIAL HEAT</div>
+      <div class="podium-rank" id="pod-rank">1ST PLACE</div>
+      <div class="podium-meta" id="pod-meta">+$3,500 · +25 PTS · PERFECT HOLESHOT</div>
+      <div class="podium-story" id="pod-story" hidden></div>
+      <div class="standings-wrap" id="pod-standings"></div>
+      <button id="pod-close" class="podium-btn" type="button">CONTINUE CAREER</button>
+    </div>
+  </div>
+
+  <!-- Cinematic Multi-Angle Live AI Dialogue Overlay -->
+  <div id="dlg" class="dlg" hidden>
+    <div class="dlg-head">
+      <img id="dlg-pic" class="dlg-pic" alt="">
+      <div class="dlg-who">
+        <div class="dlg-name-row">
+          <b id="dlg-name">Camille</b>
+          <span id="dlg-role">Pro Rival #11</span>
+        </div>
+        <div id="dlg-stats" class="dlg-stats">Bond 30 · Trust 25</div>
+      </div>
+      <button id="dlg-cam" class="icon-btn cam-cut" type="button" title="Cut camera angle">OTS</button>
+      <button id="dlg-tts" class="icon-btn" type="button" title="Toggle voice">🔊</button>
+      <button id="dlg-close" class="icon-btn" type="button" title="Step back">✕</button>
+    </div>
+    <div id="dlg-log" class="dlg-log"></div>
+    <div id="dlg-deal" class="dlg-deal" hidden></div>
+    <div id="dlg-badges" class="dlg-badges"></div>
+    <div id="dlg-actions" class="dlg-actions"></div>
+    <form id="dlg-form" class="dlg-form">
+      <input id="dlg-in" class="dlg-in" type="text" maxlength="200" autocomplete="off" placeholder="Say anything live...">
+      <button id="dlg-mic" class="icon-btn mic" type="button" title="Speak with mic">🎙</button>
+      <button class="dlg-send" type="submit">SEND</button>
+    </form>
+  </div>
+
+  <!-- Slide-Up GTA Smartphone (Clean 4-Tab Architecture: Today, Map, Crew, Ski) -->
+  <div id="phone" class="phone-sheet" hidden>
+    <div class="phone-frame">
+      <div class="phone-island"></div>
+      <div class="phone-bar">
+        <span id="ph-clock">DAY 1 · 3:45 PM</span>
+        <span class="ph-net">5G · MIAMI TOUR</span>
+      </div>
+      <div class="phone-tabs" id="phone-tabs">
+        <button data-tab="today" class="active" type="button">Today</button>
+        <button data-tab="map" type="button">Map</button>
+        <button data-tab="crew" type="button">Crew</button>
+        <button data-tab="ski" type="button">Ski</button>
+      </div>
+      <div id="phone-body" class="phone-body"></div>
+      <button id="phone-close" class="phone-home" type="button">Close Phone</button>
+    </div>
+  </div>
+
+  <!-- Genie 4 Live World Modal (24fps WebRTC + 48kHz Foley Audio) -->
+  <div id="genie-modal" class="genie-modal" hidden>
+    <!-- Setup Launcher -->
+    <div id="genie-setup" class="genie-setup">
+      <div class="genie-head">
+        <div class="genie-title-col">
+          <div class="genie-kicker">✨ GOOGLE DEEPMIND · GENIE 4 LIVE</div>
+          <h2>Miami Interactive World</h2>
+          <p>Real-time 24 fps steerable world + 48 kHz stereo Foley over WebRTC</p>
+        </div>
+        <button id="genie-close" class="icon-btn" type="button" title="Close Genie 4">✕</button>
+      </div>
+
+      <div id="genie-key-status" class="genie-key-status checking">Checking Genie 4 session broker...</div>
+
+      <div id="genie-key-row" class="genie-key-row" hidden>
+        <label for="genie-apikey">Paid-Tier Gemini API Key (session only — minted into ephemeral token server-side)</label>
+        <input id="genie-apikey" type="password" autocomplete="off" placeholder="AIza... (or set GEMINI_API_KEY in Netlify Site Env)">
+      </div>
+
+      <div class="genie-sec-lbl">CHOOSE MIAMI WORLD PRESET</div>
+      <div id="genie-presets" class="genie-presets"></div>
+
+      <div class="genie-seed-bar">
+        <label class="genie-seed-toggle">
+          <input id="genie-seed-chk" type="checkbox">
+          <span>Seed Frame 0 from Live 3D View <small>(16:9 JPEG &lt; 48 KB)</small></span>
+        </label>
+        <button id="genie-seed-refresh" class="genie-mini-btn" type="button">↻ Snapshot</button>
+      </div>
+      <div id="genie-seed-preview" class="genie-seed-preview" hidden>
+        <img id="genie-seed-img" alt="3D seed frame">
+        <span id="genie-seed-meta">960×540 · 28 KB JPEG</span>
+      </div>
+
+      <div class="genie-sec-lbl">WORLD PROMPT <small>(Frame-0 propulsion + physical Foley · no music words)</small></div>
+      <textarea id="genie-prompt" class="genie-prompt" rows="4" maxlength="1200"></textarea>
+
+      <div class="genie-cost-note">
+        <b>Billing Safety Guard:</b> Genie 4 is paid-tier (~$0.10/sec · $6.05/min). Sessions warn at 90s, auto-complete at 1:55, and auto-stop if this tab is hidden &gt; 10s.
+      </div>
+
+      <div id="genie-err" class="genie-err" hidden></div>
+
+      <button id="genie-launch" class="genie-launch-btn" type="button">▶ LAUNCH GENIE 4 LIVE</button>
+    </div>
+
+    <!-- Live Interactive WebRTC Stage -->
+    <div id="genie-stage" class="genie-stage" hidden>
+      <div class="genie-stage-top">
+        <div id="genie-live-pill" class="genie-live-pill connecting">● CONNECTING</div>
+        <div class="genie-stage-right">
+          <span id="genie-cost" class="genie-cost">~$0.00</span>
+          <button id="genie-mute" class="icon-btn" type="button" title="Toggle Foley Audio">🔊</button>
+          <button id="genie-stop" class="genie-stop-btn" type="button">■ END</button>
+        </div>
+      </div>
+
+      <div class="genie-viewport">
+        <video id="genie-video" autoplay playsinline></video>
+        <div id="genie-loading" class="genie-loading">
+          <div class="genie-spinner"></div>
+          <div id="genie-loading-text">Initializing Genie 4 world (~5–10s)...</div>
+        </div>
+        <div id="genie-caption" class="genie-caption">WASD Move · Arrows Look · E / Q / R World Actions</div>
+      </div>
+
+      <div class="genie-controls">
+        <div id="genie-action-chips" class="genie-action-chips"></div>
+
+        <form id="genie-steer-form" class="genie-steer-form">
+          <button id="genie-talk-mode" class="genie-mode-btn" type="button" title="Switch between world steering and quoted spoken dialogue">⚡ STEER</button>
+          <input id="genie-steer-in" class="genie-steer-in" type="text" maxlength="220" autocomplete="off" placeholder="Steer world (e.g. 'Roll in golden sunset waves')...">
+          <button class="genie-send-btn" type="submit">SEND</button>
+        </form>
+
+        <div class="genie-pads">
+          <div class="genie-pad">
+            <div class="genie-pad-lbl">MOVE (WASD)</div>
+            <div class="genie-dpad">
+              <span></span>
+              <button type="button" class="gpad-btn" data-genie-key="key_w">W</button>
+              <span></span>
+              <button type="button" class="gpad-btn" data-genie-key="key_a">A</button>
+              <button type="button" class="gpad-btn" data-genie-key="key_s">S</button>
+              <button type="button" class="gpad-btn" data-genie-key="key_d">D</button>
+            </div>
+          </div>
+
+          <div class="genie-pad">
+            <div class="genie-pad-lbl">LOOK (ARROWS)</div>
+            <div class="genie-dpad">
+              <span></span>
+              <button type="button" class="gpad-btn" data-genie-key="arrow_up">▲</button>
+              <span></span>
+              <button type="button" class="gpad-btn" data-genie-key="arrow_left">◀</button>
+              <button type="button" class="gpad-btn" data-genie-key="arrow_down">▼</button>
+              <button type="button" class="gpad-btn" data-genie-key="arrow_right">▶</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
