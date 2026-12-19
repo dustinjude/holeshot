@@ -346,5 +346,61 @@
    "down",
    "cold"
   ]
+ },
+ "ploi": {
+  "n": "Ploi",
+  "full": "Ploi Rattana",
+  "age": 29,
+  "g": "she",
+  "rom": 0,
+  "dz": "thrill",
+  "role": "night-market charcoal grill cook and former longtail-boat spotter off Jomtien",
+  "v": "Fast, teasing, loud over sizzling grills; calls fearless riders water ghosts; slips extra lime and chilli onto your plate when she likes you.",
+  "know": [
+   "She spotted tides and sandbars for her cousin's longtail boats before opening her own grill stall at twenty-four.",
+   "She bets small baht coins with Ton over which visiting rider will underestimate Jomtien's afternoon chop.",
+   "She is saving to rent a permanent corner kitchen off the beach road so her mother can sit out of the smoke."
+  ],
+  "cold": "Keeps flipping skewers over hot coals and calls the next customer in line.",
+  "mood": {
+   "up": "Wide grin through charcoal smoke, tongs clacking twice in greeting.",
+   "flat": "Watching the tide line or fanning coals with easy rhythm.",
+   "down": "Leaning on a plastic crate behind the stall, wiping sweat from her brow.",
+   "cold": "Busy with the wok, giving crisp two-word answers."
+  },
+  "look": "a Thai woman of 29, warm tan skin, black hair pulled in a messy high knot, bright dark eyes, lively grin",
+  "wear": {
+   "usual": "a faded red cotton apron over a dark sleeveless tee, cargo shorts, flip-flops, steel tongs tucked in her belt"
+  },
+  "sched": [
+   [
+    "paddock",
+    10,
+    16,
+    {}
+   ],
+   [
+    "market",
+    17,
+    24,
+    {}
+   ]
+  ],
+  "ties": {
+   "mee": 2,
+   "ton": 2,
+   "nok": 1,
+   "tan": 1
+  },
+  "treat": [
+   "Cold pandan iced tea",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
  }
 }

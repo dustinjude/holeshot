@@ -62,8 +62,11 @@ const clockLine=()=>{const g=leg();return DOW[dow()]+" · "+slotName(S.sl)+" · 
 const DAY_HOOKS=[],SLOT_HOOKS=[];
 function hookAdd(list,n,name,f){const i=list.findIndex(h=>h.name===name);if(i>=0)list.splice(i,1);list.push({n,name,f});list.sort((a,b)=>a.n-b.n)}
 const dayHook=(n,name,f)=>hookAdd(DAY_HOOKS,n,name,f),slotHook=(n,name,f)=>hookAdd(SLOT_HOOKS,n,name,f);
-function slotHooks(){if(S.sst===now())return;S.sst=now();for(const h of SLOT_HOOKS){h.f();if(S.over)return}}
-function dayHooks(){for(const h of DAY_HOOKS){h.f();if(S.over)return}}
+// The hooks are time passing, not the tap that set it going: while they run nothing reads the panel just tapped (tour.js
+// TAPPED), so what the world does at the turn of a slot or a day has no witnesses from a scene that is already over.
+function untapped(f){const tp=TAPPED;TAPPED=null;try{f()}finally{TAPPED=tp}}
+function slotHooks(){if(S.sst===now())return;S.sst=now();untapped(()=>{for(const h of SLOT_HOOKS){h.f();if(S.over)return}})}
+function dayHooks(){untapped(()=>{for(const h of DAY_HOOKS){h.f();if(S.over)return}})}
 dayHook(1,"heat",()=>{const R=(T.rules||{}).heat||{},d=R.decay||{},g=leg(),bars=lightBars();
   S.heat=cl(S.heat-(S.c==="mia"?(bars>=3?d.miami3??1:d.miami??3):d.away??2))});
 dayHook(10,"mood",()=>{
@@ -160,7 +163,8 @@ const rest=()=>{log("You rest.");next({en:-REST})};
 
 // ---------- Skip to … ----------
 // The next fixed item in this leg, as {abs, label}. "Skip to …" spends every free slot before it as rest, taking no offers;
-// texts and calls still wait. It never skips past a promise due in between: it stops on that day and says why.
+// texts and calls still wait. It never skips past a promise due in between: it stops on that day and says why. Nor past
+// whatever HOOK.skipStop names (conseq.js: a demand made on the way that nobody has heard yet), so it is heard in time.
 function nextFixed(){
   const g=leg();if(!g)return null;
   // A departure after the leg's last day (L0's on wd6, L2's on 10 Jan after the gap) is still this leg's: look up to it.
@@ -181,6 +185,8 @@ function skipTo(){
     slotEnd({en:-REST});
     const pr=promiseToday();
     if(pr&&now()<t.abs){log("Skipping stopped: you promised "+(P[pr.k]?P[pr.k].n:"someone")+" "+(pr.what||"to be somewhere")+" today.");break}
+    const why=HOOK.skipStop();
+    if(why&&now()<t.abs){log("Skipping stopped: "+why);break}
   }
   slotStart();
 }

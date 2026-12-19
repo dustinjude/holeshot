@@ -4,8 +4,13 @@
   "type": "module",
   "description": "Jet ski closed-course racing from behind your ski. A static web app that installs to a phone's home screen.",
   "scripts": {
+    "dev": "vite",
     "build": "node build.mjs",
-    "start": "node build.mjs && node serve.mjs",
+    "build:v1": "node build.mjs",
+    "build:v2": "tsc && vite build",
+    "build:next": "node tools/next/mkcore.mjs && npx tsc -p app/tsconfig.json --noEmit && npx vite build --config app/vite.config.ts",
+    "test:next": "node tools/next/mkcore.mjs && node tools/next/check-parity.mjs && node tools/next/replay.mjs --self-test",
+    "start": "npm run build && node serve.mjs",
     "sim": "node tools/sim.mjs",
     "sim:pro": "node tools/sim.mjs --pro",
     "test": "node tests/smoke.mjs",
@@ -28,12 +33,19 @@
     "test:k6": "node tests/k6.mjs",
     "test:k7": "node tests/k7.mjs",
     "test:k5": "node tests/k5.mjs",
-    "test:k8": "node tests/k8.mjs"
+    "test:k8": "node tests/k8.mjs",
+    "test:api": "node tests/api.mjs",
+    "test:conseq": "node tests/conseq.mjs",
+    "test:branch": "node tests/branch.mjs",
+    "lod": "node tools/next/lod.mjs"
   },
   "engines": {
     "node": ">=22"
   },
   "devDependencies": {
+    "@gltf-transform/core": "^4.1.1",
+    "@gltf-transform/extensions": "^4.1.1",
+    "@gltf-transform/functions": "^4.1.1",
     "@netlify/functions": "^6.1.2",
     "drizzle-kit": "^1.0.0-beta.22",
     "jsdom": "^26.1.0",
@@ -45,6 +57,10 @@
     "@netlify/blobs": "^11.1.12",
     "@netlify/database": "^2.0.4",
     "@netlify/server": "^0.1.6",
-    "drizzle-orm": "^1.0.0-beta.22"
+    "@types/three": "^0.187.0",
+    "drizzle-orm": "^1.0.0-beta.22",
+    "three": "^0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
   }
 }

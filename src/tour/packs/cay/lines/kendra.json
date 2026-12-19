@@ -1,0 +1,428 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Welcome to Cayman, {mynum}. Aqua means shallow, cobalt means deep.",
+    "First lap round the island teaches respect faster than coaches.",
+    "East End swell looks polite from the beach. Do not believe it."
+   ],
+   "flat": [
+    "Checking buoy drift along the ironshore.",
+    "Deroy says you actually ask about reef cuts before pinning it.",
+    "Hey. Big lap ahead this Sunday."
+   ],
+   "down": [
+    "Three charter boats ignored the morning squall call. Usual week.",
+    "Salt ate another radio mic cord.",
+    "Barometer is twitching today."
+   ],
+   "cold": [
+    "Radio check in progress. Later.",
+    "Not right now.",
+    "Keep clear of the desk."
+   ]
+  },
+  "1": {
+   "up": [
+    "Hey, {mynum}! Clean line off Seven Mile earlier!",
+    "Verna asked if you are eating enough — I told her you are fine.",
+    "Grab shade. Wind shifts east in twenty minutes."
+   ],
+   "flat": [
+    "Reef markers look sharp along the south cut today.",
+    "Half the paddock thinks an island lap is just straight throttle.",
+    "Good seeing you back on the sand."
+   ],
+   "down": [
+    "Yacht captains keep calling on the working channel for dinner spots.",
+    "Long shift under tin shade at East End.",
+    "Could use a quiet harbour tonight."
+   ],
+   "cold": [
+    "Need five minutes off the mic.",
+    "Later, {mynum}.",
+    "Short on time right now."
+   ]
+  },
+  "2": {
+   "up": [
+    "There is my favorite radio check! Water is singing today.",
+    "Saved you a cold coconut in the ice chest by the tent.",
+    "Marlon swears you are going to surprise the whole grid Sunday."
+   ],
+   "flat": [
+    "How is the fuel plan looking for the long lap?",
+    "Harbour breeze finally cooled down after dusk.",
+    "Good to see you, {mynum}."
+   ],
+   "down": [
+    "Glad you wandered over. Tired of rich tourists arguing with wind.",
+    "Storm clouds hanging off the south channel make my neck tight.",
+    "Big island run takes nerve — pace your early miles."
+   ],
+   "cold": [
+    "Let us cool down before talking.",
+    "Not right now.",
+    "Give me space."
+   ]
+  },
+  "3": {
+   "up": [
+    "You read Cayman water like an islander now, {mynum}!",
+    "Bring that trophy back to Seven Mile and the harbour will roar!",
+    "Deroy and me both put you at the sharp end on Sunday.",
+    "Best company on the pier all week.",
+    "My weather channel is open for you anytime."
+   ],
+   "flat": [
+    "Sit down and catch the trade breeze for five minutes.",
+    "Any time you sail back through Cayman, call my channel.",
+    "You kept a cool head through a wild week.",
+    "Tell me how the ironshore chop felt today.",
+    "Good having you on the island."
+   ],
+   "down": [
+    "Island gets quiet fast once the canopies pack up.",
+    "Sit with me while the harbour lights settle.",
+    "Nice having a friend who listens to the water."
+   ],
+   "cold": [
+    "Thought we had straight dealing between us.",
+    "Come back when you want to talk honest.",
+    "Leave it for tonight."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Channel is busy today, {mynum}. Keep clear.",
+    "Wind is twelve knots. That is all I have for you.",
+    "Not chatting on watch."
+   ],
+   "flat": [
+    "Copy. Move along.",
+    "Yeah.",
+    "Watch your reef line."
+   ],
+   "down": [
+    "Squall line building south. Not in the mood.",
+    "Long watch already.",
+    "Leave it."
+   ],
+   "cold": [
+    "Out.",
+    "Nothing to add.",
+    "Busy."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "kendra_c_mend",
+   "ask": "Clear the air with Kendra",
+   "st": -1,
+   "line": "Static on the channel helps nobody. Say it clean.",
+   "opts": [
+    {
+     "t": "My mistake, Kendra. Let us clear the channel.",
+     "tone": "honest",
+     "fx": {
+      "b": 8,
+      "t": 12
+     },
+     "r": "Kendra gives a crisp nod. 'Loud and clear. We are good.'"
+    },
+    {
+     "t": "Let me grab the next round at The Lee Side.",
+     "cost": 12,
+     "tone": "funny",
+     "fx": {
+      "b": 6,
+      "t": 9
+     },
+     "r": "Kendra cracks a grin. 'Cold ginger beer, plenty of lime. Deal.'"
+    }
+   ]
+  },
+  {
+   "id": "kendra_c_cuts",
+   "ask": "Ask Kendra about the reef cuts off East End",
+   "st": 0,
+   "line": "Read the colour seam. Stay two boat lengths outside the dark purple.",
+   "opts": [
+    {
+     "t": "That saves five seconds and a hull — thank you",
+     "tone": "honest",
+     "fx": {
+      "b": 5,
+      "t": 4,
+      "xp": {
+       "ride": 6
+      },
+      "edge": {
+       "turn": 0.005
+      }
+     },
+     "r": "Kendra smiles. 'Smart riders ask before they scrape coral.'"
+    },
+    {
+     "t": "I love open-water racing where navigation actually matters",
+     "tone": "bold",
+     "fx": {
+      "b": 5,
+      "t": 3,
+      "pmood": 3
+     },
+     "r": "'Now you sound like a proper island runner,' Kendra laughs."
+    }
+   ]
+  },
+  {
+   "id": "kendra_c_dawn",
+   "ask": "Ask about Kendra's dawn weather broadcasts",
+   "st": 1,
+   "line": "Five-thirty sharp every morning. Small fishing skiffs rely on clean calls.",
+   "opts": [
+    {
+     "t": "That is real responsibility — respect",
+     "tone": "honest",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "know": 1
+     },
+     "r": "Kendra shrugs, pleased. 'Somebody has to watch the sky honestly.'"
+    },
+    {
+     "t": "Ever get tempted to tell the yachts it is storming?",
+     "tone": "funny",
+     "fx": {
+      "b": 5,
+      "t": 4,
+      "know": 1
+     },
+     "r": "'Twice a week,' Kendra laughs. 'Professionalism saves them.'"
+    }
+   ]
+  },
+  {
+   "id": "kendra_c_yachts",
+   "ask": "Ask why Kendra turned down the charter yacht offer",
+   "st": 2,
+   "line": "Double pay to fetch champagne weather? I work for the whole island.",
+   "opts": [
+    {
+     "t": "Buying people's loyalty never works on the real ones",
+     "tone": "honest",
+     "fx": {
+      "b": 6,
+      "t": 6,
+      "pmood": 4,
+      "know": 2
+     },
+     "r": "Kendra taps her radio. 'Money talks loud. Water talks louder.'"
+    },
+    {
+     "t": "Good — the fishing fleet needs you way more",
+     "tone": "sweet",
+     "fx": {
+      "b": 5,
+      "t": 5,
+      "know": 2
+     },
+     "r": "'And they bring me fresh snapper instead of attitudes,' she grins."
+    }
+   ]
+  },
+  {
+   "id": "kendra_c_pacing",
+   "ask": "Ask Kendra's secret to finishing the Island Run",
+   "st": 3,
+   "line": "Save ten percent until you round East End. That is where races break.",
+   "opts": [
+    {
+     "t": "Patience early, hammer home — locked in",
+     "tone": "honest",
+     "fx": {
+      "b": 7,
+      "t": 6,
+      "xp": {
+       "flow": 6
+      },
+      "know": 3
+     },
+     "r": "Kendra grins wide. 'I will be calling your plate number loud.'"
+    },
+    {
+     "t": "Watch for me coming round the blowhole first",
+     "tone": "bold",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "pmood": 4,
+      "know": 3
+     },
+     "r": "'Copy that, {mynum}. Show them how it is done.'"
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Trade breeze feels good tonight. Keep talking.",
+    "You tell a clean story, {mynum}."
+   ],
+   "flat": [
+    "Quiet harbour makes for easy conversation.",
+    "Good catching five minutes off the radio."
+   ],
+   "down": [
+    "Salt air wears you down slower than you think. Hydrate.",
+    "Thanks for listening."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! Almost keyed the whole island channel laughing!",
+    "Okay, that one is going around George Town tonight."
+   ],
+   "flat": [
+    "Dry wit. You fit right in here.",
+    "Solid line — earned a real smile."
+   ],
+   "down": [
+    "Okay, that broke the cloud cover. Thanks.",
+    "Needed a laugh after this afternoon's wind."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "First back to Seven Mile! Cleanest island lap I have ever clocked!",
+   "You read every reef seam like a chart! What a win!"
+  ],
+  "pod": [
+   "Podium on the Island Run! Hardest forty miles on the calendar!",
+   "Pure stamina and smart lines — proud watching you finish!"
+  ],
+  "pts": [
+   "Finishing the island lap in the points is real grit. Well done.",
+   "You brought the hull home whole and banked points. Smart racing."
+  ],
+  "back": [
+   "East End swell chews up everyone once. You still finished it.",
+   "Long lap, tough chop. Take a cold drink and reset."
+  ],
+  "dnf": [
+   "Rough break out on the far side. Glad safety got you in quick.",
+   "Island mechanicals are brutal. You were flying up the west side."
+  ],
+  "crash": [
+   "Hard hit off the reef line! Sit in shade and let your head clear.",
+   "Tough spill — glad you are standing on dry sand."
+  ]
+ },
+ "beats": [
+  {
+   "id": "kendra_radio",
+   "k": "kendra",
+   "title": "Reef Read",
+   "at": "sevenmile",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "when": {
+    "b": 12
+   },
+   "scene": [
+    {
+     "bg": "sevenmile",
+     "light": "day",
+     "who": [
+      [
+       "kendra",
+       "up"
+      ]
+     ],
+     "shot": "Kendra stands beneath casuarinas on Seven Mile Beach in bright sunlight, tilting a waterproof swell chart and marine radio toward the camera.",
+     "say": [
+      [
+       "kendra",
+       "Fresh buoy read from East End. Want the clean line before practice?"
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Study Kendra's swell chart closely",
+     "tone": "honest",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "xp": {
+       "ride": 6,
+       "flow": 4
+      },
+      "edge": {
+       "turn": 0.006
+      },
+      "mem": "Studied live East End swell charts together on Seven Mile Beach"
+     },
+     "r": "Three minutes on the chart saves ten seconds around the back wall."
+    },
+    {
+     "t": "Help her swap marker batteries and swap stories",
+     "tone": "sweet",
+     "fx": {
+      "b": 7,
+      "t": 5,
+      "pmood": 4,
+      "xp": {
+       "wrench": 4
+      },
+      "mem": "Helped prep her reef-marker beacons beneath the casuarinas"
+     },
+     "r": "Easy work in the shade and a new ally on every Cayman channel."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "kendra_t_glass",
+   "text": "North Sound is pure glass for the next hour. Go stretch the ski.",
+   "opts": [
+    {
+     "t": "Suited up already — thanks Kendra!",
+     "tone": "bold",
+     "fx": {
+      "b": 3,
+      "xp": {
+       "ride": 4
+      }
+     }
+    },
+    {
+     "t": "Best weather desk on tour",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "x": "Still calling the five-thirty Cayman swell report from Seven Mile to East End.",
+   "card": {
+    "lines": [
+     "Kendra still opens race week each spring by citing your East End line."
+    ]
+   }
+  }
+ ]
+}

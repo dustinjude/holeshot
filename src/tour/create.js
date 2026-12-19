@@ -15,10 +15,13 @@
 // The number rule (tech 3.2), mirrored from the bridge so the form can say why before it is signed: 2 to 199, and none of
 // the nine other roster numbers or the two rivals'. 1 is the champion's.
 const MK_TAKEN=[116,3,27,114,88,31,45,96,46,11,7];
-// The Miami ski as the story describes it (the hull description, the gear), and the colours a painted ski starts from.
+// The Miami, Apex Carbon, and Viper Race sit-down runabouts, and the colours a custom painted runabout starts from.
 const MIAMI={hull:"#16171b",trim:"#ff4fa3",slash:"#35d6e8",plate:"#ffffff",gear:["#16171b","#ff4fa3"],model:"miami"};
+const APEX={hull:"#13181a",trim:"#0ea87d",slash:"#e5b93c",plate:"#ffffff",gear:["#13181a","#0ea87d"],model:"apex"};
+const VIPER={hull:"#f0f4f8",trim:"#d92b34",slash:"#1a65e8",plate:"#ffffff",gear:["#10151c","#d92b34"],model:"viper"};
+const PRESETS={miami:MIAMI,apex:APEX,viper:VIPER};
 const PAINT0={hull:"#1f5fd6",trim:"#ffc62a",slash:"#ffffff",plate:"#ffffff",gear:["#1f5fd6","#ffc62a"]};
-const MKCOLS=[["hull","Hull"],["trim","Trim"],["slash","Slashes"],["plate","Plates"],["gear0","Gear"],["gear1","Gear trim"]];
+const MKCOLS=[["hull","Hull"],["trim","Trim"],["slash","Graphics"],["plate","Plates"],["gear0","Gear"],["gear1","Gear trim"]];
 const hexOk=v=>typeof v==="string"&&/^#[0-9a-f]{6}$/i.test(v);
 const nameClean=(v,n)=>String(v==null?"":v).replace(/[\u0000-\u001f<>{}]/g,"").replace(/\s+/g," ").trim().slice(0,n);
 
@@ -29,31 +32,42 @@ function numWhy(n,champ){
   if(MK_TAKEN.includes(n))return "Number "+n+" is taken on this tour.";
   return "";
 }
-// The racer as the racing wants it (HS.racer, HS.preview). On the Miami ski the colours sent are the ski's own pink and
-// cyan, which the racing uses for the name tag and the map dot (a black dot would be lost on dark water); the paint
-// itself is the model's. A painted ski sends its own colours and no model.
+// The racer as the racing wants it (HS.racer, HS.preview). On stamped factory runabouts the colours sent are the ski's
+// signature accents for the name tag and map dot; the hull keeps its own factory wrap. A painted ski sends its own colours,
+// chosen sit-down hull (craft), and graphic wrap.
 function racerSpec(me=S.me){
-  const l=me.liv||{},mi=l.model==="miami",g=arr(l.gear);
-  return {name:nameClean(me.first,14),full:nameClean(me.first+" "+me.last,32),num:+me.num,hull:mi?MIAMI.trim:l.hull,trim:mi?MIAMI.slash:l.trim,
-    slash:mi?null:l.slash||null,plate:mi?null:l.plate||null,gear:hexOk(g[0])&&hexOk(g[1])?[g[0],g[1]]:null,craft:0,model:mi?"miami":null};
+  const l=me.liv||{},pre=PRESETS[l.model]||null,g=arr(l.gear);
+  const spec={name:nameClean(me.first,14),full:nameClean(me.first+" "+me.last,32),num:+me.num,
+    hull:pre?(l.model==="miami"?MIAMI.trim:pre.hull):l.hull,
+    trim:pre?(l.model==="miami"?MIAMI.slash:pre.trim):l.trim,
+    slash:pre?null:l.slash||null,plate:pre?null:l.plate||null,
+    gear:hexOk(g[0])&&hexOk(g[1])?[g[0],g[1]]:null,
+    craft:pre?0:(l.craft|0),model:pre?l.model:null};
+  if(me.avatar&&/^(m1|f1|m2|f2)$/.test(me.avatar)) spec.avatar=me.avatar;
+  if(!pre&&l.wrap&&/^(slash|check|wave|split)$/.test(l.wrap)) spec.wrap=l.wrap;
+  return spec;
 }
 
 // ---------- the form ----------
-// MK is the form as it stands: the names and number as typed, the eye, whether the Miami ski is kept, and the colours of a
-// painted ski (kept while the Miami ski is chosen, so going back to "Paint your own" finds them again).
+// MK is the form as it stands: names, number, chosen rider avatar, eye, sit-down runabout preset or custom paint, hull,
+// graphic wrap, and colours (kept while a preset is chosen, so going back to "Paint your own" finds them again).
 let MK=null,MKDONE=null,MKT=0;
 const mkEl=id=>$("mk-"+id);
 const mkChamp=()=>{try{return !!(HS&&HS.racer&&HS.racer().me.num===1)}catch(e){return false}};
 function mkFrom(me){
-  const l=me.liv||{},mi=l.model==="miami",c=mi?PAINT0:l;
-  return {first:me.first||"",last:me.last||"",num:String(me.num==null?"":me.num),eye:me.eye||"everyone",miami:mi,
+  const l=me.liv||{},mode=PRESETS[l.model]?l.model:"paint",c=mode!=="paint"?PAINT0:l;
+  return {first:me.first||"",last:me.last||"",num:String(me.num==null?"":me.num),
+    avatar:/^(m1|f1|m2|f2)$/.test(me.avatar||"")?me.avatar:"m1",
+    eye:me.eye||"everyone",ski:mode,hull:String(l.craft===1||l.craft===3?l.craft:0),wrap:/^(slash|check|wave|split)$/.test(l.wrap||"")?l.wrap:"slash",
     col:{hull:c.hull||PAINT0.hull,trim:c.trim||PAINT0.trim,slash:c.slash||PAINT0.slash,plate:c.plate||PAINT0.plate,gear0:arr(c.gear)[0]||c.hull||PAINT0.hull,gear1:arr(c.gear)[1]||c.trim||PAINT0.trim}};
 }
 // The form as a racer record (S.me's shape).
 function mkMe(){
-  const c=MK.col;
-  return {first:nameClean(MK.first,14),last:nameClean(MK.last,17),num:parseInt(MK.num,10),eye:MK.eye,
-    liv:MK.miami?Object.assign({},MIAMI,{gear:MIAMI.gear.slice()}):{hull:c.hull,trim:c.trim,slash:c.slash,plate:c.plate,gear:[c.gear0,c.gear1]}};
+  const c=MK.col,pre=PRESETS[MK.ski];
+  const liv=pre?Object.assign({},pre,{gear:pre.gear.slice()}):{hull:c.hull,trim:c.trim,slash:c.slash,plate:c.plate,gear:[c.gear0,c.gear1],craft:parseInt(MK.hull,10)||0,wrap:MK.wrap||"slash"};
+  const out={first:nameClean(MK.first,14),last:nameClean(MK.last,17),num:parseInt(MK.num,10),eye:MK.eye,liv};
+  if(MK.avatar&&MK.avatar!=="m1") out.avatar=MK.avatar;
+  return out;
 }
 // What stops the form being signed: [field, why], or null.
 function mkWhy(){
@@ -61,17 +75,25 @@ function mkWhy(){
   if(!me.first)return ["first","A first name, at least."];
   if(!/^\d{1,3}$/.test(MK.num.trim()))return ["num","A number from 2 to 199."];
   const w=numWhy(me.num,mkChamp());if(w)return ["num",w];
-  if(!MK.miami)for(const [k] of MKCOLS)if(!hexOk(MK.col[k]))return ["cols","Pick every colour."];
+  if(MK.ski==="paint")for(const [k] of MKCOLS)if(!hexOk(MK.col[k]))return ["cols","Pick every colour."];
   return null;
 }
 // Draws the form's state into the page: the fields keep what is typed, so only the parts that follow from it are set.
 function mkSync(fill){
   if(fill){mkEl("first").value=MK.first;mkEl("last").value=MK.last;mkEl("num").value=MK.num;
     for(const [k] of MKCOLS){const i=mkEl("c-"+k);if(i)i.value=MK.col[k]}}
-  for(const b of root.querySelectorAll("#mk [data-ski]")){const on=(b.dataset.ski==="miami")===MK.miami;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}
+  for(const b of root.querySelectorAll("#mk [data-av]")){const on=b.dataset.av===MK.avatar;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}
+  for(const b of root.querySelectorAll("#mk [data-ski]")){const on=b.dataset.ski===MK.ski;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}
+  for(const b of root.querySelectorAll("#mk [data-hull]")){const on=b.dataset.hull===MK.hull;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}
+  for(const b of root.querySelectorAll("#mk [data-wrap]")){const on=b.dataset.wrap===MK.wrap;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}
   for(const b of root.querySelectorAll("#mk [data-mkeye]")){const on=b.dataset.mkeye===MK.eye;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}
-  mkEl("cols").hidden=MK.miami;
-  mkEl("skih").textContent=MK.miami?"Black, pink and cyan, as it came out of the crate. Your number goes on the plates.":"Painted live on the ski above. The law describes what it sees.";
+  const custom=MK.ski==="paint";
+  if(mkEl("custom")) mkEl("custom").hidden=!custom;
+  mkEl("cols").hidden=!custom;
+  mkEl("skih").textContent=MK.ski==="miami"?"Black, pink and cyan sit-down runabout, as it came out of the crate. Your number goes on the plates."
+    :MK.ski==="apex"?"Carbon-black, emerald-teal and gold offshore sit-down runabout. Your number goes on the plates."
+    :MK.ski==="viper"?"Pearl-white, crimson and cobalt closed-course sit-down runabout. Your number goes on the plates."
+    :"Painted live on your chosen sit-down runabout hull with your graphic wrap. The law describes what it sees.";
   const w=mkWhy();
   mkEl("numh").textContent=w&&w[0]==="num"&&MK.num.trim()?w[1]:"2 to 199. The roster's numbers and the rivals' 11 and 7 are taken.";
   mkEl("numh").classList.toggle("bad",!!(w&&w[0]==="num"&&MK.num.trim()));
@@ -139,8 +161,11 @@ root.addEventListener("input",e=>{
 });
 root.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t||!MK||!$("mk").contains(t))return;
-  if(t.id==="mk-dustin"){const d=fresh().me;MK=mkFrom(Object.assign({},d,{eye:MK.eye}));mkSync(1);mkPreview(1);return}
-  if(t.dataset.ski){MK.miami=t.dataset.ski==="miami";mkSync(1);mkPreview(1);return}
+  if(t.id==="mk-dustin"){const d=fresh().me;MK=mkFrom(Object.assign({},d,{eye:MK.eye,avatar:"m1"}));mkSync(1);mkPreview(1);return}
+  if(t.dataset.av){MK.avatar=t.dataset.av;mkSync(0);mkPreview(1);return}
+  if(t.dataset.ski){MK.ski=t.dataset.ski;mkSync(1);mkPreview(1);return}
+  if(t.dataset.hull){MK.hull=t.dataset.hull;mkSync(0);mkPreview(1);return}
+  if(t.dataset.wrap){MK.wrap=t.dataset.wrap;mkSync(0);mkPreview(1);return}
   if(t.dataset.mkeye){MK.eye=t.dataset.mkeye;mkSync(0);return}
   if(t.id==="mk-go"){e.preventDefault();did1(mkSign)}
 });

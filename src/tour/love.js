@@ -37,6 +37,8 @@ function setSt(k,s){
   if(s===4){p.excl=0;p.nagd=null;p.endq=0;
     // A fling that ended badly holding a crime secret about you can reach the case (tech 6.1, tr_case_tip).
     if(P[k]&&P[k].town==="heart"&&S.sec.some(x=>x.k===k&&x.kind==="crime"&&!x.done))flagSet("tr_case_tip")}
+  // gossip.js hears a change of state (going official, a split) through this.
+  if(HOOK.onSt)HOOK.onSt(k,old,s);
 }
 // Flirting starts with spark 20+ and bond 28+, and falls back to none when spark drops under 15 (romance brief 2.3).
 function stateTick(k){
@@ -60,7 +62,8 @@ function spAdd(k,v){
 // Jealousy only for someone with a claim on you, or a crush (spark 50+), and scaled by their style.
 function jlAdd(k,v){
   const p=S.pp[k];if(!p||!P[k]||!v)return;
-  if(v>0){if(!(claimK(k)||p.sp>=50)||youngK(k))return;v*=styleX(k)}
+  // jlAt is the slot jealousy last rose, so the gossip bus does not charge again for a scene that already did.
+  if(v>0){if(!(claimK(k)||p.sp>=50)||youngK(k))return;v*=styleX(k);p.jlAt=now()}
   p.jl=cl(p.jl+v);
 }
 const woAdd=(k,v)=>{const p=S.pp[k];if(p&&P[k])p.wo=cl(p.wo+v)};
@@ -216,7 +219,7 @@ function leakChance(s){
   return [Math.min(R.leakCap,ch),via];
 }
 function leakRolls(){
-  for(let i=0;i<S.sec.length;i++){const s=S.sec[i];if(s.out||s.done)continue;const [ch,via]=leakChance(s);if(ch>0&&r()<ch)leakNow(i,via)}
+  for(let i=0;i<S.sec.length;i++){const s=S.sec[i];if(s.out||s.done)continue;if(HOOK.noDice&&HOOK.noDice(s))continue;const [ch,via]=leakChance(s);if(ch>0&&r()<ch)leakNow(i,via)}
   // Weight falls 2 a week once the town is behind you.
   if(dow()===1)for(const s of S.sec)if(!s.out&&!s.done&&!HOOK.inTown(s.k))s.w=Math.max(0,s.w-LR().weightFall);
 }
@@ -249,15 +252,16 @@ function confront(i,o){
   const then=(ps,fn)=>()=>{fn();cut(t,arr(ps).map(pn=>Object.assign({_k:o},pn)),[["Go on",0]],{src:"conf:"+o,k:o})};
   if(!s){
     // Jealousy with nothing to find: reassurance lands only at trust 50+; below that it reads as lip service.
-    cut(t,scene,[["\"You're the one.\"",()=>jlAdd(o,p.t>=50?-10:5)],[lab(isW,"Walk out"),then(lk.walk,()=>{extra(isW);bond(o,-3)})]],{src:"conf:"+o,k:o});
+    cut(t,scene,[["\"You're the one.\"",()=>{const ok=p.t>=50;jlAdd(o,ok?-10:5);log(ok?t+" lets out a breath and lets it go.":t+" hears you, though it doesn't fully land.");cut(t,[{bg:S.at,who:[[o,ok?"flat":"down"]],cap:ok?HOOK.tok(t+" searches your face for a second, then nods and lets {his:"+o+"} shoulders drop.",o):HOOK.tok(t+" doesn't argue, though {he:"+o+"} still isn't completely convinced.",o),_k:o}],[["Go on",0]],{src:"conf:"+o,k:o})}],[lab(isW,"Walk out"),then(lk.walk,()=>{extra(isW);bond(o,-3)})]],{src:"conf:"+o,k:o});
     return;
   }
-  const done=()=>{s.done=1;s.out=1},found=!!s.out,ch=[];
+  const done=()=>{s.done=1;s.out=1},found=!!s.out||!!(HOOK.found&&HOOK.found(o,s)),ch=[];
   ch.push([lab(isC,"Tell the truth"),then(lk.confess,()=>{done();extra(isC);outcome(o,"conf")})]);
-  ch.push([lab(isL,"Lie"),()=>{
-    const R=LR(),odds=R.lie[0]+R.lie[1]*lvl("charm")+R.lie[2]*p.t,okd=r()<odds;
+  const llab=HOOK.lieLab&&HOOK.lieLab(o,s,found);
+  ch.push([llab||lab(isL,"Lie"),()=>{
+    const R=LR(),odds=R.lie[0]+R.lie[1]*lvl("charm")+R.lie[2]*p.t,lok=HOOK.lieOk?HOOK.lieOk(o,s,found):null,okd=lok!=null?lok:r()<odds;
     p.lied++;if(p.prom&&/nolies/.test(p.prom.id))p.prom.ok=false;
-    if(okd){s.out=0;s.w=Math.round(s.w*1.5);cut(t,arr(lk.lie&&lk.lie.ok).map(pn=>Object.assign({_k:o},pn)),[["Go on",0]],{src:"conf:"+o,k:o})}
+    if(okd){s.out=0;s.via=null;s.w=Math.round(s.w*1.5);cut(t,arr(lk.lie&&lk.lie.ok).map(pn=>Object.assign({_k:o},pn)),[["Go on",0]],{src:"conf:"+o,k:o})}
     else then(lk.lie&&lk.lie.fail,()=>{done();outcome(o,found?"worse":"found")})()}]);
   if(s.kind==="love"&&kissOnly(s))ch.push(["Blame the moment",then(lk.blame,()=>{done();outcome(o,"blame")})]);
   ch.push([lab(isW,"Walk out"),then(lk.walk,()=>{extra(isW);if(found){done();outcome(o,"found")}else{jlAdd(o,10);bond(o,-5)}})]);
@@ -269,7 +273,8 @@ function outcome(o,mode){
   const p=pp(o),st=p.st,sty=P[o]&&P[o].style;
   if(mode==="conf"){
     scar(o,10,5);jlAdd(o,30);
-    if(st===3){if(sty!=="secure"||r()>=.5)setSt(o,8)}else if(st===5){scar(o,10,5);setSt(o,8)}else if(st===6)bond(o,-3);
+    const brk=HOOK.coin?HOOK.coin(o):null;
+    if(st===3){if(sty!=="secure"||(brk!=null?brk:r()>=.5))setSt(o,8)}else if(st===5){scar(o,10,5);setSt(o,8)}else if(st===6)bond(o,-3);
   }else if(mode==="blame"){if(sty==="secure"){jlAdd(o,10);bond(o,-3)}else{scar(o,5,5);jlAdd(o,15)}}
   else{
     const lv=mode==="worse"?([1,2,7].includes(st)?3:st===3?5:st):st;
@@ -310,8 +315,10 @@ function contactDay(){
   const C=LR().contact;
   for(const k of claimsK()){const p=S.pp[k];if(!P[k])continue;
     if(p.cx==null||p.cx===-1)p.cx=p.stDn!=null?p.stDn:S.dn;
+    // Someone who is not speaking to you (conseq.js) does not count the days, and the days they were not are given back.
+    if(HOOK.lockOf(k))continue;
     if(p.nagd!=null&&p.cx>=p.nagd)p.nagd=null;
-    const d=S.dn-p.cx;
+    const d=S.dn-p.cx-HOOK.cxOff(k);
     if(d>=C.nag&&p.nagd==null){p.nagd=S.dn;pq("nag:"+k)}
     if(d>=C.end&&!p.endq&&r()<Math.min(.5,(ENDP[P[k].style]||.15)+.02*(d-C.end))){p.endq=1;pq("end:"+k)}
   }
@@ -324,8 +331,18 @@ EV.nag=a=>{
 };
 EV.end=k=>{
   const q=P[k];if(!q)return;const p=pp(k);p.endq=0;if(!partnerK(k))return;
-  cut(q.n,[{kind:"phone",who:[[k,"cold"]],say:[[k,"I can't keep waiting on a phone that never rings."]]}],
-    [["Ask for one more chance",()=>{p.cx=S.dn;if(p.t>=50){setSt(k,8);log(q.n+" agrees to a break, not an ending.")}else{scar(k,10,5);setSt(k,4);log(q.n+" ends it.")}}],
+  // An ending that began in a live line (talk.js sets endLive to that slot) has already been said: the scene opens on
+  // the choice, face to face if they are where you are, without the line about the phone that never rings. The mark is
+  // used once, and only within two days of the line.
+  const live=p.endLive!=null&&now()-p.endLive<=2*SL().length;p.endLive=null;
+  cut(q.n,[live?Object.assign({who:[[k,"cold"]],cap:q.n+" means it. Say something, or let it end."},HOOK.where(k)===S.at?{bg:S.at}:{kind:"phone"})
+      :{kind:"phone",who:[[k,"cold"]],say:[[k,"I can't keep waiting on a phone that never rings."]]}],
+    // Asking gets a break at trust 50, never from someone who cannot stand begging (people.json dealbreaker). An ending
+    // that began in a live line was their decision, made with cause (talk.js defect_or_betray): it is final either way,
+    // and it leaves a scar.
+    live?[["Ask for one more chance",()=>{p.cx=S.dn;scar(k,10,5);setSt(k,4);log("Asking doesn't change it. "+q.n+" ends it.")}],
+          ["Let it end",()=>{scar(k,10,5);setSt(k,4);log(q.n+" ends it.")}]]
+    :[["Ask for one more chance",()=>{p.cx=S.dn;if(p.t>=50&&!arr(q.dealbreaker).includes("begging")){setSt(k,8);log(q.n+" agrees to a break, not an ending.")}else{scar(k,10,5);setSt(k,4);log(q.n+" ends it.")}}],
      ["Let it end",()=>{setSt(k,4);log(q.n+" ends it.")}]],{src:"end:"+k,k});
 };
 
@@ -385,29 +402,37 @@ EV.morn=k=>{const b=arr(LN[k]&&LN[k].morning).find(x=>!seenB(x)&&whenOk(k,x.when
 // made (its scene, or a panel with the demand). The day after it is due it resolves: met when its when holds (heat under
 // 20, a forfeit flag, the other an ex, All in...), or, for an ult with no when, when the flag named by its id is set;
 // missed otherwise. Without written outcomes, met gives bond and trust +10 and missed is a break.
+//
+// S.ult also holds demands (conseq.js): rows with kind:"demand", made by an ult effect whose value is an object, timed
+// to a slot (dueSl) instead of a dawn, with their own caps and outcomes. The cap of two here counts written ones only.
+const ultDue=u=>u.dueSl!=null?now()>u.due*SL().length+u.dueSl:S.dn>u.due;
 FX.ult=(v,k,p)=>{
-  if(!p)return;v=arr(v);
-  if(S.ult.filter(u=>u.k===k).length>=2){note(whoName(k)+" has made two ultimatums already");return}
+  if(!p)return;
+  if(v&&typeof v==="object"&&!Array.isArray(v)){demandAdd(k,v);return}
+  v=arr(v);
+  if(S.ult.filter(u=>u.k===k&&!u.kind).length>=2){note(whoName(k)+" has made two ultimatums already");return}
   const rec=arr(LN[k]&&LN[k].ult).find(x=>x.id===v[0])||{};
   S.ult.push({k,id:v[0],due:S.dn+(v[1]||rec.days||3),done:0,shown:rec.scene||rec.demand?0:1});p.ult=v[0];
   if(rec.scene||rec.demand)pq("ult:"+k);
 };
 function ultStart(k){
-  if(S.ult.filter(u=>u.k===k).length>=2)return false;
+  if(S.ult.filter(u=>u.k===k&&!u.kind).length>=2)return false;
   const rec=arr(LN[k]&&LN[k].ult).find(x=>!S.ult.some(u=>u.k===k&&u.id===x.id));
   if(!rec)return false;FX.ult([rec.id,rec.days],k,pp(k));return true;
 }
 EV.ult=k=>{
-  const u=S.ult.find(x=>x.k===k&&!x.done&&(!x.shown||S.dn>x.due));if(!u||!P[k])return;
+  const u=S.ult.find(x=>x.k===k&&!x.done&&(!x.shown||ultDue(x)||(x.kind==="demand"&&demandMet(x))));if(!u||!P[k])return;
+  // A demand plays and ends by its own rules (conseq.js).
+  if(u.kind==="demand")return demandPlay(u);
   const rec=arr(LN[k]&&LN[k].ult).find(x=>x.id===u.id)||{},ps=x=>arr(x).map(pn=>Object.assign({_k:k},pn));
   if(!u.shown){u.shown=1;cut(P[k].n,rec.scene?ps(rec.scene):[{bg:S.at,who:[[k,"cold"]],cap:rec.demand||"An ultimatum."}],[["Go on",0]],{src:"ult:"+u.id,k});return}
   const met=rec.when?whenOk(k,rec.when):flagOn(u.id),x=met?rec.met:rec.missed;u.done=1;u.met=met;
   if(x&&x.fx)fxDo(k,x.fx);else if(met){bond(k,10);trust(k,10)}else if(partnerK(k))setSt(k,8);
   cut(P[k].n,x&&x.scene?ps(x.scene):[{bg:S.at,who:[[k,met?"up":"cold"]],cap:met?"You did what you said.":"The day came. You didn't."}],[["Go on",0]],{src:"ult:"+u.id,k});
   // Two can fall due together: the other resolves next.
-  if(S.ult.some(y=>y.k===k&&!y.done&&S.dn>y.due))pq("ult:"+k);
+  if(S.ult.some(y=>y.k===k&&!y.done&&ultDue(y)))pq("ult:"+k);
 };
-const ultDay=()=>{for(const u of S.ult)if(!u.done&&S.dn>u.due&&!S.pend.includes("ult:"+u.k))pq("ult:"+u.k)};
+const ultDay=()=>{for(const u of S.ult)if(!u.done&&ultDue(u)&&!S.pend.includes("ult:"+u.k))pq("ult:"+u.k)};
 
 // ---------- wait clocks ----------
 // wait {leg, sp, taken, unless}: by that leg, if your spark with them is under sp and nobody's claim holds them, they

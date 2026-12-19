@@ -380,5 +380,67 @@
    "down",
    "cold"
   ]
+ },
+ "petra": {
+  "n": "Petra",
+  "full": "Kovács Petra",
+  "age": 29,
+  "g": "she",
+  "rom": 0,
+  "dz": "proud",
+  "role": "river-kayak sprint coach and stand-up conditioning trainer at the confluence bridge",
+  "v": "Brisk, encouraging, unsentimental, sharp dry wit; times everything on a weathered stopwatch; tells riders to fix their breathing before blaming the hull.",
+  "know": [
+   "She paddled national sprint kayak on the Danube until a shoulder tear pushed her into coaching.",
+   "She trains local junior athletes on the stone steps by the bridge at six every morning, rain or shine.",
+   "She quietly coaches Gergő on forearm stamina for free whenever his night shifts line up."
+  ],
+  "cold": "Clicks her stopwatch shut, tucks it in her windbreaker pocket, and nods politely once.",
+  "mood": {
+   "up": "Bright athletic grin, stopwatch swinging from her wrist, pointing at the current.",
+   "flat": "Hands on hips, scanning river eddies with a coach's eye.",
+   "down": "Sitting on the warm stone steps by the bridge, stretching her old shoulder.",
+   "cold": "Brisk nod, clipped coach voice, already turning away."
+  },
+  "look": "a Hungarian woman of 29, fair sun-touched skin, light-brown hair in a neat braid, sharp blue-grey eyes, strong athletic shoulders",
+  "wear": {
+   "usual": "a fitted teal track windbreaker with blank sleeves, dark athletic shorts, running shoes, a worn stopwatch on a cord"
+  },
+  "sched": [
+   [
+    "bridge",
+    7,
+    12,
+    {}
+   ],
+   [
+    "zamoly",
+    12,
+    18,
+    {}
+   ],
+   [
+    "langos",
+    18,
+    22,
+    {}
+   ]
+  ],
+  "ties": {
+   "gergo": 2,
+   "erzsi": 2,
+   "alex": 1,
+   "lili": 1
+  },
+  "treat": [
+   "Cold elderflower spritzer",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
  }
 }

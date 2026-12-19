@@ -10,6 +10,15 @@ Performance), who plays on an iPhone 18 Pro Max and judges the game there.
 Keep replies short and mobile-friendly: he reads them on his phone. Lead with the answer. Always say what you
 checked and what you couldn't check.
 
+## Where the project is going (5 Dec 2026)
+
+Dustin wants one new game built from two: Plate One (this repo's story game, live at `/t/`) and a third-person open-world
+version another assistant built for him (`reference/gemini-v2/`, source only, not built here). The plan is
+`docs/next/DESIGN.md` (the idea) and `docs/next/PLAN.md` (the build plan, what was checked first, the order and the rough
+costs): a walkable 3D Miami with the player on screen, this repo's racing logic and written season kept, a
+report button that saves the last 30 seconds, scenes approved as stills first. Step 0 is one race redrawn by a new renderer at `/n/`, then the opening hour as a slice; nothing is built until he says go. Plate One's
+own build (`plate-one-engine`) is paused. He wants usage kept low: one builder at a time.
+
 ## Commands
 
 - `npm run build`: assemble `src/` into `dist/` (`node build.mjs`, no dependencies). Always rebuild after editing `src/`.
@@ -381,7 +390,10 @@ Chris Macclugage #46, Dustin Charrier #40. Deven, Tory, Andre and GJ have placeh
   and tattooed forearms, in three outfits, `models-source/people/hero-casual.glb` (a tee and a cap, both with words printed on
   them), `hero-club.glb` (plain black shirt and trousers) and `hero-race.glb` (a black and yellow race suit with a gear
   maker's name on it). About 102,000 triangles each with Mixamo bones and two animations, so each needs cutting down and its
-  printed words removed before the game loads it. Nothing uses them yet. Plate One's photographs stay first person (the
+  printed words removed before the game loads it. Since 5 Dec 2026 the race suit one is the player's rider in races
+  (`models/rider-hero/`, `HERO` in r3.js: 11,999 triangles through `tools/next/lod.mjs` and `npm run model`, the white brand
+  lettering painted out of `tex1.jpg`, a small yellow emblem still on the suit; he keeps his own colours and has no helmet;
+  rivals keep the shared rider). The other two outfits are unused. Plate One's photographs stay first person (the
   player is never in shot), so he is for where the player is seen: the rider on the player's ski, the podium, the creation
   screen. Two more women from the same day are stored and not cast: `extra-rocker.glb` (big black and pink hair, an
   eighties rock look) and `extra-rapper.glb` (a high braided updo, a purple stage outfit).

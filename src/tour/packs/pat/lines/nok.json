@@ -2079,5 +2079,136 @@
     ]
    }
   }
- ]
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "nok_leak_confront",
+    "scene": [
+     {
+      "kind": "vc",
+      "who": [
+       [
+        "nok",
+        "cold"
+       ]
+      ],
+      "say": [
+       [
+        "nok",
+        "The harbour talks before sunrise. Who was it? Say it to my face."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "Tell Nok the truth",
+      "tone": "honest",
+      "fx": {
+       "reveal": true
+      }
+     },
+     {
+      "t": "\"It is just paddock talk.\"",
+      "fx": {
+       "lie": 1
+      }
+     },
+     {
+      "t": "End the call",
+      "fx": {
+       "b": -8,
+       "scar": [
+        15,
+        10
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "kind": "vc",
+    "who": [
+     [
+      "nok",
+      "down"
+     ]
+    ],
+    "say": [
+     [
+      "nok",
+      "At least you did not lie. That saves half of it. Not all."
+     ]
+    ]
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "nok",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "nok",
+       "Okay. I believe you. Just know I only wait once."
+      ]
+     ]
+    }
+   ],
+   "fail": [
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "nok",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "nok",
+       "You are a bad liar when your eyes move. We are done talking tonight."
+      ]
+     ]
+    }
+   ]
+  },
+  "blame": [
+   {
+    "kind": "vc",
+    "who": [
+     [
+      "nok",
+      "down"
+     ]
+    ],
+    "say": [
+     [
+      "nok",
+      "Heat of the night. Sure. Still stings from where I stand."
+     ]
+    ]
+   }
+  ],
+  "walk": [
+   {
+    "kind": "phone",
+    "who": [
+     [
+      "nok",
+      "cold"
+     ]
+    ],
+    "cap": "Nok drops the line before you can finish a sentence."
+   }
+  ]
+ }
 }

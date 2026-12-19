@@ -42,7 +42,7 @@ function rowCovers(k,row,h){
   return rowRule(k,x);
 }
 const rowRule=(k,x)=>(x.leg==null||legIn(x.leg))&&(x.wd==null||inr(wdNow(),x.wd))&&(x.dow==null||inr(dow(),x.dow))
-  &&(x.d==null||(wdNow()-1)%x.d[0]===x.d[1])&&(x.when==null||whenOk(k,x.when));
+  &&(x.d==null||(wdNow()-1)%x.d[0]===x.d[1])&&(x.faction==null||inr((S&&S.faction)||"none",x.faction))&&(x.when==null||whenOk(k,x.when));
 // A row's wear (the outfit its kit is dressed in, packs.mjs) is not a rule: a row with only wear is a plain row.
 const rowSpec=row=>!!row[3]&&Object.keys(row[3]).some(k=>k!=="wear");
 const schedRows=k=>arr(following(k)?EPIP[k].follow.sched:P[k]&&P[k].sched);
@@ -86,5 +86,7 @@ const ROMST=["","Flirting","Seeing","Together","Ex","All in","Fling","Far","On a
 function personCard(k){
   const q=P[k];if(!q)return null;const p=pp(k);
   return {k,n:q.n,cast:castOfK(k),stage:stage(k),b:Math.round(p.b),t:Math.round(p.t),met:!!p.met,here:HOOK.inTown(k),at:HOOK.where(k),
-    rom:romOk(k),state:ROMST[p.st]||"",tell:typeof sparkTell==="function"?sparkTell(k):"",taken:!!p.taken,hid:!!p.hid,excl:!!p.excl};
+    rom:romOk(k),state:ROMST[p.st]||"",tell:typeof sparkTell==="function"?sparkTell(k):"",taken:!!p.taken,hid:!!p.hid,excl:!!p.excl,
+    // Not speaking to you (a lockout, conseq.js): the People tab says so on their card.
+    lock:HOOK.lockOf(k)?"Not speaking to you":""};
 }

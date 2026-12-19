@@ -1,0 +1,295 @@
+{
+  "mia": {
+    "soraya": {
+      "n": "Soraya",
+      "full": "Soraya Del Mar",
+      "age": 28,
+      "role": "Haulover Superyacht Hostess · VIP Queen of the Gold Coast charter boats",
+      "v": "Warm, glittering, sharp-eyed South Beach insider. Calls you baby when turning up the pressure and rookie when you miss a cue; listens closer than she lets on, spots Brickell table politics fast, and never wastes an evening on someone playing small.",
+      "know": [
+        "She turns three-hour yacht charters into hundred-thousand-dollar paddock introductions before anyone leaves the stern deck.",
+        "Every table she seats at Haulover owes her a favor or a split, and she remembers who stiffed a crew.",
+        "She secretly wants off the promoter carousel with one racer who actually belongs out front on open water."
+      ],
+      "cold": "Slips her mirrored shades down, turns back toward the yacht deck, and waves someone else onto the gangway.",
+      "mood": {
+        "up": "Amber-green eyes bright over a chilled glass, laughing low by the stern rail.",
+        "flat": "Working her phone behind gold-rimmed frames, scanning the pier arrivals.",
+        "down": "Leaning alone over the railing while charter guests argue inside the saloon.",
+        "cold": "Velvet politeness, shoulder turned, waiting for you to leave the boat."
+      },
+      "rom": 1,
+      "g": "she",
+      "agenda": "Run the sharpest VIP yacht table on Biscayne without getting burned by Brickell promoters.",
+      "gate": {
+        "stat": "clout",
+        "min": 2800,
+        "refusal": "Haulover stern tables aren't for dock loafers, rookie. Get twenty-eight hundred eyes on #40 first."
+      },
+      "turnOn": [
+        "bold",
+        "status",
+        "nerve"
+      ],
+      "dealbreaker": [
+        "begging",
+        "losing_face"
+      ]
+    },
+    "kendra": {
+      "n": "Kendra",
+      "full": "Kendra \"Viper\" Cruz",
+      "age": 27,
+      "role": "Midnight Outlaw Racer · Nico Altamar's fiery ex and port-channel specialist",
+      "v": "Fast-talking, fearless, razor-edged: dares before she explains, laughs when buoys rattle, needles Nico's clean-boy ego, and cuts straight through fake humility.",
+      "know": [
+        "She walked out on Altamar Racing when Nico buried her practice times because she out-cornered him in flat water.",
+        "She runs unlit hulls through Port of Miami tug wakes after midnight for side pots nobody logs.",
+        "Her throttle hand still carries a rope burn from an eighteen-foot inlet jump off Government Cut."
+      ],
+      "cold": "Clicks her helmet visor shut and steps back toward the launch ramp without another word.",
+      "mood": {
+        "up": "Razor grin, cyan visor tipped back, itching for a flat-out canal blast.",
+        "flat": "Checking fuel pressure at the slip, sizing up who brought real boost.",
+        "down": "Sitting quiet on the bulkhead with scuffed knuckles, watching Altamar hulls cruise past.",
+        "cold": "Flat glare, voice quiet as dead water."
+      },
+      "rom": 1,
+      "g": "she",
+      "agenda": "Beat Nico's factory camp on open water and own midnight runs from Haulover to the Port Cut.",
+      "gate": {
+        "stat": "wins",
+        "min": 1,
+        "refusal": "Don't talk channel lines with me till you've hung a real checkered flag on your bow."
+      },
+      "turnOn": [
+        "danger",
+        "nerve",
+        "grit"
+      ],
+      "dealbreaker": [
+        "begging",
+        "lying",
+        "losing_face"
+      ]
+    },
+    "dante": {
+      "n": "Dante",
+      "full": "Dante Reyes",
+      "age": 31,
+      "role": "South Beach VIP Promoter · Boyd Halvorsen's velvet-rope fixer",
+      "v": "Smooth, dangerous, nocturnal: calls you cariño or partner depending on the light, weighs every person in the room by leverage, never shouts when a whisper works, and always knows whose tab is overdue.",
+      "know": [
+        "He ran club doors on Ocean Drive at twenty-two before Boyd put him over paddock cash and high-roller bets.",
+        "He keeps two phones: one for bottle sparklers and Swim Week sponsors, one encrypted for Boyd's river pickups.",
+        "He respects riders who spit truth to Boyd's face instead of groveling for a loan."
+      ],
+      "cold": "Smooths his collar, checks his watch, and steps inside past a bouncer without looking back.",
+      "mood": {
+        "up": "Unbuttoned mesh, cold espresso, easy dangerous grin across the pier.",
+        "flat": "Reading messages at the edge of Velvet Deck, calculating odds.",
+        "down": "Terse by the bar rail after one of Boyd's pickups went crooked.",
+        "cold": "Polite bouncer eyes: you're off the list tonight."
+      },
+      "rom": 1,
+      "g": "he",
+      "agenda": "Broker South Beach money and Boyd's book without taking the heat if the feds raid the pier.",
+      "gate": {
+        "stat": "clout",
+        "min": 2500,
+        "refusal": "Half of Miami wants a booth, cariño. Put twenty-five hundred eyes on #40, then walk up."
+      },
+      "turnOn": [
+        "bold",
+        "leverage",
+        "danger"
+      ],
+      "dealbreaker": [
+        "snitching",
+        "begging"
+      ]
+    },
+    "zara": {
+      "n": "Zara",
+      "full": "Zara Solis",
+      "age": 26,
+      "role": "Swim Week Cover Star · Valentina's rival and magazine headliner",
+      "v": "Playful, sharp-clawed, magnetic: teases like a knife dipped in gloss, calls you babe when testing your nerve, treats photographers like staff, and drops the runway act the moment you out-bold her.",
+      "know": [
+        "She took two Swim Week covers Vale walked away from and turned them into her own luxury swimwear label.",
+        "She grew up on boats out of Key Biscayne before modeling and hates watching influencers fake water time.",
+        "Behind the holographic neon look, she pays for her younger brother's architecture school in Miami."
+      ],
+      "cold": "Flashes a camera-ready half smile and turns away like you stepped out of her frame.",
+      "mood": {
+        "up": "Laughing through diamond glare, sparkling in full midday sun.",
+        "flat": "Tapping her phone screen waiting for decent light or decent company.",
+        "down": "Done with handlers and stylists, heels in one hand at the pier rail.",
+        "cold": "Icy blue stare, zero warmth left in the lens."
+      },
+      "rom": 1,
+      "g": "she",
+      "agenda": "Dethrone Vale as Miami's top water-sport cover face and sell out her Key Biscayne capsule drop.",
+      "gate": {
+        "stat": "clout",
+        "min": 2800,
+        "refusal": "My lens doesn't waste battery on extras, babe. Make noise on the bay first."
+      },
+      "turnOn": [
+        "status",
+        "bold",
+        "playful"
+      ],
+      "dealbreaker": [
+        "losing_face",
+        "begging"
+      ]
+    },
+    "paloma": {
+      "n": "Paloma",
+      "full": "Paloma \"La Jefa\" Castillo",
+      "age": 30,
+      "role": "Little Havana Rum-Runner · VIP Queen and nightlife financier",
+      "v": "Commanding, velvet-voiced, bilingual: drops mi amor or cariño like warm rum over ice, tests your spine immediately, despises weak men, and honors anyone who shows up when they promised.",
+      "know": [
+        "She inherited three Calle Ocho nightclubs and an old cargo pier from her uncle and doubled the business.",
+        "Her dock crew watches every boat coming up the Miami River past midnight.",
+        "She and Boyd kept an unspoken truce for five years until Venturi money started testing the docks."
+      ],
+      "cold": "Nods once to her driver, picks up her glass, and closes the conversation cleanly.",
+      "mood": {
+        "up": "Rich velvet laugh, gold cuffs flashing as she pours top-shelf rum.",
+        "flat": "Regal and unhurried in the shade, watching everyone else hustle.",
+        "down": "Quiet, sharp-eyed, counting river manifests nobody else knows exist.",
+        "cold": "Still as an anchor chain; you don't sit at her table twice."
+      },
+      "rom": 1,
+      "g": "she",
+      "agenda": "Keep Little Havana nightlife and the upper river docks untouchable by Boyd or Brickell suits.",
+      "gate": {
+        "stat": "clout",
+        "min": 3200,
+        "refusal": "VIP stern deck is for names lighting up the Miami Feed, mi amor. Bring real weight first."
+      },
+      "turnOn": [
+        "nerve",
+        "loyalty",
+        "bold"
+      ],
+      "dealbreaker": [
+        "snitching",
+        "lying",
+        "begging"
+      ]
+    },
+    "amara": {
+      "n": "Amara",
+      "full": "Amara Okafor",
+      "age": 27,
+      "role": "Biscayne PWC Stunt Queen & DJ · Gold Coast 115 resident headliner",
+      "v": "High-voltage, rhythmic, fearless: talks in beats, air-time, and wake angles; challenges before she flatters; respects anyone willing to launch wide-open off real swell.",
+      "know": [
+        "She won two freestyle water-cross crowns before breaking her collar bone landing a sunset barrel roll.",
+        "She built the sound rig at Wynwood Wave Park and mixes turbo whine samples straight into bass sets.",
+        "She only trusts riders who take her seriously both behind the handlebars and behind the decks."
+      ],
+      "cold": "Slips both headphones tight over her ears and turns back to the mixer knobs.",
+      "mood": {
+        "up": "Glowing in neon eyeliner, bouncing behind the decks ready to blow the speakers.",
+        "flat": "Cueing bass stems and watching the yacht wakes stack up.",
+        "down": "Rolling a sore shoulder by the speakers after shutting down an arrogant DJ.",
+        "cold": "Headphones on, dead stare past your shoulder."
+      },
+      "rom": 1,
+      "g": "she",
+      "agenda": "Headline Swim Week off Gold Coast 115 and film a Biscayne stunt set nobody else dares ride.",
+      "gate": {
+        "stat": "clout",
+        "min": 3500,
+        "refusal": "My table and my decks watch headliners, not warm-up laps. Bring thirty-five hundred clout."
+      },
+      "turnOn": [
+        "danger",
+        "playful",
+        "nerve"
+      ],
+      "dealbreaker": [
+        "begging",
+        "losing_face"
+      ]
+    },
+    "chloe": {
+      "n": "Chloe",
+      "full": "Chloe \"Peaches\" Delacroix",
+      "age": 26,
+      "role": "Haulover Bikini Legend · Sandbar Siren and three-time summer crown winner",
+      "v": "Sunny, teasing, razor-smart underneath the sparkle: dimpled laugh, bubbly cadence that catches arrogant dudes off-guard, quick to pull you onto #40 for Haulover, and dead-serious about owning her own name.",
+      "know": [
+        "She grew up tending bait docks in Islamorada before taking Haulover's crown three summers in a row.",
+        "She handles all her own brand deals cleanly — no manager, no agent, zero unpaid shoots.",
+        "She spotted right away how fast you ride through Haulover chop when other riders lift."
+      ],
+      "cold": "Blows an exaggerated kiss goodbye and hops onto the next yacht tender laughing with her friends.",
+      "mood": {
+        "up": "Dimples wide, pearl chains sparkling, already teasing you toward the water.",
+        "flat": "Basking in the sun, flipping sunglasses onto her head.",
+        "down": "Rolling her eyes at creeps on the sandbar until you walk up.",
+        "cold": "Sweet smile with ice behind it: bye, fast stuff."
+      },
+      "rom": 1,
+      "g": "she",
+      "agenda": "Sign the Brickell luxury resort campaign cleanly on her own terms and rule Haulover sunset.",
+      "gate": {
+        "stat": "clout",
+        "min": 2800,
+        "refusal": "Win a sprint or pop a real round out at Haulover first — everybody talks big on dry dock."
+      },
+      "turnOn": [
+        "playful",
+        "bold",
+        "honesty"
+      ],
+      "dealbreaker": [
+        "lying",
+        "losing_face"
+      ]
+    },
+    "hector": {
+      "n": "Hector",
+      "full": "Hector \"El Toro\" Vargas",
+      "age": 34,
+      "role": "Outlaw Turbo Engine Builder · Bay heavyweight and Hialeah foundry wrench",
+      "v": "Deep-voiced, booming, warm when respected, immovable when crossed: talks torque, boost maps, and heart; treats Bay 7 like old-school brotherhood; never flinches when Brickell suits flex.",
+      "know": [
+        "Half the outlaw skulls running midnight Haulover races have his hand-ported impellers inside the pump.",
+        "He learned two-stroke tuning from your abuelo's neighbors in Hialeah twenty years ago.",
+        "He refuses to build engines for Altamar because Nico once left his shop unpaid for three months."
+      ],
+      "cold": "Sets down his impact wrench heavily, wipes grease off his forearms, and walks inside the bay.",
+      "mood": {
+        "up": "Deep rumble of a laugh, already sketching boost gains on a napkin.",
+        "flat": "Checking impeller clearance in ninety-degree sun without breaking a sweat.",
+        "down": "Rubbing scarred knuckles after turning down dirty Altamar money again.",
+        "cold": "Broad arms crossed, silent as an anvil."
+      },
+      "rom": 1,
+      "g": "he",
+      "agenda": "Build the fastest privateer supercharger on Biscayne to bury Altamar Racing on open water.",
+      "gate": {
+        "stat": "bond",
+        "min": 14,
+        "refusal": "You smell like fresh gelcoat, kid. Burn some fuel and talk real wrenching first."
+      },
+      "turnOn": [
+        "grit",
+        "honesty",
+        "loyalty"
+      ],
+      "dealbreaker": [
+        "snitching",
+        "lying",
+        "begging"
+      ]
+    }
+  }
+}

@@ -34,12 +34,16 @@ function mapView(){
   const patrol=lightBars()>=2&&(S.c==="mia"||isUS(S.c))?patrols(spot):"";
   const waits=new Set(ids.filter(id=>id!==S.at&&placeActs(id).some(a=>a.id&&a.hot>=2)));
   const pins=ids.map(id=>{const [x,y]=spot[id],ppl=HOOK.present(id),me=id===S.at;
-    const lab=me?"You are here: "+L[id].n:"Go to "+L[id].n;
+    const dg=!me&&typeof dGate==="function"?dGate(id):null;
+    const bn=!me&&typeof banAt==="function"?banAt(id):null;
+    const why=dg?dg.why:bn?(bn.by&&P[bn.by]?P[bn.by].n+"'s word":"House rules"):"";
+    const closed=!!why;
+    const lab=me?"You are here: "+L[id].n:closed?L[id].n+", closed: "+why:"Go to "+L[id].n;
     // Near the left or right edge the label hangs inward from the dot, near the foot it goes above it, so no name is cut
     // off or squeezed to a letter a line. A pin on the right is placed from the right edge, so its box grows leftward.
     const fx=x/W,side=fx<.18?" l":fx>.82?" r":"",up=y/H>.9?" up":"";
     const pos=side===" r"?`right:${((1-fx)*100).toFixed(2)}%`:`left:${(fx*100).toFixed(2)}%`;
-    return `<button type="button" class="pin${side}${up}${me?" me":""}${waits.has(id)?" wait":""}" ${me?"disabled":`data-go="${esc(id)}"`} aria-label="${esc(lab)}" style="${pos};top:${(y/H*100).toFixed(2)}%">`+
+    return `<button type="button" class="pin${side}${up}${me?" me":""}${closed?" closed":""}${waits.has(id)?" wait":""}" ${me?"disabled":`data-go="${esc(id)}"`} aria-label="${esc(lab)}" style="${pos};top:${(y/H*100).toFixed(2)}%">`+
       `<i class="dot"></i><span class="pn">${esc(L[id].n)}</span>${ppl.length?`<span class="pf">${ppl.slice(0,3).map(k=>faceStub(k,pp(k).mood,22)).join("")}${ppl.length>3?`<em>+${ppl.length-3}</em>`:""}</span>`:""}</button>`}).join("");
   return `<p class="eyebrow">${esc(townName(S.c))} · ${esc(slotName(S.sl))}</p><div class="map${n?" night":""}" id="map" style="aspect-ratio:${W}/${H}">`+
     `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><rect width="${W}" height="${H}" class="bgm"/>${shapes}<g class="rd">${roads}</g>${patrol}</svg>${pins}</div>`+

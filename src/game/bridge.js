@@ -68,7 +68,7 @@ function cityOff(){
   HX.on=false; HX.pro=false; hxReset();
   gar=free.gar; sel.r=free.r; sel.c=free.c; sel.paint=free.paint; riv=free.riv; autoPace=free.autoPace; gmode=free.gmode; ladder=free.ladder;
   Object.assign(opt,free.opt); QUAL=free.qual; free=null; pro=null;
-  cer=null; cele=null; conf=[]; el.cer.hidden=true; document.body.classList.remove('cering');
+  cer=null; cele=null; conf=[]; el.cer.hidden=true; document.body.classList.remove('cering','hubing');
   proPlate(false);
   document.body.classList.remove('city'); document.body.classList.toggle('drag',gmode==='drag'); el.toSetup.textContent='Back to setup'; el.toCity.textContent='Back to the tour'; el.go.hidden=false;
   mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=false; setLive(false); hudLabels();
@@ -121,7 +121,7 @@ function hsOpen(c){
   gar=proGarage();
   if(gmode==='drag'){const o=HX.opp>=0?HX.opp:(sel.r+1)%RACERS.length; ladder={round:HX.level,opp:[o,o,o]};}
   tab='h';
-  cer=null; cele=null; conf=[]; el.cer.hidden=true; document.body.classList.remove('cering');
+  cer=null; cele=null; conf=[]; el.cer.hidden=true; document.body.classList.remove('cering','hubing');
   mode='idle'; paused=false; resAt=0; resAction=startCountdown; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=false;
   // One sound switch with the tour: its setting in You (tour.snd, on unless '0'), read at every open, since it can change between them.
   opt.sound=(()=>{try{return localStorage.getItem('tour.snd')!=='0';}catch(e){return true;}})()?'on':'off';
@@ -131,9 +131,10 @@ function hsOpen(c){
 }
 // The racing lets go of the screen: plates down, sound asleep, nothing running.
 function hsQuiet(){
-  cer=null; cele=null; conf=[]; el.cer.hidden=true; document.body.classList.remove('cering');
+  cer=null; cele=null; conf=[]; el.cer.hidden=true; document.body.classList.remove('cering','hubing');
   mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=true; setLive(false); audioFrame(); audioSleep();
   if(typeof g3Preview==='function'&&HX.kind==='preview') g3Preview(false);
+  if(typeof hub3Set==='function'&&HX.kind==='hub') hub3Set(false);
   window.CITYON=true;
 }
 // back to the story, from the pits or from a result
@@ -175,17 +176,41 @@ window.HS={
   },
   // The creation turntable: the player's painted ski turning behind the form. r3.js draws it once g3Preview is built (R6);
   // until then the racing shows the home water with the ski in the spec's colours and the idle camera going round.
-  preview(on,spec){
+  preview(on,spec,at){
     if(!HX.on) return false;
-    if(!on){if(HX.kind==='preview'){hsQuiet(); HX.kind='';} return true;}
+    if(!on){if(HX.kind==='preview'){hsQuiet(); HX.kind='';} else document.body.classList.remove('hubing'); return true;}
     const r=spec?meCheck(spec):{ok:true,me:ME}, me=r.ok?r.me:ME;
     hxReset(); HX.kind='preview'; HX.site=PRO_HOME.sites[0]; HX.look=me;
     gmode='practice'; gar=proGarage(); sel.r=HX.me; sel.c=me.craft|0; sel.paint=-1;
     mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=true; setLive(false);
     window.CITYON=false; stage(); resize();
-    if(typeof g3Preview==='function') g3Preview(true,me);
+    if(typeof g3Preview==='function') g3Preview(true,me,at);
+    document.body.classList.add('hubing');
     return r.ok;
   },
+  // The walkable 3D paddock/marina hub in story mode.
+  hub(on,opts){
+    if(!HX.on||typeof hub3Set!=='function') return false;
+    if(!on){if(HX.kind==='hub'){hsQuiet(); HX.kind='';} else document.body.classList.remove('hubing'); return true;}
+    if(!G.on) return false;
+    hxReset(); HX.kind='hub';
+    mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=true; setLive(false);
+    audioFrame(); audioSleep();
+    window.CITYON=false; resize();
+    const ok=hub3Set(true,opts);
+    document.body.classList.toggle('hubing',!!ok);
+    if(!ok){hsQuiet(); HX.kind='';}
+    return ok;
+  },
+  hubStick(x,y,run){if(typeof hub3Stick==='function') hub3Stick(x,y,run);},
+  hubAction(actKind){return typeof hub3Trigger==='function'?hub3Trigger(actKind):false;},
+  hubEmote(id,kind,line,badge){return typeof hub3Emote==='function'?hub3Emote(id,kind,line,badge):false;},
+  hubFollow(id){return typeof hub3Follow==='function'?hub3Follow(id):false;},
+  hubFocus(id){return typeof hub3Focus==='function'?hub3Focus(id):false;},
+  hubWalkTo(kind,id){return typeof hub3WalkTo==='function'?hub3WalkTo(kind,id):false;},
+  hubActivity(npcId,actType){return typeof hub3StartActivity==='function'?hub3StartActivity(npcId,actType):false;},
+  hubStopActivity(){return typeof hub3StopActivity==='function'?hub3StopActivity():false;},
+  hubPlans(ids){return typeof hub3SetPlans==='function'?hub3SetPlans(ids):false;},
   // the field of twelve, the player's own racer in their slot
   riders(){
     return RIDERS.map((r,i)=>{const me=i===HX.me, q=me?ME:r;
@@ -234,6 +259,8 @@ window.HS={
     ME=Object.assign({},ME_DEFAULT); saveMe();
     pro=freshPro(); savePro(); autoPace=.5; store(PKEY('o8.pace'),'0.500'); return true;
   },
+  pinOpen(){return typeof pinOpen==='function'?pinOpen():false;},
+  pinState(){return typeof pinState==='function'?pinState():null;},
   // for tests: what the racing holds just now, read only
   _peek(){
     return {on:HX.on,pro:HX.pro,prefix:HX.prefix,kind:HX.kind,gmode,mode,edge:HX.edge,top:HX.top,turn:HX.turn,launch:HX.launch,purse:HX.purse,cond:wd&&wd.site.cond||null,
@@ -243,3 +270,248 @@ window.HS={
         key:typeof g3SkinKey==='function'&&s.sh?g3SkinKey(s,0):'',skin:s.skin||null}))};
   }
 };
+
+// ---------- Backwave-style Spatial Tap-to-Pin & 30s Gameplay Replay Debugger ----------
+const PIN={open:false,ring:[],inputs:[],lastIn:null,raceCfg:null,acc:0,lastSnap:null,thumb:'',screen:null,world:null,tag:'',lastId:'',wasPaused:false,wired:false};
+const pinR=v=>Math.round((+v||0)*100)/100;
+
+function pinInputReset(){
+  PIN.inputs.length=0;
+  PIN.lastIn=null;
+  PIN.raceCfg={
+    site:site?site.id:'',rev:!!rev,gmode,laps:LAPS|0,
+    craft:typeof myCraft==='function'?myCraft():sel.c|0,
+    aids:opt.aids,feel:opt.feel,ctrl:opt.ctrl,cam:opt.cam
+  };
+}
+
+function pinInput(){
+  if(PIN.open) return;
+  const t=pinR(wd?wd.t:clock);
+  const st=pinR(inp.steer), br=pinR(inp.brk), tp=taps|0;
+  const prev=PIN.lastIn;
+  if(prev&&prev[1]===st&&prev[2]===br&&prev[3]===tp) return;
+  const ev=[t,st,br,tp];
+  PIN.lastIn=ev;
+  PIN.inputs.push(ev);
+  const cut=t-30.5;
+  while(PIN.inputs.length>300||(PIN.inputs.length>1&&PIN.inputs[0][0]<cut)) PIN.inputs.shift();
+}
+
+function pinSample(fps){
+  const draws=G.r&&G.r.info&&G.r.info.render?G.r.info.render.calls:0;
+  if(typeof HUB!=='undefined'&&HUB.on&&HUB.pl){
+    const c=HUB.cam?HUB.cam.position:{x:0,y:0,z:0};
+    const lk=HUB.camLook||{x:0,y:0,z:0};
+    return {
+      t:Date.now(),kind:'hub',
+      town:(HUB.opts&&HUB.opts.town)||'mia',
+      place:(HUB.opts&&HUB.opts.placeName)||'',
+      zone:HUB.zone||'',
+      light:(HUB.opts&&HUB.opts.light)||'afternoon',
+      x:pinR(HUB.pl.x),z:pinR(HUB.pl.z),yaw:pinR(HUB.pl.yaw),speed:pinR(HUB.pl.speed),
+      near:HUB.near?(HUB.near.kind+':'+(HUB.near.id||HUB.near.name||'')):'',
+      cam:[pinR(c.x),pinR(c.y),pinR(c.z)],
+      look:[pinR(lk.x),pinR(lk.y),pinR(lk.z)],
+      fps:Math.round(fps||60),draws
+    };
+  }
+  const c=G.cam?G.cam.position:{x:0,y:0,z:0};
+  return {
+    t:Date.now(),kind:'race',mode,gmode,
+    site:site?site.id:'',rev:!!rev,
+    x:pl?pinR(pl.x):0,y:pl?pinR(pl.y):0,z:pl?pinR(pl.z):0,
+    yaw:pl?pinR(pl.h):0,mph:pl?Math.round(pl.v*MPH):0,
+    lap:pl?pl.lap:0,off:pl?pinR(pl.off):0,
+    steer:pinR(inp.steer),brk:pinR(inp.brk),
+    air:pl?pinR(pl.air):0,flow:pl?(pl.flow|0):0,aids:opt.aids,
+    cam:[pinR(c.x),pinR(c.y),pinR(c.z)],
+    fps:Math.round(fps||60),draws
+  };
+}
+
+function pinTick(raw){
+  if(PIN.open) return;
+  const active=(typeof HUB!=='undefined'&&HUB.on)||mode==='race'||mode==='count';
+  if(!active) return;
+  PIN.acc+=raw||.016;
+  if(PIN.acc<.5) return;
+  PIN.acc=0;
+  const fps=raw>0?Math.min(120,1/raw):60;
+  PIN.ring.push(pinSample(fps));
+  if(PIN.ring.length>60) PIN.ring.shift();
+}
+
+function pinCaptureThumb(){
+  try{
+    if(G.on&&G.r){
+      if(typeof HUB!=='undefined'&&HUB.on&&HUB.scene&&HUB.cam) G.r.render(HUB.scene,HUB.cam);
+      else if(G.scene&&G.cam) G.r.render(G.scene,G.cam);
+    }
+    const maxW=480, cw=Math.max(1,W||window.innerWidth||430), ch=Math.max(1,H||window.innerHeight||800);
+    const sc=Math.min(1,maxW/cw), tw=Math.max(64,Math.round(cw*sc)), th=Math.max(64,Math.round(ch*sc));
+    const out=document.createElement('canvas'); out.width=tw; out.height=th;
+    const ox=out.getContext('2d');
+    if(G.on&&gcv&&gcv.width>0&&gcv.height>0) ox.drawImage(gcv,0,0,tw,th);
+    if(cv&&cv.width>0&&cv.height>0) ox.drawImage(cv,0,0,tw,th);
+    return out.toDataURL('image/jpeg',0.72);
+  }catch(e){return '';}
+}
+
+function pinRaycast(nx,ny){
+  if(!T3||!G.on) return null;
+  const isHub=typeof HUB!=='undefined'&&HUB.on&&HUB.scene&&HUB.cam;
+  const cam=isHub?HUB.cam:G.cam, scene=isHub?HUB.scene:G.scene;
+  if(!cam||!scene) return null;
+  try{
+    const ray=new T3.Raycaster();
+    ray.setFromCamera(new T3.Vector2(nx*2-1,-(ny*2-1)),cam);
+    const hits=ray.intersectObjects(scene.children,true).filter(h=>h.object&&h.object.visible&&h.object!==G.sky);
+    if(hits.length){
+      const h=hits[0], pt=h.point;
+      let nm=h.object.name||'';
+      if(!nm&&h.object.parent&&h.object.parent.name) nm=h.object.parent.name;
+      return {x:pinR(pt.x),y:pinR(pt.y),z:pinR(pt.z),dist:pinR(h.distance),hit:nm||'mesh'};
+    }
+    // Fallback intersection with water/ground plane y=0
+    const dir=ray.ray.direction, org=ray.ray.origin;
+    if(Math.abs(dir.y)>1e-4){
+      const t=-org.y/dir.y;
+      if(t>0&&t<4000) return {x:pinR(org.x+dir.x*t),y:0,z:pinR(org.z+dir.z*t),dist:pinR(t),hit:'plane'};
+    }
+  }catch(e){}
+  return null;
+}
+
+function pinWireUI(){
+  if(PIN.wired) return;
+  PIN.wired=true;
+  const ov=$('pinOv'), img=$('pinImg'), dot=$('pinDot'), form=$('pinForm'), note=$('pinNote');
+  const send=$('pinSend'), cancel=$('pinCancel'), done=$('pinDone'), copy=$('pinCopy'), close=$('pinClose');
+  const tags=$('pinTags'), meta=$('pinMeta'), hint=$('pinHint'), pauseBtn=$('pinBtn');
+  if(pauseBtn) pauseBtn.addEventListener('click',()=>pinOpen());
+  if(!ov) return;
+
+  const setDot=(cx,cy)=>{
+    const rc=ov.getBoundingClientRect();
+    const nx=clamp((cx-rc.left)/Math.max(1,rc.width),0,1);
+    const ny=clamp((cy-rc.top)/Math.max(1,rc.height),0,1);
+    PIN.screen={nx:pinR(nx),ny:pinR(ny),w:Math.round(rc.width),h:Math.round(rc.height)};
+    PIN.world=pinRaycast(nx,ny);
+    dot.style.left=(nx*100).toFixed(2)+'%';
+    dot.style.top=(ny*100).toFixed(2)+'%';
+    dot.hidden=false;
+    form.hidden=false;
+    hint.textContent='Tap anywhere to move pin · Add note below';
+    const wTxt=PIN.world?`3D (${PIN.world.x}, ${PIN.world.y}, ${PIN.world.z}${PIN.world.hit?' · '+PIN.world.hit:''})`:`Screen ${(nx*100)|0}%, ${(ny*100)|0}%`;
+    const inTxt=PIN.inputs.length?` · ${PIN.inputs.length} inputs`:'';
+    meta.textContent=`${PIN.ring.length} replay frames (~${Math.round(PIN.ring.length/2)}s)${inTxt} · ${wTxt}`;
+  };
+
+  img.addEventListener('pointerdown',e=>{
+    if(!PIN.open||!done.hidden) return;
+    e.preventDefault();
+    setDot(e.clientX,e.clientY);
+  });
+
+  if(tags) tags.addEventListener('click',e=>{
+    const b=e.target&&e.target.closest?e.target.closest('[data-ptag]'):null;
+    if(!b) return;
+    const t=b.getAttribute('data-ptag')||'';
+    PIN.tag=PIN.tag===t?'':t;
+    for(const btn of tags.querySelectorAll('[data-ptag]')) btn.classList.toggle('on',btn.getAttribute('data-ptag')===PIN.tag);
+  });
+
+  if(cancel) cancel.addEventListener('click',()=>pinClose());
+  if(close) close.addEventListener('click',()=>pinClose());
+  if(copy) copy.addEventListener('click',()=>{
+    const txt=`Pin ${PIN.lastId}${PIN.tag?' ['+PIN.tag+']':''}: ${note.value.trim()}`;
+    try{navigator.clipboard&&navigator.clipboard.writeText(txt);}catch(e){}
+    copy.textContent='Copied!';
+    setTimeout(()=>{copy.textContent='Copy ID';},1200);
+  });
+
+  if(form) form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const txt=(note.value||'').trim();
+    if(!txt&&!PIN.tag){note.focus(); return;}
+    send.disabled=true; send.textContent='Saving...';
+    const isRace=PIN.lastSnap&&PIN.lastSnap.kind==='race';
+    const payload={
+      note:txt||PIN.tag,
+      tag:PIN.tag,
+      screen:PIN.screen,
+      world:PIN.world,
+      snap:PIN.lastSnap,
+      raceCfg:isRace?PIN.raceCfg:null,
+      replay30s:PIN.ring.slice(-60),
+      inputs30s:isRace?PIN.inputs.slice(-300):[],
+      thumb:PIN.thumb
+    };
+    let id='', savedRemote=false;
+    try{
+      const r=await fetch('/api/pin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
+      if(r.ok){const j=await r.json(); if(j&&j.id){id=j.id; savedRemote=true;}}
+    }catch(err){}
+    if(!id){
+      id='HS-'+Math.random().toString(36).slice(2,6).toUpperCase();
+    }
+    // Always keep a compact local backup too so offline sessions never lose a pin
+    try{
+      const loc=JSON.parse(localStorage.getItem('holeshot.pins')||'[]');
+      loc.unshift({id,t:Date.now(),tag:PIN.tag,note:payload.note,screen:PIN.screen,world:PIN.world,snap:PIN.lastSnap,raceCfg:payload.raceCfg,replayCount:payload.replay30s.length,inputCount:payload.inputs30s.length});
+      if(loc.length>20) loc.length=20;
+      localStorage.setItem('holeshot.pins',JSON.stringify(loc));
+    }catch(err){}
+    PIN.lastId=id;
+    const clipTxt=`Pin ${id}${PIN.tag?' ['+PIN.tag+']':''}: ${payload.note}`;
+    try{if(navigator.clipboard) await navigator.clipboard.writeText(clipTxt);}catch(err){}
+    $('pinDoneId').textContent=id;
+    $('pinDoneMsg').textContent=(savedRemote?'Saved online & copied':'Saved locally & copied')+' — paste "'+id+'" in chat and I will inspect the exact frame, 3D spot & 30s replay.';
+    form.hidden=true;
+    done.hidden=false;
+    send.disabled=false; send.textContent='Save & Copy';
+  });
+}
+
+function pinOpen(){
+  pinWireUI();
+  const ov=$('pinOv'); if(!ov) return false;
+  PIN.wasPaused=paused;
+  PIN.lastSnap=pinSample(60);
+  if(!PIN.ring.length) PIN.ring.push(PIN.lastSnap);
+  // Temporarily hide pause modal while grabbing a clean gameplay screenshot
+  const wasPauseVis=!el.pause.hidden;
+  if(wasPauseVis) el.pause.hidden=true;
+  PIN.thumb=pinCaptureThumb();
+  PIN.open=true;
+  if(mode==='race'||mode==='count') paused=true;
+  if(typeof HUB!=='undefined'&&HUB.on){HUB.stick={x:0,y:0,run:false}; HUB.keys={w:0,s:0,a:0,d:0,run:0};}
+  const img=$('pinImg'); if(img) img.src=PIN.thumb||'';
+  $('pinDot').hidden=true;
+  $('pinForm').hidden=true;
+  $('pinDone').hidden=true;
+  $('pinNote').value='';
+  PIN.tag=''; PIN.screen=null; PIN.world=null;
+  for(const btn of $('pinTags').querySelectorAll('[data-ptag]')) btn.classList.remove('on');
+  $('pinHint').textContent='Tap the exact spot to drop a pin';
+  ov.hidden=false;
+  return true;
+}
+
+function pinClose(){
+  const ov=$('pinOv'); if(ov) ov.hidden=true;
+  PIN.open=false;
+  if(PIN.wasPaused&&(mode==='race'||mode==='count')) el.pause.hidden=false;
+  else if(mode==='race'||mode==='count') resumeGame();
+}
+
+function pinState(){
+  return {open:PIN.open,frames:PIN.ring.length,inputs:PIN.inputs.length,raceCfg:PIN.raceCfg,lastId:PIN.lastId,world:PIN.world,screen:PIN.screen,snap:PIN.lastSnap};
+}
+
+if(typeof document!=='undefined'){
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',pinWireUI);
+  else pinWireUI();
+}
+

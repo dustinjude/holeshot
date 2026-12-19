@@ -40,7 +40,7 @@ FX.track=v=>{
   if(v.q!=null)return void recordTrack(v.subject,v.q);
   if(!(S.pp.yoyi&&S.pp.yoyi.b>=RK("music").yoyiFree))pay(RK("costs").studio,"studio");
   tapPlay({title:"The studio",sub:"Lay it down on the beat."},p=>{
-    let q=1+Math.round(p*4);if(lvl("flow")>=4)q++;recordTrack(v.subject,q);xp("flow",5)});
+    let q=1+Math.round(p*4);if(lvl("flow")>=3)q++;recordTrack(v.subject,q);xp("flow",5)});
 };
 // A track. About a person (spark 50+ with them adds a level): spark +10 if their danger stance is proud or thrill, else
 // bond +5; everyone else with a claim on you hears it, jealousy +15.

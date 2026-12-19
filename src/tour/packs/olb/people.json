@@ -406,5 +406,61 @@
    "flat",
    "up"
   ]
+ },
+ "lorenzo": {
+  "n": "Lorenzo",
+  "full": "Lorenzo Piras",
+  "age": 35,
+  "g": "he",
+  "rom": 0,
+  "dz": "proud",
+  "role": "vintage scooter mechanic and custom carbon-fin maker off the main street in Olbia",
+  "v": "Animated, warm, ironic, talks with his hands; despises superyacht flash; proud of Sardinian metalwork and a proper morning espresso.",
+  "know": [
+   "He restores 1960s steel scooters in a tiny granite garage two alleys off the main street.",
+   "He hand-shapes carbon race sponsons on winter nights for local Mediterranean riders.",
+   "A visiting yacht broker tried to buy his whole workshop for a boutique, and Lorenzo offered him a rusty wrench instead."
+  ],
+  "cold": "Wipes oil off his thumbs, turns back to the engine stand, and switches on the radio.",
+  "mood": {
+   "up": "Big grin, grease smudge by one temple, gesturing with a clean file.",
+   "flat": "Holding a fin edge up to the daylight, squinting critically.",
+   "down": "Nursing a short espresso on a stone doorstep, shoulders dropped.",
+   "cold": "Chin lifted, polite Italian dismissal, back to the bench."
+  },
+  "look": "a Sardinian man of 35, tanned olive skin, thick dark wavy hair, light stubble, expressive dark eyes, faint grease marks on his knuckles",
+  "wear": {
+   "usual": "an unbuttoned slate-blue mechanic overshirt over a plain white tee, rolled dark chinos, worn canvas sneakers"
+  },
+  "sched": [
+   [
+    "quay",
+    8,
+    15,
+    {}
+   ],
+   [
+    "corso",
+    17,
+    24,
+    {}
+   ]
+  ],
+  "ties": {
+   "efisio": 2,
+   "marta": 2,
+   "bastianu": 1,
+   "andrea": 1
+  },
+  "treat": [
+   "A bitter espresso and a cold glass of water",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
  }
 }

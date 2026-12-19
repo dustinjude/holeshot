@@ -18,6 +18,7 @@ function runBegin(){
   // A night run on one of the old courses: pro3.js lights its own courses by site.night; the others are darkened here.
   // Loading a course always puts the day back, so nothing has to be undone afterwards.
   if(G.on&&typeof g3Night==='function'&&(q.night||wd.site.night)&&!G.night) g3Night(true);
+  if(q.type==='chase') flash(q.shake?'Shake the patrol off':'Stay clear to lose them','',1600);
 }
 // A story run: one that asks for anything runPro adds. A cap of 100 or more is no cap.
 function runIsPro(q){return !!(q&&(q.cap>0&&q.cap<100||q.shake||q.cutoff||q.boat||q.hold));}

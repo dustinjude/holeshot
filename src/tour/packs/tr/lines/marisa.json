@@ -1,699 +1,782 @@
 {
- "greet": {
-  "0": {
-   "up": [
-    "Marisa Kell. Northwake. You know the name; I know your splits.",
-    "Your sector two was good. Sector three wasn't. That's all.",
-    "Two minutes. I have a call in three."
-   ],
-   "flat": [
-    "Yes?",
-    "Northwake doesn't stop for privateers. I'm making an exception.",
-    "I've read your times. Speak quickly.",
-    {
-     "x": "The card still stands. Top five. You know the rest.",
-     "when": {
-      "leg": [
-       "R1",
-       "R2",
-       "R3",
-       "R4"
+  "greet": {
+    "0": {
+      "up": [
+        "Marisa Kell. Northwake. You know the name; I know your splits.",
+        "Your sector two was good. Sector three wasn't. That's all.",
+        "Two minutes. I have a call in three."
+      ],
+      "flat": [
+        "Yes?",
+        "Northwake doesn't stop for privateers. I'm making an exception.",
+        "I've read your times. Speak quickly.",
+        {
+          "x": "The card still stands. Top five. You know the rest.",
+          "when": {
+            "leg": [
+              "R1",
+              "R2",
+              "R3",
+              "R4"
+            ]
+          }
+        },
+        {
+          "x": "Riders' meeting in four minutes. Sit at the back. Listen at the front.",
+          "at": "meeting"
+        },
+        {
+          "x": "Northwake talks to winners. Bring a trophy, not chatter.",
+          "when": {
+            "gate": false
+          }
+        },
+        {
+          "x": "Vos puts chrome on anyone with clicks. We build titles.",
+          "when": {
+            "faction": "vos"
+          }
+        },
+        {
+          "x": "Privateer grit is charming until round five.",
+          "when": {
+            "faction": "indie"
+          }
+        }
+      ],
+      "down": [
+        "Not now. The numbers are bad and I'm reading them twice.",
+        "We lost a tenth in the turns. Somewhere. Excuse me.",
+        "A bad session. Ours, not yours. Go on."
+      ],
+      "cold": [
+        "I'm busy.",
+        "Tell Rory. Rory can tell me.",
+        "We have nothing scheduled."
       ]
-     }
     },
-    {
-     "x": "Riders' meeting in four minutes. Sit at the back. Listen at the front.",
-     "at": "meeting"
+    "1": {
+      "up": [
+        "Good. You're on time. Most riders aren't.",
+        "Your launch gained four hundredths since the last round. I noticed.",
+        "Sit if you like. I'll keep working.",
+        {
+          "x": "You beat Camille on water. My board asked your name.",
+          "when": {
+            "fork": {
+              "camille": "won"
+            }
+          }
+        },
+        {
+          "x": "You raced clean when dirty odds appeared. Rare discipline.",
+          "when": {
+            "route": "g4:clean"
+          }
+        }
+      ],
+      "flat": [
+        "Marisa. Go ahead.",
+        "Ninety seconds. Then I'm on a call to the factory.",
+        "Your ski looked loose in the chop. Rory knows. Ask Rory.",
+        {
+          "x": "Northwake sleeps at eleven. I sleep at one. Be brief.",
+          "at": "teamhotel"
+        },
+        {
+          "x": "You handled pit sabotage with leverage. Efficient.",
+          "when": {
+            "route": "g2:leverage"
+          }
+        },
+        {
+          "x": "Airing dirty laundry on camera hurts the whole tour.",
+          "when": {
+            "route": "g2:expose"
+          }
+        }
+      ],
+      "down": [
+        "Head office called. Ask me something else.",
+        "Not our best day. Yours?",
+        "We're short a mechanic and a tenth. Make it quick."
+      ],
+      "cold": [
+        "Leave it with Rory.",
+        "I have the standings. I don't need the commentary.",
+        "Not today.",
+        {
+          "x": "A rider who lifts for a side bet never touches my garage.",
+          "when": {
+            "route": "g4:fix"
+          }
+        }
+      ]
+    },
+    "2": {
+      "up": [
+        "Good. I wanted your read on the water.",
+        "Three clean laps out of four. That's a habit I like.",
+        "The coffee's ours, not the caterer's. It's drinkable. Have one."
+      ],
+      "flat": [
+        "Sit. I'm reading pace notes for a course we've ridden once.",
+        "Wind's swung twenty degrees. Turn two will close up. Tell Rory.",
+        "We're watching you. That isn't a compliment yet.",
+        {
+          "x": "The factory ski behaving? Wear it in. Don't wear it out.",
+          "when": {
+            "flag": "tr_northwake"
+          }
+        },
+        {
+          "x": "You said no in May. The standings haven't said no yet.",
+          "when": {
+            "flag": "tr_northwake_no"
+          }
+        },
+        {
+          "x": "Camille stands up slowly lately. I've noticed. I've decided I haven't.",
+          "when": {
+            "t": 70
+          }
+        }
+      ],
+      "down": [
+        "A bad tenth in practice. Ours. Not a word near Quinn's camera.",
+        "I've read these times three times. They don't improve.",
+        "Sit. Don't talk for a minute. I need a minute."
+      ],
+      "cold": [
+        "I'll hear it from Rory, thank you.",
+        "Brief. I'm working.",
+        "Whatever this is, write it down. I read faster than I listen."
+      ]
+    },
+    "3": {
+      "up": [
+        "Good. You. I was about to send for you.",
+        "Two tenths in turn four. You found them. Show me where.",
+        "I don't do praise. Consider this a nod.",
+        "Sit. The coffee's terrible. We'll both pretend.",
+        "Your line through the chop was correct. That's my word for beautiful."
+      ],
+      "flat": [
+        "Sit. Twelve skis, six buoys, one start. Talk me through it.",
+        "We need your read on the water. Mine is twenty years old.",
+        "Your numbers are on my desk. Your name's under them. In that order.",
+        "I call your laps in my head. Every buoy. Old habit.",
+        "Rory says the pump's fine. I'd like to hear it from you.",
+        {
+          "x": "Next season starts in my head before this one ends. You're in it.",
+          "when": {
+            "flag": "marisa_lead_yes"
+          }
+        }
+      ],
+      "down": [
+        "One bad moto and the board starts drafting. Sit anyway.",
+        "We lost the session. We don't lose sessions.",
+        "Not a good day. Stay a minute. Don't try to make it one.",
+        {
+          "x": "Camille's back is worse. I could ask. Then I'd bench Camille. So I don't.",
+          "when": {
+            "t": 70
+          }
+        }
+      ],
+      "cold": [
+        "I trusted your numbers. Then I read the rest.",
+        "Rory will pass on anything you need to say.",
+        "I'm listening. Barely."
+      ]
+    },
+    "-1": {
+      "up": [
+        "You rode well. That's still all I'll say to you.",
+        "Good laps. I'm not interested in the rest.",
+        "Your results are noted. So is everything else."
+      ],
+      "flat": [
+        "Rory's in the pits if you need to tell me something.",
+        "We have nothing to discuss.",
+        "I've read the file. I don't need the summary.",
+        {
+          "x": "You turned down the lead ride. We found someone who didn't.",
+          "when": {
+            "flag": "marisa_lead_no"
+          }
+        }
+      ],
+      "down": [
+        "Not today. Not from you.",
+        "Whatever this is, it can wait until the season's over.",
+        "Put it in writing. Give it to Rory. I'll read it later."
+      ],
+      "cold": [
+        "No.",
+        "I have your lap times. That's all of you I need.",
+        "We're done, you and I. The team isn't. Go through Rory."
+      ]
     }
-   ],
-   "down": [
-    "Not now. The numbers are bad and I'm reading them twice.",
-    "We lost a tenth in the turns. Somewhere. Excuse me.",
-    "A bad session. Ours, not yours. Go on."
-   ],
-   "cold": [
-    "I'm busy.",
-    "Tell Rory. Rory can tell me.",
-    "We have nothing scheduled."
-   ]
   },
-  "1": {
-   "up": [
-    "Good. You're on time. Most riders aren't.",
-    "Your launch gained four hundredths since the last round. I noticed.",
-    "Sit if you like. I'll keep working."
-   ],
-   "flat": [
-    "Marisa. Go ahead.",
-    "Ninety seconds. Then I'm on a call to the factory.",
-    "Your ski looked loose in the chop. Rory knows. Ask Rory.",
+  "chats": [
     {
-     "x": "Northwake sleeps at eleven. I sleep at one. Be brief.",
-     "at": "teamhotel"
-    }
-   ],
-   "down": [
-    "Head office called. Ask me something else.",
-    "Not our best day. Yours?",
-    "We're short a mechanic and a tenth. Make it quick."
-   ],
-   "cold": [
-    "Leave it with Rory.",
-    "I have the standings. I don't need the commentary.",
-    "Not today."
-   ]
-  },
-  "2": {
-   "up": [
-    "Good. I wanted your read on the water.",
-    "Three clean laps out of four. That's a habit I like.",
-    "The coffee's ours, not the caterer's. It's drinkable. Have one."
-   ],
-   "flat": [
-    "Sit. I'm reading pace notes for a course we've ridden once.",
-    "Wind's swung twenty degrees. Turn two will close up. Tell Rory.",
-    "We're watching you. That isn't a compliment yet.",
-    {
-     "x": "The factory ski behaving? Wear it in. Don't wear it out.",
-     "when": {
-      "flag": "tr_northwake"
-     }
+      "id": "marisa_c_1",
+      "ask": "Ask Marisa how Northwake picks riders",
+      "st": 0,
+      "line": "Results, then discipline. Results are the only language I'm fluent in.",
+      "opts": [
+        {
+          "t": "\"And Camille?\"",
+          "tone": "honest",
+          "fx": {
+            "t": 2
+          },
+          "r": "\"Camille has results and discipline. We tolerate the rest.\""
+        },
+        {
+          "t": "\"I have personality.\"",
+          "tone": "funny",
+          "fx": {
+            "b": 1
+          },
+          "r": "\"I noticed. It costs you a tenth in turn one.\""
+        },
+        {
+          "t": "\"What do my numbers say?\"",
+          "tone": "bold",
+          "fx": {
+            "t": 1,
+            "b": 1
+          },
+          "r": "\"Fast in chop, late on the throttle. Fixable. That's my good word.\""
+        }
+      ]
     },
     {
-     "x": "You said no in May. The standings haven't said no yet.",
-     "when": {
-      "flag": "tr_northwake_no"
-     }
-    },
-    {
-     "x": "Camille stands up slowly lately. I've noticed. I've decided I haven't.",
-     "when": {
-      "t": 70
-     }
-    }
-   ],
-   "down": [
-    "A bad tenth in practice. Ours. Not a word near Quinn's camera.",
-    "I've read these times three times. They don't improve.",
-    "Sit. Don't talk for a minute. I need a minute."
-   ],
-   "cold": [
-    "I'll hear it from Rory, thank you.",
-    "Brief. I'm working.",
-    "Whatever this is, write it down. I read faster than I listen."
-   ]
-  },
-  "3": {
-   "up": [
-    "Good. You. I was about to send for you.",
-    "Two tenths in turn four. You found them. Show me where.",
-    "I don't do praise. Consider this a nod.",
-    "Sit. The coffee's terrible. We'll both pretend.",
-    "Your line through the chop was correct. That's my word for beautiful."
-   ],
-   "flat": [
-    "Sit. Twelve skis, six buoys, one start. Talk me through it.",
-    "We need your read on the water. Mine is twenty years old.",
-    "Your numbers are on my desk. Your name's under them. In that order.",
-    "I call your laps in my head. Every buoy. Old habit.",
-    "Rory says the pump's fine. I'd like to hear it from you.",
-    {
-     "x": "Next season starts in my head before this one ends. You're in it.",
-     "when": {
-      "flag": "marisa_lead_yes"
-     }
-    }
-   ],
-   "down": [
-    "One bad moto and the board starts drafting. Sit anyway.",
-    "We lost the session. We don't lose sessions.",
-    "Not a good day. Stay a minute. Don't try to make it one.",
-    {
-     "x": "Camille's back is worse. I could ask. Then I'd bench Camille. So I don't.",
-     "when": {
-      "t": 70
-     }
-    }
-   ],
-   "cold": [
-    "I trusted your numbers. Then I read the rest.",
-    "Rory will pass on anything you need to say.",
-    "I'm listening. Barely."
-   ]
-  },
-  "-1": {
-   "up": [
-    "You rode well. That's still all I'll say to you.",
-    "Good laps. I'm not interested in the rest.",
-    "Your results are noted. So is everything else."
-   ],
-   "flat": [
-    "Rory's in the pits if you need to tell me something.",
-    "We have nothing to discuss.",
-    "I've read the file. I don't need the summary.",
-    {
-     "x": "You turned down the lead ride. We found someone who didn't.",
-     "when": {
-      "flag": "marisa_lead_no"
-     }
-    }
-   ],
-   "down": [
-    "Not today. Not from you.",
-    "Whatever this is, it can wait until the season's over.",
-    "Put it in writing. Give it to Rory. I'll read it later."
-   ],
-   "cold": [
-    "No.",
-    "I have your lap times. That's all of you I need.",
-    "We're done, you and I. The team isn't. Go through Rory."
-   ]
-  }
- },
- "chats": [
-  {
-   "id": "marisa_c_1",
-   "ask": "Ask Marisa how Northwake picks riders",
-   "st": 0,
-   "line": "Results, then discipline. Results are the only language I'm fluent in.",
-   "opts": [
-    {
-     "t": "\"And Camille?\"",
-     "tone": "honest",
-     "fx": {
-      "t": 2
-     },
-     "r": "\"Camille has results and discipline. We tolerate the rest.\""
-    },
-    {
-     "t": "\"I have personality.\"",
-     "tone": "funny",
-     "fx": {
-      "b": 1
-     },
-     "r": "\"I noticed. It costs you a tenth in turn one.\""
-    },
-    {
-     "t": "\"What do my numbers say?\"",
-     "tone": "bold",
-     "fx": {
-      "t": 1,
-      "b": 1
-     },
-     "r": "\"Fast in chop, late on the throttle. Fixable. That's my good word.\""
-    }
-   ]
-  },
-  {
-   "id": "marisa_c_2",
-   "ask": "Ask what Marisa did before Northwake",
-   "st": 1,
-   "when": {
-    "t": 30
-   },
-   "line": "Rally. Twelve years reading pace notes to a driver, in forests, flat out.",
-   "opts": [
-    {
-     "t": "\"Why did you stop?\"",
-     "tone": "honest",
-     "fx": {
-      "t": 3
-     },
-     "r": "\"A forest stage in Finland. A crest I called flat. It wasn't. I still read notes.\""
-    },
-    {
-     "t": "\"You miss it.\"",
-     "tone": "cool",
-     "fx": {
-      "t": 2
-     },
-     "r": "\"I miss knowing exactly what comes next. Your sport doesn't offer that.\""
-    },
-    {
-     "t": "\"Read me one.\"",
-     "tone": "bold",
-     "fx": {
-      "b": 2
-     },
-     "r": "\"Left four, tightens. Hundred. Over crest, keep in.\" Marisa stops there."
-    }
-   ]
-  },
-  {
-   "id": "marisa_c_3",
-   "ask": "Ask what this season means to Northwake",
-   "st": 2,
-   "when": {
-    "t": 50
-   },
-   "line": "Two seasons without a title and the board replaces me. This is the second.",
-   "opts": [
-    {
-     "t": "\"Then I'd better win.\"",
-     "tone": "bold",
-     "fx": {
-      "t": 3,
-      "b": 2
-     },
-     "r": "\"You, or Camille. I'm not sentimental about which.\""
-    },
-    {
-     "t": "\"That's not fair.\"",
-     "tone": "sweet",
-     "fx": {
-      "b": 1
-     },
-     "r": "\"It's arithmetic. Fair is a different department.\""
-    },
-    {
-     "t": "\"What happens to you?\"",
-     "tone": "honest",
-     "fx": {
-      "t": 3
-     },
-     "r": "\"A consultancy. A garden. A great deal of silence. I'd hate all three.\""
-    }
-   ]
-  },
-  {
-   "id": "marisa_c_4",
-   "ask": "Ask Marisa to start again",
-   "st": -1,
-   "line": "We don't do fresh starts. We do next sessions. Ride the next one well.",
-   "opts": [
-    {
-     "t": "\"Then watch it.\"",
-     "tone": "bold",
-     "fx": {
-      "t": 6
-     },
-     "r": "\"I watch every session. I'll watch yours closer.\""
-    },
-    {
-     "t": "\"I was out of line.\"",
-     "tone": "honest",
-     "fx": {
-      "t": 5,
-      "b": 1
-     },
-     "r": "\"Yes. Thank you for saying it. We move on.\""
-    }
-   ]
-  }
- ],
- "react": {
-  "listen": {
-   "up": [
-    "Go on. I'm taking notes. In my head, but notes."
-   ],
-   "flat": [
-    "Continue. I'll interrupt if it's wrong."
-   ],
-   "down": [
-    "Thank you. Nobody tells the team principal anything useful."
-   ]
-  },
-  "joke": {
-   "up": [
-    "That's funny. I'll laugh when the season's over."
-   ],
-   "flat": [
-    "I heard it. I'm not built for it."
-   ],
-   "down": [
-    "Not today. Try me after Havasu."
-   ]
-  }
- },
- "race": {
-  "win": [
-   "Noted.",
-   {
-    "x": "Noted. Ahead of Camille, too. Noted twice.",
-    "when": {
-     "ahead": "camille"
-    }
-   }
-  ],
-  "pod": [
-   "Top three. Repeat it.",
-   {
-    "x": "Top three, ahead of Camille. Don't make a habit of that.",
-    "when": {
-     "ahead": "camille"
-    }
-   }
-  ],
-  "pts": [
-   "Points are points. Nothing to add."
-  ],
-  "back": [
-   "Back of the field. Find out why before we do."
-  ],
-  "dnf": [
-   "Rider or ski? We'll know which by morning. Tell me first."
-  ],
-  "crash": [
-   "Medical says intact. I wanted to hear it from you. Now I have."
-  ]
- },
- "epi": [
-  {
-   "when": {
-    "flag": "tr_northwake",
-    "champ": true,
-    "noflag": "camille_defied"
-   },
-   "x": "Your plate. Our title. The board renewed me for three seasons. I asked for four.",
-   "card": {
-    "pic": "contract",
-    "lines": [
-     "Marisa keeps her chair. Northwake's board renews her for three seasons.",
-     "Your number goes up on the factory wall. Marisa doesn't make a speech."
-    ]
-   }
-  },
-  {
-   "when": {
-    "champ": true,
-    "flag": "camille_defied"
-   },
-   "x": "You took it against orders. We'll keep the trophy. Not you.",
-   "card": {
-    "pic": "contract",
-    "lines": [
-     "Northwake hangs your plate in the lobby and lets you go the same week.",
-     "Marisa keeps her chair on your title. She sends no note."
-    ]
-   }
-  },
-  {
-   "when": {
-    "rposx": {
-     "camille": 1
-    }
-   },
-   "x": "Camille's title. Our title. The board has stopped drafting.",
-   "card": {
-    "pic": "trophy",
-    "lines": [
-     "Camille takes Plate One in Northwake silver, and Marisa keeps her job.",
-     "Marisa reads the board's letter once and files it under results."
-    ]
-   }
-  },
-  {
-   "when": {
-    "flag": "camille_obeyed"
-   },
-   "x": "You let Camille through. We remember who obeys. The lead ride is yours.",
-   "card": {
-    "pic": "contract",
-    "lines": [
-     "No Northwake title. The board replaces Marisa in November, as it said it would.",
-     "Her last signature in the chair: your contract for next season's lead ride."
-    ]
-   }
-  },
-  {
-   "when": {
-    "flag": "marisa_lead_yes",
-    "noflag": "camille_defied"
-   },
-   "x": "Lead rider. Signed before the board met. The board can't take it back.",
-   "card": {
-    "pic": "contract",
-    "lines": [
-     "No Northwake title. Marisa's last act before the board meets: your contract.",
-     "Next season Northwake builds its ski around you. Someone else runs the team."
-    ]
-   }
-  },
-  {
-   "x": "You'll need these.",
-   "card": {
-    "pic": "meeting",
-    "lines": [
-     "No Northwake title. The board replaces Marisa in November. Nobody says why.",
-     "In December, a parcel: her old rally pace notes, and one line on top."
-    ]
-   }
-  }
- ],
- "beats": [
-  {
-   "id": "marisa_offer",
-   "k": "marisa",
-   "title": "Sixty seconds",
-   "leg": "L7",
-   "wd": 2,
-   "slot": "e",
-   "fixed": true,
-   "at": "mia:bay7",
-   "when": {
-    "flag": "tr_marisa_flies"
-   },
-   "scene": [
-    {
-     "bg": "mia:bay7",
-     "who": [
-      [
-       "marisa",
-       "flat"
-      ]
-     ],
-     "shot": "Marisa Kell waits just inside a cinder-block shop's open roll-up door in the evening, team jacket with blank panels, headset around her neck.",
-     "cap": "Marisa Kell is at Bay 7 when the sponsor review lets out. Early, as always."
-    },
-    {
-     "bg": "mia:bay7",
-     "who": [
-      [
-       "marisa",
-       "flat"
-      ]
-     ],
-     "shot": "Marisa Kell checks a slim steel watch beside a cluttered workbench under a fluorescent tube in the evening, reading glasses pushed up.",
-     "say": [
-      [
-       "marisa",
-       "Four rounds. Top five. The card said call me. You didn't, so I flew."
-      ]
-     ]
-    },
-    {
-     "bg": "mia:bay7",
-     "who": [
-      [
-       "marisa",
-       "up"
-      ]
-     ],
-     "shot": "Marisa Kell lays a closed slim folder on the shop workbench in the evening and squares it with two fingers.",
-     "say": [
-      [
-       "marisa",
-       "A factory ski from Olbia. Three thousand a round. Travel. That's what we give."
-      ]
-     ]
-    },
-    {
-     "bg": "mia:bay7",
-     "who": [
-      [
-       "marisa",
-       "flat"
-      ]
-     ],
-     "shot": "Marisa Kell, close, looking straight at the camera across the workbench in the evening, the fluorescent tube behind her.",
-     "say": [
-      [
-       "marisa",
-       "What it costs. Camille is your teammate. Halyard goes. Lourdes goes."
-      ]
-     ]
-    },
-    {
-     "bg": "mia:bay7",
-     "who": [
-      [
-       "marisa",
-       "cold"
-      ]
-     ],
-     "shot": "Marisa Kell holds up two fingers by the shop's roll-up door in the evening, headset around her neck, the strip lights beyond.",
-     "say": [
-      [
-       "marisa",
-       "Team orders at Havasu, if the title needs them. Rory's fifteen percent, you pay."
-      ]
-     ]
-    },
-    {
-     "bg": "mia:bay7",
-     "who": [
-      [
-       "marisa",
-       "flat"
-      ]
-     ],
-     "shot": "Marisa Kell sets a pen across the closed folder on the workbench in the evening and folds her arms.",
-     "cap": "Somewhere above, the loft floor creaks. Marisa doesn't look up.",
-     "say": [
-      [
-       "marisa",
-       "We don't negotiate. I'll wait sixty seconds."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Sign with Northwake",
-     "tone": "bold",
-     "fx": {
-      "flag": "tr_northwake",
-      "part": "factory",
-      "spon": "northwake",
-      "t": 5
-     }
-    },
-    {
-     "t": "\"No. I ride for us.\"",
-     "tone": "honest",
-     "fx": {
-      "flag": "tr_northwake_no",
-      "t": 2
-     },
-     "r": "Marisa caps the pen. \"Fifty seconds. You didn't need the other ten.\""
-    }
-   ]
-  },
-  {
-   "id": "marisa_lead",
-   "k": "marisa",
-   "title": "Next season",
-   "leg": "R7",
-   "wd": 7,
-   "slot": "a",
-   "ev": "post",
-   "when": {
-    "posx": 3
-   },
-   "scene": [
-    {
-     "bg": "@pits",
-     "who": [
-      [
-       "marisa",
-       "flat"
-      ]
-     ],
-     "shot": "Marisa Kell walks between shipping containers in the lakeside paddock in the afternoon, team jacket with blank panels, headset around her neck.",
-     "cap": "The skis aren't loaded yet. Marisa doesn't wait for things to be loaded."
-    },
-    {
-     "bg": "@pits",
-     "who": [
-      [
-       "marisa",
-       "flat"
-      ]
-     ],
-     "shot": "Marisa Kell stops at a pit cooler in the lakeside paddock in the afternoon, reading glasses pushed up, arms folded.",
-     "say": [
-      [
-       "marisa",
-       "Third or better, seven rounds in. Next season we need a lead rider."
-      ]
-     ]
-    },
-    {
-     "bg": "@pits",
-     "who": [
-      [
-       "marisa",
-       "up"
-      ]
-     ],
-     "shot": "Marisa Kell counts on her fingers in the lakeside paddock in the afternoon, the lake bright behind her.",
-     "say": [
-      [
-       "marisa",
-       "First pick of parts. First call on strategy. The ski built around you."
-      ]
-     ]
-    },
-    {
-     "bg": "@pits",
-     "who": [
-      [
-       "marisa",
-       "flat"
-      ]
-     ],
-     "shot": "Marisa Kell, close, in the lakeside paddock in the afternoon, looking straight at the camera, headset around her neck.",
-     "say": [
-      [
-       "marisa",
-       "Whatever you did this year, I'm offering anyway. I don't read gossip."
-      ]
-     ],
-     "v": [
-      {
-       "when": {
-        "flag": "tr_northwake"
-       },
-       "say": [
-        [
-         "marisa",
-         "You ride for us already. Next year we'd ride for you."
-        ]
-       ]
+      "id": "marisa_c_2",
+      "ask": "Ask what Marisa did before Northwake",
+      "st": 1,
+      "when": {
+        "t": 30
       },
+      "line": "Rally. Twelve years reading pace notes to a driver, in forests, flat out.",
+      "opts": [
+        {
+          "t": "\"Why did you stop?\"",
+          "tone": "honest",
+          "fx": {
+            "t": 3
+          },
+          "r": "\"A forest stage in Finland. A crest I called flat. It wasn't. I still read notes.\""
+        },
+        {
+          "t": "\"You miss it.\"",
+          "tone": "cool",
+          "fx": {
+            "t": 2
+          },
+          "r": "\"I miss knowing exactly what comes next. Your sport doesn't offer that.\""
+        },
+        {
+          "t": "\"Read me one.\"",
+          "tone": "bold",
+          "fx": {
+            "b": 2
+          },
+          "r": "\"Left four, tightens. Hundred. Over crest, keep in.\" Marisa stops there."
+        }
+      ]
+    },
+    {
+      "id": "marisa_c_3",
+      "ask": "Ask what this season means to Northwake",
+      "st": 2,
+      "when": {
+        "t": 50
+      },
+      "line": "Two seasons without a title and the board replaces me. This is the second.",
+      "opts": [
+        {
+          "t": "\"Then I'd better win.\"",
+          "tone": "bold",
+          "fx": {
+            "t": 3,
+            "b": 2
+          },
+          "r": "\"You, or Camille. I'm not sentimental about which.\""
+        },
+        {
+          "t": "\"That's not fair.\"",
+          "tone": "sweet",
+          "fx": {
+            "b": 1
+          },
+          "r": "\"It's arithmetic. Fair is a different department.\""
+        },
+        {
+          "t": "\"What happens to you?\"",
+          "tone": "honest",
+          "fx": {
+            "t": 3
+          },
+          "r": "\"A consultancy. A garden. A great deal of silence. I'd hate all three.\""
+        }
+      ]
+    },
+    {
+      "id": "marisa_c_4",
+      "ask": "Ask Marisa to start again",
+      "st": -1,
+      "line": "We don't do fresh starts. We do next sessions. Ride the next one well.",
+      "opts": [
+        {
+          "t": "\"Then watch it.\"",
+          "tone": "bold",
+          "fx": {
+            "t": 6
+          },
+          "r": "\"I watch every session. I'll watch yours closer.\""
+        },
+        {
+          "t": "\"I was out of line.\"",
+          "tone": "honest",
+          "fx": {
+            "t": 5,
+            "b": 1
+          },
+          "r": "\"Yes. Thank you for saying it. We move on.\""
+        }
+      ]
+    }
+  ],
+  "react": {
+    "listen": {
+      "up": [
+        "Go on. I'm taking notes. In my head, but notes.",
+        "Good. Concise riders last longer on my tour."
+      ],
+      "flat": [
+        "Continue. I'll interrupt if it's wrong."
+      ],
+      "down": [
+        "Thank you. Nobody tells the team principal anything useful."
+      ]
+    },
+    "joke": {
+      "up": [
+        "That's funny. I'll laugh when the season's over.",
+        "Sharp. Keep that timing on the starting gate."
+      ],
+      "flat": [
+        "I heard it. I'm not built for it."
+      ],
+      "down": [
+        "Not today. Try me after Havasu."
+      ]
+    }
+  },
+  "race": {
+    "win": [
+      "Noted.",
       {
-       "when": {
-        "flag": "tr_northwake_no"
-       },
-       "say": [
-        [
-         "marisa",
-         "You said no in May. That was May. This is August."
-        ]
-       ]
+        "x": "Noted. Ahead of Camille, too. Noted twice.",
+        "when": {
+          "ahead": "camille"
+        }
       }
-     ]
-    }
-   ],
-   "ch": [
+    ],
+    "pod": [
+      "Top three. Repeat it.",
+      {
+        "x": "Top three, ahead of Camille. Don't make a habit of that.",
+        "when": {
+          "ahead": "camille"
+        }
+      }
+    ],
+    "pts": [
+      "Points are points. Nothing to add."
+    ],
+    "back": [
+      "Back of the field. Find out why before we do."
+    ],
+    "dnf": [
+      "Rider or ski? We'll know which by morning. Tell me first."
+    ],
+    "crash": [
+      "Medical says intact. I wanted to hear it from you. Now I have."
+    ]
+  },
+  "epi": [
     {
-     "t": "\"I'll sign.\"",
-     "tone": "bold",
-     "fx": {
-      "flag": "marisa_lead_yes",
-      "t": 4,
-      "b": 3
-     },
-     "r": "Marisa nods once. \"Good. Now win something.\""
+      "when": {
+        "flag": "tr_northwake",
+        "champ": true,
+        "noflag": "camille_defied"
+      },
+      "x": "Your plate. Our title. The board renewed me for three seasons. I asked for four.",
+      "card": {
+        "pic": "contract",
+        "lines": [
+          "Marisa keeps her chair. Northwake's board renews her for three seasons.",
+          "Your number goes up on the factory wall. Marisa doesn't make a speech."
+        ]
+      }
     },
     {
-     "t": "\"Ask me after Havasu.\"",
-     "tone": "cool",
-     "fx": {
-      "t": 1
-     },
-     "r": "\"Two rounds. I can count to two.\""
+      "when": {
+        "champ": true,
+        "flag": "camille_defied"
+      },
+      "x": "You took it against orders. We'll keep the trophy. Not you.",
+      "card": {
+        "pic": "contract",
+        "lines": [
+          "Northwake hangs your plate in the lobby and lets you go the same week.",
+          "Marisa keeps her chair on your title. She sends no note."
+        ]
+      }
     },
     {
-     "t": "\"No.\"",
-     "tone": "honest",
-     "fx": {
-      "flag": "marisa_lead_no",
-      "t": -3
-     },
-     "r": "Marisa doesn't argue. Marisa never argues."
+      "when": {
+        "rposx": {
+          "camille": 1
+        }
+      },
+      "x": "Camille's title. Our title. The board has stopped drafting.",
+      "card": {
+        "pic": "trophy",
+        "lines": [
+          "Camille takes Plate One in Northwake silver, and Marisa keeps her job.",
+          "Marisa reads the board's letter once and files it under results."
+        ]
+      }
+    },
+    {
+      "when": {
+        "flag": "camille_obeyed"
+      },
+      "x": "You let Camille through. We remember who obeys. The lead ride is yours.",
+      "card": {
+        "pic": "contract",
+        "lines": [
+          "No Northwake title. The board replaces Marisa in November, as it said it would.",
+          "Her last signature in the chair: your contract for next season's lead ride."
+        ]
+      }
+    },
+    {
+      "when": {
+        "flag": "marisa_lead_yes",
+        "noflag": "camille_defied"
+      },
+      "x": "Lead rider. Signed before the board met. The board can't take it back.",
+      "card": {
+        "pic": "contract",
+        "lines": [
+          "No Northwake title. Marisa's last act before the board meets: your contract.",
+          "Next season Northwake builds its ski around you. Someone else runs the team."
+        ]
+      }
+    },
+    {
+      "x": "You'll need these.",
+      "card": {
+        "pic": "meeting",
+        "lines": [
+          "No Northwake title. The board replaces Marisa in November. Nobody says why.",
+          "In December, a parcel: her old rally pace notes, and one line on top."
+        ]
+      }
     }
-   ]
-  }
- ]
+  ],
+  "beats": [
+    {
+      "id": "marisa_offer",
+      "k": "marisa",
+      "title": "Sixty seconds",
+      "leg": "L7",
+      "wd": 2,
+      "slot": "e",
+      "fixed": true,
+      "at": "mia:bay7",
+      "when": {
+        "flag": "tr_marisa_flies"
+      },
+      "scene": [
+        {
+          "bg": "mia:bay7",
+          "who": [
+            [
+              "marisa",
+              "flat"
+            ]
+          ],
+          "shot": "Marisa Kell waits just inside a cinder-block shop's open roll-up door in the evening, team jacket with blank panels, headset around her neck.",
+          "cap": "Marisa Kell is at Bay 7 when the sponsor review lets out. Early, as always."
+        },
+        {
+          "bg": "mia:bay7",
+          "who": [
+            [
+              "marisa",
+              "flat"
+            ]
+          ],
+          "shot": "Marisa Kell checks a slim steel watch beside a cluttered workbench under a fluorescent tube in the evening, reading glasses pushed up.",
+          "say": [
+            [
+              "marisa",
+              "Four rounds. Top five. The card said call me. You didn't, so I flew."
+            ]
+          ]
+        },
+        {
+          "bg": "mia:bay7",
+          "who": [
+            [
+              "marisa",
+              "up"
+            ]
+          ],
+          "shot": "Marisa Kell lays a closed slim folder on the shop workbench in the evening and squares it with two fingers.",
+          "say": [
+            [
+              "marisa",
+              "A factory ski from Olbia. Three thousand a round. Travel. That's what we give."
+            ]
+          ]
+        },
+        {
+          "bg": "mia:bay7",
+          "who": [
+            [
+              "marisa",
+              "flat"
+            ]
+          ],
+          "shot": "Marisa Kell, close, looking straight at the camera across the workbench in the evening, the fluorescent tube behind her.",
+          "say": [
+            [
+              "marisa",
+              "What it costs. Camille is your teammate. Halyard goes. Lourdes goes."
+            ]
+          ]
+        },
+        {
+          "bg": "mia:bay7",
+          "who": [
+            [
+              "marisa",
+              "cold"
+            ]
+          ],
+          "shot": "Marisa Kell holds up two fingers by the shop's roll-up door in the evening, headset around her neck, the strip lights beyond.",
+          "say": [
+            [
+              "marisa",
+              "Team orders at Havasu, if the title needs them. Rory's fifteen percent, you pay."
+            ]
+          ]
+        },
+        {
+          "bg": "mia:bay7",
+          "who": [
+            [
+              "marisa",
+              "flat"
+            ]
+          ],
+          "shot": "Marisa Kell sets a pen across the closed folder on the workbench in the evening and folds her arms.",
+          "cap": "Somewhere above, the loft floor creaks. Marisa doesn't look up.",
+          "say": [
+            [
+              "marisa",
+              "We don't negotiate. I'll wait sixty seconds."
+            ]
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "Sign with Northwake",
+          "tone": "bold",
+          "fx": {
+            "flag": "tr_northwake",
+            "part": "factory",
+            "spon": "northwake",
+            "t": 5
+          }
+        },
+        {
+          "t": "\"No. I ride for us.\"",
+          "tone": "honest",
+          "fx": {
+            "flag": "tr_northwake_no",
+            "t": 2
+          },
+          "r": "Marisa caps the pen. \"Fifty seconds. You didn't need the other ten.\""
+        }
+      ]
+    },
+    {
+      "id": "marisa_lead",
+      "k": "marisa",
+      "title": "Next season",
+      "leg": "R7",
+      "wd": 7,
+      "slot": "a",
+      "ev": "post",
+      "when": {
+        "posx": 3
+      },
+      "scene": [
+        {
+          "bg": "@pits",
+          "who": [
+            [
+              "marisa",
+              "flat"
+            ]
+          ],
+          "shot": "Marisa Kell walks between shipping containers in the lakeside paddock in the afternoon, team jacket with blank panels, headset around her neck.",
+          "cap": "The skis aren't loaded yet. Marisa doesn't wait for things to be loaded."
+        },
+        {
+          "bg": "@pits",
+          "who": [
+            [
+              "marisa",
+              "flat"
+            ]
+          ],
+          "shot": "Marisa Kell stops at a pit cooler in the lakeside paddock in the afternoon, reading glasses pushed up, arms folded.",
+          "say": [
+            [
+              "marisa",
+              "Third or better, seven rounds in. Next season we need a lead rider."
+            ]
+          ]
+        },
+        {
+          "bg": "@pits",
+          "who": [
+            [
+              "marisa",
+              "up"
+            ]
+          ],
+          "shot": "Marisa Kell counts on her fingers in the lakeside paddock in the afternoon, the lake bright behind her.",
+          "say": [
+            [
+              "marisa",
+              "First pick of parts. First call on strategy. The ski built around you."
+            ]
+          ]
+        },
+        {
+          "bg": "@pits",
+          "who": [
+            [
+              "marisa",
+              "flat"
+            ]
+          ],
+          "shot": "Marisa Kell, close, in the lakeside paddock in the afternoon, looking straight at the camera, headset around her neck.",
+          "say": [
+            [
+              "marisa",
+              "Whatever you did this year, I'm offering anyway. I don't read gossip."
+            ]
+          ],
+          "v": [
+            {
+              "when": {
+                "flag": "tr_northwake"
+              },
+              "say": [
+                [
+                  "marisa",
+                  "You ride for us already. Next year we'd ride for you."
+                ]
+              ]
+            },
+            {
+              "when": {
+                "flag": "tr_northwake_no"
+              },
+              "say": [
+                [
+                  "marisa",
+                  "You said no in May. That was May. This is August."
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "ch": [
+        {
+          "t": "\"I'll sign.\"",
+          "tone": "bold",
+          "fx": {
+            "flag": "marisa_lead_yes",
+            "t": 4,
+            "b": 3
+          },
+          "r": "Marisa nods once. \"Good. Now win something.\""
+        },
+        {
+          "t": "\"Ask me after Havasu.\"",
+          "tone": "cool",
+          "fx": {
+            "t": 1
+          },
+          "r": "\"Two rounds. I can count to two.\""
+        },
+        {
+          "t": "\"No.\"",
+          "tone": "honest",
+          "fx": {
+            "flag": "marisa_lead_no",
+            "t": -3
+          },
+          "r": "Marisa doesn't argue. Marisa never argues."
+        }
+      ]
+    }
+  ],
+  "texts": [
+    {
+      "id": "marisa_t_camille",
+      "when": {
+        "fork": {
+          "camille": "won"
+        }
+      },
+      "text": "Passing Camille caught Northwake's eye. Keep your garage steady till Havasu.",
+      "opts": [
+        {
+          "t": "My wrench stays with Bay 7",
+          "tone": "bold",
+          "fx": {
+            "t": 4,
+            "b": 2
+          },
+          "r": "Marisa: Loyalty is expensive. Let us see if you can afford it."
+        },
+        {
+          "t": "Talk numbers when the title is on the line",
+          "tone": "honest",
+          "fx": {
+            "b": 3,
+            "t": 2
+          },
+          "r": "Marisa: Smart answer. My door stays open."
+        }
+      ]
+    }
+  ]
 }

@@ -1437,5 +1437,136 @@
     ]
    }
   }
- ]
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "sacha_leak_confront",
+    "scene": [
+     {
+      "kind": "vc",
+      "who": [
+       [
+        "sacha",
+        "cold"
+       ]
+      ],
+      "say": [
+       [
+        "sacha",
+        "Word travels fast down the paddock. Tell me straight what happened."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "Tell Sacha the truth",
+      "tone": "honest",
+      "fx": {
+       "reveal": true
+      }
+     },
+     {
+      "t": "\"It is just paddock talk.\"",
+      "fx": {
+       "lie": 1
+      }
+     },
+     {
+      "t": "End the call",
+      "fx": {
+       "b": -8,
+       "scar": [
+        15,
+        10
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "kind": "vc",
+    "who": [
+     [
+      "sacha",
+      "down"
+     ]
+    ],
+    "say": [
+     [
+      "sacha",
+      "Thank you for not making me check the tape twice. I need air."
+     ]
+    ]
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "sacha",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "sacha",
+       "Fine. I will take your word this once. Do not waste it."
+      ]
+     ]
+    }
+   ],
+   "fail": [
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "sacha",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "sacha",
+       "I read people and hulls for a living. That story does not pass tech."
+      ]
+     ]
+    }
+   ]
+  },
+  "blame": [
+   {
+    "kind": "vc",
+    "who": [
+     [
+      "sacha",
+      "down"
+     ]
+    ],
+    "say": [
+     [
+      "sacha",
+      "A moment after a moto. Right. Still feels like a shortcut."
+     ]
+    ]
+   }
+  ],
+  "walk": [
+   {
+    "kind": "phone",
+    "who": [
+     [
+      "sacha",
+      "cold"
+     ]
+    ],
+    "cap": "Sacha ends the call cleanly. The silence after feels heavier."
+   }
+  ]
+ }
 }

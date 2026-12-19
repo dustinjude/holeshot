@@ -54,7 +54,8 @@ cases.forEach((c, i) => {
 const ALL = ['SHAPE', 'WHEN', 'FX', 'ID', 'DUPID', 'RESERVED', 'REF', 'SCHED', 'SCOPE', 'RIVALRI', 'LEGS', 'DEADROW', 'LEGRULE', 'SEAM', 'ONEFIXED',
   'PART', 'PARTWARN', 'RESOLVE', 'ENDDOCK', 'RESULT', 'FLAGREAD', 'FLAGUNUSED', 'REMEMBER', 'HV', 'VAR', 'MIN', 'GTANAME', 'PROMPTBAN', 'REALAGENCY',
   'DENY', 'JETSKI', 'REALPEOPLE', 'ENDEAR', 'PRONOUN', 'CRIMEME', 'TOKEN', 'AGE', 'YOUNG', 'SHIELD', 'NOHEART', 'BLACK', 'LIMIT', 'DRINK', 'LOCK',
-  'CRIMEFREE', 'LEN', 'LENWARN', 'CAST', 'SHOT', 'SHOTLEN', 'LANG', 'BUDGET', 'COLLIDE', 'REFS', 'PRESENCE', 'WEAR', 'LATER'];
+  'CRIMEFREE', 'LEN', 'LENWARN', 'CAST', 'SHOT', 'SHOTLEN', 'LANG', 'BUDGET', 'COLLIDE', 'REFS', 'PRESENCE', 'WEAR', 'LATER',
+  'DISTRICT', 'DGATE', 'DREACH', 'GATES', 'ROUTE', 'ROUTESET', 'ROUTELEAD', 'STRAND', 'UNREACH', 'GATESLOT', 'ENC', 'ENCPIC', 'ENCREACH', 'ENDS', 'GATEFLAG'];
 const missing = ALL.filter(c => !seen.has(c));
 ok(!missing.length, 'every rule code has a failing case', missing.join(', '));
 
@@ -152,6 +153,34 @@ const cap = (files, id, text) => { find(files, id).scene[0].cap = text; };
   pair('tr_marisa_flies is engine-set', f => { find(f, 'omar_tea').when = {flag: 'tr_marisa_flies'}; });
   pair('mia/lines/open.json holds ev:"open" beats and may show another town', f => { f['mia/lines/open.json'] = {beats: [{id: 'mia_open_october', ev: 'open',
     scene: [{bg: 'kel:quay', who: [], shot: 'An empty pits quay at dusk, trailers and canopies.', cap: 'Last October.'}]}]}; });
+  pair('valid districts, gates, enc and ends pass with 0 errors', f => {
+    const k = f['kel/city.json'];
+    for (const p of ['quay', 'hotel', 'cafe', 'yard']) k.places[p].district = 'harbour';
+    for (const p of ['bar', 'strand']) k.places[p].district = 'night';
+    k.districts = {
+      harbour: {n: 'Harbour', risk: 0, crowd: {m: 'Morning boats.', a: 'Busy quay.', e: 'Quiet tables.', n: 'Lanterns on the quay.'}, enc: []},
+      night: {n: 'Strand', risk: 1, crowd: {m: 'Empty sand.', a: 'Boats pulled up.', e: 'Fires lit.', n: 'Music on the sand.'},
+        gate: {open: [{faction: 'indie'}, {fol: 10000}], why: 'On the list.'}, enc: []},
+    };
+    f['tour.json'].rules.branch = {on: true, gates: {
+      g1: {from: 'L0', to: 'L0', routes: ['vos', 'indie']},
+      g5: {from: 'L2', to: 'L2', routes: ['crown', 'phantom', 'fall', 'burn']},
+    }};
+    find(f, 'marin_fish').ch[0].fx.route = {g1: 'vos'};
+    find(f, 'marin_fish').ch[1].fx.route = {g1: 'indie'};
+    f['kel/lines/omar.json'].enc = [{
+      id: 'enc_kel_yard', on: 'walk', leg: 'R1', at: 'yard', slot: 'm', when: {route: 'g1:indie'},
+      title: 'The yard', panels: [{who: [['omar', 'flat']], cap: 'Omar wipes his hands on a rag.'}],
+      ch: [{t: 'Talk parts', fx: {b: 2}}, {t: 'Leave him to it', fx: {}}],
+    }];
+    const mk = t => ({t, panels: [{card: true, cap: `${t} in the harbour.`}]});
+    f['tr/endings.json'].ends = {
+      crown: {n: 'Crown', champ: mk('Champion'), witness: mk('Witness'), long: mk('The Long Way')},
+      phantom: {n: 'Phantom', owned: mk('Owned'), freight: mk('Freight'), book: mk('The Book'), envelope: mk('One Envelope')},
+      fall: {n: 'The Fall', indicted: mk('Indicted'), baylost: mk('Bay Seven Lost'), sold: mk('Sold Off')},
+      burn: {n: 'Burn the Boats', gone: mk('Gone')},
+    };
+  });
 }
 // MIN reads the bible's tables: a town's story beats and a person's Beats row must be real scene ids (a beat, date, call,
 // var group...), not an id that only appears as a flag or any other string.

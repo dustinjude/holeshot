@@ -214,8 +214,9 @@ FX.debt=v=>{for(const [w,n] of Object.entries(v||{})){
 // Boyd's interest: none until rules.money.debt.from, then 10% a leg. Ronny's silence costs $500 a leg while
 // mia_ronny_paid holds; the choice that set it paid the first leg's.
 LEG6.push((from,g)=>{
+  if(!g||g.kind==="epi")return;
   const D=RK("money").debt;
-  if(g&&S.debt.boyd>0&&legIdx(g.id)>=legIdx(D.from)&&legIdx(D.from)>=0){const i=Math.round(S.debt.boyd*D.interest);S.debt.boyd+=i;log("Boyd's interest: "+$$(i)+".")}
+  if(S.debt.boyd>0&&legIdx(g.id)>=legIdx(D.from)&&legIdx(D.from)>=0){const i=Math.round(S.debt.boyd*D.interest);S.debt.boyd+=i;log("Boyd's interest: "+$$(i)+".")}
   if(flagOn("mia_ronny_paid"))pay(RK("money").ronny,"ronny");
 });
 
@@ -268,10 +269,20 @@ appBank=function(){
   if(b.dirty)h.push(li("The bag",esc($$(b.dirty))));
   if(b.credit)h.push(li("On credit",esc($$(b.credit))));
   if(b.bay7Due)h.push(li("Bay 7 rent owed",esc($$(b.bay7Due))));
-  if(b.boyd)h.push(li("Owed to Boyd",esc($$(b.boyd))));
+  if(b.boyd){
+    const payAmt=Math.min(1000,b.boyd,b.clean);
+    h.push(payAmt>0
+      ?`<div class="pl-r"><span>Owed to Boyd · ${esc($$(b.boyd))}</span><button type="button" class="mini" data-x="${xa(()=>{pay(payAmt,"boyd");FX.debt({boyd:-payAmt});render()})}">Pay ${esc($$(payAmt))}</button></div>`
+      :li("Owed to Boyd",esc($$(b.boyd))));
+  }
   if(b.fav)h.push(li("Favours owed to Boyd",String(b.fav)));
   if(b.vos)h.push(li("Owed to VOS",esc($$(b.vos))));
-  if(b.roof.shown)h.push(li("The roof",esc($$(b.roof.paid)+" of "+$$(b.roof.cost))));
+  if(b.roof.shown){
+    const roofAmt=Math.min(1000,b.roof.left,b.clean);
+    h.push(b.roof.left>0&&roofAmt>0
+      ?`<div class="pl-r"><span>The roof · ${esc($$(b.roof.paid)+" / "+$$(b.roof.cost))}</span><button type="button" class="mini hot" data-x="${xa(()=>{FX.roof(roofAmt);render()})}">Put ${esc($$(roofAmt))}</button></div>`
+      :li("The roof",esc($$(b.roof.paid)+" of "+$$(b.roof.cost))));
+  }
   if(b.rory)h.push(li("Rory's share this season",esc($$(b.rory))));
   for(const k of b.spon)h.push(li(esc((SPN[k]||k).toString()),"Sponsor"));
   for(const c of S.claims)if(c.open)h.push(`<div class="pl-r"><span>${esc(c.t||"A claim")}</span><button type="button" class="mini hot" data-x="${xa(()=>{claimFile(c)})}">File ${esc($$(c.amt||0))}</button></div>`);

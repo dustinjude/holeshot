@@ -344,5 +344,67 @@
    "down",
    "cold"
   ]
+ },
+ "shelby": {
+  "n": "Shelby",
+  "full": "Shelby Boone",
+  "age": 34,
+  "g": "she",
+  "rom": 0,
+  "dz": "thrill",
+  "role": "surfboard shaper and saltwater hull repair specialist working out of a panel van by Ponce Inlet",
+  "v": "Sun-bleached Florida grit, dry humour, resin on her knuckles; respects anyone who launches straight through heavy Atlantic shore break.",
+  "know": [
+   "She shaped her first twin-fin board in her dad's carport in Ormond and never looked back.",
+   "She patches cracked ski hulls out of her van during race week faster than factory trailers can unpack.",
+   "She is saving to lease a real shaping bay off the Halifax River before winter storms hit."
+  ],
+  "cold": "Pulls her respirator down over her nose, fires up the sander, and lets the noise answer.",
+  "mood": {
+   "up": "Easy crooked grin, sanding dust in her hair, waving a resin brush.",
+   "flat": "Reading the Atlantic sets past the jetty, arms crossed.",
+   "down": "Sitting on her van bumper with cold coffee, flexing stiff fingers.",
+   "cold": "Respirator on, eyes on the fiberglass."
+  },
+  "look": "an American woman of 34 from coastal Florida, sun-tanned freckled skin, wavy sandy-blonde hair tied back, bright green eyes, faint resin dust on her forearms",
+  "wear": {
+   "usual": "a faded charcoal work tee with cut sleeves, paint-spotted denim shorts, canvas slip-on shoes, a dust mask hanging round her neck"
+  },
+  "sched": [
+   [
+    "inlet",
+    6,
+    13,
+    {}
+   ],
+   [
+    "paddock",
+    13,
+    18,
+    {}
+   ],
+   [
+    "fishcamp",
+    18,
+    24,
+    {}
+   ]
+  ],
+  "ties": {
+   "cody": 2,
+   "walt": 2,
+   "jordan": 1,
+   "dee": 1
+  },
+  "treat": [
+   "Iced sweet tea with extra lemon",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
  }
 }

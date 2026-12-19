@@ -60,6 +60,14 @@ const HOOK={
   talk:null,                                    // K8 talk.js: "Say something in your own words"
   opening:null,                                 // K7 open.js: the first ten minutes, before the clock starts
   title:null,                                   // K7 open.js: what the title screen offers beside the season button
+  // conseq.js and gossip.js (the consequence spine): whether a person is not speaking to you, whether a place is closed to
+  // you, whether a push (a joke, a flirt, a date, a text, a treat) is refused (null: it lands; "": it goes ahead and lands
+  // nothing; anything else: refused), what word has reached a person, and the ways back from a lockout. closed says
+  // whether a place is closed to you now (a ban the story does not override); cxOff gives love's contact clock back the
+  // days someone was not speaking to you; skipStop says why "Skip to …" should stop here (a demand nobody has heard yet),
+  // or "" to go on; fits says whether lines fit the caption band (cut.js).
+  lockOf:k=>null,banAt:at=>null,resist:()=>null,rumorSay:k=>[],amends:()=>[],closed:at=>false,cxOff:k=>0,skipStop:()=>"",fits:()=>true,
+  noDice:null,found:null,lieOk:null,lieLab:null,coin:null,dShut:()=>false,encPost:null,endingPlay:null,endingInfo:null,
 };
 
 // ---------- the save ----------
@@ -79,7 +87,10 @@ const fresh=()=>{const R=(T&&T.rules)||{},st=R.start||{},g=legs()[0]||{id:"L0",c
   rv:{},res:{},tab:{},seq:0,edge:[],rform:{},fear:{},band:null,bets:[],
   pp:{},cast:{},f:{},bt:{},se:{},sec:[],ult:[],prom:[],inbox:[],calls:[],keeps:[],cards:[],side:"",
   adr:0,fly:{},trav:"",hv:[],visited:[],bl:[],log:[],pend:[],cut:null,irq:0,over:0,fin:null,seen1:{},
-  hub:null,owed:null,sst:-1,drunk:0,hap:null,d0:null,hearts:{dn:-1,n:0},holder:"",side1:{},qhold:0,runs:[],shows:0,news:[]}};
+  hub:null,owed:null,sst:-1,drunk:0,hap:null,d0:null,hearts:{dn:-1,n:0},holder:"",side1:{},qhold:0,runs:[],shows:0,news:[],
+  // The consequence spine (gossip.js, conseq.js) and branching engine (branch.js): what the town knows, the power lane,
+  // places closed to you, five gate records and branching state. An older save gets these empty, as a new season does.
+  rumors:[],faction:"",bans:{},gates:{},br:{}}};
 let S=null;
 function loadSave(){
   try{const o=JSON.parse(load(KEY));if(o&&o.v===1){const f=fresh();for(const k in o)f[k]=o[k];return f}}catch(e){}
@@ -204,6 +215,19 @@ function here0(){
   h.push(`<button type="button" class="alt" id="free">Free play</button>`);
   v.innerHTML=h.join("");
 }
+let TITLE3D=false;
+function title3d(on){
+  if(on===TITLE3D)return;
+  if(on){
+    if(HS&&typeof HS.preview==="function"&&!host.classList.contains("hub")&&!host.classList.contains("mk")){
+      const ok=HS.preview(true,{name:"Dustin",full:"Dustin Charrier",num:40,hull:"#00d4c8",trim:"#ff4fa3",craft:0,model:"miami",avatar:"m1"},{x:.5,y:.66,size:.76});
+      if(ok){TITLE3D=true;host.classList.add("title3d");}
+    }
+  }else{
+    TITLE3D=false;host.classList.remove("title3d");
+    if(HS&&typeof HS.preview==="function"&&!host.classList.contains("mk")&&!host.classList.contains("hub"))HS.preview(false);
+  }
+}
 // One screen at a time: the gate until the player has said they are an adult, the title screen until a season is
 // running, the story after.
 function show(){
@@ -214,6 +238,7 @@ function show(){
   if(on&&!go){go=document.createElement("button");go.type="button";go.id="begin";go.className="go";$("free").before(go)}
   if(go){go.hidden=!READY;go.textContent=S&&(S.made||S.op)?"Continue the season":"Start the season"}
   if(HOOK.title)HOOK.title();
+  title3d(on&&!live&&!HOOK.isOpen()&&!host.hidden);
 }
 // Every tap that does something is wrapped in a before and after snapshot, so what it changed can pop up (HOOK.toast).
 const snap=()=>{const o={cash:S.cash,dirty:S.dirty,en:Math.round(S.en),mood:Math.round(S.mood),heat:S.heat,fol:S.fol,pp:{}};
@@ -224,7 +249,13 @@ function deltas(a,b){
   for(const k in b.pp){const x=a.pp[k]||[b.pp[k][0],b.pp[k][1]];d(P[k].n+" bond",x[0],b.pp[k][0]);d(P[k].n+" trust",x[1],b.pp[k][1])}
   return o;
 }
-const did1=fn=>{const a=snap();fn();render();HOOK.toast(deltas(a,snap()))};
+// apiPing is the public seam's (api.js): it is told after everything a tap does, so it can say when a scene has closed.
+let apiPing=()=>{};
+const did1=fn=>{const a=snap();fn();render();HOOK.toast(deltas(a,snap()));apiPing()};
+// The panel whose choice is being carried out, only while that choice runs: gossip.js reads who was in it, so a witness
+// is someone the scene showed and never whoever a stale dialog held. pickNow runs a choice of the open dialog under it.
+let TAPPED=null;
+const pickNow=f=>{TAPPED=modal.cur;try{f[1]&&f[1]()}finally{TAPPED=null}if(!open()&&MQ.length&&!(S&&S.over))draw(...MQ.shift())};
 
 // ---------- taps ----------
 root.addEventListener("click",e=>{
@@ -232,7 +263,7 @@ root.addEventListener("click",e=>{
   if(t.id==="adult"){store("tour.adult","1");return boot()}
   if(t.id==="racing"||t.id==="free")return CITY.leave();
   if(t.dataset.ch!=null){const f=modal.ch[+t.dataset.ch];if(!f||f[2])return;HOOK.shut();
-    return did1(()=>{f[1]&&f[1]();if(!open()&&MQ.length&&!(S&&S.over))draw(...MQ.shift())})}
+    return did1(()=>pickNow(f))}
   if(open()||!READY||BUSY)return;
   if(t.id==="begin")return did1(begin);
   if(t.dataset.go!=null)return did1(()=>go(t.dataset.go));
@@ -244,6 +275,7 @@ root.addEventListener("click",e=>{
 // ---------- start ----------
 // The content loads after the gate: tour.json, the always-loaded packs (tr, mia, epi) and the town the save is in. If
 // the packs cannot be fetched, the title screen stays up with Free play.
+const LOADFIX=[];
 async function boot(){
   show();if(READY||boot.on)return;boot.on=1;
   try{
@@ -251,6 +283,7 @@ async function boot(){
     for(const c of ["tr","mia","epi"])try{await packGet(c)}catch(e){}
     S=loadSave()||fresh();
     await HOOK.packIn(S.c).catch(()=>{});
+    if(S.made)for(const f of LOADFIX)f(S);
     READY=1;
     if(HS&&HS.wallet)HS.wallet(()=>S.cash,v=>{S.cash=Math.max(0,Math.round(v));save()});
     if(S.made)resume();
@@ -270,6 +303,7 @@ function resume(){
 // A new season starts on the first leg's first morning. When the packs hold an opening (ev:"open" beats), open.js (K7)
 // plays it first, creation included, and hands day one's night to the clock (HOOK.opening returns true while it has it).
 function begin(){
+  title3d(false);
   if(!S.made&&HOOK.opening&&HOOK.opening())return;
   if(!S.made){S.made=1;S.d0=snap();log("Day one of the season.");save();slotStart()}
   else slotStart();
@@ -280,7 +314,7 @@ function begin(){
 // what free play's "Back to the tour" button calls.
 const CITY=window.CITY={
   enter(){HS.city(true);host.hidden=false;render();host.scrollTop=0;},
-  leave(){host.hidden=true;HS.city(false);}
+  leave(){title3d(false);host.hidden=true;HS.city(false);}
 };
 
 // The kernel's own few styles, for its stand-in screen and dialog; K4's tour.css replaces them.
@@ -313,13 +347,25 @@ const CITY=window.CITY={
 //@create
 //@open
 //@epi
-//@talk (K8)
-//@cloud (K8)
+//@talk
+//@cloud
+//@world
+//@gossip
+//@conseq
+//@branch
+//@hub
+//@api
 
 // Test hooks for tests/kernel.mjs, only when the page asked for them before this script ran.
 if(window.__tourTest)CITY.t={get S(){return S},set S(v){S=v},T:()=>T,P,LN,PK,BEAT,WHEN,FX,EV,HOOK,SEAM,DAY_HOOKS,SLOT_HOOKS,
   boot,begin,render,slotStart,slotEnd,skipTo,nextFixed,fixedNow,talkTo,playBeat,go,rest,whenOk,fxDo,pq,dispatch,showText,morning,
-  packAdd,packGet,town,save,loadSave,fresh,leg,now,wdNow,slotId,open,modal,MQ:()=>MQ,cut,beatPick,placeActs,present:at=>HOOK.present(at),where:k=>HOOK.where(k),folkEpi,linesOf,pp};
+  packAdd,packGet,town,save,loadSave,fresh,leg,now,wdNow,slotId,open,modal,MQ:()=>MQ,cut,beatPick,placeActs,present:at=>HOOK.present(at),where:k=>HOOK.where(k),folkEpi,linesOf,pp,
+  // The consequence spine, for tests/conseq.mjs.
+  CQ,rumorLog,rumorTick,conseqTick,lockSet,lockOf,lockLift,banSet,banAt,rollCollision,factionSet,factionBetray,demandAdd,tipHeat,
+  did1,serve,stage,venueOf,rumorSpread,demandActs,ovSet,GAP_HOOKS,
+  // Branching engine, for tests/branch.mjs.
+  gateSet,GR,endingOf,dGate,dShutD,dCond,dCrowd,dYield,forkBook,encFind,encPlay,encRoll,branchInfer,brTick,BR_ENGINE,
+  brHead,g2Culprit,gateActive,confront,outcome,throwVerdict,bandJudge,weekendBook,pass,sleepNow};
 
 // The app opens in the story.
 CITY.enter();

@@ -124,7 +124,18 @@ function proOlbia(S,P,lit){
    f.wedge(-170,130,30,30,-6,40,-6,44,w); f.wedge(130,190,30,3,-6,44,10,48,w); f.box(-20,8,0,300,6,60.4,r);
    f.box(-30,58,0,220,28,54,w); f.box(-30,60,0,218,6,54.6,k); f.box(-50,82,0,140,20,46,w); f.box(-50,84,0,138,5,46.6,k); f.box(-110,104,0,22,24,14,r);
    const m=new T3.Mesh(f.done(),G.mat); m.rotation.y=-Math.PI/2; S.add(m); G.bob.push({m,x:2900,z:2200,k:.4});}
-  const yg=proYacht(); for(const [x,z,a] of [[700,4500,.4],[2300,4650,2],[1500,4900,1.2]]) if(proGap(x,z)>120){const m=new T3.Mesh(yg,G.mat); m.rotation.y=a; S.add(m); G.bob.push({m,x,z,k:1});}
+  const yg=proYacht(), ySlots=[];
+  for(const [x,z,a] of [[700,4500,.4],[2300,4650,2],[1500,4900,1.2]]) if(proGap(x,z)>120){
+    const host=new T3.Group(), fb=new T3.Mesh(yg,G.mat);
+    host.add(fb); host.rotation.y=a; S.add(host); G.bob.push({m:host,x,z,k:1});
+    ySlots.push({host,fb});
+  }
+  if(ySlots.length&&typeof g3PropLoad==='function'){
+    g3PropLoad('models/hub/marina-yacht/').then(src=>{
+      if(G.site!==S) return;
+      for(const sl of ySlots){const cl=src.clone(true); cl.scale.setScalar(11.5); cl.rotation.y=Math.PI/2; cl.position.y=-2.5; sl.host.add(cl); sl.fb.visible=false;}
+    }).catch(()=>{});
+  }
   // rows of mussel floats west of the west pier
   const fl=[]; for(let r=0;r<6;r++) for(let i=0;i<22;i++) fl.push({x:-150-r*70,y:1,z:900+i*90,a:0,sx:5,col:C3(i%3?'#2a2f33':'#d8382c')});
   g3Many(S,new T3.SphereGeometry(1,8,6),G.matI,fl);
@@ -259,7 +270,7 @@ const PRO3={harbour:proHarbour,olbia:proOlbia,quarry:proQuarry,jomtien:proJomtie
 // Weather that a condition brings with it: grey storm light over the quarry, a hard clear sky for the maestrale.
 function proSky(P){
   const u=G.u;
-  if(site.cond==='storm'){u.uZen.value.set('#56626e'); u.uHor.value.set('#a9b0b2'); u.uCloud.value=1; u.uSunCol.value.set('#c9ccd0'); G.sunL.intensity=.35; G.hemi.intensity=.56; G.fog.color.set('#a9b0b2'); G.fog.density=u.uFogD.value=P.fog*1.5; G.r.setClearColor(G.fog.color,1);}
+  if(site.cond==='storm'){u.uZen.value.set('#56626e'); u.uHor.value.set('#a9b0b2'); u.uCloud.value=1; u.uSunCol.value.set('#c9ccd0'); G.sunL.intensity=.48; G.hemi.intensity=.64; if(G.rimL) G.rimL.intensity=.22; G.fog.color.set('#a9b0b2'); G.fog.density=u.uFogD.value=P.fog*1.5; G.r.setClearColor(G.fog.color,1);}
   else if(site.cond==='maestrale'){u.uZen.value.set('#1c66c4'); u.uCloud.value=.1; G.fog.density=u.uFogD.value=P.fog*.7;}
 }
 
@@ -285,12 +296,15 @@ function g3Night(on){
     u.uZen.value.set('#03070f'); u.uHor.value.set('#142033'); u.uDeep.value.set('#04141c'); u.uShal.value.set('#0d3038');
     u.uSun.value.set(-.35,.42,.6).normalize(); u.uSunCol.value.set('#7f93b8'); u.uCloud.value=-1;
     G.fog.color.set('#142033'); G.fog.density=u.uFogD.value=P.fog*1.6; G.r.setClearColor(G.fog.color,1);
-    G.sunL.position.copy(u.uSun.value); G.sunL.color.set('#8fa6cc'); G.sunL.intensity=.26; G.hemi.intensity=.3; G.hemi.groundColor.set('#0d2030');
+    G.sunL.position.copy(u.uSun.value); G.sunL.color.set('#8fa6cc'); G.sunL.intensity=.38; G.hemi.intensity=.36; G.hemi.groundColor.set('#0d2030');
+    if(G.rimL){G.rimL.position.set(-u.uSun.value.x,.55,-u.uSun.value.z).normalize(); G.rimL.color.set('#3b6fa8'); G.rimL.intensity=.22;}
   }else{
     u.uDeep.value.set(P.deep); u.uShal.value.set(P.shal); u.uZen.value.set(P.zen); u.uHor.value.set(P.hor);
     u.uSun.value.set(P.sun[0],P.sun[1],P.sun[2]).normalize(); u.uFogD.value=P.fog; u.uCloud.value=P.cloud;
     G.fog.color.set(P.hor); G.fog.density=P.fog; G.r.setClearColor(G.fog.color,1);
-    G.sunL.position.copy(u.uSun.value); u.uSunCol.value.set(P.sunCol||'#fff2d8'); G.sunL.color.set(P.sunCol||'#fff2d8'); G.sunL.intensity=P.sunI||.6; G.hemi.intensity=P.hemiI||.66; G.hemi.groundColor.set(P.shal).lerp(C3('#ffffff'),.35);
+    G.sunL.position.copy(u.uSun.value); u.uSunCol.value.set(P.sunCol||'#fff2d8'); G.sunL.color.set(P.sunCol||'#fff2d8'); G.sunL.intensity=(P.sunI||.6)*1.42; G.hemi.intensity=(P.hemiI||.66)*1.08; G.hemi.groundColor.set(P.shal).lerp(C3('#ffffff'),.35);
+    if(G.rimL){G.rimL.position.set(-u.uSun.value.x,.48,-u.uSun.value.z).normalize(); G.rimL.color.set('#a8e4ff'); G.rimL.intensity=.36;}
   }
   if(G.proLit) G.proLit.material.color.set(on?0xffffff:0x8a8a84);
+  if(G.backdrop) G.backdrop.material.color.set(on?0x182538:0xffffff);
 }

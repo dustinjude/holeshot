@@ -36,5 +36,39 @@ try{await connect(true);}catch{}
 window.vegasBackup=schedule;
 window.addEventListener('online',schedule);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();});
-await import('../js/vegas.js');
-document.getElementById('vegas-loading')?.remove();
+function loadGame(src,tries=3){
+  return new Promise((resolve,reject)=>{
+    const attempt=n=>{
+      const s=document.createElement('script');
+      s.src=n===1?src:`${src}${src.includes('?')?'&':'?'}r=${Date.now()}`;
+      s.onload=()=>resolve();
+      s.onerror=()=>{
+        s.remove();
+        if(n<tries)setTimeout(()=>attempt(n+1),350*n);
+        else reject(new Error('Failed to load game script'));
+      };
+      (document.body||document.head).appendChild(s);
+    };
+    attempt(1);
+  });
+}
+const gameUrl=new URL('../js/vegas.js',import.meta.url).href;
+try{
+  await loadGame(gameUrl);
+  document.getElementById('vegas-loading')?.remove();
+}catch{
+  const el=document.getElementById('vegas-loading');
+  if(el){
+    el.innerHTML='';
+    el.style.textAlign='center';
+    const msg=document.createElement('div');
+    msg.textContent='Could not finish loading Las Vegas.';
+    msg.style.marginBottom='14px';
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.textContent='Tap to retry';
+    btn.style.cssText='font:600 16px system-ui,sans-serif;padding:10px 18px;border-radius:10px;border:1px solid #efca82;background:#332634;color:#efca82;cursor:pointer';
+    btn.onclick=()=>location.reload();
+    el.append(msg,btn);
+  }
+}

@@ -1,0 +1,429 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Ciao, {mynum}! Welcome to Olbia — pink granite and fierce wind!",
+    "Clean trim on that ski. Not factory flash, real work.",
+    "Watch the cross-chop between the piers when the maestrale rises."
+   ],
+   "flat": [
+    "Filing down a sponson lip before the coffee goes cold.",
+    "Efisio told me you do not act like the yacht crowd. Good start.",
+    "Hey. Big European round ahead."
+   ],
+   "down": [
+    "Three tourists parked rental cars right across my alley door.",
+    "Humidity messed up my clear coat again.",
+    "Slow morning by the quay."
+   ],
+   "cold": [
+    "Hands full of oil. Later.",
+    "Not right now.",
+    "Busy at the bench."
+   ]
+  },
+  "1": {
+   "up": [
+    "Ciao, {mynum}! Looked sharp carving between the piers today!",
+    "Marta swears you have the cleanest exit line in the pits.",
+    "Sit down — aperitivo hour starts whether the wind agrees or not."
+   ],
+   "flat": [
+    "Ferry wake rolls in every forty minutes. Time your practice around it.",
+    "Good seeing a racer who looks at hardware instead of cameras.",
+    "How is the ski breathing in Mediterranean air?"
+   ],
+   "down": [
+    "Parts shipment from Genoa sat on a dock all week. Classic.",
+    "My knuckles ache when the wind shifts north.",
+    "Tired of watching rich brokers buy up every old garage in town."
+   ],
+   "cold": [
+    "Need ten minutes quiet with this carb.",
+    "Later, {mynum}.",
+    "Not right now."
+   ]
+  },
+  "2": {
+   "up": [
+    "There is my favorite rider on the quay! Espresso is waiting!",
+    "Saved you a seat under the string lights before the crowd packs in.",
+    "Efisio and me both think you can shake up the factory skis Sunday."
+   ],
+   "flat": [
+    "How are the forearms holding up against the chop?",
+    "Pink granite looks unreal right before the sun drops.",
+    "Good seeing you, {mynum}."
+   ],
+   "down": [
+    "Glad you stopped by. Half the harbour smells like perfume and ego.",
+    "Tough day chasing a tiny rattle in a sixty-year-old engine.",
+    "Big race coming — stay light on the throttle when the wind gusts."
+   ],
+   "cold": [
+    "Let us cool down before talking.",
+    "Not tonight.",
+    "Give me space."
+   ]
+  },
+  "3": {
+   "up": [
+    "You ride the Gulf of Olbia like a Sardinian now, {mynum}! Ajò!",
+    "Take that trophy and I am building you a custom carbon fin free!",
+    "Efisio, Marta, and me are shouting loud from the stone quay!",
+    "Best company on the main street all summer.",
+    "My alley workshop is always open when you are in Sardinia."
+   ],
+   "flat": [
+    "Take five minutes off the clock. Good espresso waits for nobody.",
+    "Any time you cross the Mediterranean again, call me first.",
+    "You kept your grace in the wildest wind on tour.",
+    "Sit down — tell me how the outside buoy felt today.",
+    "Good having a real friend on the quay."
+   ],
+   "down": [
+    "Quay feels quiet once the race trailers roll onto the ferry.",
+    "Sit with me while the lamps come on along the stone.",
+    "Good sharing aperitivo with somebody who gets craft."
+   ],
+   "cold": [
+    "I thought we respected each other more than that.",
+    "Come back when you are ready to talk straight.",
+    "Leave it for tonight."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Harbour is crowded today. Keep moving.",
+    "Busy bench, {mynum}.",
+    "Save the charm for the yacht pier."
+   ],
+   "flat": [
+    "Got engines waiting.",
+    "Yeah.",
+    "Short on time."
+   ],
+   "down": [
+    "Maestrale wind gives everyone a headache. Leave it.",
+    "Long shift at the vice.",
+    "Another day."
+   ],
+   "cold": [
+    "Nothing to say.",
+    "Move along.",
+    "Done here."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "lorenzo_c_mend",
+   "ask": "Clear the air with Lorenzo",
+   "st": -1,
+   "line": "In Sardinia we say what is wrong before the coffee cools. Speak.",
+   "opts": [
+    {
+     "t": "I stepped out of line. Sorry, Lorenzo — fresh start?",
+     "tone": "honest",
+     "fx": {
+      "b": 8,
+      "t": 12
+     },
+     "r": "Lorenzo claps your shoulder once. 'Good. Pride is heavy anyway.'"
+    },
+    {
+     "t": "Let me grab the next round of spritz on the main street.",
+     "cost": 20,
+     "tone": "funny",
+     "fx": {
+      "b": 6,
+      "t": 9
+     },
+     "r": "Lorenzo grins. 'With olives, not peanuts. Deal.'"
+    }
+   ]
+  },
+  {
+   "id": "lorenzo_c_wind",
+   "ask": "Ask Lorenzo how the maestrale hits the course",
+   "st": 0,
+   "line": "Gusts funnel right off the ferries' pier. Lean early, hold steady.",
+   "opts": [
+    {
+     "t": "That saves half a second every lap — grazie",
+     "tone": "honest",
+     "fx": {
+      "b": 5,
+      "t": 4,
+      "xp": {
+       "ride": 6
+      },
+      "edge": {
+       "turn": 0.005
+      }
+     },
+     "r": "Lorenzo winks. 'Read the wind, not the guy beside you.'"
+    },
+    {
+     "t": "Wild wind makes for a way better race",
+     "tone": "bold",
+     "fx": {
+      "b": 5,
+      "t": 3,
+      "pmood": 3
+     },
+     "r": "'Ajò! Spoken like someone who belongs on this gulf,' he laughs."
+    }
+   ]
+  },
+  {
+   "id": "lorenzo_c_scooters",
+   "ask": "Ask about Lorenzo's vintage scooter garage",
+   "st": 1,
+   "line": "Sixty-year-old steel still runs if you treat every bolt with respect.",
+   "opts": [
+    {
+     "t": "Same with a privateer ski — care beats factory money",
+     "tone": "honest",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "know": 1
+     },
+     "r": "Lorenzo taps the table. 'Exactly! You understand metal.'"
+    },
+    {
+     "t": "Ever race one of those scooters down the quay at night?",
+     "tone": "funny",
+     "fx": {
+      "b": 5,
+      "t": 4,
+      "know": 1
+     },
+     "r": "'Only when Bastianu is not looking,' Lorenzo laughs."
+    }
+   ]
+  },
+  {
+   "id": "lorenzo_c_broker",
+   "ask": "Ask why Lorenzo refused to sell his workshop",
+   "st": 2,
+   "line": "A broker wanted a linen boutique in my garage. I handed him a wrench.",
+   "opts": [
+    {
+     "t": "Good — Olbia needs real builders, not another gift shop",
+     "tone": "honest",
+     "fx": {
+      "b": 6,
+      "t": 6,
+      "pmood": 4,
+      "know": 2
+     },
+     "r": "Lorenzo grins fiercely. 'My grandfather laid those granite stones.'"
+    },
+    {
+     "t": "Bet his clean suit did not know what to do with that wrench",
+     "tone": "funny",
+     "fx": {
+      "b": 6,
+      "t": 4,
+      "know": 2
+     },
+     "r": "'He dropped it on his loafer!' Lorenzo laughs loud."
+    }
+   ]
+  },
+  {
+   "id": "lorenzo_c_craft",
+   "ask": "Ask what makes a great carbon race fin",
+   "st": 3,
+   "line": "Sharp enough to hold a gust, gentle enough to let go before it flips.",
+   "opts": [
+    {
+     "t": "Balance over brute force — good life rule too",
+     "tone": "honest",
+     "fx": {
+      "b": 7,
+      "t": 6,
+      "xp": {
+       "wrench": 6
+      },
+      "know": 3
+     },
+     "r": "Lorenzo raises his espresso cup. 'Dai — now go show the gulf.'"
+    },
+    {
+     "t": "Save me a custom pair for next season",
+     "tone": "sweet",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "pmood": 4,
+      "know": 3
+     },
+     "r": "'Already sketching your number on the mould,' Lorenzo smiles."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Good dusk light on the stone street. Keep going.",
+    "You tell a lively story, {mynum}."
+   ],
+   "flat": [
+    "Nice taking a break from engines and chatter.",
+    "Talk away — espresso is fresh."
+   ],
+   "down": [
+    "Long road across Europe, no? Sit and breathe.",
+    "Grazie for listening to an old mechanic rant."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! Almost spilled my espresso down my shirt!",
+    "Marta needs to hear that one tonight!"
+   ],
+   "flat": [
+    "Sharp! Dry as Sardinian white wine.",
+    "Earned a genuine laugh with that."
+   ],
+   "down": [
+    "Okay, that blew the clouds off my head. Grazie.",
+    "Not bad for a tired afternoon."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Ajò!! First between the piers! You tore the maestrale apart!",
+   "What a finish! The whole main street is buying you drinks tonight!"
+  ],
+  "pod": [
+   "Podium in Olbia! Clean steel nerve in wild Mediterranean chop!",
+   "You rode past factory budgets on pure touch — bravo!"
+  ],
+  "pts": [
+   "Solid points in brutal harbour wind. Hold your head high.",
+   "Smart, clean laps when half the grid got bounced wide."
+  ],
+  "back": [
+   "The maestrale humbles champions too. Keep your chin up.",
+   "Tough heat on the gulf. Espresso first, then on to Hungary."
+  ],
+  "dnf": [
+   "Cheeky engine picking today to stop! Bring it by my bench.",
+   "Brutal luck on the hardware. Your pace was real."
+  ],
+  "crash": [
+   "Hard slap off that cross-wake! Glad you walked up the stone steps.",
+   "Carbon fixes easy — sit down and let your ribs rest."
+  ]
+ },
+ "beats": [
+  {
+   "id": "lorenzo_fin",
+   "k": "lorenzo",
+   "title": "Hand-Filed Bite",
+   "at": "quay",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "when": {
+    "b": 12
+   },
+   "scene": [
+    {
+     "bg": "quay",
+     "light": "day",
+     "who": [
+      [
+       "lorenzo",
+       "up"
+      ]
+     ],
+     "shot": "Lorenzo kneels beside a ski trailer on the Molo Brin stone quay in bright Mediterranean daylight, holding up a fine steel file and grinning.",
+     "say": [
+      [
+       "lorenzo",
+       "Your sponson edge has a tiny burr. Five minutes and you turn sharper."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Let Lorenzo dress the sponson edges",
+     "tone": "honest",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "xp": {
+       "wrench": 6
+      },
+      "edge": {
+       "turn": 0.006
+      },
+      "wear": -8,
+      "mem": "Let him hand-file the sponson edges along the Olbia quay"
+     },
+     "r": "Ten quiet strokes with the file and the trailing edge feels razor crisp."
+    },
+    {
+     "t": "Bring him two espressos and talk Mediterranean setups",
+     "cost": 8,
+     "tone": "sweet",
+     "fx": {
+      "b": 7,
+      "t": 5,
+      "pmood": 5,
+      "xp": {
+       "ride": 4
+      },
+      "mem": "Shared dockside espressos while talking Sardinian chop setups"
+     },
+     "r": "Lorenzo beams. 'Good coffee unlocks every secret in my garage.'"
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "lorenzo_t_calm",
+   "text": "Ferry just cleared and the basin went smooth. Go get two clean laps.",
+   "opts": [
+    {
+     "t": "Launching right now — grazie!",
+     "tone": "bold",
+     "fx": {
+      "b": 3,
+      "xp": {
+       "ride": 4
+      }
+     }
+    },
+    {
+     "t": "Owe you an espresso on the main street",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "x": "Still turning wrenches in his Olbia alley, with a long list for race fins.",
+   "card": {
+    "lines": [
+     "Lorenzo keeps a framed Olbia race programme right above his scooter lift."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,421 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Welcome to the desert, {mynum}. Sun's loud, water's fast.",
+    "Clean hull lines — who sprayed your trim?",
+    "Watch the crosswind off the canyon after two. It bites."
+   ],
+   "flat": [
+    "Checking scoresheets before the channel fills up.",
+    "Heat makes every engine lazy if you don't jet for it.",
+    "Hey. Big week on the lake."
+   ],
+   "down": [
+    "Clear-coat flashed too fast in dry wind. Sanding it again.",
+    "Half these tourists think the channel is bumper cars.",
+    "Long morning on the ramp."
+   ],
+   "cold": [
+    "Paint mask's going on. Later.",
+    "Not right now.",
+    "Busy with a hull."
+   ]
+  },
+  "1": {
+   "up": [
+    "Hey, {mynum}! Looked sharp warming up out by the cove.",
+    "Tamsin says you've got nerve. Out here that's high praise.",
+    "Want metal flake on that bow before finals? Say the word."
+   ],
+   "flat": [
+    "Breeze is turning right on schedule.",
+    "Grab shade while you can — noon's brutal on the gravel.",
+    "Good seeing a real racer instead of a poseur."
+   ],
+   "down": [
+    "Generator noise gives me a headache by Thursday every year.",
+    "Old friend broke a hull on the ramp. Hate seeing good work split.",
+    "Too dry even for me today."
+   ],
+   "cold": [
+    "Short on time before judging.",
+    "Later, okay?",
+    "Need ten minutes quiet."
+   ]
+  },
+  "2": {
+   "up": [
+    "There's my pick for Sunday! Water fits your style.",
+    "Saved you a cold lemonade in the cooler behind the booth.",
+    "Earl won't stop bragging about how clean you hold a line."
+   ],
+   "flat": [
+    "Pull up a chair. How's the head heading into the finale?",
+    "Quiet minute before the bridge lights come on.",
+    "Good to see you, {mynum}."
+   ],
+   "down": [
+    "Glad you wandered over. Half this crowd only talks money.",
+    "Boots full of sand and hands smell like thinner. Finale week.",
+    "Tired of watching rich kids buy speed they can't steer."
+   ],
+   "cold": [
+    "Let's take a breath before we talk.",
+    "Not right now.",
+    "Give me space."
+   ]
+  },
+  "3": {
+   "up": [
+    "You belong on this lake, {mynum} — riding canyon chop like home.",
+    "Take that trophy and I'm laying gold flake on your plate free.",
+    "Tamsin, Earl, and me agree — you brought fire to Copper Cove.",
+    "Bridge lights will look killer off your wake tonight.",
+    "Best week I've had on this shore in five seasons."
+   ],
+   "flat": [
+    "Shade's good, drinks are cold, and the lake is all yours.",
+    "Any time you're back in the desert, my bay door's open.",
+    "You kept your cool through the loudest week of the year.",
+    "Sit down — tell me what you think of the channel.",
+    "Good having you in town."
+   ],
+   "down": [
+    "Finale week feels bittersweet once the tents come down.",
+    "Sit with me a minute while the mesas go purple.",
+    "Good sharing a quiet sunset with somebody who gets it."
+   ],
+   "cold": [
+    "Thought we had more respect between us.",
+    "We'll talk once you're ready to shoot straight.",
+    "Leave it for now."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Channel's crowded today. Watch your bow.",
+    "Paint booth's closed.",
+    "Save the talk for the start line."
+   ],
+   "flat": [
+    "Got hulls drying. Step back.",
+    "Yeah.",
+    "Busy."
+   ],
+   "down": [
+    "Hot afternoon. Not in the mood.",
+    "Keep walking.",
+    "Leave it."
+   ],
+   "cold": [
+    "Nothing to say.",
+    "Move along.",
+    "Done here."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "bree_c_mend",
+   "ask": "Clear the air with Bree",
+   "st": -1,
+   "line": "Desert's too hot for games. If we're square, say it plain.",
+   "opts": [
+    {
+     "t": "I spoke out of turn. We're square if you are.",
+     "tone": "honest",
+     "fx": {
+      "b": 8,
+      "t": 12
+     },
+     "r": "Bree nods once and offers a paint-flecked hand. 'Fair enough.'"
+    },
+    {
+     "t": "Let me grab the next round of cold drinks.",
+     "cost": 10,
+     "tone": "funny",
+     "fx": {
+      "b": 6,
+      "t": 9
+     },
+     "r": "Bree grins. 'Ice cold, no excuses.'"
+    }
+   ]
+  },
+  {
+   "id": "bree_c_wind",
+   "ask": "Ask Bree how canyon wind hits the course",
+   "st": 0,
+   "line": "Glass at dawn fools everyone. By two the canyon crosswind bites turn two.",
+   "opts": [
+    {
+     "t": "Worth a full second a lap — thank you",
+     "tone": "honest",
+     "fx": {
+      "b": 5,
+      "t": 4,
+      "xp": {
+       "ride": 6
+      },
+      "edge": {
+       "turn": 0.006
+      }
+     },
+     "r": "Bree grins. 'Use it before the works teams figure it out.'"
+    },
+    {
+     "t": "I love ugly water — separates the real riders",
+     "tone": "bold",
+     "fx": {
+      "b": 5,
+      "t": 3,
+      "pmood": 3
+     },
+     "r": "'Now you're talking like a local,' Bree laughs."
+    }
+   ]
+  },
+  {
+   "id": "bree_c_paint",
+   "ask": "Ask about Bree's custom-hull paintwork",
+   "st": 1,
+   "line": "Started spraying flake outside Parker at nineteen. Hulls should stand out.",
+   "opts": [
+    {
+     "t": "Real craft. Half the grid looks sterile.",
+     "tone": "sweet",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "know": 1
+     },
+     "r": "Bree beams. 'Finally somebody with eyes.'"
+    },
+    {
+     "t": "Ever sneak a lucky mark under the clear-coat?",
+     "tone": "funny",
+     "fx": {
+      "b": 5,
+      "t": 4,
+      "know": 1
+     },
+     "r": "'Every single hull I've ever sprayed,' Bree winks."
+    }
+   ]
+  },
+  {
+   "id": "bree_c_bridge",
+   "ask": "Ask what Bree watches when judging freestyle",
+   "st": 2,
+   "line": "Commitment. Hold form in the air and land pointed straight down channel.",
+   "opts": [
+    {
+     "t": "Same thing wins closed-course motos",
+     "tone": "honest",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "xp": {
+       "flow": 5
+      },
+      "know": 2
+     },
+     "r": "Bree taps her stopwatch. 'Clean nerve beats noise every time.'"
+    },
+    {
+     "t": "Remind me not to fake a landing near you",
+     "tone": "funny",
+     "fx": {
+      "b": 5,
+      "pmood": 3,
+      "know": 2
+     },
+     "r": "'Oh, I'd deduct two full points on principle,' Bree laughs."
+    }
+   ]
+  },
+  {
+   "id": "bree_c_stay",
+   "ask": "Ask why Bree stayed by the lake",
+   "st": 3,
+   "line": "Turned down a Phoenix shop job. One week off the lake and I couldn't breathe.",
+   "opts": [
+    {
+     "t": "I get that — Miami's bay has the same pull",
+     "tone": "honest",
+     "fx": {
+      "b": 7,
+      "t": 6,
+      "pmood": 4,
+      "know": 3
+     },
+     "r": "Bree nods slowly, watching the glare soften across Copper Cove."
+    },
+    {
+     "t": "Good thing you stayed — this shore needs you",
+     "tone": "sweet",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "know": 3
+     },
+     "r": "'Tell Tamsin that next time she docks my radio,' Bree grins."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Red rock at sunset hits different with engines across the cove.",
+    "You've got a good ear for a racer."
+   ],
+   "flat": [
+    "Finale week brings every character on earth to one gravel shore.",
+    "Nice to slow down for five minutes."
+   ],
+   "down": [
+    "Dry heat drains you faster than you notice. Drink water.",
+    "Thanks for hearing me out."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! Almost choked on my lemonade.",
+    "Careful, Tamsin's going to put you on the loudspeaker."
+   ],
+   "flat": [
+    "Good one. Dry as the desert.",
+    "Earned a grin with that."
+   ],
+   "down": [
+    "Okay, that helped. Thanks.",
+    "Not bad for finale-week nerves."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "You tore the desert up! Cleanest win on this lake in years!",
+   "Gold flake on your plate, on the house — you earned it!"
+  ],
+  "pod": [
+   "Podium at Havasu! Nothing hits sweeter than desert hardware.",
+   "Fast, clean, and fearless through the afternoon wind."
+  ],
+  "pts": [
+   "Solid finish on the toughest lake of the season. Hold your head high.",
+   "Good grit out there — that chop chewed up half the field."
+  ],
+  "back": [
+   "Lake Havasu bites everyone once. You rode it honest.",
+   "Tough draw on the chop. Grab some shade and reset."
+  ],
+  "dnf": [
+   "Hate seeing a ski quit in desert heat. You'll come back meaner.",
+   "Rough mechanical — nothing you could do from the bars."
+  ],
+  "crash": [
+   "Hard hit! Sit in shade and drink water before checking the hull.",
+   "You took that spill like granite. Glad you're alright."
+  ]
+ },
+ "beats": [
+  {
+   "id": "bree_flake",
+   "k": "bree",
+   "title": "Desert Flake",
+   "at": "coppercove",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "when": {
+    "b": 12
+   },
+   "scene": [
+    {
+     "bg": "coppercove",
+     "light": "day",
+     "who": [
+      [
+       "bree",
+       "up"
+      ]
+     ],
+     "shot": "Bree standing beside a shaded canopy at Copper Cove in bright desert sun, holding a small paint tin and brush, smiling.",
+     "say": [
+      [
+       "bree",
+       "Got ten minutes? Let me stripe a lucky gold line on your bow."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Let Bree paint the stripe",
+     "tone": "sweet",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "pmood": 5,
+      "fol": 450,
+      "mem": "Let her hand-paint a lucky desert-gold stripe on the hull"
+     },
+     "r": "One steady stroke and the bow flashes under the Arizona sun."
+    },
+    {
+     "t": "Trade setup tips while she mixes the flake",
+     "tone": "honest",
+     "fx": {
+      "b": 5,
+      "t": 4,
+      "xp": {
+       "wrench": 5,
+       "ride": 4
+      }
+     },
+     "r": "Good company and sharp lake intel all in one shot."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "bree_t_wind",
+   "text": "Wind just dropped flat across Copper Cove. Best shakedown water all day.",
+   "opts": [
+    {
+     "t": "Heading to the ramp now!",
+     "tone": "bold",
+     "fx": {
+      "b": 3,
+      "xp": {
+       "ride": 4
+      }
+     }
+    },
+    {
+     "t": "Thanks for the heads-up, Bree",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "x": "Still painting desert flake by Copper Cove and judging bridge landings.",
+   "card": {
+    "lines": [
+     "Bree hangs a photo of your Havasu hull right beside Earl's old plate."
+    ]
+   }
+  }
+ ]
+}

@@ -28,6 +28,13 @@ export const PACK_FILES = ['city', 'sets', 'people', 'street', 'runs', 'radio', 
 // Panel kinds that are drawn by the interface and never photographed.
 const DRAWN = new Set(['black', 'phone', 'ring', 'card']);
 export const PHOTO_KINDS = new Set(['photo', 'pov']);
+// Engine-owned route sets, route reads, queued encounter ids, and ending sub-ids (matched to src/tour/branch.js BR_ENGINE).
+export const BRANCH_ENGINE = {
+  sets: ['g3:leak', 'g3:ult', 'g3:honest', 'g4:fix', 'g4:cross', 'g4:miss', 'g4:clean', 'g5:crown', 'g5:phantom', 'g5:fall', 'g5:burn'],
+  reads: ['g1:vos', 'g1:boyd', 'g1:indie', 'g2:expose', 'g3:leak', 'g3:ult', 'g3:honest', 'g4:fix', 'g4:cross', 'g4:miss', 'g4:clean', 'g5:crown', 'g5:phantom', 'g5:fall', 'g5:burn'],
+  queues: ['enc_lane_vos', 'enc_lane_boyd', 'enc_lane_indie'],
+  subs: {crown: ['champ', 'witness', 'long'], phantom: ['owned', 'freight', 'book', 'envelope'], fall: ['indicted', 'baylost', 'sold'], burn: ['gone']},
+};
 
 export const h10 = s => createHash('sha256').update(s).digest('hex').slice(0, 10);
 const clone = x => x === undefined ? undefined : JSON.parse(JSON.stringify(x));
@@ -348,7 +355,7 @@ function broader(a, b) {
     if (k === 'wear') continue;
     if (!(k in (b || {}))) return false;
     const bv = b[k];
-    if (['wd', 'dow', 'leg'].includes(k)) {
+    if (['wd', 'dow', 'leg', 'faction'].includes(k)) {
       const A = arr(v), B = arr(bv);
       if (!B.every(x => A.includes(x))) return false;
     } else if (JSON.stringify(v) !== JSON.stringify(bv)) return false;
@@ -773,6 +780,12 @@ export function compile({dir = DEFAULT_DIR, out = null, lib = null, stats = fals
     if (M.youngOf(id)) o.young = true;
     if (p.shield) o.shield = p.shield;
     if (p.town) o.town = p.town;
+    // The consequence spine's fields, for the live lines: what they want (agenda, else the older ambition), what earns
+    // their time, what draws them in and what ends a conversation.
+    if (p.agenda || p.ambition) o.agenda = p.agenda || p.ambition;
+    if (p.gate) o.gate = p.gate;
+    if (p.turnOn) o.turnOn = p.turnOn;
+    if (p.dealbreaker) o.dealbreaker = p.dealbreaker;
     (talkcast[c] ||= {})[id] = JSON.parse(JSON.stringify(o));
   }
   if (out) {

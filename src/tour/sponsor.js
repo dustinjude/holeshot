@@ -73,13 +73,15 @@ function sponsorWeekend(res){
   // Contingency claims: Halyard's podium and win money, Fathom's holeshot and pole.
   const cl0=S.claims.length,H=SP("halyard"),Fa=SP("fathom");
   if(S.spon.halyard&&podium)FX.claim({id:"halyard_"+S.leg,t:"Halyard contingency",amt:b==="win"?H.win:H.pod});
-  if(S.spon.fathom&&res.holeshot)FX.claim({id:"fathom_hs_"+S.leg,t:"Fathom holeshot bonus",amt:Fa.holeshot});
+  if(S.spon.fathom&&(res.holeshot||res.hs1))FX.claim({id:"fathom_hs_"+S.leg,t:"Fathom holeshot bonus",amt:Fa.holeshot});
   if(S.spon.fathom&&res.qual===1)FX.claim({id:"fathom_pole_"+S.leg,t:"Fathom pole bonus",amt:Fa.pole});
   if(S.claims.length>cl0){if(S.pp.rory&&S.pp.rory.t>=60){for(const c of S.claims)claimFile(c);log("Rory files the claims himself.")}else pq("claims")}
   // Fathom wants one viral-quality clip every two rounds.
   if(S.spon.fathom&&rnd()-(K6().viral||S.spon.fathom.r0||(S.spon.fathom.r0=rnd()))>=2){FX.spm(-5);K6().viral=rnd()}
-  // Northwake: top 5 in the standings after Daytona.
-  const N=SP("northwake");if(S.leg===N.after&&tab().pos&&tab().pos<=N.top)flagSet("tr_northwake_offer");
+  // Northwake: top 5 in the standings after Daytona; top 3 by Toba earns next season's lead-ride offer.
+  const N=SP("northwake");
+  if(S.leg===N.after&&tab().pos&&tab().pos<=N.top)flagSet("tr_northwake_offer");
+  if(N.lead&&S.leg===N.lead.by&&tab().pos&&tab().pos<=N.lead.pos)flagSet("tr_northwake_lead");
 }
 // The Sunday-night choice: file them now (it takes the slot) or leave them for later in Bank.
 EV.claims=()=>{const open=S.claims.filter(c=>c.open);if(!open.length)return;

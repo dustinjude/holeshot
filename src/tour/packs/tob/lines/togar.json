@@ -523,6 +523,8 @@
     {
      "t": "Take the moto-2 band",
      "tone": "cool",
+     "need": {"route": ["g4:-", "g4:fix", "g4:miss"]},
+     "why": "The book doesn't deal with you anymore.",
      "fx": {"flag": "tob_band", "band": {"lo": 6, "hi": 9, "moto": 2, "fee": 15000}, "b": 4, "bk": {"togar": -6}},
      "remember": "togar",
      "r": "Teo shakes your hand like a man sorry for you both. Togar puts his guitar away."

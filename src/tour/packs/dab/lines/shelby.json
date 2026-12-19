@@ -1,0 +1,428 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Welcome to Atlantic shore break, {mynum}. Keep your nose high!",
+    "Clean fiberglass on that hull — hope the sandbar leaves it pretty.",
+    "Watch the third wave in the set. That is the one that bites."
+   ],
+   "flat": [
+    "Waiting for the resin to kick before the afternoon wind rises.",
+    "Cody told me you do not flinch in ugly water.",
+    "Hey. Big surf rolling into Daytona today."
+   ],
+   "down": [
+    "Salt air eats every bearing in my van twice a year.",
+    "Three cracked noses before noon. Surf is winning today.",
+    "Long week on hard sand."
+   ],
+   "cold": [
+    "Mask going on. Catch you later.",
+    "Not right now.",
+    "Glass work does not wait."
+   ]
+  },
+  "1": {
+   "up": [
+    "Hey, {mynum}! Saw you punch clean through the inside wall!",
+    "Walt says you actually helped shore up his seawall. Good people.",
+    "Pull up a bucket — cold tea in the cooler behind my seat."
+   ],
+   "flat": [
+    "Bar tide shifts at two. Timing gets cleaner after that.",
+    "Good seeing a rider who respects fiberglass.",
+    "How is the hull holding up?"
+   ],
+   "down": [
+    "Shop landlord bumped the riverfront lease quote again. Figures.",
+    "Fiberglass itch up to my elbows today.",
+    "Atlantic looks mean even for April."
+   ],
+   "cold": [
+    "Need ten minutes to finish this patch.",
+    "Later, {mynum}.",
+    "Short on time right now."
+   ]
+  },
+  "2": {
+   "up": [
+    "There is my favorite wave-jumper! Surf fits your nerve!",
+    "Saved you a spot at Gator's Rest if your arms survive practice.",
+    "Cody and me agree — you are built for rough beach starts."
+   ],
+   "flat": [
+    "How are the shoulders after punching that shore break?",
+    "River breeze feels sweet after ten hours on bright sand.",
+    "Good seeing you, {mynum}."
+   ],
+   "down": [
+    "Glad you drifted over. Half these factory guys think tape fixes glass.",
+    "Long stretch since dawn patrol at the jetty.",
+    "Big Sunday ahead — keep your weight back over the crest."
+   ],
+   "cold": [
+    "Let us cool off before we talk.",
+    "Not tonight.",
+    "Give me space."
+   ]
+  },
+  "3": {
+   "up": [
+    "You ride Atlantic surf like you grew up by Ponce Inlet, {mynum}!",
+    "Take that Surf Bowl and I am glassing a custom fin just for you!",
+    "Walt, Cody, and me are cheering loud from the hard sand!",
+    "Best energy on this beach all spring.",
+    "My van bay is always open if you crack a rail."
+   ],
+   "flat": [
+    "Grab a chair off the sand and breathe for five minutes.",
+    "Any time you haul up I-95, stop by my bay.",
+    "You held your nerve through proper Florida surf.",
+    "Tell me how the inlet bar felt this morning.",
+    "Good having a real one in town."
+   ],
+   "down": [
+    "Beach always feels empty once the race haulers pull off the sand.",
+    "Sit with me while the lighthouse sweeps the inlet.",
+    "Good sharing a quiet river sunset."
+   ],
+   "cold": [
+    "Thought we shot straight with each other.",
+    "Come back when you want to talk plain.",
+    "Leave it for now."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Resin is kicking off fast. Step back.",
+    "Busy van today, {mynum}.",
+    "Save the beach talk."
+   ],
+   "flat": [
+    "Got glass curing.",
+    "Yeah.",
+    "Move along."
+   ],
+   "down": [
+    "Humidity ruined two coats already. Not now.",
+    "Long morning at the jetty.",
+    "Leave it."
+   ],
+   "cold": [
+    "Sander is going back on.",
+    "Nothing to say.",
+    "Busy."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "shelby_c_mend",
+   "ask": "Clear the air with Shelby",
+   "st": -1,
+   "line": "No point leaving rough edges. Sand it flat and say it plain.",
+   "opts": [
+    {
+     "t": "I handled that wrong. We good if you are?",
+     "tone": "honest",
+     "fx": {
+      "b": 8,
+      "t": 12
+     },
+     "r": "Shelby taps her fist to yours. 'Smooth glass. Forget it.'"
+    },
+    {
+     "t": "First basket of fried shrimp at Gator's Rest is on me.",
+     "cost": 18,
+     "tone": "funny",
+     "fx": {
+      "b": 6,
+      "t": 9
+     },
+     "r": "Shelby laughs. 'Extra hot sauce and you are forgiven.'"
+    }
+   ]
+  },
+  {
+   "id": "shelby_c_break",
+   "ask": "Ask Shelby how to time the Daytona shore break",
+   "st": 0,
+   "line": "Count three heavy rollers, then pin it in the lull. Never hesitate.",
+   "opts": [
+    {
+     "t": "Simple, clean, saves a yard of water — thank you",
+     "tone": "honest",
+     "fx": {
+      "b": 5,
+      "t": 4,
+      "xp": {
+       "ride": 6
+      },
+      "edge": {
+       "launch": 0.005
+      }
+     },
+     "r": "Shelby grins. 'Surf punishes second thoughts. Commit and fly.'"
+    },
+    {
+     "t": "Big surf is way more fun than flat lake laps anyway",
+     "tone": "wild",
+     "fx": {
+      "b": 5,
+      "t": 3,
+      "pmood": 4
+     },
+     "r": "'Hell yeah,' Shelby laughs. 'Now you sound like coastal Florida.'"
+    }
+   ]
+  },
+  {
+   "id": "shelby_c_shape",
+   "ask": "Ask how Shelby got into shaping boards and hulls",
+   "st": 1,
+   "line": "Shaped a twin-fin in my dad's carport at seventeen. Sold it same week.",
+   "opts": [
+    {
+     "t": "Building speed with your own hands beats buying it",
+     "tone": "honest",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "know": 1
+     },
+     "r": "Shelby beams. 'You feel every line you carve when you shaped it.'"
+    },
+    {
+     "t": "Ever sneak surfboard rails onto a race hull?",
+     "tone": "funny",
+     "fx": {
+      "b": 5,
+      "t": 4,
+      "know": 1
+     },
+     "r": "'Only on Cody's,' she winks. 'Do not tell scrutineering.'"
+    }
+   ]
+  },
+  {
+   "id": "shelby_c_shop",
+   "ask": "Ask about Shelby's riverfront shop plans",
+   "st": 2,
+   "line": "Looking at a tin bay off the Halifax. Real roof, real rack, zero salt.",
+   "opts": [
+    {
+     "t": "You have earned four walls and a dry floor",
+     "tone": "sweet",
+     "fx": {
+      "b": 6,
+      "t": 6,
+      "pmood": 4,
+      "know": 2
+     },
+     "r": "Shelby nods slow, smiling out over the river pilings."
+    },
+    {
+     "t": "Send me the address once it opens — I will bring Miami hulls",
+     "tone": "bold",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "know": 2
+     },
+     "r": "'First patch is on the house, {mynum},' Shelby grins."
+    }
+   ]
+  },
+  {
+   "id": "shelby_c_inlet",
+   "ask": "Ask why Shelby starts every morning at Ponce Inlet",
+   "st": 3,
+   "line": "Lighthouse glow and empty sets before trucks hit sand. Resets my head.",
+   "opts": [
+    {
+     "t": "Best way to remember why we love water in the first place",
+     "tone": "honest",
+     "fx": {
+      "b": 7,
+      "t": 6,
+      "xp": {
+       "flow": 6
+      },
+      "know": 3
+     },
+     "r": "Shelby raises her coffee mug. 'Exactly. Keep it pure.'"
+    },
+    {
+     "t": "Save me a spot on the jetty next dawn patrol",
+     "tone": "sweet",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "pmood": 4,
+      "know": 3
+     },
+     "r": "'Bring warm coffee and zero excuses,' Shelby laughs."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "River air and good stories — hard to beat Daytona dusk.",
+    "Go on, I am all ears."
+   ],
+   "flat": [
+    "Good taking a breather off the hard sand.",
+    "Always room on the tailgate for a real chat."
+   ],
+   "down": [
+    "Surf beats up your ribs faster than you feel it. Rest up.",
+    "Thanks for hearing me out."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! Nearly tipped my resin cup laughing!",
+    "Careful, Walt is going to steal that line for his motel."
+   ],
+   "flat": [
+    "Dry as beach sand. I respect it.",
+    "Earned a real grin with that."
+   ],
+   "down": [
+    "Okay, that knocked the clouds right back. Thanks.",
+    "Good line for a long afternoon."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "You owned the Atlantic break!! Cleanest holeshot off Daytona sand!",
+   "Not a scratch on the bow and first to the flag! Unbelievable!"
+  ],
+  "pod": [
+   "Podium in the Surf Bowl! That break ate half the pros alive!",
+   "Pure commitment through the rollers — well earned!"
+  ],
+  "pts": [
+   "Points in heavy Daytona surf is a badge of honour. Well ridden.",
+   "Solid composure out there when the tide stacked up."
+  ],
+  "back": [
+   "Atlantic shore break humbles everyone once. Hull is whole — next round.",
+   "Rough sets out there today. Grab shrimp and shake it out."
+  ],
+  "dnf": [
+   "Brutal mechanical in the salt. Bring it by my van and we will check it.",
+   "Surf takes no prisoners. You were flying before it quit."
+  ],
+  "crash": [
+   "Heavy pitch-pole! Glad you walked up the beach under your own power.",
+   "Cracked glass I can fix in an hour — glad you are alright!"
+  ]
+ },
+ "beats": [
+  {
+   "id": "shelby_inlet",
+   "k": "shelby",
+   "title": "Bar Timing",
+   "at": "inlet",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "when": {
+    "b": 12
+   },
+   "scene": [
+    {
+     "bg": "inlet",
+     "light": "day",
+     "who": [
+      [
+       "shelby",
+       "up"
+      ]
+     ],
+     "shot": "Shelby stands on the rock jetty at Ponce Inlet in bright morning light, pointing out at standing waves on the bar, smiling toward the camera.",
+     "say": [
+      [
+       "shelby",
+       "Watch the gap right after wave three. Time it with me twice."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Count the sets and drill the timing with Shelby",
+     "tone": "honest",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "xp": {
+       "ride": 6,
+       "flow": 4
+      },
+      "edge": {
+       "launch": 0.006
+      },
+      "mem": "Timed the Ponce Inlet standing sets together off the jetty"
+     },
+     "r": "Ten minutes later the break looks slow and readable. Shelby grins."
+    },
+    {
+     "t": "Help check your hull rails back at her van",
+     "tone": "sweet",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "xp": {
+       "wrench": 6
+      },
+      "wear": -10,
+      "mem": "Tuned up the hull rails together out of her inlet van"
+     },
+     "r": "She smooths two hairline nicks for free and hands you cold tea."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "shelby_t_tide",
+   "text": "Incoming tide just cleaned up the shore break. Best practice window now.",
+   "opts": [
+    {
+     "t": "Warming the ski right now — thanks Shelby!",
+     "tone": "bold",
+     "fx": {
+      "b": 3,
+      "xp": {
+       "ride": 4
+      }
+     }
+    },
+    {
+     "t": "Owe you a sweet tea for that tip",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "x": "Opened her own bright shaping and hull bay right off the Halifax River.",
+   "card": {
+    "lines": [
+     "Shelby hung a snapped race fin from Daytona right above her shaping rack."
+    ]
+   }
+  }
+ ]
+}

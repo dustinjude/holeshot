@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#071824" />
+  <title>HOLESHOT · Biscayne Bay</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <canvas id="gl"></canvas>
+  <canvas id="ov"></canvas>
+  <div id="sceneCurtain" class="scene-curtain" hidden></div>
+
+  <!-- ==================== STEP 1: MIAMI WATERFRONT HUD ==================== -->
+  <div id="worldHud">
+    <div class="w-top">
+      <div class="w-top-left">
+        <div id="wZone" class="w-zone">THE BASIN · HOME PIER</div>
+        <button id="wObjBtn" class="w-obj" type="button">
+          <span class="w-star">★</span>
+          <span id="wObjTxt">Meet Nico at the Basin Pier · Dawn Duel</span>
+        </button>
+      </div>
+      <div class="w-top-right">
+        <button id="wPhoneBtn" class="w-phone-btn" type="button">
+          <span class="w-dot" id="wPhoneDot"></span>
+          <span class="w-phone-lbl">PHONE</span>
+          <span id="wPhoneMeta" class="w-phone-meta">D1 · DAWN · $6,000</span>
+        </button>
+        <div class="w-top-btns">
+          <button id="wHomeBtn" class="w-home-btn" type="button">HOME</button>
+          <button id="wLocBtn" class="w-loc-btn" type="button">SANDBAR</button>
+          <button id="wCruiseBtn" class="w-cruise-btn" type="button">CRUISE</button>
+          <button id="wRaceBtn" class="w-race-btn" type="button">RACE</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="wPerf" class="perf-pill w-perf">60 FPS · 0 DRW</div>
+
+    <!-- Transient World Action Toast (Sandbar Arrival, Tiki Champagne Round, DJ Lighting Flip) -->
+    <div id="wToast" class="w-toast" hidden></div>
+    <button id="wSmsBanner" class="w-sms-banner" type="button" hidden>
+      <span class="w-sms-pill">SMS</span>
+      <span id="wSmsFrom" class="w-sms-from"></span>
+      <span id="wSmsText" class="w-sms-text"></span>
+    </button>
+    <div id="wDeltaStack" class="w-delta-stack" aria-live="polite"></div>
+
+    <!-- Bottom Context Action Pill (when near an NPC, docked ski, or waterfront hotspot) -->
+    <div id="wCtxWrap" class="w-ctx-wrap" hidden>
+      <button id="wCtxBtn" class="w-ctx-btn" type="button">
+        <span id="wCtxTitle" class="w-ctx-title">Talk to Nico</span>
+        <span id="wCtxSub" class="w-ctx-sub">Factory Rival · Altamar Marine</span>
+      </button>
+    </div>
+
+    <!-- Floating Virtual Joystick Visual (appears under left thumb while walking) -->
+    <div id="wJoy" class="w-joy" hidden>
+      <div id="wJoyKnob" class="w-joy-knob"></div>
+    </div>
+  </div>
+
+  <!-- ==================== OPEN-BAY 3D BISCAYNE CRUISE HUD ==================== -->
+  <div id="cruiseHud" hidden>
+    <div class="c-top">
+      <div class="c-speed-box">
+        <span class="c-k">BISCAYNE FREE-ROAM</span>
+        <div class="c-mph-row"><b id="cMph">42</b><small>MPH</small><span id="cAir" class="c-air" hidden>AIR 14 FT</span></div>
+        <div class="c-boost-track"><div id="cBoostFill" class="c-boost-fill"></div></div>
+      </div>
+      <div class="c-top-right">
+        <div class="c-top-row">
+          <button id="cPassBtn" class="c-pill is-pass" type="button">PASS: VALE ▾</button>
+          <button id="cTimeBtn" class="c-pill" type="button">NOON</button>
+        </div>
+        <div class="c-top-row">
+          <button class="c-dock-chip is-pink" data-dock="home" type="button">HOME</button>
+          <button class="c-dock-chip" data-dock="basin" type="button">BASIN</button>
+          <button class="c-dock-chip is-gold" data-dock="sandbar" type="button">SANDBAR</button>
+          <button class="c-dock-chip is-grn" data-dock="stiltsville" type="button">STILTS</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="cPassBar" class="c-pass-bar" hidden></div>
+    <div id="cFlash" class="c-flash" hidden>BIG AIR · 18 FT · +$219!</div>
+    <div id="cPerf" class="perf-pill w-perf">60 FPS · 0 DRW</div>
+
+    <div id="cDockWrap" class="c-dock-wrap" hidden>
+      <button id="cDockBtn" class="c-dock-btn" type="button">
+        <span id="cDockTitle" class="w-ctx-title">DOCK AT HAULOVER SANDBAR</span>
+        <span id="cDockSub" class="w-ctx-sub">Step ashore onto the walkable 3D deck</span>
+      </button>
+    </div>
+
+    <button id="cTurboBtn" class="c-turbo-btn" type="button">TURBO</button>
+    <div class="c-steer-hint">HOLD LEFT / RIGHT TO CARVE · HIT GOLD RAMPS FOR BIG AIR</div>
+  </div>
+
+  <!-- In-World 3D Dialogue Card (keeps top 64% open for 3D photoreal character close-up!) -->
+  <div id="talkSheet" class="talk-sheet" hidden>
+    <div class="talk-head">
+      <div>
+        <div id="talkName" class="talk-name">Nico Altamar</div>
+        <div id="talkRole" class="talk-role">Factory Rival · Altamar Marine</div>
+      </div>
+      <div class="talk-head-r">
+        <div id="talkStats" class="talk-stats"></div>
+        <button id="talkClose" class="btn-sm" type="button">✕</button>
+      </div>
+    </div>
+    <p id="talkLine" class="talk-line"></p>
+    <div id="talkOpts" class="talk-opts"></div>
+  </div>
+
+  <!-- Written Story Cutscene / Inland Scene Modal -->
+  <div id="storySheet" class="modal-backdrop" hidden>
+    <div class="modal-card story-card">
+      <div class="story-top">
+        <div>
+          <div id="storyEye" class="eyebrow">DAY 1 · DAWN</div>
+          <h2 id="storyTitle">Glass</h2>
+          <div id="storyPlace" class="story-place">The Basin · Biscayne Bay</div>
+        </div>
+        <button id="storyClose" class="btn-sm" type="button">✕</button>
+      </div>
+      <div id="storyBody" class="story-body"></div>
+      <div id="storyChoices" class="story-choices"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Up South Beach Phone -->
+  <div id="phoneSheet" class="phone-backdrop" hidden>
+    <div class="phone-card">
+      <div class="phone-head">
+        <div>
+          <div class="eyebrow">HOLESHOT PHONE · MIAMI</div>
+          <div id="phoneHeadMeta" class="phone-meta">Day 1 · Morning · $6,000</div>
+        </div>
+        <div class="phone-head-actions">
+          <button id="phSoundBtn" class="ph-sound-btn" type="button" aria-label="Toggle Sound">🔊</button>
+          <button id="phoneClose" class="btn-sm" type="button">Close</button>
+        </div>
+      </div>
+      <div id="phoneBody" class="phone-body"></div>
+      <nav id="phoneTabs" class="phone-tabs">
+        <button type="button" class="on" data-tab="today">Today</button>
+        <button type="button" data-tab="home">Home</button>
+        <button type="button" data-tab="map">Map</button>
+        <button type="button" data-tab="people">People</button>
+        <button type="button" data-tab="style">Style</button>
+        <button type="button" data-tab="race">Race</button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ==================== STEP 0: LIVE RACE HUD ==================== -->
+  <div id="hud" hidden>
+    <div class="hud-top">
+      <div class="metric"><span class="k">POS</span><b id="hPos">1</b><small id="hPosN">/10</small></div>
+      <div class="metric"><span class="k">LAP</span><b id="hLap">1</b><small id="hLapN">/3</small></div>
+      <div class="metric metric-time"><span class="k">TIME</span><b id="hTime">0:00.0</b></div>
+      <div class="metric"><span class="k">MPH</span><b id="hMph">0</b></div>
+    </div>
+    <div class="hud-sub">
+      <div class="flow-strip" id="hFlow">
+        <span class="k">FLOW</span>
+        <i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="rev-wrap">
+        <div class="rev-track"><div class="rev-fill" id="hRev"></div></div>
+        <span class="rpm-txt" id="hRpm">1,800 RPM</span>
+      </div>
+    </div>
+
+    <div class="hud-left">
+      <button id="pauseBtn" class="icon-btn" type="button" aria-label="Pause">II</button>
+      <div class="gaps">
+        <div id="hGapA" class="gap"></div>
+        <div id="hGapB" class="gap"></div>
+      </div>
+      <div id="hPerf" class="perf-pill">60 FPS · 0 DRW</div>
+    </div>
+
+    <!-- Wide Turn Callout Banner (ahead of each turn gate arch) -->
+    <div id="turnCue" class="turn-cue" hidden>
+      <span id="turnDir" class="turn-dir">◄</span>
+      <span id="turnLabel" class="turn-label">LEFT APEX</span>
+      <span id="turnDist" class="turn-dist">120m</span>
+    </div>
+
+    <!-- Pre-start hint banner -->
+    <div id="banner" class="banner" hidden>
+      <div id="banTitle" class="ban-title">LAKE HAVASU · 3 LAPS</div>
+      <div id="banHint" class="ban-hint">Tap the moment the band drops. Hold left/right to steer, hold both sides to brake.</div>
+    </div>
+
+    <!-- Center race callout flash (2, 1, GO!, HOLESHOT, FULL FLOW, MISSED BUOY) -->
+    <div id="raceRadio" class="race-radio" hidden>
+      <span id="raceRadioFrom" class="race-radio-from"></span>
+      <p id="raceRadioLine" class="race-radio-line"></p>
+    </div>
+    <div id="flash" class="flash"></div>
+
+    <!-- Touch side-pad visual feedback -->
+    <div class="pads" id="pads">
+      <div id="padL" class="pad">‹</div>
+      <div id="padR" class="pad">›</div>
+    </div>
+  </div>
+
+  <!-- Race Setup / Free-Play Launcher Overlay -->
+  <div id="setup" class="sheet-wrap" hidden>
+    <div class="setup-head">
+      <div class="eyebrow">HOLESHOT · MIAMI CIRCUIT</div>
+      <h1>BAY RACE</h1>
+      <p id="setupSub" class="sub">Plate One physics · modern Three.js · Dustin #40 on Miami hull</p>
+    </div>
+
+    <div class="setup-dock">
+      <div class="row-label">COURSE</div>
+      <div id="courseStrip" class="chip-row scroll-x"></div>
+
+      <div class="row-grid">
+        <div>
+          <div class="row-label">RIVALS</div>
+          <div id="diffStrip" class="chip-row"></div>
+        </div>
+        <div>
+          <div class="row-label">AIDS &amp; VIEW</div>
+          <div id="optStrip" class="chip-row"></div>
+        </div>
+      </div>
+
+      <div class="launch-row">
+        <button id="goBtn" class="btn-primary" type="button">DROP THE BAND</button>
+        <button id="setupWaterfrontBtn" class="btn-ghost" type="button">Waterfront</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause Overlay -->
+  <div id="pause" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <div class="eyebrow">PAUSED</div>
+      <h2>RACE MENU</h2>
+      <div class="modal-opts" id="pauseOpts"></div>
+      <div class="stack">
+        <button id="resumeBtn" class="btn-primary" type="button">Resume Race</button>
+        <button id="reportBtn" class="btn-accent" type="button">Report / Pin 3D Spot (30s Replay)</button>
+        <button id="restartBtn" class="btn-ghost" type="button">Restart Race</button>
+        <button id="setupBtn" class="btn-ghost" type="button">Change Course</button>
+        <button id="pauseWaterfrontBtn" class="btn-ghost" type="button">Back to Waterfront</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spatial Report / Pin Overlay -->
+  <div id="pinOverlay" class="pin-overlay" hidden>
+    <div id="pinCrosshair" class="pin-crosshair" hidden></div>
+    <div class="pin-top-banner">
+      <span id="pinPrompt">Tap any spot on the 3D scene to pin it</span>
+      <button id="pinCancel" class="btn-sm" type="button">Cancel</button>
+    </div>
+    <div id="pinDrawer" class="pin-drawer" hidden>
+      <div class="pin-meta">
+        <span id="pinWorldTxt">World: --</span>
+        <span id="pinPerfTxt">-- FPS</span>
+      </div>
+      <div class="chip-row" id="pinTags">
+        <button type="button" class="chip on" data-tag="Handling">Handling</button>
+        <button type="button" class="chip" data-tag="Visuals">Visuals</button>
+        <button type="button" class="chip" data-tag="Camera">Camera</button>
+        <button type="button" class="chip" data-tag="Perf">Perf</button>
+        <button type="button" class="chip" data-tag="Bug">Bug</button>
+      </div>
+      <textarea id="pinNote" rows="2" maxlength="380" placeholder="What felt off or looked wrong here?"></textarea>
+      <div class="pin-actions">
+        <button id="pinSubmit" class="btn-primary" type="button">Save 30s Replay &amp; Get Code</button>
+      </div>
+      <div id="pinResult" class="pin-result" hidden></div>
+    </div>
+  </div>
+
+  <!-- Finish Results Sheet -->
+  <div id="result" class="modal-backdrop" hidden>
+    <div class="modal-card result-card">
+      <div class="eyebrow" id="resEyebrow">CHECKERED FLAG</div>
+      <h2 id="resTitle">1st PLACE</h2>
+      <div id="resStoryBanner" class="res-story-banner" hidden></div>
+      <div id="resStats" class="res-stats"></div>
+      <ol id="resBoard" class="res-board"></ol>
+      <div class="launch-row">
+        <button id="resWaterfrontBtn" class="btn-primary" type="button">Dock at Waterfront</button>
+        <button id="againBtn" class="btn-ghost" type="button">Race Again</button>
+        <button id="resReportBtn" class="btn-accent" type="button">Pin</button>
+        <button id="resSetupBtn" class="btn-ghost" type="button">Courses</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

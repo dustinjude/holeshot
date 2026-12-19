@@ -21,6 +21,8 @@ function crime(n,o={}){
   if(!n)return;if(n<0)return heatAdd(n);
   const H=RK("heat");if(o.run&&S.fol>=H.fameFrom)n+=H.fame;
   heatAdd(n);conduct("heat");
+  // gossip.js hears of conduct through this: enough of it, and the patrol asking round is news.
+  if(HOOK.onCrime)HOOK.onCrime(n);
 }
 FX.heat=v=>{if(v>0)crime(v);else heatAdd(v)};
 FX.lheat=v=>{const g=leg();if(g&&g.heat==="local"){const a=lightBars();S.lheat[S.c]=cl((S.lheat[S.c]||0)+v);const b=lightBars();if(b>a)barsWake(a,b)}};
@@ -51,9 +53,10 @@ dayHook(1,"heat",()=>{
 LEG6.push(from=>{if(from&&from.id==="R7"&&!S.side){S.side="default";flagSet("tr_side_default")}});
 // Local heat resets on leaving; the case's reports land on each US road leg; the impound ends; a warrant is served on
 // landing in Miami.
+const hasSpare=()=>flagOn("mia_spare_bought")||flagOn("mia_heron_restored");
 LEG6.push((from,g)=>{
   if(from&&from.heat==="local")delete S.lheat[from.c];
-  if(S.impound){S.impound=0;S.edge=S.edge.filter(e=>e.src!=="impound")}
+  if(S.impound){S.impound=0;if(K6().impSpare){S.spare=0;K6().impSpare=0}S.edge=S.edge.filter(e=>e.src!=="impound")}
   if(g&&legIn("usroad",g)&&!flagOn("mia_ronny_paid")&&!flagOn("mia_ronny_false")){caseAdd(RK("case").reports);conduct("case")}
   if(g&&g.c==="mia"&&from&&from.c!=="mia"&&K6().warrant){K6().warrant=0;K6().airport=1;pq("pinch")}
 });
@@ -84,6 +87,7 @@ function respray(){
   if(!spendDirty(RK("costs").respray)){note("A respray is paid from the bag");return false}
   S.desc=null;heatAdd(RK("heat").respray);log("The river yard resprays the ski overnight.");return true;
 }
+FX.respray=()=>respray();
 
 // ---------- the patrols ----------
 // Which held cards count on a run (open calls, the Havasu review): the hav_card_ cards only on hav_r_bag, and hav_card_hose
@@ -193,16 +197,19 @@ EV.pinch=()=>{
   const air=K6().airport,ev=air||!K6().lastEv?"pinch:"+S.dn:K6().lastEv;K6().airport=0;K6().lastEv=null;S.pinched=1;
   if(!flagOn("tr_pinched_once"))flagSet("tr_pinched_once");
   asEvent(ev,()=>{conduct("pinched");flagSet("tr_pinched");
-    seize();caseFind();S.impound=1;if(!flagOn("mia_spare_bought")&&!flagOn("mia_heron_restored"))S.edge.push({src:"impound",leg:S.leg,top:-0.01});
+    seize();caseFind();S.impound=1;
+    if(hasSpare()){S.spare=1;K6().impSpare=1}
+    else{const pen=(T&&T.rules&&T.rules.edges&&T.rules.edges.demo!=null)?T.rules.edges.demo:-0.01;S.edge.push({src:"impound",leg:S.leg,top:pen})}
     sponsorEvent("arrest")});
   const one=pinchedOne(),fee=Math.round(RK("costs").lawyer[0]+(RK("costs").lawyer[1]-RK("costs").lawyer[0])*S.case/100);
+  const impLine=flagOn("mia_heron_restored")?" Your ski is impounded — you'll race the Heron until next leg.":flagOn("mia_spare_bought")?" Your ski is impounded — you'll race the spare until next leg.":" Your ski is impounded — a demo ski until next leg.";
   const out=[
     ["Lionel · "+$$(fee),()=>{unpinch();pay(fee,"lawyer");log("Lionel Achter gets you out by morning.")},S.cash<fee],
     ["A favour for the task force",()=>{unpinch();flagSet("tr_informant");heatAdd(RK("heat").inform);log("You make a deal. You'll be hearing from them.")}],
     ["Do the time",()=>{const days=3,g=leg();serve(days);unpinch();log(days+" days in county.");
       const next=legs().slice(S.li+1).find(x=>x.kind==="race");if(next&&S.dn>=legStart(next)){FX.skip(true);HSX.skip()}else if(g&&g.kind==="race"&&!(S.res[g.id]&&S.res[g.id].done)&&S.dn>legEndDn(g)-2){FX.skip(true);HSX.skip()}}],
   ];
-  cut("Pinched",[{kind:"card",cap:air?"The airport. Two officers at the jet bridge, and your plate number on a printout.":"Lights, a swim deck, cuffs."},
+  cut("Pinched",[{kind:"card",cap:(air?"The airport. Two officers at the jet bridge, and your plate number on a printout.":"Lights, a swim deck, cuffs.")+impLine},
     {kind:"phone",who:one?[[one,"down"]]:[],cap:"One call."+(one?" You call "+whoName(one)+".":"")}],out,{src:"pinch"});
 };
 // A raid on Bay 7 at 4 bars: 40% of the bag impounded, a free slot lost, and the case can find something.
@@ -215,7 +222,7 @@ EV.raid=()=>{
 // Lionel, from the phone at 2+ bars: the heat down for $3,000, or a fight with VOS over its clawback.
 HOOK.lionel=()=>{
   const L=RK("costs").lawyer[0],ch=[[ "Make the heat go away · "+$$(L),()=>{pay(L,"lawyer");heatAdd(RK("heat").lawyer)},S.cash<L]];
-  if(S.debt.vos>0)ch.push(["Fight VOS's claim · "+$$(L),()=>{pay(L,"lawyer");S.debt.vos=Math.round(S.debt.vos/2);log("Lionel gets VOS's claim cut in half.")},S.cash<L]);
+  if(S.debt.vos>L&&!K6().vosFought)ch.push(["Fight VOS's claim · "+$$(L),()=>{pay(L,"lawyer");K6().vosFought=1;S.debt.vos=Math.round(S.debt.vos/2);log("Lionel gets VOS's claim cut in half.")},S.cash<L]);
   ch.push(["Just checking in",0]);
   cut("Lionel Achter",[{kind:"vc",who:P.lionel?[["lionel","up"]]:[],say:P.lionel?[["lionel","Talk to me. Slowly."]]:[],cap:P.lionel?"":"Lionel picks up on the second ring."}],ch,{src:"lionel"});
 };

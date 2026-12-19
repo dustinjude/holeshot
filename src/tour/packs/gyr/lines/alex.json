@@ -1905,5 +1905,136 @@
     ]
    }
   }
- ]
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "alex_leak_confront",
+    "scene": [
+     {
+      "kind": "vc",
+      "who": [
+       [
+        "alex",
+        "cold"
+       ]
+      ],
+      "say": [
+       [
+        "alex",
+        "I track fronts for a living, and I saw this one coming. Talk."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "Tell Alex the truth",
+      "tone": "honest",
+      "fx": {
+       "reveal": true
+      }
+     },
+     {
+      "t": "\"It is just paddock talk.\"",
+      "fx": {
+       "lie": 1
+      }
+     },
+     {
+      "t": "End the call",
+      "fx": {
+       "b": -8,
+       "scar": [
+        15,
+        10
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "kind": "vc",
+    "who": [
+     [
+      "alex",
+      "down"
+     ]
+    ],
+    "say": [
+     [
+      "alex",
+      "Okay. At least the data is clean now. Give me a day."
+     ]
+    ]
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "alex",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "alex",
+       "Alright. Bad reading on my end. Do not make me doubt it again."
+      ]
+     ]
+    }
+   ],
+   "fail": [
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "alex",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "alex",
+       "Your timeline has a hole in it big enough for a squall line."
+      ]
+     ]
+    }
+   ]
+  },
+  "blame": [
+   {
+    "kind": "vc",
+    "who": [
+     [
+      "alex",
+      "down"
+     ]
+    ],
+    "say": [
+     [
+      "alex",
+      "Caught in the storm. I get the pull, not the silence after."
+     ]
+    ]
+   }
+  ],
+  "walk": [
+   {
+    "kind": "phone",
+    "who": [
+     [
+      "alex",
+      "cold"
+     ]
+    ],
+    "cap": "Alex hangs up quietly. The radar stays dark."
+   }
+  ]
+ }
 }

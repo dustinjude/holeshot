@@ -9,18 +9,18 @@ const CAM_AIM=.2;
 // The least space between two 'rider right behind you' markers at the foot of the screen, in CSS pixels.
 const MARK_GAP=26;
 const PAL3={
-  havasu:{zen:'#2a74c6',hor:'#cfe2e8',deep:'#0d4868',shal:'#3aa3b0',sand:'#dcc797',wet:'#b9a06c',top:'#bfa76f',tree:'#7d8c4c',rock:'#a8835c',far:'#a98468',fog:.00024,cloud:.45,sun:[-.5,.5,-.7]},
-  pattaya:{zen:'#1a6ad0',hor:'#d5eef2',deep:'#083f78',shal:'#2fb0c6',sand:'#efe1b6',wet:'#cbb886',top:'#4a9150',tree:'#2f7d3f',rock:'#7d8a70',far:'#5f9280',fog:.00022,cloud:.75,sun:[.3,.6,-.74]},
-  bayou:{zen:'#7fb0c8',hor:'#e9dfc6',deep:'#1a2c22',shal:'#4e6448',sand:'#6d5b3b',wet:'#4b3f29',top:'#417d3d',tree:'#2a5a30',rock:'#5a5140',far:'#3e5a42',fog:.00042,cloud:.9,sun:[.6,.36,.71]},
-  daytona:{zen:'#3d83c4',hor:'#dbe8e6',deep:'#0a4658',shal:'#3aa39c',sand:'#e6d6b0',wet:'#c2b08a',top:'#6f9a5a',tree:'#3f7d45',rock:'#7d8a70',far:'#6f9488',fog:.00026,cloud:.6,sun:[.45,.5,-.74]},
-  stormhead:{zen:'#5f7f96',hor:'#cfd6d6',deep:'#0c3447',shal:'#2f7f86',sand:'#6a6f70',wet:'#4a4f52',top:'#5f7a4f',tree:'#4a6a44',rock:'#4d5257',far:'#5c6a70',fog:.00034,cloud:1,sun:[-.4,.42,-.81]},
-  redrock:{zen:'#2a6cc0',hor:'#f1dcc6',deep:'#0c5f6c',shal:'#45bcae',sand:'#cf7c54',wet:'#a35b3c',top:'#c9764c',tree:'#72834a',rock:'#b6633d',far:'#b96f4e',fog:.00024,cloud:.35,sun:[-.6,.42,.68]}};
-PAL3.arena={zen:'#2b2f63',hor:'#f3a66b',deep:'#123a52',shal:'#2f7f8f',sand:'#7a7f86',wet:'#5a5f66',top:'#6b8f4a',tree:'#3f6b3a',rock:'#6a6f76',far:'#4a3f5a',fog:.00032,cloud:.5,sun:[.7,.1,.7],sunCol:'#ffab66',sunI:.5,hemiI:.62};
-PAL3.glacier={zen:'#2f6fb8',hor:'#dfe8ee',deep:'#0b3a4c',shal:'#3e8e9c',sand:'#8b8f8c',wet:'#545b5a',top:'#3f5f3c',tree:'#24452e',rock:'#7f8584',far:'#6f8296',fog:.00022,cloud:.4,sun:[-.4,.55,-.73],snow:[1100,760]};
-PAL3.lagoon={zen:'#1d7fd6',hor:'#d8f2f4',deep:'#0a6f8a',shal:'#46d6cf',sand:'#f4ecd2',wet:'#d9c99a',top:'#5aa35a',tree:'#2f8a45',rock:'#9a9a8a',far:'#4f8f6a',fog:.0002,cloud:.55,sun:[.35,.62,-.7]};
+  havasu:{zen:'#1f68c4',hor:'#d4e8ef',deep:'#083f62',shal:'#22a9b8',sand:'#e2cc98',wet:'#be9f68',top:'#c4aa6e',tree:'#768c46',rock:'#b08256',far:'#ae8464',fog:.00022,cloud:.45,sun:[-.5,.5,-.7]},
+  pattaya:{zen:'#125ec9',hor:'#d8f2f6',deep:'#063872',shal:'#1eb8cf',sand:'#f3e4b8',wet:'#cfb984',top:'#43924c',tree:'#297d3b',rock:'#7a896e',far:'#589180',fog:.00020,cloud:.72,sun:[.3,.6,-.74]},
+  bayou:{zen:'#72a8c4',hor:'#ece0c6',deep:'#152920',shal:'#456348',sand:'#6d5b3b',wet:'#4b3f29',top:'#3c7c39',tree:'#26582c',rock:'#5a5140',far:'#3c5941',fog:.00038,cloud:.88,sun:[.6,.36,.71]},
+  daytona:{zen:'#2474c4',hor:'#dcecf0',deep:'#073e56',shal:'#24aca6',sand:'#ebdbb4',wet:'#c4b086',top:'#689854',tree:'#387b40',rock:'#7a896f',far:'#679388',fog:.00024,cloud:.58,sun:[.45,.5,-.74]},
+  stormhead:{zen:'#4f728c',hor:'#cbd5d8',deep:'#092d40',shal:'#267984',sand:'#6a7072',wet:'#484f53',top:'#5a784c',tree:'#44663f',rock:'#4b5258',far:'#576870',fog:.00032,cloud:.96,sun:[-.4,.42,-.81]},
+  redrock:{zen:'#1f62bc',hor:'#f5dec6',deep:'#085468',shal:'#2ec4b4',sand:'#d67a4e',wet:'#a65838',top:'#cf7448',tree:'#6e8446',rock:'#bc6038',far:'#bf6c4a',fog:.00022,cloud:.35,sun:[-.6,.42,.68]}};
+PAL3.arena={zen:'#23285e',hor:'#f7a464',deep:'#0c324c',shal:'#247c90',sand:'#7a7f86',wet:'#5a5f66',top:'#6b8f4a',tree:'#3f6b3a',rock:'#6a6f76',far:'#4a3f5a',fog:.00030,cloud:.5,sun:[.7,.14,.7],sunCol:'#ffb266',sunI:.62,hemiI:.68};
+PAL3.glacier={zen:'#2264b4',hor:'#e2ecf2',deep:'#083448',shal:'#2e92a4',sand:'#8b8f8c',wet:'#545b5a',top:'#3a5e39',tree:'#20442c',rock:'#7f8686',far:'#6a8198',fog:.00020,cloud:.4,sun:[-.4,.55,-.73],snow:[1100,760]};
+PAL3.lagoon={zen:'#1274d4',hor:'#daf5f8',deep:'#076484',shal:'#2de0d6',sand:'#f7efd6',wet:'#dccb98',top:'#52a354',tree:'#298a42',rock:'#9a9a8a',far:'#4a8f6a',fog:.00018,cloud:.52,sun:[.35,.62,-.7]};
 // Grand Cayman: clear Caribbean water, white sand, a flat green island and a high sun
-PAL3.cayman={zen:'#1874d2',hor:'#d6f0f4',deep:'#0a5d86',shal:'#38c9cf',sand:'#f6efd8',wet:'#dccb9c',top:'#5d9e4f',tree:'#2f8a45',rock:'#a29d8a',far:'#5f9a72',fog:.00018,cloud:.5,sun:[.25,.7,-.66]};
-PAL3.river={zen:'#4c8cc8',hor:'#dde4e6',deep:'#1c4a56',shal:'#3f7f83',sand:'#b8b4aa',wet:'#8c8a84',top:'#5c8f48',tree:'#3d7440',rock:'#8a8780',far:'#8f9aa3',fog:.0003,cloud:.6,sun:[.5,.5,.7]};
+PAL3.cayman={zen:'#106bd2',hor:'#d8f3f8',deep:'#075482',shal:'#28d4da',sand:'#f8f1dc',wet:'#dfcd9a',top:'#569e4a',tree:'#288a42',rock:'#a29d8a',far:'#589a72',fog:.00016,cloud:.48,sun:[.25,.7,-.66]};
+PAL3.river={zen:'#3b80c4',hor:'#e0e8ec',deep:'#164454',shal:'#32838a',sand:'#bcb8ae',wet:'#8c8a84',top:'#568e44',tree:'#38723c',rock:'#8a8780',far:'#8b9aa4',fog:.00028,cloud:.58,sun:[.5,.5,.7]};
 const CARS=['#e8e8e4','#30363a','#a8322c','#2b5d9c','#c8c2b0','#5a6066'];
 const WAVE_GLSL=`
 uniform vec3 uWk[4]; uniform vec2 uWa[4]; uniform vec4 uZ[3]; uniform float uT;
@@ -158,65 +158,78 @@ function g3Init(){
   if(!T3) return false;
   let r=null;
   try{r=new T3.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'});}catch(e){return false;}
+  r.toneMapping=T3.ACESFilmicToneMapping; r.toneMappingExposure=1.08;
   G.r=r; G.scene=new T3.Scene(); G.cam=new T3.PerspectiveCamera(70,1,2,17000);
   G.fog=new T3.FogExp2(0xffffff,.00024); G.scene.fog=G.fog;
-  G.hemi=new T3.HemisphereLight(0xffffff,0x7fa0aa,.66); G.sunL=new T3.DirectionalLight(0xfff2d8,.6); G.scene.add(G.hemi,G.sunL);
+  G.hemi=new T3.HemisphereLight(0xf6fbff,0x5aa6b4,.72); G.sunL=new T3.DirectionalLight(0xfff4de,.88); G.rimL=new T3.DirectionalLight(0xa8e4ff,.36); G.scene.add(G.hemi,G.sunL,G.rimL);
   G.mat=new T3.MeshLambertMaterial({vertexColors:true,side:T3.DoubleSide});
-  G.matSki=new T3.MeshPhongMaterial({vertexColors:true,side:T3.DoubleSide,shininess:70,specular:0x4a4a4a});   // gelcoat
+  G.matSki=new T3.MeshPhongMaterial({vertexColors:true,side:T3.DoubleSide,shininess:140,specular:0x9ab4c4});   // glossy clear-coat gelcoat
   G.matI=new T3.MeshLambertMaterial({vertexColors:true,side:T3.DoubleSide});          // for instanced props tinted one by one
-  G.matF=new T3.MeshLambertMaterial({emissive:0x4a4a4a});                                                // floats
-  G.matR=new T3.MeshLambertMaterial({vertexColors:true,emissive:0x4a0f0a}); G.matY=new T3.MeshLambertMaterial({vertexColors:true,emissive:0x4a3a05});
+  G.matF=new T3.MeshLambertMaterial({emissive:0x545454});                                                // floats
+  G.matR=new T3.MeshPhongMaterial({vertexColors:true,emissive:0x66150c,shininess:95,specular:0x888888}); G.matY=new T3.MeshPhongMaterial({vertexColors:true,emissive:0x624c08,shininess:95,specular:0x888888});
   G.matBack=new T3.MeshBasicMaterial({vertexColors:true,fog:false,side:T3.DoubleSide});
   const V3=()=>new T3.Vector3(), V2=()=>new T3.Vector2();
   const u=G.u={uT:{value:0},uWk:{value:[V3(),V3(),V3(),V3()]},uWa:{value:[V2(),V2(),V2(),V2()]},uZ:{value:[new T3.Vector4(0,0,1,0),new T3.Vector4(0,0,1,0),new T3.Vector4(0,0,1,0)]},uAmp:{value:1},uChop:{value:.2},uCloud:{value:.5},
-    uDeep:{value:C3('#0d4868')},uShal:{value:C3('#3aa3b0')},uZen:{value:C3('#2a74c6')},uHor:{value:C3('#cfe2e8')},uSun:{value:V3()},uSunCol:{value:C3('#fff2d8')},
-    uFogD:{value:.00024},uDet:{value:g3Detail()},uShore:{value:V2()},uPx:{value:600}};
-  // water
+    uDeep:{value:C3('#083f62')},uShal:{value:C3('#22a9b8')},uZen:{value:C3('#1f68c4')},uHor:{value:C3('#d4e8ef')},uSun:{value:V3()},uSunCol:{value:C3('#fff4de')},
+    uFogD:{value:.00022},uDet:{value:g3Detail()},uShore:{value:V2()},uPx:{value:600}};
+  // water: subsurface turquoise wave crests, tri-layer sparkling ripples, Fresnel sky mirror, frothy whitecaps & ACES filmic rolloff
   G.water=new T3.Mesh(g3WaterGeo(),new T3.ShaderMaterial({uniforms:u,side:T3.DoubleSide,
     vertexShader:WAVE_GLSL+`varying vec3 vW; varying float vH;
 void main(){vec4 w=modelMatrix*vec4(position,1.); vH=waveY(w.xz); w.y=vH*waveF(w.xz); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w;}`,
     fragmentShader:WAVE_GLSL+FOG_GLSL+`uniform vec3 uDeep,uShal,uZen,uSun,uSunCol; uniform sampler2D uDet; uniform vec2 uShore; uniform float uChop,uAmp;
 varying vec3 vW; varying float vH;
+vec3 filmic(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
 void main(){
-  vec3 V=cameraPosition-vW; float d=length(V); V/=d;
+  vec3 V=cameraPosition-vW; float d=length(V); V/=max(d,.001);
   float fd=waveF(vW.xz);
   vec2 g=waveG(vW.xz)*fd;
-  vec3 t1=texture2D(uDet,vW.xz*.0125+vec2(uT*.045,uT*.03)).rgb;
-  vec3 t2=texture2D(uDet,vW.zx*.0041+vec2(-uT*.02,uT*.013)).rgb;
-  g+=((t1.rg-.5)*.5+(t2.rg-.5)*.75)*(.45+uChop);
+  vec3 t1=texture2D(uDet,vW.xz*.0135+vec2(uT*.048,uT*.032)).rgb;
+  vec3 t2=texture2D(uDet,vW.zx*.0044+vec2(-uT*.022,uT*.015)).rgb;
+  vec3 t3=texture2D(uDet,vW.xz*.0310+vec2(uT*.075,-uT*.045)).rgb;
+  float nearM=1.-smoothstep(220.,1150.,d);
+  g+=((t1.rg-.5)*.54+(t2.rg-.5)*.78+(t3.rg-.5)*.34*nearM)*(.46+uChop);
   vec3 n=normalize(vec3(-g.x,1.,-g.y));
   float nv=max(dot(n,V),0.);
-  float fres=.025+.975*pow(1.-nv,5.);
+  float fres=.03+.97*pow(1.-nv,4.6);
   vec3 R=reflect(-V,n); R.y=abs(R.y);
-  vec3 sky=mix(uHor,uZen,pow(R.y,.5));
+  vec3 sky=mix(uHor,uZen,pow(R.y,.52));
   float sh=uShore.y*smoothstep(560.,40.,vW.x-uShore.x);
-  vec3 body=mix(uDeep,uShal,clamp(.14+.55*nv*nv+.6*sh+.03*vH*fd,0.,1.));
-  vec3 col=mix(body,sky,fres*.86);
+  float crest=clamp(vH/max(uAmp,1.),-1.,1.);
+  vec3 body=mix(uDeep,uShal,clamp(.12+.52*nv*nv+.58*sh+.16*max(0.,crest)*fd,0.,1.));
+  // Subsurface turquoise scattering when sunlight catches the back of a rising wave crest
+  float sss=pow(max(dot(V,-uSun),0.),3.)*.35+max(0.,crest)*.55;
+  body+=mix(uShal,vec3(.22,.94,.92),.45)*clamp(sss*fd*(.26+.35*uChop),0.,.42);
+  vec3 col=mix(body,sky,fres*.88);
   float sd=max(dot(R,uSun),0.);
-  col+=uSunCol*(pow(sd,420.)*1.+pow(sd,24.)*.08);
-  float foam=smoothstep(.45,.95,vH/uAmp)*smoothstep(.5,.66,t1.b*.6+t2.b*.4)*uChop*fd;
-  col=mix(col,vec3(.94,.97,.98),clamp(foam,0.,.75));
-  gl_FragColor=vec4(fogged(col,d),1.);
+  col+=uSunCol*(pow(sd,560.)*1.95+pow(sd,64.)*.26+pow(sd,14.)*.08);
+  float lace=t1.b*.52+t2.b*.30+t3.b*.18;
+  float foam=(smoothstep(.38,.92,crest)*smoothstep(.46,.66,lace)*(.35+uChop*1.15)+smoothstep(.64,.82,lace)*uChop*.32)*fd;
+  col=mix(col,vec3(.95,.985,1.),clamp(foam,0.,.84));
+  gl_FragColor=vec4(filmic(fogged(col,d)*1.08),1.);
 }`}));
   G.water.frustumCulled=false; G.water.renderOrder=-5; G.scene.add(G.water);
-  // sky
+  // sky: sun-warmed coastal haze + sunlit silver-gold cloud rims
   G.sky=new T3.Mesh(new T3.SphereGeometry(5000,24,12),new T3.ShaderMaterial({uniforms:u,side:T3.BackSide,depthWrite:false,depthTest:false,
     vertexShader:`varying vec3 vD; void main(){vD=position; gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}`,
     fragmentShader:`uniform vec3 uZen,uHor,uSun,uSunCol; uniform float uT,uCloud; varying vec3 vD;
 float hsh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hsh(i),hsh(i+vec2(1.,0.)),f.x),mix(hsh(i+vec2(0.,1.)),hsh(i+vec2(1.,1.)),f.x),f.y);}
+vec3 filmic(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
 void main(){
   vec3 d=normalize(vD); float y=max(d.y,0.);
-  vec3 col=mix(uHor,uZen,pow(y,.5));
+  vec3 col=mix(uHor,uZen,pow(y,.48));
   float s=max(dot(d,uSun),0.);
-  col+=uSunCol*(pow(s,3000.)*2.+pow(s,220.)*.3+pow(s,14.)*.1);
+  col+=uSunCol*(pow(s,6.)*.18*exp(-y*3.2));
+  col+=uSunCol*(pow(s,2600.)*2.4+pow(s,180.)*.36+pow(s,14.)*.11);
   vec2 p=d.xz/(d.y+.16)*1.5+vec2(uT*.005,0.);
   float c=vn(p)*.55+vn(p*2.1+3.)*.28+vn(p*4.3+7.)*.17, th=.74-.24*uCloud;
-  col=mix(col,vec3(1.,.99,.97),smoothstep(th,th+.16,c)*smoothstep(.01,.17,d.y)*.82);
-  gl_FragColor=vec4(col,1.);
+  float cm=smoothstep(th,th+.16,c)*smoothstep(.01,.17,d.y);
+  vec3 cCol=mix(mix(uHor,vec3(.96,.98,1.),.72),mix(vec3(1.,.99,.97),uSunCol,.32),clamp(.45+.55*pow(s,3.),0.,1.));
+  col=mix(col,cCol,cm*.84);
+  gl_FragColor=vec4(filmic(col*1.06),1.);
 }`}));
   G.sky.frustumCulled=false; G.sky.renderOrder=-10; G.scene.add(G.sky);
-  // wakes: foam ribbons laid along each ski's track, riding the same waves
+  // wakes: frothy aerated foam ribbons laid along each ski's track, riding the same waves
   G.WMAX=10*40*12;
   {const g=new T3.BufferGeometry();
    G.wp=new Float32Array(G.WMAX*3); G.wa=new Float32Array(G.WMAX*2);
@@ -228,17 +241,20 @@ void main(){
      vertexShader:WAVE_GLSL+`attribute vec2 aA; varying vec2 vA; varying vec3 vW;
 void main(){vec4 w=vec4(position,1.); w.y=waveY(w.xz)*waveF(w.xz)+.45; vA=aA; vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w;}`,
      fragmentShader:FOG_GLSL+`uniform sampler2D uDet; varying vec2 vA; varying vec3 vW;
-void main(){float n=texture2D(uDet,vW.xz*.023).b*.6+texture2D(uDet,vW.zx*.071).b*.4; float e=smoothstep(1.,.35,abs(vA.y));
-  float a=vA.x*e*(.16+.84*smoothstep(.4,.62,n+.12*vA.x)); gl_FragColor=vec4(fogged(vec3(.95,.985,1.),distance(cameraPosition,vW)),a*.7);}`}));
+void main(){float n=texture2D(uDet,vW.xz*.025).b*.58+texture2D(uDet,vW.zx*.074).b*.42; float e=smoothstep(1.,.28,abs(vA.y));
+  float rail=smoothstep(.45,.88,abs(vA.y))*.35;
+  float a=vA.x*e*(.22+.78*smoothstep(.36,.60,n+.14*vA.x+rail));
+  vec3 c=mix(vec3(.82,.97,1.),vec3(.98,.995,1.),clamp(vA.x*.75+n*.35,0.,1.));
+  gl_FragColor=vec4(fogged(c,distance(cameraPosition,vW)),a*.82);}`}));
    G.wake.frustumCulled=false; G.wake.renderOrder=-4; G.scene.add(G.wake);}
-  // the way ahead: chevrons lying on the water along the racing line (g3Guide), part of the rider aids
+  // the way ahead: luminous glowing chevrons lying on the water along the racing line (g3Guide), part of the rider aids
   {const g=new T3.BufferGeometry(); G.GN=16;
    G.gp=new Float32Array(G.GN*12*3); G.gc=new Float32Array(G.GN*12*4);
    g.setAttribute('position',new T3.BufferAttribute(G.gp,3).setUsage(T3.DynamicDrawUsage));
    g.setAttribute('aC',new T3.BufferAttribute(G.gc,4).setUsage(T3.DynamicDrawUsage));
    G.guide=new T3.Mesh(g,new T3.ShaderMaterial({uniforms:u,side:T3.DoubleSide,blending:T3.CustomBlending,depthTest:false,depthWrite:false,
      vertexShader:WAVE_GLSL+`attribute vec4 aC; varying vec4 vC;
-void main(){vec4 w=vec4(position,1.); w.y=waveY(w.xz)*waveF(w.xz)+.4; vC=aC; gl_Position=projectionMatrix*viewMatrix*w;}`,
+void main(){vec4 w=vec4(position,1.); w.y=waveY(w.xz)*waveF(w.xz)+.45; vC=aC; gl_Position=projectionMatrix*viewMatrix*w;}`,
      fragmentShader:`varying vec4 vC; void main(){gl_FragColor=vC;}`}));
    G.guide.frustumCulled=false; G.guide.renderOrder=-4; G.scene.add(G.guide);}
   // spray
@@ -275,7 +291,7 @@ function g3Clear(grp){
   // so is the shape of a painted ski model, which every racer on that model shares
   for(const b of G.bases||[]) if(b&&b.mesh){for(const m of b.mesh){if(m.parent) m.parent.remove(m); m.material.dispose();} b.mesh=[];}
   if(G.rider){for(const k of G.rider.used){if(k.root.parent) k.root.parent.remove(k.root); k.mesh.material.dispose(); k.mesh.skeleton.dispose();} G.rider.used=[];}
-  grp.traverse(o=>{if(o.geometry&&o.geometry!==G.shGeo&&o.geometry!==G.plGeo) o.geometry.dispose(); if(o.material&&o.material.userData.own) o.material.dispose(); if(o.isInstancedMesh) o.dispose();});
+  grp.traverse(o=>{if(o.geometry&&o.geometry!==G.shGeo&&o.geometry!==G.plGeo&&!(o.geometry.userData&&o.geometry.userData.shared)) o.geometry.dispose(); if(o.material&&o.material.userData&&o.material.userData.own) o.material.dispose(); if(o.isInstancedMesh) o.dispose();});
   while(grp.children.length) grp.remove(grp.children[0]);
 }
 
@@ -380,7 +396,7 @@ function g3Backdrop(S,P,cx,cz,R){
       }else{b.tri3([x0,-12,z0],[x1,-12,z1],[x1,h1,z1],q,q,t); b.tri3([x0,-12,z0],[x1,h1,z1],[x0,h0,z0],q,t,t);}
     }
   }
-  if(b.p.length) S.add(new T3.Mesh(b.done(),G.matBack));
+  if(b.p.length){const m=new T3.Mesh(b.done(),G.matBack.clone()); m.material.userData.own=true; S.add(m); G.backdrop=m;}
 }
 
 // ----- landmarks, and the life round a course -----
@@ -433,9 +449,35 @@ function g3Bowl(S){
     const m=new T3.Mesh(new T3.PlaneGeometry(w,h),gm); m.rotation.x=-Math.PI/2; m.position.set(cx,8,cz); S.add(m);
   }
 }
+// Cached session loader for Blender-authored race course hero props (shared GPU buffers, zero re-parse per course)
+const G3_PROPS={};
+function g3PropLoad(dir){
+  if(!dir||!(window.THREE&&THREE.GLTFLoader)) return Promise.reject();
+  if(G3_PROPS[dir]) return G3_PROPS[dir];
+  const p=g3Load(dir).then(gl=>{
+    const root=gl.scene;
+    const maxA=G.r&&G.r.capabilities?Math.min(4,G.r.capabilities.getMaxAnisotropy()):1;
+    root.traverse(o=>{
+      if(o.isMesh){
+        if(o.geometry){o.geometry.userData=o.geometry.userData||{}; o.geometry.userData.shared=true;}
+        const mats=Array.isArray(o.material)?o.material:[o.material];
+        for(const M of mats){
+          if(!M) continue;
+          for(const t of [M.map,M.emissiveMap]) if(t){t.encoding=T3.LinearEncoding; if(maxA>1) t.anisotropy=maxA;}
+          if(G.env){M.envMap=G.env; M.envMapIntensity=.72;}
+          M.needsUpdate=true;
+        }
+      }
+    });
+    return root;
+  }).catch(err=>{delete G3_PROPS[dir]; throw err;});
+  G3_PROPS[dir]=p;
+  return p;
+}
 function g3Scenery(S,P){
   const add=(b,mat)=>{const m=new T3.Mesh(b.done(),mat||G.mat); S.add(m); return m;}, wht=C3('#f4f6f3'), red=C3(COL.red), dk=C3('#1c2429');
   G.bob=[];
+  const yachtSlots=[];
   for(const m of wd.marks||[]){
     if(m.t==='bridge'){
       // a timber truss bridge: the channel runs under its main span
@@ -465,27 +507,36 @@ function g3Scenery(S,P){
       for(let i=0;i<n;i++) for(let k=0;k<4;k++){const A=R[i], B=R[i+1], col=k===0?(i>4&&i<n-5?cap:rock):k===2?band:(i&1?rock:band); b.quad(A[k],A[(k+1)%4],B[(k+1)%4],B[k],col);}
       g3Across(add(b),m.x,m.y,m.h);
     }else if(m.t==='tower'){
-      // the race tower on the beach
+      // the race tower on the beach (upgrades to sculpted Blender Race Control & Timing Tower!)
       const b=new Bld(), y=Math.max(0,g3Ground(m.x,m.y)), st=C3('#9aa3a8');
       for(const i of [-1,1]) for(const j of [-1,1]){b.box(i*16,y+33,j*16,2,66,2,st); b.limb([i*16,y+2,j*16],[i*16,y+40,-j*16],1.2,1.2,st);}
       b.box(0,y+40,0,38,3,38,C3('#c9ced0')); b.box(0,y+67,0,44,3,44,wht); b.box(18,y+60,0,1.2,10,36,red); b.box(-18,y+46,0,1,9,34,dk);
       b.box(0,y+82,0,1.4,28,1.4,st);
-      const t=add(b); t.position.set(m.x,0,m.y);
-      const f=new T3.Mesh(new T3.PlaneGeometry(22,14),G.matChk); f.position.set(m.x+11,y+89,m.y); S.add(f);
+      const fb=add(b); fb.position.set(m.x,0,m.y);
+      const host=new T3.Group(); host.position.set(m.x,y,m.y); S.add(host);
+      g3PropLoad('models/race/race-tower/').then(src=>{if(G.site!==S) return; host.add(src.clone(true)); fb.visible=false;}).catch(()=>{});
+      const f=new T3.Mesh(new T3.PlaneGeometry(22,14),G.matChk); f.position.set(m.x+11,y+91,m.y); S.add(f);
     }else if(m.t==='light'){
+      // coastal lighthouse (upgrades to sculpted Blender tapered stone & crimson-banded lighthouse!)
       const b=new Bld(), y=Math.max(0,g3Ground(m.x,m.y))-1;
       b.geo(new T3.CylinderGeometry(8,13,72,12),wht,0,y+36,0); b.geo(new T3.CylinderGeometry(10.6,11.8,13,12),red,0,y+40,0);
       b.geo(new T3.CylinderGeometry(13,13,3,12),dk,0,y+73,0); b.geo(new T3.CylinderGeometry(6.5,6.5,12,8),C3('#ffe9a0'),0,y+80,0); b.geo(new T3.ConeGeometry(9.5,10,8),red,0,y+91,0);
-      const t=add(b); t.position.set(m.x,0,m.y);
+      const fb=add(b); fb.position.set(m.x,0,m.y);
+      const host=new T3.Group(); host.position.set(m.x,y,m.y); S.add(host);
+      g3PropLoad('models/race/lighthouse/').then(src=>{if(G.site!==S) return; host.add(src.clone(true)); fb.visible=false;}).catch(()=>{});
     }else if(m.t==='pier'){
-      // a pier out from the beach with a pavilion on its head
-      const b=new Bld(), L=m.x2-m.x, pl=C3('#b79a72'), pile=C3('#6b5843');
+      // a pier out from the beach with a pavilion on its head (upgrades to sculpted Blender Solmar Pier Club!)
+      const b=new Bld(), L=m.x2-m.x, pl=C3('#b79a72'), pile=C3('#6b5843'), rL=Math.max(20,L-42);
       b.box(L/2,17,0,L,3,26,pl);
       for(let x=10;x<L;x+=48) for(const z of [-10,10]) b.box(x,6,z,4,24,4,pile);
-      for(const z of [-13,13]) b.box(L/2,23,z,L,1.4,1.4,wht);
-      b.box(L-22,27,0,34,17,30,wht); b.box(L-22,23,0,35,6,31,C3('#2b7fd9'));
-      const c=[[L-42,36,-18],[L-2,36,-18],[L-2,36,18],[L-42,36,18]]; for(let k=0;k<4;k++) b.tri(c[k],c[(k+1)%4],[L-22,48,0],C3('#d8563a'));
+      for(const z of [-13,13]) b.box(rL/2,23,z,rL,1.4,1.4,wht);
       const t=add(b); t.position.set(m.x,0,m.y);
+      const pb=new Bld();
+      pb.box(L-22,27,0,34,17,30,wht); pb.box(L-22,23,0,35,6,31,C3('#2b7fd9'));
+      const c=[[L-42,36,-18],[L-2,36,-18],[L-2,36,18],[L-42,36,18]]; for(let k=0;k<4;k++) pb.tri(c[k],c[(k+1)%4],[L-22,48,0],C3('#d8563a'));
+      const pavFb=add(pb); pavFb.position.set(m.x,0,m.y);
+      const pavHost=new T3.Group(); pavHost.position.set(m.x+L-22,18.4,m.y); S.add(pavHost);
+      g3PropLoad('models/race/pier-pavilion/').then(src=>{if(G.site!==S) return; pavHost.add(src.clone(true)); pavFb.visible=false;}).catch(()=>{});
     }else if(m.t==='huts'){
       // huts on stilts over the lagoon, joined by a boardwalk
       const b=new Bld(), pile=C3('#6b5843'), deck=C3('#b79a72'), wall=C3('#e9dcc0'), roof=C3('#b08a4a');
@@ -499,14 +550,16 @@ function g3Scenery(S,P){
       for(let z=-380;z<=40;z+=40) b.box(0,6,z,3,22,3,pile);
       const t=add(b); t.position.set(m.x,0,m.y);
     }else if(m.t==='startboat'){
-      // the start boat, lying off the line
-      const p=PATH[m.idx], x=p.x+p.ty*(p.w+70), z=p.y-p.tx*(p.w+70), t=new T3.Mesh(g3BoatGeo(wht,C3('#e4392c')),G.mat);
-      t.rotation.y=-p.h; S.add(t); G.bob.push({m:t,x,z,k:1});
-      const f=new T3.Mesh(new T3.PlaneGeometry(16,10),G.matChk); f.position.set(-2,36,0); t.add(f);
+      // the start boat, lying off the line (upgrades to sculpted Blender luxury sport yacht!)
+      const p=PATH[m.idx], x=p.x+p.ty*(p.w+70), z=p.y-p.tx*(p.w+70);
+      const t=new T3.Group(), fb=new T3.Mesh(g3BoatGeo(wht,C3('#e4392c')),G.mat);
+      t.add(fb); t.rotation.y=-p.h; S.add(t); G.bob.push({m:t,x,z,k:1});
+      const f=new T3.Mesh(new T3.PlaneGeometry(16,10),G.matChk); f.position.set(-14,38,0); t.add(f);
+      yachtSlots.push({host:t,fb,sc:8.2});
     }
   }
   if(site.bowl&&site.bowlBox) g3Bowl(S);
-  // boats lying off the course to watch
+  // boats lying off the course to watch (nearest spectator yachts upgrade to sculpted Blender sport yachts!)
   const tints=[[wht,C3('#1f4f8a')],[C3('#1d2b3a'),wht],[wht,C3('#1f9d8a')],[C3('#c9ced0'),C3('#e4392c')]], geos=[];
   (site.boats||[]).forEach((r,ri)=>{
     const sd=rev?-r[2]:r[2], f0=rev?1-r[1]:r[0], f1=rev?1-r[0]:r[1];
@@ -514,9 +567,29 @@ function g3Scenery(S,P){
       const p=PATH[((j%N)+N)%N], off=p.w+130+hash(j,ri,61)*110, x=p.x-p.ty*sd*off, z=p.y+p.tx*sd*off;
       if(inLand(x,z,-60)) continue;
       const k=Math.floor(hash(j,ri,62)*tints.length); if(!geos[k]) geos[k]=g3BoatGeo(tints[k][0],tints[k][1]);
-      const t=new T3.Mesh(geos[k],G.mat), sc=.8+hash(j,ri,63)*.5; t.scale.set(sc,sc,sc); t.rotation.y=hash(j,ri,64)*TAU; S.add(t); G.bob.push({m:t,x,z,k:sc});
+      const sc=.8+hash(j,ri,63)*.5, ry=hash(j,ri,64)*TAU;
+      if(yachtSlots.length<11){
+        const host=new T3.Group(), fb=new T3.Mesh(geos[k],G.mat);
+        fb.scale.set(sc,sc,sc); host.add(fb); host.rotation.y=ry; S.add(host); G.bob.push({m:host,x,z,k:sc});
+        yachtSlots.push({host,fb,sc:7.8*sc});
+      }else{
+        const t=new T3.Mesh(geos[k],G.mat); t.scale.set(sc,sc,sc); t.rotation.y=ry; S.add(t); G.bob.push({m:t,x,z,k:sc});
+      }
     }
   });
+  if(yachtSlots.length){
+    g3PropLoad('models/hub/marina-yacht/').then(src=>{
+      if(G.site!==S) return;
+      for(const slot of yachtSlots){
+        const cl=src.clone(true);
+        cl.scale.setScalar(slot.sc);
+        cl.rotation.y=Math.PI/2;
+        cl.position.y=-2;
+        slot.host.add(cl);
+        slot.fb.visible=false;
+      }
+    }).catch(()=>{});
+  }
   // people along the water's edge near the start
   if(site.shore){
     const b=new Bld(), w=C3('#ffffff'), list=[], f=PATH[0], shirts=TENTS.concat(['#f4f6f3','#ffc62a','#38c6f4','#ff8a3c']);
@@ -527,23 +600,30 @@ function g3Scenery(S,P){
     }
     g3Many(S,b.done(),G.matI,list);
   }
-  // the start band, stretched across the lane just ahead of the front row
+  // the start band, stretched across the lane just ahead of the front row (upgrades to sculpted Blender optical start-gate pylons!)
   {const p=PATH[(FRONT+3)%N], b=new Bld(), w=p.w+6;
    for(const sd of [-1,1]){b.geo(new T3.CylinderGeometry(3.2,3.2,14,8),red,sd*w,5,0); b.geo(new T3.CylinderGeometry(3.4,3.4,4,8),wht,sd*w,7,0);}
-   g3Across(add(b),p.x,p.y,p.h);
+   const poleFb=add(b); g3Across(poleFb,p.x,p.y,p.h);
+   const poleHost=new T3.Group(); g3Across(poleHost,p.x,p.y,p.h); S.add(poleHost);
+   g3PropLoad('models/race/start-pylon/').then(src=>{
+     if(G.site!==S) return;
+     for(const sd of [-1,1]){const cl=src.clone(true); cl.position.set(sd*w,0,0); poleHost.add(cl);}
+     poleFb.visible=false;
+   }).catch(()=>{});
    G.band=new T3.Mesh(new T3.BoxGeometry(w*2,1.3,1.3),new T3.MeshBasicMaterial({color:0xfdfdf8})); G.band.material.userData.own=true;
    g3Across(G.band,p.x,p.y,p.h); S.add(G.band); G.bandT=0;}
 }
 
 function g3Site(){
-  const P=G.P=PAL3[site.id]||PAL3.havasu, u=G.u;
+  const P=G.P=PAL3[site.id]||PAL3.havasu, u=G.u; G.backdrop=null;
   if(G.site){g3Clear(G.site); G.scene.remove(G.site);}
   const S=G.site=new T3.Group(); G.scene.add(S);
   u.uDeep.value.set(P.deep); u.uShal.value.set(P.shal); u.uZen.value.set(P.zen); u.uHor.value.set(P.hor);
   u.uSun.value.set(P.sun[0],P.sun[1],P.sun[2]).normalize(); u.uFogD.value=P.fog; u.uCloud.value=P.cloud; u.uChop.value=.15+site.chop;
   u.uShore.value.set(site.shore?site.shore.x+250:0,site.shore?1:0);
   G.fog.color.set(P.hor); G.fog.density=P.fog; G.r.setClearColor(G.fog.color,1);
-  G.sunL.position.copy(u.uSun.value); u.uSunCol.value.set(P.sunCol||'#fff2d8'); G.sunL.color.set(P.sunCol||'#fff2d8'); G.sunL.intensity=P.sunI||.6; G.hemi.intensity=P.hemiI||.66; G.hemi.groundColor.set(P.shal).lerp(C3('#ffffff'),.35);
+  G.sunL.position.copy(u.uSun.value); u.uSunCol.value.set(P.sunCol||'#fff4de'); G.sunL.color.set(P.sunCol||'#fff4de'); G.sunL.intensity=(P.sunI||.6)*1.42; G.hemi.intensity=(P.hemiI||.66)*1.08; G.hemi.groundColor.set(P.shal).lerp(C3('#ffffff'),.32);
+  if(G.rimL){G.rimL.position.set(-u.uSun.value.x,.48,-u.uSun.value.z).normalize(); G.rimL.color.set('#a8e4ff'); G.rimL.intensity=.36;}
   const wv=wd.env.waves; let amp=0;
   for(let i=0;i<4;i++){const w=wv[i]; if(w){u.uWk.value[i].set(w[0],w[1],w[2]); u.uWa.value[i].set(w[3],w[4]); amp+=w[3];}else{u.uWk.value[i].set(0,0,0); u.uWa.value[i].set(0,0);}}
   u.uAmp.value=Math.max(1,amp);
@@ -591,19 +671,47 @@ function g3Site(){
   if(site.drag) for(let j=FRONT+2;j<wd.finIdx+40;j+=2){const p=PATH[j]; fl.push({x:p.x,z:p.y,s:4.4,col:j===wd.finIdx?red:wht});}
   G.fl=fl; G.flM=new T3.InstancedMesh(new T3.IcosahedronGeometry(1,1),G.matF,fl.length); G.flM.frustumCulled=false;
   fl.forEach((f,i)=>G.flM.setColorAt(i,f.col)); S.add(G.flM);
-  // turn buoys: tall cylinders, red for a left turn and yellow for a right
+  // turn buoys: sculpted glossy inflatable motorsport apex buoys (red for left turn, yellow for right; instant procedural fallback!)
+  const buoySlots=[];
   G.tb=TURNS.map(g=>{
-    const b=new Bld(), c=g.right?yel:red;
+    const host=new T3.Group(), b=new Bld(), c=g.right?yel:red;
     b.geo(new T3.CylinderGeometry(11,11,12,12),c,0,5,0); b.geo(new T3.CylinderGeometry(11.3,11.3,6,12),wht,0,14,0);
     b.geo(new T3.CylinderGeometry(11,11,12,12),c,0,23,0); b.geo(new T3.ConeGeometry(11,8,12),c,0,33,0);
-    const m=new T3.Mesh(b.done(),g.right?G.matY:G.matR); m.position.set(g.x,0,g.y); S.add(m); return m;
+    const fb=new T3.Mesh(b.done(),g.right?G.matY:G.matR);
+    host.add(fb); host.position.set(g.x,0,g.y); S.add(host);
+    buoySlots.push({host,fb,right:!!g.right});
+    return host;
   });
-  // the finish: a checkered tower on each edge of the lane and a banner strung between them
+  if(buoySlots.length){
+    for(const right of [false,true]){
+      const list=buoySlots.filter(q=>q.right===right);
+      if(!list.length) continue;
+      g3PropLoad(right?'models/race/turn-buoy-yel/':'models/race/turn-buoy-red/').then(src=>{
+        if(G.site!==S) return;
+        for(const q of list){q.host.add(src.clone(true)); q.fb.visible=false;}
+      }).catch(()=>{});
+    }
+  }
+  // the finish: sculpted Blender pontoon box-truss gantry w/ HOLESHOT FINISH banner (instant procedural fallback while loading!)
   {const f=PATH[wd.finIdx||0], w=f.w+16, b=new Bld(), k=C3('#10181c');
+   const finFb=new T3.Group();
    for(const sd of [-1,1]) for(let q=0;q<8;q++) b.geo(new T3.CylinderGeometry(7,7,8,10),(q+(sd>0?1:0))&1?k:wht,f.x-f.ty*sd*w,4+q*8,f.y+f.tx*sd*w);
-   S.add(new T3.Mesh(b.done(),G.mat));
+   finFb.add(new T3.Mesh(b.done(),G.mat));
    const g=new T3.PlaneGeometry(w*2,18), uv=g.attributes.uv; for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*w*2/18,uv.getY(i));
-   const m=new T3.Mesh(g,G.matChk); m.position.set(f.x,55,f.y); m.rotation.y=-Math.atan2(f.tx,-f.ty); S.add(m);}
+   const m=new T3.Mesh(g,G.matChk); m.position.set(f.x,55,f.y); m.rotation.y=-Math.atan2(f.tx,-f.ty); finFb.add(m);
+   S.add(finFb);
+   const finHost=new T3.Group();
+   finHost.position.set(f.x,0,f.y);
+   finHost.rotation.y=-Math.atan2(f.tx,-f.ty);
+   S.add(finHost);
+   g3PropLoad('models/race/finish-gantry/').then(src=>{
+     if(G.site!==S) return;
+     const cl=src.clone(true);
+     const sy=clamp(w/82,.95,1.55);
+     cl.scale.set(w/50,sy,sy);
+     finHost.add(cl);
+     finFb.visible=false;
+   }).catch(()=>{});}
   g3Scenery(S,P);
   if(typeof g3Extra==='function') g3Extra(S,P);   // the new courses' own scenery (pro3.js), when it is built in
   g3Backdrop(S,P,(bx0+bx1)/2,(by0+by1)/2,Math.hypot(bx1-bx0,by1-by0)/2+(site.banks?1500:4600));
@@ -884,10 +992,11 @@ function g3Guide(){
   if(!G.guide.visible) return;
   const go=guideOffs();
   for(let k=0;k<G.GN;k++){
-    const j=(pl.idx+5+k*3)%N, p0=PATH[j], a=.5*Math.min(1,k/2)*Math.min(1,(G.GN-k)/5), col=p0.c>0?[1,.78,.16]:p0.c<0?[.95,.25,.2]:[1,1,1], w=Math.min(30,p0.w*.2);
-    const p=guidePt(go,j), T=[p.x+p.tx*16,p.y+p.ty*16], T2=[p.x+p.tx*4,p.y+p.ty*4];
+    const j=(pl.idx+5+k*3)%N, p0=PATH[j], pulse=.78+.22*Math.sin(clock*6.5-k*.65);
+    const a=.72*pulse*Math.min(1,k/1.8)*Math.min(1,(G.GN-k)/4.5), col=p0.c>0?[1,.82,.18]:p0.c<0?[1,.28,.22]:[.58,.96,1], w=Math.min(34,p0.w*.22);
+    const p=guidePt(go,j), T=[p.x+p.tx*18,p.y+p.ty*18], T2=[p.x+p.tx*4,p.y+p.ty*4];
     for(const sd of [-1,1]){
-      const L=[p.x-p.ty*sd*w-p.tx*12,p.y+p.tx*sd*w-p.ty*12], L1=[L[0]+p.tx*12,L[1]+p.ty*12];
+      const L=[p.x-p.ty*sd*w-p.tx*13,p.y+p.tx*sd*w-p.ty*13], L1=[L[0]+p.tx*13,L[1]+p.ty*13];
       for(const q of [T,L1,L,T,L,T2]){P[n*3]=q[0]; P[n*3+1]=0; P[n*3+2]=q[1]; C[n*4]=col[0]; C[n*4+1]=col[1]; C[n*4+2]=col[2]; C[n*4+3]=a; n++;}
     }
   }
@@ -945,41 +1054,49 @@ function render3(){
   }else if(idle){
     const a=clock*.2+1; px=pl.x+Math.cos(a)*170; pz=pl.y+Math.sin(a)*170; py=64; tx=pl.x; ty=9; tz=pl.y; G.ch=pl.h;
   }else{
+    const helmet=typeof opt!=='undefined'&&opt.cam==='helmet'&&racing&&gmode!=='drag';
     const into=mode==='race'&&pl.out<=0?clamp(angDiff(PATH[(pl.idx+12)%N].h,pl.h),-.6,.6)*.5:0;
     // while a winner spins a donut the camera holds its heading, or the picture would spin with the ski
-    G.ch+=angDiff(pl.h+into,G.ch)*(cele&&cele.donut&&cele.t<4?0:Math.min(1,dt*(mode==='count'?8:4.5)));
-    // the turn buoy being rounded: the next one as it comes close, then the one just passed until it falls behind the ski.
-    // pl.tl is the lap the next buoy is on. Past the last lap that buoy lies beyond the flag, so on the run to the line the
-    // camera does not turn toward it, and the ski is in the middle of the picture when the flag drops.
-    let fw=0, fx=0, fz=0;
-    if(mode==='race'&&pl.out<=0&&TURNS.length&&gmode!=='drag'&&G.sw<.01){
-      const L=TURNS.length, A=TURNS[pl.tn%L], B=TURNS[(pl.tn-1+L)%L];
-      const da=Math.hypot(A.x-pl.x,A.y-pl.y), db=Math.hypot(B.x-pl.x,B.y-pl.y), bb=angDiff(Math.atan2(B.y-pl.y,B.x-pl.x),pl.h);
-      const wa=pl.tl<wd.laps?clamp((280-da)/180,0,1):0, wb=pl.tn>0?clamp((150-db)/80,0,1)*clamp((1.9-Math.abs(bb))/.6,0,1):0;
-      if(wa>=wb){fw=wa; fx=A.x; fz=A.y;}else{fw=wb; fx=B.x; fz=B.y;}
-      fw=fw*fw*(3-2*fw);
+    G.ch+=angDiff(pl.h+into,G.ch)*(cele&&cele.donut&&cele.t<4?0:Math.min(1,dt*(helmet?14:mode==='count'?8:4.5)));
+    if(helmet){
+      const ch=Math.cos(pl.h), sh=Math.sin(pl.h);
+      const hop=pl.air>0?Math.max(0,pl.z-pl.hw):0, up=2.2*hop/(1+hop/30);
+      px=pl.x+ch*3; pz=pl.y+sh*3; py=19+up;
+      tx=pl.x+Math.cos(pl.h+into*.35)*190; tz=pl.y+Math.sin(pl.h+into*.35)*190; ty=13+up*.45;
+      G.td=0;
+    }else{
+      let fw=0, fx=0, fz=0;
+      if(mode==='race'&&pl.out<=0&&TURNS.length&&gmode!=='drag'&&G.sw<.01){
+        const L=TURNS.length, A=TURNS[pl.tn%L], B=TURNS[(pl.tn-1+L)%L];
+        const da=Math.hypot(A.x-pl.x,A.y-pl.y), db=Math.hypot(B.x-pl.x,B.y-pl.y), bb=angDiff(Math.atan2(B.y-pl.y,B.x-pl.x),pl.h);
+        const wa=pl.tl<wd.laps?clamp((280-da)/180,0,1):0, wb=pl.tn>0?clamp((150-db)/80,0,1)*clamp((1.9-Math.abs(bb))/.6,0,1):0;
+        if(wa>=wb){fw=wa; fx=A.x; fz=A.y;}else{fw=wb; fx=B.x; fz=B.y;}
+        fw=fw*fw*(3-2*fw);
+      }
+      // On the line the camera eases in. Where the band's moment is the player's to catch, it has settled by the 1 card, so its
+      // movement never hints at when the band will drop.
+      const k=mode==='count'?1+.35*(1-Math.min(1,countT/(reactStart()?1.8:3))):1, a=G.ch+G.sw, back=(80+10*q)*k, ah=150*Math.max(0,1-G.sw/1.3);
+      // on the drag strip the camera sits behind the middle of the two lanes, so both skis are in the picture
+      const dr=gmode==='drag', sh=dr?-pl.off*.85:0, cx=pl.x-Math.sin(pl.h)*sh, cz=pl.y+Math.cos(pl.h)*sh, bk=dr?back*1.25:back;
+      px=cx-Math.cos(a)*bk; pz=cz-Math.sin(a)*bk; py=(dr?48:41)*k;
+      // The aim point lies along the orbit, so the ski stays in the middle of the picture while the camera swings round at the
+      // flag (while racing the orbit is the heading). Near a turn the aim turns about the camera toward the buoy, by half its
+      // bearing and at most CAM_AIM, so the buoy stays in frame through turn-in and the apex. The camera itself does not move.
+      const AIM=(W<H?CAM_AIM:CAM_AIM/2)*(calm?.5:1), ta=fw>0?clamp(angDiff(Math.atan2(fz-pz,fx-px),a)*.5,-AIM,AIM)*fw:0;
+      G.td+=(ta-G.td)*Math.min(1,dt*3);
+      const ux=cx+Math.cos(a)*ah-px, uz=cz+Math.sin(a)*ah-pz, cs=Math.cos(G.td), sn=Math.sin(G.td);
+      tx=px+ux*cs-uz*sn; tz=pz+ux*sn+uz*cs; ty=13;
     }
-    // On the line the camera eases in. Where the band's moment is the player's to catch, it has settled by the 1 card, so its
-    // movement never hints at when the band will drop.
-    const k=mode==='count'?1+.35*(1-Math.min(1,countT/(reactStart()?1.8:3))):1, a=G.ch+G.sw, back=(80+10*q)*k, ah=150*Math.max(0,1-G.sw/1.3);
-    // on the drag strip the camera sits behind the middle of the two lanes, so both skis are in the picture
-    const dr=gmode==='drag', sh=dr?-pl.off*.85:0, cx=pl.x-Math.sin(pl.h)*sh, cz=pl.y+Math.cos(pl.h)*sh, bk=dr?back*1.25:back;
-    px=cx-Math.cos(a)*bk; pz=cz-Math.sin(a)*bk; py=(dr?48:41)*k;
-    // The aim point lies along the orbit, so the ski stays in the middle of the picture while the camera swings round at the
-    // flag (while racing the orbit is the heading). Near a turn the aim turns about the camera toward the buoy, by half its
-    // bearing and at most CAM_AIM, so the buoy stays in frame through turn-in and the apex. The camera itself does not move.
-    const AIM=(W<H?CAM_AIM:CAM_AIM/2)*(calm?.5:1), ta=fw>0?clamp(angDiff(Math.atan2(fz-pz,fx-px),a)*.5,-AIM,AIM)*fw:0;
-    G.td+=(ta-G.td)*Math.min(1,dt*3);
-    const ux=cx+Math.cos(a)*ah-px, uz=cz+Math.sin(a)*ah-pz, cs=Math.cos(G.td), sn=Math.sin(G.td);
-    tx=px+ux*cs-uz*sn; tz=pz+ux*sn+uz*cs; ty=13;
   }
   G.cx=px; G.cz=pz;
   {const l=Math.hypot(tx-px,tz-pz)||1; G.fx=(tx-px)/l; G.fz=(tz-pz)/l;}
-  G.cy+=(g3H(pl.x,pl.y)*.45-G.cy)*Math.min(1,dt*2.5);
+  const isHelm=typeof opt!=='undefined'&&opt.cam==='helmet'&&racing&&gmode!=='drag';
+  G.cy+=(g3H(pl.x,pl.y)*(isHelm?.82:.45)-G.cy)*Math.min(1,dt*(isHelm?8:2.5));
   const jy=shake?Math.sin(clock*53)*shake*.5:0;
-  cam.position.set(px,py+G.cy+jy,pz); cam.up.set(0,1,0); cam.lookAt(tx,ty+G.cy*.5,tz);
-  if(!calm&&!idle&&!G.cer) cam.rotateZ(-pl.lean*.045+(shake?Math.sin(clock*47)*shake*.004:0));
-  let fov=G.cer?(W<H?66:48):(W<H?80:54)+(idle?0:6*q);
+  cam.position.set(px,py+G.cy+jy,pz); cam.up.set(0,1,0); cam.lookAt(tx,ty+G.cy*(isHelm?.65:.5),tz);
+  if(!calm&&!idle&&!G.cer) cam.rotateZ(-pl.lean*(isHelm?.16:.045)+(shake?Math.sin(clock*47)*shake*.004:0));
+  const surgeFov=racing&&pl.surge>0?3.8*Math.min(1,pl.surge/.7):0;
+  let fov=G.cer?(W<H?66:48):(W<H?(isHelm?88:80):(isHelm?66:54))+(idle?0:6*q+surgeFov);
   if(G.tt&&idle) fov=34;   //<R6/> the turntable is seen through a longer lens
   if(Math.abs(fov-cam.fov)>.05){cam.fov=fov; cam.updateProjectionMatrix();}
   cam.updateMatrixWorld(); cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
@@ -998,10 +1115,11 @@ function render3(){
     const rl=clamp(s.lean*BANK-Math.atan2(hr-hl,16)*.8,-BANK_MAX,BANK_MAX);
     s.gp+=(pt-s.gp)*Math.min(1,dt*10); s.gr+=(rl-s.gr)*Math.min(1,dt*10);
     s.g3.position.set(s.x,(hf+hb+hr+hl)/4+up-.5+s.rough*sq*Math.sin(clock*29+s.seed)*.5+Math.abs(Math.sin(s.gr))*s.sh.B*BANK_LIFT,s.y);
+    if(s.me){s.g3.visible=!isHelm; s.g3s.visible=true;}
     if(!s.me){
       // a rival that comes between the camera and your ski would fill the screen: it is left out, and a marker at the foot of the screen stands in for it
       const dx=s.x-px, dz=s.y-pz, fw=dx*G.fx+dz*G.fz;
-      s.g3.visible=s.g3s.visible=idle||fw>62||fw<-30; s.gs=s.g3.visible?null:(-dx*G.fz+dz*G.fx);
+      s.g3.visible=s.g3s.visible=idle||fw>(isHelm?16:62)||fw<-30; s.gs=s.g3.visible?null:(-dx*G.fz+dz*G.fx);
     }
     s.g3.rotation.set(s.gr,-s.h-(s.spinV||0),s.gp,'YZX');
     s.g3s.position.set(s.x+c*2,(hf+hb+hr+hl)/4+.2,s.y+sn*2); s.g3s.rotation.set(-Math.PI/2,0,-s.h);
@@ -1225,13 +1343,55 @@ function g3FwFrame(dt){
 
 // The podium: a pontoon moored beside the finish line, three blocks on it, the top three standing on them with their trophies.
 function g3Tex(w,h,f){const c=mk(w,h), x=c.getContext('2d'); f(x,w,h); const t=new T3.CanvasTexture(c); t.minFilter=T3.LinearFilter; t.generateMipmaps=false; return t;}
+function g3TrophyLoad(){
+  if(G.trophySrc||G.trophyAsk) return; G.trophyAsk=1;
+  g3Load('models/trophy/').then(gl=>{
+    const o=gl.scene;
+    o.traverse(m=>{
+      if(!m.isMesh) return;
+      m.userData.shared=true;
+      const M=m.material;
+      for(const t of [M.map,M.emissiveMap]) if(t) t.encoding=T3.LinearEncoding;
+      if(G.env){M.envMap=G.env; M.envMapIntensity=.75;}
+      M.needsUpdate=true;
+    });
+    o.updateMatrixWorld(true);
+    const b=new T3.Box3().setFromObject(o), sz=b.getSize(new T3.Vector3()), ctr=b.getCenter(new T3.Vector3());
+    const sc=5.6/Math.max(.1,sz.y);
+    const wrap=new T3.Group();
+    o.scale.setScalar(sc);
+    o.position.set(-ctr.x*sc,-b.min.y*sc,-ctr.z*sc);
+    o.rotation.y=Math.PI/2;
+    wrap.add(o);
+    G.trophySrc=wrap;
+    if(G.cer&&G.cer.figs&&G.cer.figs[0]&&!G.cer.figs[0].tr3){
+      const f=G.cer.figs[0], m=wrap.clone(true);
+      m.position.copy(f.tr.position); m.rotation.copy(f.tr.rotation);
+      G.cer.g.remove(f.tr); G.cer.g.add(m); f.tr=m; f.tr3=1;
+    }
+  }).catch(()=>{G.trophyAsk=0;});
+}
 function g3Trophy(col,k){
-  const b=new Bld(), c=C3(col), d=C3('#3a2a1e'), hi=C3('#fff6d8');
-  b.box(0,.5*k,0,2*k,1*k,2*k,d); b.box(0,1.1*k,0,1.4*k,.25*k,1.4*k,c);
-  b.tube([0,1.2*k,0],[0,2.3*k,0],.28*k,.22*k,c,8); b.ball([0,2.35*k,0],[.45*k,.25*k,.45*k],c,8,4);
-  b.tube([0,2.45*k,0],[0,3*k,0],.35*k,1*k,c,10); b.tube([0,3*k,0],[0,4.1*k,0],1*k,1.2*k,c,10); b.ball([0,4.1*k,0],[1.2*k,.18*k,1.2*k],hi,10,3);
-  for(const sd of [-1,1]) b.tube([0,3.9*k,sd*1.05*k],[0,3.05*k,sd*1.45*k],.16*k,.16*k,c,5);
-  return new T3.Mesh(b.done(),G.matSki);
+  const b=new Bld(), c=C3(col), d=C3('#231a14'), hi=C3('#fff6d8'), globe=C3('#1c6fd6'), rim=C3('#ffd75c');
+  b.box(0,.5*k,0,2.2*k,1*k,2.2*k,d); b.box(0,1.1*k,0,1.6*k,.26*k,1.6*k,c);
+  b.tube([0,1.2*k,0],[0,2.35*k,0],.30*k,.24*k,c,8); b.ball([0,2.4*k,0],[.52*k,.28*k,.52*k],rim,10,5);
+  if(k>1){
+    // Winner's championship trophy: gold cradle holding a sapphire-blue globe
+    b.tube([0,2.55*k,0],[0,3.15*k,0],.38*k,.95*k,c,10);
+    b.ball([0,3.85*k,0],[.92*k,.92*k,.92*k],globe,14,10);
+    b.ball([0,3.85*k,0],[1.06*k,.14*k,1.06*k],rim,14,4);
+    for(const sd of [-1,1]) b.tube([0,3.95*k,sd*1.05*k],[0,3.05*k,sd*1.38*k],.16*k,.16*k,hi,6);
+  }else{
+    b.tube([0,2.45*k,0],[0,3*k,0],.35*k,1*k,c,10); b.tube([0,3*k,0],[0,4.1*k,0],1*k,1.2*k,c,10); b.ball([0,4.1*k,0],[1.2*k,.18*k,1.2*k],hi,10,3);
+    for(const sd of [-1,1]) b.tube([0,3.9*k,sd*1.05*k],[0,3.05*k,sd*1.45*k],.16*k,.16*k,c,5);
+  }
+  const mesh=new T3.Mesh(b.done(),G.matSki);
+  // External championship trophy model (models/trophy/) when loaded
+  if(k>1){
+    g3TrophyLoad();
+    if(G.trophySrc){const m=G.trophySrc.clone(true); m.userData.tr3=1; return m;}
+  }
+  return mesh;
 }
 function g3Bottle(){
   const b=new Bld(), g=C3('#1f4a2c'), f=C3('#e2c25a');
@@ -1292,7 +1452,9 @@ function g3CerStart(rows){
     const F=g3Figure(r.ri); F.position.set(0,D+H[i],Zs[i]); g.add(F);
     const tr=g3Trophy(MEDAL[i],i?.85:1.15); g.add(tr);
     const bt=i?g3Bottle():null; if(bt) g.add(bt);
-    figs.push({F,tr,bt,i,ph:i*1.9});
+    const isHero=!!(typeof HX==='object'&&HX.pro&&r.ri===HX.me);
+    if(isHero) g3HeroRider();
+    figs.push({F,tr,bt,i,ph:i*1.9,ri:r.ri,isHero,k3:null});
   });
   g.position.set(X,0,Z); g.rotation.y=-Math.atan2(FZ,FX);
   G.scene.add(g);
@@ -1308,7 +1470,8 @@ function g3CerRocket(){
 }
 function g3CerEnd(){
   const c=G.cer; if(!c) return;
-  c.g.traverse(o=>{if(o.material&&o.material.map&&o.userData.own){o.material.map.dispose(); o.material.dispose();} if(o.geometry&&o.geometry!==G.plGeo) o.geometry.dispose();});
+  for(const f of c.figs||[]) if(f.k3){if(f.k3.root.parent) f.k3.root.parent.remove(f.k3.root); if(f.k3.mesh&&f.k3.mesh.material) f.k3.mesh.material.dispose(); f.k3=null;}
+  c.g.traverse(o=>{if(o.material&&o.material.map&&o.userData.own){o.material.map.dispose(); o.material.dispose();} if(o.geometry&&o.geometry!==G.plGeo&&!o.isSkinnedMesh&&!o.userData.shared) o.geometry.dispose();});
   G.scene.remove(c.g); G.cer=null;
   if(G.fw){G.fL.fill(0); G.fs.fill(0); G.fc.fill(0); const g=G.fw.geometry; g.attributes.aS.needsUpdate=g.attributes.aC.needsUpdate=true;}
   G.skiG.visible=G.shG.visible=G.wake.visible=G.guide.visible=true; if(G.objG) G.objG.visible=true;
@@ -1353,6 +1516,22 @@ function g3CerFrame(dt){
           g3Emit(w.x,w.y,w.z,vx*Math.cos(a)+vz*Math.sin(a),vy,-vx*Math.sin(a)+vz*Math.cos(a),.9,3.2,.55+Math.random()*.3,.7);
         }
       }
+    }
+    // Pose rigged 3D riders on the podium: chosen player hero for Tour player, painted rider-fly for rivals
+    const hk=g3HeroKey();
+    const podSrc=f.isHero?((G.heroRiders&&G.heroRiders[hk])||G.rider):G.rider;
+    if(podSrc){
+      if(f.k3&&f.k3.src!==podSrc){if(f.k3.root.parent) f.k3.root.parent.remove(f.k3.root); if(f.k3.mesh&&f.k3.mesh.material) f.k3.mesh.material.dispose(); f.k3=null;}
+      if(!f.k3){
+        const K=g3RiderCopy(podSrc); f.k3=K;
+        K.mesh.material=podSrc.mesh.material.clone(); K.mesh.material.skinning=true;
+        if(!podSrc.ownTex&&podSrc.tex){const lk=cerLook(f.ri), t=podSrc.tex[lk.hull+'|'+lk.trim]; if(t) K.mesh.material.map=t;}
+        if(G.env){K.mesh.material.envMap=G.env; K.mesh.material.envMapIntensity=.6;}
+        f.F.add(K.root);
+        R.torso.visible=false; for(const q of R.ua.concat(R.fa,R.th,R.sn)) q.visible=false;
+      }
+      f.F.updateMatrixWorld(true);
+      g3RigPoseObj(f.k3,f.F,R);
     }
   }
   // confetti drifting down over the blocks, and more fireworks behind
@@ -1401,12 +1580,13 @@ function g3Models(){
   if(G.mdl) return; G.mdl={};
   const L=window.THREE&&THREE.GLTFLoader; if(!L) return;
   g3Bases();
-  // a soft sky above and dark water below for the paint and chrome to reflect
+  // a crisp sunlit coastal sky, bright horizon glint, and turquoise-to-deep marine bounce for wet clear-coat gelcoat & chrome
   let env=null;
   try{
     const c=mk(256,128), x=c.getContext('2d'), g=x.createLinearGradient(0,0,0,128);
-    g.addColorStop(0,'#3d7fc4'); g.addColorStop(.42,'#cfe2e8'); g.addColorStop(.5,'#f4f6ee'); g.addColorStop(.56,'#3aa3b0'); g.addColorStop(1,'#0d3848');
+    g.addColorStop(0,'#1f66c4'); g.addColorStop(.38,'#cfe8f4'); g.addColorStop(.48,'#fffdf2'); g.addColorStop(.52,'#c4f0f4'); g.addColorStop(.60,'#1caab8'); g.addColorStop(1,'#062d42');
     x.fillStyle=g; x.fillRect(0,0,256,128);
+    x.fillStyle='rgba(255,252,235,0.92)'; x.beginPath(); x.ellipse(128,44,24,10,0,0,Math.PI*2); x.fill();
     const t=new T3.CanvasTexture(c); t.mapping=T3.EquirectangularReflectionMapping;
     const pm=new T3.PMREMGenerator(G.r); env=pm.fromEquirectangular(t).texture; pm.dispose(); t.dispose();
   }catch(e){env=null;}
@@ -1453,7 +1633,7 @@ const BASES=['models/ski-blue/','models/ski-116/','models/ski-105/'];
 // the pro player's does. With s.stamp it keeps its own paint, and only the number plates and the name are stamped on; without,
 // it is repainted like the other three. It is not fetched until a ski asks, so free play never downloads it. BASE_OWN: from
 // this index on a base keeps its own picture (for stamping), its normal map and its roughness map.
-BASES.push('models/ski-miami/');
+BASES.push('models/ski-miami/','models/ski-apex/','models/ski-viper/');
 const BASE_OWN=3;
 function g3BaseOf(s){const i=s.base?BASES.indexOf(s.base):-1; return i>=0?i:BASE_OF[s.sh.mark]||0;}
 function g3BaseAsk(i){
@@ -1465,7 +1645,7 @@ function g3BaseAsk(i){
   }).catch(()=>{});
 }
 // what the paint depends on beyond the hull, the trim, the number and the name; nothing for a ski with none of it set
-function g3SkinMore(s){return s.slash||s.plate||s.blank||s.stamp?'|'+(s.slash||'')+','+(s.plate||'')+','+(s.blank?1:0)+(s.stamp?1:0):'';}
+function g3SkinMore(s){return s.slash||s.plate||s.blank||s.stamp||(s.wrap&&s.wrap!=='slash')?'|'+(s.slash||'')+','+(s.plate||'')+','+(s.blank?1:0)+(s.stamp?1:0)+(s.wrap&&s.wrap!=='slash'?','+s.wrap:''):'';}
 //</R6>
 const BASE_OF=[0,1,1,2,2];                     // by craft mark: GP1800, Sea-Doo 325, Sea-Doo 350, FX SVHO, Ultra
 const SKIN_N=1024;
@@ -1544,6 +1724,7 @@ function g3PaintJob(j){
   const B=G.bases[j.bi], s=j.s, racer={hull:s.hull,trim:s.trim,num:s.num,name:s.name};
   //<R6 the player's own slash and plate colours, blank plates, and paint kept under a stamp>
   if(s.slash) racer.slash=s.slash; if(s.plate) racer.plate=s.plate;
+  if(s.wrap&&s.wrap!=='slash') racer.wrap=s.wrap;
   if(s.blank){racer.blank=true; racer.name='';}
   if(s.stamp&&B.own) racer.stamp=true;
   //</R6>
@@ -1582,7 +1763,7 @@ function skinDo(m,P){
 function g3PutBase(s,B,tex,key){
   if(s.skinMesh&&s.skinMesh.parent) s.skinMesh.parent.remove(s.skinMesh);
   const b=s.hullBox, len=b.max.x-b.min.x, cx=(b.max.x+b.min.x)/2, y0=b.min.y+.4;
-  const mat=new T3.MeshStandardMaterial({map:tex,roughness:.42,metalness:0,envMap:G.env||null,envMapIntensity:.6,side:T3.DoubleSide}); mat.userData.own=true; mat.userData.cached=true;
+  const mat=new T3.MeshStandardMaterial({map:tex,roughness:.24,metalness:.08,envMap:G.env||null,envMapIntensity:1.0,side:T3.DoubleSide}); mat.userData.own=true; mat.userData.cached=true;
   //<R6 miami: the model's own relief, and under a stamp its own gloss>
   if(B.own&&B.own.normalMap) mat.normalMap=B.own.normalMap;
   if(B.own&&B.own.roughnessMap&&s.stamp){mat.roughnessMap=B.own.roughnessMap; mat.roughness=1;}
@@ -1788,11 +1969,30 @@ function skinPaint(prep,racer,half,plate,name){
       const g=kd===5?20+l*90:14+l*140; d[o]=g; d[o+1]=g*1.04; d[o+2]=g*1.1; d[o+3]=255; continue;}
     else if(kd===3){d[o]=16; d[o+1]=20; d[o+2]=23; d[o+3]=255; continue;}
     else{
-      // the slashes rake forward as they rise; ahead of them the hull colour, behind them its darker tone
-      const q=X-(Y-.14)*1.15+.06;
-      c=q>.1?hull:q>.075?slash:q>.055?hull:q>-.03?slash:tail;   //<R6/> slash is the trim colour unless the racer has their own
-      if(top>.6&&Math.abs(Z)<.016&&X>-.02) c=trim;                                             // crown stripe along the hood
-      if(Math.abs(side)>.45&&Y>.095&&Y<.13&&X>-.44&&X<-.16){                                   // name along the tail
+      const wp=racer.wrap||'slash';
+      if(wp==='check'){
+        // Checkered racing flank banner fading into dark tail + bold hood spear
+        const q=X-(Y-.14)*.95+.04;
+        const chk=((Math.floor((X+.5)*24)+Math.floor(Y*34))&1);
+        c=q>.10?hull:q>-.08?(chk?slash:trim):tail;
+        if(top>.55&&Math.abs(Z)<.038*Math.max(.18,1-(X-.02)*1.6)&&X>-.04) c=trim;
+      }else if(wp==='wave'){
+        // Sweeping twin-wave offshore livery + dual hood stripes
+        const wv=Y-.12-.046*Math.sin((X+.12)*11.5);
+        c=wv>.028?hull:wv>.004?trim:wv>-.022?slash:tail;
+        if(top>.6&&Math.abs(Math.abs(Z)-.024)<.009&&X>-.04) c=trim;
+      }else if(wp==='split'){
+        // Diagonal two-tone stealth split with crisp chine pinstripe
+        const sp=X*.78+(Y-.14)*1.35;
+        c=sp>.07?hull:sp>.048?trim:sp>.024?tail:sp>.006?slash:tail;
+        if(top>.6&&Math.abs(Z)<.018&&X>-.02) c=slash;
+      }else{
+        // Classic slashes rake forward as they rise; ahead of them the hull colour, behind them its darker tone
+        const q=X-(Y-.14)*1.15+.06;
+        c=q>.1?hull:q>.075?slash:q>.055?hull:q>-.03?slash:tail;   //<R6/> slash is the trim colour unless the racer has their own
+        if(top>.6&&Math.abs(Z)<.016&&X>-.02) c=trim;              // crown stripe along the hood
+      }
+      if(Math.abs(side)>.45&&Y>.095&&Y<.13&&X>-.44&&X<-.16){      // name along the tail
         const u=((X+.30)/.14*(side>0?1:-1)+1)/2, v=1-(Y-.095)/.035;
         if(u>=0&&u<=1&&name[(Math.min(NH-1,v*NH|0)*NW+Math.min(NW-1,u*NW|0))*4]>110) c=trim;
       }
@@ -1809,7 +2009,19 @@ function skinPaint(prep,racer,half,plate,name){
 // the grips, boots in the footwells, lean, standing up, the fist in the air), and the rig's bones are turned to match,
 // using the rig's own bone lengths. Each racer gets their own copy of the skeleton and their colours on the gear.
 const RIDER='models/rider-fly/', K3BACK=.6;
+const HERO_RIDERS={m1:'models/hero-race/',f1:'models/people/hero-f1/',m2:'models/people/hero-m2/',f2:'models/people/hero-f2/'};
 const RIG3=['Hips','Spine02','Spine01','Spine','neck','Head','LeftArm','LeftForeArm','LeftHand','RightArm','RightForeArm','RightHand','LeftUpLeg','LeftLeg','LeftFoot','RightUpLeg','RightLeg','RightFoot'];
+function g3HeroKey(){
+  const q=typeof HX==='object'&&(HX.look||(typeof ME==='object'&&ME));
+  return q&&q.avatar&&HERO_RIDERS[q.avatar]?q.avatar:'m1';
+}
+function g3HeroRider(k){
+  k=k||g3HeroKey();
+  if(!G.heroRiders) G.heroRiders={};
+  if(!G.heroRiderAsk) G.heroRiderAsk={};
+  if(G.heroRiders[k]||G.heroRiderAsk[k]) return; G.heroRiderAsk[k]=1;
+  g3Load(HERO_RIDERS[k]).then(gl=>{const src=g3RiderSrc(gl.scene); if(src){src.ownTex=true; G.heroRiders[k]=src;} g3UseRiders();}).catch(()=>{G.heroRiderAsk[k]=0;});
+}
 function g3RiderSrc(scene){
   let mesh=null; scene.traverse(o=>{if(o.isSkinnedMesh&&!mesh) mesh=o;});
   if(!mesh||!mesh.material.map) return null;
@@ -1834,14 +2046,25 @@ function g3RiderCopy(src){
   const rest={}; for(const n in bones) rest[n]=bones[n].quaternion.clone();
   root.rotation.y=Math.PI/2;                 // the model faces +z, the ski points along +x
   root.scale.setScalar(src.k);
-  return {root,mesh,bones,rest};
+  return {root,mesh,bones,rest,src};
 }
 function g3RiderKey(s){return s.gear?'g|'+s.gear[0]+'|'+s.gear[1]:s.hull+'|'+s.trim;}   //<R6/> gear: the player's own two colours
 function g3UseRiders(){
-  const src=G.rider; if(!src) return;
+  const defSrc=G.rider;
   for(const s of skis){
     const R=s.rig; if(!R||!s.g3||s.model) continue;
     if(s.boat) continue;   //<R6/> nobody is drawn aboard a boat
+    const wantHero=!!(s.me&&typeof HX==='object'&&HX.pro);
+    const hk=wantHero?(s.avatar&&HERO_RIDERS[s.avatar]?s.avatar:g3HeroKey()):null;
+    if(wantHero) g3HeroRider(hk);
+    const src=(wantHero&&G.heroRiders&&G.heroRiders[hk])||defSrc;
+    if(!src) continue;
+    // Swap from generic rider-fly to hero-race once hero-race finishes loading
+    if(R.k3&&R.k3.src!==src){
+      if(R.k3.root.parent) R.k3.root.parent.remove(R.k3.root);
+      if(R.k3.mesh&&R.k3.mesh.material) R.k3.mesh.material.dispose();
+      R.k3=null;
+    }
     if(!R.k3){
       const K=g3RiderCopy(src); R.k3=K; src.used.push(K);
       K.mesh.material=src.mesh.material.clone(); K.mesh.material.skinning=true;
@@ -1849,11 +2072,12 @@ function g3UseRiders(){
       s.g3.add(K.root); R.torso.visible=false; for(const q of R.limbs) q.visible=false;
       // the back number stays: it moves off the hidden built torso and follows it from outside, a little further back to
       // sit on the rigged rider's vest
-      if(R.bk){R.bk.position.x-=K3BACK; R.bk.updateMatrix(); R.bkM=R.bk.matrix.clone(); R.torso.remove(R.bk); s.g3.add(R.bk); R.bk.matrixAutoUpdate=false;}
+      if(R.bk&&!R.bkMoved){R.bk.position.x-=K3BACK; R.bk.updateMatrix(); R.bkM=R.bk.matrix.clone(); R.torso.remove(R.bk); s.g3.add(R.bk); R.bk.matrixAutoUpdate=false; R.bkMoved=true;}
     }
+    if(src.ownTex) continue;
     const key=g3RiderKey(s), t=src.tex[key];
     if(t){if(R.k3.mesh.material.map!==t){R.k3.mesh.material.map=t; R.k3.mesh.material.needsUpdate=true;}}
-    else if(!G.skinQ.some(j=>j.rider&&j.key===key)) g3Work({rider:true,key,hull:s.gear?s.gear[0]:s.hull,trim:s.trim,to2:s.gear?s.gear[1]:null/*<R6/>*/},s.me);
+    else if(!G.skinQ.some(j=>j.rider&&j.key===key)) g3Work({rider:true,key,hull:s.gear?s.gear[0]:s.hull,trim:s.trim,to2:s.gear?s.gear[1]:s.trim/*<R6/>*/},s.me);
   }
 }
 // The racer's colours on the gear.
@@ -1866,14 +2090,14 @@ function g3RiderPaint(j){
     src.tex[j.key]=t; g3UseRiders();
   });
 }
-// The model's own bright orange becomes the racer's hull colour, keeping its light and dark.
+// The model's own turquoise vest & helmet stripes become the racer's hull colour, and neon coral accents become the trim colour.
 function skinRecolour(px,to,to2){
   const p=new Uint8ClampedArray(px);
   for(let i=0;i<p.length;i+=4){
     const hsl=skinHsl(p[i],p[i+1],p[i+2]), h=hsl[0], s=hsl[1], l=hsl[2];
-    if(h>14&&h<48&&s>.55&&l>.25){const f=Math.min(1.6,l/.5); for(let q=0;q<3;q++) p[i+q]=Math.min(255,to[q]*f);}
-    //<R6 gear: with a second colour, the suit's yellow and red accents take it>
-    else if(to2&&(h>=48&&h<70||h<=8||h>=345)&&s>.6&&l>.22&&l<.8){const f=Math.min(1.6,l/.5); for(let q=0;q<3;q++) p[i+q]=Math.min(255,to2[q]*f);}
+    if(h>155&&h<220&&s>.35&&l>.18&&l<.85){const f=Math.min(1.6,l/.5); for(let q=0;q<3;q++) p[i+q]=Math.min(255,to[q]*f);}
+    //<R6 gear: with a second colour, the suit's coral/red trim accents take it>
+    else if(to2&&(h<=32||h>=330)&&s>.4&&l>.2&&l<.84){const f=Math.min(1.6,l/.5); for(let q=0;q<3;q++) p[i+q]=Math.min(255,to2[q]*f);}
     //</R6>
   }
   return p;
@@ -1897,8 +2121,10 @@ function g3Knee(a,b,l1,l2,px,py,pz){
   return new T3.Vector3(a.x+dx*al+px/pl*h,a.y+dy*al+py/pl*h,a.z+dz*al+pz/pl*h);
 }
 const SPINE3=[[0,0],[1.05,1.55],[2.2,3],[3.3,4.25],[4.25,5.15],[4.95,6.05]];
-function g3RigPose(s){
-  const R=s.rig, K=R.k3, src=G.rider, B=K.bones, g=s.g3, V=T3.Vector3;
+function g3RigPose(s){g3RigPoseObj(s.rig.k3,s.g3,s.rig);}
+function g3RigPoseObj(K,g,R){
+  const src=K.src||G.rider, B=K.bones, V=T3.Vector3;
+  if(!src) return;
   for(const n in B) B[n].quaternion.copy(K.rest[n]);
   // hips where the built rider's hips are
   const tq=R.torso.quaternion, hip=new V(0,-.35,0).applyQuaternion(tq).add(R.torso.position);
@@ -1935,7 +2161,7 @@ function g3Preview(on,me,at){
   if(G.tt){
     // undo: the course's own light (the same lines g3Site sets it with), and the picture centred again
     const P=G.P;
-    if(P){G.sunL.position.copy(G.u.uSun.value); G.sunL.color.set(P.sunCol||'#fff2d8'); G.sunL.intensity=P.sunI||.6; G.hemi.intensity=P.hemiI||.66; G.hemi.color.set(0xffffff); G.hemi.groundColor.set(P.shal).lerp(C3('#ffffff'),.35);}
+    if(P){G.sunL.position.copy(G.u.uSun.value); G.sunL.color.set(P.sunCol||'#fff4de'); G.sunL.intensity=(P.sunI||.6)*1.42; G.hemi.intensity=(P.hemiI||.66)*1.08; G.hemi.color.set(0xf6fbff); G.hemi.groundColor.set(P.shal).lerp(C3('#ffffff'),.32); if(G.rimL){G.rimL.position.set(-G.u.uSun.value.x,.48,-G.u.uSun.value.z).normalize(); G.rimL.color.set('#a8e4ff'); G.rimL.intensity=.36;}}
     if(G.night&&typeof g3Night==='function') g3Night(true);
     G.cam.clearViewOffset(); G.cam.updateProjectionMatrix();
     G.tt=null;
@@ -1945,7 +2171,8 @@ function g3Preview(on,me,at){
   G.tt={x:a.x!=null?+a.x:land?.8:.5,y:a.y!=null?+a.y:land?.56:.25,size:a.size>0?+a.size:land?.3:.6,w:0,h:0,t0};
   // even light from above and a soft key from over the camera's shoulder (render3 keeps it there), white, so the colours
   // on the form are the colours on the ski
-  G.hemi.color.set(0xffffff); G.hemi.groundColor.set(0xb8c4c8); G.hemi.intensity=.82; G.sunL.color.set(0xffffff); G.sunL.intensity=.5;
+  G.hemi.color.set(0xffffff); G.hemi.groundColor.set(0xb8c4c8); G.hemi.intensity=.86; G.sunL.color.set(0xffffff); G.sunL.intensity=.68;
+  if(G.rimL){G.rimL.color.set('#d4eeff'); G.rimL.intensity=.28;}
   return true;
 }
 // where the turntable's camera stands this frame: [x, y, z, the height it looks at]

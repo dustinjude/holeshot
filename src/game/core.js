@@ -11,7 +11,7 @@ const AI_BUOY_GAP=66;
 // corner: coasting, a ski loses 27 to 50 units a second each second from 120 to 180 units a second. Planning with 40
 // makes a rival roll off earlier, so it does not arrive hot and wash out wide; it costs the winner about 2.3 s a race.
 // It is the knob to turn toward BRAKE if Pro feels too easy. The player's throttle aid still plans with BRAKE.
-const AI_BRAKE=40;
+const AI_BRAKE=52;
 // What contact between two skis costs (see collide). A touch closing slower than CONTACT_RUB units a second (about 6 mph)
 // is a rub and costs nothing. A harder one costs the ski that ran into the other CONTACT_TAKE of the speed it carried in,
 // never more than CONTACT_MAX of its speed, once in CONTACT_HOLD seconds. These are first guesses, to be tuned once
@@ -144,11 +144,11 @@ const LEVELS=[{name:'Easy',pace:.12},{name:'Medium',pace:.5},{name:'Hard',pace:.
 // Measured on Dec 1 2026 with a strong synthetic player at Pro on the same Stock-class machine, 20 races: grip .07 with
 // skill .09 gives 2 wins and 15 podiums; grip .04 with skill .15 gives 5 wins and 16; grip .02 with skill .12 gives 6
 // wins and 16. Both of the others are easier, so a harder Pro needs more of one or both.
-const FLOW_TOP=.075, PRO_SKILL=.09, PRO_GRIP=.07;
+const FLOW_TOP=.075, PRO_SKILL=.13, PRO_GRIP=.10;
 function rivalSpec(p){
   p=clamp(p,0,1);
   const x=Math.max(0,p-.78)/.22;                                  // the last stretch of the scale, up to Pro, climbs more steeply
-  return {top:Math.min(1,.9+.144*p)+FLOW_TOP*x,skill:.82+.304*p+PRO_SKILL*x,line:.8*p+.1*x,ease:.06*(1-p),push:.03+.03*p+.015*x,grip:1+PRO_GRIP*x};
+  return {top:Math.min(1,.92+.135*p)+FLOW_TOP*x,skill:.86+.304*p+PRO_SKILL*x,line:.84*p+.1*x,ease:.025*(1-p),push:.04+.035*p+.02*x,grip:1+PRO_GRIP*x};
 }
 // The patrol skis in a run from the law keep the rivals' old scale, which has a little more engine than the player's
 // machine from about pace .69 up. The chase was tuned on it (tools/chase.mjs), so it stays as it was.
@@ -679,20 +679,23 @@ function stepSki(s,dt,env){
     else{s.z=hw; s.vz=hv;}
   }
   if(s.soft>0) s.soft-=dt;
+  if(s.surge>0) s.surge=Math.max(0,s.surge-dt);
   let c=Math.cos(s.h), sn=Math.sin(s.h), lat=-s.vx*sn+s.vy*c;
   // The bars turn the hull straight away, at much the same rate whatever the speed, only a little heavier flat out.
+  // Braking bites the sponsons into the water for sharper hairpin rotation (+28% bite).
   // A hull that is sliding swings back toward the way it is going.
+  const carve=s.brk&&!flying?1.28:1;
   const auth=flying?.3:.6+.4*Math.sqrt(s.thr);
-  const w=s.steer*TURN_MAX*s.turn*auth*Math.min(1,sp/50+.3*s.thr)/(1+.45*q*q)+ALIGN*lat/Math.max(sp,80);
+  const w=s.steer*TURN_MAX*s.turn*carve*auth*Math.min(1,sp/50+.3*s.thr)/(1+.45*q*q)+ALIGN*lat/Math.max(sp,80);
   s.h+=w*dt;
   c=Math.cos(s.h); sn=Math.sin(s.h);
   let fwd=s.vx*c+s.vy*sn; lat=-s.vx*sn+s.vy*c;
-  // flow and the pack effect lift the top end a little, the pack effect only as far as the ski's room; rough water and
-  // leaving the lane pull it down
-  const lift=1+.015*s.flow+Math.min(s.band,s.room), top=s.top*lift*(1-.1*r)*s.lim, vt=s.brk?0:IDLE+(top-IDLE)*s.thr;
+  // flow, apex exit surge, and the pack effect lift the top end; rough water and leaving the lane pull it down
+  const surgeLift=s.surge>0?.06*(s.surge/.7):0;
+  const lift=1+.015*s.flow+surgeLift+Math.min(s.band,s.room), top=s.top*lift*(1-.12*r)*s.lim, vt=s.brk?0:IDLE+(top-IDLE)*s.thr;
   if(flying) fwd-=fwd*.05*dt;                                   // nothing drives a hull that is out of the water
   else if(fwd<vt){
-    const u=fwd/top, a=A0*s.acc*lift*(fwd<s.top*.5?s.launch:1)*s.thr*(1-.25*r)*(1-u*u);
+    const u=fwd/top, a=A0*s.acc*lift*(1+surgeLift*2)*(fwd<s.top*.5?s.launch:1)*s.thr*(1-.26*r)*(1-u*u);
     fwd=Math.min(vt,fwd+Math.max(0,a)*dt);
   }else fwd+=(vt-fwd)*(s.lim<1?.9:.15+.25*fwd/s.top)*dt;
   if(s.brk&&fwd>0&&!flying) fwd=Math.max(0,fwd-BRAKE_A*dt);
@@ -700,10 +703,10 @@ function stepSki(s,dt,env){
   // A hull trimmed for rough water lands softer, one trimmed for top speed harder.
   if(landed>0){
     s.crook=1.4*Math.abs(s.steer)+2*Math.abs(lat)/Math.max(60,sp); s.land=landed; s.lands++;
-    fwd*=1-Math.min(.14,landed*(.0004+.0014*s.crook)/(s.calm*s.calm));
+    fwd*=1-Math.min(.22,landed*(.0005+.0018*s.crook)/(s.calm*s.calm));
   }
   // Grip pulls the ski's track round to where it points, but only so hard. Past that it slides, and a slide scrubs speed.
-  const cap=flying?0:GRIP*s.turn*(1-.25*r)*(.8+.2*s.thr)*(s.soft>0?.6:1)*dt;
+  const cap=flying?0:GRIP*s.turn*carve*(1-.25*r)*(.8+.2*s.thr)*(s.soft>0?.6:1)*dt;
   lat-=clamp(lat*Math.min(1,KLAT*dt),-cap,cap);
   if(fwd>0&&!flying) fwd=Math.max(0,fwd-(.1*Math.abs(w)*fwd+.8*Math.abs(lat))*dt);
   s.vx=fwd*c-lat*sn; s.vy=fwd*sn+lat*c;
@@ -753,14 +756,13 @@ function playerDrive(s,W,dt,inp,cfg){
   const path=W.path, N=W.N, q=Math.min(1,s.v/VMAX);
   let want=clamp(inp.steer*cfg.lock*(inp.dig?1-.3*q:1),-1,1);
   if(cfg.aids){
-    // steering aid: thumbs off, the ski lines itself up with the lane ahead, and it is eased back from the edges
-    // On a straight it does that firmly, so a tap moves the ski across and then it runs true again; in a corner it only nudges, and the turning is yours.
-    const n=5+Math.floor(s.v/24), a=path[(s.idx+n)%N], lane=Math.min(path[s.idx].w,a.w), e=Math.abs(s.off)/lane-.5;
+    // Light steering assist only: gently helps keep straight on straights without driving corners for you
+    const n=5+Math.floor(s.v/24), a=path[(s.idx+n)%N], lane=Math.min(path[s.idx].w,a.w), e=Math.abs(s.off)/lane-.55;
     let bend=0;
     for(let k=0;k<=n+4;k+=2){const c=Math.abs(path[(s.idx+k)%N].ks); if(c>bend) bend=c;}
-    const lim=.6-(.6-cfg.help)*Math.min(1,bend*380);
-    const help=clamp(angDiff(a.h,s.h)*1.5-(e>0?(s.off>0?e:-e)*1.6:0),-lim,lim);
-    want=clamp(want+help*(1-.75*Math.abs(inp.steer)),-1,1);
+    const lim=.28-(.28-cfg.help*.45)*Math.min(1,bend*380);
+    const help=clamp(angDiff(a.h,s.h)*1.1-(e>0?(s.off>0?e:-e)*1.1:0),-lim,lim);
+    want=clamp(want+help*(1-.85*Math.abs(inp.steer)),-1,1);
   }
   // the bars move at a limited rate, and come back to centre faster than they go to lock
   const back=Math.abs(want)<Math.abs(s.steer)||want*s.steer<0;
@@ -768,8 +770,8 @@ function playerDrive(s,W,dt,inp,cfg){
   s.steer+=clamp(want-s.steer,-lim,lim);
   s.brk=inp.brk?1:0;
   let th=inp.brk?0:1;
-  // throttle aid: ease off before a turn the ski could not make flat out
-  if(cfg.aids&&th){const a=planThr(s,path,N,s.idx,.92); if(a<th) th=Math.max(a,.4);}
+  // Light throttle assist: trims a touch before hairpins, never replaces real braking
+  if(cfg.aids&&th){const a=planThr(s,path,N,s.idx,.96); if(a<th) th=Math.max(a,.72);}
   s.thr=th;
 }
 
@@ -798,7 +800,7 @@ function flowStep(s,W,miss=true){
   const was=s.clean; s.clean=true;
   if(crossed&&sg*lat>t.d){if(!miss) return lost||2; s.flow=0; return -2;}
   const clean=crossed&&was&&sg*lat/p.w>.25;
-  if(clean&&s.flow<5) s.flow++;
+  if(clean){if(s.flow<5) s.flow++; s.surge=.7;}
   return lost||(clean?1:2);
 }
 
@@ -848,11 +850,11 @@ function aiDrive(s,W,dt){
   // one that has got ahead waits for the player to come to it, and one alongside holds their speed
   if(s.hunt){if(s.cool>0){s.cool-=dt; s.thr=Math.min(s.thr,.3);} else if(hg<-8) s.thr=Math.min(s.thr,.2);}
   if(s.hunt&&W.run) patrolBack(s,W,dt,lm);                //<R5/> the player is sitting: come round for them
-  // the odd lazy moment
+  // the odd lazy moment (rarer at higher skill)
   if(s.bobble>0){s.bobble-=dt; s.thr=Math.min(s.thr,.5);}
   else{
     const sec=Math.floor(W.t);
-    if(sec!==s.sec){s.sec=sec; if(sec>6&&hash(sec,s.ri,77)<.05*(1.1-s.skill)) s.bobble=.7;}
+    if(sec!==s.sec){s.sec=sec; if(sec>6&&hash(sec,s.ri,77)<.03*(1.05-s.skill)) s.bobble=.6;}
   }
 }
 

@@ -1,4 +1,3 @@
-
 const $=id=>document.getElementById(id);
 const cv=$('sea'), gcv=$('gl');
 let ctx=cv.getContext('2d');
@@ -19,12 +18,13 @@ const TOUR=[[6,false],[10,false],[2,false],[9,true],[3,false],[7,true],[4,false]
 const PAINTS=['#fcfdfb','#16222a','#ff8a3c','#ff4fa3','#a78bfa','#38c6f4','#2de0b0','#9be23c','#c98a3e'];
 const OPTS=[['ctrl','Steering',[['hold','Hold sides'],['slide','Slide']]],
   ['feel','Response',[['low','Calm'],['mid','Normal'],['high','Quick']]],
-  ['aids','Rider aids',[['on','On'],['off','Off']]],
+  ['cam','Camera',[['chase','Chase'],['helmet','Helmet']]],
+  ['aids','Rider aids',[['off','Off'],['on','Assist']]],
   ['sound','Sound',[['off','Off'],['on','On']]],
   ['pic','Picture',[['auto','Auto'],['sharp','Sharp']]]];
 // Race sound is on unless the player turned it off: a saved o8.sound still wins. In the city it follows the city's speaker (bridge.js).
 // Picture on Auto lets the quality governor (govern) lower the resolution on a device that cannot keep up; Sharp keeps the top level.
-const opt={ctrl:'hold',feel:'mid',aids:'on',sound:'on',pic:'auto'};
+const opt={ctrl:'hold',feel:'mid',cam:'chase',aids:'off',sound:'on',pic:'auto'};
 // for each Response setting: how fast the bars move and how much lock a held side asks for; and how far the thumb slides for full lock
 const FEEL={low:[2.6,.8],mid:[3.6,1],high:[5.2,1.15]}, SLIDE={low:74,mid:58,high:44}, STEP=1/120, HELP=.25;
 // The gap readouts refresh every quarter second. Their colour compares each with the reading GAP_HIST refreshes (three seconds)
@@ -39,7 +39,7 @@ const sel={r:0,c:0,s:0,paint:-1};
 let tab='r', gmode='single', resAction=null, quitArm=false;
 // rivals: 'auto' follows the player's results along the pace scale; '0' to '3' pin it to a named level
 const RIV=['auto','0','1','2','3'];
-let riv='3', autoPace=.5, racePace=.5;
+let riv='3', autoPace=.68, racePace=.68;
 let tour=freshTour();
 let W=0,H=0,DPR=1,hudBottom=84,safeB=0;
 let skis=[],ais=[],pl=null,parts=[];
@@ -382,6 +382,7 @@ function startCountdown(){
   if(gmode==='drag'){startDrag(); return;}
   el.start.hidden=true; el.result.hidden=true; el.pause.hidden=true; paused=false; resAt=0;
   if(gmode==='tour'){stage(); saveTour();} else reset();
+  if(typeof pinInputReset==='function') pinInputReset();
   gridO=null;          // the race has its grid, so the next one draws its own
   mode='count'; countT=0; card=0; tileRush=3; calmT=.8;
   // a fresh start: the band's moment, and the first turn buoy (as gridUp finds it), whose leader takes the holeshot
@@ -676,6 +677,7 @@ function dragReset(){
 function startDrag(){
   el.start.hidden=true; el.result.hidden=true; el.pause.hidden=true; paused=false; resAt=0;
   dragReset();
+  if(typeof pinInputReset==='function') pinInputReset();
   const st=2.2+Math.random()*.4, amb=st+1+Math.random()*1.6;
   dg={tt:0,stage:st,amb,green:amb+TREE,lit:0,done:false,shown:false,tapSeen:taps,trimSeen:0,lostSeen:0};
   wd.t=-(dg.green); mode='count'; calmT=.8; keys.gas=false;
@@ -894,6 +896,7 @@ function update(dt){
     }else if(wd.t>=START_LATE){ST.go=ST.late=true; pl.hold=0; flash('Late off the line','bad',900);}
   }
   readInput(dt);
+  if(typeof pinInput==='function'&&(mode==='race'||mode==='count')) pinInput();
   if(cele) celeStep(dt);
   if(gmode==='drag'){if(mode!=='idle') dragUpdate(dt);}
   else{
@@ -1376,7 +1379,19 @@ function audioFrame(){
     snd.eg.gain.setTargetAtTime(live?ENG_G+ENG_THR*pl.thr:0,t,roll?ROLL_OUT:live?.06:CUT);
     // The hull's hiss stops within a few hundredths of a second of leaving the water, and comes back on landing.
     snd.wg.gain.setTargetAtTime(live&&!air?WATER_G*Math.min(1,pl.v/VMAX)*(1+pl.rough):0,t,roll?ROLL_OUT:air?.02:.1);
+    // Supercharger bypass chirp on sharp off-throttle lift or airborne unload off a wave crest
+    if(live&&(!snd.bovT||t-snd.bovT>.55)){
+      if((snd.prevThr>.72&&pl.thr<.28&&pl.rpm>5000)||(!snd.prevAir&&air&&pl.v>145)){
+        snd.bovT=t; bovChirp();
+      }
+    }
+    snd.prevThr=pl.thr; snd.prevAir=air;
   }catch(e){}
+}
+// Supercharger blow-off valve flutter/chirp on boost release
+function bovChirp(){
+  if(!snd.ac||opt.sound!=='on') return;
+  hit({f:2600,q:4.5,g:.22,att:.005,dec:.095,f0:1750,f1:980,sw:.075,sg:.045});
 }
 // One note: vol is its level among the race's notes, before CUE_G.
 function blip(freq,dur,type,vol){
@@ -1417,6 +1432,7 @@ function hit(o){
 // landing about 11 dB under the engine, a big one within about 6 dB of it. Dustin's ear on his phone has the last word.
 const SPLASH_G=1.1, SLAP_G=.3;
 function splash(land){
+  if(typeof spawnSpray==='function') spawnSpray(clamp(Math.round(land/8),2,8));
   const k=clamp(land/40,.3,1.5);
   hit({f:900,q:.7,g:SPLASH_G*k,att:.006,dec:.18+.004*land,f0:land>40?190:0,f1:70,sw:.09,sg:SLAP_G*Math.min(1,k)});
 }
@@ -1514,11 +1530,51 @@ function govern(raw,gap){
   }
 }
 
+// ---------- helmet-visor water spray droplets (3D racing overlay, off when reduced motion / calm is on) ----------
+const SPRAY=[];
+function spawnSpray(n){
+  if(!G.on||calm||mode!=='race') return;
+  for(let i=0;i<n;i++){
+    if(SPRAY.length>=28) SPRAY.shift();
+    const edge=Math.random()<.5?Math.random()*.28:1-Math.random()*.28;
+    SPRAY.push({
+      x:edge*W,
+      y:(.16+Math.random()*.64)*H,
+      r:2.2+Math.random()*4.2,
+      vy:14+Math.random()*26,
+      life:1.1+Math.random()*.8,
+      max:1.9
+    });
+  }
+}
+function sprayOverlay(dt){
+  if(!G.on||calm||mode!=='race'){SPRAY.length=0; return;}
+  // Subtle carving spray when leaning hard at speed or trailing closely behind a rival's wake
+  if(pl.air<=0&&pl.v>155&&Math.abs(pl.steer)>.68&&Math.random()<dt*4.5) spawnSpray(1);
+  if(!SPRAY.length) return;
+  ctx.save();
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  for(let i=SPRAY.length-1;i>=0;i--){
+    const d=SPRAY[i];
+    d.life-=dt;
+    if(d.life<=0){SPRAY.splice(i,1); continue;}
+    d.y+=d.vy*dt;
+    const a=clamp(d.life/d.max,.05,1)*.34;
+    ctx.fillStyle=`rgba(218,246,255,${a.toFixed(3)})`;
+    ctx.beginPath(); ctx.ellipse(d.x,d.y,d.r*.78,d.r*1.28,0,0,TAU); ctx.fill();
+    ctx.fillStyle=`rgba(255,255,255,${(a*1.15).toFixed(3)})`;
+    ctx.beginPath(); ctx.arc(d.x-d.r*.22,d.y-d.r*.32,d.r*.28,0,TAU); ctx.fill();
+  }
+  ctx.restore();
+}
+
 // ---------- loop and listeners ----------
 let last=0;
 function frame(ts){
   if(window.CITYON){last=ts; requestAnimationFrame(frame); return;}          // nothing runs or draws while the city is on screen
   const dt=(ts-last)/1000, raw=Math.min(.1,dt||.016); last=ts;
+  if(typeof PIN!=='undefined'&&PIN.open){requestAnimationFrame(frame); return;}
+  if(typeof HUB!=='undefined'&&HUB.on){hub3Frame(raw); if(typeof pinTick==='function') pinTick(raw); requestAnimationFrame(frame); return;}
   // A device that cannot hold the frame rate loses the moving shimmer and some sharpness, a step at a time, if a step helps.
   // This is watched from the setup screen on, so the picture has usually settled before the first race.
   govern(raw,Math.min(5,dt||.016));
@@ -1530,9 +1586,11 @@ function frame(ts){
     audioFrame();
   }
   if(G.on) render3(); else render();
+  if(G.on&&!paused) sprayOverlay(raw);
   if(gmode==='drag'&&mode!=='idle') dragOverlay();
   if(isArc()&&mode!=='idle') arcadeOverlay();
   if(gmode==='run'&&mode!=='idle') runOverlay();
+  if(typeof pinTick==='function') pinTick(raw);
   requestAnimationFrame(frame);
 }
 function key(e,d){
@@ -1542,6 +1600,7 @@ function key(e,d){
   // list anywhere is that field's, never the ski's (the story's fields are in a shadow root, so the event's path is read).
   if(HX.kind==='preview') return;
   {const cp=e.composedPath?e.composedPath():null, t=cp&&cp.length?cp[0]:e.target; if(t&&t.nodeType===1&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable)) return;}
+  if(typeof HUB!=='undefined'&&HUB.on){hub3Key(e,d); return;}
   //</R2>
   const k=e.key;
   if(k==='ArrowLeft'||k==='a'||k==='A'){keys.left=d; if(d) lastSide=-1;}
@@ -1549,6 +1608,7 @@ function key(e,d){
   else if(k==='ArrowDown'||k==='s'||k==='S') keys.lift=d;
   else if(gmode==='items'&&(k==='ArrowUp'||k==='w'||k==='W'||k===' ')){if(d&&!e.repeat&&mode==='race') useItem(pl); if(mode==='race'||mode==='count'){e.preventDefault(); return;}}
   else if(k==='ArrowUp'||k==='w'||k==='W'||(k===' '&&gmode==='drag'&&(mode==='count'||mode==='race'))){if(d&&!e.repeat&&!keys.gas){taps++; ST.tap=null;} keys.gas=d;}
+  else if(d&&(k==='v'||k==='V')&&(mode==='race'||mode==='count')){opt.cam=opt.cam==='helmet'?'chase':'helmet'; store('o8.cam',opt.cam); flash(opt.cam==='helmet'?'Helmet cam':'Chase cam','',700); return;}
   else if(d&&(k==='p'||k==='P'||k==='Escape')){if(paused) resumeGame(); else pauseGame(); return;}
   else if(d&&(k===' '||k==='Enter')){
     if(e.target&&e.target.tagName==='BUTTON') return;
@@ -1561,12 +1621,25 @@ function key(e,d){
 }
 window.addEventListener('keydown',e=>key(e,true));
 window.addEventListener('keyup',e=>key(e,false));
-window.addEventListener('blur',()=>{keys.left=keys.right=keys.lift=keys.gas=false; ptrs.clear(); stick=null; ST.id=null;});
+window.addEventListener('blur',()=>{
+  keys.left=keys.right=keys.lift=keys.gas=false; ptrs.clear(); stick=null; ST.id=null;
+  if(typeof HUB!=='undefined'){HUB.keys={w:0,s:0,a:0,d:0,run:0}; HUB.stick={x:0,y:0,run:false}; HUB.drag=null;}
+});
 // A hidden page stops drawing frames, so the sound is set silent here: the ski after the flag would otherwise keep its engine going.
-document.addEventListener('visibilitychange',()=>{if(document.hidden){pauseGame(); audioFrame();}});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    if(typeof HUB!=='undefined'){HUB.keys={w:0,s:0,a:0,d:0,run:0}; HUB.stick={x:0,y:0,run:false}; HUB.drag=null;}
+    pauseGame(); audioFrame();
+  }
+});
 // A lifted finger or a key is a tap iOS accepts for starting sound again (a finger going down is not), wherever it lands.
 for(const t of ['pointerup','touchend','keydown']) window.addEventListener(t,audioWake,{capture:true,passive:true});
 cv.addEventListener('pointerdown',e=>{
+  if(typeof HUB!=='undefined'&&HUB.on){
+    HUB.drag={id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,moved:0};
+    try{cv.setPointerCapture(e.pointerId);}catch(err){}
+    e.preventDefault(); return;
+  }
   if(gmode==='items'&&mode==='race'){const b=itemBtn(); if(Math.hypot(e.clientX-b.x,e.clientY-b.y)<b.r+10){useItem(pl); e.preventDefault(); return;}}
   if(mode==='race'||mode==='count'){
     taps++; ST.tap=e.pointerId;
@@ -1577,6 +1650,11 @@ cv.addEventListener('pointerdown',e=>{
   e.preventDefault();
 });
 cv.addEventListener('pointermove',e=>{
+  if(typeof HUB!=='undefined'&&HUB.on&&HUB.drag&&e.pointerId===HUB.drag.id){
+    const dx=e.clientX-HUB.drag.x, dy=e.clientY-HUB.drag.y;
+    HUB.drag.moved=Math.max(HUB.drag.moved,Math.hypot(e.clientX-HUB.drag.sx,e.clientY-HUB.drag.sy));
+    hub3Orbit(dx,dy); HUB.drag.x=e.clientX; HUB.drag.y=e.clientY; return;
+  }
   if(stick&&e.pointerId===stick.id){
     stick.x=e.clientX;
     // the track follows a thumb that slides past its end, so coming back steers at once
@@ -1585,10 +1663,17 @@ cv.addEventListener('pointermove',e=>{
   }else if(ptrs.has(e.pointerId)) ptrs.set(e.pointerId,e.clientX);
 });
 for(const t of ['pointerup','pointercancel','lostpointercapture']) cv.addEventListener(t,e=>{
+  if(typeof HUB!=='undefined'&&HUB.drag&&e.pointerId===HUB.drag.id){
+    const d=HUB.drag; HUB.drag=null;
+    if(t==='pointerup'&&HUB.on&&d.moved<8&&typeof hub3Tap==='function') hub3Tap(e.clientX,e.clientY);
+  }
   if(stick&&e.pointerId===stick.id) stick=null;
   if(e.pointerId===ST.id) ST.id=null;
   ptrs.delete(e.pointerId);
 });
+cv.addEventListener('wheel',e=>{
+  if(typeof HUB!=='undefined'&&HUB.on&&typeof hub3Zoom==='function'){hub3Zoom(e.deltaY); e.preventDefault();}
+},{passive:false});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 el.go.addEventListener('click',startCountdown);
 el.again.addEventListener('click',()=>resAction());
@@ -1647,7 +1732,10 @@ function meCheck(q,lax){
   if(!hull||!trim) return {ok:false,err:'colour'};
   const slash=hex(q.slash), plate=hex(q.plate), gear=Array.isArray(q.gear)&&hex(q.gear[0])&&hex(q.gear[1])?[hex(q.gear[0]),hex(q.gear[1])]:null;
   const stock=hull===ME_DEFAULT.hull&&trim===ME_DEFAULT.trim&&!slash&&!plate;
-  const me={name,full,num,hull,trim,slash,plate,gear,craft:q.craft>=0&&q.craft<CRAFTS.length?q.craft|0:0,model:q.model==='miami'||(q.model===undefined&&stock)?'miami':null};
+  const modelOk=v=>v==='miami'||v==='apex'||v==='viper';
+  const me={name,full,num,hull,trim,slash,plate,gear,craft:q.craft>=0&&q.craft<CRAFTS.length?q.craft|0:0,model:modelOk(q.model)?q.model:(q.model===undefined&&stock)?'miami':null};
+  if(q.avatar&&/^(m1|f1|m2|f2)$/.test(q.avatar)) me.avatar=q.avatar;
+  if(q.wrap&&/^(slash|check|wave|split)$/.test(q.wrap)) me.wrap=q.wrap;
   if(q.num0>=2&&q.num0<=199) me.num0=q.num0|0;
   return {ok:true,me};
 }
@@ -1942,6 +2030,7 @@ function proDress(s){
   const L=HX.livery||{}, q=HX.look||ME;
   s.name=q.name; s.full=q.full; s.num=L.blank?'':L.num!=null?L.num:q.num; s.hull=L.hull||q.hull; s.trim=L.trim||q.trim;
   s.slash=L.slash||(L.hull?null:q.slash)||null; s.plate=L.plate||(L.hull?null:q.plate)||null; s.gear=q.gear||null; s.blank=!!L.blank;
+  s.wrap=(!HX.livery&&q.wrap)||'slash'; s.avatar=q.avatar||'m1';
   if(q.model&&!HX.livery){s.base='models/ski-'+q.model+'/'; s.stamp=true;}
 }
 // the other ski on the drag strip, when the story sent a guest
@@ -2109,6 +2198,7 @@ function proSummary(){
 //</R2>
 
 //@run
+//@hub3
 //@bridge
 
 const pick=(k,n,dflt)=>{const v=parseInt(load(k),10); return v>=0&&v<n?v:dflt;};
