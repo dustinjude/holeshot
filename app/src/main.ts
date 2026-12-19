@@ -1,5 +1,8 @@
 import './styles.css';
+import './ui/race.css';
+import { SplitTrace } from './race/splitTrace.ts';
 import { SprintFilm } from './race/film.ts';
+import { RacePhoto } from './ui/racePhoto.ts';
 import { FilmControls } from './ui/filmControls.ts';
 import * as THREE from 'three';
 import { clamp, type PlayerInput } from './race/core.generated.js';
@@ -86,6 +89,8 @@ const fleet = new SkiFleetRenderer(raceScene, renderer);
 const course = new CourseRenderer(raceScene, renderer);
 const raceCam = new RaceCamera();
 const filmUI = new FilmControls();
+const photo = new RacePhoto();
+let trace: SplitTrace | null = null;
 let film: SprintFilm | null = null;
 const watch = document.getElementById('watchSprint')!;
 watch.onclick = () => {
@@ -307,6 +312,7 @@ function applyCourseScene(): void {
   sunLight.intensity = (pal.sunI ?? 0.65) * 2.25;
   hemiLight.intensity = (pal.hemiI ?? 0.72) * 1.15;
   hemiLight.groundColor.set(pal.shal).lerp(new THREE.Color('#ffffff'), 0.25);
+  rimLight.intensity = session.mode === "setup" ? 1.55 : .42;
   rimLight.position.set(-sunLight.position.x, 0.48, -sunLight.position.z).normalize();
 
   if (raceEnvTex) raceEnvTex.dispose();
@@ -316,8 +322,10 @@ function applyCourseScene(): void {
   course.setEnv(raceEnvTex);
 
   ocean.syncSite(session.wd, pal);
-  course.build(session.wd, pal);
-  fleet.syncFleet(session.wd, !!session.sprint);
+  const preview = session.mode === 'setup';
+  course.build(session.wd, pal, preview);
+  fleet.syncFleet(session.wd, !!session.sprint || preview, preview);
+  trace = session.sprint ? new SplitTrace(session) : null;
   reflectField = true;
   slowFrames = 0;
   film = session.sprint ? new SprintFilm(session.wd) : null;
@@ -1416,10 +1424,7 @@ function startFreshRace(seed?: number, lapsOverride?: number, sprint = false): v
   hud.syncScreens(session, false);
   audio.init();
   audio.wake();
-  if (session.sprint) {
-    hud.showRadio('Factory 40', 'Practice · Beat the field to the first buoy. No purse.', session.clock, 3.8);
-    return;
-  }
+  if (session.sprint) return;
   const preRadio = story.getRaceRadioLine({
     phase: 'prestart',
     rivalId: activeStoryDuel?.rivalId,
@@ -1427,6 +1432,20 @@ function startFreshRace(seed?: number, lapsOverride?: number, sprint = false): v
   });
   hud.showRadio(preRadio.from, preRadio.line, session.clock, 3.8);
 }
+
+// Drag the live race craft without affecting the race camera or simulation.
+let previewDrag: { id: number; x: number; start: number } | null = null;
+glCanvas.addEventListener('pointerdown', e => {
+  if (appMode !== 'race' || session.mode !== 'setup' || !e.isPrimary) return;
+  previewDrag = {id:e.pointerId, x:e.clientX, start:raceCam.showroomAngle};
+  glCanvas.setPointerCapture(e.pointerId);
+});
+glCanvas.addEventListener('pointermove', e => {
+  if (previewDrag?.id === e.pointerId) {
+    raceCam.showroomAngle = previewDrag.start + (e.clientX - previewDrag.x) * Math.PI * 2 / Math.min(width, height);
+  }
+});
+glCanvas.addEventListener('lostpointercapture', () => { previewDrag = null; });
 
 // ---------- Unified Pointer & Keyboard Listeners ----------
 glCanvas.addEventListener('pointerdown', e => {
@@ -1546,6 +1565,7 @@ window.addEventListener('pointercancel', endPtr);
 
 window.addEventListener('keydown', e => {
   if (filmUI.active) {
+    if (document.getElementById('photoSheet')!.hasAttribute('open')) return;
     if (e.key === 'Escape') filmUI.close();
     return;
   }
@@ -1668,6 +1688,7 @@ let lastTs = performance.now();
 function runStep(stepInp: PlayerInput): void {
   const wasRacing = session.mode === 'race';
   const events = session.step(stepInp, STEP);
+  trace?.step(session);
   if (film && (session.mode === 'race' || (wasRacing && session.mode === 'done'))) {
     film.record(session.wd,session.clock,session.tick,session.mode === 'done');
   }
@@ -1877,8 +1898,16 @@ function frame(ts: number): void {
   if (!raceSceneBuilt) applyCourseScene();
   if (filmUI.active) {
     const tape = filmUI.active;
-    const shot = filmUI.advance(rawDt, width < height);
+    const shot = filmUI.advance(rawDt, width / height);
     const cam = raceCam.camera;
+    // A low shot can be below the next crest, particularly on Stormhead.
+    const surface = ocean.waterY(tape.world,shot.x,shot.z,shot.x,shot.z,tape.clock);
+    if (shot.shot === 'Orbit') {
+      const riderWater = ocean.waterY(tape.world,shot.tx,shot.tz,shot.x,shot.z,tape.clock);
+      shot.ty += riderWater;
+      shot.y += riderWater;
+    }
+    shot.y = Math.max(shot.y, surface + 3);
     cam.position.set(shot.x, shot.y, shot.z);
     cam.lookAt(shot.tx, shot.ty, shot.tz);
     cam.fov = shot.lens;
@@ -1895,6 +1924,10 @@ function frame(ts: number): void {
     ocean.updateEffects(tape.world,tape.clock,0,shot.x,shot.z,false,skiYs,tape,true);
     ocean.mirror(renderer,raceScene,cam,fleet.shadowGroup,shot.shot !== 'Heli');
     renderer.render(raceScene,cam);
+    if (filmUI.captureNext) {
+      filmUI.captureNext = false;
+      photo.capture(glCanvas,session,tape);
+    }
     return;
   }
 
@@ -1917,10 +1950,11 @@ function frame(ts: number): void {
         if (session.sprint && !replayPlayer) {
           const c = session.cfg;
           session.sprint.saveBest(`holeshot.sprint.${c.siteId}.${c.rev}.${c.craftIdx}`, session.finT,
-            session.stats.react != null && !session.stats.off && !session.stats.jumped && !session.stats.late);
+            trace?.eligible ?? false);
+          trace?.finish(session);
         }
         watch.hidden = !film?.ready;
-        hud.showResults(session, autoDeltaLast, lastFinishSummary);
+        hud.showResults(session, autoDeltaLast, lastFinishSummary, trace);
       }
     }
   }
@@ -1959,8 +1993,8 @@ function frame(ts: number): void {
     session.mode === 'setup' || (reflectField && session.mode !== 'done'));
   renderer.render(raceScene, raceCam.camera);
   lastDraws = renderer.info.render.calls;
-  audio.frame(session.pl, session.mode, session.paused, showResults);
-  hud.update(session, raceCam, fleet, offscreen, width, height, dpr, fpsAvg, lastDraws);
+  audio.frame(session.pl, session.mode, session.paused, showResults, session.wd.skis);
+  hud.update(session, raceCam, fleet, offscreen, width, height, dpr, fpsAvg, lastDraws, trace);
 }
 
 requestAnimationFrame(frame);

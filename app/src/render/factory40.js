@@ -8,7 +8,8 @@ const mk = (width, height) => Object.assign(document.createElement('canvas'), {w
 export function factory40(s, maxAniso){
   const root=new T.Group(), groups={}, V=T.Vector3;
   root.name='Factory 40';
-  const spec={paint:[.245,.083],abs:[.40,.086],eva:[.82,.01],metal:[.28,.61],vinyl:[.305,.019]};
+  const bars=new T.Group(); bars.position.x=.047; root.add(bars);
+  const spec={bars:[.47,.24],paint:[.245,.083],abs:[.40,.086],eva:[.82,.01],metal:[.28,.61],vinyl:[.305,.019]};
   const hue=s.me?C3('#ef3d12'):C3(s.hull).lerp(C3('#192632'),.23);
   const edge=s.me?C3('#ff7622'):C3(s.trim).lerp(C3('#15202a'),.19);
   const red=hue.getHex(),verm=hue.clone().multiplyScalar(.76).getHex(),tangerine=edge.getHex(),orange=hue.clone().lerp(edge,.22).getHex(),
@@ -242,13 +243,19 @@ export function factory40(s, maxAniso){
       pin('abs',black,at(j-1),at(j),.56,.59,8);
     }
     pin('abs',black,[-39,18,0],[-39,18,sd*6],.6,.59,8);
-    pin('metal',steel,[4.7,32.09,sd*1],[3.5,33.7,sd*6.9],.57,.48,9);
-    pin('metal',satin,[3.5,33.7,sd*6.9],[2.58,33.85,sd*11.25],.47,.45,10);
-    pin('abs',gun,[3.44,33.7,sd*7.05],[3.23,33.7,sd*8.1],1.01,.93,10);
-    pin('eva',black,[3.23,33.7,sd*8.1],[2.33,33.85,sd*12.48],.704,.662,12);
-    for(const z of [8.44,11.92,12.28])pin('metal',z>12?satin:verm,[4.88-z*.201,33.8,sd*z],[4.85-z*.201,33.8,sd*(z+.12)],.742,.742,10);
-    pin('metal',steel,[3.45,33.7,sd*7.5],[5.5,33.8,sd*8.3],.22,.25,8);
-    pin('metal',black,[5.5,33.8,sd*8.3],[4.24,33.36,sd*11.66],.26,.14,8);
+    pin('bars',steel,[4.7,32.09,sd*1],[3.5,33.7,sd*6.9],.57,.48,9);
+    pin('bars',satin,[3.5,33.7,sd*6.9],[2.58,33.85,sd*11.25],.47,.45,10);
+    pin('bars',gun,[3.44,33.7,sd*7.05],[3.23,33.7,sd*8.1],1.01,.93,10);
+    pin('bars',black,[3.23,33.7,sd*8.1],[2.33,33.85,sd*12.48],.704,.662,12);
+    for(const z of [8.44,11.92,12.28])pin('bars',z>12?satin:verm,[4.88-z*.201,33.8,sd*z],[4.85-z*.201,33.8,sd*(z+.12)],.742,.742,10);
+    pin('bars',steel,[3.45,33.7,sd*7.5],[5.5,33.8,sd*8.3],.22,.25,8);
+    pin('bars',black,[5.5,33.8,sd*8.3],[4.24,33.36,sd*11.66],.26,.14,8);
+    // Knurled rings and the end plug turn with each grip.
+    for(let i=0;i<8;i++){
+      const z=8.86+i*.38, x=4.89-z*.205;
+      pin('bars',gun,[x,33.79,sd*z],[x-.02,33.79,sd*(z+.09)],.738,.738,10,false);
+    }
+    pin('bars',satin,[2.33,33.85,sd*12.47],[2.28,33.85,sd*12.65],.55,.46,10);
     const console=[[-.8,24.1,25.7,2.9],[1.4,23,31.5,3.65],[3.4,23,33.53,4.47],
       [5.6,24,33.8,4.24],[9,25,31.44,3.9],[12,26,31.01,5.3],[15,28,30.8,4.22]];
     plate(console.map(([x,b,h,w])=>[[x,b,0],[x,b,w*.8*sd],[x,h-1.4,w*sd],[x,h-.75,w*.97*sd],[x,h,w*.72*sd],[x,h,0]]),
@@ -300,9 +307,13 @@ export function factory40(s, maxAniso){
 
     }
     const part=new T.Mesh(geo,M);part.name='Factory_'+key;
-    root.add(part);count+=obj.ix.length/3;
+    if(key==='bars'){
+      part.position.x=-bars.position.x;
+      bars.add(part);
+    }else root.add(part);
+    count+=obj.ix.length/3;
   }
-  return {root,count,label:'Factory 40',on:true,flip:false,number:s.num,name:s.name,
+  return {root,bars,count,label:'Factory 40',on:true,flip:false,number:s.num,name:s.name,
     F:{barX:.029,barY:.355,seatTop:.224,floorY:.142,footZ:.104,gripZ:.10}};
 }
 function hsFinish(M){

@@ -1,6 +1,7 @@
 // Real 3D watercraft & rigged riders in modern Three.js (0.187) with proper sRGB textures,
 // PMREM reflections, SkeletonUtils cloning, exact r3.js BANK/pitch/roll/IK pose, and zero shared-material bleed.
 import * as THREE from 'three';
+import { raceGear } from './raceGear.ts';
 import { factory40 } from './factory40.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
@@ -75,9 +76,6 @@ interface RiderAsset {
   fa: number;
   th: number;
   sn: number;
-  ownTex: boolean;
-  baseImage: CanvasImageSource | null;
-  flipY: boolean;
 }
 
 interface RiggedInstance {
@@ -93,6 +91,7 @@ interface SkiVisual {
   root: THREE.Group;
   shadow: THREE.Mesh;
   factory: THREE.Group | null;
+  bars: THREE.Group | null;
   fallbackGroup: THREE.Group;
   hullMesh: THREE.Mesh | null;
   hullKey: string;
@@ -115,9 +114,6 @@ interface SkiVisual {
   rSteer: number;
   rAccel: number;
   rSquat: number;
-  rSquatV: number;
-  hullSquat: number;
-  hullSquatV: number;
   yawSlip: number;
   prevLands: number;
   prevV: number;
@@ -298,8 +294,8 @@ function makePlateTexture(num: number, bg = '#fdfdf8'): THREE.CanvasTexture {
   x.restore();
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
-  t.generateMipmaps = false;
-  t.minFilter = THREE.LinearFilter;
+  t.generateMipmaps = true;
+  t.minFilter = THREE.LinearMipmapLinearFilter;
   t.needsUpdate = true;
   return t;
 }
@@ -318,61 +314,6 @@ function makeShadowTexture(): THREE.CanvasTexture {
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
-}
-
-function hexToRgb(hex: string): [number, number, number] {
-  const c = new THREE.Color(hex);
-  return [Math.round(c.r * 255), Math.round(c.g * 255), Math.round(c.b * 255)];
-}
-
-function rgbToHsl(r: number, g: number, b: number): [number, number, number] {
-  r /= 255;
-  g /= 255;
-  b /= 255;
-  const max = Math.max(r, g, b);
-  const min = Math.min(r, g, b);
-  const l = (max + min) / 2;
-  if (max === min) return [0, 0, l];
-  const d = max - min;
-  const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-  let h = 0;
-  if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
-  else if (max === g) h = (b - r) / d + 2;
-  else h = (r - g) / d + 4;
-  return [h * 60, s, l];
-}
-
-function makeTintedRiderTex(img: CanvasImageSource, flipY: boolean, hullHex: string, trimHex: string): THREE.CanvasTexture {
-  const N = 512;
-  const c = document.createElement('canvas');
-  c.width = N;
-  c.height = N;
-  const x = c.getContext('2d')!;
-  x.drawImage(img, 0, 0, N, N);
-  const im = x.getImageData(0, 0, N, N);
-  const p = im.data;
-  const to = hexToRgb(hullHex);
-  const to2 = hexToRgb(trimHex);
-  for (let i = 0; i < p.length; i += 4) {
-    const [h, s, l] = rgbToHsl(p[i], p[i + 1], p[i + 2]);
-    if (h > 155 && h < 220 && s > 0.35 && l > 0.18 && l < 0.85) {
-      const f = Math.min(1.6, l / 0.5);
-      p[i] = Math.min(255, to[0] * f);
-      p[i + 1] = Math.min(255, to[1] * f);
-      p[i + 2] = Math.min(255, to[2] * f);
-    } else if ((h <= 32 || h >= 330) && s > 0.4 && l > 0.2 && l < 0.84) {
-      const f = Math.min(1.6, l / 0.5);
-      p[i] = Math.min(255, to2[0] * f);
-      p[i + 1] = Math.min(255, to2[1] * f);
-      p[i + 2] = Math.min(255, to2[2] * f);
-    }
-  }
-  x.putImageData(im, 0, 0);
-  const tex = new THREE.CanvasTexture(c);
-  tex.flipY = flipY;
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.needsUpdate = true;
-  return tex;
 }
 
 function makeFallbackSki(ski: Ski): THREE.Group {
@@ -426,9 +367,8 @@ export class SkiFleetRenderer {
   private hullCache = new Map<number, NormalizedHullAsset>();
   private hullLoading = new Set<number>();
   private heroRider: RiderAsset | null = null;
-  private rivalRider: RiderAsset | null = null;
+  private helmetRider: RiderAsset | null = null;
   private riderLoading = new Set<string>();
-  private riderTexCache = new Map<string, THREE.CanvasTexture>();
 
   private visuals: SkiVisual[] = [];
   private skiYMap = new Map<Ski, number>();
@@ -493,7 +433,6 @@ export class SkiFleetRenderer {
     this.loadHull(0);
     this.loadHull(1);
     this.loadHull(2);
-    this.loadRider('/models/hero-race/', true);
     this.loadRider('/models/rider-fly/', false);
   }
 
@@ -531,14 +470,14 @@ export class SkiFleetRenderer {
         gl.scene.traverse(o => {
           if ((o as THREE.SkinnedMesh).isSkinnedMesh && !sm) sm = o as THREE.SkinnedMesh;
         });
-        if (!sm) return;
+        if (!sm) throw new Error('Missing rider mesh');
         const mesh = sm as THREE.SkinnedMesh;
         gl.scene.updateMatrixWorld(true);
         const W: Record<string, THREE.Vector3> = {};
         gl.scene.traverse(o => {
           if ((o as THREE.Bone).isBone) W[o.name] = new THREE.Vector3().setFromMatrixPosition(o.matrixWorld);
         });
-        if (RIG3_BONES.some(n => !W[n])) return;
+        if (RIG3_BONES.some(n => !W[n])) throw new Error('Missing rider bones');
         const dist = (a: string, b: string) => W[a].distanceTo(W[b]);
         const leg = dist('LeftUpLeg', 'LeftLeg') + dist('LeftLeg', 'LeftFoot');
         const k = (RIG.th + RIG.sn) / Math.max(0.01, leg);
@@ -552,22 +491,20 @@ export class SkiFleetRenderer {
           fa: dist('LeftForeArm', 'LeftHand') * k,
           th: dist('LeftUpLeg', 'LeftLeg') * k,
           sn: dist('LeftLeg', 'LeftFoot') * k,
-          ownTex: isHero,
-          baseImage: (mat.map?.image as CanvasImageSource | undefined) ?? null,
-          flipY: mat.map ? mat.map.flipY : false,
         };
         if (isHero) this.heroRider = asset;
-        else this.rivalRider = asset;
+        else this.helmetRider = asset;
         this.attachAvailableModels();
       })
       .catch(() => {
         this.riderLoading.delete(dir);
+        if (!isHero) this.loadRider('/models/hero-race/', true);
       });
   }
 
-  public syncFleet(wd: World, apex = false): void {
+  public syncFleet(wd: World, apex = false, preview = false): void {
     this.clearFleet();
-    for (const s of wd.skis) {
+    for (const s of preview ? [wd.pl] : wd.skis) {
       const root = new THREE.Group();
       const fallbackGroup = makeFallbackSki(s);
       root.add(fallbackGroup);
@@ -589,7 +526,7 @@ export class SkiFleetRenderer {
         ski: s,
         root,
         shadow,
-        factory: null,
+        factory: null, bars: null,
         fallbackGroup,
         hullMesh: null,
         hullKey: '',
@@ -610,9 +547,6 @@ export class SkiFleetRenderer {
         rSteer: 0,
         rAccel: 0,
         rSquat: 0,
-        rSquatV: 0,
-        hullSquat: 0,
-        hullSquatV: 0,
         yawSlip: 0,
         prevLands: s.lands || 0,
         prevV: s.v || 0,
@@ -620,12 +554,13 @@ export class SkiFleetRenderer {
       });
       if (apex) {
         const v = this.visuals[this.visuals.length - 1];
-        const {root: body, F} = factory40(s, this.maxAniso);
+        const {root: body, F, bars} = factory40(s, this.maxAniso);
         const len = s.sh.L + s.sh.S, cx = (s.sh.L - s.sh.S) / 2;
         body.scale.setScalar(len);
         body.position.set(cx, -1.2, 0);
         root.add(body);
         v.factory = body;
+        v.bars = bars;
         // Keep the temporary rider visible until the animated rig arrives.
         fallbackGroup.children.slice(0, 3).forEach(part => part.visible = false);
         v.hx = cx + len * (F.barX - .19);
@@ -681,7 +616,7 @@ export class SkiFleetRenderer {
         vis.barPos.set(X(F.barX), Y(F.barY) - 1.0, 0);
       }
 
-      const wantSrc = s.me ? (this.heroRider || this.rivalRider) : this.rivalRider;
+      const wantSrc = this.helmetRider || (s.me ? this.heroRider : null);
       if (wantSrc && vis.riderSrc !== wantSrc) {
         if (vis.rider) {
           vis.root.remove(vis.rider.root);
@@ -704,21 +639,13 @@ export class SkiFleetRenderer {
           mesh.frustumCulled = false;
           const origMat = mesh.material as THREE.MeshStandardMaterial;
           const mat = origMat.clone();
-          if (!wantSrc.ownTex && wantSrc.baseImage) {
-            const key = `${s.hull}|${s.trim}`;
-            let tex = this.riderTexCache.get(key);
-            if (!tex) {
-              tex = makeTintedRiderTex(wantSrc.baseImage, wantSrc.flipY, s.hull, s.trim);
-              this.riderTexCache.set(key, tex);
-            }
-            mat.map = tex;
-          } else if (mat.map) {
-            mat.map.colorSpace = THREE.SRGBColorSpace;
-          }
           mat.envMap = this.envMap;
           mat.envMapIntensity = 0.62;
           mat.roughness = 0.58;
           mat.metalness = 0.06;
+          const helmeted = wantSrc === this.helmetRider;
+          vis.backPlate.visible = !helmeted && !s.blank;
+          if (helmeted) raceGear(mat, s, (vis.backPlate.material as THREE.MeshBasicMaterial).map!);
           mat.needsUpdate = true;
           mesh.material = mat;
 
@@ -853,7 +780,7 @@ export class SkiFleetRenderer {
     const boneAt = (name: string, out: THREE.Vector3) =>
       out.setFromMatrixPosition(B[name].matrixWorld).applyMatrix4(this.mInv);
 
-    const barYaw = vis.hullMesh || vis.factory ? 0 : -steer * 0.42;
+    const barYaw = vis.bars ? vis.bars.rotation.y : vis.hullMesh ? 0 : -steer * 0.42;
     const sinBar = Math.sin(barYaw);
     const cosBar = Math.cos(barYaw);
 
@@ -861,9 +788,10 @@ export class SkiFleetRenderer {
       const sd = i ? 1 : -1;
       const side = i ? 'Right' : 'Left';
       boneAt(side + 'Arm', this.vS);
-      const gx = vis.barPos.x + sinBar * sd * vis.gz;
+      const pivot = vis.factory ? .018 * vis.factory.scale.x : 0;
+      const gx = vis.barPos.x + pivot * (1 - cosBar) + sinBar * sd * vis.gz;
       const gy = vis.barPos.y + 0.3 - sd * lean * 0.14;
-      const gz = cosBar * sd * vis.gz;
+      const gz = pivot * sinBar + cosBar * sd * vis.gz;
       if (i && ch > 0) {
         const up = 4.6 + Math.sin(clock * 11) * 0.9;
         this.vH.set(
@@ -872,16 +800,18 @@ export class SkiFleetRenderer {
           this.vS.z + (gz - this.vS.z) * (1 - ch) + 0.7 * ch
         );
       } else {
-        this.vH.set(gx, gy, gz);
+        // IK ends at the wrist. Leave room for the palm over the grip.
+        const reach = src === this.helmetRider ? .46 : 0;
+        this.vH.set(gx - reach * cosBar, gy + reach * .72, gz + reach * sinBar);
       }
       this.solveKnee(
         this.vS,
         this.vH,
         src.ua,
         src.fa,
-        -0.25,
-        0.4,
-        sd * 0.9,
+        -0.36,
+        -0.32 + Math.abs(lean) * 0.31,
+        sd * 0.78,
         this.vMid
       );
       this.aimBone(B[side + 'Arm'], this.vSub.copy(this.vMid).sub(this.vS), vis.root);
@@ -935,10 +865,6 @@ export class SkiFleetRenderer {
         vis.rAccel += (accelRaw - vis.rAccel) * Math.min(1, stepDt * 6.5);
         vis.rSteer += (s.steer - vis.rSteer) * Math.min(1, stepDt * 10);
         vis.rLean += (clamp(s.lean, -1, 1) - vis.rLean) * Math.min(1, stepDt * 9);
-        vis.hullSquat = 0;
-        vis.hullSquatV = 0;
-        vis.rSquat = 0;
-        vis.rSquatV = 0;
         vis.yawSlip = 0;
       }
 
@@ -953,6 +879,7 @@ export class SkiFleetRenderer {
       // Authentic Plate One r3.js hull pitch, carve bank & water-riding height
       let pt = Math.atan2(hf - hb, 26) * 0.9 + 0.03 + 0.05 * sq * s.thr;
       if (s.air > 0) pt += 0.07 + clamp(s.vz * 0.005, -0.1, 0.16);
+      if (isSetup) pt = clamp(pt, -.05, .065);
       const rl = clamp(s.lean * BANK - Math.atan2(hr - hl, 16) * 0.8, -BANK_MAX, BANK_MAX);
       if (stepDt > 0) {
         vis.gp += (pt - vis.gp) * Math.min(1, stepDt * 10);
@@ -968,10 +895,14 @@ export class SkiFleetRenderer {
         vis.rAccel = 0;
         vis.gy = s.air > 0 || s.soft > 0 ? 1 : Math.min(.6, s.rough * sq * 1.2);
       }
+      if (vis.bars) vis.bars.rotation.y = -0.32 * vis.rSteer;
+      // Load the knees and settle the hull during the recorded landing window.
+      const load = s.air > 0 ? 0 : Math.sin(Math.PI * clamp(s.soft / .3, 0, 1)) * clamp(s.land / 32, 0, 1);
+      vis.rSquat = -.64 * load - .16 * sq * Math.abs(vis.rLean);
       const wy = (hf + hb + hr + hl) * 0.25;
       const hullY =
         wy +
-        up -
+        up - .42 * load -
         0.5 +
         s.rough * sq * Math.sin(clock * 29 + s.seed) * 0.5 +
         Math.abs(Math.sin(vis.gr)) * s.sh.B * BANK_LIFT;
@@ -994,7 +925,7 @@ export class SkiFleetRenderer {
           (Math.hypot(dx,dz) < 27 ||
            (fw > 0 && fw < Math.hypot(wd.pl.x-camX,wd.pl.y-camZ)-20 &&
             Math.abs(-dx*camFz + dz*camFx) < 11));
-        const visible = film ? !blocksLens : isSetup || fw > (isHelmet ? 16 : 62) || fw < -30;
+        const visible = film ? !blocksLens : fw > (isHelmet ? 16 : 62) || fw < -30;
         if (blocksLens) this.skiYMap.delete(s);
         vis.root.visible = visible;
         vis.shadow.visible = visible;
@@ -1060,7 +991,5 @@ export class SkiFleetRenderer {
       h.roughnessMap?.dispose();
     }
     this.hullCache.clear();
-    for (const t of this.riderTexCache.values()) t.dispose();
-    this.riderTexCache.clear();
   }
 }

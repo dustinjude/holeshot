@@ -9,6 +9,7 @@ const CAM_AIM = 0.2;
 
 export class RaceCamera {
   public readonly camera: THREE.PerspectiveCamera;
+  public showroomAngle = 0;
   public ch = 0;
   public cy = 0;
   public sw = 0;
@@ -74,15 +75,18 @@ export class RaceCamera {
     let ty: number;
     let tz: number;
 
+    const landscape = width > height;
     if (setup) {
-      // Heroic 3/4 orbit showcasing Dustin #40 on the Miami ski right on the starting grid!
-      const orbitA = pl.h + Math.PI + Math.sin(session.clock * 0.26) * 0.44 + 0.34;
-      px = pl.x + Math.cos(orbitA) * 76;
-      pz = pl.y + Math.sin(orbitA) * 76;
-      py = 29 + Math.sin(session.clock * 0.9) * 1.1;
-      tx = pl.x + Math.cos(pl.h) * 28;
-      tz = pl.y + Math.sin(pl.h) * 28;
-      ty = 11;
+      // Keep the waterline level. Shift the lens instead of tilting the camera
+      // to frame the hull above the controls or beside them in landscape.
+      const drift = calm ? 0 : Math.sin(session.clock * .22) * .23;
+      const heading = pl.h - 2.32 + this.showroomAngle + drift;
+      px = pl.x - Math.cos(heading) * 78;
+      pz = pl.y - Math.sin(heading) * 78;
+      py = 17 + (calm ? 0 : Math.sin(session.clock * .7) * 1.25);
+      tx = pl.x;
+      tz = pl.y;
+      ty = 10;
       this.ch = pl.h;
       this.td = 0;
       this.latSwing = 0;
@@ -140,11 +144,16 @@ export class RaceCamera {
 
       const k = session.mode === 'count' ? 1 + 0.35 * (1 - Math.min(1, session.countT / 1.8)) : 1;
       const a = this.ch + this.sw;
-      const back = (80 + 10 * q) * k;
+      // Open tight on the pump, pull up before the band can drop, then
+      // give back room at speed. Preserve helmet, calm and circuit framing.
+      const sprint = session.sprint && racing && !calm;
+      const t = clamp((session.countT - .15) / 1.9, 0, 1);
+      const rise = t * t * (3 - 2 * t);
+      const back = sprint ? 64 + 7 * rise + 11 * q : (80 + 10 * q) * k;
       const ah = 150 * Math.max(0, 1 - this.sw / 1.3);
       px = pl.x - Math.cos(a) * back;
       pz = pl.y - Math.sin(a) * back;
-      py = 41 * k;
+      py = sprint ? 20 + 13 * rise + 4 * q : 41 * k;
 
       const aim = (width < height ? CAM_AIM : CAM_AIM / 2) * (calm ? 0.5 : 1);
       const ta = fw > 0 ? clamp(angDiff(Math.atan2(fz - pz, fx - px), a) * 0.5, -aim, aim) * fw : 0;
@@ -180,10 +189,16 @@ export class RaceCamera {
     }
 
     const surgeFov = racing && pl.surge > 0 ? 3.8 * Math.min(1, pl.surge / 0.7) : 0;
-    const baseFov = width < height ? (isHelm ? 88 : 80) : isHelm ? 66 : 54;
-    const targetFov = setup ? (width < height ? 68 : 50) : baseFov + 6.0 * q + surgeFov;
-    cam.fov += (targetFov - cam.fov) * Math.min(1, dt * (setup ? 12 : 6.5));
-    cam.updateProjectionMatrix();
+    const baseFov = width < height ? (isHelm ? 88 : session.sprint && !calm ? 73 : 80) : isHelm ? 66 : 54;
+    if (setup) {
+      const frameWidth = landscape ? Math.max(86, 49 * width / height) : Math.max(43, 62 * width / height);
+      cam.fov = 2 * Math.atan(frameWidth * height / width / 156) * 180 / Math.PI;
+      cam.setViewOffset(width, height, landscape ? -width * .193 : 0, landscape ? -height * .03 : height * .106, width, height);
+    } else {
+      if (cam.view?.enabled) cam.clearViewOffset();
+      cam.fov += (baseFov + 6 * q + surgeFov - cam.fov) * Math.min(1, dt * 6.5);
+      cam.updateProjectionMatrix();
+    }
     cam.updateMatrixWorld();
 
     ocean.sky.position.copy(cam.position);

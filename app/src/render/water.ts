@@ -73,6 +73,13 @@ function makeTurbulence(){
 const RANGE_GLSL = /* glsl */ `
 uniform sampler2D uRange;
 uniform float uHasRange;
+uniform bool uDesert;
+// Shared airlight keeps the reflected horizon aligned with the sky above it.
+vec3 desertSky(float y, float s) {
+  vec3 dusk = mix(uHor, vec3(0.13, 0.24, 0.35), smoothstep(0.07, 0.45, y));
+  dusk = mix(dusk, uZen, smoothstep(0.31, 0.95, y));
+  return dusk + vec3(1.,.45,.14) * (.36*pow(s,6.) + .72*pow(s,67.));
+}
 vec3 shoreline(vec3 view, vec3 sky, float blur) {
   if (uHasRange < 0.5) return sky;
   float az = atan(view.x, -view.z + 0.00001);
@@ -80,7 +87,14 @@ vec3 shoreline(vec3 view, vec3 sky, float blur) {
   float y = clamp(view.y, 0.0, 0.999);
   vec2 uv = vec2(x, clamp(0.069 + 2.77 * asin(y), 0.072, 0.997));
   vec3 rangeColor = texture2D(uRange, uv, blur).rgb;
-  return mix(mix(rangeColor, uHor, 0.14), sky, smoothstep(0.205, 0.335, y));
+  // The blue channel separates the original daylight sky from the ridgeline.
+  // Restrict the matte to the height of the peaks to retain bright rock faces.
+  float air = max(smoothstep(.158,.173,y),smoothstep(.08,.10,y)*smoothstep(.48,.62,rangeColor.b));
+  float sunward = max(dot(view,uSun),0.);
+  vec3 rock = rangeColor * vec3(1.04,.77,.66);
+  rock += vec3(.012,.021,.036) + vec3(.16,.065,.021) * pow(sunward,12.);
+  float haze = .035 + .055 * smoothstep(.067,.166,y);
+  return mix(mix(rock,uHor,haze),sky,air);
 }
 `;
 
@@ -231,6 +245,7 @@ export class OceanSystem {
       uNoise: { value: this.turbulence },
       uRange: { value: null },
       uHasRange: { value: 0 },
+      uDesert: { value: false },
       uShore: { value: new THREE.Vector2(0, 0) },
       uPx: { value: 600 },
     };
@@ -301,7 +316,8 @@ void main(){
   vec3 volume=mix(uDeep,uShal,depth);
   float scatter=max(0.,.38*wave+.36*dot(n,uSun)+.25*band0.b-.29);
   volume+=vec3(.039,.137,.146)*scatter;
-  vec3 env=shoreline(R,mix(uHor,uZen,pow(R.y,.48)),1.2);
+  vec3 sky=uDesert ? desertSky(R.y,sd) : mix(uHor,uZen,pow(R.y,.48));
+  vec3 env=shoreline(R,sky,1.2);
   float fac=clamp(.055+.71*pow(1.-nv,3.32)+.081*fres,0.,.896);
   vec3 col=mix(volume,env,fac);
   if(uMirrorMix>.5){
@@ -320,6 +336,12 @@ void main(){
   float w=dot(band2.rgb,vec3(.38,.34,.28))+.39*(grain.b-.5);
   float sparkle=pow(sd,330.)*smoothstep(.48,.675,w);
   float flash=pow(sd,3600.)*1.43+pow(sd,105.)*.063+.72*sparkle;
+  if (uDesert) {
+    // Long glints on the low-angle wave facets and sharp flashes on the caps.
+    float stripe=pow(max(0.,dot(normalize(R.xz+.00001),normalize(uSun.xz))),95.);
+    col+=vec3(.44,.167,.036)*stripe*exp(-9.*abs(R.y-uSun.y));
+    flash=flash*2.4+pow(sd,640.)*.73;
+  }
   col+=uSunCol*flash;
   float crest=smoothstep(.46,.87,wave)*smoothstep(.46,.74,w+.28*(f.g-.5));
   col=mix(col,vec3(.79,.85,.865),min(.52,crest));
@@ -350,6 +372,7 @@ void main(){
         fragmentShader: /* glsl */ `
 uniform vec3 uZen, uHor, uSun, uSunCol;
 uniform float uT, uCloud;
+uniform sampler2D uNoise;
 ${RANGE_GLSL}
 varying vec3 vD;
 float hsh(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -362,15 +385,29 @@ void main(){
   vec3 d = normalize(vD);
   float y = max(d.y, 0.0);
   vec3 col = mix(uHor, uZen, pow(y, 0.48));
-  float s = max(dot(d, uSun), 0.0);
-  col += uSunCol * (pow(s, 6.0) * 0.18 * exp(-y * 3.2));
-  col += uSunCol * (pow(s, 2400.0) * 2.5 + pow(s, 180.0) * 0.36 + pow(s, 14.0) * 0.10);
-  vec2 p = d.xz / (d.y + 0.16) * 1.5 + vec2(uT * 0.005, 0.0);
-  float c = vn(p) * 0.55 + vn(p * 2.1 + 3.0) * 0.28 + vn(p * 4.3 + 7.0) * 0.17;
-  float th = 0.74 - 0.24 * uCloud;
-  float cm = smoothstep(th, th + 0.16, c) * smoothstep(0.01, 0.17, d.y);
-  vec3 cCol = mix(mix(uHor, vec3(0.92, 0.96, 1.0), 0.72), mix(vec3(1.0, 0.99, 0.96), uSunCol, 0.32), clamp(0.45 + 0.55 * pow(s, 3.0), 0.0, 1.0));
-  col = shoreline(d, mix(col, cCol, cm * 0.82), 0.0);
+  float s = clamp(dot(d, uSun), 0.0, 1.0);
+  if (uDesert) {
+    // Sheared high cirrus with a slow, independent second layer of streamers.
+    vec2 p = d.xz / (y+.13) * vec2(.069,.215) + vec2(.00095,.00018)*uT;
+    vec3 wind = texture2D(uNoise,p).rgb;
+    vec3 wisps = texture2D(uNoise,p*vec2(1.7,2.9)+.12*wind.rg+vec2(.00064,0.)*uT).rgb;
+    float density = dot(wind,vec3(.41,.16,.06))+dot(wisps,vec3(.22,.11,.04));
+    float cloud = smoothstep(.63-.21*uCloud,.72,density)*smoothstep(.12,.27,y);
+    vec3 silk = mix(vec3(.50,.48,.49),vec3(1.74,.92,.41),pow(s,5.));
+    col = mix(desertSky(y,s),silk,cloud*.60);
+    float disc = 1.-smoothstep(.009,.013,length(d-uSun));
+    col += uSunCol*(disc*8.+pow(s,4600.)*1.64+pow(s,460.)*.61)*(1.-.62*cloud);
+    col = shoreline(d,col,0.);
+  } else {
+    col += uSunCol * (pow(s, 6.0) * 0.18 * exp(-y * 3.2));
+    col += uSunCol * (pow(s, 2400.0) * 2.5 + pow(s, 180.0) * 0.36 + pow(s, 14.0) * 0.10);
+    vec2 p = d.xz / (d.y + 0.16) * 1.5 + vec2(uT * 0.005, 0.0);
+    float c = vn(p) * 0.55 + vn(p * 2.1 + 3.0) * 0.28 + vn(p * 4.3 + 7.0) * 0.17;
+    float th = 0.74 - 0.24 * uCloud;
+    float cm = smoothstep(th, th + 0.16, c) * smoothstep(0.01, 0.17, d.y);
+    vec3 cCol = mix(mix(uHor, vec3(0.92, 0.96, 1.0), 0.72), mix(vec3(1.0, 0.99, 0.96), uSunCol, 0.32), clamp(0.45 + 0.55 * pow(s, 3.0), 0.0, 1.0));
+    col = shoreline(d, mix(col, cCol, cm * 0.82), 0.0);
+  }
   gl_FragColor = vec4(col, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -391,7 +428,7 @@ void main(){
         uniforms: u,
         side: THREE.DoubleSide,
         transparent: true,
-        depthTest: false,
+        depthTest: true,
         depthWrite: false,
         vertexShader:
           WAVE_GLSL +
@@ -507,6 +544,7 @@ void main(){ gl_FragColor = vC; }`,
   public syncSite(wd: World, pal: CoursePalette): void {
     const u = this.uniforms;
     this.havasu = wd.site.id === 'havasu';
+    u.uDesert.value = this.havasu;
     if (this.havasu && !this.range) {
       this.range = new THREE.TextureLoader().load(new URL('./havasu.jpg',import.meta.url).href, () => {
         this.rangeReady = true;

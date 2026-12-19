@@ -1,4 +1,4 @@
-// Phone-speaker-tuned WebAudio race engine ported directly from Plate One's shell.js.
+// Race audio follows the simulation. No audio state feeds back into the race.
 import { VMAX, clamp, type Ski } from './core.generated.js';
 import type { RaceEvent, RaceMode } from './session.ts';
 
@@ -36,6 +36,57 @@ interface HitParams {
   sg?: number;
 }
 
+// One firing pulse. The low orders carry the exhaust, the upper ones keep the
+// uneven edge of the pressure wave audible through a small phone speaker.
+function exhaustWave(ac: AudioContext): PeriodicWave {
+  const real = new Float32Array(25);
+  const imag = new Float32Array(25);
+  for (let h = 1; h < real.length; h++) {
+    const amplitude = Math.exp(-h / 9) / Math.sqrt(h);
+    const phase = .32 * h + .94 * Math.sin(1.82 * h);
+    real[h] = amplitude * Math.cos(phase);
+    imag[h] = amplitude * Math.sin(phase);
+  }
+  return ac.createPeriodicWave(real, imag);
+}
+
+// A fixed pair of voices, one per side. More racers never add more audio nodes.
+function passVoice(ac: AudioContext, wave: PeriodicWave, out: AudioNode) {
+  const engine = ac.createOscillator();
+  const gain = ac.createGain();
+  const pan = ac.createStereoPanner?.();
+  const filter = ac.createBiquadFilter();
+  engine.setPeriodicWave(wave);
+  gain.gain.value = 0;
+  filter.type = 'lowpass';
+  filter.Q.value = .4;
+  engine.connect(filter).connect(gain);
+  if (pan) gain.connect(pan).connect(out);
+  else gain.connect(out);
+  engine.start();
+  return { engine, gain, filter, pan };
+}
+
+function passFrame(voice: ReturnType<typeof passVoice>, pl: Ski, other: Ski | null, t: number) {
+  if (!other) {
+    voice.gain.gain.setTargetAtTime(0, t, .06);
+    return;
+  }
+  const x = other.x - pl.x, y = other.y - pl.y;
+  const range = Math.max(1, Math.hypot(x, y));
+  const side = (y * Math.cos(pl.h) - x * Math.sin(pl.h)) / range;
+  const closing = ((pl.vx - other.vx) * x + (pl.vy - other.vy) * y) / range;
+  // Course units are about 7.3 per metre. Project relative velocity on the
+  // line of sight so running parallel has no Doppler shift.
+  const doppler = 2500 / (2500 - clamp(closing, -450, 450));
+  const firing = other.rpm * (CYL[other.craft] || 3) / 120;
+  const near = Math.pow(1 - clamp(range / 215, 0, 1), 2);
+  voice.engine.frequency.setTargetAtTime(firing * doppler, t, .035);
+  voice.filter.frequency.setTargetAtTime(425 + near * 1780, t, .048);
+  voice.pan?.pan.setTargetAtTime(.86 * side, t, .035);
+  voice.gain.gain.setTargetAtTime(near * (.068 + .179 * other.thr), t, .055);
+}
+
 export class RaceAudio {
   private ac: AudioContext | null = null;
   private master: GainNode | null = null;
@@ -47,6 +98,11 @@ export class RaceAudio {
   private eg: GainNode | null = null;
   private wg: GainNode | null = null;
   private ambGain: GainNode | null = null;
+  private exhaust: PeriodicWave | null = null;
+  private pack: ReturnType<typeof passVoice>[] = [];
+  private pump: BiquadFilterNode | null = null;
+  private pumpLevel: GainNode | null = null;
+  private raceActive = false;
   private prevThr = 0;
   private prevAir = false;
   private prevCruiseAir = false;
@@ -133,6 +189,18 @@ export class RaceAudio {
       wg.connect(master);
       ns.start();
 
+      // Reuse the water noise for a much lower, resonating pump intake.
+      const pump = ac.createBiquadFilter();
+      pump.type = 'bandpass';
+      pump.Q.value = 1.25;
+      const pumpLevel = ac.createGain();
+      pumpLevel.gain.value = 0;
+      ns.connect(pump).connect(pumpLevel).connect(master);
+      this.pump = pump;
+      this.pumpLevel = pumpLevel;
+      this.exhaust = exhaustWave(ac);
+      this.pack = [passVoice(ac, this.exhaust, master), passVoice(ac, this.exhaust, master)];
+
       // Gentle low-pass ambient surf & marina breeze layer
       const ambSrc = ac.createBufferSource();
       ambSrc.buffer = buf;
@@ -179,6 +247,7 @@ export class RaceAudio {
       try {
         const t = this.ac.currentTime;
         if (document.hidden) {
+          this.quietRace(t);
           this.eg?.gain.setTargetAtTime(0, t, 0.02);
           this.wg?.gain.setTargetAtTime(0, t, 0.02);
           this.ambGain?.gain.setTargetAtTime(0, t, 0.02);
@@ -199,6 +268,7 @@ export class RaceAudio {
     if (!on && this.ac) {
       try {
         const t = this.ac.currentTime;
+        this.quietRace(t);
         this.eg?.gain.setTargetAtTime(0, t, 0.025);
         this.wg?.gain.setTargetAtTime(0, t, 0.025);
         this.ambGain?.gain.setTargetAtTime(0, t, 0.025);
@@ -208,34 +278,70 @@ export class RaceAudio {
     }
   }
 
-  public frame(pl: Ski, mode: RaceMode, paused: boolean, resReady: boolean): void {
-    if (!this.ac || !this.o1 || !this.o2 || !this.drive || !this.lp || !this.eg || !this.wg) return;
-    try {
-      const live = this.enabled && !paused && !document.hidden && (mode === 'race' || mode === 'count' || (mode === 'done' && !resReady));
-      const roll = !live && mode === 'done' && this.enabled && !document.hidden;
-      const t = this.ac.currentTime;
-      const air = pl.air > 0;
-      const f = (pl.rpm / 60) * ((CYL[pl.craft] || 3) / 2) * (air ? AIR_REV : 1);
-      this.o1.frequency.setTargetAtTime(f, t, 0.04);
-      this.o2.frequency.setTargetAtTime(f * 1.003, t, 0.04);
-      this.drive.gain.setTargetAtTime(0.6 + 1.2 * pl.thr + (air ? 0.5 : 0), t, 0.05);
-      this.lp.frequency.setTargetAtTime((600 + pl.rpm * 0.25) * (air ? 1.4 : 1), t, 0.05);
-      this.eg.gain.setTargetAtTime(live ? ENG_G + ENG_THR * pl.thr : 0, t, roll ? ROLL_OUT : live ? 0.06 : CUT);
-      this.wg.gain.setTargetAtTime(
-        live && !air ? WATER_G * Math.min(1, pl.v / VMAX) * (1 + pl.rough) : 0,
-        t,
-        roll ? ROLL_OUT : air ? 0.02 : 0.1
-      );
-      this.ambGain?.gain.setTargetAtTime(0, t, 0.04);
-      if (live && t - this.bovT > 0.55) {
-        if ((this.prevThr > 0.72 && pl.thr < 0.28 && pl.rpm > 5000) || (!this.prevAir && air && pl.v > 145)) {
-          this.bovT = t;
-          this.hit({ f: 2600, q: 4.5, g: 0.22, att: 0.005, dec: 0.095, f0: 1750, f1: 980, sw: 0.075, sg: 0.045 });
-        }
-      }
-      this.prevThr = pl.thr;
-      this.prevAir = air;
-    } catch {}
+  private quietRace(t: number): void {
+    if (!this.raceActive) return;
+    this.raceActive = false;
+    this.pumpLevel?.gain.setTargetAtTime(0, t, CUT);
+    for (const voice of this.pack) voice.gain.gain.setTargetAtTime(0, t, CUT);
+    this.prevThr = 0;
+    this.prevAir = false;
+  }
+
+  public frame(pl: Ski, mode: RaceMode, paused: boolean, resReady: boolean, skis?: readonly Ski[]): void {
+    if (!this.ac || !this.o1 || !this.o2 || !this.drive || !this.lp || !this.eg || !this.wg || !this.exhaust) return;
+    const t = this.ac.currentTime;
+    const live = this.enabled && !paused && !document.hidden && (mode === 'race' || mode === 'count' || (mode === 'done' && !resReady));
+    this.ambGain?.gain.setTargetAtTime(0, t, CUT);
+    if (!live) {
+      const release = mode === 'done' && !paused ? ROLL_OUT : CUT;
+      this.eg.gain.setTargetAtTime(0, t, release);
+      this.wg.gain.setTargetAtTime(0, t, release);
+      this.quietRace(t);
+      return;
+    }
+
+    this.raceActive = true;
+    if (this.o1.type !== 'custom') {
+      this.o1.setPeriodicWave(this.exhaust);
+      this.o2.type = 'triangle';
+    }
+    const air = pl.air > 0;
+    const speed = clamp(pl.v / VMAX, 0, 1);
+    const chop = clamp(pl.rough + .5 * pl.wakeR, 0, 1);
+    const impact = clamp(pl.soft / .3, 0, 1) * clamp(pl.land / 40, 0, 1);
+    const carve = clamp(Math.abs(pl.lean) + Math.abs(pl.slip) / 80, 0, 1);
+    const load = air ? 0 : pl.thr * (1 - speed) + .38 * carve + .55 * impact;
+    // A four-stroke fires once per cylinder per two crank revolutions. The
+    // simulation already raises RPM in air. Let the pump bite on re-entry.
+    const flutter = (1 - speed) * .009 * Math.sin(23 * t) + speed * chop * .014 * Math.sin(54 * t);
+    const shaft = pl.rpm / 60 * (1 + flutter - .052 * impact);
+    this.o1.frequency.setTargetAtTime(shaft * (CYL[pl.craft] || 3) / 2, t, .027);
+    this.o2.frequency.setTargetAtTime(shaft, t, .031);
+    this.drive.gain.setTargetAtTime(.53 + .56 * pl.thr + .34 * load, t, .04);
+    this.lp.frequency.setTargetAtTime(490 + shaft * (air ? 17 : 10) + 440 * pl.thr, t, .045);
+    this.eg.gain.setTargetAtTime(.117 + .045 * pl.thr + .039 * load, t, .04);
+    this.wg.gain.setTargetAtTime(air ? 0 : speed * (.075 + .082 * chop + .10 * carve), t, air ? .015 : .052);
+    this.pump?.frequency.setTargetAtTime(145 + 2.7 * shaft + 135 * chop, t, .04);
+    this.pumpLevel?.gain.setTargetAtTime(air ? 0 : .25 * load + speed * (.11 + .105 * chop), t, .03);
+
+    let left: Ski | null = null, right: Ski | null = null;
+    let dl = 215 ** 2, dr = dl;
+    const c = Math.cos(pl.h), sn = Math.sin(pl.h);
+    if (skis) for (const other of skis) {
+      if (other === pl || other.me || other.boat) continue;
+      const x = other.x - pl.x, y = other.y - pl.y, d = x * x + y * y;
+      if (y * c - x * sn < 0) {
+        if (d < dl) { left = other; dl = d; }
+      } else if (d < dr) { right = other; dr = d; }
+    }
+    passFrame(this.pack[0], pl, left, t);
+    passFrame(this.pack[1], pl, right, t);
+    if (t - this.bovT > .55 && ((this.prevThr > .72 && pl.thr < .28 && pl.rpm > 5000) || (!this.prevAir && air && pl.v > 145))) {
+      this.bovT = t;
+      this.hit({ f: 2450, q: 2.3, g: .20, att: .006, dec: .15 });
+    }
+    this.prevThr = pl.thr;
+    this.prevAir = air;
   }
 
   public cruiseFrame(speedMps: number, throttle: number, boosting: boolean, inAir: boolean, active: boolean): void {
@@ -243,6 +349,11 @@ export class RaceAudio {
     try {
       const live = active && this.enabled && !document.hidden && this.ac.state === 'running';
       const t = this.ac.currentTime;
+      if (this.o1.type === 'custom') {
+        this.quietRace(t);
+        this.o1.type = 'sawtooth';
+        this.o2.type = 'square';
+      }
       const spd01 = clamp(speedMps / 35, 0, 1);
       const rpm = 2100 + spd01 * 5600 + (boosting ? 750 : 0);
       const f = (rpm / 60) * 1.5 * (inAir ? AIR_REV : 1);
@@ -289,6 +400,7 @@ export class RaceAudio {
     try {
       const live = active && this.enabled && !document.hidden && this.ac.state === 'running';
       const t = this.ac.currentTime;
+      this.quietRace(t);
       this.eg.gain.setTargetAtTime(0, t, 0.04);
       this.wg.gain.setTargetAtTime(0, t, 0.04);
       const ambLevel = !live ? 0 : loc === 'home' ? 0.008 : loc === 'sandbar' ? 0.022 : 0.017;
