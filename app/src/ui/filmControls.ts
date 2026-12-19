@@ -27,7 +27,11 @@ export class FilmControls {
     };
     this.seek.oninput = () => {
       this.playing = false;
-      this.active?.seek(this.seek.valueAsNumber);
+      const f = this.active;
+      if (!f) return;
+      // A 120 Hz finish can fall between the slider’s millisecond marks.
+      const time = this.seek.valueAsNumber;
+      f.seek(time >= f.end - .001 ? f.end : time);
     };
     document.getElementById('filmExit')!.onclick = () => this.close();
   }
