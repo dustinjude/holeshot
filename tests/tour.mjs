@@ -254,9 +254,9 @@ try {
   const here = await Q(page, ({R}) => ({next: R.getElementById('next')?.textContent, skip: R.getElementById('skipto')?.getAttribute('aria-label'), scene: !R.getElementById('scene').hidden,
     rest: [...R.querySelectorAll('#tabv button')].some(b => b.getAttribute('aria-label') === 'Rest')}));
   check(here.scene && /days to the line/.test(here.next) && /^Skip to /.test(here.skip) && here.rest, 'Here: the place, the Next line with the days to the line, Rest and "Skip to …"', JSON.stringify(here));
-  const miami = page.locator('#go3dLink[href="/n/"]');
+  const miami = page.locator('#here-walk3');
   await miami.click({trial: true});
-  check(await miami.isVisible(), '3D Miami is reachable from Here');
+  check(await miami.isVisible(), 'the 3D view is reachable from Here (tests/town.mjs goes in)');
   await shot(page, 'here');
   await noSideways(page, 'Here at 440');
   await targets(page, 'Here');

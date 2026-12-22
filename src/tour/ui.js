@@ -152,7 +152,7 @@ function renderStory(){
   $("hud").innerHTML=hudHTML(on);
   for(const b of root.querySelectorAll("#tabs [data-tab]")){const cur=b.dataset.tab===TAB;b.classList.toggle("on",cur);if(cur)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}
   v.dataset.tab=TAB;
-  sceneSync(TAB==="here");
+  sceneSync(TAB==="here"&&!(townLive()&&townHere()));
   const tv=$("tabv");
   tv.innerHTML=TAB==="map"?mapView():TAB==="tour"?tourView():TAB==="people"?peopleView():TAB==="you"?youView():hereView();
   phoneSync();
@@ -216,16 +216,23 @@ function hereView(){
   if(S.over)return `<p class="lede">The season is over.</p>`;
   if(BUSY)return `<p class="next" id="next">On the way…</p>`;
   const nf=nextFixed();
+  if(townLive()&&townHere())return townView(()=>hereBody(nf));
   h.push(`<p class="next" id="next">${esc(nextLine())}</p>`);
   h.push(`<div id="log">${S.log[0]?`<p>${esc(S.log[0].x)}</p>`:""}</div>`);
-  if(HS&&typeof HS.hub==="function"&&(typeof walk3Ok!=="function"||walk3Ok(S.at))){
+  // One way into 3D: in Miami the walkable city (town.js) where the place has a set, in the race towns the paddock (hub.js).
+  const t3=townOk(),way=townWay(),wait3=TOWN.on&&TOWN.frame&&!TOWN.up;
+  if(t3||way||(S.c!=="mia"&&HS&&typeof HS.hub==="function"&&canWalk3())){
     const hereN=(HOOK.present(S.at)||[]).length;
-    const pk=typeof wPlaceKind==="function"?wPlaceKind(S.at):"";
-    const placeVerb=pk==="pits"?"Step into the 3D Paddock":pk==="bar"?"Walk the 3D Waterfront Bar":"Step onto the 3D Dock";
-    const wSub=(hereN?hereN+" around · ":"")+"Roam, wrench, hang out & talk live · Free";
-    h.push(`<button type="button" class="hub-hero" id="here-walk3" data-x="${xa(()=>walk3Open())}" aria-label="${esc(placeVerb)}"><span><b>${esc(placeVerb)}</b><small>${esc(wSub)}</small></span><em>3D →</em></button>`);
+    const verb=way?"3D Miami from "+L[way].n:t3?(wait3?"Loading 3D Miami…":"Step into 3D Miami"):wPlaceKind(S.at)==="pits"?"Step into the 3D Paddock":"Step onto the 3D Dock";
+    const wSub=way?"Same season, on foot":(hereN?hereN+" around · ":"")+(t3?"Same season, on foot":"Roam, wrench, hang out & talk live · Free");
+    h.push(`<button type="button" class="hub-hero" id="here-walk3" data-x="${xa(()=>{if(way)go(way);walkWith()})}" aria-label="${esc(verb)}"${wait3&&!way?" disabled":""}><span><b>${esc(verb)}</b><small>${esc(wSub)}</small></span><em>3D →</em></button>`);
   }
-  h.push(`<a href="/n/" id="go3dLink" class="row-b" style="justify-content:center;text-decoration:none;color:var(--accent)"><b>3D Miami ▸</b></a>`);
+  h.push(hereBody(nf));
+  return h.join("");
+}
+// What there is to do here: texts and plans waiting, the people, the place's jobs and scenes, resting and skipping.
+function hereBody(nf){
+  const h=[];
   const wait=[];
   for(const m of S.inbox){const tx=TEXTS[m.id];if(!tx)continue;const k=tx.k;
     wait.push(`<button type="button" class="row-b msg" data-x="${xa(()=>showText(m.id))}" aria-label="Text from ${esc(whoName(k))}">${P[k]?faceStub(k,"flat",30):""}<span>Text from ${esc(whoName(k))}</span></button>`)}

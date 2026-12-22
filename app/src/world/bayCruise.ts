@@ -75,7 +75,7 @@ export const BAY_DOCKS: readonly BayDockDef[] = [
     id: 'stiltsville',
     name: 'STILTSVILLE DECK',
     short: 'STILTSVILLE',
-    sub: "Boyd's Offshore Stilt-House · High-Roller Table",
+    sub: 'The stilt house',
     x: 128,
     z: 12,
     dockX: 102,
@@ -99,27 +99,7 @@ export const BAY_RAMPS: readonly BayRampDef[] = [
   { id: 'ramp_se', x: 24, z: 58, yaw: -1.95 },
 ];
 
-export interface PassengerChoice {
-  id: string | null;
-  label: string;
-  model3d?: string;
-  gender?: 'male' | 'female';
-  height?: number;
-}
 
-export const CRUISE_PASSENGERS: readonly PassengerChoice[] = [
-  { id: null, label: 'Solo' },
-  { id: 'vale', label: 'Vale', model3d: 'vale', gender: 'female', height: 1.74 },
-  { id: 'chloe', label: 'Chloe', model3d: 'chloe', gender: 'female', height: 1.72 },
-  { id: 'amara', label: 'Amara', model3d: 'amara', gender: 'female', height: 1.75 },
-  { id: 'paloma', label: 'Paloma', model3d: 'paloma', gender: 'female', height: 1.73 },
-  { id: 'camille', label: 'Camille', model3d: 'camille', gender: 'female', height: 1.74 },
-  { id: 'soraya', label: 'Soraya', model3d: 'soraya', gender: 'female', height: 1.76 },
-  { id: 'zara', label: 'Zara', model3d: 'zara', gender: 'female', height: 1.73 },
-  { id: 'kendra', label: 'Kendra', model3d: 'kendra', gender: 'female', height: 1.75 },
-  { id: 'dalia', label: 'Dalia', model3d: 'dalia', gender: 'female', height: 1.70 },
-  { id: 'nico', label: 'Nico', model3d: 'nico', gender: 'male', height: 1.84 },
-];
 
 interface CruisePalette extends CoursePalette {
   glow: number;
@@ -383,8 +363,8 @@ export class BayCruiseWorld {
     this.buildWakeAndSpray();
     this.buildPlayerSki();
     this.buildBayLandmarksAndRamps();
-    this.applySlotAtmosphere(this.bridge.state.slot);
-    this.syncHeroOutfit(this.bridge.state.heroOutfit);
+    this.applySlotAtmosphere(this.bridge.slot);
+    this.syncHeroOutfit(this.bridge.heroOutfit);
     this.syncPassengerMesh();
   }
 
@@ -838,11 +818,10 @@ export class BayCruiseWorld {
     this.passengerMount.clear();
     this.passengerRig = null;
     if (!this.passengerId) return;
-    const preset = CRUISE_PASSENGERS.find(p => p.id === this.passengerId);
     const cast = this.bridge.getCast(this.passengerId);
-    const model3d = preset?.model3d || cast?.model3d;
-    const gender = preset?.gender || cast?.gender || 'female';
-    const height = preset?.height ?? cast?.height;
+    const model3d = cast?.model3d;
+    const gender = cast?.gender || 'female';
+    const height = cast?.height;
     if (!model3d) return;
     const want = key;
     this.loadPersonRaw(model3d, gender, height)
