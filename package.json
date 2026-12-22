@@ -34,6 +34,7 @@
     "test:k7": "node tests/k7.mjs",
     "test:k5": "node tests/k5.mjs",
     "test:k8": "node tests/k8.mjs",
+    "test:town": "node tests/town.mjs",
     "test:api": "node tests/api.mjs",
     "test:conseq": "node tests/conseq.mjs",
     "test:branch": "node tests/branch.mjs",

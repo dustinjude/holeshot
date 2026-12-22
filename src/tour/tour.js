@@ -355,6 +355,7 @@ const CITY=window.CITY={
 //@branch
 //@hub
 //@api
+//@town
 
 // Test hooks for tests/kernel.mjs, only when the page asked for them before this script ran.
 if(window.__tourTest)CITY.t={get S(){return S},set S(v){S=v},T:()=>T,P,LN,PK,BEAT,WHEN,FX,EV,HOOK,SEAM,DAY_HOOKS,SLOT_HOOKS,

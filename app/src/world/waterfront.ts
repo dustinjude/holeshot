@@ -9,7 +9,7 @@ import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { clamp } from '../race/core.generated.js';
 import { buildCoastalEnv, type CoursePalette } from '../render/palettes.ts';
 import { characterGroundBounceHex, prepCharacterMaterials } from '../render/skinMaterial.ts';
-import type { CastDef, HeroOutfitId, SlotId, StoryBridge, WaterfrontSpot } from '../story/bridge.ts';
+import { DECKS, type CastDef, type HeroOutfitId, type SlotId, type StoryBridge, type WaterfrontSpot } from '../story/bridge.ts';
 import {
   buildHomeWorld,
   buildCandlelitDinnerTable,
@@ -17,6 +17,7 @@ import {
   HOME_DINNER_SEATS,
   homeGroundY,
   homeZoneLabel,
+  HOME_CUPS,
   isInsideHomeWalkable,
   type HomeRig,
   type SeatAnchorPair,
@@ -182,8 +183,8 @@ export const WATERFRONT_HOTSPOTS: readonly HotspotDef[] = [
   {
     id: 'launch',
     kind: 'launch',
-    label: 'Board Miami #40 · Race',
-    sub: 'Drop straight onto the Biscayne race course',
+    label: 'Your ski',
+    sub: 'Ride the bay, practice, or set it up',
     x: 0,
     z: 9.8,
     color: '#24d8e6',
@@ -192,8 +193,8 @@ export const WATERFRONT_HOTSPOTS: readonly HotspotDef[] = [
   {
     id: 'home_door',
     kind: 'home_door',
-    label: 'Your Home · Upstairs Bay 7 Loft',
-    sub: 'Step inside your walkable 3D living space, trophy wall & balcony',
+    label: 'Your loft',
+    sub: 'Upstairs at Bay 7',
     x: -7.4,
     z: -11.6,
     color: '#ff5286',
@@ -202,8 +203,8 @@ export const WATERFRONT_HOTSPOTS: readonly HotspotDef[] = [
   {
     id: 'bay7',
     kind: 'bay7',
-    label: 'Bay 7 · Wrench #40 & Style',
-    sub: 'Tune #40 back to 100% with Rory or swap South Beach outfits',
+    label: 'Bay 7',
+    sub: 'Ski & setup',
     x: -4.4,
     z: -4.2,
     color: '#ffc62a',
@@ -212,8 +213,8 @@ export const WATERFRONT_HOTSPOTS: readonly HotspotDef[] = [
   {
     id: 'bar',
     kind: 'bar',
-    label: 'Velvet Deck · Café Sereno',
-    sub: 'Waterfront dinner tables, colada, or advance time',
+    label: 'Café Sereno',
+    sub: 'See what there is to do',
     x: -9.8,
     z: -2.0,
     color: '#ff5286',
@@ -222,8 +223,8 @@ export const WATERFRONT_HOTSPOTS: readonly HotspotDef[] = [
   {
     id: 'gate',
     kind: 'gate',
-    label: 'Miami Map · Bay & Inland',
-    sub: "Chela's House · The Thirty-Ninth · Coconut Grove",
+    label: 'Miami map',
+    sub: 'The rest of the city',
     x: 11.4,
     z: -14.8,
     color: '#2de08b',
@@ -831,6 +832,8 @@ function isInsideWalkable(x: number, z: number): boolean {
   return true;
 }
 
+const homeCups = (n: number) => HOME_CUPS.slice(0, n);
+
 export class WaterfrontWorld {
   public readonly scene = new THREE.Scene();
   public readonly camera = new THREE.PerspectiveCamera(46, 1, 0.1, 450);
@@ -975,8 +978,8 @@ export class WaterfrontWorld {
 
     this.buildSkyAndWater();
     this.buildDockAndArchitecture();
-    this.applySlotAtmosphere(bridge.state.slot);
-    this.syncHeroOutfit(bridge.state.heroOutfit);
+    this.applySlotAtmosphere(bridge.slot);
+    this.syncHeroOutfit(bridge.heroOutfit);
     this.syncCastForCurrentSlot();
     this.snapCamera();
   }
@@ -1348,7 +1351,7 @@ export class WaterfrontWorld {
       g.fillStyle = '#fef3c7';
       g.font = 'bold 22px system-ui, -apple-system, sans-serif';
       g.textAlign = 'center';
-      g.fillText('BAY 7 LOFT · PRIVATE #40 RESIDENCE', 256, 56);
+      g.fillText('BAY 7 LOFT', 256, 56);
       const tx = new THREE.CanvasTexture(cv);
       tx.colorSpace = THREE.SRGBColorSpace;
       return tx;
@@ -1701,15 +1704,10 @@ export class WaterfrontWorld {
 
   /** Physically transforms The Basin & Your 3D Home Loft based on Race Wins, Trophies, Mementos, & Hull Damage! */
   public syncWorldState(): void {
-    const st = this.bridge.state;
-    const fac = st.sponsor;
-    this.winBannerMat.color.set(fac === 'vos' ? '#e11d48' : fac === 'boyd' ? '#10b981' : '#24d8e6');
-    const hasWins = (st.racesWon || 0) > 0 || Boolean(st.flags['mia_nico_dawn_won']);
-    this.winPropsGroup.visible = hasWins && (st.lossStreak || 0) < 2;
-    this.lossPropsGroup.visible = (st.hullCondition ?? 100) < 88 || (st.lossStreak || 0) > 0;
-    if (this.homeRig) {
-      this.homeRig.syncProgress(st.homeTier || 1, st.trophies || [], st.homeMementos || []);
-    }
+    const st = this.bridge.scene;
+    this.winPropsGroup.visible = st.wins > 0;
+    this.lossPropsGroup.visible = st.wear >= 50;
+    if (this.homeRig) this.homeRig.syncProgress(1, homeCups(st.wins), []);
   }
 
   private syncStiltsvilleAtmosphere(slot: SlotId): void {
@@ -1751,32 +1749,6 @@ export class WaterfrontWorld {
 
   public getLocation(): WorldLocationId {
     return this.location;
-  }
-
-  public presentCastIds(): string[] {
-    return this.npcs.map(n => n.cast.id);
-  }
-
-  public activeCastList(): Array<{ cast: CastDef; spot: WaterfrontSpot; isObjective: boolean }> {
-    return this.npcs.map(n => ({
-      cast: n.cast,
-      spot: { ...n.spot, x: n.x, z: n.z },
-      isObjective: n.isObjective,
-    }));
-  }
-
-  private groundY(x: number, z: number): number {
-    if (this.location === 'home') return homeGroundY(x, z);
-    if (this.location === 'sandbar') return sandbarGroundY(x, z);
-    if (this.location === 'stiltsville') return stiltsvilleGroundY(x, z);
-    return 0;
-  }
-
-  private canWalk(x: number, z: number): boolean {
-    if (this.location === 'home') return isInsideHomeWalkable(x, z);
-    if (this.location === 'sandbar') return isInsideSandbarWalkable(x, z);
-    if (this.location === 'stiltsville') return isInsideStiltsvilleWalkable(x, z);
-    return isInsideWalkable(x, z);
   }
 
   public cancelPendingSceneTimers(): void {
@@ -1828,7 +1800,7 @@ export class WaterfrontWorld {
       sbDinner.position.set(1.55, 0.78, 9.4);
       this.sandbarRig.group.add(sbDinner);
       this.scene.add(this.sandbarRig.group);
-      this.syncSandbarAtmosphere(this.bridge.state.slot);
+      this.syncSandbarAtmosphere(this.bridge.slot);
     } else if (loc === 'stiltsville' && !this.stiltsvilleRig) {
       this.stiltsvilleRig = buildStiltsvilleWorld(
         this.loader,
@@ -1841,7 +1813,7 @@ export class WaterfrontWorld {
       stDinner.position.set(2.1, 1.45, 5.1);
       this.stiltsvilleRig.group.add(stDinner);
       this.scene.add(this.stiltsvilleRig.group);
-      this.syncStiltsvilleAtmosphere(this.bridge.state.slot);
+      this.syncStiltsvilleAtmosphere(this.bridge.slot);
     } else if (loc === 'home' && !this.homeRig) {
       this.homeRig = buildHomeWorld(
         this.loader,
@@ -1851,11 +1823,11 @@ export class WaterfrontWorld {
         name => this.loadHubProp(name)
       );
       this.scene.add(this.homeRig.group);
-      this.syncHomeAtmosphere(this.bridge.state.slot);
+      this.syncHomeAtmosphere(this.bridge.slot);
     }
 
-    if (loc === 'home' && this.companionNpcId && !this.bridge.isLockedOut(this.companionNpcId).locked) {
-      this.bridge.setHomeGuest(this.companionNpcId);
+    if (loc === 'home' && this.companionNpcId && !this.bridge.isCold(this.companionNpcId)) {
+      this.bridge.guestId = this.companionNpcId;
     }
 
     this.location = loc;
@@ -1991,50 +1963,20 @@ export class WaterfrontWorld {
   }
 
   public syncCastForCurrentSlot(): void {
-    let homeArrival: { guest: CastDef | null; justArrived: boolean } = { guest: null, justArrived: false };
-    if (this.location === 'home') {
-      homeArrival = this.bridge.activateScheduledHomeGuest();
-    }
-
-    const obj = this.bridge.getObjective();
+    const guest = this.location === 'home' && this.bridge.guestId ? this.bridge.getCast(this.bridge.guestId) : null;
     const present: Array<{ cast: CastDef; spot: WaterfrontSpot; isObjective: boolean }> =
       this.location === 'home'
-        ? homeArrival.guest
-          ? [
-              {
-                cast: homeArrival.guest,
-                spot: {
-                  x: -1.05,
-                  z: 0.95,
-                  yaw: -2.85,
-                  zone: 'bar',
-                  zoneLabel: 'At Your Loft',
-                },
-                isObjective: false,
-              },
-            ]
+        ? guest
+          ? [{ cast: guest, spot: { x: -1.05, z: 0.95, yaw: -2.85, zone: 'bar', zoneLabel: 'At Your Loft' }, isObjective: false }]
           : []
         : this.location === 'sandbar'
-          ? SANDBAR_CAST_SPOTS.flatMap(entry => {
-              if (this.bridge.state.homeGuestId === entry.id) return [];
-              const c = this.bridge.getCast(entry.id);
-              return c ? [{ cast: c, spot: entry.spot, isObjective: entry.id === 'chloe' || entry.id === 'amara' }] : [];
-            })
+          ? this.bridge.cast(SANDBAR_CAST_SPOTS)
           : this.location === 'stiltsville'
-            ? STILTSVILLE_CAST_SPOTS.flatMap(entry => {
-                const isObj =
-                  obj.targetLocation === 'stiltsville' && obj.targetNpcId
-                    ? obj.targetNpcId === entry.id
-                    : entry.id === 'boyd' || entry.id === 'camille';
-                if (!isObj && this.bridge.state.homeGuestId === entry.id) return [];
-                if (!isObj && entry.id === 'rory' && this.bridge.state.flags['mia_boyd_fixed']) return [];
-                const c = this.bridge.getCast(entry.id);
-                return c ? [{ cast: c, spot: entry.spot, isObjective: isObj }] : [];
-              })
-            : [...this.bridge.presentOnWaterfront()];
+            ? this.bridge.cast(STILTSVILLE_CAST_SPOTS)
+            : this.bridge.cast();
 
     // If an active companion is walking with you, keep them physically by your side across time slots & 3D worlds!
-    if (this.companionNpcId && !this.bridge.isLockedOut(this.companionNpcId).locked) {
+    if (this.companionNpcId && !this.bridge.isCold(this.companionNpcId)) {
       if (!present.some(p => p.cast.id === this.companionNpcId)) {
         const compCast = this.bridge.getCast(this.companionNpcId);
         if (compCast) {
@@ -2047,28 +1989,14 @@ export class WaterfrontWorld {
           });
         }
       }
-    } else if (this.companionNpcId && this.bridge.isLockedOut(this.companionNpcId).locked) {
+    } else if (this.companionNpcId && this.bridge.isCold(this.companionNpcId)) {
       this.companionNpcId = null;
     }
 
-    const lockSig = present.map(p => (this.bridge.isLockedOut(p.cast.id).locked ? `${p.cast.id}!` : p.cast.id)).join(',');
-    const homeGuestSig = this.location === 'home' ? this.bridge.state.homeGuestId || 'solo' : '';
-    const objSig = `${obj.targetLocation || ''}:${obj.targetNpcId || ''}`;
-    const key = `${this.location}:${this.bridge.state.slot}:${this.bridge.state.openingStep}:${objSig}:${this.companionNpcId || ''}:${homeGuestSig}:${lockSig}:${present.map(p => (p.isObjective ? '*' : '')).join('')}`;
-    if (key === this.loadedSlotKey) {
-      if (this.location === 'home' && homeArrival.justArrived && homeArrival.guest) {
-        const gRec = this.npcs.find(n => n.cast.id === homeArrival.guest!.id);
-        if (gRec) {
-          gRec.gesture = { kind: homeArrival.guest.romance ? 'flirt' : 'greet', t: 0, dur: 2.6 };
-          gRec.speechBubble = {
-            text: `"Door was unlocked — made myself at home! Come over here."`,
-            until: this.clock + 5.5,
-            tone: 'warm',
-          };
-        }
-      }
-      return;
-    }
+    const lockSig = present.map(p => (this.bridge.isCold(p.cast.id) ? `${p.cast.id}!` : p.cast.id)).join(',');
+    const homeGuestSig = this.location === 'home' ? this.bridge.guestId || 'solo' : '';
+    const key = `${this.location}:${this.bridge.slot}:${this.companionNpcId || ''}:${homeGuestSig}:${lockSig}:${present.map(p => `${p.isObjective ? '*' : ''}${p.spot.x},${p.spot.z}`).join('|')}`;
+    if (key === this.loadedSlotKey) return;
     this.loadedSlotKey = key;
 
     // Clear previous NPC visual containers & proxies cleanly
@@ -2088,9 +2016,9 @@ export class WaterfrontWorld {
     this.npcPickTargets = [];
 
     present.forEach(({ cast, spot, isObjective }, idx) => {
-      const isHomeGuest = this.location === 'home' && this.bridge.state.homeGuestId === cast.id;
+      const isHomeGuest = this.location === 'home' && this.bridge.guestId === cast.id;
       const isComp = this.companionNpcId === cast.id && !isHomeGuest;
-      const isCold = this.bridge.isLockedOut(cast.id).locked;
+      const isCold = this.bridge.isCold(cast.id);
       let sx = spot.x;
       let sz = spot.z;
       if (isComp) {
@@ -2106,9 +2034,7 @@ export class WaterfrontWorld {
       g.position.set(sx, gy, sz);
       g.rotation.y = spot.yaw;
 
-      const showBeacon =
-        isObjective &&
-        (this.location === 'basin' || (this.location === 'stiltsville' && obj.targetLocation === 'stiltsville'));
+      const showBeacon = isObjective;
       const ringColor = isCold
         ? '#60a5fa'
         : isHomeGuest
@@ -2122,6 +2048,7 @@ export class WaterfrontWorld {
         new THREE.RingGeometry(isHomeGuest ? 0.18 : 0.58, isHomeGuest ? 0.24 : 0.72, 24),
         new THREE.MeshBasicMaterial({
           color: ringColor,
+          visible: !cast.extra,
           transparent: true,
           opacity: isHomeGuest ? 0.22 : showBeacon || isComp ? 0.84 : 0.45,
           side: THREE.DoubleSide,
@@ -2150,7 +2077,7 @@ export class WaterfrontWorld {
       proxy.position.set(sx, gy + 0.95, sz);
       proxy.userData.pick = { kind: 'npc', id: cast.id, x: sx, z: sz };
       this.scene.add(proxy);
-      this.npcPickTargets.push(proxy);
+      if (!cast.extra) this.npcPickTargets.push(proxy);
       this.npcContainer.add(g);
 
       // Highlighted headliners, active companions & houseguests load full crisp meshes immediately
@@ -2164,17 +2091,9 @@ export class WaterfrontWorld {
         mode: isCold ? 'cold' : isComp ? 'follow' : 'idle',
         goal: null,
         gesture: isHomeGuest
-          ? { kind: cast.romance ? 'flirt' : 'greet', t: 0, dur: 2.6 }
+          ? { kind: 'greet', t: 0, dur: 2.6 }
           : null,
-        speechBubble: isHomeGuest
-          ? {
-              text: homeArrival.justArrived
-                ? `"Door was unlocked — made myself at home! Come over here."`
-                : `"Best view in Miami right here in your loft."`,
-              until: this.clock + 5.5,
-              tone: 'warm',
-            }
-          : null,
+        speechBubble: null,
         peerId: null,
         celebrateUntil: 0,
         isObjective: showBeacon,
@@ -2209,7 +2128,7 @@ export class WaterfrontWorld {
 
   private syncNpcRingTint(rec: ActiveNpc): void {
     const mat = rec.ring.material as THREE.MeshBasicMaterial;
-    if (rec.mode === 'cold' || this.bridge.isLockedOut(rec.cast.id).locked) {
+    if (rec.mode === 'cold' || this.bridge.isCold(rec.cast.id)) {
       mat.color.set('#60a5fa');
       mat.opacity = 0.65;
     } else if (this.companionNpcId === rec.cast.id) {
@@ -2253,512 +2172,8 @@ export class WaterfrontWorld {
     }
   }
 
-  /** Frames an in-world speaker during a Story Cutscene Beat so you see them react live in 3D above the card! */
-  public focusSpeakerForBeat(npcId: string | null, bubbleText?: string): boolean {
-    if (!npcId) {
-      this.setTalkTarget(null);
-      return false;
-    }
-    const rec = this.npcs.find(n => n.cast.id === npcId);
-    if (!rec) return false;
-    // Move Hero within natural 1.7m conversation distance if further away on the pier
-    const d = Math.hypot(rec.x - this.heroX, rec.z - this.heroZ);
-    if (d > 2.6 || d < 0.95) {
-      const ang = d > 0.2 ? Math.atan2(this.heroX - rec.x, this.heroZ - rec.z) : rec.baseYaw;
-      const hx = rec.x + Math.sin(ang) * 1.65;
-      const hz = rec.z + Math.cos(ang) * 1.65;
-      if (this.canWalk(hx, hz)) {
-        this.heroX = hx;
-        this.heroZ = hz;
-      }
-    }
-    this.setTalkTarget(npcId);
-    this.triggerNpcReaction(npcId, 'bold', bubbleText);
-    return true;
-  }
-
-  /** Plays immediate physical body-language reaction + optional 3D speech bubble on an NPC. */
-  public triggerNpcReaction(npcId: string, kind: NpcReactionKind, bubbleText?: string): void {
-    const rec = this.npcs.find(n => n.cast.id === npcId);
-    if (!rec) return;
-    const dur = kind === 'refuse' || kind === 'cold' ? 2.6 : kind === 'flirt' || kind === 'hype' ? 2.4 : 1.9;
-    rec.gesture = { kind, t: 0, dur };
-    if (bubbleText) {
-      const tone = kind === 'refuse' || kind === 'cold' ? 'cold' : kind === 'hype' || kind === 'bold' ? 'hype' : 'warm';
-      rec.speechBubble = { text: bubbleText, until: this.clock + 4.0, tone };
-    }
-
-    const dx = this.heroX - rec.x;
-    const dz = this.heroZ - rec.z;
-    const d = Math.hypot(dx, dz);
-    if (kind === 'flirt' || kind === 'warm') {
-      // Physically step 0.26m closer into your space!
-      if (d > 1.22 && d < 4.0) {
-        const nx = rec.x + (dx / d) * 0.26;
-        const nz = rec.z + (dz / d) * 0.26;
-        if (this.canWalk(nx, nz)) {
-          rec.goal = { x: nx, z: nz, speed: 1.15 };
-        }
-      }
-    } else if (kind === 'refuse' || kind === 'cold') {
-      // Physically recoil / step backward; reserve locked-out blue 'cold' state strictly for 'cold' lockouts
-      rec.mode = kind === 'cold' ? 'cold' : 'idle';
-      this.syncNpcRingTint(rec);
-      const stepDist = kind === 'cold' ? 0.52 : 0.40;
-      if (d > 0.1 && d < 4.5) {
-        const nx = rec.x - (dx / d) * stepDist;
-        const nz = rec.z - (dz / d) * stepDist;
-        if (this.canWalk(nx, nz)) {
-          rec.goal = { x: nx, z: nz, speed: 1.45 };
-        }
-        rec.baseYaw = Math.atan2(-dx, -dz) + 0.55;
-      }
-    } else if (kind === 'hype') {
-      rec.celebrateUntil = Math.max(rec.celebrateUntil, this.clock + 2.8);
-    }
-  }
-
-  /** Physically turns an NPC around and marches them away down the pier/deck when they freeze you out or walk out! */
-  public walkOffNpc(npcId: string, bubbleText?: string): void {
-    const rec = this.npcs.find(n => n.cast.id === npcId);
-    if (!rec) return;
-    if (this.talkTargetId === npcId) this.talkTargetId = null;
-    if (this.companionNpcId === npcId) this.companionNpcId = null;
-
-    rec.mode = 'walk_away';
-    rec.peerId = null;
-    rec.gesture = { kind: 'refuse', t: 0, dur: 1.4 };
-    rec.speechBubble = {
-      text: bubbleText || `"We're done talking. Give me space."`,
-      until: this.clock + 5.2,
-      tone: 'cold',
-    };
-    this.syncNpcRingTint(rec);
-
-    // Pick a dramatic distant walkable retreat destination away from Hero!
-    const candidates = this.getLandmarksForCurrentWorld();
-    let bestPt = { x: rec.spot.x, z: rec.spot.z };
-    let bestScore = -Infinity;
-    for (const pt of candidates) {
-      const distHero = Math.hypot(pt.x - this.heroX, pt.z - this.heroZ);
-      const distSelf = Math.hypot(pt.x - rec.x, pt.z - rec.z);
-      const score = distHero * 1.4 + Math.min(12, distSelf);
-      if (distSelf > 3.5 && this.canWalk(pt.x, pt.z) && score > bestScore) {
-        bestScore = score;
-        bestPt = pt;
-      }
-    }
-    rec.goal = {
-      x: bestPt.x,
-      z: bestPt.z,
-      speed: 2.45,
-      onArrive: () => {
-        rec.mode = 'cold';
-        rec.baseYaw = Math.atan2(rec.x - this.heroX, rec.z - this.heroZ);
-        this.syncNpcRingTint(rec);
-      },
-    };
-    // Aim live 3rd-person action camera over Hero's shoulder so player watches them physically walk off!
-    this.camYaw = Math.atan2(rec.x - this.heroX, rec.z - this.heroZ);
-    this.actionCam = { npcId, until: this.clock + 3.8, kind: 'walk_away' };
-  }
-
-  /** Physically walks BOTH Hero and NPC side-by-side across the 3D world to a hangout venue, then celebrates! */
-  public startEscortHangout(npcId: string, bubbleText: string, onArrive?: () => void): void {
-    const rec = this.npcs.find(n => n.cast.id === npcId);
-    this.talkTargetId = null;
-    if (!rec) {
-      onArrive?.();
-      return;
-    }
-
-    const venue = this.pickHangoutVenue(rec);
-    this.companionNpcId = npcId;
-    rec.mode = 'escort';
-    rec.peerId = null;
-    rec.speechBubble = { text: bubbleText, until: this.clock + 5.5, tone: 'warm' };
-    this.syncNpcRingTint(rec);
-
-    const npcTargetX = this.canWalk(venue.x + 0.95, venue.z) ? venue.x + 0.95 : venue.x;
-    const npcTargetZ = venue.z;
-    const heroTargetX = this.canWalk(venue.x - 0.55, venue.z) ? venue.x - 0.55 : venue.x;
-    const heroTargetZ = this.canWalk(heroTargetX, venue.z - 0.35) ? venue.z - 0.35 : venue.z;
-
-    let heroDone = false;
-    let npcDone = false;
-    let fired = false;
-    const finishTogether = (force = false) => {
-      if (fired) return;
-      if (!force && (!heroDone || !npcDone)) return;
-      fired = true;
-      // Face each other warmly at the venue and groove/celebrate!
-      rec.yaw = Math.atan2(this.heroX - rec.x, this.heroZ - rec.z);
-      rec.baseYaw = rec.yaw;
-      this.heroYaw = Math.atan2(rec.x - this.heroX, rec.z - this.heroZ);
-      rec.mode = 'follow';
-      rec.celebrateUntil = this.clock + 4.2;
-      rec.gesture = { kind: rec.cast.romance ? 'flirt' : 'hype', t: 0, dur: 2.8 };
-      onArrive?.();
-    };
-
-    rec.goal = {
-      x: npcTargetX,
-      z: npcTargetZ,
-      speed: 2.55,
-      onArrive: () => {
-        npcDone = true;
-        finishTogether();
-      },
-    };
-    this.walkGoal = {
-      x: heroTargetX,
-      z: heroTargetZ,
-      speedOverride: 2.55,
-      onArrive: () => {
-        heroDone = true;
-        finishTogether();
-      },
-    };
-    this.walkTargetRing.position.set(venue.x, Math.max(0.03, this.groundY(venue.x, venue.z) + 0.03), venue.z);
-    this.walkTargetRing.visible = true;
-    this.actionCam = { npcId, until: this.clock + 5.0, kind: 'escort' };
-    this.scheduleSceneTimer(() => finishTogether(true), 4500);
-  }
-
-  /** Physically walks an NPC up to Hero for a live 3D confrontation, framing both before firing onArrive. */
-  public startConfrontationWalk(npcId: string, bubbleText: string, onArrive: () => void): void {
-    const rec = this.npcs.find(n => n.cast.id === npcId);
-    if (!rec) {
-      onArrive();
-      return;
-    }
-    this.walkGoal = null;
-    this.walkTargetRing.visible = false;
-    this.talkTargetId = null;
-
-    let done = false;
-    const finish = () => {
-      if (done) return;
-      done = true;
-      rec.goal = null;
-      rec.mode = 'idle';
-      rec.yaw = Math.atan2(this.heroX - rec.x, this.heroZ - rec.z);
-      rec.baseYaw = rec.yaw;
-      this.heroYaw = Math.atan2(rec.x - this.heroX, rec.z - this.heroZ);
-      this.actionCam = null;
-      onArrive();
-    };
-
-    const ang = Math.atan2(rec.x - this.heroX, rec.z - this.heroZ);
-    let tx = this.heroX + Math.sin(ang) * 1.45;
-    let tz = this.heroZ + Math.cos(ang) * 1.45;
-    if (!this.canWalk(tx, tz)) {
-      const altX = this.heroX + Math.sin(this.heroYaw) * 1.45;
-      const altZ = this.heroZ + Math.cos(this.heroYaw) * 1.45;
-      if (this.canWalk(altX, altZ)) {
-        tx = altX;
-        tz = altZ;
-      } else {
-        tx = rec.x;
-        tz = rec.z;
-      }
-    }
-
-    rec.mode = 'escort';
-    rec.peerId = null;
-    rec.speechBubble = { text: bubbleText, until: this.clock + 4.0, tone: 'cold' };
-    rec.goal = { x: tx, z: tz, speed: 3.1, onArrive: finish };
-    this.actionCam = { npcId, until: this.clock + 3.2, kind: 'confront' };
-    this.scheduleSceneTimer(finish, 3000);
-  }
-
-  /** Physically runs BOTH Hero and Rival down the pier to the #40 launch slip before dropping into a Duel Race! */
-  public startDuelSprintToSlip(rivalId: string, bubbleText: string, onArrive: () => void): void {
-    this.talkTargetId = null;
-    const slip = this.getSkiSlipPoint();
-    const rec = this.npcs.find(n => n.cast.id === rivalId);
-    let launched = false;
-    const triggerLaunch = () => {
-      if (launched) return;
-      launched = true;
-      this.actionCam = null;
-      onArrive();
-    };
-
-    if (rec) {
-      rec.mode = 'sprint_slip';
-      rec.peerId = null;
-      rec.speechBubble = { text: bubbleText, until: this.clock + 3.6, tone: 'hype' };
-      const rx = this.canWalk(slip.x + 0.9, slip.z) ? slip.x + 0.9 : slip.x;
-      rec.goal = { x: rx, z: slip.z, speed: 4.35, onArrive: triggerLaunch };
-      this.actionCam = { npcId: rivalId, until: this.clock + 3.2, kind: 'sprint_slip' };
-    }
-    this.walkGoal = {
-      x: slip.x,
-      z: slip.z,
-      speedOverride: 4.25,
-      onArrive: triggerLaunch,
-    };
-    this.walkTargetRing.position.set(slip.x, Math.max(0.03, this.groundY(slip.x, slip.z) + 0.03), slip.z);
-    this.walkTargetRing.visible = true;
-    // Safety fallback timer so even from far across the paddock the race always launches smoothly within 2.3s
-    this.scheduleSceneTimer(triggerLaunch, 2300);
-  }
-
-  /** Physically jogs BOTH Hero and Companion to the #40 dock slip and boards tandem Biscayne Bay Cruise! */
-  public boardSkiTogether(npcId: string, bubbleText: string, onBoard: (passengerId: string) => void): void {
-    this.talkTargetId = null;
-    this.setCompanion(npcId, bubbleText);
-    const slip = this.getSkiSlipPoint();
-    const rec = this.npcs.find(n => n.cast.id === npcId);
-    let boarded = false;
-    const finishBoard = () => {
-      if (boarded) return;
-      boarded = true;
-      this.actionCam = null;
-      onBoard(npcId);
-    };
-
-    if (rec) {
-      rec.mode = 'sprint_slip';
-      rec.speechBubble = { text: bubbleText, until: this.clock + 4.0, tone: 'hype' };
-      const rx = this.canWalk(slip.x + 0.85, slip.z) ? slip.x + 0.85 : slip.x;
-      rec.goal = { x: rx, z: slip.z, speed: 3.6, onArrive: finishBoard };
-      this.actionCam = { npcId, until: this.clock + 3.6, kind: 'escort' };
-    }
-    this.walkGoal = {
-      x: slip.x,
-      z: slip.z,
-      speedOverride: 3.55,
-      onArrive: finishBoard,
-    };
-    this.walkTargetRing.position.set(slip.x, Math.max(0.03, this.groundY(slip.x, slip.z) + 0.03), slip.z);
-    this.walkTargetRing.visible = true;
-    this.scheduleSceneTimer(finishBoard, 2400);
-  }
-
-  /** Makes nearby NPCs turn toward Hero, step closer, and dance/cheer when bottles pop or cards hit! */
-  public celebrateNearbyCrowd(bubbleText?: string): void {
-    let shownBubble = false;
-    for (const n of this.npcs) {
-      if (n.mode === 'cold' || n.mode === 'walk_away') continue;
-      const d = Math.hypot(n.x - this.heroX, n.z - this.heroZ);
-      if (d < 11.5) {
-        n.celebrateUntil = this.clock + 4.6;
-        n.gesture = { kind: 'hype', t: 0, dur: 3.0 };
-        n.baseYaw = Math.atan2(this.heroX - n.x, this.heroZ - n.z);
-        if (d > 2.6) {
-          const nx = n.x + ((this.heroX - n.x) / d) * Math.min(2.2, d - 2.1);
-          const nz = n.z + ((this.heroZ - n.z) / d) * Math.min(2.2, d - 2.1);
-          if (this.canWalk(nx, nz)) {
-            n.goal = { x: nx, z: nz, speed: 1.9 };
-          }
-        }
-        if (!shownBubble && bubbleText) {
-          n.speechBubble = { text: bubbleText, until: this.clock + 4.2, tone: 'hype' };
-          shownBubble = true;
-        }
-      }
-    }
-  }
-
-  /** Gathers 3–4 crew members around Hero in a live 3D semicircle, celebrates, then triggers onReady! */
-  public stageGroupHangout(castIds: readonly string[], bubbleLine: string, onReady: () => void): void {
-    this.walkGoal = null;
-    this.walkTargetRing.visible = false;
-    this.talkTargetId = null;
-
-    const picked: ActiveNpc[] = [];
-    const wanted = new Set(castIds);
-    for (const n of this.npcs) {
-      if (wanted.has(n.cast.id) && n.mode !== 'cold' && n.mode !== 'walk_away') {
-        picked.push(n);
-      }
-    }
-    if (picked.length < 3) {
-      const extras = this.npcs
-        .filter(n => !picked.includes(n) && n.mode !== 'cold' && n.mode !== 'walk_away')
-        .sort(
-          (a, b) =>
-            Math.hypot(a.x - this.heroX, a.z - this.heroZ) - Math.hypot(b.x - this.heroX, b.z - this.heroZ)
-        );
-      for (const n of extras) {
-        picked.push(n);
-        if (picked.length >= 4) break;
-      }
-    }
-
-    const baseAng = this.heroYaw;
-    const spread = [-0.72, -0.24, 0.24, 0.72];
-    picked.slice(0, 4).forEach((n, idx) => {
-      const ang = baseAng + (spread[idx] ?? 0);
-      const tx = this.heroX + Math.sin(ang) * 2.15;
-      const tz = this.heroZ + Math.cos(ang) * 2.15;
-      n.peerId = null;
-      n.mode = 'escort';
-      n.celebrateUntil = this.clock + 5.2;
-      n.gesture = { kind: 'hype', t: 0, dur: 3.4 };
-      if (idx === 0) {
-        n.speechBubble = { text: bubbleLine, until: this.clock + 4.5, tone: 'hype' };
-      } else if (idx === 1) {
-        n.speechBubble = { text: '"Cheers to #40!"', until: this.clock + 4.2, tone: 'warm' };
-      }
-      if (this.canWalk(tx, tz)) {
-        n.goal = {
-          x: tx,
-          z: tz,
-          speed: 2.9,
-          onArrive: () => {
-            n.mode = 'idle';
-            n.baseYaw = Math.atan2(this.heroX - n.x, this.heroZ - n.z);
-          },
-        };
-      } else {
-        n.baseYaw = Math.atan2(this.heroX - n.x, this.heroZ - n.z);
-      }
-    });
-
-    if (picked[0]) {
-      this.actionCam = { npcId: picked[0].cast.id, until: this.clock + 2.4, kind: 'escort' };
-    }
-    this.scheduleSceneTimer(() => {
-      this.actionCam = null;
-      onReady();
-    }, 1500);
-  }
-
-  private getSkiSlipPoint(): { x: number; z: number } {
-    if (this.location === 'home') return { x: -1.35, z: 10.35 };
-    if (this.location === 'sandbar') return { x: -1.4, z: -11.8 };
-    if (this.location === 'stiltsville') return { x: -1.2, z: -2.2 };
-    return { x: 0.0, z: 9.6 };
-  }
-
-  private getDinnerSeatsForWorld(): SeatAnchorPair {
-    if (this.location === 'home') return HOME_DINNER_SEATS;
-    if (this.location === 'sandbar') {
-      return {
-        tableX: 1.55,
-        tableZ: 9.4,
-        hero: { x: 0.89, z: 9.4, yaw: Math.PI / 2, seatY: 0.78 },
-        guest: { x: 2.21, z: 9.4, yaw: -Math.PI / 2, seatY: 0.78 },
-      };
-    }
-    if (this.location === 'stiltsville') {
-      return {
-        tableX: 2.1,
-        tableZ: 5.1,
-        hero: { x: 1.44, z: 5.1, yaw: Math.PI / 2, seatY: 1.45 },
-        guest: { x: 2.76, z: 5.1, yaw: -Math.PI / 2, seatY: 1.45 },
-      };
-    }
-    return {
-      tableX: -10.1,
-      tableZ: 3.35,
-      hero: { x: -10.76, z: 3.35, yaw: Math.PI / 2, seatY: 0.0 },
-      guest: { x: -9.44, z: 3.35, yaw: -Math.PI / 2, seatY: 0.0 },
-    };
-  }
-
   public isInSeatedScene(): boolean {
     return this.seatedScene !== null;
-  }
-
-  /** Physically walks BOTH Hero and Date across the 3D world to a candlelit waterfront table and sits them down! */
-  public startDinnerScene(npcId: string, bubbleText: string, onSeated?: () => void): void {
-    this.talkTargetId = null;
-    this.stylePreviewActive = false;
-    if (this.location === 'home' && this.bridge.state.homeGuestId !== npcId) {
-      this.bridge.setHomeGuest(npcId);
-      this.syncCastForCurrentSlot();
-    }
-    const seats = this.getDinnerSeatsForWorld();
-    const recIdx = this.npcs.findIndex(n => n.cast.id === npcId);
-    const rec = recIdx >= 0 ? this.npcs[recIdx] : null;
-    if (rec && rec.lod !== 'full') {
-      rec.lod = 'full';
-      const snapKey = this.loadedSlotKey;
-      this.loadPersonAsset(rec.cast.model3d, rec.cast.gender, 'full', rec.cast.height)
-        .then(asset => {
-          if (this.loadedSlotKey !== snapKey) return;
-          this.attachNpcRig(rec, asset, recIdx);
-        })
-        .catch(() => {});
-    }
-
-    let seatedDone = false;
-    const takeSeats = () => {
-      if (seatedDone) return;
-      seatedDone = true;
-      this.walkGoal = null;
-      this.walkTargetRing.visible = false;
-      this.actionCam = null;
-      this.heroX = seats.hero.x;
-      this.heroZ = seats.hero.z;
-      this.heroYaw = seats.hero.yaw;
-      this.heroSpeed = 0;
-      if (rec) {
-        rec.goal = null;
-        rec.speed = 0;
-        rec.mode = 'idle';
-        rec.x = seats.guest.x;
-        rec.z = seats.guest.z;
-        rec.yaw = seats.guest.yaw;
-        rec.baseYaw = seats.guest.yaw;
-        rec.speechBubble = { text: bubbleText, until: this.clock + 5.2, tone: 'warm' };
-      }
-      this.seatedScene = {
-        kind: 'dinner',
-        npcId,
-        seats,
-        toastUntil: 0,
-      };
-      onSeated?.();
-    };
-
-    const dHero = Math.hypot(seats.tableX - this.heroX, seats.tableZ - this.heroZ);
-    if (dHero < 2.6 || !rec) {
-      takeSeats();
-      return;
-    }
-
-    const approachZ = seats.tableZ - 0.95;
-    const hx = this.canWalk(seats.hero.x, approachZ) ? seats.hero.x : seats.tableX - 0.8;
-    const hz = this.canWalk(hx, approachZ) ? approachZ : this.heroZ;
-    const gx = this.canWalk(seats.guest.x, approachZ) ? seats.guest.x : seats.tableX + 0.8;
-    const gz = this.canWalk(gx, approachZ) ? approachZ : rec.z;
-
-    let heroArr = false;
-    let npcArr = false;
-    const checkBoth = () => {
-      if (heroArr && npcArr) takeSeats();
-    };
-
-    rec.mode = 'escort';
-    rec.peerId = null;
-    rec.speechBubble = { text: `"Let's grab that waterfront table."`, until: this.clock + 3.6, tone: 'warm' };
-    rec.goal = {
-      x: gx,
-      z: gz,
-      speed: 2.95,
-      onArrive: () => {
-        npcArr = true;
-        checkBoth();
-      },
-    };
-    this.walkGoal = {
-      x: hx,
-      z: hz,
-      speedOverride: 2.95,
-      onArrive: () => {
-        heroArr = true;
-        checkBoth();
-      },
-    };
-    this.walkTargetRing.position.set(seats.tableX, Math.max(0.03, seats.hero.seatY + 0.03), seats.tableZ);
-    this.walkTargetRing.visible = true;
-    this.actionCam = { npcId, until: this.clock + 3.2, kind: 'escort' };
-    this.scheduleSceneTimer(takeSeats, 2100);
   }
 
   /** Physically sits Hero (and your Houseguest if inside your Home Loft!) side-by-side on your living-room couch! */
@@ -2766,7 +2181,7 @@ export class WaterfrontWorld {
     if (this.location !== 'home') return;
     this.talkTargetId = null;
     this.stylePreviewActive = false;
-    const guestId = this.bridge.state.homeGuestId || '';
+    const guestId = this.bridge.guestId || '';
     const recIdx = guestId ? this.npcs.findIndex(n => n.cast.id === guestId) : -1;
     const rec = recIdx >= 0 ? this.npcs[recIdx] : null;
     if (rec && rec.lod !== 'full') {
@@ -2808,18 +2223,6 @@ export class WaterfrontWorld {
       toastUntil: 0,
     };
     onSeated?.();
-  }
-
-  /** Raises champagne / wine glasses across the table or couch! */
-  public triggerSeatedToast(bubbleText?: string): void {
-    if (!this.seatedScene) return;
-    this.seatedScene.toastUntil = this.clock + 2.5;
-    if (bubbleText && this.seatedScene.npcId) {
-      const rec = this.npcs.find(n => n.cast.id === this.seatedScene!.npcId);
-      if (rec) {
-        rec.speechBubble = { text: bubbleText, until: this.clock + 4.4, tone: 'hype' };
-      }
-    }
   }
 
   /** Stands Hero and Guest cleanly back onto open walkable floor beside the table or living-room couch. */
@@ -2885,128 +2288,18 @@ export class WaterfrontWorld {
     return next;
   }
 
-  /** Stages a physical Post-Race Win Parade, Podium Cheer, OR Post-Loss Rival Pier Takeover! */
-  public triggerPostRaceWorldReception(ev: {
-    kind: 'win' | 'podium' | 'loss';
-    place: number;
-    winStreak: number;
-    lossStreak: number;
-  }): void {
-    this.syncWorldState();
-    if (this.location !== 'basin') return;
-    this.endSeatedScene();
+  private groundY(x: number, z: number): number {
+    if (this.location === 'home') return homeGroundY(x, z);
+    if (this.location === 'sandbar') return sandbarGroundY(x, z);
+    if (this.location === 'stiltsville') return stiltsvilleGroundY(x, z);
+    return 0;
+  }
 
-    if (ev.kind === 'win') {
-      // Hero stands proud near the #40 Winner's Pennants while cast jogs over to celebrate & Nico fumes!
-      this.teleportHero(0.0, 6.8, Math.PI);
-      this.setCameraYaw(Math.PI + 0.14, 0.22);
-      let cheerIdx = 0;
-      const spots: Array<[number, number]> = [
-        [-1.65, 4.9],
-        [1.65, 4.9],
-        [-2.4, 6.2],
-        [2.35, 6.2],
-      ];
-      for (const n of this.npcs) {
-        if (n.cast.id === 'nico') {
-          n.mode = 'idle';
-          n.goal = null;
-          n.baseYaw = 0.4;
-          n.yaw = 0.4;
-          n.gesture = { kind: 'refuse', t: 0, dur: 2.2 };
-          n.speechBubble = {
-            text: `"Lucky water out there, #40. Don't get comfortable."`,
-            until: this.clock + 6.5,
-            tone: 'cold',
-          };
-          this.syncNpcRingTint(n);
-          continue;
-        }
-        if (cheerIdx < spots.length) {
-          const [tx, tz] = spots[cheerIdx];
-          n.mode = 'idle';
-          n.goal = { x: tx, z: tz, speed: 2.8 };
-          n.celebrateUntil = this.clock + 7.5;
-          n.gesture = { kind: 'hype', t: 0, dur: 4.0 };
-          if (cheerIdx === 0) {
-            n.speechBubble = {
-              text:
-                ev.winStreak >= 2
-                  ? `"🏆 ${ev.winStreak}-WIN STREAK! #40 OWNS BISCAYNE BAY!"`
-                  : `"🏆 P1 CHECKERED FLAG! NEW GOLD CUP AT YOUR LOFT!"`,
-              until: this.clock + 6.8,
-              tone: 'hype',
-            };
-          } else if (cheerIdx === 1) {
-            n.speechBubble = {
-              text: `"Look at those #40 championship banners flying!"`,
-              until: this.clock + 6.2,
-              tone: 'warm',
-            };
-          }
-          cheerIdx++;
-        }
-      }
-    } else if (ev.kind === 'podium') {
-      this.teleportHero(0.0, 6.2, Math.PI);
-      this.setCameraYaw(Math.PI + 0.1, 0.22);
-      let cheerIdx = 0;
-      const spots: Array<[number, number]> = [
-        [-1.55, 4.8],
-        [1.55, 4.8],
-        [-2.1, 5.8],
-      ];
-      for (const n of this.npcs) {
-        if (n.cast.id === 'nico' || n.mode === 'cold' || cheerIdx >= spots.length) continue;
-        const [tx, tz] = spots[cheerIdx];
-        n.mode = 'idle';
-        n.goal = { x: tx, z: tz, speed: 2.4 };
-        n.celebrateUntil = this.clock + 5.5;
-        n.gesture = { kind: 'warm', t: 0, dur: 2.8 };
-        if (cheerIdx === 0) {
-          n.speechBubble = {
-            text: `"P${ev.place} trophy hardware! One step closer to the crown, #40!"`,
-            until: this.clock + 5.8,
-            tone: 'hype',
-          };
-        }
-        cheerIdx++;
-      }
-    } else if (ev.kind === 'loss') {
-      // Nico takes center court on the pier flexing while Rory calls you up to Bay 7 hazard cones to wrench #40!
-      this.teleportHero(-1.8, -1.6, 0.22);
-      this.setCameraYaw(0.18, 0.23);
-      const nico = this.npcs.find(n => n.cast.id === 'nico');
-      if (nico) {
-        nico.goal = null;
-        nico.mode = 'idle';
-        nico.x = 0.0;
-        nico.z = 3.2;
-        nico.yaw = Math.PI;
-        nico.baseYaw = Math.PI;
-        nico.celebrateUntil = this.clock + 7.0;
-        nico.gesture = { kind: 'bold', t: 0, dur: 4.2 };
-        nico.speechBubble = {
-          text: `"P${ev.place}? Keep #40 on the trailer next heat, privateer!"`,
-          until: this.clock + 7.0,
-          tone: 'cold',
-        };
-      }
-      const rory = this.npcs.find(n => n.cast.id === 'rory');
-      if (rory) {
-        rory.goal = null;
-        rory.mode = 'idle';
-        rory.x = -3.8;
-        rory.z = -4.2;
-        rory.yaw = 0.2;
-        rory.baseYaw = 0.2;
-        rory.speechBubble = {
-          text: `"Intake took a beating — bring #40 to Bay 7 so we can wrench it!"`,
-          until: this.clock + 7.5,
-          tone: 'hype',
-        };
-      }
-    }
+  private canWalk(x: number, z: number): boolean {
+    if (this.location === 'home') return isInsideHomeWalkable(x, z);
+    if (this.location === 'sandbar') return isInsideSandbarWalkable(x, z);
+    if (this.location === 'stiltsville') return isInsideStiltsvilleWalkable(x, z);
+    return isInsideWalkable(x, z);
   }
 
   private getLandmarksForCurrentWorld(): ReadonlyArray<{ x: number; z: number; tag: string }> {
@@ -3052,33 +2345,6 @@ export class WaterfrontWorld {
     ];
   }
 
-  private pickHangoutVenue(rec: ActiveNpc): { x: number; z: number } {
-    const pts = this.getLandmarksForCurrentWorld();
-    const id = rec.cast.id;
-    let wantTag = 'bar';
-    if (this.location === 'home') {
-      wantTag = 'balcony';
-    } else if (this.location === 'sandbar') {
-      wantTag = id === 'amara' || id === 'vale' || id === 'vos' || id === 'paloma' ? 'yacht_vip' : 'tiki';
-    } else if (this.location === 'stiltsville') {
-      wantTag = id === 'boyd' || id === 'rory' ? 'poker' : 'bar';
-    } else if (id === 'amara' || id === 'soraya' || id === 'zara' || id === 'lux') {
-      wantTag = 'stage';
-    } else if (id === 'rory' || id === 'yanet' || id === 'mateo') {
-      wantTag = 'bay7';
-    } else if (id === 'kendra' || id === 'nico' || id === 'camille') {
-      wantTag = 'slip';
-    } else {
-      wantTag = 'velvet';
-    }
-    const match = pts.find(p => p.tag === wantTag);
-    if (match && Math.hypot(match.x - rec.x, match.z - rec.z) > 2.0) return match;
-    for (const p of pts) {
-      if (Math.hypot(p.x - rec.x, p.z - rec.z) > 3.2) return p;
-    }
-    return pts[0];
-  }
-
   public setTalkTarget(npcId: string | null): void {
     this.talkTargetId = npcId;
     if (npcId) {
@@ -3110,7 +2376,7 @@ export class WaterfrontWorld {
           }
         }
 
-        const isCold = this.bridge.isLockedOut(npcId).locked;
+        const isCold = this.bridge.isCold(npcId);
         if (isCold) {
           rec.mode = 'cold';
           // Cold shoulder: angled half-away from player with guarded arms!
@@ -3279,8 +2545,6 @@ export class WaterfrontWorld {
       return null;
     }
 
-    const compId = this.companionNpcId || (this.location === 'home' ? this.bridge.state.homeGuestId : null);
-    const compNpc = compId ? this.npcs.find(n => n.cast.id === compId) : null;
     const hotspots =
       this.location === 'home' && this.homeRig
         ? this.homeRig.hotspotRings
@@ -3290,50 +2554,20 @@ export class WaterfrontWorld {
             ? this.stiltsvilleRig.hotspotRings
             : this.hotspotRings;
 
-    if (compNpc) {
-      for (const { def } of hotspots) {
-        if (def.id === 'launch' || def.id === 'sb_basin' || def.id === 'st_cruise' || def.id === 'home_cruise') {
-          const d = Math.hypot(def.x - this.heroX, def.z - this.heroZ);
-          if (d <= def.radius + 0.4) {
-            return {
-              kind: 'hotspot',
-              id: 'board_companion_cruise',
-              label: `Ride Miami #40 with ${compNpc.cast.name} 🌊`,
-              sub: 'Hop on #40 together for a live 3D Biscayne Bay tandem ride',
-              isObjective: true,
-              dist: d,
-            };
-          }
-        }
-      }
-    }
-
     let best: NearbyContext | null = null;
     for (const n of this.npcs) {
       const d = Math.hypot(n.x - this.heroX, n.z - this.heroZ);
       const effectiveDist = this.companionNpcId === n.cast.id ? d + 1.3 : d;
-      if (d <= 3.2 && (!best || (n.isObjective && !best.isObjective) || effectiveDist < best.dist)) {
-        const storyBeat = this.bridge.storyBeatForNpc(n.cast.id, this.location);
-        const isCold = n.mode === 'cold' || this.bridge.isLockedOut(n.cast.id).locked;
-        const isHomeGuest = this.location === 'home' && this.bridge.state.homeGuestId === n.cast.id;
+      if (!n.cast.extra && d <= 3.2 && (!best || (n.isObjective && !best.isObjective) || effectiveDist < best.dist)) {
+        const person = this.bridge.person(n.cast.id);
+        const isCold = n.mode === 'cold' || this.bridge.isCold(n.cast.id);
+        const isHomeGuest = this.location === 'home' && this.bridge.guestId === n.cast.id;
         const isComp = this.companionNpcId === n.cast.id && !isHomeGuest;
         best = {
           kind: 'npc',
           id: n.cast.id,
-          label: storyBeat
-            ? `${n.cast.name} ★ · ${storyBeat.title}`
-            : isCold
-              ? `${n.cast.name} ❄ · Frozen Out`
-              : isHomeGuest
-                ? `${n.cast.name} ♥ · At Your Loft`
-                : isComp
-                  ? `${n.cast.name} ♥ · Walking With You`
-                  : `Talk to ${n.cast.name}`,
-          sub: isHomeGuest
-            ? 'Tap to hang out on the couch, pour drinks, have dinner or stay till dawn'
-            : isComp
-              ? 'Walk down to Miami #40 to ride together, or tap to talk'
-              : n.cast.role,
+          label: person?.beat ? `${n.cast.name} ★ · ${person.beat}` : isCold ? `${n.cast.name} ❄` : `Talk to ${n.cast.name}`,
+          sub: isCold ? 'Not speaking to you right now' : isComp ? 'Walking with you' : n.cast.role,
           isObjective: n.isObjective,
           dist: effectiveDist,
         };
@@ -3341,19 +2575,16 @@ export class WaterfrontWorld {
     }
     if (best) return best;
 
-    const hull = this.bridge.state.hullCondition ?? 100;
     for (const { def } of hotspots) {
       const d = Math.hypot(def.x - this.heroX, def.z - this.heroZ);
       if (d <= def.radius && (!best || d < best.dist)) {
-        const isDamagedBay7 = def.id === 'bay7' && hull < 92;
+        const worn = def.id === 'bay7' && this.bridge.scene.wear >= 25;
         best = {
           kind: 'hotspot',
           id: def.id,
-          label: isDamagedBay7 ? `Wrench #40 Hull (${hull}% → 100%) 🔧` : def.label,
-          sub: isDamagedBay7
-            ? 'Retune impeller & intake with Rory to clear race slump'
-            : def.sub,
-          isObjective: isDamagedBay7,
+          label: def.label,
+          sub: worn ? `Your ski is worn (${this.bridge.scene.wear}%)` : def.sub,
+          isObjective: worn,
           dist: d,
         };
       }
@@ -3363,14 +2594,18 @@ export class WaterfrontWorld {
 
   public currentZoneLabel(): string {
     if (this.location === 'home') {
-      return homeZoneLabel(this.heroX, this.heroZ, this.bridge.homeTierMeta().badge);
+      return homeZoneLabel(this.heroX, this.heroZ);
     }
     if (this.location === 'sandbar') return sandbarZoneLabel(this.heroX, this.heroZ);
     if (this.location === 'stiltsville') return stiltsvilleZoneLabel(this.heroX, this.heroZ);
-    if (this.heroZ < -10.0) return 'BAY 7 · PADDOCK APRON';
-    if (this.heroX < -6.6) return 'CAFÉ SERENO · VELVET DECK';
-    if (this.heroX > 6.6) return 'EAST JETTY · SOUND STAGE';
-    return 'THE BASIN · HOME PIER';
+    return DECKS[this.deck()].label;
+  }
+
+  /** Which of the story's places at the Basin the hero is standing in. */
+  public deck(): string {
+    if (this.heroX < -6.6 && this.heroZ > -8.0) return 'window';
+    if (this.heroX > 6.6 && this.heroZ > -8.0) return 'floodgate';
+    return this.heroZ < -4.6 ? 'bay7' : 'basin';
   }
 
   public snapCamera(): void {
@@ -3741,7 +2976,7 @@ export class WaterfrontWorld {
         let bestNpc: ActiveNpc | null = null;
         let bestDist = Infinity;
         for (const n of this.npcs) {
-          if (n.mode === 'cold' || n.mode === 'walk_away' || this.bridge.isLockedOut(n.cast.id).locked) continue;
+          if (n.cast.extra || n.mode === 'cold' || n.mode === 'walk_away' || this.bridge.isCold(n.cast.id)) continue;
           if (n.speechBubble && this.clock < n.speechBubble.until) continue;
           if (this.clock - (n.lastBarkAt ?? -99) < 24) continue;
           const d = Math.hypot(n.x - this.heroX, n.z - this.heroZ);
@@ -3752,14 +2987,13 @@ export class WaterfrontWorld {
           }
         }
         if (bestNpc) {
-          const bark = this.bridge.getAmbientBark(bestNpc.cast.id, {
-            companionId: this.companionNpcId,
-            location: this.location,
-          });
+          const bark = this.bridge.getAmbientBark(bestNpc.cast.id);
           if (bark) {
             bestNpc.speechBubble = { text: bark.text, until: this.clock + 4.4, tone: bark.tone };
             bestNpc.lastBarkAt = this.clock;
             this.ambientBarkGlobalCd = 6.5;
+          } else {
+            bestNpc.lastBarkAt = this.clock;
           }
         } else {
           this.ambientBarkGlobalCd = 1.6;
@@ -4158,10 +3392,11 @@ export class WaterfrontWorld {
     const bubbleQueue: BubbleSpec[] = [];
 
     for (const n of this.npcs) {
+      if (n.cast.extra) continue;
       const hasBubble = Boolean(n.speechBubble && this.clock < n.speechBubble.until);
-      const isHomeGuest = this.location === 'home' && this.bridge.state.homeGuestId === n.cast.id;
+      const isHomeGuest = this.location === 'home' && this.bridge.guestId === n.cast.id;
       const isComp = this.companionNpcId === n.cast.id && !isHomeGuest;
-      const isCold = n.mode === 'cold' || this.bridge.isLockedOut(n.cast.id).locked;
+      const isCold = n.mode === 'cold' || this.bridge.isCold(n.cast.id);
       const dist = Math.hypot(n.x - this.heroX, n.z - this.heroZ);
       if (dist > 24 && !n.isObjective && !isComp && !isHomeGuest && !hasBubble) continue;
 
@@ -4178,11 +3413,11 @@ export class WaterfrontWorld {
       const label = n.isObjective
         ? `★ ${n.cast.name.toUpperCase()}`
         : isHomeGuest
-          ? `♥ ${n.cast.name.toUpperCase()} · AT YOUR LOFT`
+          ? `${n.cast.name.toUpperCase()}`
           : isComp
-            ? `♥ ${n.cast.name.toUpperCase()} · WITH YOU`
+            ? `${n.cast.name.toUpperCase()} · WITH YOU`
             : isCold
-              ? `❄ ${n.cast.name.toUpperCase()} · COLD`
+              ? `❄ ${n.cast.name.toUpperCase()}`
               : n.cast.name.toUpperCase();
       ctx.font = n.isObjective || isComp || isHomeGuest ? '800 12px Inter, sans-serif' : '700 11px Inter, sans-serif';
       const tw = ctx.measureText(label).width;
@@ -4262,62 +3497,12 @@ export class WaterfrontWorld {
       ctx.fillText(raw, bx, by + 0.5, bw - 16);
     }
 
-    const guestOrCompId =
-      this.companionNpcId || (this.location === 'home' ? this.bridge.state.homeGuestId : null);
-    const compCast = guestOrCompId ? this.bridge.getCast(guestOrCompId) : null;
-    const skiLabel = compCast
-      ? `MIAMI #40 · RIDE WITH ${compCast.name.toUpperCase()} 🌊`
-      : 'MIAMI #40 · BOARD SKI';
-    const skiBg = compCast ? 'rgba(45, 224, 139, 0.95)' : 'rgba(36, 216, 230, 0.92)';
-
-    if (this.location === 'home') {
-      const trophies = (this.bridge.state.trophies || []).length;
-      drawBadge(
-        3.65,
-        2.75,
-        -6.1,
-        `🏆 TROPHY WALL (${trophies}/13) · ${this.bridge.homeTierMeta().badge}`,
-        'rgba(255, 198, 42, 0.94)',
-        '#071824'
-      );
-      const skiDist = Math.hypot(-2.1 - this.heroX, 13.0 - this.heroZ);
-      if (skiDist < 22) {
-        drawBadge(-2.1, 0.85, 13.0, skiLabel, skiBg, '#071824');
-      }
-    } else if (this.location === 'sandbar') {
-      const skiDist = Math.hypot(0 - this.heroX, -14.6 - this.heroZ);
-      if (skiDist < 24) {
-        drawBadge(0, 1.15, -14.6, compCast ? skiLabel : 'MIAMI #40 · CRUISE / RACE', skiBg, '#071824');
-      }
-    } else if (this.location === 'stiltsville') {
-      const skiDist = Math.hypot(-1.6 - this.heroX, STILT_Z - 11.4 - this.heroZ);
-      if (skiDist < 24) {
-        drawBadge(-1.6, 1.25, STILT_Z - 11.4, compCast ? skiLabel : 'MIAMI #40 · CRUISE BAY', skiBg, '#071824');
-      }
-    } else {
-      const skiDist = Math.hypot(0 - this.heroX, 11.5 - this.heroZ);
-      if (skiDist < 22) {
-        drawBadge(0, 1.35, 11.8, skiLabel, skiBg, '#071824');
-      }
-      const hull = this.bridge.state.hullCondition ?? 100;
-      if (hull < 88) {
-        drawBadge(-4.1, 2.35, -5.4, `🔧 BAY 7 · HULL ${hull}% (WRENCH #40)`, 'rgba(249, 115, 22, 0.95)', '#071824');
-      } else if (this.winPropsGroup.visible) {
-        drawBadge(-2.55, 2.05, -5.5, `🏆 #40 P1 CHAMPIONS (${this.bridge.state.racesWon}W)`, 'rgba(251, 191, 36, 0.95)', '#071824');
-      }
-      const homeDist = Math.hypot(-7.4 - this.heroX, -13.2 - this.heroZ);
-      if (homeDist < 19) {
-        const schedId = this.bridge.state.scheduledHomeGuestId || this.bridge.state.homeGuestId;
-        const gName = schedId ? this.bridge.getCast(schedId)?.name : null;
-        drawBadge(
-          -7.4,
-          2.85,
-          -13.2,
-          gName ? `🏠 YOUR LOFT · ${gName.toUpperCase()} INSIDE` : '🏠 YOUR HOME LOFT',
-          'rgba(255, 82, 134, 0.94)',
-          '#ffffff'
-        );
-      }
+    const slip = { home: [-2.1, 0.85, 13.0], sandbar: [0, 1.15, -14.6], stiltsville: [-1.6, 1.25, STILT_Z - 11.4], basin: [0, 1.35, 11.8] }[this.location];
+    if (Math.hypot(slip[0] - this.heroX, slip[2] - this.heroZ) < 22) {
+      drawBadge(slip[0], slip[1], slip[2], `#${this.bridge.scene.num} · YOUR SKI`, 'rgba(36, 216, 230, 0.92)', '#071824');
+    }
+    if (this.location === 'basin' && Math.hypot(-7.4 - this.heroX, -13.2 - this.heroZ) < 19) {
+      drawBadge(-7.4, 2.85, -13.2, 'YOUR LOFT', 'rgba(255, 82, 134, 0.94)', '#ffffff');
     }
   }
 

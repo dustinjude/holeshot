@@ -25,38 +25,18 @@ export const STILTSVILLE_HOTSPOTS: readonly StiltsvilleHotspotDef[] = [
   {
     id: 'st_cruise',
     kind: 'cruise',
-    label: 'Board Miami #40 · Cruise Biscayne Bay',
-    sub: 'Free-roam across open bay to Basin or Haulover Sandbar',
+    label: 'Your ski',
+    sub: 'Ride the bay, practice, or go home',
     x: -1.4,
     z: -2.4,
     color: '#24d8e6',
     radius: 2.6,
   },
   {
-    id: 'st_race',
-    kind: 'race',
-    label: 'Stiltsville Flats · Mangrove Race',
-    sub: 'Drop straight into the tight offshore Mangrove Bayou heat',
-    x: 2.2,
-    z: -2.4,
-    color: '#2de08b',
-    radius: 2.6,
-  },
-  {
-    id: 'st_poker',
-    kind: 'poker',
-    label: "Boyd's High-Roller Table · Cut Cards ($150)",
-    sub: 'Wager $150 on the emerald felt · Win $320 + Bond with crew',
-    x: -4.2,
-    z: 6.0,
-    color: '#ffc62a',
-    radius: 2.6,
-  },
-  {
     id: 'st_bar',
     kind: 'bar',
-    label: 'Offshore Rum Bar · Sunset Vibe & Time',
-    sub: 'Flip Dawn / Noon / Sunset / Night offshore lighting',
+    label: 'The bar',
+    sub: 'See what there is to do',
     x: 4.1,
     z: 6.2,
     color: '#ff7048',
@@ -65,8 +45,8 @@ export const STILTSVILLE_HOTSPOTS: readonly StiltsvilleHotspotDef[] = [
   {
     id: 'st_mirror',
     kind: 'mirror',
-    label: 'Sunset Porch · Live 3D Style Mirror',
-    sub: 'Preview all 14 looks over turquoise Biscayne flats',
+    label: 'Mirror',
+    sub: 'Change your look',
     x: -5.8,
     z: 4.0,
     color: '#ff5286',
@@ -142,7 +122,7 @@ export function stiltsvilleZoneLabel(x: number, z: number): string {
   const lz = z - STILT_Z;
   if (lz < -5.6) return 'STILTSVILLE · LAUNCH DOCK';
   if (lz < -3.2) return 'STILTSVILLE · BOARDING STAIRS';
-  if (x < -3.6 && lz < 2.2) return "STILTSVILLE · BOYD'S POKER DECK";
+  if (x < -3.6 && lz < 2.2) return 'STILTSVILLE · CARD DECK';
   if (x > 3.6 && lz < 2.6) return 'STILTSVILLE · OFFSHORE RUM BAR';
   return 'STILTSVILLE · SUNSET DECK';
 }

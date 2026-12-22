@@ -6,7 +6,9 @@
 
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import type { HomeTier } from '../story/bridge.ts';
+
+/** How the loft is finished. The story has one loft, so only the first is used. */
+export type HomeTier = 1 | 2 | 3;
 
 export interface HomeHotspotDef {
   id: string;
@@ -44,38 +46,18 @@ export const HOME_HOTSPOTS: readonly HomeHotspotDef[] = [
   {
     id: 'home_couch',
     kind: 'couch',
-    label: 'Living-Room Couch · Sit & Lounge',
-    sub: 'Sit together on the sectional overlooking Biscayne Bay',
+    label: 'Couch',
+    sub: 'Sit a while',
     x: -1.15,
     z: -0.15,
     color: '#24d8e6',
     radius: 2.0,
   },
   {
-    id: 'home_drinks',
-    kind: 'drinks',
-    label: 'Loft Wet Bar · Pour Drinks / Cafecito',
-    sub: 'Share top-shelf cocktails or morning Cuban espresso',
-    x: 2.25,
-    z: -1.1,
-    color: '#ffc62a',
-    radius: 2.0,
-  },
-  {
-    id: 'home_dinner',
-    kind: 'dinner',
-    label: 'Balcony Bistro Table · Candlelit Dinner',
-    sub: 'Sit across your private waterfront table for two ($45)',
-    x: 3.55,
-    z: 4.15,
-    color: '#ff7048',
-    radius: 2.0,
-  },
-  {
     id: 'home_music',
     kind: 'music',
-    label: 'Vinyl DJ Rig · Drop Track & Dance',
-    sub: 'Spin Miami bass on your loft speakers & dance together',
+    label: 'Record player',
+    sub: 'Put something on',
     x: -4.65,
     z: 1.45,
     color: '#00f5d4',
@@ -84,8 +66,8 @@ export const HOME_HOTSPOTS: readonly HomeHotspotDef[] = [
   {
     id: 'home_bed',
     kind: 'bed',
-    label: 'Bedroom Suite · Sleep Till Dawn',
-    sub: 'Restore 100% Energy · Wake up at sunrise (guests stay over!)',
+    label: 'Bed',
+    sub: 'Rest until the next part of the day',
     x: -2.35,
     z: -4.45,
     color: '#ff5286',
@@ -94,8 +76,8 @@ export const HOME_HOTSPOTS: readonly HomeHotspotDef[] = [
   {
     id: 'home_trophies',
     kind: 'trophies',
-    label: 'Trophy Wall & Renovate Living Space',
-    sub: 'Inspect 3D Race Cups, Guest Mementos & upgrade your loft',
+    label: 'Trophy wall',
+    sub: 'What you have won this season',
     x: 3.5,
     z: -4.75,
     color: '#ffc62a',
@@ -104,8 +86,8 @@ export const HOME_HOTSPOTS: readonly HomeHotspotDef[] = [
   {
     id: 'home_mirror',
     kind: 'mirror',
-    label: 'Bedroom Mirror · Live 3D Wardrobe',
-    sub: 'Try on all 14 South Beach looks inside your loft',
+    label: 'Mirror',
+    sub: 'Change your look',
     x: -5.25,
     z: -2.35,
     color: '#c084fc',
@@ -114,8 +96,8 @@ export const HOME_HOTSPOTS: readonly HomeHotspotDef[] = [
   {
     id: 'home_balcony',
     kind: 'balcony',
-    label: 'Bayfront Balcony · Overlook Sunset',
-    sub: 'Take in Biscayne Bay & check your skyline view together',
+    label: 'Balcony',
+    sub: 'Look out over the bay',
     x: 0.85,
     z: 5.15,
     color: '#24d8e6',
@@ -124,8 +106,8 @@ export const HOME_HOTSPOTS: readonly HomeHotspotDef[] = [
   {
     id: 'home_cruise',
     kind: 'cruise',
-    label: 'Private Canal Dock · Ride Miami #40',
-    sub: 'Launch straight onto Biscayne Bay from your backyard slip',
+    label: 'Your ski',
+    sub: 'Ride the bay, practice, or set it up',
     x: -1.35,
     z: 10.35,
     color: '#2de08b',
@@ -134,8 +116,8 @@ export const HOME_HOTSPOTS: readonly HomeHotspotDef[] = [
   {
     id: 'home_exit',
     kind: 'exit',
-    label: 'Downstairs Door · Bay 7 & The Basin',
-    sub: 'Step out onto Bay 7 Paddock & The Basin Home Pier',
+    label: 'Front door',
+    sub: 'Back down to Bay 7',
     x: 0.0,
     z: -5.55,
     color: '#38bdf8',
@@ -189,13 +171,14 @@ export function isInsideHomeWalkable(x: number, z: number): boolean {
   return true;
 }
 
-export function homeZoneLabel(x: number, z: number, tierBadge = 'BOATHOUSE LOFT'): string {
-  if (z > 8.8) return `PRIVATE #40 SLIP · ${tierBadge}`;
-  if (z > 3.4) return `BAYFRONT TERRACE · ${tierBadge}`;
-  if (x < -1.5 && z < -2.6) return `BEDROOM SUITE · ${tierBadge}`;
-  if (x > 1.4 && z < -3.4) return `TROPHY WALL · ${tierBadge}`;
-  if (x > 1.6) return `LOFT WET BAR · ${tierBadge}`;
-  return `YOUR HOME · ${tierBadge}`;
+/** The cups on the wall, in the order they are filled. */
+export const HOME_CUPS = ['dawn_duel', 'havasu', 'pattaya', 'bayou', 'redrock', 'daytona', 'stormhead', 'arena', 'glacier', 'lagoon', 'river', 'cayman', 'podium'];
+
+export function homeZoneLabel(x: number, z: number): string {
+  if (z > 8.8) return 'YOUR LOFT · CANAL DOCK';
+  if (z > 3.4) return 'YOUR LOFT · TERRACE';
+  if (x < -1.5 && z < -2.6) return 'YOUR LOFT · BEDROOM';
+  return 'YOUR LOFT · BAY 7';
 }
 
 let sharedBistroLoader: GLTFLoader | null = null;

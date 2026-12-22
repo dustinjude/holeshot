@@ -129,9 +129,9 @@ function sayRunPlan(pl,opts){
   }
   if(pl.kind==="walk"){
     if(in3d&&typeof walk3Follow==="function"){walk3Follow(k); return true;}
-    if(typeof walk3Open==="function"&&(typeof walk3Ok!=="function"||walk3Ok(S.at))){
+    if(canWalk3()){
       HOOK.shut();
-      walk3Open(k);
+      walkWith(k);
       return true;
     }
   }
@@ -257,7 +257,7 @@ function sayApplyAction(k,o,opts){
     }
     const plan=aiPlanAdd({k,kind:"walk",label:note||("Walk the marina with "+q.n)});
     res.plan=plan;
-    if(typeof walk3Open==="function"&&(typeof walk3Ok!=="function"||walk3Ok(S.at))){
+    if(canWalk3()){
       res.cta={kind:"walk",label:"Walk the 3D marina with "+q.n,run:()=>sayRunPlan(plan,{in3d:false})};
       res.badges.push("Walking Invite");
     }
@@ -537,7 +537,7 @@ function sayPrompts(k,in3d){
   if(/mechanic|wrench|fabricator|hull|shop/.test(role)||(S&&(S.wear||0)>=18))push("Dial in my ski — what's hiding half a second?","hot");
   if(/music|rapper|dj|producer|singer|club|artist/.test(role)||k==="lux")push("Drop a late set at the east stage with me?","hot");
   if(canDrink)push("Let me buy you a strong drink at Velvet Tide.");
-  if(!in3d&&(typeof walk3Ok!=="function"||walk3Ok(S.at)))push("Walk the dark end of the marina with me.");
+  if(!in3d&&canWalk3())push("Walk the dark end of the marina with me.");
   push("Who's talking big in the paddock this week?");
   push("Watch the water with me for a minute?");
   return list.slice(0,3);
@@ -780,7 +780,7 @@ function sayCaps(k,love,remote){
   if(love&&typeof HOOK.heartOk==="function"&&HOOK.heartOk(k,{heart:true,gate:"ask"}))o.date=1;
   if(love&&typeof wRelDefineStep==="function"&&wRelDefineStep(k))o.commit=1;
   if(typeof wIsGrudgeRacer==="function"&&wIsGrudgeRacer(k))o.race=1;
-  if(!remote&&(typeof walk3Ok!=="function"||walk3Ok(S.at)))o.walk=1;
+  if(!remote&&canWalk3())o.walk=1;
   const neg=sayNeg(k);if(neg.length)o.neg=neg;
   if(neg.includes("issue_ultimatum"))o.dem=sayDems(k);
   if(love&&sayInvOk(k,null))o.inv=1;

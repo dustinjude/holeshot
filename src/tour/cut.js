@@ -133,7 +133,7 @@ function drawSheet(t,x,ch,o){
   const inPic=kind==="card"||kind==="black";
   const chips=chipsHtml(pic,who);
   const nch=ch.length;
-  m.className=`sheet cine full k-${kind}${nch>3?" more":""}`;
+  m.className=`sheet cine full k-${kind}${nch>3?" more":""}${townSees(pn,pic,sp)?" see3d":""}`;
   m.setAttribute("aria-label",t||"");
   m.innerHTML=`<div class="cpic"${pic.pend?` data-pend="${esc(pic.pend)}"`:""}><h3 class="ttl">${esc(t)}</h3>${chips}${inPic?`<div class="words over">${words}</div>`:""}</div>`+
     slate+`<div class="words cband">${inPic?"":words}</div>`+
@@ -151,6 +151,7 @@ function drawSheet(t,x,ch,o){
   m.hidden=false;
   if(w&&(w.cap||w.say.length))blog([...(w.cap?[w.cap]:[]),...w.say.map(([k2,l])=>sayName(k2)+": "+l)].join(" "));
   if(kind==="ring")snd("ring");
+  townSync();
   fitWords(m.querySelector(".cband"));
 }
 // A choice button: the words, then the tail that must always show (the ♥, a price), kept apart so a long label can
@@ -195,6 +196,7 @@ HOOK.picLate=()=>{
   if(old&&old.dataset.key===pic.key)return false;
   for(const e of c.querySelectorAll(".layer.old"))e.remove();
   const who=arr(pn.who).filter(w=>w&&P[w[0]]),lay=document.createElement("div");
+  if(!pic.chips&&m.classList.contains("see3d")){m.classList.remove("see3d");TOWN.see=false;townSync()}
   lay.className="layer in";lay.dataset.key=pic.key;lay.innerHTML=pic.html;c.prepend(lay);
   if(old){old.classList.add("old");c.prepend(old);setTimeout(()=>old.remove(),320)}
   const ch=c.querySelector(".chips"),nc=chipsHtml(pic,who);

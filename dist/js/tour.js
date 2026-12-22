@@ -4368,7 +4368,7 @@ function drawSheet(t,x,ch,o){
   const inPic=kind==="card"||kind==="black";
   const chips=chipsHtml(pic,who);
   const nch=ch.length;
-  m.className=`sheet cine full k-${kind}${nch>3?" more":""}`;
+  m.className=`sheet cine full k-${kind}${nch>3?" more":""}${townSees(pn,pic,sp)?" see3d":""}`;
   m.setAttribute("aria-label",t||"");
   m.innerHTML=`<div class="cpic"${pic.pend?` data-pend="${esc(pic.pend)}"`:""}><h3 class="ttl">${esc(t)}</h3>${chips}${inPic?`<div class="words over">${words}</div>`:""}</div>`+
     slate+`<div class="words cband">${inPic?"":words}</div>`+
@@ -4386,6 +4386,7 @@ function drawSheet(t,x,ch,o){
   m.hidden=false;
   if(w&&(w.cap||w.say.length))blog([...(w.cap?[w.cap]:[]),...w.say.map(([k2,l])=>sayName(k2)+": "+l)].join(" "));
   if(kind==="ring")snd("ring");
+  townSync();
   fitWords(m.querySelector(".cband"));
 }
 // A choice button: the words, then the tail that must always show (the ♥, a price), kept apart so a long label can
@@ -4430,6 +4431,7 @@ HOOK.picLate=()=>{
   if(old&&old.dataset.key===pic.key)return false;
   for(const e of c.querySelectorAll(".layer.old"))e.remove();
   const who=arr(pn.who).filter(w=>w&&P[w[0]]),lay=document.createElement("div");
+  if(!pic.chips&&m.classList.contains("see3d")){m.classList.remove("see3d");TOWN.see=false;townSync()}
   lay.className="layer in";lay.dataset.key=pic.key;lay.innerHTML=pic.html;c.prepend(lay);
   if(old){old.classList.add("old");c.prepend(old);setTimeout(()=>old.remove(),320)}
   const ch=c.querySelector(".chips"),nc=chipsHtml(pic,who);
@@ -4640,7 +4642,7 @@ function renderStory(){
   $("hud").innerHTML=hudHTML(on);
   for(const b of root.querySelectorAll("#tabs [data-tab]")){const cur=b.dataset.tab===TAB;b.classList.toggle("on",cur);if(cur)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}
   v.dataset.tab=TAB;
-  sceneSync(TAB==="here");
+  sceneSync(TAB==="here"&&!(townLive()&&townHere()));
   const tv=$("tabv");
   tv.innerHTML=TAB==="map"?mapView():TAB==="tour"?tourView():TAB==="people"?peopleView():TAB==="you"?youView():hereView();
   phoneSync();
@@ -4704,15 +4706,23 @@ function hereView(){
   if(S.over)return `<p class="lede">The season is over.</p>`;
   if(BUSY)return `<p class="next" id="next">On the way…</p>`;
   const nf=nextFixed();
+  if(townLive()&&townHere())return townView(()=>hereBody(nf));
   h.push(`<p class="next" id="next">${esc(nextLine())}</p>`);
   h.push(`<div id="log">${S.log[0]?`<p>${esc(S.log[0].x)}</p>`:""}</div>`);
-  if(HS&&typeof HS.hub==="function"&&(typeof walk3Ok!=="function"||walk3Ok(S.at))){
+  // One way into 3D: in Miami the walkable city (town.js) where the place has a set, in the race towns the paddock (hub.js).
+  const t3=townOk(),way=townWay(),wait3=TOWN.on&&TOWN.frame&&!TOWN.up;
+  if(t3||way||(S.c!=="mia"&&HS&&typeof HS.hub==="function"&&canWalk3())){
     const hereN=(HOOK.present(S.at)||[]).length;
-    const pk=typeof wPlaceKind==="function"?wPlaceKind(S.at):"";
-    const placeVerb=pk==="pits"?"Step into the 3D Paddock":pk==="bar"?"Walk the 3D Waterfront Bar":"Step onto the 3D Dock";
-    const wSub=(hereN?hereN+" around · ":"")+"Roam, wrench, hang out & talk live · Free";
-    h.push(`<button type="button" class="hub-hero" id="here-walk3" data-x="${xa(()=>walk3Open())}" aria-label="${esc(placeVerb)}"><span><b>${esc(placeVerb)}</b><small>${esc(wSub)}</small></span><em>3D →</em></button>`);
+    const verb=way?"3D Miami from "+L[way].n:t3?(wait3?"Loading 3D Miami…":"Step into 3D Miami"):wPlaceKind(S.at)==="pits"?"Step into the 3D Paddock":"Step onto the 3D Dock";
+    const wSub=way?"Same season, on foot":(hereN?hereN+" around · ":"")+(t3?"Same season, on foot":"Roam, wrench, hang out & talk live · Free");
+    h.push(`<button type="button" class="hub-hero" id="here-walk3" data-x="${xa(()=>{if(way)go(way);walkWith()})}" aria-label="${esc(verb)}"${wait3&&!way?" disabled":""}><span><b>${esc(verb)}</b><small>${esc(wSub)}</small></span><em>3D →</em></button>`);
   }
+  h.push(hereBody(nf));
+  return h.join("");
+}
+// What there is to do here: texts and plans waiting, the people, the place's jobs and scenes, resting and skipping.
+function hereBody(nf){
+  const h=[];
   const wait=[];
   for(const m of S.inbox){const tx=TEXTS[m.id];if(!tx)continue;const k=tx.k;
     wait.push(`<button type="button" class="row-b msg" data-x="${xa(()=>showText(m.id))}" aria-label="Text from ${esc(whoName(k))}">${P[k]?faceStub(k,"flat",30):""}<span>Text from ${esc(whoName(k))}</span></button>`)}
@@ -6423,9 +6433,9 @@ function sayRunPlan(pl,opts){
   }
   if(pl.kind==="walk"){
     if(in3d&&typeof walk3Follow==="function"){walk3Follow(k); return true;}
-    if(typeof walk3Open==="function"&&(typeof walk3Ok!=="function"||walk3Ok(S.at))){
+    if(canWalk3()){
       HOOK.shut();
-      walk3Open(k);
+      walkWith(k);
       return true;
     }
   }
@@ -6551,7 +6561,7 @@ function sayApplyAction(k,o,opts){
     }
     const plan=aiPlanAdd({k,kind:"walk",label:note||("Walk the marina with "+q.n)});
     res.plan=plan;
-    if(typeof walk3Open==="function"&&(typeof walk3Ok!=="function"||walk3Ok(S.at))){
+    if(canWalk3()){
       res.cta={kind:"walk",label:"Walk the 3D marina with "+q.n,run:()=>sayRunPlan(plan,{in3d:false})};
       res.badges.push("Walking Invite");
     }
@@ -6831,7 +6841,7 @@ function sayPrompts(k,in3d){
   if(/mechanic|wrench|fabricator|hull|shop/.test(role)||(S&&(S.wear||0)>=18))push("Dial in my ski — what's hiding half a second?","hot");
   if(/music|rapper|dj|producer|singer|club|artist/.test(role)||k==="lux")push("Drop a late set at the east stage with me?","hot");
   if(canDrink)push("Let me buy you a strong drink at Velvet Tide.");
-  if(!in3d&&(typeof walk3Ok!=="function"||walk3Ok(S.at)))push("Walk the dark end of the marina with me.");
+  if(!in3d&&canWalk3())push("Walk the dark end of the marina with me.");
   push("Who's talking big in the paddock this week?");
   push("Watch the water with me for a minute?");
   return list.slice(0,3);
@@ -7074,7 +7084,7 @@ function sayCaps(k,love,remote){
   if(love&&typeof HOOK.heartOk==="function"&&HOOK.heartOk(k,{heart:true,gate:"ask"}))o.date=1;
   if(love&&typeof wRelDefineStep==="function"&&wRelDefineStep(k))o.commit=1;
   if(typeof wIsGrudgeRacer==="function"&&wIsGrudgeRacer(k))o.race=1;
-  if(!remote&&(typeof walk3Ok!=="function"||walk3Ok(S.at)))o.walk=1;
+  if(!remote&&canWalk3())o.walk=1;
   const neg=sayNeg(k);if(neg.length)o.neg=neg;
   if(neg.includes("issue_ultimatum"))o.dem=sayDems(k);
   if(love&&sayInvOk(k,null))o.inv=1;
@@ -12070,6 +12080,153 @@ function apiDistricts(){
       heatRisk:wet?Math.min(3,bars+hot):Math.max(0,bars-2),present:[...new Set(ps.flatMap(id=>HOOK.present(id)))],places:ps.slice()};
   });
 }
+// ---------- the walkable city ----------
+// Joined into tour.js at //@town. The 3D Miami (the app under app/, built to /n/) is a view of this story, not a story of
+// its own: it runs in a frame under the story's screen, asks CITY.town who is where and what is going on, and sends every
+// tap back here, so there is one save, one wallet, one calendar and one set of people. While it is up the Here tab is the
+// 3D place with a strip at its foot; Map, Tour, People, You, the phone and the scenes are the story's own, over it.
+//
+// Four sets stand for the places that have one (TOWNSET); anywhere else Here is the photograph as before, and the frame is
+// hidden and stops drawing. The frame is taken off the page while the racing has the screen, because a phone cannot hold
+// both, and is put back after. Your choice of view is a per-device convenience (tour.view3d).
+const TOWNSET={basin:["basin","bay7","window","floodgate"],sandbar:["dock"],stiltsville:["stilt","stilts"]};
+const TOWN={on:false,frame:null,up:false,seen:false,loc:"",comp:null,at0:-1,panel:false,full:false,bodies:{},guests:[],look:null,see:false,t:0,sig:""};
+const townSetOf=at=>Object.keys(TOWNSET).find(l=>TOWNSET[l].includes(at))||"";
+const townWant=()=>TOWN.on&&!!S&&S.made&&!S.over&&S.c==="mia"&&!!townSetOf(S.at);
+const townHere=()=>townWant()&&!BUSY&&TAB==="here"&&!host.hidden;
+const townLive=()=>TOWN.up&&townWant();
+const townOk=at=>!!S&&S.c==="mia"&&!!townSetOf(at||S.at)&&!!(HS&&typeof HS.hub==="function");
+// Walking somewhere in 3D: Miami is this, the race towns' paddocks are the older dock in hub.js.
+const canWalk3=()=>S.c==="mia"?townOk():walk3Ok(S.at);
+const walkWith=k=>S.c==="mia"?townOpen(k):walk3Open(k);
+// The first of a set's places that is open to you, and the way into 3D from a place in Miami that has no set: the Basin's.
+const townDoor=loc=>arr(TOWNSET[loc]).find(x=>L[x]&&!HOOK.dShut(x)&&!(typeof banAt==="function"&&banAt(x)))||"";
+const townWay=()=>S.c==="mia"&&!townSetOf(S.at)&&HS&&typeof HS.hub==="function"?townDoor("basin"):"";
+// Whether someone has a body in 3D that is theirs: a person whose casting you chose the other way has only their face.
+const townBody=k=>{const g=TOWN.bodies[k],q=P[k];if(!g||!q)return false;
+  const c=(typeof castOfK==="function"&&castOfK(k))||(q.g==="he"?"m":q.g==="she"?"w":"");return !c||c===g};
+const townBeat=k=>placeActs(HOOK.where(k)||S.at).find(a=>a.id&&BEAT[a.id]&&BEAT[a.id].k===k&&a.ok);
+
+function townOpen(k){
+  if(!S||S.over||!townOk())return false;
+  TOWN.on=true;store("tour.view3d","1");TAB="here";TOWN.panel=false;
+  if(k&&P[k])townFollow(k);
+  townSync();return true;
+}
+function townClose(){TOWN.on=false;TOWN.panel=false;store("tour.view3d","0");townSync();HOOK.render()}
+// Someone walks with you until the hour changes or you leave them. Someone not speaking to you does not come.
+function townFollow(k){
+  if(!k){TOWN.comp=null;return true}
+  if(!P[k]||!pp(k).met||standK(k)<0||!townBody(k))return false;
+  pp(k).cx=S.dn;TOWN.comp=k;TOWN.at0=now();return true;
+}
+// The frame is made the first time it is wanted and dropped when the racing (or free play) takes the screen.
+function townSync(){
+  if(TOWN.comp&&(TOWN.at0!==now()||HOOK.lockOf(TOWN.comp)))TOWN.comp=null;
+  if(!open()){TOWN.guests=[];TOWN.look=null;TOWN.see=false}
+  const want=townWant()&&!host.hidden;
+  if(want&&!TOWN.frame){
+    const f=document.createElement("iframe");f.id="town3";f.title="Miami";f.setAttribute("allow","autoplay");
+    f.style.cssText="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:19;background:#071824";
+    f.src="/n/?city=1";document.body.appendChild(f);TOWN.frame=f;TOWN.up=false;TOWN.sig="";
+    clearTimeout(TOWN.t);TOWN.t=setTimeout(()=>{if(TOWN.frame===f&&!TOWN.up){townDrop();TOWN.on=false;log("3D Miami did not load. Check the signal and try again.");HOOK.render()}},60000);
+  }
+  if(!want&&TOWN.frame&&host.hidden)townDrop();
+  const live=townLive()&&townHere();
+  host.classList.toggle("town3d",live);host.classList.toggle("town3full",live&&TOWN.full);host.classList.toggle("t3talk",live&&TOWN.see);
+  if(TOWN.frame){TOWN.frame.style.visibility=live?"visible":"hidden";try{const w=TOWN.frame.contentWindow;if(TOWN.up&&w&&w.__town)w.__town.sync()}catch(e){}}
+}
+function townDrop(){if(TOWN.frame)TOWN.frame.remove();TOWN.frame=null;TOWN.up=false;TOWN.full=false;clearTimeout(TOWN.t)}
+if(typeof MutationObserver==="function")new MutationObserver(()=>townSync()).observe(host,{attributes:true,attributeFilter:["hidden"]});
+
+// A scene set where you stand, with everyone in it able to stand there in 3D, is played in front of the 3D place instead
+// of the drawn stand-in or the empty place photo. A panel with a photograph of its own keeps it.
+function townSees(pn,pic,sp){
+  TOWN.see=false;TOWN.guests=[];TOWN.look=null;
+  if(!townLive()||!townHere()||!pic.chips||(pn.kind||"photo")!=="photo"||(HOOK.resolve(pn.bg)||pn.bg)!==S.at)return false;
+  const who=arr(pn.who).filter(w=>w&&P[w[0]]).map(w=>w[0]);
+  if(!who.length||!who.every(townBody))return false;
+  TOWN.see=true;TOWN.guests=who;TOWN.look=sp&&who.includes(sp)?sp:who[0];return true;
+}
+
+// The strip at the foot of the 3D place: what is next, and everything there is to do here that is not a person in view.
+function townView(body){
+  const n=placeActs(S.at).filter(a=>a.hot>=2).length+S.inbox.length;
+  return `<div class="t3bar"><button type="button" class="t3next" data-x="${xa(()=>{TOWN.panel=!TOWN.panel})}" aria-expanded="${TOWN.panel}" aria-label="What there is to do at ${esc(L[S.at].n)}">`+
+    `<span><small>${esc(L[S.at].n)}</small><b id="next">${esc(nextLine())}</b></span><em>${TOWN.panel?"Close":"To do"}${n&&!TOWN.panel?`<i class="badge">${n}</i>`:""}</em></button></div>`+
+    (TOWN.panel?`<div class="t3sheet">${body()}<button type="button" class="alt" id="t3off" data-x="${xa(()=>townClose())}">Leave 3D</button></div>`:"");
+}
+{const st=document.createElement("style");st.textContent=`:host(.town3d){background:none!important;pointer-events:none;overflow:hidden}
+:host(.town3d) .story{background:none;pointer-events:none}
+:host(.town3d) .top,:host(.town3d) .tabs,:host(.town3d) .t3bar,:host(.town3d) .t3sheet,:host(.town3d) .sheet,:host(.town3d) .phonev,:host(.town3d) .kmodal{pointer-events:auto}
+:host(.town3d) .main{pointer-events:none;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:0 10px 8px}
+:host(.town3d) #tabv{display:flex;flex-direction:column-reverse;gap:8px;min-height:0;max-height:100%}
+:host(.town3full) .story{display:none}
+.t3next{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;margin:0;padding:8px 14px;text-align:left;border:1px solid #ffffff26;border-radius:14px;background:#080c10ee}
+.t3next span{min-width:0}.t3next small{display:block;color:var(--mute);font:600 12px Archivo,sans-serif}
+.t3next b{display:block;font:700 14px/1.25 Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t3next em{position:relative;flex:none;padding:9px 12px;border-radius:10px;background:var(--accent);color:#140b04;font:800 13px/1 Archivo,sans-serif;font-style:normal}
+.t3bar{flex:none}
+.t3sheet{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:12px;border:1px solid #ffffff26;border-radius:16px;background:#0b1014f5}
+.t3sheet .alt{margin:12px 0 0}
+.sheet.see3d{background:linear-gradient(#0000 38%,#05080bf2 62%)}
+:host(.t3talk) .t3bar,:host(.t3talk) .tabs{visibility:hidden}
+.sheet.see3d .cpic{background:none}.sheet.see3d .cpic .layer,.sheet.see3d .cpic .chips{display:none}`;root.appendChild(st)}
+
+const townPx=el=>{const r=el&&el.getBoundingClientRect?el.getBoundingClientRect():null;return r||{top:0,bottom:0,height:0}};
+CITY.town={
+  // The app has loaded: which people it has a body for ({id:"m"|"w"}).
+  ready(bodies){TOWN.bodies=bodies||{};TOWN.up=true;clearTimeout(TOWN.t);HOOK.render();return true},
+  // Everything the 3D place shows, worked out from the save each time it is asked for. Changing the copy changes nothing.
+  scene(){
+    if(!S)return null;
+    const loc=townSetOf(S.at)||"basin",places={},people=[];
+    for(const at of TOWNSET[loc])if(L[at]&&!HOOK.dShut(at))places[at]=L[at].n;
+    const add=(k,at)=>{
+      if(!townBody(k)||people.some(p=>p.id===k))return;
+      const beat=townBeat(k),q=P[k],lk=HOOK.lockOf(k),chat=!lk&&chatsFor(k).length>0;
+      people.push({id:k,name:q.n,role:HOOK.tok(String(q.role||""),k).replace(/\.$/,""),at,cold:!!lk,met:!!pp(k).met,beat:beat?beat.label:null,chat,
+        banter:lk?[]:walk3BanterLinesFor(k,q).map(x=>x.replace(/^"|"$/g,""))});
+    };
+    for(const at in places)for(const k of HOOK.present(at))add(k,at);
+    if(TOWN.comp)add(TOWN.comp,S.at);
+    for(const k of TOWN.guests)add(k,S.at);
+    const top=root.querySelector(".top"),strip=root.querySelector(".t3bar"),tabs=root.querySelector(".tabs"),vh=window.innerHeight,t=townPx(strip).top||townPx(tabs).top||vh;
+    const wins=Object.values(S.res||{}).filter(r=>r&&r.p===1).length;
+    return {loc,at:S.at,day:S.dn,slot:slotId(S.sl),places,people,comp:TOWN.comp,look:TOWN.look,seen:townHere()&&(!open()||TOWN.see),busy:open()||BUSY>0||TOWN.panel,
+      num:S.me&&S.me.num||40,hero:/^f/.test(String(S.me&&S.me.avatar||""))?"w":"m",wear:Math.round(S.wear||0),wins,
+      top:Math.round(townPx(top).bottom),bottom:Math.max(0,Math.round(vh-t)),snd:sndOn()};
+  },
+  // A tap on someone: the story scene they are waiting with, else a word with them. They may be a few steps away, at
+  // another place in the same set, so you go there first, and the street may have something to say about that.
+  talk(k){
+    if(!apiCan()||!P[k])return false;
+    did1(()=>{const at=HOOK.where(k);if(at&&at!==S.at&&k!==TOWN.comp&&townSetOf(at)===townSetOf(S.at)){go(at);if(open()||S.at!==at)return}
+      const b=townBeat(k);if(b)b.fn();else talkTo(k)});
+    return true;
+  },
+  // Walking into another place of the same set moves you there, as a tap on the map would.
+  walk(at){if(!apiCan()||S.at===at||townSetOf(at)!==townSetOf(S.at)||HOOK.dShut(at))return false;did1(()=>go(at));return S.at===at},
+  // Riding to another set: the first of its places that is open to you.
+  ride(loc){
+    if(!apiCan()||S.c!=="mia")return false;
+    if(townSetOf(S.at)===loc)return true;
+    const at=townDoor(loc);if(!at)return false;
+    did1(()=>go(at));return S.at===at;
+  },
+  follow(k){if(!apiCan())return false;const r=townFollow(k);townSync();return r},
+  ski(){if(!apiCan())return false;did1(()=>wSkiMenu("hub"));return true},
+  rest(){if(!apiCan())return false;did1(()=>rest());return true},
+  panel(){if(!apiCan())return false;TOWN.panel=true;HOOK.render();return true},
+  map(){if(!apiCan())return false;TAB="map";HOOK.render();return true},
+  // The bay and a free race are the app's own screens: the story's bars step aside for them.
+  full(on){TOWN.full=!!on;townSync()},
+  open:k=>townOpen(k),close:()=>townClose()
+};
+TOWN.on=load("tour.view3d")==="1";
+// A link to 3D Miami (/n/ sends everyone here) turns the view on for this device.
+if(/[?&]go=3d\b/.test(location.search)){TOWN.on=true;try{history.replaceState(null,"",location.pathname)}catch(e){}}
+{const r0=HOOK.render;HOOK.render=()=>{r0();townSync()}}
 
 // Test hooks for tests/kernel.mjs, only when the page asked for them before this script ran.
 if(window.__tourTest)CITY.t={get S(){return S},set S(v){S=v},T:()=>T,P,LN,PK,BEAT,WHEN,FX,EV,HOOK,SEAM,DAY_HOOKS,SLOT_HOOKS,

@@ -41,6 +41,8 @@ own build (`plate-one-engine`) is paused. He wants usage kept low: one builder a
 - `node tools/chase.mjs [site]`: runs from the law in Node, for tuning the `CHASE_` constants in core.js.
 - `node tools/auto.mjs`: plays city seasons over real sim races to measure Auto difficulty (`AUTO_AIM` in shell.js): wins,
   blowouts and where the pace settles, against the rule it replaced. `--table tests/scratch/auto-table.json` keeps the slow part.
+- `npm run test:town`: steps from a season into 3D Miami and back in headless Chrome, and checks both sides show the same
+  place, people, day and money (see One story, two views). About 90 s; `TOWN_BUILD=0` uses the copy already in `dist-test/`.
 - `npm run model -- <file.glb> <name>`: shrink a 3D model into `models/<name>/` (see Models).
 
 ## Layout
@@ -86,6 +88,26 @@ own build (`plate-one-engine`) is paused. He wants usage kept low: one builder a
 Coordinates: the race runs on a flat map (x, y); in 3D that is (x, z) with y up. A ski points along local +x and
 +z is the rider's right. Model files point their bow along +z with the keel at y=0; the loader turns and scales them
 to the built hull they replace.
+
+## One story, two views (Dec 22 2026)
+
+Plate One (`src/tour/`, the page at `/`) is the only story and holds the only save. The walkable 3D Miami (`app/`, served at
+`/n/`) is a way of looking at it. It used to carry a script, money, days and phone of its own (`app/src/story/bridge.ts`,
+8,195 lines); those are gone, and nothing in `app/` may keep story state again.
+
+- **The seam** is `src/tour/town.js`. In Miami, "Step into 3D Miami" puts `/n/?city=1` in a same-origin frame (`#town3`) under the
+  story's own top bar, tabs and scenes. The app reads `parent.CITY.town.scene()` (place, day, slot, who is there, who walks
+  with you) and asks for things through it: `talk`, `walk`, `ride`, `follow`, `ski`, `rest`, `panel`, `map`. The story calls
+  `window.__town.sync()` in the frame after everything it draws. The choice is kept per device (`tour.view3d`).
+- **Places with a 3D set** are in `TOWNSET`: the Basin (with Bay 7, Café Sereno and the Lowlight as its decks, `DECKS` in
+  bridge.ts), the sandbar and Stiltsville. Everywhere else is its photograph. Standing on another deck for a moment is going there.
+- **A scene is played in front of the 3D person** when everyone in it has a body and the panel has no photograph of its own
+  (`townSees`). Who has a body, and which, is `BODIES` in bridge.ts, by casting; the 8 people who were only in the 3D script
+  are unnamed crowd now.
+- **Races** take the frame off the page while they run, so two 3D scenes are never kept at once. The bay and the practice
+  race inside the app cost no time and pay nothing. `/n/` opened by itself goes to the story; `?mode=race` and `?solo=1` do not.
+- Parked with the old script: loft upgrades, dinners, poker, group hangouts, duels, cash for stunts.
+- Not yet felt on a phone: speed and memory with the frame open, and walking with the story's bars on screen.
 
 ## Side Hustle City
 
