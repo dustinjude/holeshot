@@ -419,6 +419,10 @@ Chris Macclugage #46, Dustin Charrier #40. Deven, Tory, Andre and GJ have placeh
   player is never in shot), so he is for where the player is seen: the rider on the player's ski, the podium, the creation
   screen. Two more women from the same day are stored and not cast: `extra-rocker.glb` (big black and pink hair, an
   eighties rock look) and `extra-rapper.glb` (a high braided updo, a purple stage outfit).
+- Vale's new body (Dec 25 2026): `models/people/vale-miami/`, 69,186 triangles, made from a picture Dustin sent of a woman he
+  made in Meshy (long dark curly hair, green drop earrings, a solid sky-blue flower top and shorts, flat sandals). `BODIES.vale.model`
+  in bridge.ts points at it; the old body is still in `models/people/vale/`. Her photographs still show the old face, and she
+  wears no sunglasses, which her lines mention. Source in `models-source/people/vale-miami/`, scripts in `tools/hero/vale/`.
 - Budget per ski with rider: 40,000 triangles or fewer, 1024 px textures, about 2 MB after `npm run model`.
 - Why `model.json` plus JPEGs instead of `.glb`: the old claude.ai host wouldn't serve `.glb`. Any normal host would,
   but the folder form works everywhere, so it stays.

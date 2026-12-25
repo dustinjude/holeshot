@@ -126,6 +126,7 @@ interface Body {
   h: number;
   accent: string;
   extra?: true;
+  model?: string;   // the folder under models/people/ when it is not the person's own id
   spots: readonly Spot[];
 }
 
@@ -134,7 +135,7 @@ interface Body {
 const BODIES: Record<string, Body> = {
   nico: { g: 'm', h: 1.84, accent: '#ff4252', spots: [[1.8, 7.4, -2.6, 'basin'], [4.4, -4.2, -0.7, 'basin'], [-9.4, 0.6, 0.9, 'bar']] },
   rory: { g: 'm', h: 1.84, accent: '#24d8e6', spots: [[-3.2, -5.4, 0.35, 'bay7'], [-3.6, -4.8, 0.4, 'bay7'], [-8.6, -2.4, 1.1, 'bar']] },
-  vale: { g: 'f', h: 1.74, accent: '#22d38a', spots: [[-9.6, 1.8, 1.35, 'bar'], [-10.2, -0.4, 1.2, 'bar'], [9.2, -2.6, -1.1, 'stage', 1]] },
+  vale: { g: 'f', h: 1.74, accent: '#22d38a', model: 'vale-miami', spots: [[-9.6, 1.8, 1.35, 'bar'], [-10.2, -0.4, 1.2, 'bar'], [9.2, -2.6, -1.1, 'stage', 1]] },
   marlo: { g: 'f', h: 1.74, accent: '#ffc62a', spots: [[3.6, 5.4, -2.2, 'basin'], [-11.55, 2.05, 1, 'bar'], [-8.6, 3.4, 1.5, 'bar']] },
   camille: { g: 'f', h: 1.74, accent: '#ff5268', spots: [[-2.6, 5.8, 2.5, 'basin'], [5.8, -6.3, -0.5, 'basin']] },
   lux: { g: 'f', h: 1.74, accent: '#e83868', spots: [[-9.5, -4.4, 1.3, 'bar'], [-9.5, -1.2, 1.2, 'bar', 1]] },
@@ -259,7 +260,7 @@ export class StoryBridge {
       gender: b.g === 'f' ? 'female' : 'male',
       height: b.h,
       accent: b.accent,
-      model3d: id,
+      model3d: b.model ?? id,
       extra: !!b.extra,
     };
   }

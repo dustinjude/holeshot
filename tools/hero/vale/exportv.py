@@ -1,7 +1,8 @@
 # Vale on the game's skeleton, with the clips of her present model. ../hero/ve/bin/python exportv.py -> gl/hero.gltf, hero.bin
 import sys,os,json,collections; HS=os.path.abspath('../hero/scripts'); sys.path.insert(0,HS); import numpy as np, rig; from scipy import ndimage as nd; from scipy.spatial.transform import Rotation as Ro
 rig.SRC='/home/user/holeshot/models/people/vale/model.json'; nz=rig.nz; UP=np.array([0,.0085,0]); z=np.load('w/prims.npz'); names=[str(x) for x in z['names']]; J={k[2:]:z[k]+UP for k in z.files if k.startswith('J_')}
-np.savez('w/joints.npz',**{k:rig.RX.T@v-np.array([0,0,rig.LIFT]) for k,v in J.items()}); s=rig.Src(); T=rig.Tgt('w',s); print('joints back mm',max(np.linalg.norm(T.p[k]-J[k]) for k in J if k in T.p)*1000)
+np.savez('w/joints.npz',**{k:rig.RX.T@v-np.array([0,0,rig.LIFT]) for k,v in J.items()}); s=rig.Src(); T=rig.Tgt('w',s); TIP=np.radians(9.); T.Rb['Head']=rig.rot([1,0,0],-TIP)@T.Rb['Head']; T.off={k:(T.Rb[rig.PARENT[k]].T@(T.p[k]-T.p[rig.PARENT[k]]) if k in rig.PARENT else T.p[k]) for k in rig.ORDER}   # her chin sits lower than the old model's
+print('joints back mm',max(np.linalg.norm(T.p[k]-J[k]) for k in J if k in T.p)*1000)
 parts=collections.OrderedDict()
 for k in z.files:
     if '|' in k: n,mat,a=k.split('|'); parts.setdefault(n,{'mat':mat})[a]=z[k]
@@ -11,7 +12,7 @@ import bpy; from mathutils.bvhtree import BVHTree; from mathutils import Vector
 AV=[];AF=[];b=0
 for n in ('skin','body','kit'): p=parts[n]; AV+=p['P'].tolist(); AF+=(p['I']+b).tolist(); b+=len(p['P'])
 bv=BVHTree.FromPolygons(AV,AF); K=26; u=(np.arange(K)+.5)/K; ph=np.pi*(1+5**.5)*np.arange(K); D=np.c_[np.sqrt(u)*np.cos(ph),np.sqrt(u)*np.sin(ph),np.sqrt(1-u)]
-for n,amt in (('skin',.75),('body',.80),('kit',.75)):
+for n,amt in (('skin',.62),('body',.55),('kit',.70)):
     p=parts[n]; key=np.round(p['P']*2e4).astype(np.int64); _,f,inv=np.unique(key,axis=0,return_index=True,return_inverse=True); inv=inv.ravel(); a=np.zeros(len(f)); N=np.zeros((len(f),3)); np.add.at(N,inv,p['N']); N=nz(N+1e-12)
     for i,(q,nn) in enumerate(zip(p['P'][f],N)):
         a0=np.array([1.,0,0]) if abs(nn[0])<.8 else np.array([0,1.,0]); t=np.cross(nn,a0); t/=np.linalg.norm(t); bb=np.cross(nn,t); o=Vector(q+nn*.002); h=0
@@ -21,7 +22,7 @@ for n,amt in (('skin',.75),('body',.80),('kit',.75)):
         a[i]=h/K
     I=inv[p['I']]; E=np.r_[I[:,[0,1]],I[:,[1,2]],I[:,[2,0]]]
     for _ in range(4): q=np.zeros(len(a)); c=np.zeros(len(a)); np.add.at(q,E[:,0],a[E[:,1]]); np.add.at(q,E[:,1],a[E[:,0]]); np.add.at(c,E.ravel(),1); a=.5*a+.5*q/np.maximum(c,1)
-    a=np.clip(1-amt*a,.3,1)[inv]; w=0 if n=='kit' else 1; p['C']=np.stack([a**(1-.25*w),a**(1+.12*w),a**(1+.18*w)],1); print(n,'shade',np.percentile(a,[1,50]).round(2),len(f))
+    a=np.clip(1-amt*a,.3,1)[inv]; w=0 if n=='kit' else 1; p['C']=np.stack([a**(1-.25*w),a**(1+.06*w),a**(1+.10*w)],1); print(n,'shade',np.percentile(a,[1,50]).round(2),len(f))
 # hips height so that her soles meet the ground where the old model's did
 g=s.g; j=g.j; pr=j['meshes'][0]['primitives'][0]; at=pr['attributes']; ji0=g.acc(at['JOINTS_0']).astype(int); wt=g.acc(at['WEIGHTS_0']); P=g.acc(at['POSITION']); ib0=g.acc(j['skins'][0]['inverseBindMatrices']).reshape(-1,4,4).transpose(0,2,1); jn=[s.name[i] for i in s.joints]; ft=np.isin(np.array(jn)[ji0[:,0]],['LeftFoot','RightFoot','LeftToeBase','RightToeBase']); P=np.c_[P[ft],np.ones(ft.sum())]; ji0=ji0[ft]; wt=wt[ft]; kp=parts['kit']; so=kp['P'][:,1]<.02; V=kp['P'][so]; wi,wv=rig.four(kp['W'][so]); print('sole height',V[:,1].min().round(4),'source foot points',len(P)); hips={}
 step=max(1,len(P)//1500); P,ji0,wt=P[::step],ji0[::step],wt[::step]
@@ -41,11 +42,11 @@ def acc(a,ct,ty,tg=None,mm=False,norm=False):
     if mm: r['min']=np.atleast_1d(a.min(0)).tolist(); r['max']=np.atleast_1d(a.max(0)).tolist()
     J_['accessors'].append(r); return len(J_['accessors'])-1
 def tex(f): J_['images'].append(dict(uri=f)); J_['textures'].append(dict(sampler=0,source=len(J_['images'])-1)); return dict(index=len(J_['textures'])-1)
-MT=dict(skin=('skin.png',None,'skin_rm.png'),body=('body.png','body_nrm.png','skin_rm.png'),eyes=('eye.png',None,'eye_rm.png'),kit=('kit.png','kit_nrm.png','kit_rm.png'),hair=('hair.png',None,'hair_rm.png')); bone=['Hips']+[b for b in rig.ORDER if b!='Hips']; bi={b:i for i,b in enumerate(bone)}; mp=np.array([bi[n] for n in names]); tot=0
+MT=dict(skin=('skin.png',None,'skin_rm.png'),body=('body.png','body_nrm.png','skin_rm.png'),eyes=('eye.png',None,'eye_rm.png'),kit=('kit.png','kit_nrm.png','kit_rm.png'),hair=('hair.png',None,'strand_rm.png')); bone=['Hips']+[b for b in rig.ORDER if b!='Hips']; bi={b:i for i,b in enumerate(bone)}; mp=np.array([bi[n] for n in names]); tot=0
 for mat in MT:
     L=[p for p in parts.values() if p['mat']==mat]; ba=0; X=[]; I=[]
     for p in L: X.append([p[k] for k in ('P','N','UV','C','W')]); I.append(p['I']+ba); ba+=len(p['P'])
-    P,N,U,C,w=[np.concatenate([x[i] for x in X]) for i in range(5)]; I=np.concatenate(I); N=nz(N+1e-20); wi,wv=rig.four(w); wi=mp[wi]; wi[wv==0]=0; q=np.round(wv*255).astype(int); q[np.arange(len(q)),q.argmax(1)]+=255-q.sum(1); C8=np.round(np.clip(C,0,1)*255).astype(int); key=np.c_[np.round(P*1e5),np.round(N*400),np.round(U*16384),C8,wi,q].astype(np.int64); _,first,inv=np.unique(key,axis=0,return_index=True,return_inverse=True); I=inv.ravel()[I]; I=I[(I[:,0]!=I[:,1])&(I[:,1]!=I[:,2])&(I[:,0]!=I[:,2])]; a_,n_,r_=MT[mat]; m=dict(name=mat,pbrMetallicRoughness=dict(baseColorTexture=tex(a_),metallicRoughnessTexture=tex(r_),metallicFactor=1.,roughnessFactor=1.))
+    P,N,U,C,w=[np.concatenate([x[i] for x in X]) for i in range(5)]; U=np.clip(U,0,1); I=np.concatenate(I); N=nz(N+1e-20); wi,wv=rig.four(w); wi=mp[wi]; wi[wv==0]=0; q=np.round(wv*255).astype(int); q[np.arange(len(q)),q.argmax(1)]+=255-q.sum(1); C8=np.round(np.clip(C,0,1)*255).astype(int); key=np.c_[np.round(P*1e5),np.round(N*400),np.round(U*16384),C8,wi,q].astype(np.int64); _,first,inv=np.unique(key,axis=0,return_index=True,return_inverse=True); I=inv.ravel()[I]; I=I[(I[:,0]!=I[:,1])&(I[:,1]!=I[:,2])&(I[:,0]!=I[:,2])]; a_,n_,r_=MT[mat]; m=dict(name=mat,pbrMetallicRoughness=dict(baseColorTexture=tex(a_),metallicRoughnessTexture=tex(r_),metallicFactor=1.,roughnessFactor=1.))
     if n_: m['normalTexture']=tex(n_)
     if mat=='hair': m.update(alphaMode='MASK',alphaCutoff=.36,doubleSided=True)
     if mat=='kit': m['doubleSided']=True
