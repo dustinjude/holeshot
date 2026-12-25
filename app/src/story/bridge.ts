@@ -16,6 +16,7 @@ export type HeroOutfitId =
   | 'hero-m2'
   | 'hero-yacht'
   | 'hero-neon'
+  | 'hero-miami'
   | 'hero-f1'
   | 'hero-f2'
   | 'hero-f3'
@@ -41,6 +42,7 @@ export const HERO_OUTFITS: readonly HeroOutfitMeta[] = [
   { id: 'hero-f5', label: 'Neon South Beach', vibe: 'Unzipped magenta-black vest · Micro shorts', gender: 'female' },
   { id: 'hero-f1', label: 'Turquoise Racer', vibe: 'Racing bikini · Open vest · Chain', gender: 'female' },
   { id: 'hero-f2', label: 'Coral Crochet', vibe: 'Cutout lace beach mini · Heels', gender: 'female' },
+  { id: 'hero-miami', label: 'Miami Race Kit', vibe: 'Black, pink and cyan · Your number on the back', gender: 'male' },
   { id: 'hero-yacht', label: 'Brickell Key Linen', vibe: 'Sheer white lace shirt · Cuban medallion', gender: 'male' },
   { id: 'hero-neon', label: 'Midnight Heat Rider', vibe: 'Holographic neon vest · Full ink sleeves', gender: 'male' },
   { id: 'hero-casual', label: 'South Beach Ombré', vibe: 'Open resort shirt · Teal trunks', gender: 'male' },

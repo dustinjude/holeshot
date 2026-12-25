@@ -9,6 +9,7 @@ import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { clamp } from '../race/core.generated.js';
 import { buildCoastalEnv, type CoursePalette } from '../render/palettes.ts';
 import { characterGroundBounceHex, prepCharacterMaterials } from '../render/skinMaterial.ts';
+import { paintHeroNumber } from '../render/heroNumber.ts';
 import { DECKS, type CastDef, type HeroOutfitId, type SlotId, type StoryBridge, type WaterfrontSpot } from '../story/bridge.ts';
 import {
   buildHomeWorld,
@@ -1875,7 +1876,10 @@ export class WaterfrontWorld {
   }
 
   public syncHeroOutfit(outfit: HeroOutfitId): void {
-    if (this.heroOutfitLoaded === outfit) return;
+    if (this.heroOutfitLoaded === outfit) {
+      if (this.heroRig) paintHeroNumber(this.heroRig, this.bridge.scene.num);
+      return;
+    }
     this.heroOutfitLoaded = outfit;
     const gender: 'male' | 'female' = outfit.startsWith('hero-f') ? 'female' : 'male';
     const want = outfit;
@@ -1893,6 +1897,7 @@ export class WaterfrontWorld {
         clone.userData.baseY = asset.yOffset;
         this.heroGroup.add(clone);
         this.heroRig = clone;
+        paintHeroNumber(clone, this.bridge.scene.num);
 
         const walkClip = asset.clips.find(c => /walk/i.test(c.name)) || asset.clips[0];
         const runClip = asset.clips.find(c => /run/i.test(c.name)) || walkClip;

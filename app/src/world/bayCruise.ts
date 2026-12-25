@@ -14,6 +14,7 @@ import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { clamp } from '../race/core.generated.js';
 import { buildCoastalEnv, type CoursePalette } from '../render/palettes.ts';
 import { characterGroundBounceHex, prepCharacterMaterials } from '../render/skinMaterial.ts';
+import { paintHeroNumber } from '../render/heroNumber.ts';
 import type { HeroOutfitId, SlotId, StoryBridge } from '../story/bridge.ts';
 import type { WorldLocationId } from './waterfront.ts';
 
@@ -798,6 +799,7 @@ export class BayCruiseWorld {
         this.heroMount.clear();
         this.heroRig = this.buildSeatedRiderRig(asset, false);
         this.heroMount.add(this.heroRig.root);
+        paintHeroNumber(this.heroRig.root, this.bridge.scene.num);
       })
       .catch(() => {});
   }
