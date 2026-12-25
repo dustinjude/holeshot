@@ -423,6 +423,10 @@ Chris Macclugage #46, Dustin Charrier #40. Deven, Tory, Andre and GJ have placeh
   made in Meshy (long dark curly hair, green drop earrings, a solid sky-blue flower top and shorts, flat sandals). `BODIES.vale.model`
   in bridge.ts points at it; the old body is still in `models/people/vale/`. Her photographs still show the old face, and she
   wears no sunglasses, which her lines mention. Source in `models-source/people/vale-miami/`, scripts in `tools/hero/vale/`.
+- Luana (Dec 25 2026, a working name): `models/people/luana/`, 70,721 triangles, a new woman made from a picture Dustin sent of a woman
+  he made in Tripo (long black waves, gold hoops, a big smile with real teeth, a red summer dress instead of the picture's swimwear).
+  A different character from Vale. Nothing loads her: her name and her part in the story are Dustin's to settle first. Source in
+  `models-source/people/luana/`, scripts in `tools/hero/luana/`; `waves.py` there is the better way to make long hair.
 - Budget per ski with rider: 40,000 triangles or fewer, 1024 px textures, about 2 MB after `npm run model`.
 - Why `model.json` plus JPEGs instead of `.glb`: the old claude.ai host wouldn't serve `.glb`. Any normal host would,
   but the folder form works everywhere, so it stays.
