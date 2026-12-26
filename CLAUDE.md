@@ -127,7 +127,11 @@ which is nearly all of them.
 - **Making more**: `tools/photos/`: `cut.py` cuts people out, `faces.py` finds each face, `pack.py` crops and writes `photos/`.
   A cut-out has to be made again if the portrait it came from is remade, or the two will show different people.
 - **One expression each.** Only the calm portrait of each person exists, so somebody can smile through bad news. The coloured dot by
-  the name still shows their mood. The host cities' people have no portraits yet, so their scenes look as they did.
+  the name still shows their mood. The host cities' places have no
+  photographs, so there the whole portrait fills the picture, dimmed at night (`.pic.dusk`), and the second person is a small face.
+- **The host cities' portraits** (`photos/face/`) are made on this machine by a local picture model, not by the site, so they cost no
+  credits. Look at every one before packing it: ask for a top by name (a prompt with only a hat or shorts comes back shirtless), give
+  an age that cannot read as under 18, and paint out the small made-up logos the model prints on shirts and caps.
 
 ## Side Hustle City
 

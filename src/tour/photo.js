@@ -165,7 +165,8 @@ HOOK.stage=pn=>{
       html:`<div class="stg k-${esc(kind)}${light==="night"||light==="dim"?" night":""}${b?" two":""}">${imgTag(pl,960,1280,"pic")}${b?cutImg(b,"b"):""}${cutImg(a,"a")}</div>`};
   }
   const f=has?"":anchorKey(front,"flat");
-  return f&&HOOK.artHas(f)?{key:"p:"+f,on:[front],html:imgTag(f,960,1280,"pic")}:null;
+  const dusk=light==="night"||light==="dim";   // their portrait was taken by day
+  return f&&HOOK.artHas(f)?{key:"p:"+f+(dusk?":night":""),on:[front],html:imgTag(f,960,1280,dusk?"pic dusk":"pic")}:null;
 };
 // Fetched ahead (a scene's next panels), so they are ready, and shown at once, when the panel turns.
 function preload(k){

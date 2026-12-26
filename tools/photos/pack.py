@@ -13,5 +13,8 @@ for f in sorted(glob.glob(CUT+'/*.png')):
     if (a[:3]>90).sum()>a.shape[1]*.04*3: tall.append(k)
     im.resize((900,900),Image.LANCZOS).save(f'{R}/cut/{k}.webp',quality=82,alpha_quality=85,method=5)
 for f in sorted(glob.glob(GEN+'/*.png')):
-    Image.open(f).convert('RGB').resize((900,900),Image.LANCZOS).save(f'{R}/face/{os.path.basename(f)[:-4]}.jpg',quality=84,optimize=True,progressive=True)
+    k=os.path.basename(f)[:-4]; im=Image.open(f).convert('RGB').resize((1024,1024),Image.LANCZOS); b=F.get(k)
+    if b:   # someone standing further back is brought a little closer, with room kept over the head
+        s=round(1024/min(max(.34/((b[3]-b[1])/1024),1),1.35)); x=int(min(max((b[0]+b[2])/2-s/2,0),1024-s)); y=int(min(max(b[1]-(b[3]-b[1])*.75,0),1024-s)); im=im.crop((x,y,x+s,y+s))
+    im.resize((900,900),Image.LANCZOS).save(f'{R}/face/{k}.jpg',quality=84,optimize=True,progressive=True)
 json.dump(tall,open(R+'/tall.json','w')); print(len(os.listdir(R+'/cut')),'cut',len(os.listdir(R+'/face')),'face; tall',tall)
