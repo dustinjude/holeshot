@@ -84,6 +84,7 @@ function placePic(x,light){
   return p[light]||(light==="dim"?p.night:null)||p.day||p.flat||null;
 }
 const DRAWN=new Set(["phone","ring","vc","black","card"]);
+const STAGED=new Set(["photo","pov","kiss","morning"]);
 function panelPic(pn){
   const kind=pn.kind||"photo",light=lightOf(pn);
   let pend="";
@@ -95,14 +96,23 @@ function panelPic(pn){
     const own=tryKey(pickKey(pn.pic));
     if(own)return {key:own,html:HOOK.artImg(own,"pic"),pend:"",chips:false};
     const sh=tryKey(pickKey(pn.alt))||(kind==="insert"&&pn.insert?tryKey("tr-i-"+pn.insert):"");
-    // an establishing shot that is the place itself (the first panel of a chain) has nobody in it: chips go over it
-    if(sh)return {key:sh,html:HOOK.artImg(sh,"pic"),pend,chips:pn.bg!=="black"&&placePics(pn.bg).includes(sh)};
+    // an establishing shot that is the place itself (the first panel of a chain) has nobody in it, so the panel's people
+    // stand in it (HOOK.stage in photo.js), as they do in a panel with no picture at all; chips go over it if they cannot
+    const isPl=!!sh&&pn.bg!=="black"&&placePics(pn.bg).includes(sh);
+    const st=(!sh||isPl)&&STAGED.has(kind)&&HOOK.stage?HOOK.stage(pn):null;
+    if(st)return {key:st.key,html:st.html,on:st.on,pend,chips:false};
+    if(sh)return {key:sh,html:HOOK.artImg(sh,"pic"),pend,chips:isPl};
     if(kind==="photo"&&pn.bg&&pn.bg!=="black"){const pl=tryKey(placePic(pn.bg,light));
       if(pl)return {key:pl,html:HOOK.artImg(pl,"pic"),pend,chips:true}}
   }
   // a phone thread is drawn over the sender's kit where they are now, when photo.js has it (tech 4.11)
   const k0=(arr(pn.who).find(w=>w&&P[w[0]])||[])[0];
   const kit=kind==="phone"&&k0&&HOOK.kitOf?HOOK.kitOf(k0,HOOK.where(k0)||S.at,light)||"":"";
+  // a video call: them, where they are, in the phone's frame
+  if(kind==="vc"&&k0&&HOOK.inShot&&HOOK.inShot(k0)){
+    const st=HOOK.stage({kind,bg:HOOK.where(k0)||S.at,light,who:[k0]});
+    if(st)return {key:"vc:"+st.key,html:`<div class="vcf"><div class="vcin">${st.html}</div><span class="pip">Camera off</span></div>`,on:st.on,pend:"",chips:false};
+  }
   const key="d:"+kind+":"+(pn.bg||"")+":"+light+":"+(pn.insert||"")+(DRAWN.has(kind)||kind==="kiss"?":"+arr(pn.who).map(w=>w&&w[0]).join(","):"")+(kit?":"+kit:"");
   return {key,html:drawPanel(pn,light,kit),pend,chips:(kind==="photo"||kind==="pov")&&pn.bg!=="black"};
 }
@@ -110,7 +120,7 @@ function panelPic(pn){
 function chipsHtml(pic,who){
   return pic.chips&&who.length?`<div class="chips n${who.length}">${who.slice(0,3).map(([k2,md])=>`<span>${faceStub(k2,md||"flat",58)}<b>${esc(P[k2].n)}</b></span>`).join("")}</div>`:"";
 }
-const othersHtml=(pic,pn,who,sp)=>(pic.chips||(pn.kind||"photo")==="black"||pn.bg==="black"?[]:who.filter(q=>q[0]!==sp)).map(q=>faceStub(q[0],q[1],24)).join("");
+const othersHtml=(pic,pn,who,sp)=>(pic.chips||(pn.kind||"photo")==="black"||pn.bg==="black"?[]:who.filter(q=>q[0]!==sp&&!(pic.on&&pic.on.includes(q[0])))).map(q=>faceStub(q[0],q[1],24)).join("");
 
 // Draws the sheet for one dialog: a cutscene panel (o is the panel) or a plain dialog (no o), both in the same layout.
 function drawSheet(t,x,ch,o){

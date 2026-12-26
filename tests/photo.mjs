@@ -5,7 +5,8 @@
 // the checker's fixture packs (tests/packs-fixture/good) the way tests/tour.mjs does, and checks: nothing is asked for
 // before the 18+ answer; ?c= names the town; the right kit for a person, place, light, mood and casting; a two-casting
 // panel never shows another casting's picture (its own, else its own casting's establishing shot, else the place photo
-// with face chips); a picture made while its panel is open dissolves in; a non-♥ call shows the anchor in the call's mood;
+// with face chips); people cut out of their portraits standing in the place, one or two, on a call, and their whole
+// portrait where the place has no photograph; a picture made while its panel is open dissolves in; a non-♥ call shows the anchor in the call's mood;
 // the drawn stand-in by place kind; the 3:4 and 1:1 sizes and the fallbacks (the original, then the drawing); two asks at
 // a time, a pause after a failure, nothing asked while the story is hidden; the Photos/Drawn switch; the wall, with
 // Approve and Reject only once the pin token is typed, and the token sent only as x-pin-token to /api/tour-art-pin; and,
@@ -41,6 +42,10 @@ const read = p => readFileSync(join(ROOT, 'src', p), 'utf8').replace(/\n+$/, '')
 let tourJs = read('tour/tour.js') + '\n';
 for (const k of [...tourJs.matchAll(/^\/\/@([\w-]+)[ \t]*$/gm)].map(m => m[1])) tourJs = tourJs.replace('//@' + k + '\n', () => read(`tour/${k}.js`) + '\n');
 tourJs = tourJs.replace('/*@packv*/null', () => JSON.stringify(packv));
+// Pictures of people that ship with the app, as build.mjs lists them: lise and bram cut out, omar's whole portrait.
+const PPL = {cut: {'kel-lise-flat': 'c1c1c1c1', 'kel-bram-flat': 'c2c2c2c2'}, face: {'kel-omar-flat': 'f1f1f1f1'}, tall: ['kel-bram-flat']};
+if (tourJs.split('/*@people*/null').length !== 2) throw new Error('photo.js needs exactly one /*@people*/null');
+tourJs = tourJs.replace('/*@people*/null', () => JSON.stringify(PPL));
 const PK = c => JSON.parse(readFileSync(join(TMP, 'packs', c + '.json'), 'utf8'));
 const KEL = PK('kel');
 
@@ -106,6 +111,8 @@ const server = createServer(async (req, res) => {
     return json(res, {ok: true, key: b.key, tag: b.tag, pinned: b.ok});
   }
   if (p.startsWith('/api/')) return res.writeHead(404).end('no');
+  m = /^\/photos\/(cut|face)\/([a-z0-9-]+)\.(webp|jpg)$/.exec(p);
+  if (m) return PPL[m[1]][m[2]] === u.searchParams.get('v') && !A.dead.has(m[1] + '~' + m[2]) ? svg(res, m[2]) : res.writeHead(404).end('no');
   let file = p.endsWith('/') ? p + 'index.html' : p, out = null;
   if (file === '/js/tour.js') out = tourJs;
   else {
@@ -161,6 +168,8 @@ const shown = page => Q(page, ({m, open}) => {
   const lay = m.querySelector('.cpic .layer:not(.old)'), img = lay && lay.querySelector('img[data-art]');
   return {key: img ? img.dataset.art : 'drawn', on: !!img && img.classList.contains('on') && img.naturalWidth > 0, src: img ? img.getAttribute('src') : '',
     layer: lay ? lay.dataset.key : '', svg: !!(lay && lay.querySelector('svg.kart')), chips: !!m.querySelector('.cpic .chips'), kchip: !!(lay && lay.querySelector('.kchip')),
+    ppl: lay ? [...lay.querySelectorAll('.stg > .ppl')].map(i => i.dataset.art + (i.naturalWidth > 0 ? '' : '?')) : [], inCall: !!(lay && lay.querySelector('.vcin > .stg')),
+    slate: [...m.querySelectorAll('.slate .face img[data-art]')].map(i => i.dataset.art),
     vc: (() => { const f = m.querySelector('.vcface .face img'); return f ? f.dataset.art : ''; })(), html: lay ? lay.innerHTML.length : 0,
     chipWho: [...m.querySelectorAll('.cpic .chips > span > b')].map(b => b.textContent),
     blur: (() => { const b = lay && lay.querySelector('.blur'); if (!b) return ''; const i = b.querySelector('img[data-art]'); return i ? i.dataset.art : b.querySelector('svg.kart') ? 'drawn' : '?'; })()};
@@ -227,7 +236,7 @@ try {
   check(where === 'bay7' && s.blur === kitK, 'a text is drawn over the sender\'s kit where they are now, blurred (marin, Bay 7)', JSON.stringify([where, s.blur]));
   unready(kitK); A.hold.add(kitK); await relist(page, 'mia');
   s = await play(page, txt);
-  check(s.blur === 'drawn', 'with the kit not made yet the thread is over the drawing of that place', JSON.stringify(s.blur));
+  check(s.blur === 'mia-bay7-day', 'with the kit not made yet the thread is over the photograph of that place', JSON.stringify(s.blur));
   release();
   check(!!await until(async () => { const v = await shown(page); return v && v.blur === kitK; }), 'and the kit dissolves in behind the thread when it is made', JSON.stringify(await shown(page)));
   // a real greeting goes the same way
@@ -300,7 +309,7 @@ try {
   ready('kel-tavi-down', 'kel-tavi-flat'); await relist(page, 'kel');
   s = await play(page, {kind: 'vc', who: [['tavi', 'down']], say: [['tavi', 'You there?']]});
   check(s.vc === 'kel-tavi-down', 'a non-♥ call shows the anchor in the call\'s mood (tavi, down)', JSON.stringify(s));
-  check(A.cdn.some(c => c.k === 'kel-tavi-down' && c.w === '256' && c.h === '256'), 'a face is 1:1 at 256 through the Image CDN');
+  check(A.cdn.some(c => c.k === 'kel-tavi-down' && c.w === '512' && c.h === '512'), 'the face in a call is 1:1 at 512 through the Image CDN');
   unready('kel-tavi-down'); A.hold.add('kel-tavi-down'); await relist(page, 'kel');
   s = await play(page, {kind: 'vc', who: [['tavi', 'down']], say: [['tavi', 'You there?']]});
   check(s.vc === 'kel-tavi-flat', 'until the mood\'s portrait exists the flat one stands in', JSON.stringify(s));
@@ -308,6 +317,29 @@ try {
   await Q(page, ({t}) => { t.S.cast.noa = 'm'; });
   s = await play(page, {kind: 'vc', who: [['noa', 'flat']], say: [['noa', 'Hi.']]});
   check(s.vc === 'kel-noa-m-vc', 'a ♥ role\'s call shows their video-call portrait in their casting', JSON.stringify(s));
+
+  // people in the place: a panel with nobody's own picture shows whoever speaks, cut out, in front of the place's photograph
+  ready('kel-quay-day', 'kel-quay-night', ...['kel-lise-flat', 'kel-bram-flat', 'kel-omar-flat']); unready('kel-hotel-day'); await relist(page, 'kel');
+  s = await play(page, {bg: 'quay', light: 'day', who: [['lise', 'flat']], say: [['lise', 'You came.']]});
+  check(s.key === 'kel-quay-day' && s.ppl.join() === 'cut~kel-lise-flat' && !s.chips && s.on, 'someone talking stands in the photograph of the place, with no face chips', JSON.stringify(s));
+  s = await play(page, {bg: 'quay', light: 'day', who: [['bram', 'flat'], ['lise', 'flat']], say: [['lise', 'Ask him.']]});
+  check(s.ppl.join() === 'cut~kel-bram-flat,cut~kel-lise-flat', 'with two people the one speaking stands in front', JSON.stringify(s));
+  s = await play(page, {bg: 'quay', light: 'day', who: [['tavi', 'flat'], ['lise', 'flat']], say: [['lise', 'Ask him.']]});
+  check(s.ppl.join() === 'cut~kel-lise-flat' && s.slate.length === 1 && /tavi/.test(s.slate[0]), 'anyone with no cut-out keeps their small face on the name line', JSON.stringify(s));
+  s = await play(page, {bg: 'quay', light: 'day', who: [['tavi', 'flat']], say: [['tavi', 'Hm.']]});
+  check(s.key === 'kel-quay-day' && !s.ppl.length && s.chips, 'and alone, the place\'s photograph with their face chip, as before', JSON.stringify(s));
+  unready('kel-omar-flat', 'kel-hotel-day'); A.hold.add('kel-hotel-day'); await relist(page, 'kel');
+  s = await play(page, {bg: 'hotel', light: 'day', who: [['omar', 'flat']], say: [['omar', 'Sit.']]});
+  check(s.key === 'kel-omar-flat' && s.on && /^\/photos\/face\/|photos%2Fface%2F/.test(s.src) && !s.chips, 'where the place has no photograph, their whole portrait fills the picture, from the app\'s own files if the server has none', JSON.stringify(s));
+  const liseAt = await Q(page, ({t}) => t.HOOK.where('lise') || t.S.at);
+  A.hold.delete('kel-hotel-day'); ready('kel-hotel-day', `kel-${liseAt}-day`, `kel-${liseAt}-night`); await relist(page, 'kel');
+  s = await play(page, {kind: 'vc', who: [['lise', 'flat']], say: [['lise', 'You there?']]});
+  check(s.inCall && s.ppl.join() === 'cut~kel-lise-flat', 'a video call shows them where they are, in the phone\'s frame', JSON.stringify(s));
+  A.dead.add('cut~kel-bram-flat');
+  s = await play(page, {bg: 'quay', light: 'night', who: [['bram', 'flat']], say: [['bram', 'Hm.']]}, 900);
+  await page.evaluate(() => { for (const k of Object.keys(window.__tourPhoto.ART.seen)) if (/cut\/kel-bram/.test(k)) delete window.__tourPhoto.ART.seen[k]; });
+  check(s.key === 'kel-quay-night' && (s.ppl.join() === 'cut~kel-bram-flat' || s.chips), 'a cut-out that will not load leaves the place\'s photograph and the face chip', JSON.stringify(s));
+  A.dead.delete('cut~kel-bram-flat');
 
   // the drawn stand-in by place kind: no photograph of the cafe or the yard yet
   unready('kel-cafe-day', 'kel-yard-day'); A.hold.add('kel-cafe-day'); A.hold.add('kel-yard-day'); await relist(page, 'kel');

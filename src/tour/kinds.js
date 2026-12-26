@@ -216,6 +216,8 @@ function faceStub(k,mood="flat",size=44,o){
 // ---------- the drawn panels ----------
 // Panels that are always drawn: what each looks like, as the contents of the picture box. who is the panel's [[k, mood]].
 // kit is the sender's kit picture for a phone thread (photo.js, via cut.js), drawn blurred in place of their place's drawing.
+// A place behind a phone or a call: its photograph when there is one, else its drawing.
+const bgPic=(x,light)=>{const p=placePic(x,light);return p&&HOOK.artHas(p)?HOOK.artImg(p,"pic"):drawBg(x,light)};
 function drawPanel(pn,light,kit){
   const n=light==="night"||light==="dim",who=arr(pn.who).filter(w=>w&&P[w[0]]),k=who[0]&&who[0][0],m=(who[0]&&who[0][1])||"flat";
   const u="k"+(++KSEQ);
@@ -225,10 +227,10 @@ function drawPanel(pn,light,kit){
       // middle, the message in its bubble (and in the caption band below), and the photo a photo text carries as an inset
       const place=k&&HOOK.where(k)||S.at;
       const w=pn._w,msg=w?[w.cap,...w.say.map(x=>x[1])].filter(Boolean).join(" "):"";
-      return `<div class="blur">${kit&&HOOK.artImg(kit,"pic")||drawBg(place,light)}</div><div class="phonef"><div class="ph-top">${k?faceStub(k,m,30):""}<b>${esc(k?P[k].n:"Unknown number")}</b></div>`+
+      return `<div class="blur">${kit&&HOOK.artImg(kit,"pic")||bgPic(place,light)}</div><div class="phonef"><div class="ph-top">${k?faceStub(k,m,30):""}<b>${esc(k?P[k].n:"Unknown number")}</b></div>`+
         `<i class="bub l s"></i>${pn.insert?`<div class="bub l pic">${drawInsert(pn.insert)}</div>`:""}${msg?`<p class="bub l txt">${esc(msg)}</p>`:`<i class="bub l"></i>`}</div>`}
     case "ring":
-      return `<div class="blur">${drawBg(k&&HOOK.where(k)||S.at,light)}</div><div class="ringf">${k?faceStub(k,m,148):""}<i></i><i></i><i></i></div>`;
+      return `<div class="blur">${bgPic(k&&HOOK.where(k)||S.at,light)}</div><div class="ringf">${k?faceStub(k,m,148):""}<i></i><i></i><i></i></div>`;
     case "vc":
       return `<div class="vcf"><div class="vcin">${drawBg(k&&HOOK.where(k)||S.at,"night")}<div class="vcface">${k?faceStub(k,m,170,{vc:1}):""}</div></div><span class="pip">Camera off</span></div>`;
     case "black":return `<div class="blackf"></div>`;
@@ -241,7 +243,7 @@ function drawPanel(pn,light,kit){
     case "morning":
       return kwrap(u,0,`<rect width="300" height="400" fill="#efe2cc"/><rect x="170" y="40" width="110" height="150" fill="url(#${u}k)"/><path d="M170 40h110v150H170z" fill="none" stroke="#c9b494" stroke-width="6"/>`+
         `<path d="M0 260h300v140H0z" fill="#b98a5c"/><g>${[110,180].map(x=>`<path d="M${x-18} 250h36l-4 34h-28z" fill="#f6f2ea"/><path d="M${x+18} 258q14 2 10 14q-4 8-12 6" stroke="#f6f2ea" stroke-width="4" fill="none"/><ellipse cx="${x}" cy="251" rx="18" ry="4" fill="#5a3418"/>`).join("")}</g>`+K.lamp(u,225,110,120,"a"));
-    case "card":return `<div class="cardf">${drawBg(pn.bg||S.at,light)}</div>`;
+    case "card":return `<div class="cardf">${bgPic(pn.bg||S.at,light)}</div>`;
   }
   return drawBg(pn.bg||S.at,light);
 }

@@ -616,6 +616,22 @@ button:disabled{opacity:.45;cursor:default}
 .sheet .cpic{flex:0 1 auto;position:relative;height:min(587px,calc(min(100vw,440px) * 4 / 3));min-height:0;overflow:hidden;background:#000}
 .cpic .layer{position:absolute;inset:0;animation:push 6s ease-out forwards}
 .cpic .layer.in{animation:push 6s ease-out forwards,dis .25s ease-out}
+/* a person in the place: cut out of their portrait (a square, cut off at its sides and foot), so it is always at least as wide
+   as the picture and reaches its foot; tall is a portrait whose head touches the top of its square */
+.stg{position:absolute;inset:0;overflow:hidden;container-type:size}
+.stg::after{content:"";position:absolute;inset:0;background:linear-gradient(#0003,#0000 22%,#0000 74%,#0009)}
+.stg>.pic{position:absolute;inset:0;filter:blur(3px);transform:scale(1.03)}
+.stg>.ppl{position:absolute;left:50%;top:6%;height:max(94cqh,114cqw);width:auto;max-width:none;aspect-ratio:1;transform:translateX(-50%)}
+.stg>.ppl.tall{top:0;height:max(100cqh,114cqw)}
+.stg.two>.a{left:27%;top:9%;height:max(91cqh,120cqw);-webkit-mask-image:linear-gradient(90deg,#000 93%,#0000);mask-image:linear-gradient(90deg,#000 93%,#0000)}
+.stg.two>.b{left:79%;top:4%;height:max(88cqh,102cqw);filter:brightness(.8);-webkit-mask-image:linear-gradient(#000 70%,#0000 96%);mask-image:linear-gradient(#000 70%,#0000 96%)}
+.stg.two>.a.tall{top:8%;height:max(92cqh,120cqw)}
+.stg.two>.b.tall{top:3%;height:max(88cqh,104cqw)}
+.stg.two::after{background:linear-gradient(#0003,#0000 22%,#0000 66%,#000c 94%)}
+.stg.night>.ppl{filter:brightness(.76) saturate(.92)}
+.stg.night.two>.b{filter:brightness(.6) saturate(.9)}
+.stg.k-kiss>.ppl{top:0;height:max(126cqh,150cqw)}
+.stg.k-kiss::after{background:radial-gradient(circle at 50% 38%,#ff9a5a26,#200806b8 82%)}
 .ttl{position:absolute;z-index:2;top:10px;left:14px;right:14px;margin:0;font:600 12px/1.3 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;text-shadow:0 1px 4px #000,0 0 10px #000;
  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chips{position:absolute;z-index:2;left:14px;right:14px;bottom:10px;display:flex;gap:12px}

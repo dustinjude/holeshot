@@ -101,13 +101,33 @@ Plate One (`src/tour/`, the page at `/`) is the only story and holds the only sa
   `window.__town.sync()` in the frame after everything it draws. The choice is kept per device (`tour.view3d`).
 - **Places with a 3D set** are in `TOWNSET`: the Basin (with Bay 7, Café Sereno and the Lowlight as its decks, `DECKS` in
   bridge.ts), the sandbar and Stiltsville. Everywhere else is its photograph. Standing on another deck for a moment is going there.
-- **A scene is played in front of the 3D person** when everyone in it has a body and the panel has no photograph of its own
-  (`townSees`). Who has a body, and which, is `BODIES` in bridge.ts, by casting; the 8 people who were only in the 3D script
+- **When someone talks they are a photograph, not the 3D person** (Dustin's call, Dec 26 2026; see People in photographs below).
+  A scene is played in front of the 3D person (`townSees`) only when there is no picture to show: with Drawn chosen, or offline
+  with nothing kept. Who has a body, and which, is `BODIES` in bridge.ts, by casting; the 8 people who were only in the 3D script
   are unnamed crowd now.
 - **Races** take the frame off the page while they run, so two 3D scenes are never kept at once. The bay and the practice
   race inside the app cost no time and pay nothing. `/n/` opened by itself goes to the story; `?mode=race` and `?solo=1` do not.
 - Parked with the old script: loft upgrades, dinners, poker, group hangouts, duels, cash for stunts.
 - Not yet felt on a phone: speed and memory with the frame open, and walking with the story's bars on screen.
+
+## People in photographs (Dec 26 2026)
+
+The 3D people do not look real and will not (Dustin was told so plainly), so they are for walking around, and conversations show
+photographs. `HOOK.stage` in `src/tour/photo.js` makes the picture for any panel with people in it and no photograph of its own,
+which is nearly all of them.
+
+- **What it shows.** Whoever is speaking, cut out of their portrait, large, in front of the photograph of the place at that hour,
+  with one more person behind them (`.stg` in tour.css). Anyone else keeps a small face on the name line. Where the place has no
+  photograph, their whole portrait fills the picture. Kisses, mornings and video calls go the same way. A panel's own photograph,
+  a kit or a real establishing shot still comes first, and with Drawn chosen everything is drawn as before.
+- **The files** are in `photos/` and ship with the app, so they cost no credits and need no server: `cut/<portrait key>.webp`
+  (cut out, cropped so every face is about as large), `face/<portrait key>.jpg` (whole portraits, for people the live site has no
+  picture of), `tall.json` (heads that meet the top edge). `build.mjs` lists them with their hashes in `LOC` in photo.js. They are
+  not in the offline list; each is kept offline once seen, with the other photographs.
+- **Making more**: `tools/photos/`: `cut.py` cuts people out, `faces.py` finds each face, `pack.py` crops and writes `photos/`.
+  A cut-out has to be made again if the portrait it came from is remade, or the two will show different people.
+- **One expression each.** Only the calm portrait of each person exists, so somebody can smile through bad news. The coloured dot by
+  the name still shows their mood. The host cities' people have no portraits yet, so their scenes look as they did.
 
 ## Side Hustle City
 

@@ -77,6 +77,14 @@ const {packv} = compile({dir: src('tour/packs'), out: PACKS_TMP, lib: join(ROOT,
 if (existsSync(src('tour/refs'))) cpSync(src('tour/refs'), join(ROOT, 'netlify/lib/refs'), {recursive: true});
 if (tour.split('/*@packv*/null').length !== 2) throw new Error('src/tour/tour.js needs exactly one /*@packv*/null');
 tour = tour.replace('/*@packv*/null', () => JSON.stringify(packv));
+// The people's photographs that ship with the app (photos/, made by tools/photos): photo.js is told which there are.
+{
+  if (tour.split('/*@people*/null').length !== 2) throw new Error('src/tour/photo.js needs exactly one /*@people*/null');
+  const dir = d => existsSync(join(ROOT, 'photos', d)) ? readdirSync(join(ROOT, 'photos', d)).filter(f => /^[a-z0-9-]+\.(webp|jpg)$/.test(f)).sort() : [];
+  const map = d => Object.fromEntries(dir(d).map(f => [f.replace(/\.\w+$/, ''), createHash('sha256').update(readFileSync(join(ROOT, 'photos', d, f))).digest('hex').slice(0, 8)]));
+  const tall = existsSync(join(ROOT, 'photos/tall.json')) ? JSON.parse(read(join(ROOT, 'photos/tall.json'))) : [];
+  tour = tour.replace('/*@people*/null', () => JSON.stringify({cut: map('cut'), face: map('face'), tall}));
+}
 new Function(tour);
 
 let html = read(src('index.html'));
@@ -106,13 +114,14 @@ if (!TEST && existsSync(join(ROOT, 'tools/next/lod.mjs')) && !existsSync(join(RO
   execFileSync(process.execPath, [join(ROOT, 'tools/next/lod.mjs'), 'all', '--head-err', '.012'], {cwd: ROOT, stdio: 'inherit'});
 }
 cpSync(join(ROOT, 'models'), join(STAGE, 'models'), {recursive: true});
+for (const d of ['cut', 'face']) if (existsSync(join(ROOT, 'photos', d))) cpSync(join(ROOT, 'photos', d), join(STAGE, 'photos', d), {recursive: true});
 if (readdirSync(PACKS_TMP).length) cpSync(PACKS_TMP, join(STAGE, 'packs'), {recursive: true});
 rmSync(PACKS_TMP, {recursive: true, force: true});
 
 // The offline cache lists core files Plate One ships (skipping on-demand 3D hub cast, trophy, and optional ski-50)
 // and is named from a hash of their contents, so an installed copy picks up a new build by itself.
 const allFiles = walk(STAGE);
-const swFiles = allFiles.filter(f => !f.startsWith('models/people/') && !f.startsWith('models/people-lod/') && !f.startsWith('models/hub/') && !f.startsWith('models/sandbar/') && !f.startsWith('models/stiltsville/') && !f.startsWith('models/race/') && !f.startsWith('models/trophy/') && !f.startsWith('models/ski-50/'));
+const swFiles = allFiles.filter(f => !f.startsWith('photos/') && !f.startsWith('models/people/') && !f.startsWith('models/people-lod/') && !f.startsWith('models/hub/') && !f.startsWith('models/sandbar/') && !f.startsWith('models/stiltsville/') && !f.startsWith('models/race/') && !f.startsWith('models/trophy/') && !f.startsWith('models/ski-50/'));
 const h = createHash('sha256');
 for (const f of swFiles) h.update(f).update(readFileSync(join(STAGE, f)));
 const version = 't-files-' + h.digest('hex').slice(0, 10);

@@ -4319,6 +4319,7 @@ function placePic(x,light){
   return p[light]||(light==="dim"?p.night:null)||p.day||p.flat||null;
 }
 const DRAWN=new Set(["phone","ring","vc","black","card"]);
+const STAGED=new Set(["photo","pov","kiss","morning"]);
 function panelPic(pn){
   const kind=pn.kind||"photo",light=lightOf(pn);
   let pend="";
@@ -4330,14 +4331,23 @@ function panelPic(pn){
     const own=tryKey(pickKey(pn.pic));
     if(own)return {key:own,html:HOOK.artImg(own,"pic"),pend:"",chips:false};
     const sh=tryKey(pickKey(pn.alt))||(kind==="insert"&&pn.insert?tryKey("tr-i-"+pn.insert):"");
-    // an establishing shot that is the place itself (the first panel of a chain) has nobody in it: chips go over it
-    if(sh)return {key:sh,html:HOOK.artImg(sh,"pic"),pend,chips:pn.bg!=="black"&&placePics(pn.bg).includes(sh)};
+    // an establishing shot that is the place itself (the first panel of a chain) has nobody in it, so the panel's people
+    // stand in it (HOOK.stage in photo.js), as they do in a panel with no picture at all; chips go over it if they cannot
+    const isPl=!!sh&&pn.bg!=="black"&&placePics(pn.bg).includes(sh);
+    const st=(!sh||isPl)&&STAGED.has(kind)&&HOOK.stage?HOOK.stage(pn):null;
+    if(st)return {key:st.key,html:st.html,on:st.on,pend,chips:false};
+    if(sh)return {key:sh,html:HOOK.artImg(sh,"pic"),pend,chips:isPl};
     if(kind==="photo"&&pn.bg&&pn.bg!=="black"){const pl=tryKey(placePic(pn.bg,light));
       if(pl)return {key:pl,html:HOOK.artImg(pl,"pic"),pend,chips:true}}
   }
   // a phone thread is drawn over the sender's kit where they are now, when photo.js has it (tech 4.11)
   const k0=(arr(pn.who).find(w=>w&&P[w[0]])||[])[0];
   const kit=kind==="phone"&&k0&&HOOK.kitOf?HOOK.kitOf(k0,HOOK.where(k0)||S.at,light)||"":"";
+  // a video call: them, where they are, in the phone's frame
+  if(kind==="vc"&&k0&&HOOK.inShot&&HOOK.inShot(k0)){
+    const st=HOOK.stage({kind,bg:HOOK.where(k0)||S.at,light,who:[k0]});
+    if(st)return {key:"vc:"+st.key,html:`<div class="vcf"><div class="vcin">${st.html}</div><span class="pip">Camera off</span></div>`,on:st.on,pend:"",chips:false};
+  }
   const key="d:"+kind+":"+(pn.bg||"")+":"+light+":"+(pn.insert||"")+(DRAWN.has(kind)||kind==="kiss"?":"+arr(pn.who).map(w=>w&&w[0]).join(","):"")+(kit?":"+kit:"");
   return {key,html:drawPanel(pn,light,kit),pend,chips:(kind==="photo"||kind==="pov")&&pn.bg!=="black"};
 }
@@ -4345,7 +4355,7 @@ function panelPic(pn){
 function chipsHtml(pic,who){
   return pic.chips&&who.length?`<div class="chips n${who.length}">${who.slice(0,3).map(([k2,md])=>`<span>${faceStub(k2,md||"flat",58)}<b>${esc(P[k2].n)}</b></span>`).join("")}</div>`:"";
 }
-const othersHtml=(pic,pn,who,sp)=>(pic.chips||(pn.kind||"photo")==="black"||pn.bg==="black"?[]:who.filter(q=>q[0]!==sp)).map(q=>faceStub(q[0],q[1],24)).join("");
+const othersHtml=(pic,pn,who,sp)=>(pic.chips||(pn.kind||"photo")==="black"||pn.bg==="black"?[]:who.filter(q=>q[0]!==sp&&!(pic.on&&pic.on.includes(q[0])))).map(q=>faceStub(q[0],q[1],24)).join("");
 
 // Draws the sheet for one dialog: a cutscene panel (o is the panel) or a plain dialog (no o), both in the same layout.
 function drawSheet(t,x,ch,o){
@@ -5358,6 +5368,8 @@ function faceStub(k,mood="flat",size=44,o){
 // ---------- the drawn panels ----------
 // Panels that are always drawn: what each looks like, as the contents of the picture box. who is the panel's [[k, mood]].
 // kit is the sender's kit picture for a phone thread (photo.js, via cut.js), drawn blurred in place of their place's drawing.
+// A place behind a phone or a call: its photograph when there is one, else its drawing.
+const bgPic=(x,light)=>{const p=placePic(x,light);return p&&HOOK.artHas(p)?HOOK.artImg(p,"pic"):drawBg(x,light)};
 function drawPanel(pn,light,kit){
   const n=light==="night"||light==="dim",who=arr(pn.who).filter(w=>w&&P[w[0]]),k=who[0]&&who[0][0],m=(who[0]&&who[0][1])||"flat";
   const u="k"+(++KSEQ);
@@ -5367,10 +5379,10 @@ function drawPanel(pn,light,kit){
       // middle, the message in its bubble (and in the caption band below), and the photo a photo text carries as an inset
       const place=k&&HOOK.where(k)||S.at;
       const w=pn._w,msg=w?[w.cap,...w.say.map(x=>x[1])].filter(Boolean).join(" "):"";
-      return `<div class="blur">${kit&&HOOK.artImg(kit,"pic")||drawBg(place,light)}</div><div class="phonef"><div class="ph-top">${k?faceStub(k,m,30):""}<b>${esc(k?P[k].n:"Unknown number")}</b></div>`+
+      return `<div class="blur">${kit&&HOOK.artImg(kit,"pic")||bgPic(place,light)}</div><div class="phonef"><div class="ph-top">${k?faceStub(k,m,30):""}<b>${esc(k?P[k].n:"Unknown number")}</b></div>`+
         `<i class="bub l s"></i>${pn.insert?`<div class="bub l pic">${drawInsert(pn.insert)}</div>`:""}${msg?`<p class="bub l txt">${esc(msg)}</p>`:`<i class="bub l"></i>`}</div>`}
     case "ring":
-      return `<div class="blur">${drawBg(k&&HOOK.where(k)||S.at,light)}</div><div class="ringf">${k?faceStub(k,m,148):""}<i></i><i></i><i></i></div>`;
+      return `<div class="blur">${bgPic(k&&HOOK.where(k)||S.at,light)}</div><div class="ringf">${k?faceStub(k,m,148):""}<i></i><i></i><i></i></div>`;
     case "vc":
       return `<div class="vcf"><div class="vcin">${drawBg(k&&HOOK.where(k)||S.at,"night")}<div class="vcface">${k?faceStub(k,m,170,{vc:1}):""}</div></div><span class="pip">Camera off</span></div>`;
     case "black":return `<div class="blackf"></div>`;
@@ -5383,7 +5395,7 @@ function drawPanel(pn,light,kit){
     case "morning":
       return kwrap(u,0,`<rect width="300" height="400" fill="#efe2cc"/><rect x="170" y="40" width="110" height="150" fill="url(#${u}k)"/><path d="M170 40h110v150H170z" fill="none" stroke="#c9b494" stroke-width="6"/>`+
         `<path d="M0 260h300v140H0z" fill="#b98a5c"/><g>${[110,180].map(x=>`<path d="M${x-18} 250h36l-4 34h-28z" fill="#f6f2ea"/><path d="M${x+18} 258q14 2 10 14q-4 8-12 6" stroke="#f6f2ea" stroke-width="4" fill="none"/><ellipse cx="${x}" cy="251" rx="18" ry="4" fill="#5a3418"/>`).join("")}</g>`+K.lamp(u,225,110,120,"a"));
-    case "card":return `<div class="cardf">${drawBg(pn.bg||S.at,light)}</div>`;
+    case "card":return `<div class="cardf">${bgPic(pn.bg||S.at,light)}</div>`;
   }
   return drawBg(pn.bg||S.at,light);
 }
@@ -5443,11 +5455,15 @@ const kpre=k=>String(k).slice(0,String(k).indexOf("-"));
 const artClean=m=>{const o={};if(m&&typeof m==="object")for(const k in m)if(AKEY.test(k)&&/^[a-f0-9]{6,16}$/.test(m[k]))o[k]=m[k];return o};
 const artSave=()=>store("tour.art",JSON.stringify(ART.ready));
 try{ART.ready=artClean(JSON.parse(load("tour.art")||"null"))}catch(e){}
+// Pictures that ship with the app (photos/, put in by build.mjs): cut, everyone cut out of their portrait, to stand in the
+// photograph of a place; face, whole portraits of people the server has none of; tall, the cut-outs whose head touches the
+// top of the picture. Each is {portrait key: hash of the file}. They cost nothing and are never asked of the server.
+const LOC={"cut":{"mia-ari-m-flat":"13caad76","mia-ari-w-flat":"a0b386a2","mia-boyd-flat":"32c35455","mia-brito-flat":"8588aa03","mia-chela-flat":"85e8e8c2","mia-dalia-m-flat":"ac281354","mia-dalia-w-flat":"40ed1a72","mia-hap-flat":"3b440260","mia-jali-m-flat":"f6af85ef","mia-jali-w-flat":"1fc8f62e","mia-kerr-flat":"3b1c8661","mia-kiko-flat":"24b0bac8","mia-lionel-flat":"49fbea5b","mia-lourdes-flat":"e0aa40db","mia-mallory-flat":"ec307cf2","mia-marlo-m-flat":"f10eb346","mia-marlo-w-flat":"61924a4f","mia-nadege-flat":"b3c631bd","mia-rafael-flat":"989e579b","mia-reese-m-flat":"3b385faa","mia-reese-w-flat":"b2adff07","mia-ronny-flat":"35071107","mia-sunny-m-flat":"72e2b931","mia-sunny-w-flat":"3ac646d3","mia-vale-m-flat":"d05832b8","mia-vale-w-flat":"bf06aac3","mia-vos-flat":"a2d17bd5","mia-yanet-flat":"a4dd2647","mia-yoyi-m-flat":"831202ba","mia-yoyi-w-flat":"77f296b5","tr-camille-m-flat":"3624847e","tr-camille-w-flat":"0eae07d4","tr-lux-m-flat":"b61e40da","tr-lux-w-flat":"25a9dc4c","tr-marisa-flat":"4e90ebb7","tr-mateo-m-flat":"ad7d59e7","tr-mateo-w-flat":"28852e53","tr-nico-m-flat":"1a127065","tr-nico-w-flat":"edd9e186","tr-nour-m-flat":"5b306438","tr-nour-w-flat":"76f34d6f","tr-quinn-m-flat":"39c87dbb","tr-quinn-w-flat":"21d7339d","tr-rory-m-flat":"decc0b31","tr-rory-w-flat":"1b1e5893","tr-sienna-m-flat":"36b16163","tr-sienna-w-flat":"e34877b1","tr-teo-flat":"a05c1e8b"},"face":{},"tall":["mia-boyd-flat"]}||{cut:{},face:{},tall:[]};
 const restHas=k=>Object.values(ART.rests).some(s=>s.has(k));
 
 // bad: pictures that would not load, with when; one is tried again after five minutes.
 const isBad=k=>!!ART.bad[k]&&Date.now()-ART.bad[k]<300000;
-HOOK.artHas=k=>{k=kbase(k);return photoOn()&&!!ART.ready[k]&&!isBad(k)};
+HOOK.artHas=k=>{k=kbase(k);return photoOn()&&!!(ART.ready[k]||LOC.face[k])&&!isBad(k)};
 // True while the picture is still to come, and asks for it at once: the panel on screen wants it now.
 HOOK.artMay=k=>{k=kbase(k);if(!photoOn()||!ART.on||ART.ready[k]||ART.gone[k]||!restHas(k))return false;artWant(k,120,1);return true};
 
@@ -5512,7 +5528,7 @@ HOOK.want=(pn,i)=>{
   if(alt){artWant(alt,p-2,1);preload(alt)}
   if(kind==="insert"&&pn.insert)artWant("tr-i-"+pn.insert,p,1);
   if(pn.bg&&pn.bg!=="black"){const pl=placePic(pn.bg,lightOf(pn));if(pl){artWant(pl,p-4,1);preload(pl)}}
-  for(const [k,m] of who)faceWant(k,m||"flat",p-6,1);
+  for(const [k,m] of who){faceWant(k,m||"flat",p-6,1);const a=cutOf(k);if(a)preSrc(cutSrc(a))}
 };
 // The kit behind a phone thread from k (cut.js): their flat kit where they are now, when it has been made; else it is
 // asked for (it is on screen) and the thread is drawn over the drawing of that place.
@@ -5527,7 +5543,7 @@ HOOK.kitOf=(k,at,light)=>{
 // The address of a picture cut to w by h by the Image CDN, and the picture as it was made, tried if the CDN copy will not
 // load (the error listener below); after that the drawing.
 function artSrc(k,w,h){
-  const raw="/api/tour-art/"+ART.ready[k]+"/"+k,direct=ART.nocdn||ART.raw[k];
+  const raw=LOC.face[k]?"/photos/face/"+k+".jpg?v="+LOC.face[k]:"/api/tour-art/"+ART.ready[k]+"/"+k,direct=ART.nocdn||ART.raw[k];
   return [direct?raw:"/.netlify/images?url="+encodeURIComponent(raw)+"&w="+w+"&h="+h+"&fit=cover&fm=webp&q=72",direct?"":raw];
 }
 function imgTag(k,w,h,cls,lazy){
@@ -5540,9 +5556,36 @@ HOOK.artImg=(k,cls)=>{
   if(!HOOK.artHas(b))return "";
   return imgTag(b,960,1280,cls||"pic")+(who&&P[who]?`<span class="kchip">${faceStub(who,mood,58)}</span>`:"");
 };
+// ---------- a person in the place ----------
+// A panel with people in it and no picture of its own: whoever is speaking, cut out of their portrait, large, in front of
+// the photograph of the place, and one more person behind them. Where the place has no photograph yet, their whole
+// portrait fills the picture. {key, html, on: who is in it}, or null when there is nothing to make it from.
+const cutOf=k=>{const a=anchorKey(k,"flat");return a&&LOC.cut[a]&&!isBad("cut~"+a)?a:""};
+// Whether there is a real picture of them to put in a video call: their cut-out, or a portrait that ships with the app, unless
+// their own video-call portrait has been made (♥ roles), which kinds.js draws.
+HOOK.inShot=k=>{const t=peopleArt(k)||{},v=t.vc&&byCast(t.vc,k),f=anchorKey(k,"flat");return !(v&&HOOK.artHas(v))&&!!(cutOf(k)||f&&LOC.face[f])};
+const cutSrc=a=>"/photos/cut/"+a+".webp?v="+LOC.cut[a];
+const cutImg=(a,cls)=>{const s=cutSrc(a),seen=ART.seen[s];
+  return `<img class="ppl ${cls}${LOC.tall.includes(a)?" tall":""} ph${seen?" on":""}" src="${esc(s)}" data-art="cut~${esc(a)}" alt="" decoding="${seen?"sync":"async"}" draggable="false">`};
+HOOK.stage=pn=>{
+  if(!photoOn()||pn.bg==="black")return null;
+  const who=[...new Set(arr(pn.who).map(w=>Array.isArray(w)?w[0]:w).filter(k=>P[k]))];if(!who.length)return null;
+  const kind=pn.kind||"photo",light=lightOf(pn),sp=((pn._w&&pn._w.say)||[]).map(x=>x[0]).find(k=>who.includes(k));
+  const front=sp||who[0],back=who.find(k=>k!==front),pl=placePic(pn.bg||S.at,light),has=!!pl&&HOOK.artHas(pl),a=cutOf(front);
+  if(has&&a){
+    const b=back&&kind!=="kiss"?cutOf(back):"";
+    return {key:"s:"+pl+":"+light+":"+kind+":"+a+(b?":"+b:""),on:b?[front,back]:[front],
+      html:`<div class="stg k-${esc(kind)}${light==="night"||light==="dim"?" night":""}${b?" two":""}">${imgTag(pl,960,1280,"pic")}${b?cutImg(b,"b"):""}${cutImg(a,"a")}</div>`};
+  }
+  const f=has?"":anchorKey(front,"flat");
+  return f&&HOOK.artHas(f)?{key:"p:"+f,on:[front],html:imgTag(f,960,1280,"pic")}:null;
+};
 // Fetched ahead (a scene's next panels), so they are ready, and shown at once, when the panel turns.
 function preload(k){
-  if(!HOOK.artHas(k))return;const [src]=artSrc(k,960,1280);if(ART.seen[src]||preload.on[src])return;
+  if(HOOK.artHas(k))preSrc(artSrc(k,960,1280)[0]);
+}
+function preSrc(src){
+  if(ART.seen[src]||preload.on[src])return;
   preload.on[src]=1;const im=new Image();im.onload=()=>{ART.seen[src]=1};im.src=src;
 }
 preload.on={};
@@ -5559,7 +5602,7 @@ HOOK.face=(k,mood,size,o)=>{
   faceWant(k,mood,80);
   const use=HOOK.artHas(want)?want:flat&&HOOK.artHas(flat)?flat:"";
   if(!use)return "";
-  const px=size<=48?96:256;
+  const px=size<=48?96:size>100?512:256;
   return imgTag(use,px,px,"");
 };
 root.addEventListener("load",e=>{const t=e.target;if(t.tagName!=="IMG"||!t.dataset.art)return;
@@ -5582,7 +5625,8 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)artKick()}
 function artArrived(){HOOK.picLate();artDirty()}
 function artDirty(){
   if(ART.dirty)return;ART.dirty=1;
-  const go=()=>{if(ART.down&&Date.now()-ART.down<4000||HOOK.isOpen())return setTimeout(go,400);
+  const go=()=>{const f=root.activeElement;   // someone typing would lose what they typed
+    if(ART.down&&Date.now()-ART.down<4000||HOOK.isOpen()||f&&/^(INPUT|TEXTAREA)$/.test(f.tagName))return setTimeout(go,400);
     ART.dirty=0;if(!host.hidden&&READY&&S&&S.made)HOOK.render()};
   setTimeout(go,60);
 }
@@ -5662,7 +5706,7 @@ function nextTown(){
 // top marks a want of the open scene (ART.sc): it keeps its own priority, tp, in a tier above everything else while a
 // sheet is open, whatever the everyday wants of later renders say.
 function artWant(k,p,top){
-  if(!k||!AKEY.test(k)||!ART.on||!photoOn()||ART.ready[k]||ART.gone[k]||ART.fly[k])return;
+  if(!k||!AKEY.test(k)||!ART.on||!photoOn()||ART.ready[k]||LOC.face[k]||ART.gone[k]||ART.fly[k])return;
   let x=ART.q.find(y=>y.k===k);
   if(!x){x={k,p,t:0,g:ART.gen,top:-1,tp:0};ART.q.push(x)}
   else if(x.g!==ART.gen){x.g=ART.gen;x.p=p}else if(p>x.p)x.p=p;

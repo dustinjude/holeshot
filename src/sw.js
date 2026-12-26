@@ -16,7 +16,7 @@ self.addEventListener('activate', e => {
 function picKey(url) {
   let u = new URL(url);
   if (u.pathname === '/.netlify/images') { const x = u.searchParams.get('url'); if (!x) return ''; u = new URL(x, u.origin); }
-  const m = /^\/api\/tour-art\/[^/]+\/([^/]+)$/.exec(u.pathname);
+  const m = /^\/api\/tour-art\/[^/]+\/([^/]+)$/.exec(u.pathname) || /^\/photos\/\w+\/([^/.]+)\.\w+$/.exec(u.pathname);
   return m ? decodeURIComponent(m[1]) : '';
 }
 // Leaving a race town: {prune: c, keep: [key, ...]} deletes that town's cached pictures (keys that start with c-), but never
@@ -38,7 +38,7 @@ self.addEventListener('fetch', e => {
   if (u.origin === location.origin) {
     // a photograph: the kept copy if there is one, else fetch it and keep it. These are matched on the whole address,
     // because every picture shares the Image CDN's one path and differs only after the question mark.
-    if (u.pathname === '/.netlify/images' || /^\/api\/tour-art\/[^/]+\/[^/]+$/.test(u.pathname)) {
+    if (u.pathname === '/.netlify/images' || u.pathname.startsWith('/photos/') || /^\/api\/tour-art\/[^/]+\/[^/]+$/.test(u.pathname)) {
       e.respondWith(caches.open(ART).then(c => c.match(e.request).then(hit => hit || fetch(e.request).then(r => {
         if (r.ok) c.put(e.request, r.clone());
         return r;

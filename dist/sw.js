@@ -2,7 +2,7 @@
 // (everything Plate One ships), so an installed copy updates itself when a new build is published. Fonts are cached the
 // first time they load. On activate, every old cache except the current VERSION and ART ('tour-art-1') is deleted so phones
 // upgrading from the old root build clean up stale caches while keeping cached photographs.
-const VERSION = "t-files-db36af92c8";
+const VERSION = "t-files-6c0c380afb";
 const FILES = ["./","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","index.html","js/GLTFLoader.js","js/game.js","js/three.min.js","js/tour.js","manifest.webmanifest","models/green-black/model.json","models/green-black/tex0.jpg","models/green-black/tex1.jpg","models/green-black/tex2.jpg","models/hero-race/model.json","models/hero-race/tex0.jpg","models/hero-race/tex1.jpg","models/hero-race/tex2.jpg","models/rider-fly/model.json","models/rider-fly/tex0.jpg","models/rider-hero/model.json","models/rider-hero/tex0.jpg","models/rider-hero/tex1.jpg","models/rider-hero/tex2.jpg","models/ski-105/model.json","models/ski-105/tex0.jpg","models/ski-116/model.json","models/ski-116/tex0.jpg","models/ski-apex/model.json","models/ski-apex/tex0.jpg","models/ski-apex/tex1.jpg","models/ski-apex/tex2.jpg","models/ski-blue/model.json","models/ski-blue/tex0.jpg","models/ski-blue/tex1.jpg","models/ski-blue/tex2.jpg","models/ski-miami/model.json","models/ski-miami/tex0.jpg","models/ski-miami/tex1.jpg","models/ski-miami/tex2.jpg","models/ski-viper/model.json","models/ski-viper/tex0.jpg","models/ski-viper/tex1.jpg","models/ski-viper/tex2.jpg","packs/cay.json","packs/dab.json","packs/doh.json","packs/epi.json","packs/gyr.json","packs/hav.json","packs/mia.json","packs/olb.json","packs/pat.json","packs/tob.json","packs/tour.json","packs/tr.json"];
 const ART = 'tour-art-1';
 self.addEventListener('install', e => {
@@ -16,7 +16,7 @@ self.addEventListener('activate', e => {
 function picKey(url) {
   let u = new URL(url);
   if (u.pathname === '/.netlify/images') { const x = u.searchParams.get('url'); if (!x) return ''; u = new URL(x, u.origin); }
-  const m = /^\/api\/tour-art\/[^/]+\/([^/]+)$/.exec(u.pathname);
+  const m = /^\/api\/tour-art\/[^/]+\/([^/]+)$/.exec(u.pathname) || /^\/photos\/\w+\/([^/.]+)\.\w+$/.exec(u.pathname);
   return m ? decodeURIComponent(m[1]) : '';
 }
 // Leaving a race town: {prune: c, keep: [key, ...]} deletes that town's cached pictures (keys that start with c-), but never
@@ -38,7 +38,7 @@ self.addEventListener('fetch', e => {
   if (u.origin === location.origin) {
     // a photograph: the kept copy if there is one, else fetch it and keep it. These are matched on the whole address,
     // because every picture shares the Image CDN's one path and differs only after the question mark.
-    if (u.pathname === '/.netlify/images' || /^\/api\/tour-art\/[^/]+\/[^/]+$/.test(u.pathname)) {
+    if (u.pathname === '/.netlify/images' || u.pathname.startsWith('/photos/') || /^\/api\/tour-art\/[^/]+\/[^/]+$/.test(u.pathname)) {
       e.respondWith(caches.open(ART).then(c => c.match(e.request).then(hit => hit || fetch(e.request).then(r => {
         if (r.ok) c.put(e.request, r.clone());
         return r;

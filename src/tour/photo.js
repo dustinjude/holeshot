@@ -42,11 +42,15 @@ const kpre=k=>String(k).slice(0,String(k).indexOf("-"));
 const artClean=m=>{const o={};if(m&&typeof m==="object")for(const k in m)if(AKEY.test(k)&&/^[a-f0-9]{6,16}$/.test(m[k]))o[k]=m[k];return o};
 const artSave=()=>store("tour.art",JSON.stringify(ART.ready));
 try{ART.ready=artClean(JSON.parse(load("tour.art")||"null"))}catch(e){}
+// Pictures that ship with the app (photos/, put in by build.mjs): cut, everyone cut out of their portrait, to stand in the
+// photograph of a place; face, whole portraits of people the server has none of; tall, the cut-outs whose head touches the
+// top of the picture. Each is {portrait key: hash of the file}. They cost nothing and are never asked of the server.
+const LOC=/*@people*/null||{cut:{},face:{},tall:[]};
 const restHas=k=>Object.values(ART.rests).some(s=>s.has(k));
 
 // bad: pictures that would not load, with when; one is tried again after five minutes.
 const isBad=k=>!!ART.bad[k]&&Date.now()-ART.bad[k]<300000;
-HOOK.artHas=k=>{k=kbase(k);return photoOn()&&!!ART.ready[k]&&!isBad(k)};
+HOOK.artHas=k=>{k=kbase(k);return photoOn()&&!!(ART.ready[k]||LOC.face[k])&&!isBad(k)};
 // True while the picture is still to come, and asks for it at once: the panel on screen wants it now.
 HOOK.artMay=k=>{k=kbase(k);if(!photoOn()||!ART.on||ART.ready[k]||ART.gone[k]||!restHas(k))return false;artWant(k,120,1);return true};
 
@@ -111,7 +115,7 @@ HOOK.want=(pn,i)=>{
   if(alt){artWant(alt,p-2,1);preload(alt)}
   if(kind==="insert"&&pn.insert)artWant("tr-i-"+pn.insert,p,1);
   if(pn.bg&&pn.bg!=="black"){const pl=placePic(pn.bg,lightOf(pn));if(pl){artWant(pl,p-4,1);preload(pl)}}
-  for(const [k,m] of who)faceWant(k,m||"flat",p-6,1);
+  for(const [k,m] of who){faceWant(k,m||"flat",p-6,1);const a=cutOf(k);if(a)preSrc(cutSrc(a))}
 };
 // The kit behind a phone thread from k (cut.js): their flat kit where they are now, when it has been made; else it is
 // asked for (it is on screen) and the thread is drawn over the drawing of that place.
@@ -126,7 +130,7 @@ HOOK.kitOf=(k,at,light)=>{
 // The address of a picture cut to w by h by the Image CDN, and the picture as it was made, tried if the CDN copy will not
 // load (the error listener below); after that the drawing.
 function artSrc(k,w,h){
-  const raw="/api/tour-art/"+ART.ready[k]+"/"+k,direct=ART.nocdn||ART.raw[k];
+  const raw=LOC.face[k]?"/photos/face/"+k+".jpg?v="+LOC.face[k]:"/api/tour-art/"+ART.ready[k]+"/"+k,direct=ART.nocdn||ART.raw[k];
   return [direct?raw:"/.netlify/images?url="+encodeURIComponent(raw)+"&w="+w+"&h="+h+"&fit=cover&fm=webp&q=72",direct?"":raw];
 }
 function imgTag(k,w,h,cls,lazy){
@@ -139,9 +143,36 @@ HOOK.artImg=(k,cls)=>{
   if(!HOOK.artHas(b))return "";
   return imgTag(b,960,1280,cls||"pic")+(who&&P[who]?`<span class="kchip">${faceStub(who,mood,58)}</span>`:"");
 };
+// ---------- a person in the place ----------
+// A panel with people in it and no picture of its own: whoever is speaking, cut out of their portrait, large, in front of
+// the photograph of the place, and one more person behind them. Where the place has no photograph yet, their whole
+// portrait fills the picture. {key, html, on: who is in it}, or null when there is nothing to make it from.
+const cutOf=k=>{const a=anchorKey(k,"flat");return a&&LOC.cut[a]&&!isBad("cut~"+a)?a:""};
+// Whether there is a real picture of them to put in a video call: their cut-out, or a portrait that ships with the app, unless
+// their own video-call portrait has been made (♥ roles), which kinds.js draws.
+HOOK.inShot=k=>{const t=peopleArt(k)||{},v=t.vc&&byCast(t.vc,k),f=anchorKey(k,"flat");return !(v&&HOOK.artHas(v))&&!!(cutOf(k)||f&&LOC.face[f])};
+const cutSrc=a=>"/photos/cut/"+a+".webp?v="+LOC.cut[a];
+const cutImg=(a,cls)=>{const s=cutSrc(a),seen=ART.seen[s];
+  return `<img class="ppl ${cls}${LOC.tall.includes(a)?" tall":""} ph${seen?" on":""}" src="${esc(s)}" data-art="cut~${esc(a)}" alt="" decoding="${seen?"sync":"async"}" draggable="false">`};
+HOOK.stage=pn=>{
+  if(!photoOn()||pn.bg==="black")return null;
+  const who=[...new Set(arr(pn.who).map(w=>Array.isArray(w)?w[0]:w).filter(k=>P[k]))];if(!who.length)return null;
+  const kind=pn.kind||"photo",light=lightOf(pn),sp=((pn._w&&pn._w.say)||[]).map(x=>x[0]).find(k=>who.includes(k));
+  const front=sp||who[0],back=who.find(k=>k!==front),pl=placePic(pn.bg||S.at,light),has=!!pl&&HOOK.artHas(pl),a=cutOf(front);
+  if(has&&a){
+    const b=back&&kind!=="kiss"?cutOf(back):"";
+    return {key:"s:"+pl+":"+light+":"+kind+":"+a+(b?":"+b:""),on:b?[front,back]:[front],
+      html:`<div class="stg k-${esc(kind)}${light==="night"||light==="dim"?" night":""}${b?" two":""}">${imgTag(pl,960,1280,"pic")}${b?cutImg(b,"b"):""}${cutImg(a,"a")}</div>`};
+  }
+  const f=has?"":anchorKey(front,"flat");
+  return f&&HOOK.artHas(f)?{key:"p:"+f,on:[front],html:imgTag(f,960,1280,"pic")}:null;
+};
 // Fetched ahead (a scene's next panels), so they are ready, and shown at once, when the panel turns.
 function preload(k){
-  if(!HOOK.artHas(k))return;const [src]=artSrc(k,960,1280);if(ART.seen[src]||preload.on[src])return;
+  if(HOOK.artHas(k))preSrc(artSrc(k,960,1280)[0]);
+}
+function preSrc(src){
+  if(ART.seen[src]||preload.on[src])return;
   preload.on[src]=1;const im=new Image();im.onload=()=>{ART.seen[src]=1};im.src=src;
 }
 preload.on={};
@@ -158,7 +189,7 @@ HOOK.face=(k,mood,size,o)=>{
   faceWant(k,mood,80);
   const use=HOOK.artHas(want)?want:flat&&HOOK.artHas(flat)?flat:"";
   if(!use)return "";
-  const px=size<=48?96:256;
+  const px=size<=48?96:size>100?512:256;
   return imgTag(use,px,px,"");
 };
 root.addEventListener("load",e=>{const t=e.target;if(t.tagName!=="IMG"||!t.dataset.art)return;
@@ -181,7 +212,8 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)artKick()}
 function artArrived(){HOOK.picLate();artDirty()}
 function artDirty(){
   if(ART.dirty)return;ART.dirty=1;
-  const go=()=>{if(ART.down&&Date.now()-ART.down<4000||HOOK.isOpen())return setTimeout(go,400);
+  const go=()=>{const f=root.activeElement;   // someone typing would lose what they typed
+    if(ART.down&&Date.now()-ART.down<4000||HOOK.isOpen()||f&&/^(INPUT|TEXTAREA)$/.test(f.tagName))return setTimeout(go,400);
     ART.dirty=0;if(!host.hidden&&READY&&S&&S.made)HOOK.render()};
   setTimeout(go,60);
 }
@@ -261,7 +293,7 @@ function nextTown(){
 // top marks a want of the open scene (ART.sc): it keeps its own priority, tp, in a tier above everything else while a
 // sheet is open, whatever the everyday wants of later renders say.
 function artWant(k,p,top){
-  if(!k||!AKEY.test(k)||!ART.on||!photoOn()||ART.ready[k]||ART.gone[k]||ART.fly[k])return;
+  if(!k||!AKEY.test(k)||!ART.on||!photoOn()||ART.ready[k]||LOC.face[k]||ART.gone[k]||ART.fly[k])return;
   let x=ART.q.find(y=>y.k===k);
   if(!x){x={k,p,t:0,g:ART.gen,top:-1,tp:0};ART.q.push(x)}
   else if(x.g!==ART.gen){x.g=ART.gen;x.p=p}else if(p>x.p)x.p=p;
