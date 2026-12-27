@@ -43,6 +43,7 @@ export class Sound {
   }
   /** Starts the sound. Browsers allow this only from inside a tap. */
   open() {
+    if (!this.on) return;                                          // switched off: his own music may go on
     // Without this an iPhone with its side switch on silent plays nothing.
     const session = (navigator as unknown as { audioSession?: { type: string } }).audioSession;
     try { if (session) session.type = 'playback'; } catch { /* an older phone */ }
@@ -51,8 +52,12 @@ export class Sound {
   }
   rest() { void (this.ctx as AudioContext | null)?.suspend?.(); }
   /** iPhones stop a page's sound for calls and other apps, and do not always start it again by themselves. */
-  wake() { const c = this.ctx as AudioContext | null; if (c && c.state !== 'running') void c.resume?.(); }
-  mute(off: boolean) { this.on = !off; if (this.ctx) this.master.gain.setTargetAtTime(off ? 0 : 1, this.ctx.currentTime, .05); }
+  wake() { const c = this.ctx as AudioContext | null; if (this.on && c && c.state !== 'running') void c.resume?.(); }
+  mute(off: boolean) {
+    this.on = !off;
+    if (this.ctx) this.master.gain.setTargetAtTime(off ? 0 : 1, this.ctx.currentTime, .05);
+    if (off) setTimeout(() => { if (!this.on) this.rest(); }, 300); else this.open();
+  }
 
   /** Builds the whole mixer on any context, so that a test can also render it to a file. */
   build(ctx: BaseAudioContext) {

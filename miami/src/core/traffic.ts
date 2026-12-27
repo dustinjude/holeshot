@@ -135,7 +135,7 @@ export class Traffic {
   clear(line: { n: number; x: Float32Array; z: Float32Array } | null, cut = false) {
     if (line === this.course && !cut) return;
     this.course = line;
-    for (const l of this.lanes) {
+    for (const l of new Set([...this.lanes, ...this.trips.map(r => r.lane)])) {             // the private lanes of boats sent across his way count too
       l.shut = null;
       if (!line) continue;
       const shut = new Uint8Array(l.n);

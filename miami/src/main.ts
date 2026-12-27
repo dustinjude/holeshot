@@ -169,7 +169,7 @@ function told(q: Cue) {
     case 'left': ui.say('Out of the race', 'You left the course', 2.6); break;
     case 'finish': {
       const r = crew.results(), i = r.findIndex(a => a.me);
-      patrol.end(); saved.pace = crew.pace; if (!i) saved.wins++; best(r[i].best); keep();
+      patrol.end(); over = 3; saved.pace = crew.pace; if (!i) saved.wins++; best(r[i].best); keep();
       for (const [f, at] of i ? [[784, 0], [988, .14]] : [[784, 0], [988, .14], [1319, .28]]) sound.note(f, .35, 1.1, at);
       ui.say(i ? nth(i + 1) : 'You won', '', 1.6);
       setTimeout(() => { if (crew.state === 'practice') ui.results(nth(i + 1), i ? `${r[i].gap.toFixed(2)} s behind ${r[0].name}` : `Won by ${r[1].gap.toFixed(2)} s`, r.map(a => ({ place: nth(a.place), name: a.name, time: a.place === 1 ? clock(a.time) : `+${a.gap.toFixed(2)}`, me: a.me }))); }, 1500);
@@ -177,7 +177,7 @@ function told(q: Cue) {
   }
 }
 
-let stood = 0, asked = false;
+let stood = 0, asked = false, over = 0;
 /** Riding into the start line and stopping there is how a race begins without the menu. */
 function atLine() {
   const { x, z } = crew.box, d = Math.hypot(app.me.x - x, app.me.z - z);
@@ -193,28 +193,31 @@ function follow() {
   if (d > a.r && Math.hypot(b.x - app.me.x, b.z - app.me.z) > Math.hypot(b.x - a.x, b.z - a.z)) return;
   if (++lead === FIRST.length) lead = -1;
 }
-const STILL = { steer: 0, throttle: 0, brake: 0, weight: 0 }, STOP = { ...STILL, brake: 1 };
+const STILL = { steer: 0, throttle: 0, brake: 0, weight: 0 }, STOP = { ...STILL, brake: 1 }, EASE = { ...STILL, brake: .6 };
 function tick() {
   const c = input.update(TICK);
   held = Math.max(0, held - TICK);
-  app.controls = !riding || ui.reading ? STILL : held ? (app.me.speed > 2 ? STOP : STILL) : c;
+  // Under the results table the ski slows down by itself. On the line with the Easy controls the throttle waits for "Go" like everybody's.
+  const wait = input.scheme === 'easy' && crew.state === 'line' && crew.t < .25;
+  app.controls = riding && ui.reading && app.me.speed > 2 ? EASE : !riding || ui.reading || wait ? STILL : held ? (app.me.speed > 2 ? STOP : STILL) : c;
   app.tick();
   const racing = crew.state !== 'practice';
   if (patrol.on) { crew.sprint = null; crew.pause = 3; }                                // nobody challenges him to a sprint in the middle of a chase
   for (const w of patrol.tick(TICK, racing || !riding || lead >= 0 || lap.on || ui.reading)) heard(w);
-  app.traffic.clear(crew.state === 'practice' ? null : crew.line);                      // the marshals hold the boats back while a race is on
-  for (const q of crew.tick(TICK, input.scheme === 'easy' && crew.state === 'line' && crew.t < .25 ? 0 : app.controls.throttle)) told(q);
+  over = ui.reading ? 1 : Math.max(0, over - TICK);
+  app.traffic.clear(crew.state === 'practice' && !over ? null : crew.line);             // the marshals hold the boats back while a race is on, and until the table is shut
+  for (const q of crew.tick(TICK, app.controls.throttle)) told(q);
   if (!riding || racing) return;
   if (lead >= 0) follow();
   if (!patrol.on && !held && atLine()) return;
-  const f = feats.tick(app.me, TICK), n = lap.tick(app.me.x, app.me.z, TICK);
+  const f = feats.tick(app.me, TICK), n = patrol.on ? null : lap.tick(app.me.x, app.me.z, TICK);
   if (f?.kind === 'run') { ui.say(`20 to 65 in ${f.time.toFixed(2)} s`, f.best ? 'Your best' : `Best ${feats.run.toFixed(2)}`, 3.4); if (f.best) { saved.run = f.time; keep(); } }
   if (f?.kind === 'air') { ui.say(`${f.time.toFixed(1)} s of air`, f.best && f.time > .8 ? 'Your longest' : '', 2); if (f.best) { saved.air = f.time; keep(); } }
   if (!n) return;
   if (n.kind === 'go') { sound.note(660, .22); sound.note(990, .3, 1, .1); ui.say('Go', n.late ? 'Wrong side, 3 s added' : '', n.late ? 1.8 : 1.2); }
   if (n.kind === 'buoy') sound.note(880, .14, .8);
   if (n.kind === 'missed') { sound.note(220, .3, 1.2); ui.say('Wrong side', '3 s added', 1.8); }
-  if (n.kind === 'lap') { sound.note(784, .2); sound.note(1175, .4, 1, .12); ui.say(clock(n.time), n.best ? 'Your best lap' : `Best ${clock(lap.best)}`, 4); best(n.time); }
+  if (n.kind === 'lap') { sound.note(784, .2); sound.note(1175, .4, 1, .12); ui.say(clock(n.time), n.late ? 'Wrong side, 3 s added' : n.best ? 'Your best lap' : `Best ${clock(lap.best)}`, 4); best(n.time); }
 }
 
 /** For tests on a machine that draws slowly: while `on`, a picture is drawn only when one is asked for in `want`. */
