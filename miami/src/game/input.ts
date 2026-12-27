@@ -14,6 +14,9 @@ const curve = (d: number, dead: number, full: number, power: number) => {
   return Math.sign(d) * Math.min(1, (a - dead) / (full - dead)) ** power;
 };
 
+/** The game pads. Inside a frame that may not use them, asking is an error, and that must not stop the ride. */
+const pads = () => { try { return navigator.getGamepads?.() ?? []; } catch { return []; } };
+
 export class Input {
   scheme: Scheme = 'thumbs';
   readonly controls: Controls = { steer: 0, throttle: 0, brake: 0, weight: 0 };
@@ -60,7 +63,7 @@ export class Input {
       if (this.grip.on) { const d = this.grip.dy - SLACK; throttle = clamp(1 - d / ROLL, 0, 1); brake = clamp((d - ROLL) / ROLL, 0, 1); }
     }
     const ks = key('ArrowRight', 'KeyD') - key('ArrowLeft', 'KeyA'); if (ks) steer = ks; if (key('ArrowUp', 'KeyW')) throttle = 1; if (key('ArrowDown', 'KeyS')) { brake = 1; throttle = 0; } const kw = key('ShiftLeft', 'ShiftRight') - key('Space'); if (kw) weight = kw;
-    for (const p of navigator.getGamepads?.() ?? []) { if (!p?.connected) continue; const ax = p.axes[0] ?? 0, ay = p.axes[1] ?? 0, b = (i: number) => p.buttons[i]?.value ?? 0; if (Math.abs(ax) > .08) steer = curve(ax, .08, 1, 1.4); if (Math.abs(ay) > .2) weight = -curve(ay, .2, 1, 1); if (b(7) > .02) throttle = b(7); if (b(6) > .02) brake = b(6); if (b(3)) back = 1; }
+    for (const p of pads()) { if (!p?.connected) continue; const ax = p.axes[0] ?? 0, ay = p.axes[1] ?? 0, b = (i: number) => p.buttons[i]?.value ?? 0; if (Math.abs(ax) > .08) steer = curve(ax, .08, 1, 1.4); if (Math.abs(ay) > .2) weight = -curve(ay, .2, 1, 1); if (b(7) > .02) throttle = b(7); if (b(6) > .02) brake = b(6); if (b(3)) back = 1; }
     c.steer = steer; c.throttle = throttle; c.brake = brake; c.weight = weight; this.lookBack += (back - this.lookBack) * Math.min(1, dt * 10);
     if (Math.abs(steer) > .3) this.used.steer = true; if (throttle > .5) this.used.throttle = true; if (Math.abs(weight) > .5) this.used.weight = true;
     return c;

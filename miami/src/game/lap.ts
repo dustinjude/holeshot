@@ -4,7 +4,7 @@ import { COURSES } from './courses.ts';
 
 /** Red buoys are turned to the left and stay on your left; yellow ones are turned to the right. */
 export interface Buoy { x: number; z: number; turn: -1 | 1; gx: number; gz: number; fx: number; fz: number } // g: the way out from the buoy, across the racing line; f: the way through
-export type News = { kind: 'go' } | { kind: 'buoy'; n: number } | { kind: 'missed' } | { kind: 'lap'; time: number; best: boolean } | { kind: 'off' };
+export type News = { kind: 'go'; late: boolean } | { kind: 'buoy'; n: number } | { kind: 'missed' } | { kind: 'lap'; time: number; best: boolean; late: boolean } | { kind: 'off' };
 
 const REACH = 48;           // a buoy counts when it is passed within this many metres
 const LATE = 3;             // seconds added for a buoy passed on the wrong side
@@ -64,9 +64,8 @@ export class Lap {
   private pass(right: boolean): News | null {
     const first = this.next === 0;
     if (first && (!this.on || this.fresh)) {
-      if (!right && !this.fresh) return null;
       this.on = true; this.fresh = false; this.time = right ? 0 : LATE; this.next = 1;
-      return { kind: 'go' };
+      return { kind: 'go', late: !right };
     }
     if (!right) this.time += LATE;
     this.next = (this.next + 1) % this.buoys.length;
@@ -74,7 +73,7 @@ export class Lap {
       const time = this.time, best = !this.best || time < this.best;
       if (best) this.best = time;
       this.time = 0;
-      return { kind: 'lap', time, best };
+      return { kind: 'lap', time, best, late: !right };
     }
     return right ? { kind: 'buoy', n: this.next } : { kind: 'missed' };
   }

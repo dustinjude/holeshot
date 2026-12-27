@@ -139,6 +139,7 @@ export class Sound {
 
   private shot(list: AudioBuffer[], loud: number, rate = 1, pan = 0, dull = 0) {
     const ctx = this.ctx!;
+    if (ctx instanceof AudioContext && ctx.state !== 'running') return;   // its clock stands still: everything asked for now would sound at once later
     const s = ctx.createBufferSource(), g = ctx.createGain(), p = ctx.createStereoPanner();
     this.turn = (this.turn * 5 + 3) % 8191;
     s.buffer = list[this.turn % list.length];
@@ -154,7 +155,7 @@ export class Sound {
   /** A short clean note: a buoy passed, a lap finished, a button. */
   note(pitch: number, len = .16, loud = 1, wait = 0) {
     const ctx = this.ctx;
-    if (!ctx || !this.on) return;
+    if (!ctx || !this.on || (ctx instanceof AudioContext && ctx.state !== 'running')) return;
     const t = ctx.currentTime + wait, g = ctx.createGain();
     g.gain.setValueAtTime(0, t);
     g.gain.linearRampToValueAtTime(LOUD.note * loud, t + .006);

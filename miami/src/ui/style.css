@@ -160,7 +160,8 @@ section .go + .go { margin-top: 10px; }
 
 @media (orientation: landscape) and (max-height: 560px) {
   #speed b { font-size: 70px; }
-  #say { top: calc(var(--top) + 50px); }
+  #clock { font-size: 30px; } #law b { top: calc(var(--top) + 57px); }
+  #say { top: calc(var(--top) + 62px); }
   #map { width: 80px; height: 80px; }
   .hint { bottom: calc(var(--bottom) + 40px); width: 30%; }
   #radio { top: calc(var(--top) + 122px); max-width: 46%; }

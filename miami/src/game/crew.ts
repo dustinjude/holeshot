@@ -58,7 +58,7 @@ export class Crew {
   /** A sprint to the next buoy against whoever the player has just pulled up beside. */
   sprint: { a: Racer; buoy: Buoy; t: number } | null = null;
   private beside = 0;                        // seconds the player has been next to somebody
-  private pause = 0;                         // no new sprint before this has run out
+  pause = 0;                                 // no new sprint before this has run out
   /** The middle of the start line and the way it points: stop there and the race is on. */
   box = { x: 0, z: 0, yaw: 0 };
 
@@ -156,12 +156,14 @@ export class Crew {
       const e = a.lap.tick(a.ski.x, a.ski.z, dt);
       if (e && e.kind !== 'off' && !a.time) {
         a.passed++;
-        if (e.kind === 'missed') { a.extra += 3; if (a.me) out.push({ kind: 'missed' }); }
+        const late = e.kind === 'missed' || (e.kind !== 'buoy' && e.late);   // the first buoy tells it apart: it also starts and ends the lap
+        if (late) a.extra += 3;
         if (e.kind === 'go' && !this.all.some(o => o !== a && o.passed)) out.push({ kind: 'holeshot', name: a.name, me: a.me });
         if (e.kind === 'lap') {
           a.best = a.best ? Math.min(a.best, e.time) : e.time;
           if (a.me && a.passed < whole) out.push({ kind: 'lap', left: this.laps - Math.floor((a.passed - 1) / n), time: e.time });
         }
+        if (late && a.me && a.passed < whole) out.push({ kind: 'missed' });
         if (a.passed >= whole) a.time = this.t + a.extra;
       }
       const b = this.buoys[a.passed % n], p = this.buoys[(a.passed + n - 1) % n], leg = Math.hypot(b.x - p.x, b.z - p.z);
@@ -169,7 +171,7 @@ export class Crew {
     }
     const order = [...this.all].sort((a, b) => (a.time || 1e9) - (b.time || 1e9) || b.far - a.far);
     order.forEach((a, i) => { a.place = i + 1; });
-    if (m.time) { out.push({ kind: 'finish', place: m.place }); this.pace = this.next(); this.practice(); return out; }
+    if (m.time) { out.push({ kind: 'finish', place: m.place }); this.pace = this.next(); this.practice(); this.beside = 0; this.pause = 9; return out; }
 
     // The player's place is told once it has held for a moment, so that two skis side by side do not make it flicker.
     if (!this.seen) this.seen = m.place;

@@ -67,7 +67,7 @@ const ui = new UI(document.body, {
   place: k => go(k), sound: on => { saved.sound = on; sound.mute(!on); keep(); },
   dial: (k, v) => { const f = (saved.dials[saved.feel] ??= {}) as Record<string, number>; f[k] = v; feel(false); keep(); },
   plain: () => { delete saved.dials[saved.feel]; feel(); keep(); },
-  again: () => { lap.reset(); go('downtown'); }, race: k => race(k), chase: () => chase(), report,
+  again: () => { if (crew.state !== 'practice') race(); else { lap.reset(); go('downtown'); } }, race: k => race(k), chase: () => chase(), report,
 });
 const input = new Input(ui.pad), sound = new Sound(), radio = new Radio(sound, './', (who, text) => ui.radio(who, text)), feats = new Feats(), meter = new Meter();
 input.scheme = saved.scheme; sound.on = saved.sound; feats.run = saved.run; feats.air = saved.air;
@@ -82,7 +82,7 @@ function feel(sliders = true) {
 }
 
 function go(k: string) {
-  lead = -1;
+  lead = -1; held = 0; radio.stop();
   const p = PLACES.find(q => q.key === k) ?? PLACES[0], [x, z, h] = p.at;
   app.me.place(x, z, h * Math.PI / 180); app.chase.snap(app.me); ui.shut(); patrol.end(); course(COURSES[0]); crew.practice(true); dirty = true;
   if (riding) ui.say(p.name, k === 'downtown' ? 'Go through the buoys to start a lap' : '', 3);
@@ -116,11 +116,11 @@ function course(c: Course) {
 }
 /** Everybody to the start line of a course, or of the last one again. */
 function race(k = chosen.key) {
-  lead = -1;
-  course(COURSES.find(c => c.key === k) ?? COURSES[0]); patrol.end(); radio.stop(); ui.shut(); crew.pace = saved.pace; crew.grid(Date.now() % 1e9 | 0); app.chase.snap(app.me); shots.lineUp(); app.traffic.fill(); dirty = true;
+  lead = -1; held = 0;
+  course(COURSES.find(c => c.key === k) ?? COURSES[0]); patrol.end(); radio.stop(); ui.shut(); crew.pace = saved.pace; app.traffic.clear(crew.line, true); crew.grid(Date.now() % 1e9 | 0); app.chase.snap(app.me); shots.lineUp(); app.traffic.fill(); dirty = true;
 }
 /** The patrol comes for you without a reason, from the menu. */
-function chase() { lead = -1; ui.shut(); if (crew.state !== 'practice') crew.practice(); lap.reset(); patrol.start(); dirty = true; radio.say(['wait'], true); }
+function chase() { lead = -1; held = 0; ui.shut(); if (crew.state !== 'practice') crew.practice(); lap.reset(); patrol.start(); dirty = true; radio.say(['wait'], true); }
 /** What the chase has to say. */
 function heard(w: Word) {
   if (w.kind === 'on') { lap.reset(); ui.say('Patrol', 'Get out of their sight', 2.8); radio.say(['close', 'saw']); }
@@ -155,7 +155,7 @@ const nth = (n: number) => n + (['th', 'st', 'nd', 'rd'][n % 10 < 4 && (n % 100 
 /** What the race has to say. */
 function told(q: Cue) {
   switch (q.kind) {
-    case 'ready': sound.note(440, .12); ui.say('Ready', `${chosen.laps > 1 ? chosen.laps + ' laps. ' : ''}Throttle on "Go", not before.`, 2.4); break;
+    case 'ready': sound.note(440, .12); ui.say('Ready', `${chosen.laps > 1 ? chosen.laps + ' laps. ' : ''}${input.scheme === 'easy' ? 'It goes by itself on "Go".' : 'Throttle on "Go", not before.'}`, 2.4); break;
     case 'set': sound.note(440, .12); ui.say('Set', '', 4); break;
     case 'green': sound.note(880, .55, 1.5); ui.say('Go', '', .9); break;
     case 'early': sound.note(180, .4, 1.3); ui.say('Too early', 'Held at the line', 1.4); break;
@@ -169,7 +169,7 @@ function told(q: Cue) {
     case 'left': ui.say('Out of the race', 'You left the course', 2.6); break;
     case 'finish': {
       const r = crew.results(), i = r.findIndex(a => a.me);
-      saved.pace = crew.pace; if (!i) saved.wins++; best(r[i].best); keep();
+      patrol.end(); saved.pace = crew.pace; if (!i) saved.wins++; best(r[i].best); keep();
       for (const [f, at] of i ? [[784, 0], [988, .14]] : [[784, 0], [988, .14], [1319, .28]]) sound.note(f, .35, 1.1, at);
       ui.say(i ? nth(i + 1) : 'You won', '', 1.6);
       setTimeout(() => { if (crew.state === 'practice') ui.results(nth(i + 1), i ? `${r[i].gap.toFixed(2)} s behind ${r[0].name}` : `Won by ${r[1].gap.toFixed(2)} s`, r.map(a => ({ place: nth(a.place), name: a.name, time: a.place === 1 ? clock(a.time) : `+${a.gap.toFixed(2)}`, me: a.me }))); }, 1500);
@@ -197,20 +197,21 @@ const STILL = { steer: 0, throttle: 0, brake: 0, weight: 0 }, STOP = { ...STILL,
 function tick() {
   const c = input.update(TICK);
   held = Math.max(0, held - TICK);
-  app.controls = !riding || ui.reading ? STILL : held ? STOP : c;
+  app.controls = !riding || ui.reading ? STILL : held ? (app.me.speed > 2 ? STOP : STILL) : c;
   app.tick();
   const racing = crew.state !== 'practice';
-  for (const w of patrol.tick(TICK, racing || !riding || lead >= 0)) heard(w);
+  if (patrol.on) { crew.sprint = null; crew.pause = 3; }                                // nobody challenges him to a sprint in the middle of a chase
+  for (const w of patrol.tick(TICK, racing || !riding || lead >= 0 || lap.on || ui.reading)) heard(w);
   app.traffic.clear(crew.state === 'practice' ? null : crew.line);                      // the marshals hold the boats back while a race is on
-  for (const q of crew.tick(TICK, app.controls.throttle)) told(q);
+  for (const q of crew.tick(TICK, input.scheme === 'easy' && crew.state === 'line' && crew.t < .25 ? 0 : app.controls.throttle)) told(q);
   if (!riding || racing) return;
   if (lead >= 0) follow();
-  if (!patrol.on && atLine()) return;
+  if (!patrol.on && !held && atLine()) return;
   const f = feats.tick(app.me, TICK), n = lap.tick(app.me.x, app.me.z, TICK);
   if (f?.kind === 'run') { ui.say(`20 to 65 in ${f.time.toFixed(2)} s`, f.best ? 'Your best' : `Best ${feats.run.toFixed(2)}`, 3.4); if (f.best) { saved.run = f.time; keep(); } }
   if (f?.kind === 'air') { ui.say(`${f.time.toFixed(1)} s of air`, f.best && f.time > .8 ? 'Your longest' : '', 2); if (f.best) { saved.air = f.time; keep(); } }
   if (!n) return;
-  if (n.kind === 'go') { sound.note(660, .22); sound.note(990, .3, 1, .1); ui.say('Go', '', 1.2); }
+  if (n.kind === 'go') { sound.note(660, .22); sound.note(990, .3, 1, .1); ui.say('Go', n.late ? 'Wrong side, 3 s added' : '', n.late ? 1.8 : 1.2); }
   if (n.kind === 'buoy') sound.note(880, .14, .8);
   if (n.kind === 'missed') { sound.note(220, .3, 1.2); ui.say('Wrong side', '3 s added', 1.8); }
   if (n.kind === 'lap') { sound.note(784, .2); sound.note(1175, .4, 1, .12); ui.say(clock(n.time), n.best ? 'Your best lap' : `Best ${clock(lap.best)}`, 4); best(n.time); }
@@ -230,6 +231,7 @@ function frame(now: number) {
   meter.add(dt * 1000);
   // Screens that run at sixty get exactly one tick a picture: the small jitter of the clock must not turn into none, then two.
   if (Math.abs(dt - TICK) < .004) dt = TICK; else if (Math.abs(dt - TICK / 2) < .002) dt = TICK / 2; else if (Math.abs(dt - TICK * 2) < .004) dt = TICK * 2; // the last is Low Power Mode
+  if (app.stage.lost) { sound.update(app, dt, 1); return; }
   if (paused) { if (dirty || app.stage.stale) { dirty = false; app.draw(TICK); } sound.update(app, dt, 1); return; } // the sky of another hour arrives a moment after it was picked
   owed += dt;
   let n = 0;
@@ -280,8 +282,10 @@ unpack();
   for (let i = 0; i < 90; i++) app.tick();
   await app.stage.r.compileAsync(app.stage.scene, app.stage.cam);
   app.draw(TICK); app.draw(TICK); ui.progress(1);                                      // twice: some programs are first needed in the second picture
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { sound.rest(); here(); } else { sound.wake(); last = performance.now(); if (riding) awake(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { sound.rest(); here(); if (riding && (crew.state !== 'practice' || patrol.on)) ui.open(true); } else { sound.wake(); last = performance.now(); if (riding) awake(); } });
   setInterval(here, 10e3);
+  // A call or another app stops the sound, and the page may start it again only from a finger on the glass.
+  addEventListener('pointerup', () => { if (riding && !document.hidden) sound.wake(); });
   // The phone may take the graphics back when it is short of memory, and usually gives them again a moment later. The ride waits meanwhile.
   app.stage.onlost = lost => {
     if (lost) { here(); ui.fault('The phone took back the memory the picture needs.', 'The picture was lost'); return; }

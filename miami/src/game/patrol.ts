@@ -200,7 +200,7 @@ export class Patrol {
     if (this.on) return;
     while (this.hunters.length) this.drop(0);
     this.on = true; this.time = this.grip = this.cool = this.next = 0;
-    if (b && this.g.take(b)) this.hunters.push(new Hunter(b)); else this.join(Math.PI, 70, 130);
+    if (b && this.g.take(b)) this.hunters.push(new Hunter(b)); else if (!this.join(Math.PI, 70, 130)) this.join(0, 90, 330);
     this.words.push({ kind: 'on' });
   }
   /** All of it stops at once: a race begins, or the player is put somewhere else. */

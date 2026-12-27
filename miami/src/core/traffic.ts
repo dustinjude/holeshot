@@ -132,8 +132,8 @@ export class Traffic {
    * While a race is on, the marshals keep its course free: boats stop short of the racing line and wait. `line` is that line, null once it is over. Whoever is on the course as it
    * closes goes on until he is off it, or, where nobody sees it, is somewhere else at once.
    */
-  clear(line: { n: number; x: Float32Array; z: Float32Array } | null) {
-    if (line === this.course) return;
+  clear(line: { n: number; x: Float32Array; z: Float32Array } | null, cut = false) {
+    if (line === this.course && !cut) return;
     this.course = line;
     for (const l of this.lanes) {
       l.shut = null;
@@ -144,7 +144,7 @@ export class Traffic {
     }
     if (!line) return;
     for (const r of [...this.trips]) {
-      if (!r.lane.closed(r.s) || this.inSight(r.b.x, r.b.z) || this.wakeSeen(r)) continue;
+      if (!r.lane.closed(r.s) || (!cut && (this.inSight(r.b.x, r.b.z) || this.wakeSeen(r)))) continue;   // `cut`: the picture jumps to the start line now, so nobody sees them go
       for (let tries = 0; tries < 30; tries++) {
         const s = this.rand() * r.lane.len, p = r.lane.spot(s, this.o);
         if (r.lane.closed(s) || Math.hypot(p.x - this.px, p.z - this.pz) < 260 || this.inSight(p.x, p.z) || !this.trips.every(t => t === r || Math.hypot(t.b.x - p.x, t.b.z - p.z) > 45)) continue;

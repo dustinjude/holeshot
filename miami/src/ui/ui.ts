@@ -68,6 +68,11 @@ export class UI {
     this.foot.append(this.word, make('div', { id: 'bar' }, this.bar), make('p', { className: 'credit' }, CREDIT));
     this.start.append(make('h1', {}, 'Holeshot', make('span', {}, 'Miami')), this.foot);
     this.menu.addEventListener('click', () => this.open(true));
+    // With another finger still on the glass an iPhone makes no click out of a tap, so one is made here.
+    document.addEventListener('touchend', e => {
+      const b = e.touches.length && e.cancelable ? (e.target as HTMLElement).closest?.('button') : null;
+      if (b) { e.preventDefault(); b.click(); }
+    }, { passive: false });
     this.ride.append(this.lawE, this.tags, this.aim, this.stick, this.grip, make('div', { id: 'speed' }, this.mph, make('span', {}, 'mph')), make('div', { id: 'say', role: 'status' }, this.sayP), this.clockE, this.mapE, this.hintL, this.hintR, this.radioE, this.menu);
     root.append(this.canvas, this.pad, this.ride, this.start, make('div', { id: 'panels' }, this.card, this.sheet));
   }
