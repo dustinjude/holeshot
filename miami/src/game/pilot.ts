@@ -2,6 +2,7 @@
 // where to go (a racing line worked out from the buoys), how fast the next bend can be taken, and whom to keep clear of.
 import { clamp, ease, rng, wrapPi, type Boat, type Controls } from '../core/types.ts';
 import { type Ski } from '../core/craft.ts';
+import { type Lead } from '../core/ways.ts';
 import { type Buoy } from './lap.ts';
 
 export const STEP = 5;                              // metres between points of the line
@@ -11,7 +12,7 @@ const NEAR = 3.3, WIDE = 13;                 // how close to a buoy the line may
  * The line round a set of buoys. Between two buoys it is one smooth curve; how wide it passes each of them, at what angle and how roundly is
  * found by trying small changes over and over and keeping whatever makes the lap quicker.
  */
-export class Line {
+export class Line implements Lead {
   n = 0;
   x = new Float32Array(0);
   z = new Float32Array(0);
@@ -99,24 +100,28 @@ export class Pilot {
   at = 0;                                    // the point of the line it is passing
   side = 0;                                  // metres it wants to ride to the right of the line, to get by or to keep clear
   push = 1;                                  // a hand on its back: 1.03 presses on, .95 waits a little
+  end = 0;                                   // how fast it may still be where a way with an end stops, m/s: 0 comes to rest there
+  most = 99;                                 // no faster than this, m/s
   readonly controls: Controls = { steer: 0, throttle: 0, brake: 0, weight: 0 };
-  private line: Line;
+  private line: Lead;
   skill: Skill;
   private r: () => number;
   private drift = 0;
   private aim = 0;
   private lane: number;
 
-  constructor(line: Line, s: Skill, seed: number) { this.line = line; this.skill = s; this.r = rng(seed); this.lane = (this.r() - .5) * 2.4; }
+  constructor(line: Lead, s: Skill, seed: number) { this.line = line; this.skill = s; this.r = rng(seed); this.lane = (this.r() - .5) * 2.4; }
   /** Rides another line from now on. */
-  course(line: Line) { this.line = line; this.at = 0; }
+  course(line: Lead) { this.line = line; this.at = 0; }
+  /** Metres still to go on a way that has an end, more or less. */
+  get left() { return this.line.open ? (this.line.n - 1 - this.at) * STEP : 1e9; }
   find(x: number, z: number) { const l = this.line; let b = 1e9; for (let i = 0; i < l.n; i++) { const d = (l.x[i] - x) ** 2 + (l.z[i] - z) ** 2; if (d < b) { b = d; this.at = i; } } }
 
   /** What the hands do now. `others` are the skis around, this one included. */
   drive(me: Ski, others: Ski[], boats: Boat[], dt: number): Controls {
-    const l = this.line, c = this.controls, V = Math.max(1, Math.hypot(me.vx, me.vz)), n = l.n;
+    const l = this.line, c = this.controls, V = Math.max(1, Math.hypot(me.vx, me.vz)), n = l.n, last = l.open ? n - 1 : 1e9;
     // Along the line: only ever forward, and only as far as the nearest point.
-    for (let k = 0; k < 6; k++) { const j = (this.at + 1) % n; if ((l.x[j] - me.x) ** 2 + (l.z[j] - me.z) ** 2 < (l.x[this.at] - me.x) ** 2 + (l.z[this.at] - me.z) ** 2) this.at = j; else break; }
+    for (let k = 0; k < 6 && this.at < last; k++) { const j = (this.at + 1) % n; if ((l.x[j] - me.x) ** 2 + (l.z[j] - me.z) ** 2 < (l.x[this.at] - me.x) ** 2 + (l.z[this.at] - me.z) ** 2) this.at = j; else break; }
     if ((l.x[this.at] - me.x) ** 2 + (l.z[this.at] - me.z) ** 2 > 45 * 45) this.find(me.x, me.z);
 
     // Nobody rides the same line twice: the aim wanders a little, less for the good ones.
@@ -162,8 +167,9 @@ export class Pilot {
 
     // The fastest each bend ahead allows, brought back to here by how quickly the craft can lose speed.
     const hold = 15.5 * this.skill.grip * this.push, slow = 5.2;
-    let v = 99;
+    let v = this.most;
     for (let k = 0, d = 0; k < 26; k++, d += STEP) {
+      if (this.at + 1 + k >= last) { v = Math.min(v, Math.sqrt(this.end ** 2 + 2 * 3.4 * Math.max(0, Math.hypot(l.x[last] - me.x, l.z[last] - me.z) - 5))); break; }
       const b = Math.abs(l.bend[(this.at + 1 + k) % n]);
       v = Math.min(v, Math.sqrt(hold / Math.max(b, 1e-3) + 2 * slow * Math.max(0, d - 3)));
     }
