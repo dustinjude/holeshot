@@ -9,3 +9,6 @@ netlify/lib/refs/
 .netlify
 models/people-lod/
 dist/models/people-lod/
+
+# The new game's own build output
+miami/dist/

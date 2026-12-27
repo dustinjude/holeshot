@@ -1,0 +1,110 @@
+{
+ "half": [
+  2450,
+  2300
+ ],
+ "credit": "© OpenStreetMap contributors, Overture Maps Foundation. Available under the Open Database License. Data from TomTom. Water depth: NOAA. Tower heights: USGS.",
+ "depth": {
+  "median": 3.32,
+  "under 1.5 m": 0.098,
+  "over 8 m": 0.13
+ },
+ "grid": [
+  1960,
+  1840,
+  2.5
+ ],
+ "reach grid": [
+  245,
+  230,
+  20.0
+ ],
+ "estate islands": 8,
+ "buildings": {
+  "blocks": 4046,
+  "corners": 33311,
+  "over 35 m": 529,
+  "over 100 m": 168,
+  "tallest": 251.3,
+  "measured by lidar": 505
+ },
+ "estates": 246,
+ "ground grid": [
+  1960,
+  1840,
+  2.5
+ ],
+ "land": {
+  "corners": 17330,
+  "triangles": 17128,
+  "edges": 2317,
+  "beach km": 5.23
+ },
+ "bridges": {
+  "count": 44,
+  "longest": [
+   [
+    96,
+    7,
+    4.6,
+    "residential"
+   ],
+   [
+    124,
+    11.7,
+    4.6,
+    "residential"
+   ],
+   [
+    154,
+    21.1,
+    12,
+    "motorway"
+   ],
+   [
+    159,
+    22.9,
+    12,
+    "motorway"
+   ],
+   [
+    208,
+    30,
+    12,
+    "primary"
+   ],
+   [
+    301,
+    30,
+    15.5,
+    "motorway"
+   ],
+   [
+    304,
+    10,
+    15.5,
+    "secondary"
+   ],
+   [
+    308,
+    22.8,
+    15.5,
+    "motorway"
+   ],
+   [
+    321,
+    25.0,
+    15.5,
+    "trunk"
+   ],
+   [
+    519,
+    17.6,
+    15.5,
+    "primary"
+   ]
+  ]
+ },
+ "piers": 135,
+ "trees": 3500
+}

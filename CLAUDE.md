@@ -10,14 +10,16 @@ Performance), who plays on an iPhone 18 Pro Max and judges the game there.
 Keep replies short and mobile-friendly: he reads them on his phone. Lead with the answer. Always say what you
 checked and what you couldn't check.
 
-## Where the project is going (5 Dec 2026)
+## Where the project is going (27 Dec 2026)
 
-Dustin wants one new game built from two: Plate One (this repo's story game, live at `/t/`) and a third-person open-world
-version another assistant built for him (`reference/gemini-v2/`, source only, not built here). The plan is
-`docs/next/DESIGN.md` (the idea) and `docs/next/PLAN.md` (the build plan, what was checked first, the order and the rough
-costs): a walkable 3D Miami with the player on screen, this repo's racing logic and written season kept, a
-report button that saves the last 30 seconds, scenes approved as stills first. Step 0 is one race redrawn by a new renderer at `/n/`, then the opening hour as a slice; nothing is built until he says go. Plate One's
-own build (`plate-one-engine`) is paused. He wants usage kept low: one builder at a time.
+Dustin asked for **a complete rebuild**: "I'm not feeling the game right now." What put him off was the riding and how it looks. The new game is open-world Miami first
+(free roam on the water and on foot, where races, money and trouble come to you), with the real crew as racers, the garage and tuning, the race season, and new
+fictional people with more depth. It is being built in **`miami/`**, a folder of its own that shares nothing with the old game: read `miami/docs/BUILD.md` before
+touching it. Everything else in this repo is the old game, still live and parked unless he asks for it. `miami/` is not part of `npm run build` and nothing in it is live;
+he tries it on a private page first, and only he decides when it replaces anything.
+
+Before that (5 Dec 2026) the plan was to merge Plate One with a third-person open-world version another assistant had built (`reference/gemini-v2/`, `docs/next/`); the
+3D Miami at `/n/` came out of it.
 
 ## Commands
 
