@@ -87,6 +87,14 @@ export class Script extends Things {
     b.docks.stay = true; this.after(() => { b.docks.stay = false; });
     while (b.docks.going) yield;
   }
+  /** Behind the dark picture of a new day: he is at his dock when it clears. */
+  *wake(): Play {
+    const b = this.b;
+    yield* this.pause(.7);
+    if (b.docks.tied?.key !== 'home') { b.docks.tie(DOCKS[0]); b.face.snap(); }
+    yield* this.home();
+    yield* this.pause(1.6);
+  }
   /** Shows a still and waits for the answer: the `to` of what was tapped, '' if there was nothing to answer. */
   *scene(s: Scene): Play<string> {
     const v = this.b.voice, o = this.b.face.scene(s);

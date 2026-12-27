@@ -4,7 +4,7 @@ import { TICK } from '../core/sea.ts';
 import { LOOKS } from '../gfx/skis/looks.ts';
 import { type Bay, type Board } from './bay.ts';
 import { COURSES, type Course } from './courses.ts';
-import { Crew, type Cue } from './crew.ts';
+import { Crew, type Cue, type Row } from './crew.ts';
 import { clock, Lap } from './lap.ts';
 import { type Script } from './script.ts';
 
@@ -18,11 +18,13 @@ export class Racing {
   over = 0;                                   // seconds the course stays closed to boats after a race
   private bay: Bay;
   private stood = 0; private asked = false;
+  /** Who hears how a race ended, instead of the table being shown: the rows, or nothing if he left the course. Set by whoever holds a meeting (story/saturday.ts), for one race. */
+  then: ((rows: Row[] | null) => void) | null = null;
 
   constructor(bay: Bay) {
     const s = bay.sim;
     this.bay = bay;
-    this.crew = new Crew({ me: s.me, boats: s.traffic.boats, add: (i, hands) => s.rival(0, 0, 0, 0, Math.max(1, LOOKS.findIndex(l => l.name === CREW[i - 1])), hands), rest: (q, on) => s.rest(q, on) }, COURSES[0], CREW);
+    this.crew = new Crew({ me: s.me, boats: s.traffic.boats, add: (name, hands) => s.rival(0, 0, 0, 0, Math.max(1, LOOKS.findIndex(l => l.name === name)), hands), rest: (q, on) => s.rest(q, on) }, COURSES[0], CREW);
     this.crew.pace = bay.save.pace;
   }
   get on() { return this.crew.state !== 'practice'; }
@@ -36,15 +38,15 @@ export class Racing {
     this.bay.sim.floats = [...list, ...this.bay.sim.traffic.marks];
     this.bay.face.buoys(list, { ...this.crew.box });
   }
-  /** Everybody to the start line of a course, or of the last one again. */
-  race(k = this.chosen.key) {
+  /** Everybody to the start line of a course, or of the last one again. `order`: who gets the best gate, the next best and so on; left out, they are drawn. */
+  race(k = this.chosen.key, order: string[] = []) {
     const b = this.bay;
     this.course(COURSES.find(c => c.key === k) ?? COURSES[0]);
-    this.crew.pace = b.save.pace; b.sim.traffic.clear(this.crew.line, true); this.crew.grid(Date.now() % 1e9 | 0);
+    this.crew.pace = b.save.pace; b.sim.traffic.clear(this.crew.line, true); this.crew.grid(Date.now() % 1e9 | 0, order);
     b.face.snap(); b.face.lineUp(); b.sim.traffic.fill();
   }
   /** Back to riding laps, wherever they are. */
-  stop() { if (this.on) this.crew.practice(); this.lap.reset(); }
+  stop() { if (this.on) this.crew.practice(); this.then = null; this.lap.reset(); }
 
   tick(dt: number, throttle: number) {
     const b = this.bay, c = this.crew;
@@ -92,13 +94,15 @@ export class Racing {
       case 'place': f.flash(q.up); if (q.up) f.note(1047, .12, .7); break;
       case 'sprint': f.note(660, .14); f.note(880, .22, 1, .1); f.say(q.name, `First to the ${q.buoy.turn < 0 ? 'red' : 'yellow'} buoy`, 2); break;
       case 'first': f.note(q.me ? 1175 : 330, .3); if (q.me) f.note(1568, .4, 1, .1); f.say(q.me ? 'First' : `${q.name} was first`, '', 1.8); break;
-      case 'left': f.say('Out of the race', 'You left the course', 2.6); break;
+      case 'left': { const t = this.then; this.then = null; f.say('Out of the race', 'You left the course', 2.6); t?.(null); break; }
       case 'finish': {
         const r = c.results(), i = r.findIndex(a => a.me);
         this.bay.law.end(); this.over = 3; save.pace = c.pace; if (!i) save.wins++;
         this.best(r[i].best); this.bay.keep();
         for (const [n, at] of i ? [[784, 0], [988, .14]] : [[784, 0], [988, .14], [1319, .28]]) f.note(n, .35, 1.1, at);
         f.say(i ? nth(i + 1) : 'You won', '', 1.6);
+        const t = this.then; this.then = null;
+        if (t) { t(r); break; }
         this.bay.play(function* (this: Racing, s: Script) {
           yield* s.pause(1.5);
           if (!this.on) f.table(nth(i + 1), i ? `${r[i].gap.toFixed(2)} s behind ${r[0].name}` : `Won by ${r[1].gap.toFixed(2)} s`, r.map(a => ({ place: nth(a.place), name: a.name, time: a.place === 1 ? clock(a.time) : `+${a.gap.toFixed(2)}`, me: a.me })));

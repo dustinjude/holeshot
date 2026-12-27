@@ -31,7 +31,8 @@ export class Week {
   private script: Script | null = null;
   constructor(bay: Bay) { this.bay = bay; }
   get on() { return !!this.now; }
-  get quiet() { return !!this.now?.quiet; }
+  /** The patrol and everything else keeps away. A beat begins as it says; its script can change it on the way. */
+  quiet = false;
   /** The beat the week has come to, played or waiting. */
   get due() { return BEATS.find(q => q.key === this.bay.save.step) ?? null; }
 
@@ -51,10 +52,10 @@ export class Week {
   }
   private play(q: Beat) {
     const b = this.bay, s = this.script = new Script(b);
-    this.now = q; b.acts.hold = true;
+    this.now = q; this.quiet = !!q.quiet; b.acts.hold = true;
     s.start(() => q.play(s, b), whole => {
       if (this.script !== s) return;
-      this.now = this.script = null; b.acts.hold = false;
+      this.now = this.script = null; this.quiet = b.acts.hold = false;
       // A beat with a mistake in it is passed over: he must never be stuck in one.
       if (whole || s.broke) this.to(q.next?.(b) ?? BEATS[BEATS.indexOf(q) + 1]?.key ?? 'done');
     });
@@ -63,7 +64,7 @@ export class Week {
   cut() {
     const s = this.script, q = this.now;
     if (!s || !q) return;
-    this.now = this.script = null; this.bay.acts.hold = false; s.cut(); this.bay.voice.stop();
+    this.now = this.script = null; this.quiet = this.bay.acts.hold = false; s.cut(); this.bay.voice.stop();
     if (q.once) this.to(q.next?.(this.bay) ?? BEATS[BEATS.indexOf(q) + 1]?.key ?? 'done');
   }
 }

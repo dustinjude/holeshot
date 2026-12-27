@@ -11,6 +11,7 @@ import { Docks } from './docks.ts';
 import { Director } from './director.ts';
 import { ACTS } from './acts/all.ts';
 import { Feats } from './feats.ts';
+import { paint } from './gaps.ts';
 import { Law } from './law.ts';
 import { type RaceBuoy } from '../gfx/boats.ts';
 import { PLACES } from './places.ts';
@@ -37,8 +38,8 @@ export type Heard = 'howl' | 'engine' | 'tender' | 'diesel' | 'party' | 'horn' |
 export interface Noise { stop(): void }
 /** A scene that is on the screen. */
 export interface Open { readonly answer: string | null; shut(): void }
-/** Two runs down the strip on one card: the number, what it was, and both as lines. `before` is null the first time. */
-export interface Card { big: string; small: string; now: Pull; before: Pull | null }
+/** Two runs down the strip on one card: the number, what it was, what was changed in between (or what went wrong), and both as lines. `before` is null if there is nothing to compare it with. */
+export interface Card { big: string; small: string; what: string; now: Pull; before: Pull | null }
 /** The wall of the shed, with an outline for every part. `answer` of the open wall is the key of what was tapped, '' to go. */
 export interface Peg { key: string; name: string; about: string; is: 'on' | 'has' | 'buy' | 'dear'; costs?: number }
 export interface Wall { pegs: Peg[]; line: string }
@@ -62,8 +63,8 @@ export interface Face extends Speaker {
   wall(w: Wall): Open;
   /** Plays this song on the radio from its beginning; '' lets the radio choose again. */
   song(key: string): void;
-  /** The table after a race. */
-  table(title: string, small: string, rows: Entry[]): void;
+  /** The table after a race. `again` false: it cannot be raced again, he can only go on. */
+  table(title: string, small: string, rows: Entry[], again?: boolean): void;
   /** Lays other buoys and another start line. */
   buoys(list: RaceBuoy[], start: { x: number; z: number; yaw: number }): void;
   /** Takes the camera away from behind the ski, or gives it back (null), gliding for so many seconds. */
@@ -155,7 +156,7 @@ export class Bay {
     const [x, z, yaw] = this.save.at ?? [NaN, NaN, NaN], w = this.sim.world;
     this.place(this.save.at ? 'downtown' : 'port');
     if ([x, z, yaw].every(Number.isFinite) && w.open(x, z)) this.put(x, z, yaw);
-    this.acts.visit(); this.sim.traffic.fill();
+    this.acts.visit(); this.sim.traffic.fill(); paint(this);
   }
   /** Breaks off whatever is going on. */
   stop() { this.held = 0; this.acts.end(); this.week.cut(); this.law.end(); this.racing.stop(); this.voice.stop(); if (this.docks.tied) this.docks.cast(); this.face.shut(); }
@@ -176,7 +177,7 @@ export class Bay {
     this.stop(); restart(this.save); this.fit();
     for (const k of Object.keys(this.out)) delete this.out[k];
     if (this.light !== l) this.face.light(this.light);
-    this.place('port'); this.sim.traffic.fill();
+    this.place('port'); this.sim.traffic.fill(); paint(this);
   }
   /** Remembers where the ski is, so that closing the page anywhere picks up on the water there. */
   here() {
@@ -206,7 +207,8 @@ export class Bay {
   private watch() {
     const f = this.racing.on || this.docks.tied || this.strip.on ? null : this.feats.tick(this.me, TICK), s = this.save;
     if (f?.kind === 'run') { this.face.say(`20 to 65 in ${f.time.toFixed(2)} s`, f.best ? 'Your best' : `Best ${this.feats.run.toFixed(2)}`, 3.4); if (f.best) { s.run = f.time; this.keep(); } }
-    if (f?.kind === 'air' && !this.acts.on) { this.face.say(`${f.time.toFixed(1)} s of air`, f.best && f.time > .8 ? 'Your longest' : '', 2); if (f.best) { s.air = f.time; this.keep(); } }
+    if (f?.kind === 'air' && !this.acts.on && (f.time > .9 || (f.best && f.time > .8))) { this.face.say(`${f.time.toFixed(1)} s of air`, f.best && f.time > .8 ? 'Your longest' : '', 2); }
+    if (f?.kind === 'air' && f.best) { s.air = f.time; this.keep(); }
   }
   /** The corner of the screen. */
   board(): Board { return (this.law.on ? this.law.board() : null) ?? this.racing.board() ?? this.acts.board() ?? this.strip.board() ?? { clock: '', under: '' }; }

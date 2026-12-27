@@ -8,7 +8,9 @@ export interface Somebody {
 /** What each part of the week is called in the menu. */
 export const PARTS: Record<string, string> = {
   start: 'Thursday, the first ride', crew: 'Thursday, the crew', round: 'Thursday, an engine with nobody at it', grey: 'Thursday, the grey boat', home: 'Thursday, home',
-  dusk: 'Thursday, the strip', ship: 'Thursday, the ship leaves', nine: 'Thursday, home for the night', done: 'The story stops here for now. The bay is yours.',
+  dusk: 'Thursday, the strip', ship: 'Thursday, the ship leaves', nine: 'Thursday, home for the night',
+  friday: 'Friday night', white: 'Friday night, the white boat', midnight: 'Friday, midnight', 'moto-1': 'Saturday, moto 1', 'moto-2': 'Saturday, moto 2', blanket: 'Saturday night',
+  eggs: 'Sunday morning', sheet: 'Sunday evening', done: 'The story stops here for now. The bay is yours.',
 };
 export const PEOPLE: Record<string, Somebody> = {
   kesia: { name: 'Kesia', before: 'Yellow ski', hue: '#ffd76a' },

@@ -59,7 +59,7 @@ export class Page implements Face {
   wall(w: Wall): Open { return this.pegs.open(w); }
   card(c: Card | null) { this.cards.show(c); }
   song(key: string) { this.station.play(key); }
-  table(title: string, small: string, rows: Entry[]) { this.ui.results(title, small, rows); }
+  table(title: string, small: string, rows: Entry[], again = true) { this.ui.results(title, small, rows, again); }
   shut() { this.ui.shut(); this.still.shut(); this.pegs.shut(); this.cards.show(null); }
   get reading() { return this.ui.reading || this.still.on || this.pegs.on; }
 

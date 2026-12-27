@@ -153,10 +153,10 @@ export class UI {
   open(on: boolean) { this.sheet.classList.toggle('off', !on); if (on) { this.sheet.scrollTop = 0; this.state.textContent = this.wants.report(); this.where.textContent = this.wants.story(); } this.wants.pause(on); }
 
   /** The table after a race. */
-  results(title: string, small: string, rows: Line[]) {
+  results(title: string, small: string, rows: Line[], again = true) {
     const shut = () => this.shut();
     this.card.replaceChildren(make('h2', {}, title), make('p', {}, small), make('table', {}, make('tbody', {}, ...rows.map(r => make('tr', { className: r.me ? 'me' : '' }, make('td', {}, r.place), make('th', { scope: 'row' }, r.name), make('td', {}, r.time))))),
-      make('div', { className: 'row' }, make('button', { className: 'go', on: { click: () => { shut(); this.wants.race(); } } }, 'Race again'), make('button', { className: 'plain', on: { click: shut } }, 'Ride on')));
+      make('div', { className: 'row' }, ...(again ? [make('button', { className: 'go', on: { click: () => { shut(); this.wants.race(); } } }, 'Race again')] : []), make('button', { className: again ? 'plain' : 'go', on: { click: shut } }, 'Ride on')));
     this.card.classList.remove('off');
     this.ride.classList.add('read');
   }

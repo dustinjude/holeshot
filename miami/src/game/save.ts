@@ -32,6 +32,8 @@ export interface Save {
   fit: Fit; parts: string[]; pulls: Pull[];
   // Saturday
   pace: number; points: Record<string, number>;
+  /** The motos of the meeting that is on: the names from first to last. */
+  motos: string[][];
 }
 export const fresh = (): Save => ({
   feel: 'race', scheme: 'thumbs', sound: true, radio: true, dials: {}, hour: '',
@@ -40,7 +42,7 @@ export const fresh = (): Save => ({
   cash: 300, carry: 0, owes: { ski: { left: 1800, by: 'mon', missed: 3 } },
   deeds: {}, met: [], acts: {}, marks: {}, outs: {},
   fit: { gap: 12 }, parts: ['wheel0', 'wheel-1', 'plate0'], pulls: [],
-  pace: .3, points: {},
+  pace: .3, points: {}, motos: [],
 });
 
 const KEEP = 'miami.week1', BEFORE = 'miami.ride1';   // the first test version kept only his choices and bests: those are taken over

@@ -29,7 +29,8 @@ export type Cue =
 export interface Row { place: number; name: string; me: boolean; time: number; gap: number; best: number; late: number }
 
 /** What the crew needs from the game: the player's ski, a way to put another one on the water, and the boats to keep clear of. */
-export interface Water { me: Ski; boats: Boat[]; add(look: number, hands: (s: Ski, dt: number) => Controls): Ski; rest(s: Ski, on: boolean): void }
+export interface Water { me: Ski; boats: Boat[]; add(name: string, hands: Hands): Ski; rest(s: Ski, on: boolean): void }
+export type Hands = (s: Ski, dt: number) => Controls;
 
 const STILL: Controls = { steer: 0, throttle: 0, brake: 0, weight: 0 };
 
@@ -43,6 +44,7 @@ export class Crew {
   t = 0;                                     // seconds since the green; below zero, how long until it
   pace = .3;                                 // how fast the crew goes: 0 to 1
   private w: Water;
+  private c!: Course;
   private lines = new Map<string, { buoys: Buoy[]; line: Line }>();
   private r = rng(1);
   private slots: { x: number; z: number }[] = [];
@@ -66,7 +68,7 @@ export class Crew {
     this.w = w; this.course(course);
     this.me = this.racer('You', true, w.me, null); this.all.push(this.me);
     names.forEach((name, i) => {
-      const it = {} as Racer, ski = w.add(i + 1, (s, dt) => this.hands(it, s, dt));
+      const it = {} as Racer, ski = w.add(name, (s, dt) => this.hands(it, s, dt));
       Object.assign(it, this.racer(name, false, ski, new Pilot(this.line, skill(.4, () => .5), 11 + i * 7)));
       this.all.push(it);
     });
@@ -77,12 +79,21 @@ export class Crew {
   course(c: Course) {
     let k = this.lines.get(c.key);
     if (!k) { const buoys = new Lap(c.line).buoys; this.lines.set(c.key, k = { buoys, line: new Line(buoys) }); }
+    this.c = c;
     if (k.line === this.line) return;
     this.buoys = k.buoys; this.line = k.line; this.laps = c.laps; this.sprint = null;
     const b = this.buoys[0], p = this.buoys[this.buoys.length - 1], l = Math.hypot(b.x - p.x, b.z - p.z), ux = (b.x - p.x) / l, uz = (b.z - p.z) / l;
     this.box = { x: b.x + b.gx * 9 - ux * RUNUP, z: b.z + b.gz * 9 - uz * RUNUP, yaw: Math.atan2(uz, ux) };
     for (const a of this.all) { a.lap = new Lap(c.line); if (a.pilot) a.pilot.course(k.line); }
   }
+  /** Somebody who is not in the crew rides along in the races: Kesia, on Saturday. `make` puts the ski on the water. They are out again with part(). */
+  guest(name: string, make: (hands: Hands) => Ski) {
+    const it = {} as Racer, i = this.all.length;
+    Object.assign(it, this.racer(name, false, make((s, dt) => this.hands(it, s, dt)), new Pilot(this.line, skill(this.pace, () => .5), 11 + i * 7)));
+    it.lap = new Lap(this.c.line); this.all.push(it); this.skis = this.all.map(a => a.ski);
+    return it;
+  }
+  part(name: string) { const i = this.all.findIndex(a => !a.me && a.name === name); if (i > 0) this.all.splice(i, 1); this.skis = this.all.map(a => a.ski); }
   private racer(name: string, me: boolean, ski: Ski, pilot: Pilot | null): Racer { return { name, me, ski, pilot, lap: new Lap(), passed: 0, far: 0, extra: 0, time: 0, best: 0, goes: 0, place: 1 }; }
 
   /** Everybody goes back to riding laps. `spread` puts them round the course; otherwise they carry on from where they are. */
@@ -97,14 +108,20 @@ export class Crew {
     });
   }
 
-  /** Six on the line. The player gets one of the four inner places, everybody else the ones that are left. */
-  grid(seed: number) {
+  /** Everybody on the line. The player gets one of the inner places, everybody else the ones that are left. With `order`, names from first to last, the first has the pick of the
+   *  places: the one with the straightest way to the first buoy, and so on. */
+  grid(seed: number, order: string[] = []) {
     const r = this.r = rng(this.seed = seed), n = this.all.length, { x, z, yaw } = this.box;
     this.head = yaw; this.sprint = null;
     this.slots = this.all.map((_, i) => { const o = (i - (n - 1) / 2) * ROW; return { x: x - Math.sin(yaw) * o, z: z + Math.cos(yaw) * o }; });
-    const order = [...this.slots.keys()].filter(i => i > 0 && i < n - 1), mine = order[Math.floor(r() * order.length)], rest = [...this.slots.keys()].filter(i => i !== mine);
+    const inner = [...this.slots.keys()].filter(i => i > 0 && i < n - 1), mine = inner[Math.floor(r() * inner.length)], rest = [...this.slots.keys()].filter(i => i !== mine);
     for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; }
-    this.slots = [this.slots[mine], ...rest.map(i => this.slots[i])];
+    const drawn = [this.slots[mine], ...rest.map(i => this.slots[i])];
+    if (order.length) {
+      // The way past the first buoy lies 9 m to its side, in the middle of the line: from there outwards the places get worse.
+      const best = [...this.slots].sort((a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z)), by = [...this.all].sort((a, b) => (order.indexOf(a.name) + 1 || 99) - (order.indexOf(b.name) + 1 || 99));
+      this.slots = this.all.map(a => best[by.indexOf(a)]);
+    } else this.slots = drawn;
     // Who is quick today is drawn afresh for every race: it says nothing about anybody.
     const form = [-.13, -.06, 0, .05, .11, .02, -.03, .08, -.1].slice(0, n - 1);
     for (let i = form.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [form[i], form[j]] = [form[j], form[i]]; }

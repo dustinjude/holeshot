@@ -115,7 +115,7 @@ export const THURSDAY: Beat[] = [
     *play(s, b) {
       const white = s.boat('cruiser', -640, -235, 0);
       white.along(new Rail([[-640, -235], [-470, -176], [-250, -96], [-60, -40], [140, 40]]), 13);
-      s.out('renan', white.b);
+      s.out('renan', white.b); b.meet('renan');
       const radio = function* (): Play { yield* s.pause(9); yield* s.tell(['r-friday']); };
       yield* s.all(act(s, b, 'ship', { story: true }, 260), radio());
       yield* s.pause(4);
