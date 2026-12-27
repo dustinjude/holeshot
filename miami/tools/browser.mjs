@@ -1,9 +1,9 @@
 // One headless browser on one copy of the test server, for every tool that needs to look at a page.
-// Two may run at a time on this machine, which is what its four cores keep busy; the rest wait for one of the two places.
+// Two may run at a time on this machine, which is what its four cores keep busy; the rest wait for one of the two places, and for enough memory.
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { dirname, extname, join } from 'node:path';
-import { closeSync, createReadStream, existsSync, openSync, readFileSync, statSync, unlinkSync, writeSync } from 'node:fs';
+import { closeSync, createReadStream, existsSync, openSync, readdirSync, readFileSync, statSync, unlinkSync, writeSync } from 'node:fs';
 import { createServer as http } from 'node:http';
 import { tmpdir } from 'node:os';
 
@@ -22,11 +22,18 @@ function take(place) {
     return false;
   }
 }
+/** Megabytes that everything running here together may still take. The songs and pictures made on this machine can take most of it, and whoever goes over the limit is stopped. */
+function room() {
+  try {
+    const pages = readdirSync('/proc').filter(p => /^\d+$/.test(p)).reduce((n, p) => { try { return n + Number(readFileSync(`/proc/${p}/statm`, 'utf8').split(' ')[1]) - Number(readFileSync(`/proc/${p}/statm`, 'utf8').split(' ')[2]); } catch { return n; } }, 0);
+    return 13600 - pages * 4096 / 1e6;
+  } catch { return 1e9; }
+}
 async function lock() {
   const since = Date.now();
   let mine;
-  while (!(mine = [...PLACES].reverse().find(take))) {
-    if (Date.now() - since > 15 * 60e3) throw new Error('waited 15 minutes for a place');
+  while (room() < 3000 || !(mine = [...PLACES].reverse().find(take))) {
+    if (Date.now() - since > 25 * 60e3) throw new Error('waited 25 minutes for a place');
     await new Promise(r => setTimeout(r, 300));
   }
   const free = () => { try { if (readFileSync(mine, 'utf8') === String(process.pid)) unlinkSync(mine); } catch { /* fine */ } };
