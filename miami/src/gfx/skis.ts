@@ -124,6 +124,9 @@ export function makeSkis(): Part {
         o.late += v.dt;
         if (--o.due <= 0 || o.late > 0.2) {
           o.rider.update(c, o.late);
+          const bones = o.man.skeleton.boneTexture!; // handed over now, not in the middle of the main pass
+          bones.needsUpdate = true;
+          v.stage.r.initTexture(bones);
           o.due = away > 220 ? 6 : away > 90 ? 3 : away > FAR ? 2 : 1;
           o.late = 0;
         }

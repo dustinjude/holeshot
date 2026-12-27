@@ -217,7 +217,8 @@ export function makeWater(sea: Sea, world: World): Part & { wakes: WakeMap; unif
   let patch = -1, fine = -1; const d = new THREE.Vector3(), p = new THREE.Vector3();
   return {
     name: 'water', object: mesh, wakes: wm, uniforms: u, ready,
-    before(v) { wm.draw(v); },
+    // The moving pictures are handed over here, before the first pass. Left to the library they go up in the middle of the main one, which a phone then has to put away and fetch back.
+    before(v) { for (const t of [u.tLongA, u.tMidA, u.tLongT, u.tMidT, u.tFineT, u.tPatch]) v.stage.r.initTexture(t.value); wm.draw(v); },
     update(v: View) {
       for (const t of [u.tLongA, u.tMidA, u.tLongT, u.tMidT]) t.value.needsUpdate = true;
       if (patch !== sea.patchStamp) { patch = sea.patchStamp; u.tPatch.value.needsUpdate = true; }

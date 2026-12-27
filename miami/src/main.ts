@@ -229,7 +229,7 @@ function frame(now: number) {
   if (dt > .25) dt = TICK;
   meter.add(dt * 1000);
   // Screens that run at sixty get exactly one tick a picture: the small jitter of the clock must not turn into none, then two.
-  if (Math.abs(dt - TICK) < .004) dt = TICK; else if (Math.abs(dt - TICK / 2) < .002) dt = TICK / 2;
+  if (Math.abs(dt - TICK) < .004) dt = TICK; else if (Math.abs(dt - TICK / 2) < .002) dt = TICK / 2; else if (Math.abs(dt - TICK * 2) < .004) dt = TICK * 2; // the last is Low Power Mode
   if (paused) { if (dirty || app.stage.stale) { dirty = false; app.draw(TICK); } sound.update(app, dt, 1); return; } // the sky of another hour arrives a moment after it was picked
   owed += dt;
   let n = 0;
@@ -279,7 +279,7 @@ unpack();
   // The water needs a few seconds to settle, and the graphics card has to build its programs: both happen behind the cover.
   for (let i = 0; i < 90; i++) app.tick();
   await app.stage.r.compileAsync(app.stage.scene, app.stage.cam);
-  app.draw(TICK); ui.progress(1);
+  app.draw(TICK); app.draw(TICK); ui.progress(1);                                      // twice: some programs are first needed in the second picture
   document.addEventListener('visibilitychange', () => { if (document.hidden) { sound.rest(); here(); } else { sound.wake(); last = performance.now(); if (riding) awake(); } });
   setInterval(here, 10e3);
   // The phone may take the graphics back when it is short of memory, and usually gives them again a moment later. The ride waits meanwhile.

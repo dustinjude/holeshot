@@ -128,7 +128,7 @@ void main(){ vec2 u=vP.xy; u.x+=(noise2(vP.xy*vec2(2.3,1.1))-.5)*.35; vec4 p=tex
     float rim=1.-smoothstep(th+.05,th+.30,f),near=smoothstep(.7,2.2,vQ.y)*smoothstep(0.,.05,vEnds.y);
   vec3 v=normalize(vRay),n=vN*(dot(vN,v)>0.?-1.:1.); vec2 g=(p.gb-.5)*1.5+(q.gb-.5)*.9; vec3 side=normalize(cross(vT,vN));
     n=normalize(n+(side*g.x+vT*g.y)*(.9-.35*vQ.x));
-  float w=clamp(vQ.x+rim*.28+age*age*.85+smoothstep(.6,.95,f)*.25,0.,1.),F=.03+.97*pow(1.-abs(dot(n,v)),5.),thick=smoothstep(th,th+.6,f);
+  float w=clamp(vQ.x+rim*.28+age*age*.85+smoothstep(.6,.95,f)*.25,0.,1.),F=.03+.97*pow(1.-min(abs(dot(n,v)),1.),5.),thick=smoothstep(th,th+.6,f);
   vec3 h=normalize(uSun-v); float gl=pow(max(dot(n,h),0.),140.)*7.+pow(max(dot(n,h),0.),24.)*.5; vec3 R=reflect(v,n); R.y=abs(R.y);
   vec3 glass=skyAt(R,2.5)*F+vec3(.10,.20,.19)*(vTop+vSun*(.35+onward(dot(v,uSun))*1.4)); float ga=clamp(.20+F*.8,0.,.85);
   vec3 c=mix(glass/ max(ga,.2)*.55,white(n,thick*.9,mix(.45,1.,q.r)),w); float a=film*mix(ga,mix(.42,.93,thick),w)*near; vec4 o=done(c,a);

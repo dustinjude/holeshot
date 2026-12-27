@@ -35,7 +35,7 @@ interface Seen { b: Boat; id: number; kind: string; at: number; large: boolean; 
 interface Still { f: Float; look: string; at: number; now: number; yaw: number; y: number; lx: number; lz: number; px: number; pz: number; paint: number; rides: boolean; far: number; lamp: Rgb }
 
 export function makeBoats(): BoatsPart {
-  const G = new THREE.Group(), mat = boatMaterial(), dark = shadeMaterial();
+  const G = new THREE.Group(), mat = boatMaterial(), dark = shadeMaterial(), wide = new THREE.PerspectiveCamera();
   const seen: Seen[] = [], known = new Map<Boat, Seen>();
   const posts: Still[] = [];
   let laid: Still[] = [], bent: RaceBuoy[] | null = null, gate: Still[] = [], line: Start | null = null;
@@ -240,6 +240,13 @@ export function makeBoats(): BoatsPart {
       for (const s of posts) standing(s, v, night);
       for (const s of laid) standing(s, v, night);
       for (const s of gate) standing(s, v, night);
+      // One list of boats for every pass of this picture, made here for a view wider than the picture's. Left alone, the library makes a new one for each camera and hands it over
+      // in the middle of the main pass, which a phone then has to put away and fetch back.
+      wide.copy(v.cam, false); wide.fov = Math.min(140, v.cam.fov * 1.6); wide.updateProjectionMatrix();
+      for (const b of [small, big]) {
+        b.perObjectFrustumCulled = true; b.onBeforeRender(v.stage.r, v.stage.scene, wide, b.geometry, mat, null!); b.perObjectFrustumCulled = false;
+        v.stage.r.initTexture((b as unknown as { _colorsTexture: THREE.Texture })._colorsTexture);
+      }
       glowG.setDrawRange(0, lamps); glow.visible = lamps > 0;
       if (lamps) {
         glowM.uniforms.uPx.value = U.uPrevUV.value.y * v.stage.rt.height / 2 / half;

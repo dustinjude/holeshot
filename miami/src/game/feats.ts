@@ -13,7 +13,7 @@ export class Feats {
 
   tick(c: Craft, dt: number): Feat | null {
     let news: Feat | null = null;
-    if (c.speed - this.was > 2) this.t = -1;                 // it was put somewhere else, not ridden there
+    if (Math.abs(c.speed - this.was) > 6) { this.t = -1; this.up = 0; this.was = c.speed; return null; } // it was put somewhere else, not ridden there
     // The clock starts as the needle passes 20 with the throttle open, and stops for good if it is let go.
     if (this.was < FROM && c.speed >= FROM && c.throttle > .6) this.t = 0;
     else if (this.t >= 0) {

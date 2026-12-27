@@ -60,7 +60,7 @@ void main(){
   n=normalize(mix(n,tilt(n,vW,dFdx(m.a)*mix(.035,.11,sandy),dFdy(m.a)*mix(.035,.11,sandy)),near)); float sun=max(dot(n,uSun),0.);
     if(sun>0.) sun*=sunPast(vW,n)*sunNear(vW,n);
   vec3 c=m.rgb*(skyDiffuse(n)+uSunCol*sun+lamps(vW,n));
-  if(wet>.02){ vec3 u=normalize(mix(n,vec3(0.,1.,0.),.6)); float f=(.025+.6*pow(1.-max(dot(u,-v),0.),5.))*wet; vec3 r=reflect(v,u);
+  if(wet>.02){ vec3 u=normalize(mix(n,vec3(0.,1.,0.),.6)); float f=(.025+.6*pow(1.-clamp(dot(u,-v),0.,1.),5.))*wet; vec3 r=reflect(v,u);
       r.y=abs(r.y); c=c*(1.-f)+f*textureLod(tEnv,r,1.5).rgb+uSunCol*sun*f*pow(max(dot(r,uSun),0.),220.)*8.; }
   gl_FragColor=vec4(haze(c,vW),1.); }`;
 

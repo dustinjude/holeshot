@@ -80,10 +80,12 @@ export function makeLens() {
       geo.instanceCount = live; if (live) buf.needsUpdate = true;
     },
     draw(v: View) {
-      if (!live) { v.stage.lens = null; return; } const r = v.stage.r, w = max(16, Math.round(HIGH * min(2, v.cam.aspect)));
+      if (!live && rt) { v.stage.lens = null; return; }
+      if (!live) geo.instanceCount = 1;           // the very first picture, behind the cover: one drop of no size, so that nothing has to be built at the first splash
+      const r = v.stage.r, w = max(16, Math.round(HIGH * min(2, v.cam.aspect)));
         rt ??= new THREE.WebGLRenderTarget(w, HIGH, { depthBuffer: false, generateMipmaps: false }); if (rt.width !== w) rt.setSize(w, HIGH);
       r.getClearColor(was); const a = r.getClearAlpha(); r.setRenderTarget(rt); r.setClearColor(flat, 1); r.clear(true, false, false); r.render(scene, cam);
-        r.setClearColor(was, a); r.setRenderTarget(null); v.stage.lens = rt.texture;
+        r.setClearColor(was, a); r.setRenderTarget(null); v.stage.lens = live ? rt.texture : null;
     },
   };
 }

@@ -42,9 +42,8 @@ class Bones extends THREE.Skeleton {
     this.computeBoneTexture();
     for (let i = 0; i < BONES.length; i++) for (let k = 0; k < 4; k++) this.boneMatrices![i * 16 + k * 5] = 1;
   }
-  override update() {
-    if (this.boneTexture) this.boneTexture.needsUpdate = true;
-  }
+  /** The library calls this for every pass of a picture. The bones go to the graphics chip once, from skis.ts, when the rider has been posed. */
+  override update() {}
 }
 
 export interface Body {

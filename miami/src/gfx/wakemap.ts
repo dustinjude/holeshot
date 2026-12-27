@@ -94,7 +94,7 @@ export class WakeMap {
           // Foam: a broad flat wash down the middle that lasts, brighter at its two edges, and white on the first crest to each side until the wave has spent itself.
           float boatFoam(float y,float t,float amp,float lam,float beam){
             float n=texture2D(tFoam,vP/19.).r,m=texture2D(tFoam,vP/7.3+.4).r,q=n*.55+m*.45; y=abs(y);
-            float w=beam*(.42+.030*t)*(.8+.45*q),wash=1.-smoothstep(w*.7,w*1.15,y),rim=exp(-pow((y-w*.85)/(beam*.12+.05*t),2.));
+            float w=beam*(.42+.030*t)*(.8+.45*q),wash=1.-smoothstep(w*.7,w*1.15,y),d=(y-w*.85)/(beam*.12+.05*t),rim=exp(-d*d);
             float mid=(wash*(.45+.4*q)+rim*.35)*exp(-t/11.);
             float k=6.2831853/lam,o=beam*.55+.5*sqrt(9.81/k)*t,e=(y-o-.04*lam)/(lam*.17),crest=exp(-e*e)*exp(-t*.21)*smoothstep(.10,.42,amp)*(.3+1.1*q);
             return clamp(max(mid,crest)*(1.-exp(-t*5.)),0.,1.); }`;
@@ -134,7 +134,7 @@ export class WakeMap {
             if(k<.5){ d=length(vA.xy)-vA.z; }                                                                 // a post
             else if(k<1.5) d=vA.y;                                                                            // a wall: straight out from it
             else if(k<2.5){ vec2 e=abs(vA.xy)/vA.zw; d=(pow(pow(e.x,2.4)+pow(e.y,2.4),1./2.4)-1.)*vA.w; }     // a hull
-            else { float r=length(vA.xy),g=vB.z,R=vA.z*(1.-exp(-g*2.2)),u=exp(-pow((r-R)/(.25+.22*g),2.)),i=1.-smoothstep(R*.8,R*1.05,r); // where something came down
+            else { float r=length(vA.xy),g=vB.z,R=vA.z*(1.-exp(-g*2.2)),v=(r-R)/(.25+.22*g),u=exp(-v*v),i=1.-smoothstep(R*.8,R*1.05,r); // where something came down
               f=vec2(max(u*(.4+.9*q)*exp(-g/1.4),i*(.35+.7*q)*exp(-g/3.2)),i*exp(-g/5.))*vB.y*(1.-smoothstep(8.,11.,g)); gl_FragColor=vec4(f,0.,1.); return; }
             float lap=.5+.5*sin(time*1.9+vB.z+m*5.),w=(.10+.26*lap*vB.y)*(.4+1.3*q); f.x=vB.y*exp(-max(d,0.)/w)*(.65+.5*q);
             float ring=(d-.35-.45*fract(time*.31+vB.z*.16))/.09; f.x=max(f.x,exp(-ring*ring)*.16*vB.y*q); f.y=vB.y*exp(-max(d,0.)/.6)*.7; gl_FragColor=vec4(f,0.,1.); }` }));

@@ -81,7 +81,7 @@ void main(){
 
   // Light: the sun with a real highlight, the sky, and what the surface mirrors.
   float nl=dot(n,uSun), sun=nl>0.||through>0.?sunPast(vW,n):0.; if(sun>0.&&dist<130.) sun*=sunNear(vW,n);
-  float nv=max(dot(n,-v),.02), ao2=mix(ao,1.,.15); vec3 F=vec3(f0); if(metal>.5){ F=a*.78; a=vec3(0.); }
+  float nv=clamp(dot(n,-v),.02,1.), ao2=mix(ao,1.,.15); vec3 F=vec3(f0); if(metal>.5){ F=a*.78; a=vec3(0.); }
   // What the sky gives in the shade has bounced about between white decks and houses, so it is a good deal less blue than the open sky.
   vec3 amb=skyDiffuse(n)*ao2; amb=mix(amb,vec3(dot(amb,vec3(.3,.5,.2)))*vec3(1.05,1.,.94),n.y>.5?.55:.3);
   vec3 c=a*(uSunCol*max(nl,0.)*sun*mix(1.,ao,.25)+amb); if(through>0.) c+=a*uSunCol*max(-nl,0.)*sun*through;
@@ -91,7 +91,7 @@ void main(){
   vec3 R=reflect(v,n); float fr=pow(1.-nv,5.)*(1.-.75*rough); vec3 Fs=F+(max(vec3(1.-rough),F)-F)*fr; float occ=mix(smoothstep(.0,.55,ao),1.,.1);
   // Thin bright bars mirror a bit of everything, so they are less blue than the sky.
   vec3 mir=around(R,rough*(metal>.5?.8:1.),vW); if(metal>.5) mir=mix(vec3(dot(mir,vec3(.3,.5,.2))),mir,.35)*1.15+uSunCol*sun*max(nl,0.)*.10; c=c*(1.-(metal>.5?0.:Fs.x))+mir*Fs*occ*(metal>.5?1.:mix(1.,.2,rough*rough*1.6));
-  if(nl>0.){ vec3 H=normalize(uSun-v); float nh=max(dot(n,H),0.),al=max(rough*rough,.004)+far*.02; float d=nh*nh*(al*al-1.)+1.,D=al*al/(3.1416*d*d); float g=al*.5; float V=.25/((nv*(1.-g)+g)*(nl*(1.-g)+g)); vec3 fh=F+(1.-F)*pow(1.-max(dot(H,-v),0.),5.); c+=uSunCol*nl*sun*min(D*V,60.)*3.1416*.32*fh; }
+  if(nl>0.){ vec3 H=normalize(uSun-v); float nh=max(dot(n,H),0.),al=max(rough*rough,.004)+far*.02; float d=nh*nh*(al*al-1.)+1.,D=al*al/(3.1416*d*d); float g=al*.5; float V=.25/((nv*(1.-g)+g)*(nl*(1.-g)+g)); vec3 fh=F+(1.-F)*pow(1.-clamp(dot(H,-v),0.,1.),5.); c+=uSunCol*nl*sun*min(D*V,60.)*3.1416*.32*fh; }
   if(alpha<.99){ alpha=min(1.,alpha+Fs.x); c=c/max(alpha,.2)*.85; }
   c+=emit; gl_FragColor=vec4(haze(c,vW),alpha); }`;
 

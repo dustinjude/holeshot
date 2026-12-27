@@ -73,7 +73,11 @@ export class Stage {
     r.shadowMap.type = THREE.PCFShadowMap;
     r.setPixelRatio(1); r.setSize(Math.round(width * this.dpr), Math.round(height * this.dpr), false);
     canvas.addEventListener('webglcontextlost', () => { this.lost = true; this.onlost?.(true); });
-    canvas.addEventListener('webglcontextrestored', () => { this.lost = false; this.fresh(); this.onlost?.(false); });
+    // Values that are flat across a triangle are the same at all its corners here, so the corner that iPhones like best is as good as any. And three counts textures of both kinds of
+    // shader against the limit of one, which fills the console.
+    const tune = () => { const gl = r.getContext(), p = gl.getExtension('WEBGL_provoking_vertex'); p?.provokingVertexWEBGL(p.FIRST_VERTEX_CONVENTION_WEBGL);
+      (r.capabilities as { maxTextures: number }).maxTextures = gl.getParameter(gl.MAX_COMBINED_TEXTURE_IMAGE_UNITS); }; tune();
+    canvas.addEventListener('webglcontextrestored', () => { this.lost = false; tune(); this.fresh(); this.onlost?.(false); });
 
     const [mw, mh] = this.most(), soft = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false } as const;
     this.rt = new THREE.WebGLRenderTarget(mw, mh,
@@ -115,7 +119,7 @@ export class Stage {
       first: M(FIRST, { t: T(), px: V2(), uv1: V2() }),
       glow: M(GLOW, { t: { value: this.half.texture } }),
       eye: M(EYE, { t: { value: this.half.texture }, was: T(), k: V4() }),
-      last: M(LAST, { t: { value: this.rt.texture }, b: { value: this.glow.texture }, eye: T(), film: { value: null }, lens: T(), uv1: V2(), px: V2(), k: V4(), time: U.uTime,
+      last: M(LAST, { t: { value: this.rt.texture }, b: { value: this.glow.texture }, h: { value: this.half.texture }, eye: T(), film: { value: null }, lens: T(), uv1: V2(), px: V2(), k: V4(), time: U.uTime,
         wet: { value: 0 } }),
     };
     this.one.frustumCulled = false; this.flatScene.add(this.one); this.cam.aspect = width / height; this.cam.updateProjectionMatrix();
@@ -210,7 +214,7 @@ export class Stage {
     if (this.skyDirty) this.bakeSky(v); else this.keepCubes(v);
 
     // The scene. The whole target is cleared although only a corner may be used: that is the cheap way on a phone, which then need not read back what was there.
-    rt.viewport.set(0, 0, sw, sh); rt.scissor.set(0, 0, sw, sh); rt.scissorTest = false; r.setRenderTarget(rt); r.clear(); r.render(this.scene, this.cam);
+    rt.viewport.set(0, 0, sw, sh); rt.scissor.set(0, 0, sw, sh); rt.scissorTest = false; r.setRenderTarget(rt); r.autoClear = true; r.render(this.scene, this.cam); r.autoClear = false;
     const uv = U.uPrevUV.value.set(sw / rt.width, sh / rt.height); U.uPrevVP.value.multiplyMatrices(this.cam.projectionMatrix, this.cam.matrixWorldInverse);
 
     const { first, glow, eye, last } = this.mats, h = this.hour, e0 = this.eyes[this.frame & 1], e1 = this.eyes[this.frame + 1 & 1];
@@ -229,7 +233,7 @@ export class Stage {
 // Half size. Four neighbours each, the brightest held back so that a single glinting pixel does not flash in the glow or in the water.
 const FIRST = /* glsl */`
 uniform sampler2D t; uniform vec2 px,uv1;
-vec4 g(vec2 o){ vec3 c=min(texture2D(t,min(vUv*uv1+o*px,uv1-px*.5)).rgb,vec3(60.)); return vec4(c,1.)/(1.+.25*max(c.r,max(c.g,c.b))); }
+vec4 g(vec2 o){ vec3 c=clamp(texture2D(t,min(vUv*uv1+o*px,uv1-px*.5)).rgb,vec3(0.),vec3(60.)); return vec4(c,1.)/(1.+.25*max(c.r,max(c.g,c.b))); }
 void main(){ vec4 s=g(vec2(-.5))+g(vec2(.5,-.5))+g(vec2(-.5,.5))+g(vec2(.5)); gl_FragColor=vec4(s.rgb/s.a,1.); }`;
 
 // The glow of bright things: the half-size copy already has all its smaller, blurrier copies, so one pass at quarter size adds six of them up, each smoothed on the way.
@@ -254,7 +258,7 @@ void main(){
 
 // The last pass: bend by water on the lens, sharpen, pull at the edges with speed, glow, expose, film, and a little noise against steps in the sky.
 const LAST = /* glsl */`
-uniform sampler2D t,b,lens,eye; uniform highp sampler3D film; uniform vec2 uv1,px; uniform vec4 k; uniform float time,wet;
+uniform sampler2D t,b,h,lens,eye; uniform highp sampler3D film; uniform vec2 uv1,px; uniform vec4 k; uniform float time,wet;
 ${FILM_GLSL}
 vec3 get(vec2 p){ return texture2D(t,clamp(p*uv1,px*.5,uv1-px*.5)).rgb; }
 float hash(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
@@ -268,6 +272,7 @@ void main(){
   vec2 q2=c*vec2(min(1.,k.w*1.6),1.); float q=dot(q2,q2);
   if(k.z>.01&&q>.07){ float j=hash(gl_FragCoord.xy+fract(time)*37.)*.9+.1,g=smoothstep(.07,.32,q)*(1.-.75*smoothstep(.1,.4,c.y)); vec3 z=x;
     for(int i=0;i<4;i++) z+=get(p-c*(float(i)+j)*.0065*k.z*g); x=mix(x,z*.2,min(1.,g*3.)); }
+  if(l.b>.02) x=mix(x,textureLod(h,p,2.2).rgb,smoothstep(.02,.6,l.b));                    // drops sit on the glass, far too near to be sharp
   x=mix(x,texture2D(b,p).rgb,k.y)*open*(1.-q*.32);
   { float rim=length(l.rg-.5)*2.*l.b; x*=1.-.28*rim; x+=x*max(0.,(l.g-.5)-(l.r-.5))*l.b*.5; } // a drop is darker round its rim and lit from above on one side
   x=filmed(x);

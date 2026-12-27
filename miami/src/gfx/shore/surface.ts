@@ -51,12 +51,8 @@ export async function loadPics() {
   t.generateMipmaps = true;
   t.anisotropy = 8;
   t.needsUpdate = true;
-  t.onUpdate = () => {
-    (t.image as { data: unknown }).data = null;
-    t.onUpdate = null;
-  };
   pics.value?.dispose();
-  pics.value = t; // the copy in main memory is not needed once the graphics chip has it
+  pics.value = t; // its 32 MB stay in main memory: a phone that has taken the graphics back has to be given them again
 }
 
 /** Shared by this material and the ground's. */
@@ -142,7 +138,7 @@ void main(){
       glow+=a*uSunCol*max(uSun.y,.06)*pow(r,9.)*.24*exp(-max(vW.y,0.)*.13)*(1.-max(n.y,0.)); }
 #endif
   vec3 c=a*(skyDiffuse(n)*ao+uSunCol*sun+lamps(vW,n))+glow; if(k==10) c+=a*uSunCol*max(-dot(n,uSun),0.)*.3*sunPast(vW,n); // cloth lets some through
-  if(shine>.002){ float f=shine+(1.-shine)*pow(1.-max(dot(n,-v),0.),5.)*(1.-rough*.8); vec3 r=reflect(v,n);
+  if(shine>.002){ float f=shine+(1.-shine)*pow(1.-clamp(dot(n,-v),0.,1.),5.)*(1.-rough*.8); vec3 r=reflect(v,n);
       c=c*(1.-f)+f*ao*textureLod(tEnv,r,rough*6.).rgb; float e=mix(1400.,24.,sqrt(rough)); c+=uSunCol*sun*f*pow(max(dot(r,uSun),0.),e)*(e+8.)*.04;
       }
   gl_FragColor=vec4(haze(c,vW),1.); }`;
