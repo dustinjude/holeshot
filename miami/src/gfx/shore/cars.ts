@@ -7,7 +7,7 @@ import { type Lamps } from './lamps.ts';
 import { type Copies, pack } from './props.ts';
 import { type Ids, LENGTHS } from './shapes.ts';
 
-const STEP = 5, PAINT: RGB[] = [[.74, .74, .72], [.74, .74, .72], [.42, .43, .44], [.42, .43, .44], [.1, .105, .11], [.02, .021, .023], [.02, .021, .023], [.35, .02, .02], [.03, .09, .28], [.2, .25, .28], [.36, .3, .2], [.04, .16, .14], [.55, .22, .03], [.5, .42, .08]];
+const STEP = 5, PAINT: RGB[] = [[.74, .74, .72], [.74, .74, .72], [.42, .43, .44], [.42, .43, .44], [.1, .105, .11], [.02, .021, .023], [.02, .021, .023], [.35, .02, .02], [.03, .09, .28], [.2, .25, .28], [.36, .3, .2], [.04, .16, .14], [.4, .16, .03], [.12, .13, .15], [.6, .6, .58]];
 export const paintOf = (r: number) => pack(PAINT[Math.floor(r * PAINT.length)]);
 interface Way { n: number; len: number; p: Float32Array } // every 5 m: x, y, z, the way on x and z, slope
 export class Cars {

@@ -3,7 +3,7 @@
 // All of it is worked out as averages over the size of a pixel, so that far towers melt into the right colour instead of flickering.
 import * as THREE from 'three';
 import { COMMON, PROBE, withShared } from '../common.ts';
-import { GROUND, type Building, type Tier } from './plan.ts';
+import { DECO, GROUND, type Building, type Tier } from './plan.ts';
 
 /** Balconies are real slabs up to here and painted ones beyond; in between they sink into the wall. slabs.ts moves with the same numbers. */
 export const NEAR: [number, number] = [700, 950];
@@ -107,9 +107,9 @@ void main(){
   // Windows after dark: whole flats and whole office floors, not single panes; dimmer and steadier as they shrink.
   float who=D.y,share=who<.5?.24:who<1.5?.17:who<2.5?.30:who<3.5?1.:.0; share*=.45+1.1*fract(seed*3.7); if(lobby>.5) share=.9;
   vec2 unit=vec2(floor(pane.x/(who<1.5&&who>.5?9.:2.)),pane.y); float uo=hash12(unit+seed*191.),on=step(uo,share*1.25)*step(.22,r2);
-  float far1=clamp(share*(1.+spread(pane,max(lod,1.),seed+.11)*3.2)*(.35+1.3*hash12(vec2(fl,seed*77.))),0.,1.); on=mix(on,far1,smoothstep(.25,.9,lod)); if(lobby>.5) on=1.;
-  vec3 lamp=who<.5?mix(vec3(1.,.52,.20),vec3(1.,.74,.44),fract(uo*37.)):who<1.5?mix(vec3(.86,.94,1.),vec3(1.,.86,.66),step(.6,fract(seed*17.))):vec3(1.,.60,.28); if(who<.5) lamp=mix(lamp,vec3(.42,.60,1.),step(.93,fract(uo*71.))); if(lobby>.5) lamp=vec3(1.,.70,.40);
-  vec3 light=lamp*on*smoothstep(.1,.9,uNight+.12)*(lobby>.5?.75:who>.5&&who<1.5?.34:.42)*(.45+1.1*mix(.5,r2,close));
+  float far1=clamp(share*(1.+spread(pane,max(lod,1.),seed+.11)*3.2)*(.35+1.3*hash12(vec2(fl,seed*77.))),0.,1.); on=mix(on,far1,smoothstep(.25,.9,lod)); if(lobby>.5) on=(.15+.85*fract(seed*23.1))*(.35+.65*step(.35,hash12(vec2(floor(pane.x/3.),seed*61.))));
+  vec3 lamp=who<.5?mix(vec3(1.,.52,.20),vec3(1.,.74,.44),fract(uo*37.)):who<1.5?mix(vec3(.86,.94,1.),vec3(1.,.86,.66),step(.6,fract(seed*17.))):vec3(1.,.60,.28); if(who<.5) lamp=mix(lamp,vec3(.42,.60,1.),step(.93,fract(uo*71.))); if(lobby>.5) lamp=mix(vec3(1.,.62,.32),vec3(1.,.88,.72),fract(seed*41.));
+  vec3 light=lamp*on*smoothstep(.1,.9,uNight+.12)*(lobby>.5?.6:who>.5&&who<1.5?.34:.42)*(.45+1.1*mix(.5,r2,close));
 
   // Close by there is a room behind the glass.
   float inRoom=1.-smoothstep(.02,.07,w.y/fh); if(inRoom>0.&&C.w<2.&&who<2.9){ float rw=bw*(who>.5&&who<1.5?2.:1.),rd=4.6,qx=mod(Xb,rw),qy=clamp(mod(Vb,fh)-H0,0.,H),tx=(vt>0.?rw-qx:-qx)/(abs(vt)<1e-4?1e-4:vt),ty=(vy>0.?H-qy:-qy)/(abs(vy)<1e-4?1e-4:vy),tz=rd/vi,tm=min(tx,min(ty,tz)),dz=tm*vi; vec3 h=vec3(qx+vt*tm,qy+vy*tm,dz); vec2 id=vec2(floor(Xb/rw),fl);
@@ -146,7 +146,7 @@ void main(){
 class Shell {
   p: number[] = []; n: number[] = []; a: number[] = []; b: number[] = []; c: number[] = []; i: number[] = [];
   wall(t: Tier) {
-    const col = t.wall.map(v => Math.round(Math.sqrt(v) * 255)), flags = t.rail + (t.slabs ? 4 : 0) + t.led * 8 + (t.start > t.y0 + 2 ? 64 : 0), put = (x: number, y: number, z: number, nx: number, ny: number, nz: number, u: number, cw: number) => { this.p.push(x, y, z); this.n.push(Math.round(nx * 127), Math.round(ny * 127), Math.round(nz * 127), 0); this.a.push(u, t.start, t.floor, t.floors); this.b.push(t.style, Math.round(t.seed * 255), cw, flags); this.c.push(col[0], col[1], col[2], t.glass); };
+    const col = t.wall.map(v => Math.round(Math.sqrt(v) * 255)), flags = t.rail + (t.slabs && t.style !== DECO ? 4 : 0) + t.led * 8 + (t.start > t.y0 + 2 ? 64 : 0), put = (x: number, y: number, z: number, nx: number, ny: number, nz: number, u: number, cw: number) => { this.p.push(x, y, z); this.n.push(Math.round(nx * 127), Math.round(ny * 127), Math.round(nz * 127), 0); this.a.push(u, t.start, t.floor, t.floors); this.b.push(t.style, Math.round(t.seed * 255), cw, flags); this.c.push(col[0], col[1], col[2], t.glass); };
     for (const c of t.chains) {
       let L = 0; for (let k = 1; k < c.x.length; k++) L += Math.hypot(c.x[k] - c.x[k - 1], c.z[k] - c.z[k - 1]); const cw = c.cells ? Math.max(1, Math.min(255, Math.round(L / c.cells * 8))) : 0;
       for (let k = 1; k < c.x.length; k++) { const o = this.p.length / 3, j = k - 1; put(c.x[j], t.y0, c.z[j], c.nx[j], 0, c.nz[j], c.u[j], cw); put(c.x[k], t.y0, c.z[k], c.nx[k], 0, c.nz[k], c.u[k], cw); put(c.x[k], t.y1, c.z[k], c.nx[k], 0, c.nz[k], c.u[k], cw); put(c.x[j], t.y1, c.z[j], c.nx[j], 0, c.nz[j], c.u[j], cw); this.i.push(o, o + 2, o + 1, o, o + 3, o + 2); }

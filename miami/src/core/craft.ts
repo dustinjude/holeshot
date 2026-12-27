@@ -54,7 +54,7 @@ export const FEEL = {
   stick: 0.7, // the hull stays on the water over small gaps, in g
   in: 0.55, // it takes water coming up at it more firmly
   out: 0.22, // it follows water going away more firmly
-  deaden: 0.9, // a landing bounces less
+  deaden: 0.35, // a landing bounces less
   cap: 5.5, // the most the water can push back, in weights
   slope: 1, // hills of water push harder
   slam: 0.08, // hard hits cost more speed
@@ -681,6 +681,7 @@ export const FEELS: Record<string, Feel> = {
   // glued to the water and forgiving: the stern hardly ever comes out, chop is ironed flat, mistakes cost little
   planted: {
     ...FEEL,
+    deaden: 0.5,
     bars: 8,
     hull: 0.36,
     noz: 0.51,
@@ -727,6 +728,7 @@ export const FEELS: Record<string, Feel> = {
   // sharp and light: quick hands, hard grip that lets go all at once, a hull that talks, big work from the rider's weight
   race: {
     ...FEEL,
+    deaden: 0.2,
     bars: 15,
     shift: 12,
     hull: 0.37,

@@ -12,10 +12,13 @@ def spread(c, a, floor=None):
     acc = c * a[..., None]; w = a.copy(); out = np.where(a[..., None] > .5, c, 0); have = a > .5; k = 1
     while not have.all() and k < 1024: k *= 2; A = cv2.blur(acc, (2 * k + 1, 2 * k + 1), borderType=cv2.BORDER_CONSTANT); B = cv2.blur(w, (2 * k + 1, 2 * k + 1), borderType=cv2.BORDER_CONSTANT); new = ~have & (B > 1e-3); out[new] = (A / np.maximum(B, 1e-6)[..., None])[new]; have |= new
     out[~have] = np.array([.25, .35, .15]) if c.shape[2] == 3 else .5; return out
+def calm(c, n): # leaves in the open are greyer and darker than they look on their own
+    if n == 'bloom': return c
+    l = c.mean(2, keepdims=True); return (l + (c - l) * .84) * {'mangrove': .76, 'broad': .86, 'coco': .95, 'royal': .95}.get(n, 1.)
 if STEP == 'near':
     col = np.zeros((S, S, 3), np.float32) + .3; cov = np.zeros((S, S), np.float32); nor = np.zeros((S, S, 2), np.float32) + .5
     for n, (x, y, w, h) in TILE.items():
-        c = rd(f'{W}/{n}_col.png'); a = c[..., 3]; q = rd(f'{W}/{n}_nor.png'); f = q[..., :2]; f = .5 + (f - .5) * np.where(q[..., 2:3] < .5, -1, 1); col[y:y + h, x:x + w] = spread(c[..., :3], a); cov[y:y + h, x:x + w] = a; nor[y:y + h, x:x + w] = spread(np.dstack([f, f[..., :1]]), a)[..., :2]
+        c = rd(f'{W}/{n}_col.png'); a = c[..., 3]; q = rd(f'{W}/{n}_nor.png'); f = q[..., :2]; f = .5 + (f - .5) * np.where(q[..., 2:3] < .5, -1, 1); col[y:y + h, x:x + w] = spread(calm(c[..., :3], n), a); cov[y:y + h, x:x + w] = a; nor[y:y + h, x:x + w] = spread(np.dstack([f, f[..., :1]]), a)[..., :2]
     def bark(name, crop, size, gain, sat, tint, at):
         d = cv2.imread(f'{X}/{name}_diff.jpg')[..., ::-1].astype(np.float32) / 255; g = cv2.imread(f'{X}/{name}_nor_gl.jpg')[..., ::-1].astype(np.float32) / 255; x0, y0, x1, y1 = crop; d = cv2.resize(d[y0:y1, x0:x1], (size, size), interpolation=cv2.INTER_AREA); g = cv2.resize(g[y0:y1, x0:x1], (size, size), interpolation=cv2.INTER_AREA)
         low = cv2.GaussianBlur(d, (0, 0), 60); d = d / np.maximum(low, .05) * low.mean((0, 1)); l = d.mean(2, keepdims=True); d = np.clip((l + (d - l) * sat) * gain * np.array(tint), 0, 1); x, y = at; col[y:y + size, x:x + size] = d; cov[y:y + size, x:x + size] = 1; nor[y:y + size, x:x + size] = g[..., :2]; print(name, d.mean((0, 1)).round(2))

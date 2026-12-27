@@ -1,7 +1,7 @@
 # A small kit for building boats out of numbers: hulls, slabs, tubes and padded boxes, each face with a material and a colour, then smooth normals by angle and
 # how much of the sky each corner sees (worked out with rays), packed for the game. Run under Blender's Python (only its ray tree is used).
 # Axes as in the game: x to the bow, y up, z to the right; the resting waterline is y = 0.
-import numpy as np
+import bpy, numpy as np   # bpy is Blender itself: loading it is what makes its ray tree available
 from math import cos, sin, pi, hypot, atan2, sqrt, radians
 
 # Materials, the same numbers as in src/gfx/boats/shade.ts

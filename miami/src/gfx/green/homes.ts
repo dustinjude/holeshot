@@ -49,7 +49,7 @@ const vec3 WARM=vec3(1.,.6,.29);
 vec3 room(vec2 q,vec3 d,float id,float lit){ float cell=floor(q.x/4.2),h=hash12(vec2(cell,floor(q.y/3.3))+id*57.),k=hash12(vec2(cell+31.,id*91.)); vec3 S=vec3(4.2,3.,5.),p=vec3(q.x-cell*4.2,clamp(mod(q.y,3.3),0.02,2.98),0.),g=vec3(d.x>0.?S.x:0.,d.y>0.?S.y:0.,S.z); vec3 t=(g-p)/(d+vec3(1e-4,1e-4,0.)); float m=min(min(t.x,t.y),t.z); vec3 o=p+d*m;
   vec3 wall=mix(vec3(.62,.56,.48),mix(vec3(.30,.36,.36),vec3(.55,.42,.30),step(.5,k)),step(.6,h)),c=wall; float on=step(1.-lit,h*.98+.01);
   if(m==t.y) c=d.y>0.?vec3(.78,.74,.68):vec3(.26,.17,.10); else if(m==t.z){ vec2 f=abs(o.xy-vec2(1.4+k*1.4,1.55)); if(f.x<.75&&f.y<.45) c=mix(vec3(.12,.2,.28),vec3(.6,.25,.15),h); if(o.y<.95&&abs(o.x-2.1)<1.35) c=vec3(.34,.31,.28)*(.6+.4*k); }
-  vec3 L=vec3(2.1,2.75,2.6)-o; float l=dot(L,L); vec3 e=WARM*on*(1.9/(1.+l*.55)+.16)*(.16+1.05*uNight)+vE*.10*exp(-o.z*.35); if(m==t.y&&d.y>0.) e+=WARM*on*smoothstep(.30,.22,length(o.xz-vec2(2.1,2.6)))*8.*(.15+uNight);
+  vec3 L=vec3(2.1,2.75,2.6)-o; float l=dot(L,L); vec3 e=WARM*on*(1.9/(1.+l*.55)+.16)*(.05+1.15*uNight)+vE*.10*exp(-o.z*.35); if(m==t.y&&d.y>0.) e+=WARM*on*smoothstep(.30,.22,length(o.xz-vec2(2.1,2.6)))*8.*(.15+uNight);
   float cu=step(.55,k)*step(fract(q.x/4.2),.26)+step(k,.25)*step(.76,fract(q.x/4.2)); if(cu>.5) return vec3(.62,.6,.55)*(.8+.2*sin(q.x*42.))*(vE*.35+WARM*on*(.08+.5*uNight)); return c*e; }
 void main(){
   #ifdef FAR
@@ -62,7 +62,7 @@ void main(){
   // Lamps in the flower beds wash the walls from below, light from the rooms spills on terraces and ceilings.
   if(up<.4) glow=WARM*night*(.10+1.5*pow(.5+.5*cos(q.x*1.75),5.)*exp(-h*.42)); else if(n.y<0.) glow=WARM*night*.55; else if(h<1.) glow=WARM*night*.16*ao;
   if(m<=1){ a=vC; if(m==1) a=vS<.35?vec3(.72,.36,.30):vS<.6?vec3(.22,.50,.48):vS<.8?vec3(.80,.62,.30):vec3(.30,.42,.60); if(m==1&&vS>.93) a=vec3(.8); a*=1.-.10*noise2(vec2(q.x*2.3,q.y*.5))*(1.-far)-.10*noise2(q*.55)-.12*smoothstep(1.2,0.,h); }
-  else if(m==2){ vec2 g=floor(q/vec2(1.4,3.3)); vec2 w=(hash22(g+vP.w*77.)-.5)*.012; vec3 nn=normalize(n+vT*w.x+vec3(0.,w.y,0.)),R=reflect(v,nn); float F=.05+.95*pow(1.-max(-dot(v,nn),0.),5.); vec3 d=vec3(dot(v,vT),v.y,max(-dot(v,n),.05)); vec3 c=room(q,d,vP.w,.22+.6*night)*.82; c+=textureLod(tEnv,R,1.).rgb*(F+.05)*(.45+.55*ao); c+=uSunCol*s*(pow(max(dot(R,uSun),0.),1800.)*40.)*F; gl_FragColor=vec4(c*vAir.a+vAir.rgb,1.); return; }
+  else if(m==2){ vec2 g=floor(q/vec2(1.4,3.3)); vec2 w=(hash22(g+vP.w*77.)-.5)*.012; vec3 nn=normalize(n+vT*w.x+vec3(0.,w.y,0.)),R=reflect(v,nn); float F=.05+.95*pow(1.-max(-dot(v,nn),0.),5.); vec3 d=vec3(dot(v,vT),v.y,max(-dot(v,n),.05)); vec3 c=room(q,d,vP.w,.22+.6*night)*.82; c+=textureLod(tEnv,R,1.).rgb*(F*.85+.2)*(.45+.55*ao); c+=uSunCol*s*(pow(max(dot(R,uSun),0.),1800.)*40.)*F; gl_FragColor=vec4(c*vAir.a+vAir.rgb,1.); return; }
   else if(m==3){ a=vec3(.045,.045,.048); glow*=.4; }
   else if(m==4||m==14){ float b=fract(q.y/.16),i=floor(q.y/.16); a=mix(vec3(.30,.155,.07),vec3(.42,.24,.12),hash12(vec2(i,3.)))*(.8+.35*noise2(vec2(q.x*1.6+i*7.,q.y*30.))*(1.-far)); a*=1.-.6*seam(b,.03,f.y/.16)*(1.-far); if(m==14) a*=.4; }
   else if(m==5){ vec2 t=q/vec2(.9,.6); t.x+=.5*mod(floor(t.y),2.); vec2 i=floor(t),b=fract(t); a=vec3(.60,.55,.46)*(.9+.16*hash12(i+7.))*(.93+.12*noise2(q*5.)); a*=1.-.35*max(seam(b.x,.008,f.x/.9),seam(b.y,.012,f.y/.6))*(1.-far); }
@@ -74,7 +74,7 @@ void main(){
   else if(m==11){ float r=floor(q.y/.19),x=q.x/.62+hash12(vec2(r,5.))*3.; vec2 b=vec2(fract(x),fract(q.y/.19)); a=mix(vec3(.46,.40,.32),vec3(.62,.56,.47),hash12(vec2(floor(x),r)))*(.86+.25*noise2(q*7.)*(1.-far)); a*=1.-.5*max(seam(b.x,.01,f.x/.62),seam(b.y,.04,f.y/.19))*(1.-far); }
   else if(m==12){ vec3 R=reflect(v,n); float F=.08+.92*pow(1.-abs(dot(v,n)),5.); alpha=.24+.6*F; vec3 c=textureLod(tEnv,R,1.).rgb*(F+.08)/alpha+vec3(.02,.03,.03)*vE; gl_FragColor=vec4(c*vAir.a+vAir.rgb,alpha); return; }
   else { vec2 t=fract(q/.05); a=vec3(.03,.22,.32)*(.7+.6*hash12(floor(q/.05))); glow=vec3(.02,.35,.45)*night; }
-  vec3 E=vE*ao+glow+uSunCol*.05*ao*max(uSun.y,.1)*(1.-up); vec3 c=a*(E+uSunCol*max(dot(n,uSun),0.)*s)+spec; gl_FragColor=vec4(c*vAir.a+vAir.rgb,alpha); }`;
+  vec3 E=vE*ao+glow+uSunCol*vec3(.13,.12,.09)*ao*max(uSun.y,.05)*(1.-up)*sunPast(vW,vec3(0.,1.,0.)); vec3 c=a*(E+uSunCol*max(dot(n,uSun),0.)*s)+spec; gl_FragColor=vec4(c*vAir.a+vAir.rgb,alpha); }`;
 const DEEP = 'attribute vec4 iA,iB,iC; void main(){ float c=cos(iA.w),s=sin(iA.w); vec3 p=mat3(c,0.,-s,0.,1.,0.,s,0.,c)*(position*30.*iB.xyz)+iA.xyz; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }';
 
 /** One design in one of its two versions, drawn as many times as needed. The plain version also throws the shadows, for near houses too. */

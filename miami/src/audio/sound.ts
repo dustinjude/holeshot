@@ -5,7 +5,7 @@ import { Engine, makeLoops, type Loops } from './engine.ts';
 import { knock, rushNoise, scrape, splash } from './water.ts';
 
 /** How loud each thing may get. A phone speaker plays almost nothing under 300 Hz, so the body of every sound sits above that. */
-const LOUD = { engine: .62, idle: .3, rush: .42, jet: .26, wind: .3, slap: .55, land: 1, hit: .9, others: .5, note: .22, night: .035 };
+const LOUD = { engine: .62, idle: .3, rush: .42, jet: .26, wind: .3, slap: .55, land: 1, hit: .9, others: .5, note: .22, night: .035, siren: .2 };
 
 interface Layer { gain: GainNode; tone: BiquadFilterNode }
 interface Neighbour { of: Craft | Boat | null; engine: Engine; pan: StereoPannerNode; far: BiquadFilterNode; dist: number; quiet: number }
@@ -27,6 +27,9 @@ export class Sound {
   private near: Neighbour[] = [];
   private shots: Record<'slap' | 'land' | 'hard' | 'soft', AudioBuffer[]> = { slap: [], land: [], hard: [], soft: [] };
   private last = { slap: 0, lap: 0, look: 0 };
+  private horn!: { of: object | null; osc: OscillatorNode; gain: GainNode; pan: StereoPannerNode; far: BiquadFilterNode; at: number; dist: number };
+  /** Whoever has a siren on. */
+  law: { x: number; z: number }[] = [];
   private echo = 0;
   private turn = 0;
 
@@ -112,6 +115,14 @@ export class Sound {
     for (let i = 0; i < 5; i++) this.shots.slap.push(buffer(splash(sr, .08 + .07 * i, 100 + i)));
     for (let i = 0; i < 4; i++) this.shots.land.push(buffer(splash(sr, .55 + .15 * i, 200 + i)));
     for (let i = 0; i < 3; i++) { this.shots.hard.push(buffer(knock(sr, .1, 300 + i))); this.shots.soft.push(buffer(knock(sr, .85, 310 + i))); }
+
+    // A siren: one voice, for the nearest of them. It wails from far off and yelps close by.
+    {
+      const pan = ctx.createStereoPanner(), g = gain(0, pan), far = filter('lowpass', 3000, .5, g), body = filter('bandpass', 1150, .7, far), osc = ctx.createOscillator();
+      pan.connect(this.bus); pan.connect(this.room);
+      osc.type = 'sawtooth'; osc.frequency.value = 700; osc.connect(body); osc.start();
+      this.horn = { of: null, osc, gain: g, pan, far, at: 0, dist: 1e9 };
+    }
 
     // Three voices are shared by whoever is closest: other riders, or boats.
     for (let i = 0; i < 3; i++) {
@@ -199,6 +210,7 @@ export class Sound {
     if (v < .1 && t - this.last.lap > .5 + ((this.turn * 13) % 17) / 14) { this.last.lap = t; this.shot(this.shots.slap, live * .09, .8, ((this.turn % 9) - 4) / 9, .45); }
 
     this.others(a, dt, live);
+    this.siren(a, dt, live);
     if (t - this.last.look > .2) { this.last.look = t; this.place(a, live); }
     go(this.room.gain, this.echo * live, .12);
   }
@@ -228,6 +240,20 @@ export class Sound {
       n.pan.pan.setTargetAtTime(pan, this.ctx!.currentTime, .05);
       n.far.frequency.setTargetAtTime((boat ? 900 : 4200) / (1 + d / 45), this.ctx!.currentTime, .08);
     }
+  }
+
+  private siren(a: App, dt: number, live: number) {
+    const h = this.horn, t = this.ctx!.currentTime;
+    let d = 1e9, pan = 0, of: object | null = null;
+    for (const q of this.law) { const [far, side] = this.where(a, q.x, q.z); if (far < d) { d = far; pan = side; of = q; } }
+    if (!of) { h.of = null; h.gain.gain.setTargetAtTime(0, t, .25); return; }
+    const closing = h.of === of ? (h.dist - d) / Math.max(dt, 1 / 120) : 0;
+    h.of = of; h.dist = d;
+    h.at += dt * (d < 40 ? 2.7 : .3);                              // sweeps a second
+    h.osc.frequency.setTargetAtTime((640 + 760 * (.5 - .5 * Math.cos(2 * Math.PI * h.at))) * clamp(1 + closing / 340, .85, 1.18), t, .02);
+    h.gain.gain.setTargetAtTime(live * LOUD.siren / (1 + (d / 34) ** 1.15), t, .08);
+    h.pan.pan.setTargetAtTime(pan * .9, t, .05);
+    h.far.frequency.setTargetAtTime(700 + 5200 / (1 + d / 60), t, .1);
   }
 
   /** What the surroundings do to the sound: bridges and walls send it back, gardens sing at night. */

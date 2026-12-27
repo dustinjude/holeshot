@@ -10,7 +10,7 @@ type Style = 'cast' | 'old' | 'white' | 'coral' | 'sheet' | 'quay' | 'rock' | 'j
 
 /** A wall between two spots. `m0`, `m1` point out over the water at each end, a little longer at a corner. */
 function wall(k: Kit, x0: number, z0: number, x1: number, z1: number, m0: number[], m1: number[], nx: number, nz: number, s: number, style: Style) {
-  const l = Math.hypot(x1 - x0, z1 - z0), face: Look = style === 'coral' ? { l: CORAL, c: [.5, .45, .36], k: PLAIN } : style === 'sheet' ? { l: CONCRETE, c: [.5, .5, .5], k: SHEET } : cast(style === 'white' ? [.62, .6, .55] : style === 'old' ? [.33, .3, .25] : style === 'quay' ? [.4, .385, .35] : [.46, .43, .37], style === 'quay' ? 60 : 30), cap = cast(style === 'white' ? [.7, .68, .63] : style === 'quay' ? [.42, .41, .38] : [.55, .52, .46], style === 'quay' ? 60 : 45);
+  const l = Math.hypot(x1 - x0, z1 - z0), face: Look = style === 'coral' ? { l: CORAL, c: [.4, .355, .28], k: PLAIN } : style === 'sheet' ? { l: CONCRETE, c: [.5, .5, .5], k: SHEET } : cast(style === 'white' ? [.5, .48, .43] : style === 'old' ? [.235, .21, .17] : style === 'quay' ? [.27, .26, .235] : [.33, .305, .26], style === 'quay' ? 60 : 30), cap = cast(style === 'white' ? [.56, .54, .5] : style === 'quay' ? [.3, .29, .27] : [.4, .375, .33], style === 'quay' ? 60 : 45);
   const lip = style === 'quay' ? .5 : .32, out = style === 'quay' ? .05 : .11, back = style === 'quay' ? 1.1 : .52;
   const row = (o: number, y: number, a: number, b: number, w: Look, v: number, ao: number) => [k.v(x0 + m0[0] * o, y, z0 + m0[1] * o, nx * a, b, nz * a, s, v, w, ao), k.v(x1 + m1[0] * o, y, z1 + m1[1] * o, nx * a, b, nz * a, s + l, v, w, ao)] as const;
   const strip = (o0: number, y0: number, o1: number, y1: number, a: number, b: number, w: Look, ao0 = 1, ao1 = 1, v0 = y0, v1 = y1) => { const p = row(o0, y0, a, b, w, v0, ao0), q = row(o1, y1, a, b, w, v1, ao1); k.quad(p[0], p[1], q[1], q[0]); };
@@ -28,7 +28,7 @@ export function buildWalls(P: Plan) {
   const port = P.rings.filter(r => inside(r, 0, 200) && r.area < 2e6), homes = new Set<Ring>(); for (const e of est) for (const r of P.rings) if (!homes.has(r) && r.area < 2e5 && inside(r, e[0], e[1])) homes.add(r);
   const nearRoad = (x: number, z: number) => { for (const r of big) for (let i = 0; i < r.p.length; i++) if (Math.abs(r.p[i][0] - x) < 60 && Math.abs(r.p[i][1] - z) < 60) return lineGap(r.p.slice(Math.max(0, i - 8), i + 9), x, z); return 1e9; };
   const pier = world.solids.filter(s => s.kind === 'dock' || s.kind === 'post'); const clear = (x: number, z: number, r: number) => { for (const q of pier) { if (Math.abs(q.x0 - x) > 40 && Math.abs(q.x1 - x) > 40) continue; if (lineGap([[q.x0, q.z0], [q.x1 + .01, q.z1]], x, z) < q.r + r) return false; } return true; };
-  const rockTint = (x: number, z: number, i: number, dark = 0) => { const b = .3 + .2 * chance(x, z, i) - dark; return pack([b * 1.04, b * .98, b * .87]); };
+  const rockTint = (x: number, z: number, i: number, dark = 0) => { const b = .17 + .2 * chance(x, z, i) ** 1.4 - dark * .5; return pack([b * 1.04, b * .98, b * .87]); };
   for (const r of P.rings) {
     const n = r.kind.length, L: number[] = [], N: [number, number][] = []; for (let i = 0; i < n; i++) { const dx = r.x[i + 1] - r.x[i], dz = r.z[i + 1] - r.z[i], l = Math.hypot(dx, dz) || 1e-3; L.push(l); N.push([dz / l * r.side, -dx / l * r.side]); } // N points out over the water
     const corner = (i: number, j: number): number[] => { if (i < 0 || j >= n) { if (!r.closed) return N[Math.max(0, Math.min(n - 1, i < 0 ? j : i))]; i = (i + n) % n; j %= n; } const a = N[i], b = N[j], x = a[0] + b[0], z = a[1] + b[1], d = x * a[0] + z * a[1]; return d < .5 ? a : [x / d, z / d]; };
@@ -43,7 +43,7 @@ export function buildWalls(P: Plan) {
         const b = Math.min(l, Math.max(a + 2, Math.min(runEnd - s, a + 60))), x0 = ax + tx * a, z0 = az + tz * a, x1 = ax + tx * b, z1 = az + tz * b, k = solid.at((x0 + x1) / 2, (z0 + z1) / 2), c0 = a < .01 ? m0 : N[i], c1 = b > l - .01 ? m1 : N[i]; tally[st] = (tally[st] ?? 0) + b - a;
         const yaw = Math.atan2(nz, nx); // the way out over the water
         if (st === 'rock' || st === 'jetty' || st === 'bank') {
-          bank(k, x0, z0, x1, z1, c0, c1, nx, nz, s + a, st === 'bank' ? [.2, .17, .115] : [.33, .31, .27]); const gap = st === 'jetty' ? 1.15 : st === 'rock' ? 1.02 : 3.4;
+          bank(k, x0, z0, x1, z1, c0, c1, nx, nz, s + a, st === 'bank' ? [.12, .1, .065] : [.17, .16, .14]); const gap = st === 'jetty' ? 1.15 : st === 'rock' ? 1.02 : 3.4;
           for (let q = a + .3; q < b; q += gap * (.75 + .5 * chance(q, s))) for (let j = 0; j < (st === 'bank' ? 1 : 2); j++) { const c = chance(q, s, j + 5), g = (st === 'jetty' ? .82 : .58) * (.75 + .6 * c), o = j ? -.42 - .3 * c : .3 + .25 * chance(q, s, j + 9), x = ax + tx * (q + j * .5) + nx * o, z = az + tz * (q + j * .5) + nz * o; if (world.dist(x + nx * 2, z + nz * 2) < .2 && st !== 'jetty') continue; still.add(id.rocks[Math.floor(chance(q, s, j + 2) * 4)], x, j ? 1 + .1 * c : .12 + .25 * c, z, c * 40, g, g * (.85 + .3 * chance(s, q)), g * 1.1, rockTint(x, z, j, st === 'bank' ? .1 : 0), (chance(s, q, 3) - .5) * 1.2); }
         } else {
           wall(k, x0, z0, x1, z1, c0, c1, nx, nz, s + a, st); const at = (q: number, o: number) => [ax + tx * q + nx * o, az + tz * q + nz * o] as const;

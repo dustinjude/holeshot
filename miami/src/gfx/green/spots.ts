@@ -49,7 +49,7 @@ export function findSpots(world: World, shapes: Shape[]): Spots {
     for (const r of [-1, 1]) {
       const R0 = r * (h + 2.7); for (let k = 0; k < 5; k++) { const [px, pz] = P(-1.5 + k * 2.75, R0); if (world.dist(px, pz) < -1.6 && !solid(px, pz, .5) && free(px, pz, .8)) { add(hedge, px, pz, 1, -a, 0, LAND - .05, .8 + ((style * 7 + (r > 0 ? 3 : 0)) % 10) * .07); } }
       if (R() < .75) { const f = between(11.2, 12.8), [px, pz] = P(f, r * (h + between(1.2, 2.6))); if (world.dist(px, pz) < -1.2 && !solid(px, pz, .3)) add(mound, px, pz, between(.9, 1.7), undefined, [2, 2, 0, 3, 1][pick(5)] + .5, LAND - .1, between(.8, 1.15)); }
-      if (R() < .6) { const [px, pz] = P(between(.4, 1), r * between(h * .75, h + .4)); add(mound, px, pz, between(.7, 1.2), undefined, [2, 0, 3, 1][pick(4)] + .5, LAND - .1, between(.8, 1.3)); }
+      if (R() < .6) { const [px, pz] = P(between(.4, 1), r * between(h * .75, h + .4)); add(mound, px, pz, between(.7, 1.2), undefined, [2, 2, 2, 0, 1][pick(5)] + .5, LAND - .1, between(.9, 1.6)); }
     }
   }
 
@@ -77,7 +77,7 @@ export function findSpots(world: World, shapes: Shape[]): Spots {
   const dark = (x: number, z: number, y: number, size: number, turn: number, tall: number) => { const q = Math.floor((x + 3000) / 2) * 8192 + Math.floor((z + 3000) / 2); if (wild.has(q)) return; wild.add(q); add(man + pick(2), x, z, size, turn, 0, y, tall); }, wild = new Set<number>();
   for (const e of world.shore) {
     if (e.kind !== 2) continue; const [nx, nz] = world.landSide(e), l = Math.hypot(e.x1 - e.x0, e.z1 - e.z0), turn = Math.atan2(-nx, -nz); if (l < .5) continue;
-    for (const [off, step, y, lo, hi, p] of [[.2, 2.9, .05, .8, 1.1, 1], [3.1, 3.3, .7, 1, 1.35, 1], [6.8, 4.6, .9, 1.15, 1.6, .9], [12, 7, 1, 1.2, 1.7, .7]]) {
+    for (const [off, step, y, lo, hi, p] of [[-1.3, 2.7, -.05, .8, 1.1, 1], [2.2, 3.3, .6, 1, 1.35, 1], [6.8, 4.6, .9, 1.15, 1.6, .9], [12, 7, 1, 1.2, 1.7, .7]]) {
       const n = Math.max(1, Math.round(l / step)); for (let k = 0; k < n; k++) { const u = (k + .5 + between(-.25, .25)) / n, o = off + between(-.7, .7), x = e.x0 + (e.x1 - e.x0) * u + nx * o, z = e.z0 + (e.z1 - e.z0) * u + nz * o, g = G(x, z); if (R() > p || g === 5 || g === 7) continue; if (off > 1 && world.dist(x, z) > -.8 * off + 1.5) continue; dark(x, z, y, between(lo, hi), turn + between(-.5, .5), between(.85, 1.2)); }
     }
   }

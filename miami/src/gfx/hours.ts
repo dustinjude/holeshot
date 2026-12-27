@@ -21,6 +21,8 @@ export interface Hour {
     disc: number; size: number;
     /** The soft glow of the air round the sun, over sunCol. */
     glow: number;
+    /** What the sky within some ten degrees of the sun is multiplied by: a film holds the colour of a low sun where the photograph went white. */
+    near: [number, number, number];
     /** 0 to 1. */
     stars: number;
     /** The light of the city on the air above it. */
@@ -44,28 +46,28 @@ export const HOURS: Record<string, Hour> = {
   noon: {
     name: 'noon', label: 'Midday',
     sun: [105, 48], sunCol: [5.4, 5.05, 4.5],
-    sky: { file: 'noon', gain: .95, tint: [1, 1, 1], disc: 14, size: .36, glow: .05, stars: 0, city: [0, 0, 0] },
+    sky: { file: 'noon', gain: .95, tint: [1, 1, 1], disc: 14, size: .36, glow: .05, near: [1, 1, 1], stars: 0, city: [0, 0, 0] },
     haze: [1 / 9000, 1 / 420, .25], clouds: .6, exposure: .41, eye: .3, night: 0,
     grade: { contrast: 1, sat: 1.1, warm: 0, lift: 0 }, chop: 1, surge: 1,
   },
   gold: {
     name: 'gold', label: 'Golden hour',
-    sun: [201, 9], sunCol: [4.9, 2.75, 1.15],
-    sky: { file: 'gold', gain: .72, tint: [1, 1, 1], disc: 16, size: .42, glow: .14, stars: 0, city: [0, 0, 0] },
+    sun: [201, 11], sunCol: [4.9, 2.75, 1.15],
+    sky: { file: 'gold', gain: .66, tint: [1, 1, 1], disc: 16, size: .5, glow: .16, near: [.74, .52, .28], stars: 0, city: [0, 0, 0] },
     haze: [1 / 5200, 1 / 330, .8], clouds: .35, exposure: .42, eye: .3, night: .25,
-    grade: { contrast: 1, sat: 1.1, warm: .02, lift: 0 }, chop: .9, surge: .9,
+    grade: { contrast: 1, sat: 1.16, warm: .04, lift: 0 }, chop: .9, surge: .9,
   },
   dusk: {
     name: 'dusk', label: 'Dusk',
-    sun: [201, 7], sunCol: [.15, .07, .06],
-    sky: { file: 'dusk', gain: .3, tint: [1, 1, 1], disc: 0, size: .4, glow: 0, stars: .15, city: [.02, .012, .008] },
+    sun: [201, 7], sunCol: [.07, .034, .03],
+    sky: { file: 'dusk', gain: .33, tint: [1, 1, 1], disc: 0, size: .4, glow: 0, near: [.5, .37, .32], stars: .15, city: [.02, .012, .008] },
     haze: [1 / 4800, 1 / 300, .3], clouds: 0, exposure: 1.1, eye: .3, night: .8,
     grade: { contrast: 1, sat: 1.12, warm: 0, lift: 0 }, chop: .45, surge: .6,
   },
   night: {
     name: 'night', label: 'Night',
     sun: [60, 38], sunCol: [.10, .125, .17],
-    sky: { file: 'night', gain: .028, tint: [1, 1, 1], disc: 26, size: .5, glow: .12, stars: 1, city: [.030, .018, .012] },
+    sky: { file: 'night', gain: .018, tint: [.64, .9, 1.35], disc: 26, size: .5, glow: .07, near: [1, 1, 1], stars: 1, city: [.055, .031, .020] },
     haze: [1 / 5200, 1 / 260, .2], clouds: .4, exposure: 3, eye: .12, night: 1,
     grade: { contrast: 1, sat: 1.1, warm: 0, lift: 0 }, chop: .6, surge: .7,
   },

@@ -4,7 +4,7 @@ import { clamp, ease, rng, wrapPi, type Boat, type Controls } from '../core/type
 import { type Ski } from '../core/craft.ts';
 import { type Buoy } from './lap.ts';
 
-const STEP = 5;                              // metres between points of the line
+export const STEP = 5;                              // metres between points of the line
 const NEAR = 3.3, WIDE = 13;                 // how close to a buoy the line may pass, and how far out
 
 /**
@@ -84,7 +84,7 @@ export class Line {
   }
 }
 
-/** How well somebody rides: `grip` is how much of the hull's hold they dare to use, `sharp` how cleanly they hit the line, `gas` how much of the throttle they find. */
+/** How well somebody rides: `grip` is how much of the hull's hold they dare to use, `sharp` how cleanly they hit the line, `gas` how much of the throttle they use on the straights. */
 export interface Skill { grip: number; sharp: number; gas: number }
 // How the hands steer: how far ahead they feel (seconds), how briskly they come back to the line, how keenly they point where they want to go,
 // how much they calm a swing, and the most bar worth using.
@@ -92,7 +92,7 @@ const LAG = .25, BACK = 1.4, KEEN = 2, SWING = .03, MOST = .6;
 /** One number from 0 (a careful beginner) to 1 (as fast as this craft goes round), with a little luck for the day. */
 export function skill(pace: number, luck: () => number): Skill {
   const p = clamp(pace + (luck() - .5) * .08, 0, 1.05);
-  return { grip: .5 + .54 * p, sharp: .2 + .8 * p, gas: .66 + .34 * p };
+  return { grip: .34 + .7 * p, sharp: .2 + .8 * p, gas: .93 + .07 * p };
 }
 
 export class Pilot {
@@ -108,6 +108,8 @@ export class Pilot {
   private lane: number;
 
   constructor(line: Line, s: Skill, seed: number) { this.line = line; this.skill = s; this.r = rng(seed); this.lane = (this.r() - .5) * 2.4; }
+  /** Rides another line from now on. */
+  course(line: Line) { this.line = line; this.at = 0; }
   find(x: number, z: number) { const l = this.line; let b = 1e9; for (let i = 0; i < l.n; i++) { const d = (l.x[i] - x) ** 2 + (l.z[i] - z) ** 2; if (d < b) { b = d; this.at = i; } } }
 
   /** What the hands do now. `others` are the skis around, this one included. */
@@ -119,6 +121,7 @@ export class Pilot {
 
     // Nobody rides the same line twice: the aim wanders a little, less for the good ones.
     if (this.r() < dt * .7) this.drift = (this.r() - .5) * 3.4 * (1.25 - this.skill.sharp);
+    let wide = 9;
     let want = this.lane * (1.2 - this.skill.sharp) + this.drift, lift = 1;
     const hc = Math.cos(me.yaw), hs = Math.sin(me.yaw);
     for (const o of others) {
@@ -135,14 +138,14 @@ export class Pilot {
       const dx = b.x - me.x, dz = b.z - me.z, f = dx * hc + dz * hs, q = -dx * hs + dz * hc, reach = b.len * .5 + 6 + V * 1.6;
       if (f < -b.len || f > reach || Math.abs(q) > b.len * .5 + 8) continue;
       const over = b.len * .4 + b.beam * .5 + 3 - Math.abs(q);
-      if (over > 0) { want += (q > 0 ? -1 : 1) * over * 1.3; if (f < 12 + V * .6 && Math.abs(q) < b.beam) lift = Math.min(lift, .2); }
+      if (over > 0) { want += (q > 0 ? -1 : 1) * over * 1.3; wide = 22; if (f < 12 + V * .6 && Math.abs(q) < b.beam) lift = Math.min(lift, .2); }
     }
-    this.side = ease(this.side, clamp(want, -9, 9), 3.2, dt);
+    this.side = ease(this.side, clamp(want, -wide, wide), 3.2, dt);
 
     // Where the ski will be a moment from now (the hull takes about that long to answer), and how far off the line, and pointing which way.
     const vr = V * me.vyaw * LAG * .5, course = V > 4 ? Math.atan2(me.vz, me.vx) : me.yaw, cx = Math.cos(course), cz = Math.sin(course);
     const X = me.x + (V * cx - vr * cz) * LAG, Z = me.z + (V * cz + vr * cx) * LAG, soon = course + clamp(me.vyaw, -1.2, 1.2) * LAG;
-    const [h, turn, lx, lz] = l.spot(this.at, X, Z), e = clamp(-(X - lx) * Math.sin(h) + (Z - lz) * Math.cos(h) - this.side, -14, 14);
+    const [h, turn, lx, lz] = l.spot(this.at, X, Z), e = clamp(-(X - lx) * Math.sin(h) + (Z - lz) * Math.cos(h) - this.side, -16, 16);
     // The rate of turn that takes it back to the line, how much bar that needs at this speed, and less of it while the hull is still swinging.
     // More than about six tenths of the bars only makes the bow wash out, so nobody asks for it.
     const rate = V * turn + (KEEN + .5 * this.skill.sharp) * wrapPi(h - Math.atan(BACK * e / Math.max(9, V)) - soon);

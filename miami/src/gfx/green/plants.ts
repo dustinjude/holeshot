@@ -34,27 +34,28 @@ const WIND = /* glsl */`
 // How far the wind pushes a plant: the whole of it slowly, more the higher up; the end of each frond quicker, each in its own time.
 vec3 wind(vec3 p,vec3 at,float seed,float along,float ph){ float g=.55+.45*sin(uTime*.37+dot(at.xz,vec2(.011,.017)))*sin(uTime*.23+at.x*.007+1.7),h=max(p.y,0.)/12.;
   vec3 o=vec3(.83,0.,.56)*h*h*(.16+.2*sin(uTime*.95+seed*6.28+dot(at.xz,vec2(.05,.03))))*g; float a=along*along;
-  o.y+=a*g*(sin(uTime*2.1+ph*6.28+seed*9.)*.13+sin(uTime*5.7+ph*19.)*.035); o.xz+=vec2(-p.z,p.x)/max(length(p.xz),.4)*a*g*(sin(uTime*1.6+ph*11.+seed*5.)*.13+sin(uTime*6.9+ph*31.)*.03); return o; }
+  o.y+=a*g*(sin(uTime*2.1+ph*6.28+seed*9.)*.17+sin(uTime*5.7+ph*19.)*.035); o.xz+=vec2(-p.z,p.x)/max(length(p.xz),.4)*a*g*(sin(uTime*1.6+ph*11.+seed*5.)*.13+sin(uTime*6.9+ph*31.)*.03); return o; }
 `;
 const LEAF = /* glsl */`
 uniform sampler2D tLeaf,tCover,tLeafN;
 // A spread of values over the pixels that has no pattern the eye picks up: one version of a tree gives way to the next through it.
 float grain(){ return fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))); }
 // Smaller copies of a leaf picture lose their thin parts, so the edge is moved out to make up for it.
-float cover(vec2 uv){ vec2 d=fwidth(uv)*2048.; float l=max(0.,log2(max(d.x,d.y))),a=texture2D(tCover,uv).r*(1.+l*.28); return (a-.42)/max(fwidth(a),.02)+.5; }
+// Once a leaflet is thinner than a pixel it is no longer cut out but counted: so much leaf, so many of the pixel's samples. That keeps a far crown feathery.
+float cover(vec2 uv){ vec2 d=fwidth(uv)*2048.; float l=max(0.,log2(max(d.x,d.y))),a=texture2D(tCover,uv).r; return mix(clamp((a-.45)/max(fwidth(a),.02)+.5,0.,1.),clamp(a*1.22-.06,0.,1.),clamp(l*.7-.2,0.,1.)); }
 // a colour, n the way it faces, v from the eye, thin how much light comes through, ao how much sky it sees, s how much sun gets here, e the light of the sky on it.
-vec3 leaf(vec3 a,vec3 n,vec3 v,float thin,float ao,float s,vec3 e){ float nl=dot(n,uSun),f=clamp(-dot(n,v)*3.,-1.,1.),same=max(nl*f,0.),thru=max(-nl*f,0.); vec3 t=a*vec3(1.25,1.5,.35);
-  vec3 c=a*(e*ao+uSunCol*s*(same*.95+.1*ao)); c+=t*uSunCol*s*thin*(thru*.85+.35*pow(max(dot(v,uSun),0.),6.));
-  vec3 h=normalize(uSun-v); c+=uSunCol*s*pow(max(abs(dot(n,h)),0.),28.)*.10*thin*max(f*sign(nl),0.); c+=e*thin*ao*.035; return c; }
+vec3 leaf(vec3 a,vec3 n,vec3 v,float thin,float ao,float s,vec3 e){ float nl=dot(n,uSun),f=clamp(-dot(n,v)*3.,-1.,1.),same=max(nl*f,0.),thru=max(-nl*f,0.); vec3 t=a*vec3(1.1,1.22,.38);
+  vec3 c=a*(e*ao+uSunCol*s*(same*.95+.1*ao)); c+=t*uSunCol*s*thin*(thru*.62+.3*pow(max(dot(v,uSun),0.),6.));
+  vec3 h=normalize(uSun-v); c+=uSunCol*s*pow(max(abs(dot(n,h)),0.),28.)*.05*thin*max(f*sign(nl),0.); c+=e*thin*ao*.035; return c; }
 `;
 /** The colours a picture can be turned into: a dead frond, the green shaft under a royal's crown, nuts, flower stalks. trees.py has the same list. */
-const TONES = 'vec3 tone(vec3 c,float k){ if(k<.5) return c; float l=dot(c,vec3(.3,.55,.15))*4.; return l*(k<1.5?vec3(.075,.036,.014):k<2.5?vec3(.1,.19,.032):k<3.5?vec3(.13,.15,.026):vec3(.33,.26,.1)); }';
+const TONES = 'vec3 tone(vec3 c,float k){ if(k<.5) return c; float l=dot(c,vec3(.3,.55,.15))*4.; return l*(k<1.5?vec3(.21,.145,.08):k<2.5?vec3(.062,.108,.026):k<3.5?vec3(.13,.15,.026):vec3(.33,.26,.1)); }';
 
 const VERT = /* glsl */`
 attribute vec4 ext,iA,iB; uniform float uScale; uniform vec3 uEye; uniform vec4 uBand; varying vec2 vUv; varying vec4 vN; varying vec3 vW,vE; varying vec4 vX; varying vec4 vAir;
 ${COMMON}${WIND}
 void main(){ if(uBand.y>0.&&distance(uEye,iA.xyz)<uBand.x-1.){ gl_Position=vec4(2.,2.,2.,1.); return; } // it is in the pool only for its shadow
-  float c=cos(iB.x),s=sin(iB.x); vec3 p=position*uScale*iA.w,n=normal.xyz; p.y*=iB.z>0.?iB.z:1.; p+=wind(p,iA.xyz,iB.y,ext.x,ext.y); mat3 R=mat3(c,0.,-s,0.,1.,0.,s,0.,c); p=R*p+iA.xyz; n=normalize(R*n); vW=p; vUv=uv;
+  float c=cos(iB.x),s=sin(iB.x); vec3 p=position*uScale*iA.w,n=normal.xyz; p.y*=iB.z>0.?iB.z:1.; mat3 R=mat3(c,0.,-s,0.,1.,0.,s,0.,c); p=R*p; p+=wind(p,iA.xyz,iB.y,ext.x,ext.y)+iA.xyz; n=normalize(R*n); vW=p; vUv=uv;
 #ifdef SHIFT
   float k=floor(iB.w); vUv+=k<.5?vec2(0.):k<1.5?vec2(-.25,0.):k<2.5?vec2(.25,0.):vec2(.5,-.25);
 #endif
@@ -102,7 +103,7 @@ export function plantMat(band: [number, number, number, number], defs: Record<st
 }
 export function deepMat(defs: Record<string, string>) {
   const v = `attribute vec4 ext,iA,iB; uniform float uScale,uTime; varying vec2 vUv; ${WIND}
-    void main(){ float c=cos(iB.x),s=sin(iB.x); vec3 p=position*uScale*iA.w; p.y*=iB.z>0.?iB.z:1.; p+=wind(p,iA.xyz,iB.y,ext.x,ext.y); p=mat3(c,0.,-s,0.,1.,0.,s,0.,c)*p+iA.xyz; vUv=uv;
+    void main(){ float c=cos(iB.x),s=sin(iB.x); vec3 p=position*uScale*iA.w; p.y*=iB.z>0.?iB.z:1.; p=mat3(c,0.,-s,0.,1.,0.,s,0.,c)*p; p+=wind(p,iA.xyz,iB.y,ext.x,ext.y)+iA.xyz; vUv=uv;
     #ifdef SHIFT
     float k=floor(iB.w); vUv+=k<.5?vec2(0.):k<1.5?vec2(-.25,0.):k<2.5?vec2(.25,0.):vec2(.5,-.25);
     #endif

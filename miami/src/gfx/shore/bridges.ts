@@ -1,5 +1,5 @@
 // The roads that cross the water: ribbons of asphalt on the causeways, ramps, and the bridges themselves, tall ones on girders and low ones on arches.
-import { ASPHALT, CONCRETE, FASCIA, GRASS, LAMP, PLAIN, RAILING, ROAD, WALL, type Kit, type Look, type RGB } from './kit.ts';
+import { ASPHALT, CONCRETE, CORAL, FASCIA, GRASS, LAMP, PLAIN, RAILING, ROAD, WALL, type Kit, type Look, type RGB } from './kit.ts';
 import { lineGap, type Plan, type RoadPlan } from './plan.ts';
 import { WARM } from './lamps.ts';
 import { type Bridge, type World } from '../../core/world.ts';
@@ -26,19 +26,23 @@ function layOut(P: Plan): Road[] {
   }); return out;
 }
 
-const PALE: RGB = [.5, .485, .445], CREAM: RGB = [.62, .555, .45], GREY: RGB = [.4, .39, .365];
+const PALE: RGB = [.35, .335, .305], CREAM: RGB = [.5, .435, .34], GREY: RGB = [.3, .29, .27];
 export function buildRoads(P: Plan): Road[] {
   const { world, solid, under, still, lamps, id } = P, roads = layOut(P), B = world.built.bridges;
   for (const R of roads) for (let i = 0; i + 1 < R.n; i++) {
-    const j = i + 1; if (R.s[j] - R.s[i] < .01) continue; const on = R.on[i] >= 0 && R.on[j] === R.on[i] ? R.on[i] : -1, b = on >= 0 ? B[on] : null, k = solid.at(R.x[i], R.z[i]), u0 = R.s[i], u1 = R.s[j], hw = b ? b.w / 2 : R.hw[R.on[i] < 0 ? i : j], up = Math.max(R.y[i], R.y[j]) - GROUND, high = !!b || up > .5, col = b && arched(b) ? CREAM : PALE;
+    const j = i + 1; if (R.s[j] - R.s[i] < .01) continue; const on = R.on[i] >= 0 && R.on[j] === R.on[i] ? R.on[i] : -1, b = on >= 0 ? B[on] : null, k = solid.at(R.x[i], R.z[i]), u0 = R.s[i], u1 = R.s[j], hw = b ? b.w / 2 : R.hw[R.on[i] < 0 ? i : j], up = Math.max(R.y[i], R.y[j]) - GROUND, high = !!b || up > .5, col = (b ? arched(b) : R.lanes === 1 && R.main) ? CREAM : PALE;
     // a point of the cross-section, `o` metres to the right of the middle and `y` over the road, at this end or the other
     const at = (e: number, o: number, y: number) => { const q = e ? j : i; return [R.x[q] - R.tz[q] * o, R.y[q] + y, R.z[q] + R.tx[q] * o] as const; }, right = (e: number, a: number, c: number) => { const q = e ? j : i; return [-R.tz[q] * a, c, R.tx[q] * a] as const; };
     const strip = (g: Kit, o0: number, y0: number, o1: number, y1: number, a: number, c: number, w: Look, ao0 = 1, ao1 = 1, v0 = 0, v1 = Math.hypot(o1 - o0, y1 - y0), across = false) => { const id = [[0, o0, y0, v0, ao0], [1, o0, y0, v0, ao0], [1, o1, y1, v1, ao1], [0, o1, y1, v1, ao1]].map(([e, o, y, v, ao]) => { const p = at(e, o, y), n = right(e, a, c), u = e ? u1 : u0; return g.v(p[0], p[1], p[2], n[0], n[1], n[2], across ? v : u, across ? u : v, w, ao); }); g.quad(id[0], id[1], id[2], id[3]); };
-    const edge = high ? hw - .42 : hw, road: Look = { l: ASPHALT, c: b ? [.17, .17, .168] : [.095, .095, .1], k: b?.k === 'rail' ? PLAIN : ROAD, p: R.lanes + (b ? 8 : 0) }; strip(k, -edge, 0, edge, 0, 0, 1, road, 1, 1, -edge, edge, true);
+    const edge = high ? hw - .42 : hw, road: Look = { l: ASPHALT, c: b ? [.13, .13, .128] : [.085, .085, .09], k: b?.k === 'rail' ? PLAIN : ROAD, p: R.lanes + (b ? 8 : 0) }; strip(k, -edge, 0, edge, 0, 0, 1, road, 1, 1, -edge, edge, true);
     if (high) for (const e of [-1, 1]) { // the parapet on both sides
-      const w: Look = { l: CONCRETE, c: col, k: WALL, p: 80 }, rail = b && arched(b); if (rail) { const r: Look = { l: CONCRETE, c: CREAM, k: RAILING }; strip(k, e * edge, 0, e * edge, .92, -e, 0, r, .7, 1, 0, .92); strip(k, e * edge, .92, e * (hw + .06), .92, 0, 1, w); strip(k, e * (hw + .06), .92, e * (hw + .06), .8, e, 0, w); strip(k, e * hw, .8, e * hw, 0, e, 0, r, 1, 1, .8, 0); }
+      const w: Look = { l: CONCRETE, c: col, k: WALL, p: 80 }, rail = b ? arched(b) : R.lanes === 1 && R.main; if (rail) { const r: Look = { l: CONCRETE, c: CREAM, k: RAILING }; strip(k, e * edge, 0, e * edge, .92, -e, 0, r, .7, 1, 0, .92); strip(k, e * edge, .92, e * (hw + .06), .92, 0, 1, w); strip(k, e * (hw + .06), .92, e * (hw + .06), .8, e, 0, w); strip(k, e * hw, .8, e * hw, 0, e, 0, r, 1, 1, .8, 0); }
       else { strip(k, e * edge, 0, e * (edge + .16), .84, -e, .2, w, .7, 1); strip(k, e * (edge + .16), .84, e * (hw - .06), .84, 0, 1, w); strip(k, e * (hw - .06), .84, e * hw, 0, e, .05, { ...w, k: b ? FASCIA : WALL, p: b ? (b.h > 6 ? 26 : 15) : 80 }, 1, 1, .84, 0); for (const y of [1.06]) strip(k, e * (hw - .2), y, e * (hw - .2), y + .09, e, .3, { l: CONCRETE, c: [.5, .52, .53], k: 6, p: 90 }); }
-      if (!b) { const y0 = GROUND - .15 - R.y[i], y1 = GROUND - .15 - R.y[j], w2: Look = { l: CONCRETE, c: [.47, .45, .4], k: WALL, p: 15 }; const g = [at(0, e * hw, 0), at(1, e * hw, 0), at(1, e * hw, y1), at(0, e * hw, y0)]; k.flat(g[0], g[1], g[2], g[3], right(0, e, 0), w2, 1, [[u0, R.y[i]], [u1, R.y[j]], [u1, GROUND], [u0, GROUND]]); } // a ramp is a wall filled with earth
+      if (!b) { // a ramp: a grass bank where there is room for one, or a wall filled with earth
+        const y0 = GROUND - .15 - R.y[i], y1 = GROUND - .15 - R.y[j], out = -Math.max(...[y0, y1].map(Math.abs)) * -1.7, toe = [0, 1].map(t => at(t, e * (hw + out + 1.5), 0)), room = toe.every(t => world.dist(t[0], t[2]) < -1.5 && world.ground(t[0], t[2]) !== 7);
+        if (room) { const g: Look = { l: GRASS, c: [.1, .15, .045] }; k.flat(at(0, e * hw, -.12), at(1, e * hw, -.12), at(1, e * (hw - y1 * 1.7), y1), at(0, e * (hw - y0 * 1.7), y0), right(0, e * .5, .86), g, 1, [[u0, 0], [u1, 0], [u1, out * 1.16], [u0, out * 1.16]]); }
+        else k.flat(at(0, e * hw, 0), at(1, e * hw, 0), at(1, e * hw, y1), at(0, e * hw, y0), right(0, e, 0), R.lanes === 1 ? { l: CORAL, c: [.36, .32, .255] } : { l: CONCRETE, c: [.3, .285, .25], k: WALL, p: 15 }, 1, [[u0, R.y[i]], [u1, R.y[j]], [u1, GROUND], [u0, GROUND]]);
+      }
     } else if (R.main) for (const e of [-1, 1]) { const mx = (R.x[i] + R.x[j]) / 2 - R.tz[i] * e * (hw + 9), mz = (R.z[i] + R.z[j]) / 2 + R.tx[i] * e * (hw + 9); if (world.dist(mx, mz) > -14) { const st: Look = { l: CONCRETE, c: [.46, .48, .48], k: 6, p: 110 }, o = e * (hw + .55); strip(k, o, .42, o, .74, -e, .2, st); strip(k, o + e * .02, .42, o + e * .02, .74, e, .2, st); if (i % 1 === 0) { const p = at(0, o + e * .1, -.06); still.add(id.guard, p[0], GROUND, p[2], Math.atan2(R.tz[i], R.tx[i])); } } }
     if (R.lanes > 1) { if (high || b) { const w: Look = { l: CONCRETE, c: PALE, k: WALL, p: 80 }; for (const e of [-1, 1]) strip(k, e * .32, 0, e * .1, .8, e, .25, w, .7, 1); strip(k, -.1, .8, .1, .8, 0, 1, w); } else { const g: Look = { l: GRASS, c: [.1, .16, .05] }; strip(k, -.62, .1, .62, .1, 0, 1, g); for (const e of [-1, 1]) strip(k, e * .62, 0, e * .62, .1, e, 0, { l: CONCRETE, c: GREY }); } }
     if (!b) continue;

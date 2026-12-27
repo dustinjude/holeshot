@@ -26,7 +26,7 @@ void main(){
   gl_Position=vec4(p.xy,.9999999,1.); }`;
 
 const FRAG = /* glsl */`
-uniform sampler2D tBase,tClouds; uniform vec3 uSun,uSunCol,uGain,uCity,uSea; uniform vec4 uDisc,uTo; uniform float uSpan,uLod,uTime,uStars,uTurn; varying vec3 vD;
+uniform sampler2D tBase,tClouds; uniform vec3 uSun,uSunCol,uGain,uCity,uSea,uAround; uniform vec4 uDisc,uTo; uniform float uSpan,uLod,uTime,uStars,uTurn; varying vec3 vD;
 vec3 h33(vec3 p){ p=fract(p*vec3(.1031,.1030,.0973)); p+=dot(p,p.yxz+33.33); return fract((p.xxy+p.yxx)*p.zyx); }
 // Stars: the sky is cut into small cells on the sides of a cube, one star at most in each, few of them bright.
 vec3 stars(vec3 d){
@@ -34,7 +34,7 @@ vec3 stars(vec3 d){
   if(a.x>=a.y&&a.x>=a.z){ q=d.yz/a.x; f=d.x>0.?0.:1.; } else if(a.y>=a.z){ q=d.xz/a.y; f=2.; } else { q=d.xy/a.z; f=d.z>0.?3.:4.; }
   vec2 g=q*74.,c=floor(g),px=vec2(length(dFdx(g)),length(dFdy(g))); vec3 r=h33(vec3(c,f*17.+3.));
   float w=max(max(px.x,px.y),.012), l=length(g-c-.25-r.xy*.5)/w;
-  float m=pow(r.z,60.)*1.6+pow(r.z,9.)*.07; m*=.75+.25*sin(uTime*(2.+r.x*5.)+r.y*40.);
+  float m=pow(r.z,90.)*1.3+pow(r.z,12.)*.045; m*=.75+.25*sin(uTime*(2.+r.x*5.)+r.y*40.);
   return mix(vec3(1.,.82,.62),vec3(.72,.85,1.),r.x)*m*exp(-l*l*.9); }
 void main(){
   vec3 d=normalize(vD); float h=max(d.y,0.), el=asin(min(h,1.))*.63662, v=2.*el/(1.+el), az=atan(d.z,d.x)*.159155-uDisc.w+.5;
@@ -47,11 +47,11 @@ void main(){
     float low=exp(-el*9.), to=.5+.5*dot(normalize(d.xz+1e-4),uTo.xy);
     c+=uCity*(low*(.35+.9*to*to)*(1.+1.6*cloud)+cloud*.18*to*(1.-el));
     if(uLod<.5) c+=stars(d)*uStars*(1.-cloud)*smoothstep(.02,.35,h); }
-  float mu=dot(d,uSun);
+  float mu=dot(d,uSun); c*=mix(vec3(1.),uAround,exp(-max(1.-mu,0.)*24.));
   if(uDisc.x>0.&&mu>.5){
     // The angle to the middle of the disc, from the distance between the two directions: a cosine this close to 1 has no digits left.
     vec3 off=d-uSun; float a=length(off);
-    c+=uSunCol*uDisc.z*(.5*exp(-a*16.)+.12*exp(-a*4.));
+    c+=uSunCol*uDisc.z*(3.*exp(-a*55.)+.5*exp(-a*16.)+.12*exp(-a*4.));
     if(uDisc.y>.5&&uLod<.5){
       float w=max(fwidth(a),1e-5), in1=1.-smoothstep(uDisc.x-w,uDisc.x+w,a); float r=min(a/uDisc.x,1.);
       float face=1.-.35*r*r;
@@ -64,7 +64,7 @@ void main(){
 export function makeSky(): SkyPart {
   const own = {
     tBase: { value: null as THREE.Texture | null }, tClouds: { value: null as THREE.Texture | null }, uSpan: { value: 5 }, uLod: { value: 0 }, uTurn: { value: 0 },
-    uGain: { value: new THREE.Vector3(1, 1, 1) }, uCity: { value: new THREE.Vector3() }, uSea: { value: new THREE.Vector3() }, uStars: { value: 0 },
+    uGain: { value: new THREE.Vector3(1, 1, 1) }, uCity: { value: new THREE.Vector3() }, uSea: { value: new THREE.Vector3() }, uAround: { value: new THREE.Vector3(1, 1, 1) }, uStars: { value: 0 },
     uDisc: { value: new THREE.Vector4() },          // radius, on or off, glow, the sun's heading in turns
     uTo: { value: new THREE.Vector4(-1, 0, 10, 0) }, // the way to downtown, then how bright the disc is
   };
@@ -88,7 +88,7 @@ export function makeSky(): SkyPart {
   };
   // Everything about an hour that does not need the photograph, and the light on the world that does.
   const dress = (h: Hour) => {
-    const s = h.sky; own.uGain.value.set(...s.tint).multiplyScalar(s.gain); own.uCity.value.set(...s.city); own.uStars.value = s.stars;
+    const s = h.sky; own.uGain.value.set(...s.tint).multiplyScalar(s.gain); own.uCity.value.set(...s.city); own.uAround.value.set(...s.near); own.uStars.value = s.stars;
     own.uDisc.value.set(s.size * Math.PI / 180, 1, s.glow, h.sun[0] / 360); own.uTo.value.z = s.disc; if (!s.disc) own.uDisc.value.x = 0;
     if (here) light(here.base, h, own.uGain.value, own.uSea.value);
   };

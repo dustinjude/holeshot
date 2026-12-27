@@ -7,6 +7,7 @@ const SHOWN = 620;          // metres across the round window
 export class MiniMap {
   private art = document.createElement('canvas');
   private dot = document.createElement('u');
+  private law = [0, 1, 2].map(() => document.createElement('s'));
   private box: HTMLElement;
   private hx: number;
   private hz: number;
@@ -35,22 +36,25 @@ export class MiniMap {
       g.stroke();
     }
     const me = document.createElement('i');
-    box.append(c, this.dot, me);
+    box.append(c, this.dot, ...this.law, me);
   }
 
   /** The way ahead is always up. */
-  update(x: number, z: number, yaw: number, aim: { x: number; z: number } | null) {
+  update(x: number, z: number, yaw: number, aim: { x: number; z: number } | null, law: { x: number; z: number }[] = []) {
     const s = this.box.clientWidth || 92, k = s / SHOWN, cx = s / 2, cy = s * .62, turn = -yaw - Math.PI / 2;
     const c = Math.cos(turn), n = Math.sin(turn), at = (X: number, Z: number) => [cx + k * (c * (X - x) - n * (Z - z)), cy + k * (n * (X - x) + c * (Z - z))];
     const [ox, oy] = at(-this.hx, -this.hz), m = k * PX;
     this.art.style.transform = `matrix(${m * c},${m * n},${-m * n},${m * c},${ox},${oy})`;
-    this.dot.hidden = !aim;
-    if (aim) {
-      // A buoy off the edge of the map sits on its rim.
-      let [px, py] = at(aim.x, aim.z);
+    // What is off the edge of the map sits on its rim.
+    const pin = (e: HTMLElement, q: { x: number; z: number } | null | undefined) => {
+      e.hidden = !q;
+      if (!q) return;
+      let [px, py] = at(q.x, q.z);
       const r = s / 2 - 7, d = Math.hypot(px - cx, py - s / 2);
       if (d > r) { px = cx + (px - cx) / d * r; py = s / 2 + (py - s / 2) / d * r; }
-      this.dot.style.transform = `translate(${px}px,${py}px)`;
-    }
+      e.style.transform = `translate(${px}px,${py}px)`;
+    };
+    pin(this.dot, aim);
+    this.law.forEach((e, i) => pin(e, law[i]));
   }
 }

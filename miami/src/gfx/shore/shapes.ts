@@ -5,7 +5,7 @@ import { rng } from '../../core/types.ts';
 import { BRAKE, CLOTH, CONCRETE, GLASS, Kit, LAMP, PLAIN, ROCK, SHINY, WOOD, type Look, type P3, type RGB } from './kit.ts';
 import { OWN, Shapes } from './props.ts';
 
-export const TIMBER: Look = { l: WOOD, c: [.27, .22, .165] }, PALE: Look = { l: CONCRETE, c: [.5, .48, .43] }, WHITE: Look = { l: CONCRETE, c: [.74, .74, .71] }, RUBBER: Look = { l: CONCRETE, c: [.022, .022, .024] };
+export const TIMBER: Look = { l: WOOD, c: [.2, .162, .12] }, PALE: Look = { l: CONCRETE, c: [.38, .365, .33] }, WHITE: Look = { l: CONCRETE, c: [.62, .62, .59] }, RUBBER: Look = { l: CONCRETE, c: [.022, .022, .024] };
 const STEEL: Look = { l: CONCRETE, c: [.42, .44, .45], k: SHINY, p: 95 }, BLACK: Look = { l: CONCRETE, c: [.03, .031, .033] }, WARM: Look = { l: CONCRETE, c: [1, .72, .42], k: LAMP, p: 28 }, MINE: Look = { l: CONCRETE, c: OWN }, DARK: Look = { l: CONCRETE, c: [.012, .012, .013] };
 
 /** A boulder: the hull of a few points on a squashed ball, so its faces are flat and its edges sharp, like blasted limestone. */
@@ -30,7 +30,7 @@ const CARS: CarSpec[] = [
 ];
 export const LENGTHS = CARS.map(c => c.len);
 function car(k: Kit, s: CarSpec, fine: boolean) {
-  const paint: Look = { l: CONCRETE, c: OWN, k: SHINY, p: 40 }, box: Look = { l: CONCRETE, c: [.72, .72, .7], k: SHINY, p: 120 }, glass: Look = { l: CONCRETE, c: [.01, .01, .01], k: GLASS }, S = s.slices, big = s.len > 7 && s.len < 9 || s.len > 14;
+  const paint: Look = { l: CONCRETE, c: OWN, k: SHINY, p: 40 }, box: Look = { l: CONCRETE, c: [.72, .72, .7], k: SHINY, p: 120 }, glass: Look = { l: CONCRETE, c: [.01, .01, .01], k: GLASS }, S = fine ? s.slices : s.slices.filter((_, i) => i !== 1), all = s.slices, big = s.len > 7 && s.len < 9 || s.len > 14;
   const quad = (a: P3, b: P3, c: P3, d: P3, w: Look, ao = 1) => { const u = new THREE.Vector3(c[0] - a[0], c[1] - a[1], c[2] - a[2]), v = new THREE.Vector3(d[0] - b[0], d[1] - b[1], d[2] - b[2]), n = u.cross(v); if (n.lengthSq() < 1e-6) return; n.normalize(); const mx = (a[1] + b[1] + c[1] + d[1]) / 4, mz = (a[2] + b[2] + c[2] + d[2]) / 4, out = Math.abs(n.z) > .3 ? n.z * mz : Math.abs(n.y) > .15 ? n.y * (mx > .5 ? 1 : -1) : n.x * (a[0] + b[0] + c[0] + d[0]); if (out < 0) n.negate(); k.flat(a, b, c, d, [n.x, n.y, n.z], w, ao); };
   for (let i = 0; i + 1 < S.length; i++) { const a = S[i], b = S[i + 1], load = big && !!a[6] && !!b[6], w = load ? box : paint;
     for (const e of [-1, 1]) { const mid = (q: Slice) => q[1] + (q[2] - q[1]) * .55;
@@ -40,8 +40,8 @@ function car(k: Kit, s: CarSpec, fine: boolean) {
     quad([a[0], a[3], -a[5]], [a[0], a[3], a[5]], [b[0], b[3], b[5]], [b[0], b[3], -b[5]], Math.abs(a[3] - b[3]) > .3 && !load ? glass : w); }
   for (const [q, d] of [[S[0], 1], [S[S.length - 1], -1]] as [Slice, number][]) { k.flat([q[0], q[1], -q[4] * .94], [q[0], q[1], q[4] * .94], [q[0], q[2], q[4] * .97], [q[0], q[2], -q[4] * .97], [d, 0, 0], big && d < 0 ? box : paint, .8); if (q[3] - q[2] > .1) k.flat([q[0], q[2], -q[4] * .97], [q[0], q[2], q[4] * .97], [q[0], q[3], q[5]], [q[0], q[3], -q[5]], [d, .1, 0], big ? box : glass); 
     const y = q[1] + (q[2] - q[1]) * .62, h = .07; for (const e of [-1, 1]) k.flat([q[0] + d * .015, y - h, e * q[4] * .55], [q[0] + d * .015, y - h, e * q[4] * .93], [q[0] + d * .015, y + h, e * q[4] * .93], [q[0] + d * .015, y + h, e * q[4] * .55], [d, 0, 0], d > 0 ? { l: CONCRETE, c: [1, .95, .85], k: LAMP, p: 40 } : { l: CONCRETE, c: [.3, .01, .01], k: BRAKE, p: 24 }); }
-  for (const x of s.wheels) for (const e of [-1, 1]) { const z = e * (s.len > 7 ? 1.12 : S[3][4] + .015), n = fine ? 8 : 4, r = s.r, hub: Look = { l: CONCRETE, c: [.32, .33, .34], k: SHINY, p: 110 }; for (const [R, w, o] of (fine ? [[r, RUBBER, 0], [r * .6, hub, .012]] : [[r, RUBBER, 0]]) as [number, Look, number][]) { const id: number[] = []; for (let i = 0; i < n; i++) { const a = (i + .5) / n * 2 * Math.PI; id.push(k.v(x + Math.cos(a) * R, r + Math.sin(a) * R, z + e * o, 0, 0, e, 0, 0, w)); } for (let i = 1; i + 1 < n; i++) k.face(id[0], id[i], id[i + 1]); } }
-  k.flat([S[0][0], .2, -S[2][4] * .85], [S[6][0], .2, -S[2][4] * .85], [S[6][0], .2, S[2][4] * .85], [S[0][0], .2, S[2][4] * .85], [0, 1, 0], DARK, .1);
+  for (const x of s.wheels) for (const e of [-1, 1]) { const z = e * (s.len > 7 ? 1.12 : all[3][4] + .015), n = fine ? 8 : 4, r = s.r, hub: Look = { l: CONCRETE, c: [.32, .33, .34], k: SHINY, p: 110 }; for (const [R, w, o] of (fine ? [[r, RUBBER, 0], [r * .6, hub, .012]] : [[r, RUBBER, 0]]) as [number, Look, number][]) { const id: number[] = []; for (let i = 0; i < n; i++) { const a = (i + .5) / n * 2 * Math.PI; id.push(k.v(x + Math.cos(a) * R, r + Math.sin(a) * R, z + e * o, 0, 0, e, 0, 0, w)); } for (let i = 1; i + 1 < n; i++) k.face(id[0], id[i], id[i + 1]); } }
+  if (fine) k.flat([S[0][0], .2, -S[2][4] * .85], [S[6][0], .2, -S[2][4] * .85], [S[6][0], .2, S[2][4] * .85], [S[0][0], .2, S[2][4] * .85], [0, 1, 0], DARK, .1);
 }
 
 export function makeShapes() {
@@ -50,7 +50,7 @@ export function makeShapes() {
     flatPile: s.add([420, k => k.post(0, 0, -1.9, 1, .16, .145, 10, TIMBER, 'flat', { l: WOOD, c: [.36, .31, .25] })]),
     pale: s.add([460, k => k.post(0, 0, -1.9, 1, .2, .2, 10, PALE, 'cone', WHITE)]),
     rocks: [3, 8, 21, 34].map(n => s.add([330, k => boulder(k, n)])),
-    king: s.add([240, k => k.box(0, -.3, 0, .075, 1.38, .17, 0, { l: CONCRETE, c: [.46, .43, .37] }, 'bd')]),
+    king: s.add([240, k => k.box(0, -.3, 0, .075, 1.38, .17, 0, { l: CONCRETE, c: [.33, .305, .26] }, 'bd')]),
     ladder: s.add([170, k => { for (const e of [-.22, .22]) k.bar([.12, -.9, e], [.12, 1.75, e], .022, STEEL, 3); for (let i = 0; i < 5; i++) k.bar([.12, -.55 + i * .36, -.22], [.12, -.55 + i * .36, .22], .017, STEEL, 3); }]),
     fender: s.add([260, k => k.post(.16, 0, -.35, 1.05, .19, .19, 9, RUBBER, 'flat')]),
     bollard: s.add([190, k => { k.post(0, 0, 0, .34, .15, .13, 6, { l: CONCRETE, c: [.5, .36, .03] }, 'none'); k.post(0, 0, .32, .46, .2, .22, 6, { l: CONCRETE, c: [.5, .36, .03] }, 'flat'); }]),

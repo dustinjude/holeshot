@@ -1,14 +1,16 @@
 // The page: loads the bay, shows it, and keeps it moving sixty times a second.
-import * as THREE from 'three';
 import { TICK } from './core/sea.ts';
 import * as craft from './core/craft.ts';
-import { MPH } from './core/types.ts';
+import { MPH, type Boat } from './core/types.ts';
 import { App, type Make } from './game/app.ts';
-import { Crew, type Cue, LAPS } from './game/crew.ts';
+import { COURSES, type Course } from './game/courses.ts';
+import { Crew, type Cue } from './game/crew.ts';
 import { Feats } from './game/feats.ts';
 import { Input, type Scheme } from './game/input.ts';
 import { clock, Lap } from './game/lap.ts';
 import { Meter } from './game/meter.ts';
+import { Shots } from './game/shots.ts';
+import { GIVE, Patrol, type Word } from './game/patrol.ts';
 import { PLACES } from './game/places.ts';
 import { Sound } from './audio/sound.ts';
 import { HOURS } from './gfx/hours.ts';
@@ -26,8 +28,8 @@ const PARTS: Make[] = [() => makeSky(), (s, w) => makeWater(s, w), (_, w) => mak
 
 // What was chosen last time. A page may be refused storage, so losing it must not matter.
 const KEEP = 'miami.ride1';
-interface Saved { feel: string; hour: string; scheme: Scheme; sound: boolean; lap: number; run: number; air: number; pace: number; wins: number; dials: Record<string, Partial<craft.Feel>> }
-const saved: Saved = { feel: 'race', hour: 'gold', scheme: 'thumbs', sound: true, lap: 0, run: 0, air: 0, pace: .3, wins: 0, dials: {} };
+interface Saved { feel: string; hour: string; scheme: Scheme; sound: boolean; laps: Record<string, number>; run: number; air: number; pace: number; wins: number; lost: number; dials: Record<string, Partial<craft.Feel>> }
+const saved: Saved = { feel: 'race', hour: 'gold', scheme: 'thumbs', sound: true, laps: {}, run: 0, air: 0, pace: .3, wins: 0, lost: 0, dials: {} };
 // The real crew: they race, and nothing else is ever said about them.
 const CREW = ['Vanjae', 'Vaylon', 'Garrett', 'JJ', 'Chris'];
 try { Object.assign(saved, JSON.parse(localStorage.getItem(KEEP) ?? '{}')); } catch { /* start afresh */ }
@@ -62,11 +64,11 @@ const ui = new UI(document.body, {
   place: k => go(k), sound: on => { saved.sound = on; sound.mute(!on); keep(); },
   dial: (k, v) => { const f = (saved.dials[saved.feel] ??= {}) as Record<string, number>; f[k] = v; feel(false); keep(); },
   plain: () => { delete saved.dials[saved.feel]; feel(); keep(); },
-  again: () => { lap.reset(); go('downtown'); }, race: () => race(), report,
+  again: () => { lap.reset(); go('downtown'); }, race: k => race(k), chase: () => chase(), report,
 });
-const input = new Input(ui.pad), sound = new Sound(), lap = new Lap(), feats = new Feats(), meter = new Meter();
-input.scheme = saved.scheme; sound.on = saved.sound; lap.best = saved.lap; feats.run = saved.run; feats.air = saved.air;
-let app: App, crew: Crew, riding = false, paused = false, dirty = true, last = 0, owed = 0, swing = 1, hintAt = 0;
+const input = new Input(ui.pad), sound = new Sound(), feats = new Feats(), meter = new Meter();
+input.scheme = saved.scheme; sound.on = saved.sound; feats.run = saved.run; feats.air = saved.air;
+let app: App, crew: Crew, shots: Shots, patrol: Patrol, held = 0, riding = false, paused = false, dirty = true, last = 0, owed = 0, hintAt = 0;
 
 /** Puts the chosen feel, with the player's own changes to it, on the ski. */
 function feel(sliders = true) {
@@ -77,19 +79,33 @@ function feel(sliders = true) {
 
 function go(k: string) {
   const p = PLACES.find(q => q.key === k) ?? PLACES[0], [x, z, h] = p.at;
-  app.me.place(x, z, h * Math.PI / 180); app.chase.snap(app.me); lap.reset(); ui.shut(); dirty = true;
-  if (crew && crew.state !== 'practice') crew.practice();
+  app.me.place(x, z, h * Math.PI / 180); app.chase.snap(app.me); ui.shut(); patrol.end(); course(COURSES[0]); crew.practice(true); dirty = true;
   if (riding) ui.say(p.name, k === 'downtown' ? 'Go through the buoys to start a lap' : '', 3);
 }
 
 function ride() {
-  sound.open(); sound.mute(!saved.sound); riding = true; swing = 0; hintAt = app.t;
+  sound.open(); sound.mute(!saved.sound); riding = true; shots.ride(); hintAt = app.t;
   // Keeps the screen from dimming while only the thumbs are busy.
   void (navigator as unknown as { wakeLock?: { request(k: string): Promise<unknown> } }).wakeLock?.request('screen').catch(() => { /* not allowed here */ });
 }
-/** Everybody to the start line. */
-function race() {
-  lap.reset(); ui.shut(); crew.pace = saved.pace; crew.grid(Date.now() % 1e9 | 0); app.chase.snap(app.me); app.traffic.fill(); dirty = true;
+let chosen = COURSES[0], lap = new Lap();
+/** Lays a course: its buoys are in the water (a ski that hits one knocks it over, and it swings back), the crew rides it, and the clock knows it. */
+function course(c: Course) {
+  chosen = c; crew.course(c); lap = new Lap(c.line); lap.best = saved.laps[c.key] ?? 0;
+  app.floats = crew.buoys.map(b => ({ x: b.x, z: b.z, r: .5, kind: 'buoy' as const }));
+}
+/** Everybody to the start line of a course, or of the last one again. */
+function race(k = chosen.key) {
+  course(COURSES.find(c => c.key === k) ?? COURSES[0]); patrol.end(); ui.shut(); crew.pace = saved.pace; crew.grid(Date.now() % 1e9 | 0); app.chase.snap(app.me); shots.lineUp(); app.traffic.fill(); dirty = true;
+}
+/** The patrol comes for you without a reason, from the menu. */
+function chase() { ui.shut(); if (crew.state !== 'practice') crew.practice(); lap.reset(); patrol.start(); dirty = true; }
+/** What the chase has to say. */
+function heard(w: Word) {
+  if (w.kind === 'on') { lap.reset(); ui.say('Patrol', 'Get out of their sight', 2.8); }
+  if (w.kind === 'more') ui.say('One more ahead', '', 1.6);
+  if (w.kind === 'lost') { saved.lost++; keep(); sound.note(784, .3); sound.note(988, .3, 1, .13); sound.note(1319, .5, 1, .26); ui.say('Lost them', `After ${clock(w.time).slice(0, -3)}`, 3.4); }
+  if (w.kind === 'caught') { held = 2.4; sound.note(196, .5, 1.2); ui.say('Caught', `You held out for ${clock(w.time).slice(0, -3)}`, 3.4); }
 }
 function pause(on: boolean) { paused = on; input.clear(); dirty = true; if (!on) sound.wake(); }
 
@@ -103,45 +119,27 @@ function report() {
   ].join('. ') + '.';
 }
 
-// Before the ride the camera drifts round the ski; then it swings in behind.
-const from = { p: new THREE.Vector3(), q: new THREE.Quaternion() }, eye = new THREE.Vector3(), to = new THREE.Vector3();
-function frameCamera() {
-  const chase = app.chase, real = chase.update.bind(chase);
-  let t = 0;
-  chase.update = (cam, c, dt, sea) => {
-    if (!cam || (riding && swing >= 1)) return real(cam, c, dt, sea);
-    if (!riding) {
-      t += dt;
-      const a = c.yaw + 2.45 + Math.sin(t * .11) * .55, r = 5.6, tall = cam.aspect < 1;
-      eye.set(c.x + Math.cos(a) * r, 1.25 + .25 * Math.sin(t * .17), c.z + Math.sin(a) * r);
-      cam.position.copy(eye); cam.up.set(0, 1, 0); cam.fov = tall ? 58 : 40; cam.lookAt(to.set(c.x, tall ? 1.35 : .9, c.z)); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
-      from.p.copy(cam.position); from.q.copy(cam.quaternion);
-      return;
-    }
-    swing = Math.min(1, swing + dt / 1.5);
-    real(cam, c, dt, sea);
-    const k = swing * swing * (3 - 2 * swing);
-    cam.position.lerpVectors(from.p, cam.position, k); cam.quaternion.slerpQuaternions(from.q, cam.quaternion, k); cam.updateMatrixWorld();
-  };
-}
-
+/** Keeps a lap if it is the best yet on that course. */
+function best(t: number) { const k = chosen.key; if (!t || (saved.laps[k] && t >= saved.laps[k])) return; saved.laps[k] = lap.best = t; keep(); }
 const nth = (n: number) => n + (['th', 'st', 'nd', 'rd'][n % 10 < 4 && (n % 100 < 11 || n % 100 > 13) ? n % 10 : 0]);
 /** What the race has to say. */
 function told(q: Cue) {
   switch (q.kind) {
-    case 'ready': sound.note(440, .12); ui.say('Ready', `${LAPS} laps. Throttle on "Go", not before.`, 2.4); break;
+    case 'ready': sound.note(440, .12); ui.say('Ready', `${chosen.laps > 1 ? chosen.laps + ' laps. ' : ''}Throttle on "Go", not before.`, 2.4); break;
     case 'set': sound.note(440, .12); ui.say('Set', '', 4); break;
     case 'green': sound.note(880, .55, 1.5); ui.say('Go', '', .9); break;
     case 'early': sound.note(180, .4, 1.3); ui.say('Too early', 'Held at the line', 1.4); break;
     case 'away': ui.say(`${q.secs.toFixed(2)} s`, q.secs < .3 ? 'A sharp start' : 'Your reaction', 1.3); break;
     case 'holeshot': ui.say(q.me ? 'Holeshot' : `${q.name} has the holeshot`, q.me ? 'First to the first buoy' : '', 2); if (q.me) { sound.note(988, .2); sound.note(1319, .35, 1, .1); } break;
-    case 'lap': sound.note(784, .2); ui.say(clock(q.time), q.left === 1 ? 'Last lap' : `${q.left} laps to go`, 2.6); if (!lap.best || q.time < lap.best) { saved.lap = lap.best = q.time; keep(); } break;
+    case 'lap': sound.note(784, .2); ui.say(clock(q.time), q.left === 1 ? 'Last lap' : `${q.left} laps to go`, 2.6); best(q.time); break;
     case 'missed': sound.note(220, .3, 1.2); ui.say('Wrong side', '3 s added', 1.6); break;
     case 'place': ui.flash(q.up); if (q.up) sound.note(1047, .12, .7); break;
+    case 'sprint': sound.note(660, .14); sound.note(880, .22, 1, .1); ui.say(q.name, `First to the ${q.buoy.turn < 0 ? 'red' : 'yellow'} buoy`, 2); break;
+    case 'first': sound.note(q.me ? 1175 : 330, .3); if (q.me) sound.note(1568, .4, 1, .1); ui.say(q.me ? 'First' : `${q.name} was first`, '', 1.8); break;
     case 'left': ui.say('Out of the race', 'You left the course', 2.6); break;
     case 'finish': {
       const r = crew.results(), i = r.findIndex(a => a.me);
-      saved.pace = crew.pace; if (!i) saved.wins++; keep();
+      saved.pace = crew.pace; if (!i) saved.wins++; best(r[i].best); keep();
       for (const [f, at] of i ? [[784, 0], [988, .14]] : [[784, 0], [988, .14], [1319, .28]]) sound.note(f, .35, 1.1, at);
       ui.say(i ? nth(i + 1) : 'You won', '', 1.6);
       setTimeout(() => { if (crew.state === 'practice') ui.results(nth(i + 1), i ? `${r[i].gap.toFixed(2)} s behind ${r[0].name}` : `Won by ${r[1].gap.toFixed(2)} s`, r.map(a => ({ place: nth(a.place), name: a.name, time: a.place === 1 ? clock(a.time) : `+${a.gap.toFixed(2)}`, me: a.me }))); }, 1500);
@@ -149,15 +147,27 @@ function told(q: Cue) {
   }
 }
 
-const STILL = { steer: 0, throttle: 0, brake: 0, weight: 0 };
+let stood = 0, asked = false;
+/** Riding into the start line and stopping there is how a race begins without the menu. */
+function atLine() {
+  const { x, z } = crew.box, d = Math.hypot(app.me.x - x, app.me.z - z);
+  if (d > 70) asked = false; else if (d < 42 && !asked && !lap.on && app.me.speed < 24) { asked = true; ui.say('Start line', 'Stop here to race the crew', 2.6); }
+  stood = d < 13 && app.me.speed < 4.5 ? stood + TICK : 0;
+  if (stood < .9) return false;
+  stood = 0; race();
+  return true;
+}
+const STILL = { steer: 0, throttle: 0, brake: 0, weight: 0 }, STOP = { ...STILL, brake: 1 };
 function tick() {
   const c = input.update(TICK);
-  app.controls = riding && !ui.reading ? c : STILL;
+  held = Math.max(0, held - TICK);
+  app.controls = !riding || ui.reading ? STILL : held ? STOP : c;
   app.tick();
   const racing = crew.state !== 'practice';
+  for (const w of patrol.tick(TICK, racing || !riding)) heard(w);
   for (const q of crew.tick(TICK, app.controls.throttle)) told(q);
-  if (!riding) return;
-  if (racing) return;
+  if (!riding || racing) return;
+  if (!patrol.on && atLine()) return;
   const f = feats.tick(app.me, TICK), n = lap.tick(app.me.x, app.me.z, TICK);
   if (f?.kind === 'run') { ui.say(`20 to 65 in ${f.time.toFixed(2)} s`, f.best ? 'Your best' : `Best ${feats.run.toFixed(2)}`, 3.4); if (f.best) { saved.run = f.time; keep(); } }
   if (f?.kind === 'air') { ui.say(`${f.time.toFixed(1)} s of air`, f.best && f.time > .8 ? 'Your longest' : '', 2); if (f.best) { saved.air = f.time; keep(); } }
@@ -165,7 +175,7 @@ function tick() {
   if (n.kind === 'go') { sound.note(660, .22); sound.note(990, .3, 1, .1); ui.say('Go', '', 1.2); }
   if (n.kind === 'buoy') sound.note(880, .14, .8);
   if (n.kind === 'missed') { sound.note(220, .3, 1.2); ui.say('Wrong side', '3 s added', 1.8); }
-  if (n.kind === 'lap') { sound.note(784, .2); sound.note(1175, .4, 1, .12); ui.say(clock(n.time), n.best ? 'Your best lap' : `Best ${clock(lap.best)}`, 4); if (n.best) { saved.lap = n.time; keep(); } }
+  if (n.kind === 'lap') { sound.note(784, .2); sound.note(1175, .4, 1, .12); ui.say(clock(n.time), n.best ? 'Your best lap' : `Best ${clock(lap.best)}`, 4); best(n.time); }
 }
 
 function frame(now: number) {
@@ -183,19 +193,24 @@ function frame(now: number) {
   while (owed > TICK * .999 && n < 3) { tick(); owed -= TICK; n++; }
   if (owed > TICK) owed = 0;                 // too slow to keep up: the ride slows down rather than jumping
   if (!n) return;
+  sound.law = patrol.on ? patrol.hunters.map(q => q.b) : [];
   sound.update(app, n * TICK, riding ? 0 : .55);
   app.chase.lookBack = input.lookBack;
   app.draw(n * TICK);
-  const racing = crew.state !== 'practice', me = crew.me, run = racing ? me.lap : lap, round = Math.min(LAPS, Math.floor(Math.max(0, me.passed - 1) / lap.buoys.length) + 1);
-  const b = lap.buoys[run.next], far = Math.hypot(b.x - app.me.x, b.z - app.me.z), aim = run.on || far < 420;
+  const racing = crew.state !== 'practice', me = crew.me, run = racing ? me.lap : lap, round = Math.min(crew.laps, Math.floor(Math.max(0, me.passed - 1) / crew.buoys.length) + 1);
+  // What the marker points at: the buoy that comes next, the one a sprint is for, or, with nothing going on, the start line.
+  const b = crew.sprint?.buoy ?? (run.on ? run.buoys[run.next] : null), to = b ?? crew.box, far = Math.hypot(to.x - app.me.x, to.z - app.me.z), aim = !patrol.on && (!!b || far < 420);
+  const law = patrol.on ? patrol.hunters : [], near = law.reduce((a, q) => Math.min(a, q.far), 1e9);
   ui.update(n * TICK, {
     mph: app.me.speed / MPH, x: app.me.x, z: app.me.z, yaw: app.me.yaw, input, cam: app.stage.cam, w: innerWidth, h: innerHeight,
-    clock: racing ? nth(me.place) : lap.on ? clock(lap.time) : '',
-    under: racing ? `Lap ${round} of ${LAPS}, ${clock(Math.max(0, crew.t)).slice(0, -1)}` : lap.on ? (lap.best ? `Best ${clock(lap.best)}` : `Buoy ${lap.next || lap.buoys.length} of ${lap.buoys.length}`) : '',
-    aim: riding && aim ? { x: b.x, z: b.z, far, colour: run.on ? (b.turn < 0 ? '#ff4b2b' : '#ffd21f') : '#fff8ee' } : null,
+    clock: racing ? nth(me.place) : patrol.on ? clock(patrol.time).slice(0, -3) : lap.on ? clock(lap.time) : '',
+    law: law.map(q => q.b),
+    under: patrol.on ? patrol.cool > .4 ? `Out of sight, ${Math.ceil(GIVE - patrol.cool)}` : patrol.grip > .3 ? 'They nearly have you' : `${law.length} ${law.length > 1 ? 'boats' : 'boat'} after you` : racing ? `${crew.laps > 1 ? `Lap ${round} of ${crew.laps}` : `Buoy ${Math.min(me.passed, crew.buoys.length)} of ${crew.buoys.length}`}, ${clock(Math.max(0, crew.t)).slice(0, -1)}` : lap.on ? (lap.best ? `Best ${clock(lap.best)}` : `Buoy ${lap.next || lap.buoys.length} of ${lap.buoys.length}`) : '',
+    aim: riding && aim ? { x: to.x, z: to.z, far, colour: b ? (b.turn < 0 ? '#ff4b2b' : '#ffd21f') : '#fff8ee', word: b ? '' : 'Race' } : null,
   });
+  ui.law(patrol.on ? Math.max(.12, 1 - near / 130) : 0, patrol.grip);
   ui.names(riding ? crew.near(90).map(a => ({ name: a.name, x: a.ski.x, y: a.ski.y + 2.1, z: a.ski.z, far: a.far })) : [], app.stage.cam, innerWidth, innerHeight);
-  if (riding) hints();
+  if (riding && !racing && !patrol.on) hints(); else ui.hints('', '');
 }
 
 function hints() {
@@ -206,14 +221,15 @@ function hints() {
 
 (async () => {
   app = await App.start(ui.canvas, innerWidth, innerHeight, PARTS, { dpr: devicePixelRatio, hour: saved.hour in HOURS ? saved.hour : 'gold', base: './', progress: k => ui.progress(k * .92) });
-  ui.fill(app.world, { feels: FEEL_PICKS, hours: HOUR_PICKS, schemes: SCHEME_PICKS, places: PLACES }, saved);
+  ui.fill(app.world, { feels: FEEL_PICKS, hours: HOUR_PICKS, schemes: SCHEME_PICKS, places: PLACES, races: COURSES }, saved);
   if (!(saved.feel in FEELS)) saved.feel = Object.keys(FEELS)[0];
-  // The buoys float: a ski that hits one knocks it over, and it swings back.
-  app.floats = lap.buoys.map(b => ({ x: b.x, z: b.z, r: .5, kind: 'buoy' as const }));
-  crew = new Crew({ me: app.me, boats: app.traffic.boats, add: (look, hands) => app.rival(0, 0, 0, 0, look, hands), rest: (s, on) => app.rest(s, on) }, lap.buoys, CREW);
-  crew.pace = saved.pace; crew.practice(true);
-  feel(); go('downtown'); app.traffic.fill(); frameCamera(); sound.prepare();
-  (window as unknown as Record<string, unknown>).ride = { app, crew, lap, input, sound, feats, step: () => { tick(); app.chase.update(null, app.me, TICK, app.sea); } }; // for tests, and for looking inside when something is wrong
+  crew = new Crew({ me: app.me, boats: app.traffic.boats, add: (look, hands) => app.rival(0, 0, 0, 0, look, hands), rest: (s, on) => app.rest(s, on) }, COURSES[0], CREW);
+  // A patrol boat that takes up the chase leaves the ordinary traffic, if the traffic can spare it.
+  patrol = new Patrol({ me: app.me, sea: app.sea, world: app.world, boats: app.traffic.boats, take: b => (app.traffic as unknown as { take?(b: Boat): boolean }).take?.(b) ?? false });
+  crew.pace = saved.pace;
+  feel(); go('downtown'); app.traffic.fill(); sound.prepare();
+  shots = new Shots(app.chase, crew);
+  (window as unknown as Record<string, unknown>).ride = { app, crew, patrol, input, sound, feats, get lap() { return lap; }, step: () => { tick(); app.chase.update(null, app.me, TICK, app.sea); } }; // for tests, and for looking inside when something is wrong
   // The water needs a few seconds to settle, and the graphics card has to build its programs: both happen behind the cover.
   for (let i = 0; i < 90; i++) app.tick();
   await app.stage.r.compileAsync(app.stage.scene, app.stage.cam);

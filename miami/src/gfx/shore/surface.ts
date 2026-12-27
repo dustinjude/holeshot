@@ -41,8 +41,8 @@ void main(){
   float h=t.a; vec3 a=vTint*t.rgb*2.78; float near=1.-smoothstep(40.,110.,far);
   if(k==1||k==8){ // cast concrete: joints, streaks run down from the top, rust under the drains
     float P=k==1?p*.1:p,x=uv.x,j=abs(fract(x/P+.5)-.5)*P,m=abs(fract(x/P)-.5)*P; float w=max(fw.x,.004),line=(1.-smoothstep(.012,.012+w*1.5,j))*min(1.,.03/w);
-    float s=noise2(vec2(x*1.7,uv.y*.3))*.55+noise2(vec2(x*6.1,uv.y*.5+7.))*.45,run=smoothstep(.42,.85,s)*upright; if(k==8) run=max(run,exp(-j*1.3)*(.35+.65*noise2(vec2(x*9.,uv.y*.7))))*upright;
-    a*=1.-.5*run; a=mix(a,a*vec3(.95,.86,.72),upright*.5*noise2(vec2(x*.13,2.)));
+    float s=noise2(vec2(x*.7,uv.y*.22))*.5+noise2(vec2(x*2.6,uv.y*.35+7.))*.32+noise2(vec2(x*8.,uv.y*.5+3.))*.18,run=smoothstep(.45,.95,s)*upright; if(k==8) run=max(run,exp(-j*1.3)*(.35+.65*noise2(vec2(x*9.,uv.y*.7))))*upright;
+    a*=1.-.42*run; a*=mix(vec3(1.),vec3(.86,.78,.66),upright*smoothstep(.3,.8,noise2(vec2(x*.11,uv.y*.2+2.))));
     if(k==1){ float hole=1.-smoothstep(.045,.06,length(vec2(m,vW.y-.72))),rust=exp(-m*13.)*smoothstep(.74,.66,vW.y)*step(.35,hash12(vec2(floor(x/P),3.))); a=mix(a,vec3(.23,.105,.035),rust*.55*upright); a*=1.-.9*hole*near*upright; }
     a*=1.-.72*line; h-=line*.4;
   } else if(k==2){ // boards: each its own shade
@@ -59,7 +59,7 @@ void main(){
     a=mix(a,pc,ln*wear*min(1.,.16/aw));
   } else if(k==5){ glow=vTint*uNight*p*.25; a=mix(a,vec3(.75),.5); }
   else if(k==6){ a=vTint; shine=.045; rough=p/255.; h=.5; }
-  else if(k==7){ a=vec3(.012,.015,.017); shine=.06; rough=.03; h=.5; }
+  else if(k==7){ a=vec3(.012,.016,.018); shine=.13; rough=.05; h=.5; }
   else if(k==9){ // a balustrade cast in one piece: a row of round-headed openings
     vec2 q=vec2(fract(uv.x/.5)*.5-.25,uv.y-.42); float d=length(vec2(q.x,q.y>0.?q.y:max(0.,-q.y-.18)*1.2))-.15; float o=(1.-smoothstep(-.012,.012+fw.x,d))*min(1.,.25/max(fw.x,.01)); a*=1.-.78*o; ao*=1.-.5*o; a*=1.-.35*smoothstep(.5,.85,noise2(vec2(uv.x*2.,uv.y*.4)));
   } else if(k==11){ glow=vec3(1.,.02,.01)*(.12+uNight*p*.2); a=vec3(.25,.01,.01); }

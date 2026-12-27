@@ -23,12 +23,12 @@ BW, BH = 128, 48        # the smooth part
 Y = np.array([.2126, .7152, .0722], np.float32)
 
 # sun: where our sun goes in the photograph, degrees (across, up). cap: how bright the brightest cloud may be, over the middle of the picture.
-# sat, con, hue: colour and contrast. clean: change the hue of the blue only. low: gain at the horizon.
+# sat, con, hue: colour and contrast. clean: change the hue of the blue only. low: gain at the horizon. even: how much of the smooth part is kept.
 SKIES = {
     'noon': dict(file='kloofendal_48d_partly_cloudy_puresky', sun=214.1, cap=11., sat=1.22, con=1.1, hue=(.78, 1.06, .97), clean=True, low=(1.22, 1.28, 1.38)),
     'gold': dict(file='kloppenheim_06_puresky', sun=210., cap=9., sat=1.6, con=1.15, hue=(1.1, .97, .95)),
     'dusk': dict(file='belfast_sunset_puresky', sun=216.2, cap=9., sat=2.0, con=1.35, hue=(1.05, .95, 1.06)),
-    'night': dict(file='kloofendal_38d_partly_cloudy_puresky', sun=215.9, cap=7., sat=.8, con=1.5, hue=(.55, .82, 1.4)),
+    'night': dict(file='kloofendal_38d_partly_cloudy_puresky', sun=215.9, cap=7., sat=.8, con=1.5, hue=(.6, .84, 1.35), even=.5),
 }
 
 
@@ -80,6 +80,9 @@ def make(name, src, out):
     lg = lg + (blur(lg, W / 60, 1) - lg) * foot
     small = cv2.resize(lg, (W // 8, H // 4), interpolation=cv2.INTER_AREA)
     smooth = blur(small, W / 8 * 14 / 360, H / 4 * .045)
+    if 'even' in o:                                             # moonlight reaches less far round the moon than daylight round the sun
+        lg -= cv2.resize(smooth, (W, H), interpolation=cv2.INTER_LINEAR) * (1 - o['even'])
+        smooth *= o['even']
     base = cv2.resize(smooth, (BW, BH), interpolation=cv2.INTER_AREA)
     # Look the smooth part up exactly as the graphics card will, so that the two files multiply back to the picture.
     bx = (np.arange(W) + .5) / W * BW - .5

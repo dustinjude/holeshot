@@ -5,7 +5,8 @@ import sys, os, random, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
 from ships import liner, cargo, freighter
-from people import crew
+try: from people import crew
+except ImportError: crew = dict
 CREAM, GREY, DARK, BLACK, NAVY, TAN = (232, 224, 205), (150, 154, 158), (46, 49, 54), (22, 23, 25), (28, 40, 66), (196, 170, 132)
 CHROME = (206, 210, 214)
 
@@ -395,7 +396,7 @@ if __name__ == '__main__':
             t = time.time(); got = {}
             if name == 'crew': got = crew()
             else:
-                for q in range(3): M = ALL[name](q); got[f'{name}{q}'] = pack(*finish(M, angle=34 if name in ('cruiser', 'yacht', 'fisher') else 38, rays=[44, 24, 12][q]))
+                for q in range(3): M = ALL[name](q); got[f'{name}:{q}'] = pack(*finish(M, angle=34 if name in ('cruiser', 'yacht', 'fisher') else 38, rays=[44, 24, 12][q]))
             pickle.dump(got, open(f, 'wb')); print(name, {k: (g['n'], g['i'] // 3) for k, g in got.items()}, f'{time.time() - t:.1f} s', flush=True)
         if os.path.exists(f): G.update(pickle.load(open(f, 'rb')))
     out = os.path.join(here, '../../public/boats/boats.bin'); os.makedirs(os.path.dirname(out), exist_ok=True); print('file', store(G, {}, out), 'corners', sum(g['n'] for g in G.values()), 'triangles', sum(g['i'] for g in G.values()) // 3)

@@ -8,14 +8,14 @@ import { MiniMap } from './map.ts';
 export interface Dial { key: string; name: string; about: string; min: number; max: number; step: number; value: number; plain: number }
 export interface Wants {
   ride(): void; pause(on: boolean): void; feel(k: string): void; hour(k: string): void; scheme(k: string): void; place(k: string): void;
-  sound(on: boolean): void; dial(k: string, v: number): void; plain(): void; again(): void; race(): void; report(): string;
+  sound(on: boolean): void; dial(k: string, v: number): void; plain(): void; again(): void; race(k?: string): void; chase(): void; report(): string;
 }
 export interface Pick { key: string; name: string; about?: string }
 /** A line of the table after a race, ready to print. */
 export interface Line { place: string; name: string; time: string; me: boolean }
 /** A name over somebody's head. */
 export interface Tag { name: string; x: number; y: number; z: number; far: number }
-export interface Choices { feels: Pick[]; hours: Pick[]; schemes: Pick[]; places: Pick[] }
+export interface Choices { feels: Pick[]; hours: Pick[]; schemes: Pick[]; places: Pick[]; races: Pick[] }
 
 const make = <K extends keyof HTMLElementTagNameMap>(tag: K, more: Record<string, unknown> = {}, ...inside: (Node | string)[]) => {
   const e = document.createElement(tag);
@@ -52,6 +52,7 @@ export class UI {
   private hintR = make('div', { className: 'hint r' });
   private ride = make('div', { id: 'ride', className: 'off' });
   private tags = make('div', { id: 'tags' });
+  private lawE = make('div', { id: 'law' }, make('i'), make('i'), make('b'));
   private card = make('div', { id: 'card', className: 'off', role: 'dialog', 'aria-label': 'Race results' });
   // menu
   private sheet = make('div', { id: 'sheet', className: 'off', role: 'dialog', 'aria-label': 'Menu' });
@@ -66,7 +67,7 @@ export class UI {
     this.foot.append(this.word, make('div', { id: 'bar' }, this.bar), make('p', { className: 'credit' }, CREDIT));
     this.start.append(make('h1', {}, 'Holeshot', make('span', {}, 'Miami')), this.foot);
     this.menu.addEventListener('click', () => this.open(true));
-    this.ride.append(this.tags, this.aim, this.stick, this.grip, make('div', { id: 'speed' }, this.mph, make('span', {}, 'mph')), make('div', { id: 'say', role: 'status' }, this.sayP), this.clockE, this.mapE, this.hintL, this.hintR, this.menu);
+    this.ride.append(this.lawE, this.tags, this.aim, this.stick, this.grip, make('div', { id: 'speed' }, this.mph, make('span', {}, 'mph')), make('div', { id: 'say', role: 'status' }, this.sayP), this.clockE, this.mapE, this.hintL, this.hintR, this.menu);
     root.append(this.canvas, this.pad, this.ride, this.start, this.card, this.sheet);
   }
 
@@ -105,7 +106,8 @@ export class UI {
     const tune = make('button', { className: 'plain', on: { click: () => { this.dials.hidden = !this.dials.hidden; tune.textContent = this.dials.hidden ? 'Fine tune' : 'Hide fine tuning'; } } }, 'Fine tune');
     this.sheet.append(
       make('button', { className: 'go', on: { click: () => this.open(false) } }, 'Back to the ride'),
-      make('button', { className: 'go race', on: { click: () => { W.race(); this.open(false); } } }, 'Race the crew', make('small', {}, 'Six on the line, three laps')),
+      part('Race the crew', ...c.races.map(r => make('button', { className: 'go race', on: { click: () => { W.race(r.key); this.open(false); } } }, r.name, make('small', {}, r.about ?? '')))),
+      part('Trouble', make('button', { className: 'go law', on: { click: () => { W.chase(); this.open(false); } } }, 'Outrun the patrol', make('small', {}, 'Or pass one of their boats too close and too fast'))),
       part('Riding', ...pick(c.feels, now.feel, k => W.feel(k))),
       part('Time of day', ...pick(c.hours, now.hour, k => W.hour(k))),
       part('Go to', ...pick(c.places, '', k => { W.place(k); this.open(false); }, true)),
@@ -140,6 +142,15 @@ export class UI {
   /** The place flashes: up or down. */
   flash(up: boolean) { const c = this.clockE.classList; c.remove('up', 'down'); c.add(up ? 'up' : 'down'); setTimeout(() => c.remove('up', 'down'), 900); }
 
+  /** Somebody is after you: `near` 0 to 1 lights the edges, `grip` 0 to 1 fills the bar. Both 0 when it is over. */
+  law(near: number, grip: number) {
+    const e = this.lawE, on = near > 0 || grip > 0;
+    e.classList.toggle('on', on);
+    if (!on) return;
+    e.style.setProperty('--n', near.toFixed(2));
+    (e.lastElementChild as HTMLElement).style.transform = `scaleX(${grip.toFixed(3)})`;
+  }
+
   /** Names over the riders nearby, once a frame. */
   names(list: Tag[], cam: THREE.PerspectiveCamera, w: number, h: number) {
     while (this.tags.children.length < list.length) this.tags.append(make('span'));
@@ -166,13 +177,13 @@ export class UI {
   }
 
   /** Once a frame. Only touches the page where something has changed. */
-  update(dt: number, o: { mph: number; x: number; z: number; yaw: number; input: Input; clock: string; under: string; aim: { x: number; z: number; colour: string; far: number } | null; cam: THREE.PerspectiveCamera; w: number; h: number }) {
+  update(dt: number, o: { mph: number; x: number; z: number; yaw: number; input: Input; clock: string; under: string; law: { x: number; z: number }[]; aim: { x: number; z: number; colour: string; far: number; word?: string } | null; cam: THREE.PerspectiveCamera; w: number; h: number }) {
     const n = String(Math.max(0, Math.round(o.mph)));
     if (n !== this.mph.textContent) this.mph.textContent = n;
     if (this.sayT > 0 && (this.sayT -= dt) <= 0) this.sayP.classList.remove('on');
     const c = o.clock + '|' + o.under;
     if (c !== this.shown) { this.shown = c; this.clockE.replaceChildren(o.clock, ...(o.under ? [make('small', {}, o.under)] : [])); }
-    this.map?.update(o.x, o.z, o.yaw, o.aim);
+    this.map?.update(o.x, o.z, o.yaw, o.aim, o.law);
 
     for (const [e, t, side] of [[this.stick, o.input.stick, true], [this.grip, o.input.grip, false]] as const) {
       e.classList.toggle('on', t.on);
@@ -195,6 +206,6 @@ export class UI {
     this.aim.style.setProperty('--c', o.aim.colour);
     this.aim.style.transform = `translate(${x}px,${y}px)`;
     (this.aim.firstElementChild as HTMLElement).style.transform = edge ? `rotate(${x > o.w / 2 ? -90 : 90}deg)` : '';
-    this.aim.lastElementChild!.textContent = `${Math.round(o.aim.far)} m`;
+    this.aim.lastElementChild!.textContent = `${o.aim.word ? o.aim.word + ' ' : ''}${Math.round(o.aim.far)} m`;
   }
 }

@@ -36,7 +36,7 @@ export function roofMap(world: World) {
 function cloudTile() {
   if (clouds) return clouds;
   const w = W / 5, h = H / 5, small = new Float32Array(w * h), r = rng(41), at = (a: number, n: number) => ((a % n) + n) % n;
-  for (const [n, k] of [[5, 1], [10, .55], [20, .3], [41, .16]]) {
+  for (const [n, k] of [[8, 1], [17, .6], [35, .34], [70, .18]]) {
     const g = Float32Array.from({ length: n * n }, () => r());
     for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
       const x = i / w * n, y = j / h * n, a = Math.floor(x), b = Math.floor(y); let f = x - a, t = y - b; f = f * f * (3 - 2 * f); t = t * t * (3 - 2 * t);
@@ -44,7 +44,7 @@ function cloudTile() {
       small[j * w + i] += (p * (1 - t) + q * t) * k;
     }
   }
-  const sorted = Float32Array.from(small).sort(), lo = sorted[Math.floor(w * h * .74)], hi = sorted[Math.floor(w * h * .9)]; // about a fifth of the bay in shade
+  const sorted = Float32Array.from(small).sort(), lo = sorted[Math.floor(w * h * .72)], hi = sorted[Math.floor(w * h * .965)]; // about a fifth of the bay in shade
   const o = clouds = new Float32Array(W * H);
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
     const x = i / 5, y = j / 5, a = Math.floor(x), b = Math.floor(y), f = x - a, t = y - b, a1 = (a + 1) % w, b1 = (b + 1) % h;

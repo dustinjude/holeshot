@@ -2,7 +2,7 @@
 #   python bake.py <work folder>        (after trees.py and pack.py near)
 import sys, json, math
 import numpy as np, bpy
-W = sys.argv[1]; head = json.load(open(f'{W}/head.json')); Z = np.load(f'{W}/far.npz'); PAL = {1: (.30, .21, .13), 2: (.38, .50, .22), 3: (.42, .44, .18), 4: (.62, .56, .36)}
+W = sys.argv[1]; head = json.load(open(f'{W}/head.json')); Z = np.load(f'{W}/far.npz'); PAL = {1: (.46, .37, .26), 2: (.27, .36, .15), 3: (.42, .44, .18), 4: (.62, .56, .36)}
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.samples = 20; sc.cycles.use_denoising = False; sc.cycles.transparent_max_bounces = 40; sc.render.film_transparent = True; sc.render.threads_mode = 'FIXED'; sc.render.threads = 2; sc.view_settings.view_transform = 'Raw'; s = sc.render.image_settings; s.file_format = 'PNG'; s.color_mode = 'RGBA'; s.color_depth = '16'; sc.cycles.filter_width = 1.2
 img = bpy.data.images.load(f'{W}/sheet.png'); img.colorspace_settings.name = 'Non-Color'; img.alpha_mode = 'CHANNEL_PACKED'
 def mat(what):

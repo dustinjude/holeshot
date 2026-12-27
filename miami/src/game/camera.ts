@@ -9,8 +9,10 @@ import { type World } from '../core/world.ts';
 const { abs, atan2, cos, hypot, max, min, sin, PI } = Math;
 /** What the camera likes to know beyond the plain Craft; a Ski has all of it. */
 type Ridden = Craft & { world?: World | null; boats?: Boat[]; jolt?: number };
-const TALL = { back: [4.8, 6.1], up: [2.1, 1.75], fov: [64, 80], aim: 15, high: 0.72 }; // portrait: distance, eye over the water, view from top to bottom, how far ahead it looks and how high
-const WIDE = { back: [5.1, 6.5], up: [1.95, 1.65], fov: [50, 59], aim: 16, high: 0.62 }; // landscape: a flatter picture wants a longer lens from further off
+// distance, eye over the water, view from top to bottom, how far ahead it looks and how high. First portrait,
+const TALL = { back: [5, 6.1], up: [2.1, 1.75], fov: [65, 80], aim: 15, high: 0.72 };
+// then landscape: a flatter picture wants a longer lens from further off
+const WIDE = { back: [5.6, 6.5], up: [1.95, 1.65], fov: [54, 60], aim: 16, high: 0.62 };
 
 export class Chase {
   yaw = 0;
@@ -36,11 +38,10 @@ export class Chase {
   private lift = 0;
   private lx = 1e9;
   private lz = 0;
-  private near: number[] = [];
+  private near: number[] = []; // solid things close by, six numbers each: the two ends, the radius, the top
   private nx = 1e9;
   private nz = 1e9;
   private world: World | null = null;
-  // solid things close by, six numbers each: the two ends, the radius, the top
 
   snap(c: Craft) {
     this.yaw = c.yaw;
@@ -52,9 +53,9 @@ export class Chase {
     this.lx = c.x;
     this.lz = c.z;
     const v = smooth(9, 38, c.speed);
-    this.back = mix(4.6, 6.2, v);
-    this.up = mix(2.1, 1.75, v);
-    this.fov = mix(64, 80, v);
+    this.back = mix(TALL.back[0], TALL.back[1], v);
+    this.up = mix(TALL.up[0], TALL.up[1], v);
+    this.fov = mix(TALL.fov[0], TALL.fov[1], v);
   }
 
   /** `cam` may be null, to settle without drawing. */

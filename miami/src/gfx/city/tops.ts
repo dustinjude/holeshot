@@ -2,7 +2,7 @@
 // These make the skyline's outline, so they are real geometry at every distance.
 import { rng } from '../../core/types.ts';
 import { Lamps, Lattice, Trim } from './trim.ts';
-import { LOUVRE, PARK, RAW, areaOf, inset, middle, type Building, type RGB, type Ring, type Tier } from './plan.ts';
+import { DECO, LOUVRE, PARK, areaOf, inset, middle, type Building, type RGB, type Ring, type Tier } from './plan.ts';
 
 const GREY: RGB = [.52, .53, .53], PALE: RGB = [.72, .73, .73], DARK: RGB = [.16, .17, .18], LEAF: RGB = [.07, .15, .035], TRUNK: RGB = [.33, .27, .2], RED: RGB = [40, 1.2, .8], SAFETY: RGB = [.75, .2, .03];
 /** The direction of an outline's longest side, and how far it reaches along and across that. */
@@ -25,7 +25,7 @@ export function towerCrane(lat: Lattice, t: Trim, lamps: Lamps, x: number, z: nu
 export function dressRoofs(b: Building, big: Trim, lat: Lattice, lamps: Lamps) {
   const R = rng(Math.floor(b.seed * 1e6) + 3), h = b.top, last = b.tiers.reduce((p, q) => q.y1 > p.y1 || (q.y1 === p.y1 && q.area > p.area) ? q : p); if (h < 14 || b.low) return;
   if (b.raw) return building(b, last, big, lat, lamps, R);
-  const near = b.shore < 420;
+  const near = b.shore < 420; if (last.style === DECO && b.front) pylon(last, big, R);
   for (const t of b.tiers) { // each roof that has room gets its machines
     const isTop = t === last, a = t.area; if (a < 60) continue; if (!isTop && b.tiers.some(o => o !== t && Math.abs(o.y0 - t.y1) < .5 && o.area > a * .45)) { if (t.style === PARK && b.front) deck(t, big, R, b); continue; }
     if (!isTop && t.style === PARK) { if (b.front) deck(t, big, R, b); continue; } if (!near && h < 40) continue; const [ang, la, lb] = lie(t.ring), [x, z] = middle(t.ring), c = Math.cos(ang), s = Math.sin(ang), n = isTop ? 2 + Math.floor(R() * 2) : 1;
@@ -54,6 +54,12 @@ function crown(b: Building, t: Tier, big: Trim, lamps: Lamps, R: () => number) {
   }
   if (b.top > 95 && R() < .3) { const hh = 14 + R() * 22; big.look(PALE).beam([x, y, z], [x, y + hh * .55, z], .8, .8, false); big.beam([x, y + hh * .55, z], [x, y + hh, z], .36, .36, false); lamps.add(x, y + hh + .3, z, RED, .9, .2 + R() * .7, .12); lamps.add(x, y + hh * .55, z, RED, .6, 0, .04); }
   const n = t.ring.x.length; if (b.top > 75) for (const i of [0, Math.floor(n / 2)]) lamps.add(t.ring.x[i] * .96 + x * .04, Math.max(y + 1, b.top > 130 ? peak : y + 1), t.ring.z[i] * .96 + z * .04, RED, .7, b.top > 130 ? .15 + b.seed * .8 : 0, .04);
+}
+// A beach hotel's upright: a slim fin on the middle of its longest side that runs on past the roof, lit from below after dark.
+function pylon(t: Tier, big: Trim, R: () => number) {
+  const n = t.ring.x.length; for (let q = 0, best = 0, done = 0; q < n && done < 2; q++) { const j = (q + 1) % n, l = Math.hypot(t.ring.x[j] - t.ring.x[q], t.ring.z[j] - t.ring.z[q]); if (l < 14 || l < best) continue; best = l * .9; done++;
+    const ang = Math.atan2(t.ring.z[j] - t.ring.z[q], t.ring.x[j] - t.ring.x[q]), u = .5 + (R() - .5) * .3, x = t.ring.x[q] + (t.ring.x[j] - t.ring.x[q]) * u, z = t.ring.z[q] + (t.ring.z[j] - t.ring.z[q]) * u, up = 2.5 + R() * 3.5, led = R() < .7 ? 1 + Math.floor(R() * 5) : 0;
+    big.look([.86, .85, .82], { glow: .5, led }); for (const o of [-1.1, 0, 1.1]) big.box(x + Math.cos(ang) * o, z + Math.sin(ang) * o, ang, .35, 1.9, t.start, t.y1 + up * (o ? .72 : 1)); }
 }
 // The planted deck over a garage: a hedge at the edge, palms, a low pavilion.
 function deck(t: Tier, big: Trim, R: () => number, b: Building) {

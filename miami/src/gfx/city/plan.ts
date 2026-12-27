@@ -8,7 +8,7 @@ export const HOUSE = 0, RIBBON = 1, STACK = 2, GLASS = 3, STRIP = 4, FINS = 5, D
 /** Metres: the width of one cell of the pattern, and a usual floor height, for each kind. */
 export const CELL_W = [3.4, 11, 8.2, 6, 7.5, 3.2, 3.9, 8, 6, 7, 3, 4.2], FLOOR_H = [3.1, 3.25, 3.2, 3.95, 3.7, 3.4, 3.15, 3, 6, 3.4, 2, 3.2];
 /** How far balconies stand out, for the kinds that have them. */
-export const DEEP = [0, 1.7, 1.5, 0, 0, 0, 0, 0, 0, .5, 0, 0];
+export const DEEP = [0, 1.7, 1.5, 0, 0, 0, .6, 0, 0, .5, 0, 0];
 
 export type RGB = [number, number, number];
 /** A closed outline, going round with the outside on its left as seen from above with z down. Normals are smooth inside a chain. */
@@ -145,7 +145,7 @@ export function plan(world: World): Building[] {
       if (foot && !raw && area > 500) s = b.top[i] < 34 && R() < .72 ? PARK : style; // a tall building's wide foot is mostly its garage
       if (base && !up && b.top[i] - b.base[i] < 9 && top > 40) s = LOUVRE;                // the little box on top holds the machines
       if (s === GRID && area < 120) s = LOUVRE; if (soft && s !== LOUVRE && s !== PARK) ring = rounded(ring, rad);
-      const T = (rg: Ring, y0: number, y1: number, st: number): Tier => { const t: Tier = { ring: rg, chains: [], y0, y1, style: st, start: y0, floor: 3, floors: 1, wall: st === PARK && s !== style ? [.72, .71, .68] : wall, glass, rail, seed: (B.seed * 91 + i * .618) % 1, cellW: CELL_W[st], slabs: (st === RIBBON || st === STACK) && B.front && y1 - y0 > 12, led, ground: y0 < 2, area: areaOf(rg) }; lay(t, t.seed); return t; };
+      const T = (rg: Ring, y0: number, y1: number, st: number): Tier => { const t: Tier = { ring: rg, chains: [], y0, y1, style: st, start: y0, floor: 3, floors: 1, wall: st === PARK && s !== style ? [.72, .71, .68] : wall, glass, rail, seed: (B.seed * 91 + i * .618) % 1, cellW: CELL_W[st], slabs: (st === RIBBON || st === STACK || (st === DECO && b.top[root] < 60)) && B.front && y1 - y0 > 7, led, ground: y0 < 2, area: areaOf(rg) }; lay(t, t.seed); return t; };
       const y0 = GROUND + (base ? b.base[i] : -.2), y1 = GROUND + b.top[i], h = y1 - y0; // plain tall boxes get one or two steps near the top, the way most of them are built
       if (!up && !raw && h > 45 && area > 260 && s !== LOUVRE && R() < .62) {
         const lose = 5 + R() * Math.min(16, h * .1), in1 = inset(ring, 1.8 + R() * 2.2), two = in1 && h > 90 && R() < .45 ? inset(in1, 1.8 + R() * 1.5) : null;
