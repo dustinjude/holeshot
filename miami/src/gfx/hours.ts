@@ -1,15 +1,72 @@
-// The light at each hour. One of these sets everything: sun, air, exposure, colour. Tuned by eye, against photographs of the real place.
+// The light at each hour. One of these sets everything: sun, sky, air, exposure, colour and the sea that goes with it.
+//
+// The numbers are in one scale. A white card square to the sun shows sunCol; a white card lying flat under the open sky, in shade, shows sky.gain.
+// So sunCol over sky.gain is the contrast between sun and shade, and it is near what a light meter reads: about 5 to 1 at midday, 6 to 1 in the last sun.
+// The scene is then multiplied by `exposure`, where .18 is middle grey (see film.ts).
 export interface Hour {
-  name: string; label: string;
-  sun: [azimuth: number, height: number];    // degrees. Azimuth like a heading: 0 east, 90 south, 180 west, 270 north. By night this is the moon
-  sunCol: [number, number, number];          // light on a surface that faces it
-  sky: { file?: string; turn?: number; gain?: number; turbidity?: number; rayleigh?: number; mie?: number }; // a photograph of a sky, turned to put its sun in the right place, or a computed one
-  haze: [thick: number, fall: number, glow: number]; exposure: number; night: number;
-  grade: { contrast: number; sat: number; warm: number; lift: number };
-  chop: number; surge: number;               // the sea that goes with it
+  name: string;
+  label: string;
+  /** Degrees. Azimuth like a heading: 0 east, 90 south, 180 west, 270 north. By night this is the moon, at dusk the middle of the afterglow. */
+  sun: [azimuth: number, height: number];
+  /** Light on a surface that faces it. */
+  sunCol: [number, number, number];
+  sky: {
+    /** The photograph in public/sky, without an ending. It is turned so that its sun is at ours. */
+    file: string;
+    /** How bright: the light on a flat card under the whole sky. */
+    gain: number;
+    /** Colour of the sky, laid over the photograph. */
+    tint: [number, number, number];
+    /** Brightness of the disc over sunCol, and its radius in degrees. 0 for none. */
+    disc: number; size: number;
+    /** The soft glow of the air round the sun, over sunCol. */
+    glow: number;
+    /** 0 to 1. */
+    stars: number;
+    /** The light of the city on the air above it. */
+    city: [number, number, number];
+  };
+  /** How thick the air is a metre, how fast it thins with height, how much it glows toward the sun. */
+  haze: [thick: number, fall: number, glow: number];
+  /** How much of the sun a passing cloud takes from the ground, 0 to 1. */
+  clouds: number;
+  exposure: number;
+  /** What the eye settles on: the usual brightness of the picture at this hour, exposed. Brighter views are held back a little, darker ones lifted. */
+  eye: number;
+  /** Lamps and windows, 0 to 1. */
+  night: number;
+  /** contrast and sat are round 1; warm and lift round 0. shade and light tint the dark and the bright end. */
+  grade: { contrast: number; sat: number; warm: number; lift: number; shade?: [number, number, number]; light?: [number, number, number] };
+  chop: number; surge: number;
 }
+
 export const HOURS: Record<string, Hour> = {
-  noon: { name: 'noon', label: 'Midday', sun: [105, 58], sunCol: [6.2, 5.9, 5.4], sky: { turbidity: 2.2, rayleigh: 1.1, mie: .003, gain: 1 }, haze: [1 / 6500, 1 / 420, .3], exposure: .62, night: 0, grade: { contrast: 1.04, sat: 1.08, warm: 0, lift: 0 }, chop: 1, surge: 1 },
-  gold: { name: 'gold', label: 'Golden hour', sun: [201, 9], sunCol: [6.4, 4.2, 2.3], sky: { turbidity: 3.2, rayleigh: 2.3, mie: .0028, gain: 1 }, haze: [1 / 4600, 1 / 380, .8], exposure: .8, night: .25, grade: { contrast: 1.06, sat: 1.1, warm: .04, lift: 0 }, chop: .9, surge: .9 },
-  night: { name: 'night', label: 'Night', sun: [60, 38], sunCol: [.05, .06, .09], sky: { turbidity: 1, rayleigh: .2, mie: .001, gain: .02 }, haze: [1 / 5200, 1 / 300, .2], exposure: 2.6, night: 1, grade: { contrast: 1.05, sat: 1.1, warm: 0, lift: .002 }, chop: .6, surge: .7 },
+  noon: {
+    name: 'noon', label: 'Midday',
+    sun: [105, 48], sunCol: [5.4, 5.05, 4.5],
+    sky: { file: 'noon', gain: .95, tint: [1, 1, 1], disc: 14, size: .36, glow: .05, stars: 0, city: [0, 0, 0] },
+    haze: [1 / 9000, 1 / 420, .25], clouds: .6, exposure: .41, eye: .3, night: 0,
+    grade: { contrast: 1, sat: 1.1, warm: 0, lift: 0 }, chop: 1, surge: 1,
+  },
+  gold: {
+    name: 'gold', label: 'Golden hour',
+    sun: [201, 9], sunCol: [4.9, 2.75, 1.15],
+    sky: { file: 'gold', gain: .72, tint: [1, 1, 1], disc: 16, size: .42, glow: .14, stars: 0, city: [0, 0, 0] },
+    haze: [1 / 5200, 1 / 330, .8], clouds: .35, exposure: .42, eye: .3, night: .25,
+    grade: { contrast: 1, sat: 1.1, warm: .02, lift: 0 }, chop: .9, surge: .9,
+  },
+  dusk: {
+    name: 'dusk', label: 'Dusk',
+    sun: [201, 7], sunCol: [.15, .07, .06],
+    sky: { file: 'dusk', gain: .3, tint: [1, 1, 1], disc: 0, size: .4, glow: 0, stars: .15, city: [.02, .012, .008] },
+    haze: [1 / 4800, 1 / 300, .3], clouds: 0, exposure: 1.1, eye: .3, night: .8,
+    grade: { contrast: 1, sat: 1.12, warm: 0, lift: 0 }, chop: .45, surge: .6,
+  },
+  night: {
+    name: 'night', label: 'Night',
+    sun: [60, 38], sunCol: [.10, .125, .17],
+    sky: { file: 'night', gain: .028, tint: [1, 1, 1], disc: 26, size: .5, glow: .12, stars: 1, city: [.030, .018, .012] },
+    haze: [1 / 5200, 1 / 260, .2], clouds: .4, exposure: 3, eye: .12, night: 1,
+    grade: { contrast: 1, sat: 1.1, warm: 0, lift: 0 }, chop: .6, surge: .7,
+  },
 };

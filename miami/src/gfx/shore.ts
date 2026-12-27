@@ -1,18 +1,35 @@
-// Ground, beaches, seawalls, bridges and docks.
+// Ground, beaches, seawalls, docks and bridges, with the traffic on them and their lamps. The parts are made in gfx/shore/; this puts them together and keeps what is near the player in detail.
 import * as THREE from 'three';
-import { COMMON, dress, PROBE, withShared } from './common.ts';
-import { type Part } from './stage.ts';
+import { files, PROBE, U } from './common.ts';
+import { type Part, type View } from './stage.ts';
 import { type World } from '../core/world.ts';
+import { Cells } from './shore/kit.ts';
+import { loadPics, staticMaterial } from './shore/surface.ts';
+import { Copies, Still } from './shore/props.ts';
+import { makeShapes } from './shore/shapes.ts';
+import { Lamps } from './shore/lamps.ts';
+import { rings, type Plan, type RoadPlan } from './shore/plan.ts';
+import { buildWalls } from './shore/walls.ts';
+import { buildDocks } from './shore/docks.ts';
+import { buildBeach } from './shore/beach.ts';
+import { buildRoads } from './shore/bridges.ts';
+import { Cars } from './shore/cars.ts';
+import { makeGround } from './shore/ground.ts';
+
 export function makeShore(world: World): Part {
-  const G = new THREE.Group(); { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(world.land.pos, 3)); g.setIndex(new THREE.BufferAttribute(world.land.index, 1)); g.computeVertexNormals(); const t = new THREE.DataTexture(world.paint as Uint8Array<ArrayBuffer>, world.w, world.h, THREE.RedFormat); t.unpackAlignment = 1; t.needsUpdate = true;
-    const m = new THREE.ShaderMaterial({ uniforms: withShared({ tPaint: { value: t } }), side: THREE.DoubleSide, vertexShader: 'varying vec3 vW,vN; void main(){ vW=position; vN=normal; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.); }', fragmentShader: COMMON + `uniform sampler2D tPaint; varying vec3 vW,vN; vec3 kind(float k){ return k<1.5?vec3(.45,.4,.33):k<2.5?vec3(.13,.2,.06):k<3.5?vec3(.05,.1,.03):k<4.5?vec3(.74,.65,.5):k<5.5?vec3(.13,.13,.135):vec3(.42,.41,.39); }
-      void main(){ vec3 n=normalize(vN); if(n.y<0.) n=-n; vec2 u=(vW.xz+MAP+(vec2(noise2(vW.xz*.9),noise2(vW.xz*.9+9.))-.5)*2.4)/(2.*MAP); float k=floor(texture(tPaint,u).r*255.+.5); vec3 a=k<.5?vec3(.7,.62,.48):kind(k); if(vW.y<1.2) a=mix(vec3(.74,.65,.5),a,smoothstep(1.1,1.24,vW.y)); a*=.75+.5*noise2(vW.xz*1.7)*.6+.2*noise2(vW.xz*.21); a*=mix(.55,1.,smoothstep(.02,.4,vW.y)); vec3 c=a*(skyDiffuse(n)+uSunCol*max(dot(n,uSun),0.)*sunPast(vW,n)); gl_FragColor=vec4(haze(c,vW),1.); }` }); G.add(new THREE.Mesh(g, m)); }
-  const con = dress(new THREE.MeshStandardMaterial({ color: 0xa8a297, roughness: .9 })), wood = dress(new THREE.MeshStandardMaterial({ color: 0x8a7156, roughness: .85 }));
-  { const P: number[] = [], I: number[] = []; for (const e of world.shore) { if (e.kind === 1) continue; const o = P.length / 3, [nx, nz] = world.landSide(e), w = .5; P.push(e.x0, -1.2, e.z0, e.x1, -1.2, e.z1, e.x1, 1.45, e.z1, e.x0, 1.45, e.z0, e.x0 + nx * w, 1.45, e.z0 + nz * w, e.x1 + nx * w, 1.45, e.z1 + nz * w, e.x1 + nx * w, 1.2, e.z1 + nz * w, e.x0 + nx * w, 1.2, e.z0 + nz * w); I.push(o, o + 1, o + 2, o, o + 2, o + 3, o + 3, o + 2, o + 5, o + 3, o + 5, o + 4, o + 4, o + 5, o + 6, o + 4, o + 6, o + 7); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); const f = g.toNonIndexed(); f.computeVertexNormals(); const m = con.clone(); m.side = THREE.DoubleSide; G.add(new THREE.Mesh(f, dress(m))); }
-  const box = new THREE.BoxGeometry(1, 1, 1), posts = new THREE.CylinderGeometry(1, 1, 1, 10), boxes: [THREE.Matrix4, number][] = [], cyl: THREE.Matrix4[] = []; const q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
-  const beam = (x0: number, z0: number, y0: number, x1: number, z1: number, y1: number, w: number, t: number, k: number) => { const l = Math.hypot(x1 - x0, z1 - z0), m = new THREE.Matrix4(); q.setFromEuler(new THREE.Euler(0, -Math.atan2(z1 - z0, x1 - x0), Math.atan2(y1 - y0, l), 'YZX')); m.compose(new THREE.Vector3((x0 + x1) / 2, (y0 + y1) / 2 - t / 2, (z0 + z1) / 2), q, new THREE.Vector3(Math.hypot(l, y1 - y0) + .3, t, w)); boxes.push([m, k]); };
-  for (const b of world.built.bridges) { let L = 0, s = 0; for (let i = 1; i < b.p.length; i++) L += Math.hypot(b.p[i][0] - b.p[i - 1][0], b.p[i][1] - b.p[i - 1][1]); for (let i = 1; i < b.p.length; i++) { const [x0, z0] = b.p[i - 1], [x1, z1] = b.p[i], l = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.ceil(l / 14)); for (let k = 0; k < n; k++) { const a = k / n, c = (k + 1) / n; beam(x0 + (x1 - x0) * a, z0 + (z1 - z0) * a, world.deck(b, (s + l * a) / L) + 1, x0 + (x1 - x0) * c, z0 + (z1 - z0) * c, world.deck(b, (s + l * c) / L) + 1, b.w, 1.1, 0); } s += l; } for (const [x, z, r] of world.pylons(b)) cyl.push(new THREE.Matrix4().compose(new THREE.Vector3(x, b.h / 2 - 1.2, z), new THREE.Quaternion(), new THREE.Vector3(r, b.h + 1, r))); }
-  for (const p of world.built.piers) for (let i = 1; i < p.p.length; i++) beam(p.p[i - 1][0], p.p[i - 1][1], 1.15, p.p[i][0], p.p[i][1], 1.15, p.w, .22, 1); for (const e of world.built.estates) { const d = world.dockOf(e); if (d) beam(d.x0, d.z0, 1.05, d.x1, d.z1, 1.05, 2.2, .2, 1); const c = Math.cos(e[2]), s = Math.sin(e[2]), m = new THREE.Matrix4().compose(new THREE.Vector3(e[0] - c * e[4] / 2, 1.25 + e[5] / 2, e[1] - s * e[4] / 2), new THREE.Quaternion().setFromAxisAngle(up, -e[2]), new THREE.Vector3(e[4], e[5], e[3])); boxes.push([m, 0]); }
-  for (const [k, mat] of [con, wood].entries()) { const a = boxes.filter(b => b[1] === k), m = new THREE.InstancedMesh(box, mat, a.length); a.forEach((b, i) => m.setMatrixAt(i, b[0])); m.castShadow = m.receiveShadow = true; G.add(m); } const m = new THREE.InstancedMesh(posts, con, cyl.length); cyl.forEach((c, i) => m.setMatrixAt(i, c)); G.add(m);
-  G.traverse(o => { o.layers.enable(PROBE); o.frustumCulled = false; }); return { name: 'shore', object: G, update() { } };
+  const all = new THREE.Group(); all.add(makeGround(world)); const chunks: THREE.Mesh[] = []; let still: Still | null = null, cars: Cars | null = null, near: Copies, road: Copies; const dir = new THREE.Vector3();
+  const build = async () => {
+    const [plans] = await Promise.all([fetch(files.base + 'shore/roads.json').then(r => r.json() as Promise<RoadPlan[]>), loadPics()]);
+    const { shapes, id } = makeShapes(), kit = shapes.texture(), P: Plan = { world, solid: new Cells(), under: new Cells(true), still: new Still(shapes), lamps: new Lamps(), id, rings: rings(world), roads: plans };
+    const tally = buildWalls(P); buildDocks(P); const huts = buildBeach(P), roads = buildRoads(P);
+    for (const [cells, mat] of [[P.solid, staticMaterial(false)], [P.under, staticMaterial(true)]] as const) for (const k of cells.kits.values()) { if (!k.m) continue; const m = new THREE.Mesh(k.geometry(), mat); m.matrixAutoUpdate = false; m.layers.enable(PROBE); m.receiveShadow = false; chunks.push(m); all.add(m); }
+    P.still.close(); still = P.still; near = new Copies(shapes, kit, 3400); road = new Copies(shapes, kit, 900); cars = new Cars(roads, id, P.lamps); all.add(near.mesh, road.mesh, P.lamps.still(), cars.glow);
+    console.info('shore', JSON.stringify({ solid: P.solid.tris, under: P.under.tris, still: still.count, lamps: P.lamps.count, cars: cars.n, huts, walls: tally }));
+  };
+  const box = new THREE.Vector3();
+  return { name: 'shore', object: all, ready: build(), update(v: View) {
+    if (!still || !cars) return; v.cam.getWorldDirection(dir); const l = Math.hypot(dir.x, dir.z) || 1, dx = dir.x / l, dz = dir.z / l, half = Math.atan(1 / v.cam.projectionMatrix.elements[0]), c = v.cam.position;
+    still.pick(near, c.x, c.z, dx, dz, half); cars.drive(road, v.t, c.x, c.z, dx, dz, half, U.uNight.value);
+    box.set(v.x, 0, v.z); for (const m of chunks) m.castShadow = m.geometry.boundingBox!.distanceToPoint(box) < 48; // only what is close can throw a shadow that is seen
+  } };
 }

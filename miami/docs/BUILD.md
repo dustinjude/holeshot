@@ -3,6 +3,9 @@
 One new game, from an empty folder: open-world Miami on a stand-out race watercraft and on foot, in a phone's browser. The old game in the rest of this repo is
 not touched and nothing here goes live until Dustin says so. This page is the contract between the people building it. Read all of it once.
 
+> **27 Dec, 08:20 UTC.** The job "Skis and riders" (`gfx/skis.ts`) was given to a builder of its own at this time, because it could not wait for a free place. If you were started later with that same job and nobody told you that
+> you are that builder, do not begin: change nothing and return your report at once, with `made` saying "handed over". Everybody else: carry on, this does not concern you.
+
 **What put Dustin off the old one, in his words: "The riding" and "How it looks".** So the first thing he gets is a ride: one or two minutes on water that looks
 real, in front of the real skyline, on his phone, with a ski that feels alive in the hands. Every choice serves that.
 

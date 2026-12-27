@@ -1,16 +1,33 @@
-// The buildings: real outlines and heights, pushed up into blocks, with windows and balconies worked out in the shader.
+// The city. The map's real outlines and heights become buildings of a dozen kinds (city/plan.ts), drawn as walls whose depth is worked out in the shader
+// (city/facade.ts), with real balconies (city/slabs.ts), roofs and crowns (city/tops.ts), the port (city/port.ts) and the arena (city/arena.ts) on top.
+// Everything is cut into squares of the map, so that only what is ahead and near enough is drawn.
 import * as THREE from 'three';
-import { COMMON, PROBE, withShared } from './common.ts';
-import { type Part } from './stage.ts';
+import { type Part, type View } from './stage.ts';
 import { type World } from '../core/world.ts';
+import { plan, type Building } from './city/plan.ts';
+import { facadeMaterial, shell } from './city/facade.ts';
+import { slabMaterials, slabs } from './city/slabs.ts';
+import { Lamps, Lattice, Trim, trimMaterial } from './city/trim.ts';
+import { dressRoofs } from './city/tops.ts';
+import { makePort } from './city/port.ts';
+import { makeArena } from './city/arena.ts';
+
+const BIG = 980, SMALL = 250;            // metres to a side: squares of walls and roofs, and of balconies
+const LOW = 750;                         // small houses well inland are hidden behind others from the water; they are drawn only from this near
+interface Square { o: THREE.Object3D; x0: number; x1: number; z0: number; z1: number; far: number }
+
+const squares = (list: Building[], size: number) => { const m = new Map<string, Building[]>(); for (const b of list) { const k = Math.floor((b.x + 2450) / size) + ',' + Math.floor((b.z + 2300) / size), a = m.get(k); a ? a.push(b) : m.set(k, [b]); } return [...m.values()]; };
+const bounds = (l: Building[]) => ({ x0: Math.min(...l.map(b => b.x)), x1: Math.max(...l.map(b => b.x)), z0: Math.min(...l.map(b => b.z)), z1: Math.max(...l.map(b => b.z)) });
+
 export function makeCity(world: World): Part {
-  const b = world.blocks, P: number[] = [], A: number[] = [], NN: number[] = [], I: number[] = []; // A: metres along the wall, height of the block, a number of its own, kind
-  for (let i = 0; i < b.n; i++) { const s = b.start[i], e = b.start[i + 1], y0 = b.base[i] > 0 ? b.base[i] : 1, y1 = b.top[i] + 1.2, id = (i * 0.61803) % 1, k = b.kind[i]; let along = 0;
-    for (let q = s; q < e; q++) { const r = q + 1 < e ? q + 1 : s, x0 = b.xz[2 * q], z0 = b.xz[2 * q + 1], x1 = b.xz[2 * r], z1 = b.xz[2 * r + 1], l = Math.hypot(x1 - x0, z1 - z0); if (l < .05) continue; const nx = (z1 - z0) / l, nz = -(x1 - x0) / l, o = P.length / 3; P.push(x0, y0, z0, x1, y0, z1, x1, y1, z1, x0, y1, z0); for (const [u] of [[along], [along + l], [along + l], [along]]) { A.push(u, y1, id, k); NN.push(nx, 0, nz); } I.push(o, o + 1, o + 2, o, o + 2, o + 3); along += l; }
-    const pts: THREE.Vector2[] = []; for (let q = s; q < e; q++) pts.push(new THREE.Vector2(b.xz[2 * q], b.xz[2 * q + 1])); const o = P.length / 3; for (const p of pts) { P.push(p.x, y1, p.y); A.push(0, y1, id, k); NN.push(0, 1, 0); } for (const t of THREE.ShapeUtils.triangulateShape(pts, [])) I.push(o + t[0], o + t[1], o + t[2]); }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(NN, 3)); g.setAttribute('a', new THREE.Float32BufferAttribute(A, 4)); g.setIndex(I);
-  const m = new THREE.ShaderMaterial({ uniforms: withShared({}), side: THREE.DoubleSide, vertexShader: 'attribute vec4 a; varying vec4 vA; varying vec3 vW,vN; void main(){ vA=a; vW=position; vN=normal; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.); }', fragmentShader: COMMON + `varying vec4 vA; varying vec3 vW,vN;
-    void main(){ vec3 n=normalize(vN),v=normalize(vW-cameraPosition); if(dot(n,v)>0.&&abs(n.y)<.5) n=-n; float glassy=step(.6,fract(vA.z*7.3))*step(30.,vA.y); vec2 g=vec2(vA.x/3.4,(vW.y-1.2)/3.2),f=fract(g),w=max(fwidth(g),1e-4); float win=smoothstep(0.,w.x,f.x-.12)*smoothstep(0.,w.x,.88-f.x)*smoothstep(0.,w.y,f.y-.2)*smoothstep(0.,w.y,.86-f.y); win=mix(win,.5,smoothstep(.35,1.2,max(w.x,w.y))); if(abs(n.y)>.5) win=0.; win=mix(win*.85,.9,glassy*step(abs(n.y),.5)); float slab=glassy*smoothstep(.93-w.y,.93,f.y)*(1.-smoothstep(.3,1.,w.y)); win*=1.-slab;
-      vec3 wall=mix(vec3(.82,.79,.74),mix(vec3(.74,.62,.5),vec3(.62,.68,.7),fract(vA.z*3.1)),step(.55,fract(vA.z*5.7))*.7); vec3 E=skyDiffuse(n)+uSunCol*max(dot(n,uSun),0.)*sunPast(vW,n); vec3 R=reflect(v,n); vec3 sk=skyAt(vec3(R.x,abs(R.y),R.z),1.); float s=pow(max(dot(R,uSun),0.),900.)*30.*sunPast(vW,n),F=.08+.92*pow(1.-abs(dot(n,v)),5.); float lit=step(1.-.35*uNight-.02,hash12(floor(g)+vA.z*91.))*(1.-smoothstep(.3,1.,max(w.x,w.y))*.7); vec3 glass=vec3(.014,.02,.024)*E+sk*F*1.4+uSunCol*s*F+vec3(1.,.66,.36)*lit*(.08+.5*uNight); vec3 c=mix(wall*E,glass,win); gl_FragColor=vec4(haze(c,vW),1.); }` });
-  const mesh = new THREE.Mesh(g, m); mesh.layers.enable(PROBE); mesh.frustumCulled = false; return { name: 'city', object: mesh, update() { } };
+  const all = plan(world), group = new THREE.Group(), near: Square[] = [], wall = facadeMaterial(), solid = trimMaterial(), bal = slabMaterials(), lat = new Lattice(), lamps = new Lamps();
+  const hidden = (b: Building) => b.low && b.shore > 140;
+  for (const l of squares(all.filter(b => !hidden(b)), BIG)) {
+    group.add(shell(l, wall)); const t = new Trim(); for (const b of l) dressRoofs(b, t, lat, lamps); if (t.i.length) group.add(t.mesh(solid));
+  }
+  for (const l of squares(all.filter(hidden), BIG)) { const o = shell(l, wall); o.layers.set(0); group.add(o); near.push({ o, ...bounds(l), far: LOW }); }
+  for (const l of squares(all.filter(b => b.tiers.some(t => t.slabs)), SMALL)) { const s = slabs(l, bal); if (s) { group.add(s.group); near.push({ o: s.group, x0: s.x0, x1: s.x1, z0: s.z0, z1: s.z1, far: s.far }); } }
+  const port = new Trim(), arena = new Trim(); makePort(world, port, lat, lamps); makeArena(world, arena, lamps); group.add(port.mesh(solid, true)); if (arena.i.length) group.add(arena.mesh(solid, true)); group.add(lat.mesh(), lamps.mesh());
+  group.traverse(o => { o.matrixAutoUpdate = false; }); // nothing here ever moves
+  return { name: 'city', object: group, update(v: View) { const c = v.cam.position; for (const s of near) { const dx = Math.max(s.x0 - c.x, 0, c.x - s.x1), dz = Math.max(s.z0 - c.z, 0, c.z - s.z1); s.o.visible = dx * dx + dz * dz < s.far * s.far; } } };
 }
