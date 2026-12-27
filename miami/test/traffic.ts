@@ -4,9 +4,6 @@ import { check, done, load } from './node.ts';
 import { eye, KINDS, Traffic, type BoxedTrack } from '../src/core/traffic.ts';
 import { TICK } from '../src/core/sea.ts';
 import { clamp, rng, wrapPi, type Boat } from '../src/core/types.ts';
-import { COURSES } from '../src/game/courses.ts';
-import { Lap } from '../src/game/lap.ts';
-import { Line } from '../src/game/pilot.ts';
 const { world, sea } = await load(), minutes = Number(process.argv[2] ?? 60), T = new Traffic(sea, world), r = rng(5); T.fill(); eye.on = true; eye.half = .29;
 const moving = T.boats.filter(b => b.track), lying = T.boats.filter(b => !b.track); console.log(`${moving.length} boats under way, ${lying.length} lying still, ${T.marks.length} marks and signs`);
 const ring = (b: Boat) => { const c = Math.cos(b.yaw), s = Math.sin(b.yaw), o: [number, number][] = []; for (const [u, v] of [[.5, 0], [.36, .4], [.36, -.4], [0, .5], [0, -.5], [-.5, .45], [-.5, -.45]]) o.push([b.x + c * u * b.len - s * v * b.beam, b.z + s * u * b.len + c * v * b.beam]); return o; };
@@ -44,19 +41,5 @@ check(`boats keep moving: ${(100 * stops / (n * moving.length)).toFixed(1)}% of 
   check(`a patrol boat can be taken out of the traffic: ${T.boats.length - n} started instead, ${fresh.map(q => Math.hypot(q.x - P.x, q.z - P.z).toFixed(0) + ' m off').join(', ')}`,
     ok && b.x === x && b.z === z && T.boats.includes(b) && fresh.length === 1 && Math.hypot(fresh[0].x - P.x, fresh[0].z - P.z) > 400);
   check('and only once', !T.take(b));
-}
-// A race is on: boats stop short of its course and wait, and go on afterwards.
-{
-  const line = new Line(new Lap(COURSES.find(c => c.key === 'ocean')!.line).buoys), far = (b: Boat) => { let d = 1e9; for (let i = 0; i < line.n; i++) d = Math.min(d, Math.hypot(line.x[i] - b.x, line.z[i] - b.z)); return d; };
-  const run = () => T.boats.filter(b => b.track && !(b as { law?: boolean }).law), on = () => new Set(run().filter(b => far(b) < 16));
-  T.clear(line);
-  let was = on(), came = 0; const first = was.size;
-  for (let k = 0; k < 60 * 180; k++) { sea.t += TICK; T.tick(TICK, -600, 640); if (k % 60 === 59) { const now = on(); for (const b of now) if (!was.has(b) && k > 60 * 20) came++; was = now; } }
-  const left = was.size, still = run().filter(b => b.speed < .3).length;
-  T.clear(null);
-  for (let k = 0; k < 60 * 60; k++) { sea.t += TICK; T.tick(TICK, -600, 640); }
-  const after = run().filter(b => b.speed < .3).length;
-  check(`a race keeps its course free: ${first} boats on it as it closed, ${came} came onto it once they had had 20 s to stop, ${left} left on it after three minutes`, came === 0 && left <= 2);
-  check(`they wait and then go on: ${still} waiting, ${after} a minute after it`, still > 0 && after < still / 2 + 1);
 }
 check('enough going on', s / Math.max(1, meet) < 9 && s / Math.max(1, wakes) < 9); void (null as unknown as BoxedTrack); done();

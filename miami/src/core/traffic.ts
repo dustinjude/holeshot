@@ -144,12 +144,25 @@ export class Traffic {
     }
     if (!line) return;
     for (const r of [...this.trips]) {
-      if (!r.lane.closed(r.s) || (!cut && (this.inSight(r.b.x, r.b.z) || this.wakeSeen(r)))) continue;   // `cut`: the picture jumps to the start line now, so nobody sees them go
-      for (let tries = 0; tries < 30; tries++) {
-        const s = this.rand() * r.lane.len, p = r.lane.spot(s, this.o);
-        if (r.lane.closed(s) || Math.hypot(p.x - this.px, p.z - this.pz) < 260 || this.inSight(p.x, p.z) || !this.trips.every(t => t === r || Math.hypot(t.b.x - p.x, t.b.z - p.z) > 45)) continue;
-        this.shift(r, r.b.kind, r.lane, s); break;
-      }
+      // `cut`: the picture jumps to the start line now, so nobody sees them go, and whoever could no longer stop in time goes as well.
+      if (cut ? this.bound(r.lane, r.s, r.k, r.b.speed) : r.lane.closed(r.s) && !this.inSight(r.b.x, r.b.z) && !this.wakeSeen(r)) this.elsewhere(r);
+    }
+  }
+  /** Is a boat this fast on the closed course, or too near to stop short of it? */
+  private bound(lane: Lane, s: number, k: Kind, v: number) {
+    const far = k.len * .5 + 12 + v * v / (2 * (k.plane ? .9 : .35));
+    for (let d = -k.len * .5; d < far; d += 5) if (lane.closed(s + d)) return true;
+    return false;
+  }
+  /** Puts a boat down where nobody looks and no race runs: on its own lane if there is room, and otherwise on any other. */
+  private elsewhere(r: Trip) {
+    for (let tries = 0; tries < 160; tries++) {
+      const mine = tries < 40, lane = mine ? r.lane : this.lanes[(this.rand() * this.lanes.length) | 0], s = this.rand() * lane.len, p = lane.spot(s, this.o);
+      const kind = mine ? r.b.kind : lane.kinds[(this.rand() * lane.kinds.length) | 0], k = KINDS[kind];
+      if (Math.hypot(p.x - this.px, p.z - this.pz) < 260 || this.inSight(p.x, p.z) || this.bound(lane, s, k, k.knots * KNOT)) continue;
+      if (!this.trips.every(t => t === r || Math.hypot(t.b.x - p.x, t.b.z - p.z) > 45)) continue;
+      this.shift(r, kind, lane, s);
+      return;
     }
   }
   private course: object | null = null;
