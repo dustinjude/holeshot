@@ -43,6 +43,7 @@ await browse(async (page, url) => {
     // The first ride of all: steering at the marker from the port to the crew.
     async first() {
       const lead = () => p.evaluate(() => window.ride.lead);
+      await run(.1);
       check('a first visit is led to the crew', (await lead()) === 0, await p.innerText('#say'));
       await touch('touchStart', [[340, 760, 1]]); await run(1.2); await shot('1a-port');
       await touch('touchEnd', []);

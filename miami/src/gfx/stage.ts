@@ -12,8 +12,18 @@ import { type World } from '../core/world.ts';
 import { cityShade } from './shade.ts';
 import { type SkyPart } from './sky.ts';
 
-/** One ski to draw: how it moves and who is on it (`look` counts through LOOKS in skis.ts, -1: nobody), who sits behind (see gfx/people.ts), and whether it is only a memory of a ride. */
-export interface SkiView { craft: Craft; look: number; me: boolean; back?: string; ghost?: boolean }
+/** One ski to draw. `look` is a place in LOOKS (gfx/skis/looks.ts): whose colours, and who rides it. */
+export interface SkiView {
+  craft: Craft; look: number; me: boolean;
+  /** Who sits behind the rider: a name in LOOKS. */
+  back?: string;
+  /** What whoever is on it does; left out, they ride. 'none': nobody is on it. 'wave': sitting on a dead ski with one arm up. */
+  does?: 'none' | 'sit' | 'wave';
+  /** One arm points that way for as long as this is set: a heading on the map. */
+  point?: number;
+  /** Only a memory of a run: pale, see-through, throws nothing up and casts nothing. */
+  ghost?: boolean;
+}
 /** A knock, a landing, a slap that happened since the last picture, and which ski it happened to (its place in `skis`). */
 export interface Shock extends Hit { ski: number }
 /** What a part gets to see each frame. */

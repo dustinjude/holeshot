@@ -2,6 +2,7 @@
 import { type Helm } from '../core/helm.ts';
 import { TICK } from '../core/sea.ts';
 import { type Ski } from '../core/craft.ts';
+import { lookNamed } from '../gfx/skis/looks.ts';
 import { type Person } from '../core/types.ts';
 import { type Bay, type Mark, type Noise, type Scene, type Shot } from './bay.ts';
 import { type Mind } from './sim.ts';
@@ -12,9 +13,9 @@ export class Things {
   constructor(b: Bay) { this.b = b; }
   /** Runs this when it is over. The newest goes first. */
   after(f: () => void) { this.undo.push(f); }
-  /** Another rider. `mind` steers it; `look` counts through LOOKS. */
-  ski(x: number, z: number, yaw: number, speed: number, look: number, mind: Mind, cls = 'stock'): Ski {
-    const s = this.b.sim.rival(x, z, yaw, speed, look, mind, cls); this.after(() => this.b.sim.gone(s)); return s;
+  /** Another rider. `mind` steers it; `look` is a name in LOOKS, or its place there. */
+  ski(x: number, z: number, yaw: number, speed: number, look: number | string, mind: Mind, cls = 'stock'): Ski {
+    const s = this.b.sim.rival(x, z, yaw, speed, typeof look === 'string' ? lookNamed(look) : look, mind, cls); this.after(() => this.b.sim.gone(s)); return s;
   }
   /** A boat to be steered: see core/helm.ts. */
   boat(kind: string, x: number, z: number, yaw: number, speed = 0): Helm { const h = this.b.sim.boat(kind, x, z, yaw, speed); this.after(() => this.b.sim.sink(h)); return h; }

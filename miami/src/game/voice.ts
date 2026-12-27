@@ -1,11 +1,16 @@
 // Who says what, and when. A line is either said now, if nobody is speaking, or told: those wait their turn, and for a moment when the rider can listen.
 // What a line sounds like is not known here: `speak` plays the recording if there is one, and the words are always shown as well.
-import LINES from './voices.json' with { type: 'json' };
+import LAW from '../story/lines/law.json' with { type: 'json' };
+import WATER from '../story/lines/water.json' with { type: 'json' };
+import THURSDAY from '../story/lines/thursday.json' with { type: 'json' };
+import FRIDAY from '../story/lines/friday.json' with { type: 'json' };
+import SATURDAY from '../story/lines/saturday.json' with { type: 'json' };
+import SUNDAY from '../story/lines/sunday.json' with { type: 'json' };
 import { PEOPLE } from '../story/people.ts';
 
 /** One line: who speaks, the words, how long the recording is (0: none yet), and whether it comes over the radio or from close by. */
 export interface Line { who: string; text: string; secs: number; how?: 'radio' | 'near' }
-export const ALL = LINES as Record<string, Line>;
+export const ALL = { ...LAW, ...WATER, ...THURSDAY, ...FRIDAY, ...SATURDAY, ...SUNDAY } as Record<string, Line>;
 /** How long somebody needs to say it, going by the words. */
 export const length = (l: Line) => l.secs || 1.1 + l.text.length * .058;
 

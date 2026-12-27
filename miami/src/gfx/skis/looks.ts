@@ -136,4 +136,6 @@ export const LOOKS: Look[] = [
     stout: 0,
   },
 ];
+/** The place of somebody in LOOKS by name: one of the crew, or, after them, the invented people of the bay. */
+export const lookNamed = (name: string) => Math.max(1, LOOKS.findIndex(l => l.name === name));
 export const lookOf = (i: number) => (i === 0 ? LOOKS[0] : LOOKS[1 + ((Math.abs(i) - 1) % (LOOKS.length - 1))]);

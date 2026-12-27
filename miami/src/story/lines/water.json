@@ -1,0 +1,8 @@
+{
+ "k-gap": {"who": "kesia", "text": "That gap. Only one of us fits.", "secs": 0, "how": "near"},
+ "k-bet": {"who": "kesia", "text": "Fifty says you lift.", "secs": 0, "how": "near"},
+ "k-took": {"who": "kesia", "text": "Fifty. Thank you. Bye.", "secs": 0, "how": "radio"},
+ "k-pay": {"who": "kesia", "text": "Fine. Fifty. Don't spend it on paint.", "secs": 0, "how": "radio"},
+ "l-spot": {"who": "linwood", "text": "I like this spot. I believe you do too.", "secs": 0, "how": "radio"},
+ "l-twice": {"who": "linwood", "text": "That's twice through there. I'm writing it down.", "secs": 0, "how": "radio"}
+}

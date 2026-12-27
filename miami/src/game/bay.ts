@@ -15,9 +15,11 @@ import { Law } from './law.ts';
 import { type RaceBuoy } from '../gfx/boats.ts';
 import { PLACES } from './places.ts';
 import { Racing } from './racing.ts';
-import { keep, type Deed, type Light, type Save } from './save.ts';
+import { keep, type Deed, type Light, type Pull, type Save } from './save.ts';
 import { Script, type Written } from './script.ts';
+import { Shop } from './shop.ts';
 import { type Sim } from './sim.ts';
+import { Strip } from './strip.ts';
 import { type Speaker, Voice } from './voice.ts';
 import { Week } from '../story/week.ts';
 
@@ -31,6 +33,11 @@ export interface Shot { at(): [x: number, y: number, z: number]; look(): [x: num
 export interface Noise { stop(): void }
 /** A scene that is on the screen. */
 export interface Open { readonly answer: string | null; shut(): void }
+/** Two runs down the strip on one card: the number, what it was, and both as lines. `before` is null the first time. */
+export interface Card { big: string; small: string; now: Pull; before: Pull | null }
+/** The wall of the shed, with an outline for every part. `answer` of the open wall is the key of what was tapped, '' to go. */
+export interface Peg { key: string; name: string; about: string; is: 'on' | 'has' | 'buy' | 'dear'; costs?: number }
+export interface Wall { pegs: Peg[]; line: string }
 export interface Entry { place: string; name: string; time: string; me: boolean }
 
 /** What the bay needs from the page around it. */
@@ -45,6 +52,12 @@ export interface Face extends Speaker {
   play(name: string, at?: () => { x: number; z: number }, loud?: number): Noise;
   /** Shows a still and says its lines. `answer` is null until something is tapped, then the `to` of it, or '' if there was nothing to answer. */
   scene(s: Scene): Open;
+  /** Lays the card of the last run over the ride, or takes it away (null). */
+  card(c: Card | null): void;
+  /** Shows the wall of the shed and waits for a tap. */
+  wall(w: Wall): Open;
+  /** Plays this song on the radio from its beginning; '' lets the radio choose again. */
+  song(key: string): void;
   /** The table after a race. */
   table(title: string, small: string, rows: Entry[]): void;
   /** Lays other buoys and another start line. */
@@ -76,6 +89,7 @@ export class Bay {
   readonly sim: Sim; readonly face: Face; readonly save: Save;
   readonly ways: Ways; readonly voice: Voice; readonly feats = new Feats();
   readonly racing: Racing; readonly law: Law; readonly acts: Director; readonly docks: Docks; readonly week: Week;
+  readonly strip: Strip; readonly shop: Shop;
   riding = false;                             // the ride has begun: before that nothing happens to him
   easy = false;                               // the easy controls: the throttle looks after itself
   held = 0;                                   // seconds for which he has nothing to say: the patrol has a hand on him
@@ -95,6 +109,7 @@ export class Bay {
     this.feats.run = save.run; this.feats.air = save.air;
     this.fit();
     this.racing = new Racing(this); this.law = new Law(this); this.acts = new Director(this, ACTS); this.docks = new Docks(this); this.week = new Week(this);
+    this.strip = new Strip(this); this.shop = new Shop(this);
   }
 
   get me(): Ski { return this.sim.me; }
@@ -171,16 +186,16 @@ export class Bay {
     this.rough = m.jolt - this.jolt > .3 ? .8 : Math.max(0, this.rough - TICK); this.jolt = m.jolt;
     this.law.tick(TICK);
     this.racing.tick(TICK, this.sim.controls.throttle);
-    if (this.riding) { this.acts.tick(TICK); d.tick(TICK); this.week.tick(TICK); this.watch(); }
+    if (this.riding) { this.acts.tick(TICK); d.tick(TICK); this.week.tick(TICK); this.strip.tick(TICK); this.watch(); }
     this.voice.tick(TICK, this.calm);
     for (const q of [...this.scripts]) q.tick();
   }
   /** The clock from 20 to 65 and the time in the air. */
   private watch() {
-    const f = this.racing.on || this.docks.tied ? null : this.feats.tick(this.me, TICK), s = this.save;
+    const f = this.racing.on || this.docks.tied || this.strip.on ? null : this.feats.tick(this.me, TICK), s = this.save;
     if (f?.kind === 'run') { this.face.say(`20 to 65 in ${f.time.toFixed(2)} s`, f.best ? 'Your best' : `Best ${this.feats.run.toFixed(2)}`, 3.4); if (f.best) { s.run = f.time; this.keep(); } }
     if (f?.kind === 'air' && !this.acts.on) { this.face.say(`${f.time.toFixed(1)} s of air`, f.best && f.time > .8 ? 'Your longest' : '', 2); if (f.best) { s.air = f.time; this.keep(); } }
   }
   /** The corner of the screen. */
-  board(): Board { return (this.law.on ? this.law.board() : null) ?? this.racing.board() ?? this.acts.board() ?? { clock: '', under: '' }; }
+  board(): Board { return (this.law.on ? this.law.board() : null) ?? this.racing.board() ?? this.acts.board() ?? this.strip.board() ?? { clock: '', under: '' }; }
 }

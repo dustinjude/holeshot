@@ -20,12 +20,14 @@ import { makeGreen } from './gfx/green.ts';
 import { makeBoats } from './gfx/boats.ts';
 import { makeSkis } from './gfx/skis.ts';
 import { makeSpray } from './gfx/spray.ts';
+import { makePeople } from './gfx/people.ts';
+import { makeShed } from './gfx/shed.ts';
 import { UI, type Dial, type Pick } from './ui/ui.ts';
 import { Page } from './page.ts';
 import { unpack } from './unpack.ts';
 
 const PARTS: Make[] = [
-  () => makeSky(), (s, w) => makeWater(s, w), (_, w) => makeCity(w), (_, w) => makeShore(w), (_, w) => makeGreen(w), () => makeBoats(), () => makeSkis(), (s, w) => makeSpray(s, w),
+  () => makeSky(), (s, w) => makeWater(s, w), (_, w) => makeCity(w), (_, w) => makeShore(w), (_, w) => makeGreen(w), () => makeBoats(), () => makeSkis(), () => makePeople(), (_, w) => makeShed(w), (s, w) => makeSpray(s, w),
 ];
 const FEELS = ALL_FEELS as Record<string, Feel>;
 const FEEL_PICKS: Pick[] = [
@@ -86,7 +88,6 @@ function feel(sliders = true) {
 function ride() {
   page.sound.open(); page.sound.mute(!save.sound); page.radio.load();
   riding = bay.riding = true; shots.ride(); hintAt = app.t; awake();
-  if (bay.mark) ui.say('Miami', 'Follow the marker to the crew', 3.6);
 }
 /** Keeps the screen from dimming while only the thumbs are busy. The phone forgets it whenever the page is put away. */
 function awake() {
@@ -180,6 +181,7 @@ unpack();
     app, bay, input, page, hold, sound: page.sound, crew: bay.racing.crew, patrol: bay.law.patrol, get lap() { return bay.racing.lap; },
     /** How far the first ride has come: which of its places the marker is on, -1 for none. */
     get lead() { const m = bay.mark; return m ? FIRST.findIndex(p => p.x === m.x && p.z === m.z) : -1; },
+    way: () => bay.mark,
     step: () => { tick(); page.still.tick(TICK); app.chase.update(null, app.me, TICK, app.sea); },
   };
   // The water needs a few seconds to settle, and the graphics card has to build its programs: both happen behind the cover.

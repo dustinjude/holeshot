@@ -39,7 +39,7 @@ export interface Boat { dark?: boolean; lit?: boolean; empty?: boolean; paint?: 
 
 /** What somebody is doing who is not riding. */
 export type Pose = 'stand' | 'wave' | 'cheer' | 'swim' | 'sit' | 'walk' | 'work';
-/** Somebody on a deck, on a dock, on foot or in the water. With `on` the place is measured from that boat or ski: x toward its bow, z to its right, y over the water line. */
+/** Somebody on a deck, on a dock, on foot or in the water. `look`: a name in LOOKS, or a kind of person the crowd has (gfx/people.ts). With `on` the place is measured from that boat or ski: x toward its bow, z to its right, y over the water line. */
 export interface Person { look: string; x: number; y: number; z: number; yaw: number; pose: Pose; since: number; speed?: number; on?: { x: number; y: number; z: number; yaw: number; pitch: number; roll: number } }
 
 /** Where a boat has been: its wake hangs on this. Newest point last. */

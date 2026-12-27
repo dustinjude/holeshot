@@ -1,5 +1,5 @@
 # Cuts a recording of several lines into one file a line and makes each sound like a marine radio.
-#   python cut.py <whisper folder> <voices.json> <out folder> recording.wav key,key,key [recording.wav key,key ...]
+#   python cut.py <whisper folder> <lines json> <out folder> recording.wav key,key,key [recording.wav key,key ...]
 import json, subprocess, sys, os, tempfile
 import numpy as np, soundfile as sf, torch, torchaudio
 from difflib import SequenceMatcher

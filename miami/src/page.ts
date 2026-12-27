@@ -1,20 +1,26 @@
 // The page as the bay knows it (Face in game/bay.ts): the display, the sound and the camera. main.ts puts it together and keeps it moving.
 import { type App } from './game/app.ts';
-import { type Entry, type Face, type Noise, type Open, type Scene, type Shot } from './game/bay.ts';
+import { type Card, type Entry, type Face, type Noise, type Open, type Scene, type Shot, type Wall } from './game/bay.ts';
 import { type Light } from './game/save.ts';
 import { type Shots } from './game/shots.ts';
 import { shown } from './game/voice.ts';
 import { Around } from './audio/around.ts';
 import { Radio } from './audio/radio.ts';
 import { Sound } from './audio/sound.ts';
+import { Station } from './audio/station.ts';
 import { type BoatsPart, type RaceBuoy } from './gfx/boats.ts';
+import { CardPanel } from './ui/card.ts';
 import { ScenePanel } from './ui/scene.ts';
+import { WallPanel } from './ui/wall.ts';
 import { type UI } from './ui/ui.ts';
 
 export class Page implements Face {
   readonly sound = new Sound();
   readonly radio = new Radio(this.sound, './');
   readonly around = new Around(this.sound);
+  readonly station = new Station(this.sound, './');
+  readonly pegs = new WallPanel();
+  readonly cards = new CardPanel();
   readonly still: ScenePanel;
   /** Something has changed that has to be drawn, even while the ride waits. */
   dirty = true;
@@ -27,7 +33,7 @@ export class Page implements Face {
   constructor(ui: UI) {
     this.ui = ui;
     this.still = new ScenePanel(k => { this.radio.play(k); return shown(k, this.met); }, () => this.radio.stop());
-    ui.panel(this.still.el);
+    ui.panel(this.still.el); ui.panel(this.pegs.el); ui.panel(this.cards.el);
   }
   /** The picture is there. */
   begin(app: App, shots: Shots) { this.app = app; this.shots = shots; }
@@ -47,9 +53,12 @@ export class Page implements Face {
     p.open(s, `./still/${s.still}.jpg`);
     return { get answer() { return p.answer; }, shut: () => p.shut() };
   }
+  wall(w: Wall): Open { return this.pegs.open(w); }
+  card(c: Card | null) { this.cards.show(c); }
+  song(key: string) { this.station.play(key); }
   table(title: string, small: string, rows: Entry[]) { this.ui.results(title, small, rows); }
-  shut() { this.ui.shut(); this.still.shut(); }
-  get reading() { return this.ui.reading || this.still.on; }
+  shut() { this.ui.shut(); this.still.shut(); this.pegs.shut(); this.cards.show(null); }
+  get reading() { return this.ui.reading || this.still.on || this.pegs.on; }
 
   // ---- the picture ----
   buoys(list: RaceBuoy[], start: { x: number; z: number; yaw: number }) {

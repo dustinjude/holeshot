@@ -1,0 +1,22 @@
+{
+ "k-dentist": {"who": "kesia", "text": "Don't scratch it. It's a dentist's.", "secs": 0, "how": "radio"},
+ "k-lift": {"who": "kesia", "text": "Don't lift for me. I'll know.", "secs": 0, "how": "radio"},
+ "k-good": {"who": "kesia", "text": "Good. I'd have been so annoyed if you were slow.", "secs": 0, "how": "radio"},
+ "k-start": {"who": "kesia", "text": "I only saw you at the start. Nice start.", "secs": 0, "how": "radio"},
+ "k-lifted": {"who": "kesia", "text": "You lifted. Do that again and we're done.", "secs": 0, "how": "radio"},
+ "l-swamped": {"who": "linwood", "text": "Tender swamped at the cut. One in the water, still talking. I'm going.", "secs": 0, "how": "radio"},
+ "l-got": {"who": "linwood", "text": "I've got him. He's still talking.", "secs": 0, "how": "radio"},
+ "l-good": {"who": "linwood", "text": "That's a good pump, Forty.", "secs": 0, "how": "radio"},
+ "k-faster": {"who": "kesia", "text": "That was you. You made the cop faster.", "secs": 0, "how": "radio"},
+ "k-tools": {"who": "kesia", "text": "On purpose. With tools.", "secs": 0, "how": "radio"},
+ "l-none": {"who": "linwood", "text": "Well. I've got all the noise and none of the boat.", "secs": 0, "how": "radio"},
+ "l-hand": {"who": "linwood", "text": "Anybody near the cut? I'd take a hand.", "secs": 0, "how": "radio"},
+ "p-eleven": {"who": "philomene", "text": "Eleven minutes, Linwood. Hold on to something.", "secs": 0, "how": "radio"},
+ "l-notme": {"who": "linwood", "text": "Not me. He's in the water. Go.", "secs": 0, "how": "near"},
+ "r-seat": {"who": "renan", "text": "My friend! You still have the empty seat!", "secs": 0, "how": "near"},
+ "p-two": {"who": "philomene", "text": "I was eleven minutes away. You were two.", "secs": 0, "how": "radio"},
+ "l-row": {"who": "linwood", "text": "I've got him. I had to row.", "secs": 0, "how": "radio"},
+ "l-paid": {"who": "linwood", "text": "That's the ring I paid you to throw away. I told four people about you.", "secs": 0, "how": "near"},
+ "l-somebody": {"who": "linwood", "text": "No. Somebody will.", "secs": 0, "how": "near"},
+ "l-did": {"who": "linwood", "text": "It did that.", "secs": 0, "how": "near"}
+}

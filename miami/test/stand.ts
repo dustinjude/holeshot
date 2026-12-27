@@ -4,7 +4,7 @@ import { load as world } from './node.ts';
 import { TICK } from '../src/core/sea.ts';
 import { Ways, SKI, type Way } from '../src/core/ways.ts';
 import { clamp, wrapPi, type Controls } from '../src/core/types.ts';
-import { Bay, type Entry, type Face, type Scene, type Shot } from '../src/game/bay.ts';
+import { Bay, type Card, type Entry, type Face, type Scene, type Shot, type Wall } from '../src/game/bay.ts';
 import { fresh, type Light, type Save } from '../src/game/save.ts';
 import { Sim } from '../src/game/sim.ts';
 
@@ -34,6 +34,15 @@ export class Stand implements Face {
     const me = this, at = this.now(); this.put('scene', scene.still); this.open = { scene, at }; this.reading = true;
     return { get answer() { return me.now() - at > .5 + scene.lines.length ? me.answer(scene) : null; }, shut() { me.open = null; me.reading = false; } };
   }
+  /** What is tapped on the wall of the shed: nothing, unless something else is put here. */
+  peg: (w: Wall) => string = () => '';
+  cards: Card[] = [];
+  card(c: Card | null) { if (c) { this.put('card', `${c.big} / ${c.small}`); this.cards.push(c); } }
+  wall(w: Wall) {
+    const me = this, at = this.now(); this.put('wall', w.line); this.reading = true;
+    return { get answer() { return me.now() - at > 1 ? me.peg(w) : null; }, shut() { me.reading = false; } };
+  }
+  song(key: string) { this.put('song', key); }
   table(title: string, small: string, rows: Entry[]) { this.put('table', `${title} / ${small}`); this.tables.push(rows); }
   buoys() { /* nothing to see */ }
   shot(s: Shot | null) { this.camera = s; }

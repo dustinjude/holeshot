@@ -21,6 +21,8 @@ export abstract class Act {
   protected on!: Things;
   /** How it has gone so far: `n` is how often it has come up, this time included. */
   protected c!: Count;
+  /** What the story, or a test, wants of it this time. Empty when the director picked it. */
+  protected given: Record<string, unknown> = {};
 
   /** Could it begin now, and how gladly: 0 no, 1 as well as anything. Asked twice a second; it must not change anything. */
   abstract fits(b: Bay, c: Readonly<Count>): number;
@@ -34,7 +36,7 @@ export abstract class Act {
   hands(c: Controls): Controls { return c; }
   board(): Board | null { return null; }
 
-  begin(b: Bay, c: Count) { this.b = b; this.c = c; this.on = new Things(b); this.lay(); }
+  begin(b: Bay, c: Count, given: Record<string, unknown> = {}) { this.b = b; this.c = c; this.given = given; this.on = new Things(b); this.lay(); }
   end(how: State) { this.clear(how); this.on.end(); }
 }
 
@@ -60,13 +62,13 @@ export class Director {
   board() { return this.now?.board() ?? null; }
   count(k: string): Count { return this.bay.save.acts[k] ??= { n: 0, last: '', off: 0 }; }
 
-  /** Begins this one now, whatever the rules say: from the story, from the menu, or in a test. */
-  start(k: string) {
+  /** Begins this one now, whatever the rules say: from the story, from the menu, or in a test. `given` is for that one alone: see its own file. */
+  start(k: string, given: Record<string, unknown> = {}) {
     const a = this.acts.find(q => q.key === k);
     if (!a) return false;
     this.end();
     const c = this.count(k);
-    c.n++; this.now = a; this.state = 'offer'; a.begin(this.bay, c);
+    c.n++; this.now = a; this.state = 'offer'; a.begin(this.bay, c, given);
     return true;
   }
   /** Breaks off whatever is going on. */

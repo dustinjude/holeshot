@@ -46,7 +46,7 @@ export class Sim {
     const r = at ?? { ski: new Ski(this.sea, this.world, cls), mind, rest: false, off: false }, i = at ? this.rivals.indexOf(at) : this.rivals.push(r) - 1;
     if (at) { const s = r.ski, n = new Ski(this.sea, this.world, cls); s.class = n.class; s.feel = n.feel; s.two = 0; r.mind = mind; r.rest = r.off = false; }
     r.ski.place(x, z, yaw, speed);
-    if (at) { const v = this.skis[i + 1]; v.look = look; v.back = v.ghost = undefined; } else this.skis.push({ craft: r.ski, look, me: false });
+    if (at) { const v = this.skis[i + 1]; v.look = look; v.back = v.ghost = v.does = v.point = undefined; } else this.skis.push({ craft: r.ski, look, me: false });
     return r.ski;
   }
   /** Takes a rider off the water. */
