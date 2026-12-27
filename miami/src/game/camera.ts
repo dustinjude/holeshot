@@ -10,7 +10,7 @@ const { abs, atan2, cos, hypot, max, min, sin, PI } = Math;
 /** What the camera likes to know beyond the plain Craft; a Ski has all of it. */
 type Ridden = Craft & { world?: World | null; boats?: Boat[]; jolt?: number };
 // distance, eye over the water, view from top to bottom, how far ahead it looks and how high. First portrait,
-const TALL = { back: [5, 6.1], up: [2.1, 1.75], fov: [65, 80], aim: 15, high: 0.72 };
+const TALL = { back: [5.5, 6.3], up: [2.15, 1.75], fov: [66, 80], aim: 15, high: 0.72 };
 // then landscape: a flatter picture wants a longer lens from further off
 const WIDE = { back: [5.6, 6.5], up: [1.95, 1.65], fov: [54, 60], aim: 16, high: 0.62 };
 
@@ -78,7 +78,7 @@ export class Chase {
       stiff = mix(5.2, 7.6, v) * (flying ? 0.7 : 1);
     this.turn += (wrapPi(want - this.yaw) * stiff * stiff - this.turn * stiff * 1.9) * dt;
     this.yaw += this.turn * dt;
-    this.look = ease(this.look, (c.steer * mix(0.05, 0.12, v) - clamp(slip, -0.6, 0.6) * along * 0.06) * (tall ? 0.75 : 1.2), 3, dt);
+    this.look = ease(this.look, (c.steer * mix(0.05, 0.12, v) - clamp(slip, -0.6, 0.6) * along * 0.06) * (tall ? 0.45 : 1.2), 3, dt);
     // how high: two speeds of following. The eye goes with the swell, the spot it looks at is calmer still, so chop shakes the ski and not the horizon
     this.fly = ease(this.fly, flying ? 1 : 0, flying ? 5 : 9, dt);
     this.y = ease(this.y, c.y, mix(5.5, 3, this.fly), dt);
@@ -100,7 +100,7 @@ export class Chase {
     this.back = ease(this.back, mix(P.back[0], P.back[1], v) + clamp(this.pull * 0.045, -0.5, 0.5) + this.fly * 0.5, 3.2, dt);
     this.up = ease(this.up, mix(P.up[0], P.up[1], v), 2.5, dt);
     this.fov = ease(this.fov, mix(P.fov[0], P.fov[1], v) + clamp(this.pull, 0, 10) * 0.25 + this.fly * 2, 3, dt);
-    this.roll = ease(this.roll, clamp(c.roll, -0.6, 0.6) * 0.24, 5, dt);
+    this.roll = ease(this.roll, clamp(c.roll, -0.6, 0.6) * (tall ? 0.22 : 0.15), 5, dt);
     this.behind = ease(this.behind, clamp(this.lookBack, 0, 1), 16, dt);
     if (this.behind < 0.002) this.behind = 0;
     if (!cam) return;
@@ -112,7 +112,8 @@ export class Chase {
       far = this.back * mix(1, 0.86, this.behind),
       clear = this.clear(c, -cx, -sz, far);
     this.room = ease(this.room, clear, clear < this.room ? 16 : 2.2, dt);
-    const r = max(1.3, far * min(this.room, clear + 0.12)),
+    const tight = clear * far < 1.3, // something stands right behind the ski: over the rider's shoulder, then
+      r = max(tight ? 0.5 : 1.3, far * (tight ? clear : min(this.room, clear + 0.12))),
       x = c.x - cx * r,
       z = c.z - sz * r,
       close = 1 - r / far;
@@ -162,12 +163,16 @@ export class Chase {
     if (!W && !B?.length) return 1;
     if (W) this.around(W, c.x, c.z);
     const n = this.near;
+    let land = 1e9;
     for (let d = 1; d < far + 0.4; d += 0.35) {
       const x = c.x + dx * d,
         z = c.z + dz * d;
       let shut = false;
       if (W) {
         if (W.ground(x, z) === 7) shut = true;
+        // with its back to a seawall it stops just behind the edge, from where it can look down past the wall at the ski
+        if (land > d && W.dist(x, z) < 0) land = d;
+        if (d > land + 1.3) return (land + 1.3) / far;
         for (let i = 0; i < n.length && !shut; i += 6) if (n[i + 5] > 3 && Chase.off(n, i, x, z) < n[i + 4] + 0.45) shut = true;
       }
       if (B)
@@ -195,7 +200,7 @@ export class Chase {
       n = this.near;
     if (!W) return f;
     const d = W.dist(x, z);
-    if (d < 1.2) f = max(f, mix(1.95, 0.6, clamp(d / 1.2, 0, 1)));
+    if (d < 1.2) f = max(f, mix(3.2, 0.6, clamp((d + 1.3) / 2.5, 0, 1)));
     for (let i = 0; i < n.length; i += 6)
       if (n[i + 5] <= 3) {
         const o = Chase.off(n, i, x, z) - n[i + 4];

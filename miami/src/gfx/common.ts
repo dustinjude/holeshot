@@ -8,11 +8,15 @@ export const U = {
   uTime: { value: 0 },
   uSun: { value: new THREE.Vector3(0, 1, 0) },             // toward the sun, or the moon at night
   uSunCol: { value: new THREE.Color(5, 5, 5) },
-  tSky: { value: null as THREE.Texture | null },           // cube: the sky alone, without the sun's disc. Its smaller copies are blurred ones: 256 a side, so level 7 is the average colour
+  tSky: { value: null as THREE.Texture | null },
+    // cube: the sky alone, without the sun's disc. Its smaller copies are blurred ones: 256 a side, so level 7 is the average colour
   tEnv: { value: null as THREE.Texture | null },           // cube: sky, city and shore as seen from where the player is, 128 a side
   tField: { value: null as THREE.Texture | null },         // the map: r is the distance to the shore, g the depth. See fieldAt
-  tShade: { value: null as THREE.Texture | null },         // the map, repeating: r how high the shadow of the city reaches at each spot (metres), g how much sun reaches the ground there, b a tile of drifting cloud, a metres back to what casts the shadow
-  uHaze: { value: new THREE.Vector4(1 / 5200, 1 / 420, .35, 0) },  // how thick the air is a metre, how fast it thins with height, how much it glows toward the sun, how much sun a passing cloud takes
+  tShade: { value: null as THREE.Texture | null },
+    // the map, repeating: r how high the shadow of the city reaches at each spot (metres), g how much sun reaches the ground there, b a tile of drifting cloud, a metres back
+    // to what casts the shadow
+  uHaze: { value: new THREE.Vector4(1 / 5200, 1 / 420, .35, 0) },
+    // how thick the air is a metre, how fast it thins with height, how much it glows toward the sun, how much sun a passing cloud takes
   uSh: { value: Array.from({ length: 9 }, () => new THREE.Vector3()) }, // light from the whole sky and the water below, in nine numbers a colour: see skyDiffuse
   uNight: { value: 0 },                                    // 0 by day to 1 in the dark: lamps and windows come on with it
   tNear: { value: null as THREE.Texture | null },          // the real shadow map round the player: a fine one of 20 m on the left, a coarse one of 100 m on the right
@@ -95,11 +99,16 @@ vec3 haze(vec3 c,vec3 w){
 export function dress<T extends THREE.Material>(m: T, more?: (s: THREE.WebGLProgramParametersWithUniforms) => void): T {
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, U);
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWorldAt;').replace('#include <fog_vertex>', '#include <fog_vertex>\n{ vec4 q=vec4(transformed,1.);\n#ifdef USE_BATCHING\nq=batchingMatrix*q;\n#endif\n#ifdef USE_INSTANCING\nq=instanceMatrix*q;\n#endif\nvWorldAt=(modelMatrix*q).xyz; }');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWorldAt;\n' + COMMON).replace('#include <lights_fragment_begin>', '#include <lights_fragment_begin>\n{ vec3 gN=inverseTransformDirection(normal,viewMatrix); float p=sunPast(vWorldAt,gN)*sunNear(vWorldAt,gN); reflectedLight.directDiffuse*=p; reflectedLight.directSpecular*=p; }').replace('#include <opaque_fragment>', '#include <opaque_fragment>\ngl_FragColor.rgb=haze(gl_FragColor.rgb,vWorldAt);');
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWorldAt;').replace('#include <fog_vertex>',
+      '#include <fog_vertex>\n{ vec4 q=vec4(transformed,1.);\n#ifdef USE_BATCHING\nq=batchingMatrix*q;\n#endif\n' +
+      '#ifdef USE_INSTANCING\nq=instanceMatrix*q;\n#endif\nvWorldAt=(modelMatrix*q).xyz; }');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWorldAt;\n' + COMMON).replace('#include <lights_fragment_begin>',
+      '#include <lights_fragment_begin>\n{ vec3 gN=inverseTransformDirection(normal,viewMatrix); float p=sunPast(vWorldAt,gN)*sunNear(vWorldAt,gN);' +
+      ' reflectedLight.directDiffuse*=p; reflectedLight.directSpecular*=p; }')
+      .replace('#include <opaque_fragment>', '#include <opaque_fragment>\ngl_FragColor.rgb=haze(gl_FragColor.rgb,vWorldAt);');
     more?.(s);
   };
-  m.customProgramCacheKey = () => 'dress' + (more ? more.toString().length + ':' + (more.name || '') : ''); return m;
+  m.customProgramCacheKey = () => 'dress' + (more ? more.toString() : ''); return m;
 }
 /** Set this on whatever should show in the reflections round the player (sky, city, shore, big boats): object.layers.enable(PROBE). */
 export const PROBE = 1;

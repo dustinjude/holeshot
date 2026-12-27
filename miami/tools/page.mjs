@@ -1,5 +1,6 @@
 // Plays the real page as a thumb would and takes pictures on the way:
-//   node miami/tools/page.mjs out-folder [--built miami/dist] [--dpr 1] [--only start,ride,menu,race,ocean,chase,wide]
+//   node miami/tools/page.mjs out-folder [--built miami/dist-page] [--dpr 1] [--only start,ride,menu,race,ocean,chase,wide]
+// Use --built with the folder tools/pack.mjs makes: that is the page as the private link shows it, under the same rules.
 // Drawing in software is far slower than on a phone, so the ride is moved on by hand and only drawn when a picture is wanted.
 import { join, resolve } from 'node:path';
 import { mkdirSync } from 'node:fs';
@@ -20,10 +21,12 @@ await browse(async (page, url) => {
   if (fault) { check('the page starts', false, (await fault.innerText()).slice(0, 700)); return; }
   check('the page starts', true, ((Date.now() - t0) / 1000).toFixed(1) + ' s');
 
+  await p.evaluate(() => { window.ride.hold.on = true; });
   const cdp = await p.context().newCDPSession(p);
   const touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y, id]) => ({ x, y, id })) });
   const run = s => p.evaluate(n => { for (let i = 0; i < n * 60; i++) window.ride.step(); }, s);
-  const look = () => p.evaluate(() => new Promise(r => { let k = 3; const f = () => (--k ? requestAnimationFrame(f) : r()); requestAnimationFrame(f); }));
+  // Between pictures nothing is drawn: here one takes a second or more, and a tap would wait behind them.
+  const look = (n = 3) => p.evaluate(k => new Promise(r => { const h = window.ride.hold; h.want = k; const f = () => (h.want > 0 ? requestAnimationFrame(f) : r()); requestAnimationFrame(f); }), n);
   const shot = async n => { await look(); await p.screenshot({ path: join(out, n + '.png') }); };
   const wide = () => p.evaluate(() => document.documentElement.scrollWidth > innerWidth || document.body.scrollWidth > innerWidth);
   const me = () => p.evaluate(() => {

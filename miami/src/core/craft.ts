@@ -134,6 +134,7 @@ export class Ski implements Craft {
   private own = 1; // the load, smoothed: what the hull presses with
   private pin = 0;
   private held = false;
+  private bumped = 0; // seconds for which the last contact still counts, so that bouncing off and straight back is one hold
   private help = 0;
   private tries = 0;
   private tryX = 0;
@@ -167,7 +168,7 @@ export class Ski implements Craft {
     this.vx = cos(yaw) * speed;
     this.vz = sin(yaw) * speed;
     this.speed = speed;
-    this.vy = this.vyaw = this.vpitch = this.vroll = this.pitch = this.roll = this.air = this.pin = this.help = this.fall = this.sink = this.g = this.sand = 0;
+    this.vy = this.vyaw = this.vpitch = this.vroll = this.pitch = this.roll = this.air = this.pin = this.help = this.bumped = this.fall = this.sink = this.g = this.sand = 0;
     this.jet = this.own = this.load = this.wet = 1;
     this.top = this.throttle;
     this.flow = min(1, this.throttle * 3);
@@ -357,7 +358,8 @@ export class Ski implements Craft {
     s.jet += ((N[3] + N[4] > 0 || s.air < 0.05 ? 1 - 0.7 * s.sand : 0) - s.jet) * min(1, dt * 18);
     // the jet: it pushes only while its intake is in the water, less the faster it goes, and it points where the bars point it. The brake turns it round, which also backs off a beach
     const slow = V < 4 ? s.brake : 0,
-      T = c.a0 * s.throttle * max(0, 1 - u / c.vj) * s.jet * (1 - s.brake) * (c.lim ? clamp((c.lim + 0.6 - u) * 1.2, 0, 1) : 1);
+      pull = s.help > 0 ? clamp(0.25 + 1.2 * (ch * s.outX + sh * s.outZ), 0.1, 1) : 1, // being turned out of a corner: the jet pulls in full only once the bow points out
+      T = pull * c.a0 * s.throttle * max(0, 1 - u / c.vj) * s.jet * (1 - s.brake) * (c.lim ? clamp((c.lim + 0.6 - u) * 1.2, 0, 1) : 1);
     const de = s.steer * A.noz * (1 - 0.35 * min(1, V / 36));
     fA += T * cos(de) - slow * 5 * clamp((u + 3.6) / 2, 0, 1);
     fB -= T * sin(de);
@@ -504,6 +506,7 @@ export class Ski implements Craft {
         s.against(px, pz, nx, nz, min(r - d, 0.25), q.kind === 'dock' ? 'dock' : 'wall', 0.3);
       }
     }
+    for (let e = 1; e >= 0; e--) this.house(s.x + cos(s.yaw) * e * HALF, s.z + sin(s.yaw) * e * HALF);
     if (!s.sandy) {
       s.sand = 0;
       return;
@@ -526,6 +529,24 @@ export class Ski implements Craft {
     s.vz += (gz / gl) * back * dt - s.vz * rub;
     s.held = true;
     if (s.sand > 0.25 && vn > 2 && !s.hits.some(h => h.kind === 'beach')) s.tell('beach', vn / 16, s.x, s.z, gx / gl, gz / gl);
+  }
+  // A few buildings stand out over the water with no wall drawn round them: the hull bounces off those too, toward whichever side has the most room.
+  private house(px: number, pz: number) {
+    const W = this.world!;
+    if (W.ground(px, pz) !== 7 || W.dist(px, pz) < 0.6) return;
+    let nx = 0,
+      nz = 0;
+    for (let k = 0; k < 16; k++) {
+      const a = (k * PI) / 8,
+        r = k & 1 ? 3 : 6,
+        x = px + cos(a) * r,
+        z = pz + sin(a) * r;
+      if (W.ground(x, z) === 7 || W.dist(x, z) < 0.6) continue;
+      nx += cos(a);
+      nz += sin(a);
+    }
+    const l = hypot(nx, nz);
+    if (l > 0.1) this.against(px, pz, nx / l, nz / l, 0.2, 'wall', 0.3);
   }
   /** The hull is `deep` into something at (px, pz) that pushes it along (nx, nz). `bounce` is how much of the speed into it comes back; (wx, wz) is how fast the thing itself moves. */
   against(px: number, pz: number, nx: number, nz: number, deep: number, kind: Hit['kind'], bounce: number, wx = 0, wz = 0) {
@@ -554,9 +575,10 @@ export class Ski implements Craft {
     const s = this,
       W = s.world!,
       V = hypot(s.vx, s.vz);
-    s.pin = s.held && V < 2.5 && c.throttle + c.brake > 0.2 ? s.pin + dt : max(0, s.pin - dt * 0.7);
-    if (s.pin > 0.5 && s.help <= 0) {
-      s.help = 1.4;
+    s.bumped = s.held ? 0.7 : max(0, s.bumped - dt);
+    s.pin = s.bumped > 0 && V < 2.5 && c.throttle + c.brake > 0.2 ? s.pin + dt : max(0, s.pin - dt * 0.35);
+    if (s.pin > 0.4 && s.help <= 0) {
+      s.help = 1.4 + min(1.2, s.tries * 0.6); // each try lasts longer than the one before
       s.pin = 0.2;
       s.opening();
       if (hypot(s.x - s.tryX, s.z - s.tryZ) > 7) {
@@ -572,8 +594,8 @@ export class Ski implements Craft {
     if (s.help > 0) {
       s.help -= dt;
       if (c.throttle > c.brake) s.vyaw = ease(s.vyaw, clamp(wrapPi(atan2(s.outZ, s.outX) - s.yaw) * 2.4, -1.9, 1.9), 7, dt);
-      s.vx = ease(s.vx, s.outX * 2.5, 2.5, dt);
-      s.vz = ease(s.vz, s.outZ * 2.5, 2.5, dt);
+      s.vx = ease(s.vx, s.outX * 2.8, 3.5, dt);
+      s.vz = ease(s.vz, s.outZ * 2.8, 3.5, dt);
     }
     const ex = max(0, abs(s.x) - (W.hx - EDGE)) / EDGE,
       ez = max(0, abs(s.z) - (W.hz - EDGE)) / EDGE,

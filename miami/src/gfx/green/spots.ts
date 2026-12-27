@@ -7,6 +7,23 @@ import { type Shape } from './plants.ts';
 export interface Spots { n: number; a: Float32Array; kind: Uint8Array; start: Uint32Array; order: Uint32Array; cell: number; w: number; h: number }
 export const CELL = 40, LAND = 1.25;
 
+/** The plots a house can stand on. A few at the ends of the islands already have one of the city's buildings on them, and those are left alone. */
+export function openPlots(world: World) {
+  const B = world.blocks;
+  return world.built.estates.filter(e => {
+    const c = Math.cos(e[2]), s = Math.sin(e[2]), mx = e[0] - c * 4, mz = e[1] - s * 4, h = e[3] / 2;
+    for (let b = 0; b < B.n; b++) {
+      const i0 = B.start[b], i1 = B.start[b + 1]; if (Math.abs(B.xz[2 * i0] - mx) > 120 || Math.abs(B.xz[2 * i0 + 1] - mz) > 120) continue; let inside = false;
+      for (let i = i0, j = i1 - 1; i < i1; j = i++) {
+        const x = B.xz[2 * i], z = B.xz[2 * i + 1], f = (x - e[0]) * c + (z - e[1]) * s, r = Math.abs((z - e[1]) * c - (x - e[0]) * s); if (f > -e[4] && f < 9 && r < h) return false; // a corner of the building is on the plot
+        if (z > mz !== B.xz[2 * j + 1] > mz && mx < (B.xz[2 * j] - x) * (mz - z) / (B.xz[2 * j + 1] - z) + x) inside = !inside;
+      }
+      if (inside) return false; // the plot is in the middle of the building
+    }
+    return true;
+  });
+}
+
 export function findSpots(world: World, shapes: Shape[]): Spots {
   const R = rng(4711), at = (n: string) => shapes.findIndex(s => s.name === n), A: number[] = [], K: number[] = [];
   const royal = at('royal0'), coco = at('coco0'), sabal = at('sabal0'), broad = at('broad0'), man = at('mangrove0'), mound = at('mound'), hedge = at('hedge');
@@ -21,7 +38,7 @@ export function findSpots(world: World, shapes: Shape[]): Spots {
   const take = (x: number, z: number) => { const k = key(x, z), c = taken.get(k); c ? c.push(x, z) : taken.set(k, [x, z]); };
 
   // The houses and what lies in front of them, as turned boxes: nothing grows through a wall, a pool or a dock.
-  const plots = world.built.estates.map(e => ({ x: e[0], z: e[1], c: Math.cos(e[2]), s: Math.sin(e[2]), w: e[3] / 2, d: e[4] })), lots = new Map<number, number[]>();
+  const land = openPlots(world), plots = land.map(e => ({ x: e[0], z: e[1], c: Math.cos(e[2]), s: Math.sin(e[2]), w: e[3] / 2, d: e[4] })), lots = new Map<number, number[]>();
   plots.forEach((p, i) => { for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const k = Math.floor(p.x / 32 + a) * 4096 + Math.floor(p.z / 32 + b), g = lots.get(k); g ? g.push(i) : lots.set(k, [i]); } });
   const built = (x: number, z: number, m: number) => {
     const g = lots.get(Math.floor(x / 32) * 4096 + Math.floor(z / 32)); if (!g) return false;
@@ -41,7 +58,7 @@ export function findSpots(world: World, shapes: Shape[]): Spots {
   const toWater = (x: number, z: number) => Math.atan2(world.dist(x, z + 6) - world.dist(x, z - 6), world.dist(x + 6, z) - world.dist(x - 6, z));
 
   // 1. Gardens on the private islands: tall palms at the corners of the house, leaning ones by the water, a shade tree behind, hedges between neighbours, colour at the wall.
-  for (const e of world.built.estates) {
+  for (const e of land) {
     const [x, z, a, w, d] = e, c = Math.cos(a), s = Math.sin(a), P = (f: number, r: number): [number, number] => [x + c * f - s * r, z + s * f + c * r], h = w / 2, style = e[6];
     if (style % 3 !== 1) for (const r of [-1, 1]) tree(royal + pick(3), ...P(between(1.5, 3), r * (h + between(2, 2.6))), 2.4, { up: 1, size: between(.72, .95) });
     for (let k = 0; k < 4; k++) { const r = (k % 2 ? 1 : -1) * between(h * .55, h + 2.6), f = between(10.6, 12.6); tree((R() < .72 ? coco : sabal) + pick(3), ...P(f, r), 3, { lean: a, up: R() < .5 ? 1 : 0, size: between(.72, 1.02) }); }

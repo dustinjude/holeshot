@@ -1,11 +1,12 @@
-// Everything you hear, mixed for a phone's small speaker first and for headphones second. Nothing is downloaded: it is all made when the first tap opens the sound.
+// Everything you hear, mixed for a phone's small speaker first and for headphones second. Nothing but the voices on the radio (radio.ts) is downloaded:
+// the rest is made while the game loads.
 import { clamp, ease, smooth, type Boat, type Craft } from '../core/types.ts';
 import { type App } from '../game/app.ts';
 import { Engine, makeLoops, type Loops } from './engine.ts';
 import { knock, rushNoise, scrape, splash } from './water.ts';
 
 /** How loud each thing may get. A phone speaker plays almost nothing under 300 Hz, so the body of every sound sits above that. */
-const LOUD = { engine: .62, idle: .3, rush: .42, jet: .26, wind: .3, slap: .55, land: 1, hit: .9, others: .5, note: .22, night: .035, siren: .2 };
+const LOUD = { engine: .62, idle: .3, rush: .42, jet: .26, wind: .3, slap: .55, land: 1, hit: .9, others: .5, note: .22, night: .035, siren: .2, voice: 1.1 };
 
 interface Layer { gain: GainNode; tone: BiquadFilterNode }
 interface Neighbour { of: Craft | Boat | null; engine: Engine; pan: StereoPannerNode; far: BiquadFilterNode; dist: number; quiet: number }
@@ -32,6 +33,8 @@ export class Sound {
   law: { x: number; z: number }[] = [];
   private echo = 0;
   private turn = 0;
+  private voice!: GainNode;
+  private speaking: AudioBufferSourceNode | null = null;
 
   /** Builds the mixer while the game loads, so that the first tap has nothing to wait for. It stays silent until `open`. */
   prepare() {
@@ -71,6 +74,7 @@ export class Sound {
     this.master = gain(this.on ? 1 : 0, ctx.destination);
     squeeze.connect(this.master);
     this.bus = gain(1, squeeze);
+    this.voice = gain(LOUD.voice, squeeze);
 
     // What comes back off concrete: a short, dull tail that is only let in under a bridge or beside a wall.
     const tail = Math.round(sr * .9);
@@ -160,6 +164,23 @@ export class Sound {
       o.frequency.value = pitch * k; a.gain.value = v; o.connect(a).connect(g); o.start(t); o.stop(t + len + .02);
     }
     g.connect(this.master);
+  }
+
+  /** Unpacks a sound file, or gives null if there is no sound here. */
+  async decode(b: ArrayBuffer) { return this.ctx ? this.ctx.decodeAudioData(b) : null; }
+  /** Somebody speaks: the ride is turned down until they have finished. Null stops whoever is speaking. */
+  speak(b: AudioBuffer | null) {
+    const ctx = this.ctx;
+    if (!ctx || !this.ready) return;
+    const t = ctx.currentTime, g = this.bus.gain;
+    try { this.speaking?.stop(); } catch { /* it had finished */ }
+    this.speaking = null;
+    g.cancelScheduledValues(t);
+    if (!b || !this.on) { g.setTargetAtTime(1, t, .2); return; }
+    const s = this.speaking = ctx.createBufferSource();
+    s.buffer = b; s.connect(this.voice); s.start(t + .05);
+    g.setTargetAtTime(.38, t, .06);
+    g.setTargetAtTime(1, t + .05 + b.duration, .25);
   }
 
   /** Once a frame, before the picture clears what has just been knocked. `quiet` 0 to 1 turns the ride down behind a menu. */

@@ -31,20 +31,24 @@ export class Governor {
     if (this.trial) { const back = this.judge(mid, onTime); if (back !== null) return back; }
     if (onTime) {
       this.calm += took / 1000; r.state = 'steady';
-      if (this.calm > this.wait && this.rest <= 0 && r.density < this.lim.most - .01) { this.trial = { from: r.density, ms: mid, up: true }; this.calm = 0; return this.set(r.density + .07, 'up', 'on time for a while'); }
+      if (this.calm > this.wait && this.rest <= 0 && r.density < this.lim.most - .01) { this.trial = { from: r.density, ms: mid, up: true }; this.calm = 0;
+        return this.set(r.density + .07, 'up', 'on time for a while'); }
       return false;
     }
     this.calm = 0; if (this.rest > 0) return false;
     // A screen shows a picture that is a little late a whole step late, so the time says little about how much too slow it is: feel the way down.
-    if (r.density > this.lim.least + .01) { this.trial = { from: r.density, ms: mid, up: false }; return this.set(r.density - (mid > goal * 1.4 ? .25 : .12), 'down', `pictures ${mid.toFixed(1)} ms apart`); }
+    if (r.density > this.lim.least + .01) { this.trial = { from: r.density, ms: mid, up: false };
+      return this.set(r.density - (mid > goal * 1.4 ? .25 : .12), 'down', `pictures ${mid.toFixed(1)} ms apart`); }
     if (r.samples > 2) { r.samples = 2; this.skip = 30; r.why = 'half the edge smoothing: fewer pixels were not enough'; return true; }
     this.rest = 30; r.why = 'already at the least'; return false;
   }
-  private set(d: number, state: Running['state'], why: string) { const r = this.now, was = r.density; r.density = Math.round(Math.min(this.lim.most, Math.max(this.lim.least, d)) * 64) / 64; r.state = state; r.why = why; this.skip = 6; return r.density !== was; }
+  private set(d: number, state: Running['state'], why: string) { const r = this.now, was = r.density;
+    r.density = Math.round(Math.min(this.lim.most, Math.max(this.lim.least, d)) * 64) / 64; r.state = state; r.why = why; this.skip = 6; return r.density !== was; }
   // Was the last step worth it? Null: carry on as usual.
   private judge(mid: number, onTime: boolean): boolean | null {
     const t = this.trial!, r = this.now; this.trial = null;
-    if (t.up) { if (onTime) { this.wait = Math.max(8, this.wait * .8); return null; } this.wait = Math.min(120, this.wait * 2.5); this.calm = 0; return this.set(t.from, 'down', 'that was too much'); }
+    if (t.up) { if (onTime) { this.wait = Math.max(8, this.wait * .8); return null; } this.wait = Math.min(120, this.wait * 2.5); this.calm = 0;
+      return this.set(t.from, 'down', 'that was too much'); }
     if (onTime || mid < t.ms * .95) return null;                                     // it helped: go on from here
     if (r.density > this.lim.least + .01) { this.trial = t; return this.set(r.density - .25, 'down', 'not enough yet'); }
     // Nothing helped, down to the least there is. Either it is the processor, or the phone has capped the rate. Take the pixels back and leave it alone for a while.

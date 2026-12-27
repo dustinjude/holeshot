@@ -39,13 +39,13 @@ def rod(b, p, r0, r1, c, z=.02):
 
 # --- a feather-shaped frond along +x: the stalk, then leaflets both sides, longest a third of the way out
 def feather(b, L, wide, n, width, green, tip, stalk, plume=0., gap=.03, droop=.35, base=.07, thin=1.):
-    rod(b, [[x, .012 * math.sin(x * 2.1), 0] for x in np.linspace(0, L * .985, 30)], .034, .006, stalk, .03)
+    rod(b, [[x, .012 * math.sin(x * 2.1), 0] for x in np.linspace(0, L * .955, 30)], .034, .006, stalk, .03)
     for side in (-1, 1):
         for i in range(n):
-            u = (i + .5 + R.normal(0, .14)) / n; x = L * (base + (1 - base) * u * .985)
+            u = (i + .5 + R.normal(0, .14)) / n; x = L * (base + (1 - base) * u * .95)
             if R.random() < gap: continue
-            env = (min(1, (u + .015) / .13) ** .7) * (1 - .62 * max(0, (u - .38) / .62) ** 1.7) * (.9 + .1 * math.sin(i * 1.7)); ln = wide * env * R.uniform(.9, 1.06)
-            a = math.radians(lerp(78, 22, u ** 1.7) + R.normal(0, 2.6)); g = green * R.uniform(.82, 1.15) * np.array([R.uniform(.94, 1.1), 1, R.uniform(.88, 1.08)]); lay = R.uniform(-1, 1) * plume
+            env = (min(1, (u + .015) / .13) ** .7) * (1 - .8 * max(0, (u - .38) / .62) ** 1.9) * (.9 + .1 * math.sin(i * 1.7)); ln = wide * env * R.uniform(.9, 1.06)
+            a = math.radians(lerp(78, 14, u ** 1.7) + R.normal(0, 2.6)); g = green * R.uniform(.82, 1.15) * np.array([R.uniform(.94, 1.1), 1, R.uniform(.88, 1.08)]); lay = R.uniform(-1, 1) * plume
             blade(b, (x, side * .012), side * a, ln, width * R.uniform(.85, 1.1) * thin * (1 - .35 * u), g * .93, lerp(g, tip * R.uniform(.9, 1.1), .55), z=R.uniform(0, .02) + lay * .03, lift=.25 + lay * .5, droop=droop, fold=.62, roll=side * R.normal(.15, .2), bend=-side * R.uniform(.05, .3), seg=7, mid=1.2,
                   prof=lambda t: np.where(t < .1, .55 + 4.5 * t, 1 - .97 * np.clip((t - .1) / .9, 0, 1) ** 1.7))
 

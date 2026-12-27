@@ -83,9 +83,9 @@ def shape_palm(kind, v, near):
     return m
 
 # --- broad trees, mangroves, mounds, hedges: a dark core that stops the eye, and sprays of leaves facing out over it
-def leafy(m, rng, blobs, tile, n, size, thin=.8, low=None, core=.72, tilt=.55, tone=0, corebits=(5, 8), under=.45):
+def leafy(m, rng, blobs, tile, n, size, thin=.8, low=None, core=.72, tilt=.55, tone=0, corebits=(5, 8), under=.45, dark=.3):
     w = np.array([b[1][0] * b[1][2] + b[1][1] * b[1][0] for b in blobs]); w = w / w.sum(); all_ = np.mean([b[0] for b in blobs], 0); lo = min(b[0][1] - b[1][1] for b in blobs); hi = max(b[0][1] + b[1][1] for b in blobs)
-    for at, r in blobs: m.ball(at, np.array(r) * core, tile, corebits, ao=.3, tone=tone, bump=.05, rng=rng, rep=2, low=low)
+    for at, r in blobs: m.ball(at, np.array(r) * core, tile, corebits, ao=dark, tone=tone, bump=.05, rng=rng, rep=2, low=low)
     made = 0; tries = 0
     while made < n and tries < n * 30:
         tries += 1; k = rng.choice(len(blobs), p=w); at, r = blobs[k]; at = np.array(at, float); r = np.array(r, float); y = rng.uniform(-under, 1); a = rng.random() * 6.2832; c = math.sqrt(1 - y * y); d = np.array([c * math.cos(a), y, c * math.sin(a)]); P = at + d * r * rng.uniform(.82, 1.02)
@@ -105,23 +105,23 @@ def shape_broad(v, near):
 
 def shape_mangrove(v, near):
     rng = np.random.default_rng(500 + v); m = Mesh(); H = [5.2, 4.2][v]; B = [(np.array([rng.normal(0, .3) + x, H * y, z]), np.array([a, b, c])) for x, y, z, a, b, c in ([(-1.3, .5, .2, 1.7, 1.7, 1.6), (1.2, .56, -.1, 1.8, 1.8, 1.7), (0, .74, -.3, 1.8, 1.35, 1.6), (.2, .36, .9, 1.9, 1.05, 1.2), (-.7, .24, 1.25, 1.9, .8, .85)] if v == 0 else [(-1.5, .5, 0, 1.6, 1.5, 1.5), (.2, .62, -.2, 1.9, 1.55, 1.6), (1.6, .47, .2, 1.6, 1.4, 1.5), (-.2, .36, 1., 1.7, .95, 1.), (.9, .25, 1.2, 1.8, .75, .8)])]
-    leafy(m, rng, B, 'mangrove', 250 if near else 60, 1.12 if near else 1.9, thin=.5, low=.3, corebits=(5, 8) if near else (4, 6), under=.85, core=.8, tilt=.34)
-    for z, x0, x1 in ((-.5, -2.9, 2.9), (-1.3, -3.2, 3.2)): # what the eye meets between the roots is the dark under the trees, not the bank
-        g = np.linspace(x0, x1, 4 if near else 3); G = np.stack([np.stack([g, np.full_like(g, -.6), np.full_like(g, z)], -1), np.stack([g, np.full_like(g, 1.9), np.full_like(g, z)], -1)]); m.grid(G, np.broadcast_to([0, .2, 1.], G.shape), uv('mangrove', np.stack([.3 + .4 * (np.arange(len(g)) % 2)] * 2), np.repeat(np.array([[.66], [.34]]), len(g), 1)), 0., 0., np.array([[.05], [.16]]), 0, .1)
+    leafy(m, rng, B, 'mangrove', 250 if near else 60, 1.12 if near else 1.9, thin=.5, low=.3, corebits=(5, 8) if near else (4, 6), under=.85, core=.8, tilt=.34, dark=.12)
+    for z, x0, x1, y1 in ((1., -2.6, 2.6, 1.1), (-.5, -2.9, 2.9, 1.9), (-1.3, -3.2, 3.2, 1.9)): # what the eye meets between the roots is the dark under the trees, not the bank
+        g = np.linspace(x0, x1, 4 if near else 3); G = np.stack([np.stack([g, np.full_like(g, -.6), np.full_like(g, z)], -1), np.stack([g, np.full_like(g, y1), np.full_like(g, z)], -1)]); m.grid(G, np.broadcast_to([0, -1., 0], G.shape), uv('mangrove', np.stack([.3 + .4 * (np.arange(len(g)) % 2)] * 2), np.repeat(np.array([[.66], [.34]]), len(g), 1)), 0., 0., np.array([[.04], [.12]]), 0, 0.)
     for i in range(30 if near else 10): # roots: out of the leaves, over, and down into the water
         a = rng.uniform(.1, 3.0); x0 = rng.uniform(-2.6, 2.6); z0 = rng.uniform(-.1, .9); d = rng.uniform(.7, 1.7); t = np.linspace(0, 1, 7 if near else 4); y0 = rng.uniform(.75, 1.25); q = np.stack([x0 + math.cos(a) * d * t, y0 * (1 - t ** 2.2) + .42 * np.sin(np.pi * t ** .8) - .75 * t ** 4, z0 + math.sin(a) * d * t], -1); rr = np.linspace(.04, .03, len(t)) * rng.uniform(.8, 1.3)
         if near: m.tube(q, rr, 4, 't_bark', rep=.8, ao=np.linspace(.35, .8, len(t)))
         else: s_ = np.array([math.sin(a), 0, -math.cos(a)]) * .0 + np.array([1, 0, 0]); G = np.stack([q - s_ * .055, q + s_ * .055], 1); m.grid(G, np.broadcast_to([0, .3, 1.], G.shape), uv('t_bark', np.repeat([[.3, .6]], len(t), 0), np.repeat(np.linspace(0, 1, len(t))[:, None], 2, 1)), 0., 0., .6, 0, 0.)
     return m
 
-def shape_mound(): rng = np.random.default_rng(600); m = Mesh(); leafy(m, rng, [(np.array([0, .35, 0]), np.array([1., .8, 1.])), (np.array([.35, .55, .2]), np.array([.62, .6, .62]))], 'grape', 58, .78, low=-.05, corebits=(4, 7), under=.35, tilt=.6); return m
+def shape_mound(): rng = np.random.default_rng(600); m = Mesh(); leafy(m, rng, [(np.array([0, .35, 0]), np.array([1., .8, 1.])), (np.array([.35, .55, .2]), np.array([.62, .6, .62]))], 'grape', 66, .78, low=-.3, corebits=(4, 7), under=.6, tilt=.5, dark=.75); return m
 def shape_hedge():
     rng = np.random.default_rng(700); m = Mesh(); L, H, D = 1.5, 1.35, .42; b = np.array([[-L, 0, D], [L, 0, D], [L, H, D], [-L, H, D]])
     for x, y, n, at in (([L, 0, 0], [0, H / 2, 0], [0, 0, 1], [0, H / 2, D * .8]), ([-L, 0, 0], [0, H / 2, 0], [0, 0, -1], [0, H / 2, -D * .8]), ([L, 0, 0], [0, 0, -D], [0, 1, 0], [0, H * .92, 0])): # an opaque inner box, cut into squares so that the leaves keep their shape
         x = np.array(x, float); y = np.array(y, float); n = np.array(n, float); at = np.array(at, float)
-        for k in range(3): q = at + x * ((k - 1) * 2 / 3); P = np.array([[q - x / 3 - y, q + x / 3 - y], [q - x / 3 + y, q + x / 3 + y]]); m.grid(P, np.broadcast_to(n, P.shape), uv('broad', np.array([[.24, .7], [.24, .7]]), np.array([[.7, .7], [.26, .26]])), .1, 0., .5, 0, .2)
-    for i in range(66):
-        f = rng.choice(4, p=[.36, .36, .2, .08]); u = rng.uniform(-1, 1); w = rng.random(); n = np.array([[0, .15, 1], [0, .15, -1], [0, 1, 0], [math.copysign(1, u), .1, 0]][f], float); P = np.array([[u * L, w * H, D], [u * L, w * H, -D], [u * L, H, (w - .5) * 1.7 * D], [math.copysign(L, u), w * H, (rng.random() - .5) * 1.6 * D]][f]); g = norm(n + rng.normal(0, .38, 3)); x = norm(np.cross(g, [0, 1, 0] if abs(g[1]) < .9 else [1, 0, 0])); y = np.cross(x, g); z = rng.uniform(.24, .36); m.quad(P, x * z, y * z, n + [0, .25, 0], 'broad', along=.12, phase=rng.random(), ao=.55 + .45 * P[1] / H, thin=.6, turn=int(rng.integers(4)))
+        for k in range(3): q = at + x * ((k - 1) * 2 / 3); P = np.array([[q - x / 3 - y, q + x / 3 - y], [q - x / 3 + y, q + x / 3 + y]]); m.grid(P, np.broadcast_to(n, P.shape), uv('broad', np.array([[.24, .7], [.24, .7]]), np.array([[.7, .7], [.26, .26]])), .1, 0., 1., 0, .3)
+    for i in range(92):
+        f = rng.choice(4, p=[.36, .36, .2, .08]); u = rng.uniform(-1, 1); w = rng.random(); n = np.array([[0, .15, 1], [0, .15, -1], [0, 1, 0], [math.copysign(1, u), .1, 0]][f], float); P = np.array([[u * L, w * H, D], [u * L, w * H, -D], [u * L, H, (w - .5) * 1.7 * D], [math.copysign(L, u), w * H, (rng.random() - .5) * 1.6 * D]][f]); g = norm(n + rng.normal(0, .38, 3)); x = norm(np.cross(g, [0, 1, 0] if abs(g[1]) < .9 else [1, 0, 0])); y = np.cross(x, g); z = rng.uniform(.24, .36); m.quad(P, x * z, y * z, n + [0, .25, 0], 'broad', along=.12, phase=rng.random(), ao=.65 + .35 * P[1] / H, thin=.6, turn=int(rng.integers(4)))
     return m
 
 SHAPES = []

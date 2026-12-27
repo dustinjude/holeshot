@@ -49,7 +49,8 @@ export function film(r: number, g: number, b: number, h: Hour['grade'], out: num
 
 /** The cube for one hour. The colours in it are already encoded for the page. */
 export function filmCube(h: Hour, into?: THREE.Data3DTexture) {
-  const t = into ?? new THREE.Data3DTexture(new Uint16Array(N * N * N * 4), N, N, N), d = t.image.data as unknown as Uint16Array, o = [0, 0, 0], one = THREE.DataUtils.toHalfFloat(1);
+  const t = into ?? new THREE.Data3DTexture(new Uint16Array(N * N * N * 4), N, N, N), d = t.image.data as unknown as Uint16Array, o = [0, 0, 0],
+    one = THREE.DataUtils.toHalfFloat(1);
   const at = Array.from({ length: N }, (_, i) => (Math.pow(2, i / (N - 1) * LOG) - 1) / PUSH);
   for (let b = 0, i = 0; b < N; b++) for (let g = 0; g < N; g++) for (let r = 0; r < N; r++, i += 4) {
     film(at[r], at[g], at[b], h.grade, o);

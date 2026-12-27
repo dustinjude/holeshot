@@ -113,7 +113,7 @@ def cell(kind, v, n=512):
     r = np.random.default_rng(100 * kind + v + 3)
     y, x = np.mgrid[0:n, 0:n] / n
     if kind == 0:      # tongues of the jet: a ragged white core with threads and drops streaming off it
-        f = discs(n, threads(n, r, 26, .16, 7.5, .05, (.4, .86)) + spatter(n, r, 620, .56, .5, .20, .13, 1.4, 8, 1.7))
+        f = discs(n, threads(n, r, 30, .16, 5.4, .05, (.4, .86)) + spatter(n, r, 900, .56, .5, .20, .13, 1.05, 5.6, 1.7))
         w = .055 + .15 * np.clip((x - .08) * 1.3, 0, 1)
         core = np.exp(-(((y - .5 - .04 * np.sin(x * 9 + v * 2)) / w) ** 2)) * np.clip((x - .04) * 8, 0, 1) * np.clip((.92 - x) * 2.4, 0, 1)
         body = core * (.44 + .20 * noise(n, 5, v + 7) + .15 * noise(n, 15, v + 17))
@@ -123,12 +123,12 @@ def cell(kind, v, n=512):
         d = np.hypot((x - .45) / 1.15, (y - .5) / .82)
         edge = .30 + noise(n, 34, 70 + v) * .035 + noise(n, 12, 80 + v) * .022
         s = np.clip((edge - d) / .13, -1, 1)
-        f = np.maximum(np.clip(t * .95 * np.clip(s * 1.4 + .55, 0, 1), 0, 1) * (s > -.6), discs(n, spatter(n, r, 380, .56, .5, .20, .20, 1.5, 7.5, 1.35)) * .95)
-        f = np.maximum(f, discs(n, threads(n, r, 9, .55, 4.6, .34, (.25, .52))) * .9)
+        f = np.maximum(np.clip(t * .95 * np.clip(s * 1.4 + .55, 0, 1), 0, 1) * (s > -.6), discs(n, spatter(n, r, 620, .56, .5, .20, .20, 1.05, 5, 1.35)) * .95)
+        f = np.maximum(f, discs(n, threads(n, r, 12, .55, 3.2, .34, (.25, .52))) * .9)
     elif kind == 2:    # spatter alone
-        f = discs(n, spatter(n, r, 520 + 160 * v, .5, .5, .155, .145, 1.5, 9.5))
+        f = discs(n, spatter(n, r, 1000 + 260 * v, .5, .5, .16, .15, 1.05, 5.8, 1.6))
     else:              # a few long threads pulling into beads
-        f = discs(n, threads(n, r, 8 + 2 * v, .34, 5.2, .05, (.5, .9), 2.4) + spatter(n, r, 260, .62, .5, .17, .16, 1.5, 7, 1.5))
+        f = discs(n, threads(n, r, 10 + 3 * v, .34, 3.4, .05, (.5, .9), 2.4) + spatter(n, r, 620, .62, .5, .17, .16, 1.05, 5, 1.6))
     # Nothing may touch the edge of its square.
     m = np.clip(np.minimum(np.minimum(x, 1 - x), np.minimum(y, 1 - y)) / .05, 0, 1)
     f = f * m

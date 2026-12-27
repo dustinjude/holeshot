@@ -1,4 +1,5 @@
-// One headless browser on one copy of the test server, for every tool that needs to look at a page. Only one runs at a time on this machine: the rest wait for the lock.
+// One headless browser on one copy of the test server, for every tool that needs to look at a page.
+// Two may run at a time on this machine, which is what its four cores keep busy; the rest wait for one of the two places.
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { dirname, extname, join } from 'node:path';
@@ -7,34 +8,43 @@ import { createServer as http } from 'node:http';
 import { tmpdir } from 'node:os';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const LOCK = join(tmpdir(), 'miami-shot.lock');
+const PLACES = ['miami-shot.lock', 'miami-shot-2.lock'].map(n => join(tmpdir(), n));
 const alive = p => { try { process.kill(p, 0); return true; } catch { return false; } };
 
+/** Takes a place if it is free, or if whoever had it is gone. */
+function take(place) {
+  try { const f = openSync(place, 'wx'); writeSync(f, String(process.pid)); closeSync(f); return true; }
+  catch {
+    try {
+      const p = Number(readFileSync(place, 'utf8'));
+      if ((p && !alive(p)) || (!p && Date.now() - statSync(place).mtimeMs > 5000)) unlinkSync(place);
+    } catch { /* gone already */ }
+    return false;
+  }
+}
 async function lock() {
   const since = Date.now();
-  for (;;) {
-    try { const f = openSync(LOCK, 'wx'); writeSync(f, String(process.pid)); closeSync(f); break; }
-    catch {
-      try {
-        const p = Number(readFileSync(LOCK, 'utf8'));
-        if ((p && !alive(p)) || (!p && Date.now() - statSync(LOCK).mtimeMs > 5000)) { unlinkSync(LOCK); continue; }
-      } catch { /* gone already */ }
-      if (Date.now() - since > 15 * 60e3) throw new Error('waited 15 minutes for the lock');
-      await new Promise(r => setTimeout(r, 300));
-    }
+  let mine;
+  while (!(mine = [...PLACES].reverse().find(take))) {
+    if (Date.now() - since > 15 * 60e3) throw new Error('waited 15 minutes for a place');
+    await new Promise(r => setTimeout(r, 300));
   }
-  const free = () => { try { if (readFileSync(LOCK, 'utf8') === String(process.pid)) unlinkSync(LOCK); } catch { /* fine */ } };
+  const free = () => { try { if (readFileSync(mine, 'utf8') === String(process.pid)) unlinkSync(mine); } catch { /* fine */ } };
   process.on('exit', free);
   for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => process.exit(1));
+  return PLACES.indexOf(mine);
 }
 
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.wasm': 'application/wasm', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2' };
-/** Serves the built folder as a plain host would, from a sub-folder, so that nothing can depend on the address. */
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.wasm': 'application/wasm', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.txt': 'text/plain; charset=utf-8' };
+/** What the private page's host lets a page load, as far as its guide says: its own files, inline code and WebAssembly. Anything else fails here first. */
+const RULES = "default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; connect-src 'self' data: blob:";
+/** Serves the built folder as that host would: from a sub-folder, so that nothing can depend on the address, and refusing the kinds of file it does not know. tools/pack.mjs makes a folder that passes. */
 async function plain(dir) {
   const s = http((q, r) => {
     const p = join(dir, decodeURIComponent(new URL(q.url, 'http://x').pathname.replace(/^\/some\/where\//, '/')).replace(/\/$/, '/index.html'));
     if (!p.startsWith(dir) || !existsSync(p) || statSync(p).isDirectory()) { r.writeHead(404); r.end(); return; }
-    r.writeHead(200, { 'content-type': TYPES[extname(p)] ?? 'application/octet-stream', 'content-length': statSync(p).size });
+    if (!TYPES[extname(p)]) { r.writeHead(415); r.end('Unsupported Media Type'); return; }
+    r.writeHead(200, { 'content-type': TYPES[extname(p)], 'content-length': statSync(p).size, 'content-security-policy': RULES });
     createReadStream(p).pipe(r);
   });
   await new Promise(ok => s.listen(0, '127.0.0.1', ok));
@@ -43,14 +53,14 @@ async function plain(dir) {
 
 /** Runs `job(newPage, url)`. With `built` the finished folder is served, otherwise the sources through Vite. */
 export async function browse(job, { built = '' } = {}) {
-  await lock();
+  const place = await lock();
   const { chromium } = createRequire(join(ROOT, 'x.js'))('playwright');
   let srv, b;
   try {
     if (built) srv = await plain(built);
     else {
       const { createServer } = await import('vite');
-      const v = await createServer({ root: ROOT, configFile: join(ROOT, 'vite.config.ts'), logLevel: 'error', cacheDir: join(tmpdir(), 'vite-miami'), server: { port: 0, host: '127.0.0.1', hmr: false, watch: null }, appType: 'mpa' });
+      const v = await createServer({ root: ROOT, configFile: join(ROOT, 'vite.config.ts'), logLevel: 'error', cacheDir: join(tmpdir(), ['vite-miami', 'vite-miami-2'][place]), server: { port: 0, host: '127.0.0.1', hmr: false, watch: null }, appType: 'mpa' });
       await v.listen();
       srv = { url: `http://127.0.0.1:${v.httpServer.address().port}/`, close: () => v.close() };
     }

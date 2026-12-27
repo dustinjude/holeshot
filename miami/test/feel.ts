@@ -175,7 +175,7 @@ for (let lot = 0; lot < 12; lot++) {
       const p = cam.position;
       looks++;
       if (!Number.isFinite(p.x + p.y + p.z) || p.y < sea.height(p.x, p.z) + 0.25) wetCam++;
-      let bad = world.ground(p.x, p.z) === 7;
+      let bad = world.ground(p.x, p.z) === 7 && p.y < 5;
       world.near(p.x, p.z, 2, q => {
         if (q.kind === 'post' && Math.hypot(p.x - q.x0, p.z - q.z0) < q.r) bad = true;
       });
@@ -221,4 +221,4 @@ console.log(
 );
 console.log(`the camera: ${looks} pictures, ${wetCam} too close to the water, ${badCam} inside something`);
 for (const w of where.slice(0, 12)) console.log('  ' + w);
-process.exit(broken || stuck || ashore || inBoat || wetCam || badCam > looks * 0.002 ? 1 : 0);
+process.exit(broken || stuck || ashore || inBoat || wetCam || badCam > looks * 0.001 ? 1 : 0);

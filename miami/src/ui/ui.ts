@@ -53,6 +53,7 @@ export class UI {
   private ride = make('div', { id: 'ride', className: 'off' });
   private tags = make('div', { id: 'tags' });
   private lawE = make('div', { id: 'law' }, make('i'), make('i'), make('b'));
+  private radioE = make('p', { id: 'radio', role: 'status' });
   private card = make('div', { id: 'card', className: 'off', role: 'dialog', 'aria-label': 'Race results' });
   // menu
   private sheet = make('div', { id: 'sheet', className: 'off', role: 'dialog', 'aria-label': 'Menu' });
@@ -67,7 +68,7 @@ export class UI {
     this.foot.append(this.word, make('div', { id: 'bar' }, this.bar), make('p', { className: 'credit' }, CREDIT));
     this.start.append(make('h1', {}, 'Holeshot', make('span', {}, 'Miami')), this.foot);
     this.menu.addEventListener('click', () => this.open(true));
-    this.ride.append(this.lawE, this.tags, this.aim, this.stick, this.grip, make('div', { id: 'speed' }, this.mph, make('span', {}, 'mph')), make('div', { id: 'say', role: 'status' }, this.sayP), this.clockE, this.mapE, this.hintL, this.hintR, this.menu);
+    this.ride.append(this.lawE, this.tags, this.aim, this.stick, this.grip, make('div', { id: 'speed' }, this.mph, make('span', {}, 'mph')), make('div', { id: 'say', role: 'status' }, this.sayP), this.clockE, this.mapE, this.hintL, this.hintR, this.radioE, this.menu);
     root.append(this.canvas, this.pad, this.ride, this.start, this.card, this.sheet);
   }
 
@@ -83,7 +84,7 @@ export class UI {
 
   fault(e: unknown, why = 'The ride could not start') {
     const text = String((e as Error)?.stack ?? e);
-    document.body.append(make('div', { id: 'fault' }, make('h1', {}, why), make('p', {}, 'Close this page and open it again. If it happens twice, send a picture of this screen.'), make('pre', {}, text.slice(0, 1500) + '\n\n' + navigator.userAgent)));
+    document.body.append(make('div', { id: 'fault' }, make('h1', {}, why), make('p', {}, 'If it happens twice, send a picture of this screen.'), make('button', { className: 'go', on: { click: () => location.reload() } }, 'Start again'), make('pre', {}, text.slice(0, 1500) + '\n\n' + navigator.userAgent)));
   }
 
   /** The menu is filled once the game knows what there is to choose from. */
@@ -131,13 +132,14 @@ export class UI {
 
   /** The table after a race. */
   results(title: string, small: string, rows: Line[]) {
-    const shut = () => { this.card.classList.add('off'); };
+    const shut = () => this.shut();
     this.card.replaceChildren(make('h2', {}, title), make('p', {}, small), make('table', {}, make('tbody', {}, ...rows.map(r => make('tr', { className: r.me ? 'me' : '' }, make('td', {}, r.place), make('th', { scope: 'row' }, r.name), make('td', {}, r.time))))),
       make('div', { className: 'row' }, make('button', { className: 'go', on: { click: () => { shut(); this.wants.race(); } } }, 'Race again'), make('button', { className: 'plain', on: { click: shut } }, 'Ride on')));
     this.card.classList.remove('off');
+    this.ride.classList.add('read');
   }
   /** The table goes away when the player rides somewhere else. */
-  shut() { this.card.classList.add('off'); }
+  shut() { this.card.classList.add('off'); this.ride.classList.remove('read'); }
   get reading() { return !this.card.classList.contains('off'); }
   /** The place flashes: up or down. */
   flash(up: boolean) { const c = this.clockE.classList; c.remove('up', 'down'); c.add(up ? 'up' : 'down'); setTimeout(() => c.remove('up', 'down'), 900); }
@@ -169,6 +171,12 @@ export class UI {
     this.sayP.replaceChildren(text, ...(small ? [make('small', {}, small)] : []));
     this.sayP.classList.add('on');
     this.sayT = secs;
+  }
+
+  /** What somebody on the radio is saying; nothing takes it away. */
+  radio(who: string, text: string) {
+    this.radioE.classList.toggle('on', !!text);
+    if (text) this.radioE.replaceChildren(make('b', {}, who), text);
   }
 
   hints(left: string, right: string) {

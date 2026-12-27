@@ -1,34 +1,139 @@
-// The skis and the people on them: one of the project's hulls for now, and a rider who works for his ride.
+// The skis and the people on them. Every ski is one mesh and every rider is one mesh, whatever they are made of; two stand-ins with few triangles cast
+// their shadows. Close ones move with everything they have; far ones are plainer, cast nothing and move less often.
 import * as THREE from 'three';
-import { dress, files } from './common.ts';
-import { type Part, type View } from './stage.ts';
-import { loadBody, loader, person, SHADE, type Body } from './skis/body.ts';
+import { type Part, type SkiView, type View } from './stage.ts';
+import { clamp, ease, MPH } from '../core/types.ts';
+import { tex } from './tex.ts';
+import { loadBody, person, SHADE, shapes, type Body } from './skis/body.ts';
+import { FIT } from './skis/fit.ts';
+import { playerKit, racerKit } from './skis/kit.ts';
+import { lookOf, LOOKS } from './skis/looks.ts';
+import { paint, type Paint } from './skis/paint.ts';
 import { Rider } from './skis/rider.ts';
+export { LOOKS };
 
-/** One ski on the water with whoever rides it. */
-interface Set { box: THREE.Group; rider: Rider; show: THREE.Object3D[] }
+/** One ski on the water with whoever rides it. `far` holds what stands in for the pair at a distance. */
+interface Set {
+  look: number;
+  me: boolean;
+  box: THREE.Group;
+  ski: THREE.Mesh;
+  man: THREE.SkinnedMesh;
+  farSki?: THREE.Mesh;
+  farMan?: THREE.SkinnedMesh;
+  shade: THREE.Object3D[];
+  p: Paint;
+  rider: Rider;
+  wet: number;
+  due: number;
+  late: number;
+}
+const FAR = 38,
+  SHADOW = 44; // metres from the camera at which a ski turns plain, and beyond which it casts no shadow
 
 export function makeSkis(): Part {
-  const G = new THREE.Group(), sets: Set[] = []; let hull: THREE.Object3D | null = null, body: Body, cloth: THREE.Material, plain: THREE.Material;
+  const G = new THREE.Group(),
+    sets: Set[] = [];
+  let hull: Record<string, THREE.BufferGeometry>,
+    mask: THREE.Texture,
+    relief: THREE.Texture,
+    bodies: Record<'hero' | 'racer', Body>,
+    cloth: THREE.Material,
+    up = false;
+  const plain = new THREE.MeshBasicMaterial();
   const load = async () => {
-    const [h, b] = await Promise.all([loader().loadAsync(files.base + 'models/ski-apex/model.json'), loadBody('hero')]); body = b;
-    const o = new THREE.Group(); h.scene.rotation.y = Math.PI; o.add(h.scene); o.updateMatrixWorld(true); const x = new THREE.Box3().setFromObject(o), s = x.getSize(new THREE.Vector3()), k = 3.32 / s.x;
-    o.scale.set(k, k * 1.08, k * 1.18); o.position.set(-(x.min.x + x.max.x) / 2 * k, -x.min.y * k * 1.08 - .4, -(x.min.z + x.max.z) / 2 * k * 1.18); o.traverse(m => { if (m instanceof THREE.Mesh) { m.castShadow = true; dress(m.material as THREE.Material); } });
-    cloth = dress(new THREE.MeshStandardMaterial({ map: b.colour, normalMap: b.relief, metalness: 0, roughness: 1 }), wear); plain = new THREE.MeshBasicMaterial(); hull = o;
+    const data = { flip: false, data: true, repeat: false },
+      [h, m, n, hero, racer] = await Promise.all([
+        shapes('skis/ski.glb'),
+        tex('skis/ski-m.webp', data),
+        tex('skis/ski-n.webp', data),
+        loadBody('hero', false),
+        loadBody('racer', true),
+      ]);
+    hull = h.shapes;
+    mask = m;
+    relief = n;
+    relief.format = THREE.RGFormat;
+    bodies = { hero, racer };
+    cloth = playerKit(hero);
+    up = true;
   };
-  const make = (i: number): Set => {
-    const box = new THREE.Group(), p = person(body), near = p.mesh(body.shapes.near, cloth), far = p.mesh(body.shapes.far, plain); far.layers.set(SHADE); far.castShadow = true; box.add(hull!.clone(), near, far); G.add(box); return { box, rider: new Rider(p.rig, i), show: [near] };
+  const make = (i: number, s: SkiView): Set => {
+    const l = lookOf(s.look),
+      box = new THREE.Group(),
+      p = paint(mask, relief, l),
+      b = bodies[l.body],
+      one = person(b),
+      racer = l.body === 'racer',
+      far = !s.me && racer;
+    const ski = new THREE.Mesh(s.me ? hull.near : hull.mid, p.m),
+      man = one.mesh(b.shapes.near, racer ? racerKit(b, l, p.plate, false) : cloth),
+      shade = [new THREE.Mesh(s.me ? hull.mid : hull.far, plain), one.mesh(b.shapes.far, plain)];
+    for (const o of shade) {
+      o.layers.set(SHADE);
+      o.castShadow = true;
+    }
+    box.add(ski, man, ...shade);
+    G.add(box);
+    const out: Set = { look: s.look, me: s.me, box, ski, man, shade, p, rider: new Rider(one.rig, i), wet: 0, due: 0, late: 0 };
+    if (far) {
+      out.farSki = new THREE.Mesh(hull.far, p.m);
+      out.farMan = one.mesh(b.shapes.far, racerKit(b, l, p.plate, true));
+      box.add(out.farSki, out.farMan);
+    }
+    if (s.me) for (const o of [ski, man, ...shade]) o.frustumCulled = false;
+    return out;
+  };
+  const drop = (o: Set) => {
+    G.remove(o.box);
+    o.p.m.dispose();
+    o.p.plate.dispose();
+    for (const q of [o.man, o.farMan]) {
+      if (!q) continue;
+      q.skeleton.dispose();
+      if (q.material !== cloth) (q.material as THREE.Material).dispose();
+    }
   };
   return {
-    name: 'skis', object: G, ready: load(), update(v: View) {
-      if (!hull) return;
-      v.skis.forEach((s, i) => { const o = sets[i] ??= make(i), c = s.craft; o.box.visible = true; o.box.position.set(c.x, c.y, c.z); o.box.rotation.set(c.roll, -c.yaw, c.pitch, 'YZX'); o.rider.update(c, v.dt); });
-      for (let i = v.skis.length; i < sets.length; i++) sets[i].box.visible = false;
+    name: 'skis',
+    object: G,
+    ready: load(),
+    update(v: View) {
+      if (!up) return;
+      const cam = v.cam.position;
+      v.skis.forEach((s, i) => {
+        if (sets[i] && (sets[i].look !== s.look || sets[i].me !== s.me)) {
+          drop(sets[i]);
+          delete sets[i];
+        }
+        const o = (sets[i] ??= make(i, s)),
+          c = s.craft,
+          away = s.me ? 0 : Math.hypot(c.x - cam.x, c.z - cam.z);
+        o.box.visible = away < 1600;
+        if (!o.box.visible) return;
+        o.box.position.set(c.x, c.y, c.z);
+        o.box.rotation.set(c.roll, -c.yaw, c.pitch, 'YZX');
+        const plainOne = !!o.farSki && away > FAR;
+        o.ski.visible = o.man.visible = !plainOne;
+        if (o.farSki) o.farSki.visible = o.farMan!.visible = plainOne;
+        for (const q of o.shade) q.visible = away < SHADOW;
+        for (const h of v.shocks)
+          if (h.ski === i && h.kind !== 'land' && h.kind !== 'slap')
+            o.rider.knock((h.nx * Math.cos(c.yaw) + h.nz * Math.sin(c.yaw)) * h.force, (h.nz * Math.cos(c.yaw) - h.nx * Math.sin(c.yaw)) * h.force);
+        // A rider a hundred metres off does not need his elbows worked out sixty times a second.
+        o.late += v.dt;
+        if (--o.due <= 0 || o.late > 0.2) {
+          o.rider.update(c, o.late);
+          o.due = away > 220 ? 6 : away > 90 ? 3 : away > FAR ? 2 : 1;
+          o.late = 0;
+        }
+        o.p.bars.value = o.rider.bars;
+        o.p.nozzle.value.set(c.steer * FIT.nozzle.turn, clamp(-c.weight, -1, 1) * 0.12);
+        o.p.dial.value.set(clamp(c.rpm, 0.06, 1), Math.round(Math.max(0, c.speed) / MPH));
+        o.wet = ease(o.wet, clamp(0.35 + c.speed / 14, 0, 1), c.speed > 4 ? 0.5 : 0.03, v.dt);
+        o.p.wet.value = o.wet;
+      });
+      while (sets.length > v.skis.length) drop(sets.pop()!);
     },
   };
-}
-// The colour picture keeps the roughness where others keep how see-through a thing is, and the relief picture holds two of its three numbers.
-function wear(s: THREE.WebGLProgramParametersWithUniforms) {
-  s.fragmentShader = s.fragmentShader.replace('#include <roughnessmap_fragment>', 'float roughnessFactor=diffuseColor.a; diffuseColor.a=1.;')
-    .replace('#include <normal_fragment_maps>', 'vec3 mapN=vec3(texture2D(normalMap,vNormalMapUv).rg*2.-1.,0.); mapN.z=sqrt(max(.05,1.-dot(mapN.xy,mapN.xy))); normal=normalize(tbn*mapN);');
 }

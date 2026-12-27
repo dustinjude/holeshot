@@ -59,15 +59,15 @@ export const HOURS: Record<string, Hour> = {
   },
   dusk: {
     name: 'dusk', label: 'Dusk',
-    sun: [201, 7], sunCol: [.07, .034, .03],
-    sky: { file: 'dusk', gain: .33, tint: [1, 1, 1], disc: 0, size: .4, glow: 0, near: [.5, .37, .32], stars: .15, city: [.02, .012, .008] },
+    sun: [201, 7], sunCol: [.012, .006, .005],
+    sky: { file: 'dusk', gain: .28, tint: [1.04, .93, 1.02], disc: 0, size: .4, glow: 0, near: [.8, .66, .6], stars: .15, city: [.02, .012, .008] },
     haze: [1 / 4800, 1 / 300, .3], clouds: 0, exposure: 1.1, eye: .3, night: .8,
     grade: { contrast: 1, sat: 1.12, warm: 0, lift: 0 }, chop: .45, surge: .6,
   },
   night: {
     name: 'night', label: 'Night',
     sun: [60, 38], sunCol: [.10, .125, .17],
-    sky: { file: 'night', gain: .018, tint: [.64, .9, 1.35], disc: 26, size: .5, glow: .07, near: [1, 1, 1], stars: 1, city: [.055, .031, .020] },
+    sky: { file: 'night', gain: .018, tint: [.56, .87, 1.45], disc: 26, size: .5, glow: .07, near: [1, 1, 1], stars: 1, city: [.055, .031, .020] },
     haze: [1 / 5200, 1 / 260, .2], clouds: .4, exposure: 3, eye: .12, night: 1,
     grade: { contrast: 1, sat: 1.1, warm: 0, lift: 0 }, chop: .6, surge: .7,
   },

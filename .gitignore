@@ -12,4 +12,5 @@ dist/models/people-lod/
 
 # The new game's own build output
 miami/dist/
+miami/dist-page/
 __pycache__/

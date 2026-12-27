@@ -25,7 +25,12 @@ export class Shots {
   constructor(chase: Chase, crew: Crew) {
     this.crew = crew;
     this.real = chase.update.bind(chase) as typeof this.real;
-    chase.update = ((cam: THREE.PerspectiveCamera | null, c: Craft, dt: number, sea: Sea) => { if (cam) this.update(cam, c, dt, sea); else this.real(null as never, c, dt, sea); }) as typeof chase.update;
+    chase.update = ((cam: THREE.PerspectiveCamera | null, c: Craft, dt: number, sea: Sea) => {
+      if (cam) { this.update(cam, c, dt, sea); return; }
+      // Time passes without a picture (the tests do that), so the shots move on as well.
+      this.t += dt; this.line += dt;
+      this.real(null as never, c, dt, sea);
+    }) as typeof chase.update;
   }
 
   /** The ride begins: from wherever the camera is now, in behind the ski. */

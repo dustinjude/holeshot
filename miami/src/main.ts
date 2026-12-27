@@ -12,6 +12,7 @@ import { Meter } from './game/meter.ts';
 import { Shots } from './game/shots.ts';
 import { GIVE, Patrol, type Word } from './game/patrol.ts';
 import { PLACES } from './game/places.ts';
+import { Radio } from './audio/radio.ts';
 import { Sound } from './audio/sound.ts';
 import { HOURS } from './gfx/hours.ts';
 import { makeSky } from './gfx/sky.ts';
@@ -23,12 +24,13 @@ import { makeBoats } from './gfx/boats.ts';
 import { makeSkis } from './gfx/skis.ts';
 import { makeSpray } from './gfx/spray.ts';
 import { UI, type Dial, type Pick } from './ui/ui.ts';
+import { unpack } from './unpack.ts';
 
 const PARTS: Make[] = [() => makeSky(), (s, w) => makeWater(s, w), (_, w) => makeCity(w), (_, w) => makeShore(w), (_, w) => makeGreen(w), () => makeBoats(), () => makeSkis(), (s, w) => makeSpray(s, w)];
 
 // What was chosen last time. A page may be refused storage, so losing it must not matter.
 const KEEP = 'miami.ride1';
-interface Saved { feel: string; hour: string; scheme: Scheme; sound: boolean; laps: Record<string, number>; run: number; air: number; pace: number; wins: number; lost: number; dials: Record<string, Partial<craft.Feel>> }
+interface Saved { feel: string; hour: string; scheme: Scheme; sound: boolean; laps: Record<string, number>; run: number; air: number; pace: number; wins: number; lost: number; dials: Record<string, Partial<craft.Feel>>; at?: [x: number, z: number, yaw: number] }
 const saved: Saved = { feel: 'race', hour: 'gold', scheme: 'thumbs', sound: true, laps: {}, run: 0, air: 0, pace: .3, wins: 0, lost: 0, dials: {} };
 // The real crew: they race, and nothing else is ever said about them.
 const CREW = ['Vanjae', 'Vaylon', 'Garrett', 'JJ', 'Chris'];
@@ -66,7 +68,7 @@ const ui = new UI(document.body, {
   plain: () => { delete saved.dials[saved.feel]; feel(); keep(); },
   again: () => { lap.reset(); go('downtown'); }, race: k => race(k), chase: () => chase(), report,
 });
-const input = new Input(ui.pad), sound = new Sound(), feats = new Feats(), meter = new Meter();
+const input = new Input(ui.pad), sound = new Sound(), radio = new Radio(sound, './', (who, text) => ui.radio(who, text)), feats = new Feats(), meter = new Meter();
 input.scheme = saved.scheme; sound.on = saved.sound; feats.run = saved.run; feats.air = saved.air;
 let app: App, crew: Crew, shots: Shots, patrol: Patrol, held = 0, riding = false, paused = false, dirty = true, last = 0, owed = 0, hintAt = 0;
 
@@ -83,10 +85,20 @@ function go(k: string) {
   if (riding) ui.say(p.name, k === 'downtown' ? 'Go through the buoys to start a lap' : '', 3);
 }
 
-function ride() {
-  sound.open(); sound.mute(!saved.sound); riding = true; shots.ride(); hintAt = app.t;
-  // Keeps the screen from dimming while only the thumbs are busy.
-  void (navigator as unknown as { wakeLock?: { request(k: string): Promise<unknown> } }).wakeLock?.request('screen').catch(() => { /* not allowed here */ });
+function ride() { sound.open(); sound.mute(!saved.sound); radio.load(); riding = true; shots.ride(); hintAt = app.t; awake(); }
+/** Keeps the screen from dimming while only the thumbs are busy. The phone forgets it whenever the page is put away. */
+function awake() { void (navigator as unknown as { wakeLock?: { request(k: string): Promise<unknown> } }).wakeLock?.request('screen').catch(() => { /* not allowed here */ }); }
+/** Remembers where the ski is, so that closing the page anywhere picks up on the water there. */
+function here() {
+  const { x, z, yaw } = app.me;
+  if (!riding || crew.state !== 'practice' || patrol.on || !app.world.open(x, z)) return;
+  saved.at = [Math.round(x), Math.round(z), Number(yaw.toFixed(2))]; keep();
+}
+/** Back to where the last ride ended, if that is still water. */
+function resume() {
+  const [x, z, yaw] = saved.at ?? [NaN, NaN, NaN];
+  if (![x, z, yaw].every(Number.isFinite) || !app.world.open(x, z)) return;
+  app.me.place(x, z, yaw); app.chase.snap(app.me);
 }
 let chosen = COURSES[0], lap = new Lap();
 /** Lays a course: its buoys are in the water (a ski that hits one knocks it over, and it swings back), the crew rides it, and the clock knows it. */
@@ -96,16 +108,25 @@ function course(c: Course) {
 }
 /** Everybody to the start line of a course, or of the last one again. */
 function race(k = chosen.key) {
-  course(COURSES.find(c => c.key === k) ?? COURSES[0]); patrol.end(); ui.shut(); crew.pace = saved.pace; crew.grid(Date.now() % 1e9 | 0); app.chase.snap(app.me); shots.lineUp(); app.traffic.fill(); dirty = true;
+  course(COURSES.find(c => c.key === k) ?? COURSES[0]); patrol.end(); radio.stop(); ui.shut(); crew.pace = saved.pace; crew.grid(Date.now() % 1e9 | 0); app.chase.snap(app.me); shots.lineUp(); app.traffic.fill(); dirty = true;
 }
 /** The patrol comes for you without a reason, from the menu. */
-function chase() { ui.shut(); if (crew.state !== 'practice') crew.practice(); lap.reset(); patrol.start(); dirty = true; }
+function chase() { ui.shut(); if (crew.state !== 'practice') crew.practice(); lap.reset(); patrol.start(); dirty = true; radio.say(['wait'], true); }
 /** What the chase has to say. */
 function heard(w: Word) {
-  if (w.kind === 'on') { lap.reset(); ui.say('Patrol', 'Get out of their sight', 2.8); }
-  if (w.kind === 'more') ui.say('One more ahead', '', 1.6);
-  if (w.kind === 'lost') { saved.lost++; keep(); sound.note(784, .3); sound.note(988, .3, 1, .13); sound.note(1319, .5, 1, .26); ui.say('Lost them', `After ${clock(w.time).slice(0, -3)}`, 3.4); }
-  if (w.kind === 'caught') { held = 2.4; sound.note(196, .5, 1.2); ui.say('Caught', `You held out for ${clock(w.time).slice(0, -3)}`, 3.4); }
+  if (w.kind === 'on') { lap.reset(); ui.say('Patrol', 'Get out of their sight', 2.8); radio.say(['close', 'saw']); }
+  if (w.kind === 'more') { ui.say('One more ahead', '', 1.6); radio.say(['two']); }
+  if (w.kind === 'hit') radio.say(['county']);
+  if (w.kind === 'lost') { saved.lost++; keep(); sound.note(784, .3); sound.note(988, .3, 1, .13); sound.note(1319, .5, 1, .26); ui.say('Lost them', `After ${clock(w.time).slice(0, -3)}`, 3.4); radio.say(['home', 'small'], true); }
+  if (w.kind === 'caught') { held = 2.4; sound.note(196, .5, 1.2); ui.say('Caught', `You held out for ${clock(w.time).slice(0, -3)}`, 3.4); radio.say(['hard', 'breathe'], true); }
+}
+let blind = false, afar = false;
+/** What he says while it goes on: that he cannot see you, that he can again, that you should take it easy. */
+function chatter(near: number) {
+  if (patrol.cool > 1.4 && !blind) blind = radio.say(['sight']);
+  if (patrol.cool <= 0 && near < 110 && (blind || afar) && patrol.time > 4) { if (radio.say(['there'])) blind = afar = false; }
+  if (near > 200) afar = true;
+  if (patrol.grip > .55) radio.say(['easy']);
 }
 function pause(on: boolean) { paused = on; input.clear(); dirty = true; if (!on) sound.wake(); }
 
@@ -178,11 +199,16 @@ function tick() {
   if (n.kind === 'lap') { sound.note(784, .2); sound.note(1175, .4, 1, .12); ui.say(clock(n.time), n.best ? 'Your best lap' : `Best ${clock(lap.best)}`, 4); best(n.time); }
 }
 
+/** For tests on a machine that draws slowly: while `on`, a picture is drawn only when one is asked for in `want`. */
+const hold = { on: false, want: 0 };
+let wide = innerWidth, high = innerHeight; // looked at every frame: a phone that is being turned gives its new size late
 function frame(now: number) {
   requestAnimationFrame(frame);
   let dt = (now - last) / 1000;
   last = now;
   if (document.hidden) return;
+  if (wide !== innerWidth || high !== innerHeight) { wide = innerWidth; high = innerHeight; app.stage.size(wide, high); dirty = true; }
+  if (hold.on) { if (hold.want < 1) return; hold.want--; dt = TICK; }
   if (dt > .25) dt = TICK;
   meter.add(dt * 1000);
   // Screens that run at sixty get exactly one tick a picture: the small jitter of the clock must not turn into none, then two.
@@ -208,6 +234,8 @@ function frame(now: number) {
     under: patrol.on ? patrol.cool > .4 ? `Out of sight, ${Math.ceil(GIVE - patrol.cool)}` : patrol.grip > .3 ? 'They nearly have you' : `${law.length} ${law.length > 1 ? 'boats' : 'boat'} after you` : racing ? `${crew.laps > 1 ? `Lap ${round} of ${crew.laps}` : `Buoy ${Math.min(me.passed, crew.buoys.length)} of ${crew.buoys.length}`}, ${clock(Math.max(0, crew.t)).slice(0, -1)}` : lap.on ? (lap.best ? `Best ${clock(lap.best)}` : `Buoy ${lap.next || lap.buoys.length} of ${lap.buoys.length}`) : '',
     aim: riding && aim ? { x: to.x, z: to.z, far, colour: b ? (b.turn < 0 ? '#ff4b2b' : '#ffd21f') : '#fff8ee', word: b ? '' : 'Race' } : null,
   });
+  radio.update(n * TICK);
+  if (patrol.on) chatter(near); else blind = afar = false;
   ui.law(patrol.on ? Math.max(.12, 1 - near / 130) : 0, patrol.grip);
   ui.names(riding ? crew.near(90).map(a => ({ name: a.name, x: a.ski.x, y: a.ski.y + 2.1, z: a.ski.z, far: a.far })) : [], app.stage.cam, innerWidth, innerHeight);
   if (riding && !racing && !patrol.on) hints(); else ui.hints('', '');
@@ -219,6 +247,7 @@ function hints() {
   else ui.hints(!u.steer ? 'Slide your left thumb to steer' : u.throttle && !u.weight && t > 14 && t < 24 ? 'Pull down to lift the nose' : '', !u.throttle ? 'Hold your right thumb for throttle' : '');
 }
 
+unpack();
 (async () => {
   app = await App.start(ui.canvas, innerWidth, innerHeight, PARTS, { dpr: devicePixelRatio, hour: saved.hour in HOURS ? saved.hour : 'gold', base: './', progress: k => ui.progress(k * .92) });
   ui.fill(app.world, { feels: FEEL_PICKS, hours: HOUR_PICKS, schemes: SCHEME_PICKS, places: PLACES, races: COURSES }, saved);
@@ -227,15 +256,15 @@ function hints() {
   // A patrol boat that takes up the chase leaves the ordinary traffic, if the traffic can spare it.
   patrol = new Patrol({ me: app.me, sea: app.sea, world: app.world, boats: app.traffic.boats, take: b => (app.traffic as unknown as { take?(b: Boat): boolean }).take?.(b) ?? false });
   crew.pace = saved.pace;
-  feel(); go('downtown'); app.traffic.fill(); sound.prepare();
+  feel(); go('downtown'); resume(); app.traffic.fill(); sound.prepare();
   shots = new Shots(app.chase, crew);
-  (window as unknown as Record<string, unknown>).ride = { app, crew, patrol, input, sound, feats, get lap() { return lap; }, step: () => { tick(); app.chase.update(null, app.me, TICK, app.sea); } }; // for tests, and for looking inside when something is wrong
+  (window as unknown as Record<string, unknown>).ride = { app, crew, patrol, input, sound, feats, hold, get lap() { return lap; }, step: () => { tick(); app.chase.update(null, app.me, TICK, app.sea); } }; // for tests, and for looking inside when something is wrong
   // The water needs a few seconds to settle, and the graphics card has to build its programs: both happen behind the cover.
   for (let i = 0; i < 90; i++) app.tick();
   await app.stage.r.compileAsync(app.stage.scene, app.stage.cam);
   app.draw(TICK); ui.progress(1);
-  addEventListener('resize', () => { app.stage.size(innerWidth, innerHeight); dirty = true; });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) sound.rest(); else { sound.wake(); last = performance.now(); } });
-  ui.canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); ui.fault('The phone took back the memory the picture needs.', 'The picture was lost'); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { sound.rest(); here(); } else { sound.wake(); last = performance.now(); if (riding) awake(); } });
+  setInterval(here, 10e3);
+  ui.canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); here(); ui.fault('The phone took back the memory the picture needs.', 'The picture was lost'); });
   last = performance.now(); requestAnimationFrame(frame); ui.ready();
 })().catch(e => ui.fault(e));

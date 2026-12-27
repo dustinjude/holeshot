@@ -48,7 +48,8 @@ function cloudTile() {
   const o = clouds = new Float32Array(W * H);
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
     const x = i / 5, y = j / 5, a = Math.floor(x), b = Math.floor(y), f = x - a, t = y - b, a1 = (a + 1) % w, b1 = (b + 1) % h;
-    const v = (small[b * w + a] * (1 - f) + small[b * w + a1] * f) * (1 - t) + (small[b1 * w + a] * (1 - f) + small[b1 * w + a1] * f) * t, s = Math.min(1, Math.max(0, (v - lo) / (hi - lo)));
+    const v = (small[b * w + a] * (1 - f) + small[b * w + a1] * f) * (1 - t) + (small[b1 * w + a] * (1 - f) + small[b1 * w + a1] * f) * t,
+      s = Math.min(1, Math.max(0, (v - lo) / (hi - lo)));
     o[j * W + i] = s * s * (3 - 2 * s);
   }
   return o;
@@ -71,7 +72,8 @@ export function cityShade(world: World, sun: THREE.Vector3, into?: THREE.DataTex
       top[i] = v; back[i] = d;
     }
   } else top.set(g);
-  const ground = soften(top, back), cloud = cloudTile(), t = into ?? new THREE.DataTexture(new Uint16Array(W * H * 4), W, H, THREE.RGBAFormat, THREE.HalfFloatType), o = t.image.data as unknown as Uint16Array, half = THREE.DataUtils.toHalfFloat;
+  const ground = soften(top, back), cloud = cloudTile(), t = into ?? new THREE.DataTexture(new Uint16Array(W * H * 4), W, H, THREE.RGBAFormat, THREE.HalfFloatType),
+    o = t.image.data as unknown as Uint16Array, half = THREE.DataUtils.toHalfFloat;
   for (let i = 0; i < W * H; i++) { o[4 * i] = half(top[i]); o[4 * i + 1] = half(ground[i]); o[4 * i + 2] = half(cloud[i]); o[4 * i + 3] = half(Math.min(4000, back[i])); }
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
 }
@@ -79,7 +81,9 @@ export function cityShade(world: World, sun: THREE.Vector3, into?: THREE.DataTex
 // Sun on the ground, with an edge as wide as it would be: the further from what casts it, the softer. Running sums make any width cost the same.
 function soften(top: Float32Array, back: Float32Array) {
   const S = W + 1, dark = new Float64Array(S * (H + 1)), far = new Float64Array(S * (H + 1)), out = new Float32Array(W * H);
-  for (let j = 0; j < H; j++) { let a = 0, b = 0; for (let i = 0; i < W; i++) { const k = j * W + i, s = Math.min(1, top[k] / 2); a += s; b += s * back[k]; dark[(j + 1) * S + i + 1] = dark[j * S + i + 1] + a; far[(j + 1) * S + i + 1] = far[j * S + i + 1] + b; } }
+  for (let j = 0; j < H; j++) { let a = 0, b = 0;
+    for (let i = 0; i < W; i++) { const k = j * W + i, s = Math.min(1, top[k] / 2); a += s; b += s * back[k]; dark[(j + 1) * S + i + 1] = dark[j * S + i + 1] + a;
+      far[(j + 1) * S + i + 1] = far[j * S + i + 1] + b; } }
   const box = (m: Float64Array, x0: number, y0: number, x1: number, y1: number) => m[y1 * S + x1] - m[y0 * S + x1] - m[y1 * S + x0] + m[y0 * S + x0];
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
     const n = 5, x0 = Math.max(0, i - n), x1 = Math.min(W, i + n + 1), y0 = Math.max(0, j - n), y1 = Math.min(H, j + n + 1), s = box(dark, x0, y0, x1, y1);
