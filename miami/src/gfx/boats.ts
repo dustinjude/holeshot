@@ -35,7 +35,10 @@ interface Seen { b: Boat; id: number; kind: string; at: number; large: boolean; 
 interface Still { f: Float; look: string; at: number; now: number; yaw: number; y: number; lx: number; lz: number; px: number; pz: number; paint: number; rides: boolean; far: number; lamp: Rgb }
 
 export function makeBoats(): BoatsPart {
-  const G = new THREE.Group(), mat = boatMaterial(), dark = shadeMaterial(), wide = new THREE.PerspectiveCamera();
+  const G = new THREE.Group(), mat = boatMaterial(), dark = shadeMaterial();
+  // What the picture shows, and the 100 m whose shadows can fall into it, seen from the sun as the coarse shadow map sees them.
+  const sight = new THREE.PerspectiveCamera(), lit = new THREE.OrthographicCamera(-52, 52, 52, -52, 1, 620);
+  const both = new THREE.ArrayCamera([sight, lit as unknown as THREE.PerspectiveCamera]);
   const seen: Seen[] = [], known = new Map<Boat, Seen>();
   const posts: Still[] = [];
   let laid: Still[] = [], bent: RaceBuoy[] | null = null, gate: Still[] = [], line: Start | null = null;
@@ -240,12 +243,15 @@ export function makeBoats(): BoatsPart {
       for (const s of posts) standing(s, v, night);
       for (const s of laid) standing(s, v, night);
       for (const s of gate) standing(s, v, night);
-      // One list of boats for every pass of this picture, made here for a view wider than the picture's. Left alone, the library makes a new one for each camera and hands it over
-      // in the middle of the main pass, which a phone then has to put away and fetch back.
-      wide.copy(v.cam, false); wide.fov = Math.min(140, v.cam.fov * 1.6); wide.updateProjectionMatrix();
+      // One list of boats for every pass of this picture, made here. Left alone, the library makes a new one for each camera and hands it over in the middle of the main pass,
+      // which a phone then has to put away and fetch back. The large ships are never cut: they also show in the reflection, which looks every way.
+      sight.copy(v.cam, false);
+      P.set(v.x + 26 * Math.cos(eye.yaw), 0, v.z + 26 * Math.sin(eye.yaw));
+      lit.position.copy(P).addScaledVector(U.uSun.value, 300); lit.lookAt(P); lit.updateMatrixWorld();
       for (const b of [small, big]) {
-        b.perObjectFrustumCulled = true; b.onBeforeRender(v.stage.r, v.stage.scene, wide, b.geometry, mat, null!); b.perObjectFrustumCulled = false;
-        v.stage.r.initTexture((b as unknown as { _colorsTexture: THREE.Texture })._colorsTexture);
+        b.perObjectFrustumCulled = b === small; b.onBeforeRender(v.stage.r, v.stage.scene, both, b.geometry, mat, null!); b.perObjectFrustumCulled = false;
+        const t = b as unknown as { _matricesTexture: THREE.Texture; _indirectTexture: THREE.Texture; _colorsTexture: THREE.Texture };
+        for (const q of [t._matricesTexture, t._indirectTexture, t._colorsTexture]) v.stage.r.initTexture(q);
       }
       glowG.setDrawRange(0, lamps); glow.visible = lamps > 0;
       if (lamps) {

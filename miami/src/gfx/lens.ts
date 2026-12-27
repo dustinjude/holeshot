@@ -10,20 +10,20 @@ const MOST = 44, HIGH = 576;                  // drops at once, and how tall the
 const { min, max, hypot, random, sin, cos, atan2 } = Math;
 
 const VERT = /* glsl */`
-attribute vec4 a,b; varying vec2 vP; varying vec4 vB; uniform float aspect;
+attribute vec4 a,b; varying vec2 vP; varying vec4 vB; varying float vL; uniform float aspect;
 void main(){ // a: middle (0 to 1, up), radius as a share of the height, how long its tail is in radii. b: which way it runs, how wet, 1 for a film, its own number
-  float c=cos(b.x),s=sin(b.x); vec2 q=position.xy*1.1; if(b.z<.5) q.x=q.x>0.?q.x:q.x*(1.+a.w); vP=q; vB=b; vec2 o=vec2(c*q.x-s*q.y,s*q.x+c*q.y)*a.z;
+  float c=cos(b.x),s=sin(b.x); vec2 q=position.xy*1.1; if(b.z<.5) q.x=q.x>0.?q.x:q.x*(1.+a.w); vP=q; vB=b; vL=1.+a.w; vec2 o=vec2(c*q.x-s*q.y,s*q.x+c*q.y)*a.z;
     gl_Position=vec4((a.xy+o/vec2(aspect,1.))*2.-1.,0.,1.); }`;
 const FRAG = /* glsl */`
-varying vec2 vP; varying vec4 vB;
+varying vec2 vP; varying vec4 vB; varying float vL;
 float h(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
 float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
 void main(){ float c=cos(vB.x),s=sin(vB.x); vec2 g; float k;
   if(vB.z>.5){ // a film running off: long ripples, thinning to nothing at its edges
     vec2 p=vP*vec2(2.2,7.)+vB.w*40.; float e=.12,m=n(p)+.5*n(p*2.3); g=vec2(n(p+vec2(e,0.))+.5*n((p+vec2(e,0.))*2.3)-m,n(p+vec2(0.,e))+.5*n((p+vec2(0.,e))*2.3)-m)*3.;
       k=(1.-smoothstep(.2,1.,length(vP)))*smoothstep(.35,.9,m);
-  } else { // a drop: a bulging lens, round in front with a tail that narrows behind it, and a slightly uneven outline
-    vec2 p=vP; float w=1.; if(p.x<0.){ float t=-p.x; w=mix(1.,.30,smoothstep(0.,2.6,t)); p.x=0.; k=1.-smoothstep(.0,.9,(t-1.)/3.); } else k=1.; p.y/=w;
+  } else { // a drop: a bulging lens, round in front, with a slightly uneven outline. One that runs has a tail that narrows and thins; one that sits still is round behind too
+    vec2 p=vP; k=1.; if(p.x<0.){ p.y/=mix(1.,.30,smoothstep(0.,2.6,-p.x)); p.x/=vL; k=1.-min(1.,(vL-1.)*.5)*smoothstep(.2,1.,-p.x); }
       float d=length(p)*(1.+.16*(n(vP*2.3+vB.w*50.)-.5)); g=-p*(.55+.45*d*d); k*=1.-smoothstep(.72,1.,d); }
   g=vec2(c*g.x-s*g.y,s*g.x+c*g.y); gl_FragColor=vec4(clamp(g*.5+.5,0.,1.),clamp(vB.y,0.,1.),k*smoothstep(0.,.25,vB.y)); }`;
 

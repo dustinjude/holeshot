@@ -168,7 +168,10 @@ export class UI {
     (e.lastElementChild as HTMLElement).style.transform = `scaleX(${grip.toFixed(3)})`;
   }
 
-  /** Names over the riders nearby, once a frame. Where two would lie on top of each other only the nearer rider keeps his. */
+  /** Where the arrow to the next buoy and its distance were drawn last: the middle of the two, or nothing. */
+  private arrow: { x: number; y: number } | null = null;
+
+  /** Names over the riders nearby, once a frame. Where two would lie on top of each other only the nearer rider keeps his, and none lies under the arrow. */
   names(list: Tag[], cam: THREE.PerspectiveCamera, w: number, h: number) {
     while (this.tags.children.length < list.length) this.tags.append(make('span'));
     const taken: number[] = [];
@@ -176,6 +179,7 @@ export class UI {
       const e = this.tags.children[i] as HTMLElement, p = this.at.set(t.x, t.y, t.z).project(cam);
       let on = p.z < 1 && Math.abs(p.x) < 1.05 && Math.abs(p.y) < 1;
       const x = (p.x * .5 + .5) * w, y = (.5 - p.y * .5) * h, k = Math.min(1, .62 + 7 / Math.max(8, t.far)), half = (t.name.length * 4.6 + 5) * k;
+      if (this.arrow && Math.abs(x - this.arrow.x) < half + 26 && Math.abs(y - 10 * k - this.arrow.y) < 22 + 10 * k) on = false;
       for (let q = 0; on && q < taken.length; q += 3) if (Math.abs(x - taken[q]) < half + taken[q + 2] && Math.abs(y - taken[q + 1]) < 20 * k) on = false;
       e.classList.toggle('on', on);
       if (!on) return;
@@ -222,7 +226,7 @@ export class UI {
     }
 
     this.aim.classList.toggle('on', !!o.aim);
-    if (!o.aim) return;
+    if (!o.aim) { this.arrow = null; return; }
     // Over the buoy if it can be seen; if not, at the edge of the picture on the side it is on.
     const p = this.at.set(o.aim.x, 1.9, o.aim.z).project(o.cam), behind = p.z > 1;
     let x = (p.x * .5 + .5) * o.w, y = (.5 - p.y * .5) * o.h, edge = false;
@@ -231,6 +235,7 @@ export class UI {
       const right = behind ? p.x < 0 : p.x > 0;
       x = right ? o.w - 34 : 34; y = o.h * .46;
     }
+    this.arrow = { x, y: edge ? y + 11 : y - 38 };
     this.aim.classList.toggle('edge', edge); this.aim.classList.toggle('r', edge && x > o.w / 2);
     this.aim.style.setProperty('--c', o.aim.colour);
     this.aim.style.transform = `translate(${x}px,${y}px)`;

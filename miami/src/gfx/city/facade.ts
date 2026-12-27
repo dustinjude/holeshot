@@ -318,7 +318,7 @@ void main(){
   if(led>.5&&uNight>.02&&lobby<.5){
     float h01=clamp((vW.y-20.)/max(20.,top),0.,1.),band=mix(1.-stripe(V,w.y,fh,.2,fh),.1,0.);
     vec3 lc=ledColour(led,uTime*.22-h01*3.+seed*40.);
-    float wave=.35+.65*pow(.5+.5*sin(uTime*.35-h01*7.+seed*9.),2.);
+    float wave=.35+.65*pow(max(0.,.5+.5*sin(uTime*.35-h01*7.+seed*9.)),2.);
     float edge=seed<.5?band:band*smoothstep(.70,1.,h01)*1.6;
     col+=lc*edge*wave*smoothstep(.15,.9,uNight)*(seed<.5?.42:.8);
   }

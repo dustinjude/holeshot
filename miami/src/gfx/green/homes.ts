@@ -60,7 +60,7 @@ void main(){
   int m=int(vM+.5); vec3 n=normalize(vN),v=normalize(vW-cameraPosition),a; vec2 q=vP.xy,f=max(fwidth(q),vec2(1e-4)); float ao=vP.z,s=sunPast(vW,n)*sunNear(vW,n),night=uNight,alpha=1.,h=vW.y-1.25,up=abs(n.y); vec3 glow=vec3(0.),spec=vec3(0.);
   float far=smoothstep(.02,.12,max(f.x,f.y));
   // Lamps in the flower beds wash the walls from below, light from the rooms spills on terraces and ceilings.
-  if(up<.4) glow=WARM*night*(.10+1.2*pow(.5+.5*cos(q.x*1.75),5.)*exp(-h*.42)); else if(n.y<0.) glow=WARM*night*.55; else if(h<1.) glow=WARM*night*.16*ao;
+  if(up<.4) glow=WARM*night*(.10+1.2*pow(max(0.,.5+.5*cos(q.x*1.75)),5.)*exp(-h*.42)); else if(n.y<0.) glow=WARM*night*.55; else if(h<1.) glow=WARM*night*.16*ao;
   if(m<=1){ a=vC; if(m==1) a=vS<.35?vec3(.72,.36,.30):vS<.6?vec3(.22,.50,.48):vS<.8?vec3(.80,.62,.30):vec3(.30,.42,.60); if(m==1&&vS>.93) a=vec3(.8); a*=1.-.10*noise2(vec2(q.x*2.3,q.y*.5))*(1.-far)-.10*noise2(q*.55)-.12*smoothstep(1.2,0.,h); }
   else if(m==2){ vec2 g=floor(q/vec2(1.4,3.3)); vec2 w=(hash22(g+vP.w*77.)-.5)*.012; vec3 nn=normalize(n+vT*w.x+vec3(0.,w.y,0.)),R=reflect(v,nn); float F=.05+.95*pow(1.-clamp(-dot(v,nn),0.,1.),5.); vec3 d=vec3(dot(v,vT),v.y,max(-dot(v,n),.05)); vec3 c=room(q,d,vP.w,.22+.6*night)*.82; c+=textureLod(tEnv,R,0.).rgb*(F*.9+.17)*(.45+.55*ao); c+=uSunCol*s*(pow(max(dot(R,uSun),0.),1800.)*40.)*F; gl_FragColor=vec4(c*vGo+vAir,1.); return; }
   else if(m==3){ a=vec3(.045,.045,.048); glow*=.06; }

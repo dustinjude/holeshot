@@ -186,7 +186,7 @@ void main(){
   float led=floor(fI.x/8.);
   if(led>.5&&fI.y<.5&&vC.a>.5&&fI.w<.5&&uNight>.02){
     float h01=clamp((vW.y-20.)/110.,0.,1.);
-    c+=ledColour(led,uTime*.22-h01*3.+fI.y*40.)*(.35+.65*pow(.5+.5*sin(uTime*.35-h01*7.+fI.y*9.),2.))*smoothstep(.15,.9,uNight)*.42;
+    c+=ledColour(led,uTime*.22-h01*3.+fI.y*40.)*(.35+.65*pow(max(0.,.5+.5*sin(uTime*.35-h01*7.+fI.y*9.)),2.))*smoothstep(.15,.9,uNight)*.42;
   }
   gl_FragColor=vec4(haze(c,vW),1.);
 }

@@ -96,7 +96,10 @@ export class Row {
     if (rank < 2) { this.move(at = n[0] + n[1], all); if (rank < 1) this.move(n[0], at), at = n[0]; } n[rank]++;
     for (let k = 0; k < this.w; k++) this.a[at * this.w + k] = s[i + k];
   }
+  private cold = true;
   flush() {
+    // In the very first picture, behind the cover, every pool also draws one plant or house of no size: the phone then builds what it needs now and not in the middle of a ride.
+    if (this.cold) { this.cold = false; const none = new Float32Array(this.w); none[1] = -50; this.put(none, 0, 0, true); }
     const n = this.n, k = this.shown; k[0] = n[0]; k[1] = n[0] + n[1]; k[2] = k[1] + n[2]; n[0] = n[1] = n[2] = 0; this.any = this.some; this.some = false; this.mesh.visible = k[2] > 0;
     if (k[2]) { this.buf.clearUpdateRanges(); this.buf.addUpdateRange(0, this.w * k[2]); this.buf.needsUpdate = true; }
   }

@@ -164,7 +164,7 @@ section .go + .go { margin-top: 10px; }
   #say { top: calc(var(--top) + 62px); }
   #map { width: 80px; height: 80px; }
   .hint { bottom: calc(var(--bottom) + 40px); width: 30%; }
-  #radio { top: calc(var(--top) + 122px); max-width: 46%; }
+  #radio { top: calc(var(--top) + 136px); max-width: 46%; }
   #start { padding-top: calc(var(--top) + 8px); }
   #start h1 { font-size: 78px; }
   #sheet { inset: 0 0 0 auto; width: min(420px, 60%); max-height: 100%; border-radius: 26px 0 0 26px; }
