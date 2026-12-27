@@ -84,25 +84,33 @@ float zAt(vec2 u){ return metres(textureLod(tPrevZ,u*uPrevUV,0.).r); }
 mat2 turn(float a){ float c=cos(a),s=sin(a); return mat2(c,s,-s,c); }
 
 // What a ray from the water meets in the last frame: colour, and how sure that is. The ray is walked in even steps across the picture, from the spot itself to where it
-// points at infinity; \`s\` runs 0 to 1 along that, and the depth of the ray there is w0/(1-s). Water is never a hit: a ray that grazes the next wave would find black.
-vec4 mirror(vec3 p,vec3 R,float wide,float tall){
+// points at infinity; \`s\` runs 0 to 1 along that, and the depth of the ray there is w0/(1-s). Whatever a step sees says by its own depth where the ray would meet it
+// (\`q\`). If that is about here, the picture is looked at in that very place, and it is a hit if the same thing still stands there. So a step only has to see some part
+// of a boat, not its top edge, and the edges in the mirror come out where they belong. Water is never a hit: a ray that grazes the next wave would find black.
+vec4 mirror(vec3 p,vec3 R,vec3 Rr,float wide,float tall,float crisp){
   vec4 a=uPrevVP*vec4(p,1.),d=uPrevVP*vec4(R,0.); if(d.w<.05||a.w<uNearFar.x) return vec4(0.);
   vec2 u0=a.xy/a.w*.5+.5,du=d.xy/d.w*.5+.5-u0,room=mix(u0,1.-u0,step(0.,du))/max(abs(du),1e-5); float far=min(1.,min(room.x,room.y)); if(far<.04) return vec4(0.);
-  float s0=.02,s,z,w; vec2 u; bool hit=false;
-  for(int i=1;i<=6;i++){ s=i==6?far*.9995:far*float(i)/6.; u=u0+du*s; z=zAt(u); w=a.w/(1.-s);
-    if(w>z*1.01+.1){
-      float y=cameraPosition.y+(p.y+R.y*(w-a.w)/d.w-cameraPosition.y)*z/w,q=1.-a.w/z;             // how high the thing met stands, and where along the ray its depth lies
-      if((y>.45||z>300.)&&q>s0-.03){ u=u0+du*clamp(q,s0,s); z=zAt(u); float q2=1.-a.w/z; if(q2>s0-.05&&q2<s+.02){ s=clamp(q2,s0,s); u=u0+du*s; hit=true; } break; }
+  float s0=.02,s=0.,z=0.,sure=0.; vec2 u=u0;
+  for(int i=1;i<=7;i++){
+    s=i==7?far*.9995:far*float(i)/7.; z=zAt(u0+du*s); float w=a.w/(1.-s),q=1.-a.w/z;
+    float y=cameraPosition.y+(p.y+R.y*(w-a.w)/d.w-cameraPosition.y)*z/w;                        // how high the thing seen here stands
+    if((y>.45||z>300.)&&q>s0-.03&&q<s+far/7.+.02){
+      float q1=clamp(q,s0*.5,far*.9995); z=zAt(u0+du*q1); float q2=1.-a.w/z;
+      if(abs(q2-q1)>.012){ q1=clamp(q2,s0*.5,far*.9995); z=zAt(u0+du*q1); q2=1.-a.w/z; }
+      sure=1.-smoothstep(.02,.07,abs(q2-q1)); if(sure>0.){ u=u0+du*q1; break; }
     }
     s0=s; }
-  if(!hit) return vec4(0.);
-  vec2 e=smoothstep(vec2(0.),vec2(.07,.04),u)*smoothstep(vec2(0.),vec2(.07,.05),1.-u);
+  if(sure<=0.) return vec4(0.);
+  // After dark the ripples break up the lamps of the city, far away; a boat close by stays whole.
+  float loose=smoothstep(.3,.75,uNight)*smoothstep(90.,260.,z);
+  if(loose>0.){ vec4 r=uPrevVP*vec4(Rr,0.); if(r.w>.05) u+=(r.xy/r.w*.5+.5-u0-du)*s*loose; tall=mix(tall,crisp,loose); }
+  vec2 e=smoothstep(vec2(0.),vec2(.16,.04),u)*smoothstep(vec2(0.),vec2(.16,.05),1.-u);
   // Rough water draws things out toward the eye: the look-up is far taller than it is wide. It must not reach below the horizon, where the last frame shows water.
   vec4 l=uPrevVP*vec4(R.x,.004,R.z,0.); float low=min(l.y/l.w*.5+.5,.96),size=float(textureSize(tPrev,0).x),lod=clamp(log2(max(wide,tall*mix(.40,.16,smoothstep(.3,.75,uNight)))*size),0.,5.);
   u.y=max(u.y,low); vec3 c=min(textureLod(tPrev,vec2(u.x,max(u.y-tall*.5,low+.002)),lod).rgb,12.);
   c+=min(textureLod(tPrev,vec2(u.x,u.y+tall*.12),lod).rgb,12.)+min(textureLod(tPrev,vec2(u.x,u.y+tall*.75),lod).rgb,12.);
   c*=.3333; c+=max(c-.02,0.)*4.5*smoothstep(.82,1.,uNight)*step(z,3000.);                    // after dark: lamps are far brighter than a picture of them holds
-  return vec4(c,e.x*e.y); }
+  return vec4(c,e.x*e.y*sure); }
 
 void main(){
   vec2 Q=vQ,dx=dFdx(Q),dy=dFdy(Q),g=vA.zw; vec3 V=cameraPosition-vW; float dist=length(V); V/=dist;
@@ -133,12 +141,16 @@ void main(){
   // than the horizon.
   vec3 Vh=normalize(vec3(V.x,0.,V.z)),nr=normalize(n+Vh*al*.48*(1.-nv)*(1.-nv)),R=reflect(-V,nr); R.y=abs(R.y)+.012+al*.06; R=normalize(R);
   float soft=clamp(log2(al*90.+1.),0.,5.); vec3 refl=textureLod(tEnv,normalize(R+vec3(0.,.02*soft,0.)),max(0.,soft-1.5)).rgb;
-  // By day the small ripples are left out of the ray that looks for things on the shore and put into the blur: with them, one dot meets a white tower and the next one the
-  // sky, which looks like grain. After dark they stay in: broken up by them, the lights of the city come all the way to the ski.
+  // The small ripples are left out of the ray that looks for things on the shore and put into the blur: with them, one dot meets a white tower and the next one the
+  // sky, which looks like grain. After dark they come back in for what is far off: broken up by them, the lights of the city come all the way to the ski.
+  vec4 m=vec4(0.);
   if(F>.03){
-    vec2 sm=mix(a.xy*g.x+vA.xy+pt.yz+wk.yz,s,mix(.18,1.,smoothstep(.3,.75,uNight))); vec3 nm=normalize(vec3(-sm.x,1.,-sm.y)); float ma=dot(nm,V); nm=normalize(nm+V*(.5*(ma+sqrt(ma*ma+.010))-ma)); nm=normalize(nm+Vh*al*.48*(1.-nv)*(1.-nv));
-    vec3 Rm=reflect(-V,nm); Rm.y=abs(Rm.y)+.012+al*.06; Rm=normalize(Rm); float loose=length(s-sm);
-    vec4 m=mirror(vW+vec3(0.,.04,0.),Rm,.0015+al*(.012+.16*nv),min(.004+(al*.5+loose*.35)*(1.-nv)*(1.-nv),.11)); refl=mix(refl,m.rgb,m.a); }
+    vec2 sm=mix(a.xy*g.x+vA.xy+pt.yz+wk.yz,s,mix(.18,.32,uNight)); vec3 nm=normalize(vec3(-sm.x,1.,-sm.y)); float ma=dot(nm,V); nm=normalize(nm+V*(.5*(ma+sqrt(ma*ma+.010))-ma)); nm=normalize(nm+Vh*al*.48*(1.-nv)*(1.-nv));
+    vec3 Rm=reflect(-V,nm); Rm.y=abs(Rm.y)+.012+al*.06; Rm=normalize(Rm); float flat2=(1.-nv)*(1.-nv);
+    m=mirror(vW+vec3(0.,.04,0.),Rm,R,.0015+al*(.012+.16*nv),min(.004+(al*.5+length(s-sm)*.35)*flat2,.11),min(.004+al*.5*flat2,.11)); m.rgb*=m.a; }
+  // Every dot is averaged with the three it is worked out with, which costs nothing and takes the last grain off the edges. Some machines only know the difference along one
+  // row and one column of the four: \`w\` finds that out, and leaves the other dots as they are there.
+  vec2 at=mod(floor(gl_FragCoord.xy),2.),w=vec2(at.y<.5?1.:dFdx(at.x*at.y),at.x<.5?1.:dFdy(at.x*at.y)); vec4 m2=m+dFdx(m)*(.5-at.x)*w.x; m=max(m2+dFdy(m2)*(.5-at.y)*w.y,vec4(0.)); refl=refl*(1.-min(m.a,1.))+m.rgb;
   float sunny=sunPast(vW,vec3(0.,1.,0.))*sunNear(vW,vec3(0.,1.,0.));
 
   // The sun in it.
