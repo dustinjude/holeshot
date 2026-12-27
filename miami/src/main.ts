@@ -111,7 +111,7 @@ let chosen = COURSES[0], lap = new Lap();
 function course(c: Course) {
   chosen = c; crew.course(c); lap = new Lap(c.line); lap.best = saved.laps[c.key] ?? 0;
   const buoys = makeBuoys(crew.buoys), drawn = app.stage.part<BoatsPart>('boats');
-  app.floats = buoys;
+  app.floats = [...buoys, ...app.traffic.marks];
   if (drawn) { drawn.buoys = buoys; drawn.start = { ...crew.box }; }
 }
 /** Everybody to the start line of a course, or of the last one again. */
@@ -201,6 +201,7 @@ function tick() {
   app.tick();
   const racing = crew.state !== 'practice';
   for (const w of patrol.tick(TICK, racing || !riding || lead >= 0)) heard(w);
+  app.traffic.clear(crew.state === 'practice' ? null : crew.line);                      // the marshals hold the boats back while a race is on
   for (const q of crew.tick(TICK, app.controls.throttle)) told(q);
   if (!riding || racing) return;
   if (lead >= 0) follow();
@@ -253,7 +254,7 @@ function frame(now: number) {
   radio.update(n * TICK);
   if (patrol.on) chatter(near); else blind = afar = false;
   ui.law(patrol.on ? Math.max(.12, 1 - near / 130) : 0, patrol.grip);
-  ui.names(riding ? crew.near(90).map(a => ({ name: a.name, x: a.ski.x, y: a.ski.y + 2.1, z: a.ski.z, far: a.far })) : [], app.stage.cam, innerWidth, innerHeight);
+  ui.names(riding ? crew.near(90).map(a => ({ name: a.name, x: a.ski.x, y: a.ski.y + 1.8, z: a.ski.z, far: a.far })) : [], app.stage.cam, innerWidth, innerHeight);
   if (riding && !racing && !patrol.on) hints(); else ui.hints('', '');
 }
 
@@ -270,7 +271,7 @@ unpack();
   if (!(saved.feel in FEELS)) saved.feel = Object.keys(FEELS)[0];
   crew = new Crew({ me: app.me, boats: app.traffic.boats, add: (i, hands) => app.rival(0, 0, 0, 0, Math.max(1, LOOKS.findIndex(l => l.name === CREW[i - 1])), hands), rest: (s, on) => app.rest(s, on) }, COURSES[0], CREW);
   // A patrol boat that takes up the chase leaves the ordinary traffic, if the traffic can spare it.
-  patrol = new Patrol({ me: app.me, sea: app.sea, world: app.world, boats: app.traffic.boats, take: b => (app.traffic as unknown as { take?(b: Boat): boolean }).take?.(b) ?? false });
+  patrol = new Patrol({ me: app.me, sea: app.sea, world: app.world, boats: app.traffic.boats, take: b => app.traffic.take(b) });
   crew.pace = saved.pace;
   feel(); go(saved.at ? 'downtown' : 'port'); if (!saved.at) lead = 0; resume(); app.traffic.fill(); sound.prepare();
   shots = new Shots(app.chase, crew);

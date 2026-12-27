@@ -38,7 +38,8 @@ export const eye = { on: false, x: 0, z: 0, yaw: 0, half: .3 };
 
 /** Red and green channel marks on posts, and the signs where slow water starts. `yaw` is the heading of a boat that sees the front. */
 export interface Mark extends Float { look: string; yaw: number }
-export const marks = (): Mark[] => MARKS.map(([look, x, z, h]) => ({ look, x, z, yaw: h * Math.PI / 180, r: .3, kind: 'mark' }));
+let set: Mark[] | null = null;
+export const marks = (): Mark[] => set ??= MARKS.map(([look, x, z, h]) => ({ look, x, z, yaw: h * Math.PI / 180, r: .3, kind: 'mark' }));   // one set for all: what is drawn is what a ski hits
 
 /** A track with the box it lies in, so that a look at the water can pass over it at once: least x, most x, least z, most z, the reach of the wake included. */
 export type BoxedTrack = Track & { box: Float32Array };
@@ -46,6 +47,8 @@ export type BoxedTrack = Track & { box: Float32Array };
 const STEP = 1.2, AHEAD = 13;                         // a boat thinks this many steps of this many seconds ahead
 const FACTORS = [1, .72, .45, .22, 0];                // what it can choose to do about its speed
 const CROSS = ['cruiser', 'console', 'fisher', 'cruiser', 'console', 'patrol', 'console', 'tender'];   // who may turn up on a crossing course
+const BUSY = 1.9;                                     // how many more boats there are on a lane than tools/boats/lanes.ts wrote down for it; the river has no room for more
+const CLEAR = 26;                                     // how far from the racing line boats stay while a race is on
 const SLOW = 2.2;                                     // how hard it can count on slowing, m/s a second
 const NEAR = 250, MOST = 16;                                     // a wake counts while some of it is this close to the player: the picture and the live water reach no further
 
@@ -66,6 +69,9 @@ class Lane {
   }
   limit(s: number) { s = this.wrap(s); const i = this.find(s), u = (s - this.at[i]) / Math.max(1e-6, this.at[i + 1] - this.at[i]); return this.v[i] + (this.v[(i + 1) % this.n] - this.v[i]) * u; }
   room(s: number) { s = this.wrap(s); const i = this.find(s); return Math.min(this.w[i], this.w[(i + 1) % this.n]); }
+  /** Which stretches lie on a race course while one is ridden. */
+  shut: Uint8Array | null = null;
+  closed(s: number) { return this.shut ? this.shut[this.find(this.wrap(s))] > 0 : false; }
 }
 interface Spot { x: number; z: number; yaw: number }
 interface Trip {
@@ -89,6 +95,8 @@ export class Traffic {
   private o: Spot = { x: 0, z: 0, yaw: 0 }; private q: Spot = { x: 0, z: 0, yaw: 0 }; private w: Water = { y: 0, sx: 0, sz: 0, vy: 0 };
   private px = 0; private pz = 0; private vx = 0; private vz = 0; private seen = false;       // the player, and how he moves
   /** How often a boat was moved, for the tests. */ moved = 0;
+  /** The other skis out there. Boats ease off for them as they do for the player. */
+  riders: { x: number; z: number; vx: number; vz: number }[] = [];
   constructor(sea: Sea, world: World) { this.sea = sea; this.world = world; }
 
   /** Puts a boat on the water. With a path it goes round it for ever; without one it lies still. */
@@ -109,11 +117,43 @@ export class Traffic {
   fill() {
     if (this.lanes.length) return;
     this.lanes = LANES.map(l => { const d = l.p.split(' ').map(Number), x: number[] = [], z: number[] = []; for (let i = 0, a = 0, b = 0; i < d.length; i += 2) { a += d[i]; b += d[i + 1]; x.push(a / 4); z.push(b / 4); } return new Lane(l.name, l.kinds, x, z, [...l.v].map(c => (c.charCodeAt(0) - 48) * KNOT), [...l.w].map(c => (c.charCodeAt(0) - 48) / 2)); });
-    for (const [kind, x, z, h] of BERTHS) this.moor(kind, x, z, h * Math.PI / 180);
+    // Up the river the lanes run close by the docks: a boat that lies in the way of the ones that go past is left out.
+    const river = this.lanes.find(l => l.name === 'river')!, inWay = (k: Kind, x: number, z: number, yaw: number) => {
+      const c = Math.cos(yaw), s = Math.sin(yaw), p = this.o;
+      for (let d = 0; d < river.len; d += 3) { river.spot(d, p); const dx = p.x - x, dz = p.z - z; if (Math.hypot(Math.max(0, Math.abs(dx * c + dz * s) - k.len / 2), Math.max(0, Math.abs(dz * c - dx * s) - k.beam / 2)) < 2.6) return true; }
+      return false;
+    };
+    for (const [kind, x, z, h] of BERTHS) { const yaw = h * Math.PI / 180; if (x > -1300 || Math.abs(z) > 460 || !inWay(KINDS[kind], x, z, yaw)) this.moor(kind, x, z, yaw); }
     this.lying.forEach((l, i) => { const r = l.k.len / 2 + 14; for (let a = Math.floor((l.b.x - r) / 50); a <= Math.floor((l.b.x + r) / 50); a++) for (let b = Math.floor((l.b.z - r) / 50); b <= Math.floor((l.b.z + r) / 50); b++) { const k = a * 4096 + b, g = this.still.get(k); g ? g.push(i) : this.still.set(k, [i]); } });
     for (const b of this.world.built.bridges) for (let i = 1; i < b.p.length; i++) this.decks.push([b.p[i - 1][0], b.p[i - 1][1], b.p[i][0], b.p[i][1], b.w / 2 + 12]);
-    LANES.forEach((d, i) => { const l = this.lanes[i], first = this.rand(); for (let k = 0; k < d.n; k++) for (let tries = 0; tries < 12; tries++) { const kind = d.kinds[(k + tries) % d.kinds.length], s = ((first + k / d.n + tries * .061) % 1) * l.len, p = l.spot(s, this.o); if (!this.trips.every(t => Math.hypot(t.b.x - p.x, t.b.z - p.z) > 60)) continue; this.launch(kind, l, s, this.pace(kind)); break; } });
+    LANES.forEach((d, i) => { const l = this.lanes[i], first = this.rand(), n = Math.round(d.n * (d.name === 'river' ? 1 : BUSY)); for (let k = 0; k < n; k++) for (let tries = 0; tries < 12; tries++) { const kind = d.kinds[(k + tries) % d.kinds.length], s = ((first + k / n + tries * .061) % 1) * l.len, p = l.spot(s, this.o); if (!this.trips.every(t => Math.hypot(t.b.x - p.x, t.b.z - p.z) > 60)) continue; this.launch(kind, l, s, this.pace(kind)); break; } });
   }
+  /**
+   * While a race is on, the marshals keep its course free: boats stop short of the racing line and wait. `line` is that line, null once it is over. Whoever is on the course as it
+   * closes goes on until he is off it, or, where nobody sees it, is somewhere else at once.
+   */
+  clear(line: { n: number; x: Float32Array; z: Float32Array } | null) {
+    if (line === this.course) return;
+    this.course = line;
+    for (const l of this.lanes) {
+      l.shut = null;
+      if (!line) continue;
+      const shut = new Uint8Array(l.n);
+      for (let i = 0; i < l.n; i++) for (let k = 0; k < line.n; k += 2) if (Math.abs(line.x[k] - l.x[i]) < CLEAR && Math.hypot(line.x[k] - l.x[i], line.z[k] - l.z[i]) < CLEAR) { shut[i] = 1; break; }
+      if (shut.includes(1)) l.shut = shut;
+    }
+    if (!line) return;
+    for (const r of [...this.trips]) {
+      if (!r.lane.closed(r.s) || this.inSight(r.b.x, r.b.z) || this.wakeSeen(r)) continue;
+      for (let tries = 0; tries < 30; tries++) {
+        const s = this.rand() * r.lane.len, p = r.lane.spot(s, this.o);
+        if (r.lane.closed(s) || Math.hypot(p.x - this.px, p.z - this.pz) < 260 || this.inSight(p.x, p.z) || !this.trips.every(t => t === r || Math.hypot(t.b.x - p.x, t.b.z - p.z) > 45)) continue;
+        this.shift(r, r.b.kind, r.lane, s); break;
+      }
+    }
+  }
+  private course: object | null = null;
+
   /** Hands a boat over to somebody else who will steer it from now on, the patrol for one. The boat stays in `boats`; its trip and its wake leave the traffic, and another boat
    *  sets out somewhere out of sight in its place. False if it is not under way here. The caller takes it out of `boats`, and its track out of the wakes, when he is done with it. */
   take(b: Boat): boolean {
@@ -137,7 +177,7 @@ export class Traffic {
     const t = this.sea.t; this.n++;
     if (this.seen) { const jump = Math.hypot(px - this.px, pz - this.pz) > 12; if (jump) this.vx = this.vz = 0; else { this.vx = ease(this.vx, (px - this.px) / dt, 2.5, dt); this.vz = ease(this.vz, (pz - this.pz) / dt, 2.5, dt); } } this.px = px; this.pz = pz; this.seen = true;
     if (this.trips.length) { const m = this.trips.length, each = Math.max(1, Math.ceil(m / 30)); for (let i = 0; i < each; i++) this.think(this.trips[this.turn = (this.turn + 1) % m]); } // everybody decides about twice a second, by turns
-    if (this.lanes.length && this.n % 12 === 0) this.stage();
+    if (this.lanes.length && !this.course && this.n % 12 === 0) this.stage();
     if (this.n % 30 === 0) { let w = 0; for (const b of this.boats) if (b.track && (b.law || b.id >= 90000)) this.loose[w++] = b; this.loose.length = w; }
     for (const r of this.trips) this.go(r, dt, t); if (this.n % 10 === 1) this.wakesNear(t);
     this.rest(dt);
@@ -178,6 +218,11 @@ export class Traffic {
   /** Looks ahead along the lane and settles on a speed. */
   private think(r: Trip) {
     const { b, k, lane } = r, t = this.sea.t, me = this.trips.indexOf(r), V = r.knots * KNOT; let cruise = V; for (let q = 0; q < 5; q++) { const d = q * Math.max(8, b.speed * .9); cruise = Math.min(cruise, Math.sqrt(lane.limit(r.s + d) ** 2 + 2 * .9 * d)); } if (cruise > V) cruise = V;
+    // The course of a race is closed: stop two lengths short of it.
+    if (this.course && !lane.closed(r.s + k.len * .5)) {
+      const hold = k.plane ? .9 : .35, reach = 20 + b.speed * b.speed / (2 * hold);
+      for (let d = 0; d < reach; d += 6) if (lane.closed(r.s + k.len * .5 + d)) { cruise = Math.min(cruise, Math.sqrt(2 * hold * Math.max(0, d - 8))); break; }
+    }
     // Meeting another nearly head on: slowing down does not help, so both keep to the right, a little closer to the edge than they usually would.
     r.toOff = 0; { const C = Math.cos(b.yaw), S = Math.sin(b.yaw); for (const o of this.trips) { if (o === r || Math.abs(wrapPi(o.b.yaw - b.yaw)) < 2.1) continue; const dx = o.b.x - b.x, dz = o.b.z - b.z, f = dx * C + dz * S, a = dz * C - dx * S; if (f > -(k.len + o.k.len) * .6 && f < 200 && Math.abs(a) < 6 + (k.beam + o.k.beam) / 2 + Math.max(0, f) * .12) { r.toOff = Math.min(5, Math.min(lane.room(r.s), lane.room(r.s + 25), lane.room(r.s + 50)) + (k.rank > 6 ? 0 : lane.name === 'river' ? .5 : lane.name.startsWith('waterway') ? 0 : 1.2)); while (r.toOff > 0 && !this.aside(r, r.toOff)) r.toOff = Math.max(0, r.toOff - .6); break; } } }
     if (r.toOff !== r.off) { const C = Math.cos(b.yaw), S = Math.sin(b.yaw), side = Math.sign(r.toOff - r.off); for (const o of this.trips) { if (o === r) continue; const dx = o.b.x - b.x, dz = o.b.z - b.z, a = (dz * C - dx * S) * side; if (a > 0 && a < (k.beam + o.k.beam) / 2 + 4 + Math.abs(r.toOff - r.off) && Math.abs(dx * C + dz * S) < (k.len + o.k.len) / 2 + 5) { r.toOff = r.off; break; } } } // not into somebody alongside
@@ -191,8 +236,26 @@ export class Traffic {
       if (hit > AHEAD) { best = go; bestAt = 99; break; } if (hit > bestAt) { bestAt = hit; best = go; } }
     if (bestAt < 99) { let s = r.s, v = b.speed; for (let i = 0; i <= AHEAD; i++) { const p = lane.spot(s, this.o), off = r.toOff + (r.off - r.toOff) * Math.exp(-.8 * STEP * i); r.plan[3 * i] = p.x - Math.sin(p.yaw) * off; r.plan[3 * i + 1] = p.z + Math.cos(p.yaw) * off; r.plan[3 * i + 2] = p.yaw; v += clamp(Math.min(best, lane.limit(s)) - v, -SLOW * STEP, STEP); s += Math.max(0, v) * STEP; } }
     // A ski about to cut across the bow: ease off and give him room, as far as the lane has any.
-    if (k.len < 30 && b.speed > 2 && !r.toOff) { const C = Math.cos(b.yaw), S = Math.sin(b.yaw); for (let q = .4; q < 3.4; q += .5) { const x = this.px + this.vx * q - b.x - C * b.speed * q, z = this.pz + this.vz * q - b.z - S * b.speed * q, f = x * C + z * S, a = z * C - x * S; if (Math.abs(a) < k.beam / 2 + 5 && f > -k.len * .4 && f < k.len / 2 + 7 + b.speed * .5 && Math.hypot(this.vx, this.vz) > 1) { best = Math.min(best, b.speed * .45); const side = r.off ? Math.sign(r.off) : a > 0 ? -1 : 1; r.toOff = side * Math.min(3.5, lane.room(r.s), lane.room(r.s + 25), lane.room(r.s + 50)); break; } } }
+    if (k.len < 30 && b.speed > 2 && !r.toOff) {
+      let a = this.cuts(b, k, this.px, this.pz, this.vx, this.vz);
+      for (const o of this.riders) if (!a) a = this.cuts(b, k, o.x, o.z, o.vx, o.vz);
+      if (a) {
+        best = Math.min(best, b.speed * .45);
+        r.toOff = (r.off ? Math.sign(r.off) : a > 0 ? -1 : 1) * Math.min(3.5, lane.room(r.s), lane.room(r.s + 25), lane.room(r.s + 50));
+      }
+    }
     r.want = best; r.planned = t;
+  }
+
+  /** Will a ski that goes on like this cross close in front of the boat within three seconds? How far to the boat's right it is then (below 0: left); 0 if it will not. */
+  private cuts(b: Boat, k: Kind, x: number, z: number, vx: number, vz: number) {
+    const C = Math.cos(b.yaw), S = Math.sin(b.yaw), ahead = k.len / 2 + 7 + b.speed * .5;
+    if (Math.abs(x - b.x) > 160 || Math.abs(z - b.z) > 160 || Math.hypot(vx, vz) < 1) return 0;
+    for (let q = .4; q < 3.4; q += .5) {
+      const dx = x + vx * q - b.x - C * b.speed * q, dz = z + vz * q - b.z - S * b.speed * q, f = dx * C + dz * S, a = dz * C - dx * S;
+      if (Math.abs(a) < k.beam / 2 + 5 && f > -k.len * .4 && f < ahead) return a || .01;
+    }
+    return 0;
   }
 
   // ---- keeping life near the player ----
@@ -218,8 +281,19 @@ export class Traffic {
     for (let a = 0; a < L && tried < 70; a++) { const l = this.lanes[(first + a) % L]; for (let i = (this.rand() * 5) | 0; i < l.n && tried < 70; i += 5) { const x = l.x[i], z = l.z[i], dx = x - this.px, dz = z - this.pz; if (dx > most || dx < -most || dz > most || dz < -most || dx * dx + dz * dz < 130 * 130) continue; // every spot on every lane that is near enough
       const name = l.kinds[(this.rand() * l.kinds.length) | 0], K = KINDS[name]; if (K.rank >= 6) continue; tried++; const s = l.at[i], v = Math.min(l.limit(s), K.knots * KNOT), m = jam ? 1 : this.meets(l, s, v, V); if (!m || m >= best || this.inSight(x, z) || !this.trips.every(q => q === spare || Math.hypot(q.b.x - x, q.b.z - z) > 45 + (q.k.len + K.len) / 2)) continue; best = m; lane = l; at = s; kind = name; } }
     if (!lane) { const K = KINDS[kind = CROSS[(this.rand() * CROSS.length) | 0]], own = this.across(K, kind, V); if (!own) return; lane = own.lane; at = own.s; }
-    const r = spare, b = r.b, k = KINDS[kind], tracks = this.sea.wakes.tracks, i = tracks.indexOf(r.track); if (i >= 0) tracks.splice(i, 1); this.moved++;
-    b.kind = kind; b.len = k.len; b.beam = k.beam; b.id = this.id++; r.k = k; r.lane = lane; r.s = at; r.knots = this.pace(kind); r.off = r.toOff = r.still = r.back = 0; r.trim = r.yawRate = r.vy = r.vp = r.vr = 0; r.h.fill(0); r.track.amp = k.amp; r.track.lam = k.lam; r.track.beam = k.beam; const p = lane.spot(at, this.o); b.x = p.x; b.z = p.z; b.yaw = p.yaw; b.speed = Math.min(lane.limit(at), r.knots * KNOT); this.wakeSoFar(r, true); this.think(r); if (r.want < b.speed * .6) r.still = 99; // it would have to brake at once: somewhere else, then
+    this.shift(spare, kind, lane, at);
+    if (spare.want < spare.b.speed * .6) spare.still = 99;             // it would have to brake at once: somewhere else, then
+  }
+  /** Takes a boat off the water and puts one of that kind down somewhere else, on its way, with the wake it would have left there. */
+  private shift(r: Trip, kind: string, lane: Lane, at: number) {
+    const b = r.b, k = KINDS[kind], tracks = this.sea.wakes.tracks, i = tracks.indexOf(r.track), p = lane.spot(at, this.o);
+    if (i >= 0) tracks.splice(i, 1);
+    this.moved++;
+    b.kind = kind; b.len = k.len; b.beam = k.beam; b.id = this.id++; b.x = p.x; b.z = p.z; b.yaw = p.yaw;
+    r.k = k; r.lane = lane; r.s = at; r.knots = this.pace(kind); b.speed = Math.min(lane.limit(at), r.knots * KNOT);
+    r.off = r.toOff = r.still = r.back = r.trim = r.yawRate = r.vy = r.vp = r.vr = 0; r.h.fill(0);
+    r.track.amp = k.amp; r.track.lam = k.lam; r.track.beam = k.beam;
+    this.wakeSoFar(r, true); this.think(r);
   }
   /** Is there room here for a boat this size: water, and nothing standing, lying or spanning in it? */
   private roomy(x: number, z: number, k: Kind) {

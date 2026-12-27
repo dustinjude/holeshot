@@ -123,10 +123,11 @@ export function makeBoats(): BoatsPart {
     known.delete(s.b); seen[i] = seen[seen.length - 1]; seen.pop();
   };
 
-  /** Which model to draw for a thing so long at such a distance: 0 near, 1 middle, 2 far. A little reluctant to change its mind, so that nothing flickers between two. */
+  /** Which model to draw for a thing so long at such a distance: 0 near, 1 middle, 2 far. A little reluctant to change its mind, so that nothing flickers between two.
+   *  Boats in a dock lie so close together that they get their fine model later. */
   let lens = 1;
-  const weight = (len: number, d: number, now: number) => {
-    const s = d / (len + 6) * lens, near = 2.6 * (now === 0 ? 1.12 : 1), mid = 11 * (now === 0 || now === 1 ? 1.1 : 1);
+  const weight = (len: number, d: number, now: number, lying: boolean) => {
+    const s = d / (len + 6) * lens, near = (lying ? 1.4 : 2) * (now === 0 ? 1.12 : 1), mid = (lying ? 6.5 : 9) * (now === 0 || now === 1 ? 1.1 : 1);
     return s < near ? 0 : s < mid ? 1 : 2;
   };
 
@@ -134,12 +135,13 @@ export function makeBoats(): BoatsPart {
   function boat(s: Seen, v: View, night: number) {
     const b = s.b, cam = v.cam.position, d = Math.hypot(b.x - cam.x, b.z - cam.z), mesh = s.large ? big! : small!;
     const far = (b.len > 100 ? 1e9 : b.kind === 'sail' ? 1900 : 520 + b.len * 70) * (s.now === HIDE ? 1 : 1.05);
-    const want = d > far ? HIDE : weight(b.len > 100 ? b.len * .42 : b.len, d, s.now), law = b.law === true;
+    const want = d > far ? HIDE : weight(b.len > 100 ? b.len * .42 : b.len, d, s.now, !b.track && b.len < 100), law = b.law === true;
     if (want !== s.now) {
       if (want === HIDE) mesh.setVisibleAt(s.at, false);
       else {
         mesh.setGeometryIdAt(s.at, shapes[s.large ? 1 : 0].get(modelOf(s) + ':' + want)!);
-        if (s.now === HIDE) { mesh.setVisibleAt(s.at, true); s.fade = v.frame < 3 ? 1 : 0; s.law = law; paint(s); }
+        if (s.now === HIDE) { mesh.setVisibleAt(s.at, true); s.fade = v.frame < 3 || d < far * .7 ? 1 : 0;   // already near: the player was put here, so it is simply there
+          s.law = law; paint(s); }
       }
       s.now = want;
     }

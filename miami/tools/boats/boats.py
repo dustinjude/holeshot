@@ -48,7 +48,8 @@ def stripe(H, M, y0, y1, t0, t1, n, mat, col, tint=0, out=.012):
 def house(plan0, plan1, y0, y1, M, mat, col=WHITE, tint=0, top=None, r=0):
     """Walls between two outlines with the same number of corners, one above the other, and a roof."""
     n = len(plan0); lo = [(x, y0 if not callable(y0) else y0(x, z), z) for x, z in plan0]; hi = [(x, y1 if not callable(y1) else y1(x, z), z) for x, z in plan1]
-    M.add(lo + hi, [[i, n + i, n + (i + 1) % n, (i + 1) % n] for i in range(n)], mat, col, tint)
+    turn = 1 if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(plan0, plan0[1:] + plan0[:1])) > 0 else -1          # which way round the outline runs, so that the walls face out
+    M.add(lo + hi, [[i, n + i, n + (i + 1) % n, (i + 1) % n][::turn] for i in range(n)], mat, col, tint, sure=True)
     if top: M.add(hi, tri2(hi), *top)
 def oblong(x0, x1, w0, w1, nose=.5, n=5, sq=2.4):
     """An outline for a deckhouse: square at the back (x0, half width w0), rounded at the front (x1, half width w1 where the rounding starts)."""
@@ -81,7 +82,7 @@ def console(q, patrol=False):
             for t in (.1, .52, .86): x, y, z = H.sheer(t); M.tube([(x - .11, y + .05, g * (z - .13)), (x + .11, y + .05, g * (z - .13))], .013, n=4, caps=True); M.box((x, y + .025, g * (z - .13)), (.07, .05, .03), STEEL, CHROME)
             for t in (.2, .3, .42): x, y, z = H.sheer(t); M.tube([(x, y + .016, g * (z - .12)), (x - .03, y + .022, g * (z - .12))], .034, STEEL, CHROME, 7, caps=True)
     # bow: a raised deck and a U of cushions
-    k = [i for i in range(len(ring)) if ring[i][0] > 2.35]; R = [(inn[i][0], sole + .36, min(inn[i][2] * .97, H.inside(inn[i][0], sole + .36)[1])) for i in k if H.inside(inn[i][0], sole + .36)[1] > .02]; M.grid([[(x, sole + .36, -z), (x, sole + .36, 0), (x, sole + .36, z)] for x, y, z in R], DECK, (222, 220, 212), flip=True); x, _, z = R[0]; M.add([(x, sole, -z), (x, sole, z), (x, sole + .36, z), (x, sole + .36, -z)], [[0, 1, 2, 3]], GEL, WHITE, 0, True)
+    k = [i for i in range(len(ring)) if ring[i][0] > 2.35]; R = [(inn[i][0], sole + .36, min(inn[i][2] * .97, H.inside(inn[i][0], sole + .36)[1])) for i in k if H.inside(inn[i][0], sole + .36)[1] > .02]; M.grid([[(x, sole + .36, -z), (x, sole + .36, 0), (x, sole + .36, z)] for x, y, z in R], DECK, (222, 220, 212), flip=True); x, _, z = R[0]; w = min(z, H.inside(x, sole)[1]); M.add([(x, sole, -w), (x, sole, w), (x, sole + .36, z), (x, sole + .36, -z)], [[0, 1, 2, 3]], GEL, WHITE, 0, True)
     seat = CREAM if not patrol else (70, 74, 80)
     if q == 0 and not patrol:
         for g in (1, -1): M.grid([[(x - .02, sole + .47, g * max(.0, z - .62 if z > .66 else .04)), (x - .02, sole + .48, g * max(.02, z - .02))] for x, y, z in R[:-1]], VINYL, seat, flip=g > 0); M.grid([[(x - .02, sole + .36, g * max(.0, z - .62 if z > .66 else .04)), (x - .02, sole + .47, g * max(.0, z - .62 if z > .66 else .04))] for x, y, z in R[:-1]], VINYL, seat, flip=g < 0); xx, _, zz = R[0]; cushion(M, (xx - .01, sole + .42, g * (zz - .32)), (.1, .12, .62), 0, seat, .03)
@@ -161,7 +162,7 @@ def pontoon(q):
     sofa(1.3, 3.2, .86, 1); sofa(.6, 3.2, -.86, -1); sofa(-3.2, -1.7, -.86, -1); cushion(M, (-3.0, dk + .45, .86), (.7, .12, .6), q, CREAM); cushion(M, (-3.0, dk + .2, .86), (.7, .4, .6), q, WHITE); M.box((-.15, dk + .5, .78), (.55, 1.0, .8), GEL, WHITE, 0, r=.06 if q == 0 else 0, taper=(.8, .95)); cushion(M, (-1.0, dk + .58, .72), (.5, .14, .5), q, CREAM); cushion(M, (-1.26, dk + .9, .72), (.12, .55, .5), q, CREAM); M.tube([(-1.0, dk, .72), (-1.0, dk + .5, .72)], .05); wheel(M, (-.5, dk + .95, .76), .17, q)
     A = [[(x, dk + 2.12 + .1 * (1 - (z / 1.2) ** 2) - .03 * ((x + .5) / 1.6) ** 2, z) for z in np.linspace(-1.2, 1.2, 7 if q == 0 else 3)] for x in np.linspace(-2.2, 1.1, 6 if q == 0 else 3)]; M.grid(A, CLOTH, (240, 240, 240), 2, double=True)
     for g in (1, -1):
-        for x in (-2.2, -.55, 1.1): M.tube([(-.55 + (x + .55) * .15, dk + .74, g * 1.22), (x, dk + 2.12, g * 1.2)], .017, n=4)
+        for x in (-2.2, -.55, 1.1): M.tube([(-.55 + (x + .55) * .15, dk + .74, g * 1.22), (x * .985, dk + 2.07, g * 1.17)], .017, n=4)
     outboard(M, -3.72, 0, q, (36, 38, 42), top=1.38, s=.95); lamp(M, (-2.2, dk + 2.3, 0), .05, (255, 244, 220)); return M
 
 def cruiser(q):
@@ -205,7 +206,7 @@ def fisher(q):
     """A sport-fishing yacht of 19 m: high flared bow, low cockpit, dark glass, a flying bridge, a tower of pipe and two long outriggers."""
     M = Mesh(); H = Hull(18.6, 5.7, 1.05, 1.35, 3.1, 2.8, chine=.84, chy=(-.02, .5), full=2.7, fine=1.7, mid=.34, flare=1.25, sag=.12); H.build(M, [30, 12, 5][q], [7, 3, 2][q], [2, 1, 1][q], tint=1, rub=(.06, .1, STEEL, CHROME) if q == 0 else None); sole = .82
     cab = oblong(-3.6, 5.2, 2.15, 2.05, 3.4, 7 if q == 0 else 3, 2.0); cab1 = oblong(-3.6, 3.6, 1.98, 1.88, 2.8, 7 if q == 0 else 3, 2.0); fly = oblong(-4.6, 2.2, 2.1, 1.95, 1.7, 6 if q == 0 else 3, 2.4)
-    dk = lambda x, z: H.sheer_y((x + 9.3) / 18.6) - .02
+    dk = lambda x, z: sole if x < -3.3 else H.sheer_y((x + 9.3) / 18.6) - .02          # the back wall stands on the cockpit floor, a step below the side decks
     if q == 2:
         H.deck(M, .3, 1, GEL, WHITE, n=4, m=1, crown=.1); H.deck(M, 0, .3, TEAK, TAN, n=1, m=1, crown=0, y=sole); house(cab, cab1, 1.7, 3.62, M, GEL, WHITE); band(M, [(lerp(a[0], b[0], .5), lerp(a[1], b[1], .5)) for a, b in zip(cab, cab1)], 2.75, 3.4, .06, skip=lambda i, a, b: a[0] < -3 and b[0] < -3); M.slab(fly, 3.6, 4.3, GEL, WHITE); M.box((-1.2, 6.1, 0), (3.6, .1, 3.0), GEL, WHITE)
         for g in (1, -1): M.tube([(-2.6, 4.2, g * 1.3), (-2.2, 6.1, g * 1.2)], .05, n=3); M.tube([(-.2, 3.8, g * 1.9), (-5.5, 8.2, g * 3.6)], .04, n=3)
@@ -306,13 +307,15 @@ def yacht(q):
 
 def tour(q):
     """A flat two-deck sightseeing boat, glass below, benches in the sun above."""
-    M = Mesh(); H = Hull(24.4, 7.4, .95, 1.55, 2.25, 1.5, chine=.93, chy=(.05, .3), full=4.2, fine=3.0, mid=.6, flare=.35, stern=.97); H.build(M, [22, 9, 4][q], [4, 2, 1][q], [2, 1, 1][q], tint=1, rub=(.09, .16, RUBBER, (40, 42, 46)) if q == 0 else None); D = (20, 27, 33); H.deck(M, 0, 1, DECK, (190, 192, 190), n=8 if q == 0 else 2, m=1, crown=0, y=1.45)
+    M = Mesh(); H = Hull(24.4, 7.4, .95, 1.55, 2.25, 1.5, chine=.93, chy=(.05, .3), full=4.2, fine=3.0, mid=.6, flare=.35, stern=.97); H.build(M, [22, 9, 4][q], [4, 2, 1][q], [2, 1, 1][q], tint=1, rub=(.09, .16, RUBBER, (40, 42, 46)) if q == 0 else None); D = (20, 27, 33)
+    E = [(x, max(1.45, H.inside(x, 1.45)[0]), min(z, H.inside(x, 1.45)[1])) for x, y, z in [H.sheer(t) for t in np.linspace(0, 1, [15, 8, 5][q])]]     # the main deck, as wide as the hull is at that height
+    M.grid([[(x, y, -z), (x, y, 0), (x, y, z)] for x, y, z in E], DECK, (190, 192, 190), flip=True)
     P = [H.sheer(t) for t in np.linspace(.8, 1, 9 if q == 0 else 3)]
     lo = oblong(-11.2, 8.0, 3.3, 3.3, 1.6, 5 if q < 2 else 2, 2.8); house(lo, lo, 1.45, 4.35, M, GEL, WHITE, 0); y0, y1 = 2.3, 3.75; o = inset(lo, -.03 if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(lo, lo[1:] + lo[:1])) > 0 else .03); n = len(o)
     for i in range(n):
         a, b = o[i], o[(i + 1) % n]; l = hypot(b[0] - a[0], b[1] - a[1]); k = max(1, round(l / 1.7)) if q == 0 else 1
         for j in range(k): u0, u1 = (j + (.04 if k > 1 else 0)) / k, (j + (.96 if k > 1 else 1)) / k; f = lambda u: (lerp(a[0], b[0], u), lerp(a[1], b[1], u)); s, t = f(u0), f(u1); pane(M, (s[0], y0, s[1]), (t[0], y0, t[1]), (t[0], y1, t[1]), (s[0], y1, s[1]), col=D)
-    stripe(H, M, .55, .78, .02, .97, 14 if q == 0 else 4, GEL, (20, 90, 140), 2); up = oblong(-11.9, 8.7, 3.62, 3.62, 1.8, 5 if q < 2 else 2, 2.8); M.slab(up, 4.35, 4.52, GEL, WHITE, 0, r=.05 if q == 0 else 0, top=(DECK, (150, 170, 178), 0))
+    stripe(H, M, .55, .78, .02, .80, 22 if q == 0 else 4, GEL, (20, 90, 140), 2, out=.05); up = oblong(-11.9, 8.7, 3.62, 3.62, 1.8, 5 if q < 2 else 2, 2.8); M.slab(up, 4.35, 4.52, GEL, WHITE, 0, r=.05 if q == 0 else 0, top=(DECK, (150, 170, 178), 0))
     ed = [(x * .985, 4.52, z * .97) for x, z in up]; ed.append(ed[0]); fine = [tuple(np.array(a) + (np.array(b) - np.array(a)) * i / m) for a, b in zip(ed, ed[1:]) for m in [max(1, round(np.linalg.norm(np.array(b) - np.array(a)) / 1.6))] for i in range(m)] + [ed[0]]; rail(M, fine, 1.05, q, .025, 1, (236, 238, 238), True)
     if q < 2:
         for h in ((.35, .7) if q == 0 else ()): M.tube([(x, y + h, z) for x, y, z in fine], .014, STEEL, (236, 238, 238), 3)

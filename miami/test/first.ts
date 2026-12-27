@@ -21,8 +21,8 @@ for (const [name, feel] of Object.entries(FEELS))
       const turn = wrapPi(Math.atan2(a.z - me.z, a.x - me.x) - me.yaw);
       me.hits.length = 0; sea.step(me.x, me.z, [me.press()]); traffic.tick(TICK, me.x, me.z);
       me.tick(TICK, { steer: clamp(turn * 2.2, -1, 1), throttle: hold, brake: 0, weight: 0 });
-      bump([me], traffic.boats, []);
-      for (const h of me.hits) { if (h.kind === 'boat') boats++; else if (h.kind === 'wall' || h.kind === 'dock' || h.kind === 'beach') solid++; }
+      bump([me], traffic.boats, traffic.marks);
+      for (const h of me.hits) { if (h.kind === 'boat') boats++; else if (h.kind === 'wall' || h.kind === 'dock' || h.kind === 'beach' || h.kind === 'buoy') solid++; }
     }
     check(`${name}, throttle ${hold}: reaches the crew`, i === FIRST.length && !solid, `${t.toFixed(0)} s, ${boats} knocks against boats`);
   }

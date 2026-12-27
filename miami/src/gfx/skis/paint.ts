@@ -70,7 +70,8 @@ export function paint(mask: THREE.Texture, relief: THREE.Texture, l: Look): Pain
     uHinge: { value: fill(new THREE.Vector3(), FIT.nozzle.pivot) },
   };
   const m = dress(
-    new THREE.MeshPhysicalMaterial({ vertexColors: true, normalMap: relief, metalness: 1, roughness: 1, clearcoat: 1, clearcoatRoughness: 0.045 }),
+    // Both sides: the parts of the hull only touch, and through the hairlines between them the bright water showed as a row of dots.
+    new THREE.MeshPhysicalMaterial({ vertexColors: true, normalMap: relief, metalness: 1, roughness: 1, clearcoat: 1, clearcoatRoughness: 0.045, side: THREE.DoubleSide }),
     function ski(s) {
       Object.assign(s.uniforms, own);
       s.vertexShader = s.vertexShader

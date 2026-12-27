@@ -96,6 +96,9 @@ vec3 haze(vec3 c,vec3 w){
 
 /** Makes one of the library's own materials sit in the same air, city shadow and near shadow as everything else. Call it once a material, before it is first drawn.
  *  The library's own shadows are switched off: a material that is not dressed gets none. What casts one is still up to `castShadow`. */
+// At the edge of a shape the library works out a slope that already leans away, and mirrors the sky there at full strength: against the sun every edge became a row of bright
+// dots. Such slopes are eased back toward the eye.
+const EDGE = '{ vec3 e=normalize(vViewPosition); normal=normalize(normal+e*max(0.,.24-dot(normal,e))); }';
 export function dress<T extends THREE.Material>(m: T, more?: (s: THREE.WebGLProgramParametersWithUniforms) => void): T {
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, U);
@@ -105,7 +108,8 @@ export function dress<T extends THREE.Material>(m: T, more?: (s: THREE.WebGLProg
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWorldAt;\n' + COMMON).replace('#include <lights_fragment_begin>',
       '#include <lights_fragment_begin>\n{ vec3 gN=inverseTransformDirection(normal,viewMatrix); float p=sunPast(vWorldAt,gN)*sunNear(vWorldAt,gN);' +
       ' reflectedLight.directDiffuse*=p; reflectedLight.directSpecular*=p; }')
-      .replace('#include <opaque_fragment>', '#include <opaque_fragment>\ngl_FragColor.rgb=haze(gl_FragColor.rgb,vWorldAt);');
+      .replace('#include <clearcoat_normal_fragment_begin>', EDGE + '\n#include <clearcoat_normal_fragment_begin>')
+      .replace('#include <opaque_fragment>', '#include <opaque_fragment>\ngl_FragColor.rgb=haze(min(gl_FragColor.rgb,vec3(4.)),vWorldAt);');
     more?.(s);
   };
   m.customProgramCacheKey = () => 'dress' + (more ? more.toString() : ''); return m;

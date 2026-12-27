@@ -59,9 +59,11 @@ const common = { side: THREE.DoubleSide, depthTest: false, depthWrite: false, tr
 const dynamic = (n: number, k: number) => { const a = new THREE.BufferAttribute(new Float32Array(n * k), k); a.setUsage(THREE.DynamicDrawUsage); return a; };
 
 export class WakeMap {
-  readonly rt = new THREE.WebGLRenderTarget(WM.px, WM.px, { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false });
-  readonly near = new THREE.WebGLRenderTarget(WM.nearPx, WM.nearPx, { format: THREE.RGFormat, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter,
-    depthBuffer: false });
+  // Both keep smaller copies of themselves, so that wakes and foam far off lie still and do not sparkle.
+  readonly rt = new THREE.WebGLRenderTarget(WM.px, WM.px, { type: THREE.HalfFloatType, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: true,
+    anisotropy: 4, depthBuffer: false });
+  readonly near = new THREE.WebGLRenderTarget(WM.nearPx, WM.nearPx, { format: THREE.RGFormat, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: true,
+    anisotropy: 4, depthBuffer: false });
   readonly at = new THREE.Vector4(0, 0, WM.size, 0);
   readonly nearAt = new THREE.Vector4(0, 0, WM.near, 0);
   /** The tile of foam, once it has loaded. */
@@ -214,8 +216,12 @@ export class WakeMap {
       this.fixed = this.n;
     }
     this.n = this.fixed;
-    for (const b of v.boats) { if (Math.hypot(b.x - X, b.z - Z) > R + b.len) continue; this.stamp(b.x, b.z, Math.cos(b.yaw), Math.sin(b.yaw), -b.len * .5 - 1.4,
-      b.len * .5 + 1.4, -b.beam * .5 - 1.4, b.beam * .5 + 1.4, b.len * .48, b.beam * .47, 2, Math.min(1, .3 + b.speed * .1), b.id); }
+    for (const b of v.boats) {
+      if (Math.hypot(b.x - X, b.z - Z) > R + b.len) continue;
+      // A fast boat touches the water only behind its bow.
+      const plane = b.speed > 6.5 && b.len < 24, off = plane ? -.14 * b.len : 0, h = b.len * (plane ? .36 : .48), c = Math.cos(b.yaw), s = Math.sin(b.yaw);
+      this.stamp(b.x + c * off, b.z + s * off, c, s, -h - 1.4, h + 1.4, -b.beam * .5 - 1.4, b.beam * .5 + 1.4, h, b.beam * (plane ? .41 : .47), 2, Math.min(1, .3 + b.speed * .1), b.id);
+    }
     for (let i = 0; i < Math.min(SKIS, v.skis.length); i++) { const c = v.skis[i].craft; if (c.air > .05) continue;
       this.stamp(c.x, c.z, Math.cos(c.yaw), Math.sin(c.yaw), -2.4, 2.2, -1.2, 1.2, 1.45, .40, 2, Math.min(.95, .22 + Math.abs(c.speed) * .06), i * 1.7); }
     for (const s of this.splashes) { const age = v.t - s.t; if (age < 0 || age > 11) continue; const r = .9 + 2.1 * s.f;

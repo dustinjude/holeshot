@@ -346,8 +346,9 @@ export function makeSpray(sea: Sea, world: World): Part {
     const v = b.speed, L = b.len, B = b.beam, quick = v > 6.5 && L < 24, k = d < 45 ? 1 : d < 130 ? .45 : .16, c = cos(b.yaw), s = sin(b.yaw); X = b.x; Z = b.z;
       VX = c * v; VZ = s * v; YAW = b.yaw; TURN = 0; C = c; S = s; const rate = v * .6 / 3.4, run = ((boatRun.get(b.id) ?? random() * 50) + rate * DT) % 4096;
       boatRun.set(b.id, run);
-    const f = quick ? .27 : .455, e = quick ? -.10 : .16, y = seaY(X + c * f * L, Z + s * f * L), y1 = seaY(X + c * e * L, Z + s * e * L),
-      w0 = quick ? B * .40 : B * .10, w1 = quick ? B * .5 : B * .44, up = quick ? 1.5 + v * .24 : .9 + v * .30, wide = quick ? 1.6 + v * .30 : .8 + v * .30,
+    // Where the water meets the hull: measured on the models, a planing boat rides on the part behind .22 of its length.
+    const f = quick ? .22 : .31, e = quick ? -.25 : 0, y = seaY(X + c * f * L, Z + s * f * L), y1 = seaY(X + c * e * L, Z + s * e * L),
+      w0 = B * .05, w1 = quick ? B * .35 : B * .38, up = quick ? 1.5 + v * .24 : .9 + v * .30, wide = quick ? 1.6 + v * .30 : .8 + v * .30,
       life = quick ? .75 : .8;
     for (let R = -1; R < 2; R += 2) { const o = slot(); if (o >= 0) sheet(sd, o, f * L, y + .02, R * w0, e * L, y1 + .02, R * w1, 0, life, v * .55, up * .9,
       R * wide * .8, v * .5, up * .7, R * wide * .9, 0, R * wide * .2, up * .4, clamp(.45 + v * .045, 0, 1), .6, (b.id * .137 + R * .2) % 1 + 1, 9, 0, run, rate,

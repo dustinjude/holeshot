@@ -10,15 +10,18 @@ import { clock } from '../src/game/lap.ts';
 import { COURSES } from '../src/game/courses.ts';
 import { Crew, type Cue } from '../src/game/crew.ts';
 import { Pilot, skill } from '../src/game/pilot.ts';
+import { Traffic } from '../src/core/traffic.ts';
 
 const { world, sea } = await load();
 const NAMES = ['Ann', 'Ben', 'Cat', 'Dan', 'Eve'], NONE: Controls = { steer: 0, throttle: 0, brake: 0, weight: 0 };
 
-/** Six skis on some water, and a way to run races on it. */
+/** Six skis on some water, and a way to run races on it. The real water comes with the day's boats and the posts that mark the channels. */
 function setup(water: Sea, real: boolean) {
+  const bay = real ? new Traffic(water, world) : null, boats = bay?.boats ?? [], posts = bay?.marks ?? [];
+  bay?.fill();
   const me = new Ski(water, world), others: { ski: Ski; hands: (s: Ski, dt: number) => Controls; rest: boolean }[] = [];
   const crew = new Crew({
-    me, boats: [],
+    me, boats,
     add: (_, hands) => { const ski = new Ski(water, world); others.push({ ski, hands, rest: false }); return ski; },
     rest: (s, on) => { for (const o of others) if (o.ski === s) o.rest = on; },
   }, COURSES[0], NAMES);
@@ -27,18 +30,19 @@ function setup(water: Sea, real: boolean) {
 
   /** One race: the bot squeezes the throttle `react` seconds after the green (below zero: too early) and rides at `pace`. */
   function race(seed: number, pace: number, react = .25) {
-    const floats = crew.buoys.map(b => ({ x: b.x, z: b.z, r: .5, kind: 'buoy' as const }));
+    const floats = [...crew.buoys.map(b => ({ x: b.x, z: b.z, r: .5, kind: 'buoy' as const })), ...posts], hits: Record<string, number> = {};
     crew.grid(seed);
     const bot = new Pilot(crew.line, skill(pace, () => .5), seed), cues: Cue[] = [], from = [me.x, me.z];
     let when = 1e9, after = 0, air = 0, crawl = 0;
-    bot.find(me.x, me.z);
+    bot.find(me.x, me.z); bay?.clear(crew.line);
     for (let i = 0; i < 60 * 330 && after < 6; i++) {
-      if (real) water.step(me.x, me.z, all.map(s => s.press())); else (water as unknown as { t: number }).t += TICK;
+      if (real) { water.step(me.x, me.z, all.map(s => s.press())); bay!.riders = all.slice(1); bay!.tick(TICK, me.x, me.z); } else (water as unknown as { t: number }).t += TICK;
       for (const s of all) s.hits.length = 0;
-      const c = crew.t > react ? bot.drive(me, all, [], TICK) : NONE;
+      const c = crew.t > react ? bot.drive(me, all, boats, TICK) : NONE;
       me.tick(TICK, c);
       for (const o of others) if (!o.rest) o.ski.tick(TICK, o.hands(o.ski, TICK));
-      bump(all, [], floats);
+      bump(all, boats, floats);
+      for (const s of all) for (const h of s.hits) if (h.kind !== 'stuff' && h.kind !== 'ski') hits[h.kind] = (hits[h.kind] ?? 0) + 1;
       const now = crew.tick(TICK, c.throttle);
       cues.push(...now);
       if (crew.state === 'line' && crew.t < 0 && Math.hypot(me.x - from[0], me.z - from[1]) > .5) throw new Error('left the line before the green');
@@ -47,7 +51,7 @@ function setup(water: Sea, real: boolean) {
       if (when < 1e9) after += TICK;
       if (now.some(q => q.kind === 'left')) break;
     }
-    return { cues, when, rows, air, crawl };
+    return { cues, when, rows, air, crawl, hits };
   }
   return { crew, race, me, others };
 }
@@ -102,7 +106,7 @@ far.crew.course(long); far.crew.pace = .5;
 const o = far.race(9, .5);
 table(o.rows);
 console.log('  ' + o.cues.map(told).join(' '));
-console.log(`  in the air ${o.air.toFixed(1)} s each, crawling ${o.crawl.toFixed(1)} s each`);
+console.log(`  in the air ${o.air.toFixed(1)} s each, crawling ${o.crawl.toFixed(1)} s each, hits ${JSON.stringify(o.hits)}`);
 check('out to the ocean and back: everybody gets round', has(o.cues, 'finish') === 1 && o.rows.every(r => r.gap < 60), clock(o.when));
 check('nobody misses more than one buoy', o.rows.every(r => r.late <= 3), o.rows.map(r => r.late).join(' '));
 check('nobody is stuck for long', o.crawl < 8, o.crawl.toFixed(1));

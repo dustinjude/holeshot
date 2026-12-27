@@ -122,7 +122,7 @@ export class Pilot {
     // Nobody rides the same line twice: the aim wanders a little, less for the good ones.
     if (this.r() < dt * .7) this.drift = (this.r() - .5) * 3.4 * (1.25 - this.skill.sharp);
     let wide = 9;
-    let want = this.lane * (1.2 - this.skill.sharp) + this.drift, lift = 1;
+    let want = this.lane * (1.2 - this.skill.sharp) + this.drift, lift = 1, back = false;
     const hc = Math.cos(me.yaw), hs = Math.sin(me.yaw);
     for (const o of others) {
       if (o === me) continue;
@@ -135,10 +135,17 @@ export class Pilot {
       if (f > 1.5 && f < 7 && closing > 2 && Math.abs(q) < 1.2) lift = Math.min(lift, .35);
     }
     for (const b of boats) {
-      const dx = b.x - me.x, dz = b.z - me.z, f = dx * hc + dz * hs, q = -dx * hs + dz * hc, reach = b.len * .5 + 6 + V * 1.6;
-      if (f < -b.len || f > reach || Math.abs(q) > b.len * .5 + 8) continue;
-      const over = b.len * .4 + b.beam * .5 + 3 - Math.abs(q);
-      if (over > 0) { want += (q > 0 ? -1 : 1) * over * 1.3; wide = 22; if (f < 12 + V * .6 && Math.abs(q) < b.beam) lift = Math.min(lift, .2); }
+      const dx = b.x - me.x, dz = b.z - me.z, f = dx * hc + dz * hs;
+      if (f < -b.len || f > b.len + 6 + V * 3.6) continue;
+      // How the boat lies to the way the ski goes: how much room it takes up along that way and across it, and how it moves in both.
+      const c = Math.cos(b.yaw - me.yaw), n = Math.sin(b.yaw - me.yaw), along = (Math.abs(c) * b.len + Math.abs(n) * b.beam) / 2, across = (Math.abs(n) * b.len + Math.abs(c) * b.beam) / 2;
+      const gap = f - along - 1.5;
+      if (gap > V * 3 || f + along < -3) continue;
+      const now = -dx * hs + dz * hc, when = clamp(gap / Math.max(3, V - b.speed * c), 0, 3.4), q = now + b.speed * n * when, over = across + 3.4 - Math.abs(q);
+      if (over <= 0) continue;
+      want += (q > 0 ? -1 : 1) * over * 1.35; wide = 22;
+      // Right behind it: wait. Beside it and not yet past its middle: drop back and go round the stern, or the two would run on side by side for ever.
+      if (gap > 0) { if (gap < 5 + V * .45 && Math.abs(q) < across + .8) lift = Math.min(lift, .2); } else if (f > 0) back = true;
     }
     this.side = ease(this.side, clamp(want, -wide, wide), 3.2, dt);
 
@@ -164,6 +171,7 @@ export class Pilot {
     const over = me.speed - v, turning = Math.abs(turn) > .012 || Math.abs(this.aim) > .3;
     c.throttle = Math.min(lift, over > .4 ? (turning ? .3 : over > 2 ? 0 : .35) : this.skill.gas * Math.min(1, this.push + .02));
     c.brake = over > 1.5 ? clamp((over - 1.5) / 4, 0, turning ? .4 : .9) : 0;
+    if (back) { c.throttle = Math.min(c.throttle, .15); c.brake = Math.max(c.brake, .6); }
     // Weight back over a crest, forward to bite into a bend.
     c.weight = me.air > .1 ? clamp(-(me.pitch - .1) * 2, -.6, .6) : Math.abs(this.aim) > .7 && me.speed > 12 ? .25 : 0;
     return c;

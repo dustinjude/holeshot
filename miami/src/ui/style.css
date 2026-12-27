@@ -42,7 +42,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--sun); outli
 #say { position: absolute; left: 20px; right: 20px; top: calc(var(--top) + 118px); text-align: center; }
 #say p { font: italic 750 34px/1.02 Narrow, sans-serif; opacity: 0; transform: translateY(10px); transition: opacity .18s, transform .25s cubic-bezier(.2, .9, .3, 1.2); }
 #say p.on { opacity: 1; transform: none; }
-#say p, #say p small { text-shadow: 0 1px 2px rgb(3 20 28 / .7), 0 0 9px rgb(3 20 28 / .5), 0 0 26px rgb(3 20 28 / .35); }
+#say p, #say p small, #clock, #clock small { text-shadow: 0 1px 2px rgb(3 20 28 / .7), 0 0 9px rgb(3 20 28 / .5), 0 0 26px rgb(3 20 28 / .35); }
 #say p small { display: block; font: italic 700 20px/1.2 Narrow, sans-serif; color: var(--sun); }
 
 #clock { position: absolute; left: 0; right: 0; top: calc(var(--top) + 6px); text-align: center; font: italic 750 40px/1 Narrow, sans-serif; font-variant-numeric: tabular-nums; }
@@ -149,6 +149,8 @@ section .go + .go { margin-top: 10px; }
 #dials output { font-variant-numeric: tabular-nums; opacity: .8; }
 #dials small { grid-column: 1 / -1; font-weight: 500; font-size: 13px; opacity: .75; }
 #dials input { grid-column: 1 / -1; width: 100%; height: 34px; accent-color: var(--hot); touch-action: pan-x; }
+#state { -webkit-user-select: text; user-select: text; }
+.aside { position: fixed; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; font-size: 16px; }
 #sheet .credit { font-size: 12px; opacity: .65; }
 #state { font-variant-numeric: tabular-nums; }
 

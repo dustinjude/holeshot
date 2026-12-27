@@ -47,6 +47,9 @@ real, in front of the real skyline, on his phone, with a ski that feels alive in
 - **Two rules that iPhones make.** No fragment shader may look at more than 16 textures (the water already has 15). No material with `transmission`: three would draw the whole scene twice.
 - **The picture looks after its own speed** (`gfx/governor.ts`): it draws between 1.25 and 2.25 dots a point, starting at 2, and drops from four to two samples an edge only when that is not enough. `stage.running` says what it is doing. Setting
   `stage.density` by hand switches it off, so only tests do that. If the phone takes the graphics back, `stage.onlost` is called and drawing goes on by itself afterwards.
+- **Boats and skis share the water.** Every tick, before `traffic.tick`: `traffic.riders` holds the other skis (boats ease off for them as they do for the player), and `traffic.clear(line)` keeps a race course
+  free, as marshals would: boats stop short of it, and any that lie on it out of sight are moved. Give it `null` to open the water again. `app.floats` is everything small that stands in the water and can be hit:
+  the race buoys and `traffic.marks`, the channel posts. What is drawn there and what a ski hits must be the same list.
 - **What stands where** comes from `World` alone, so that the drawn thing and the solid one never part: `world.solids`, `world.plots` (the island plots that have room for a house), `world.lifts` (boat lifts), `world.dockOf(plot)`, `world.pylons(bridge)`.
 
 ## Who owns what

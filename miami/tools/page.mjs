@@ -109,7 +109,7 @@ await browse(async (page, url) => {
     },
     async ocean() {
       await menu(); await p.tap('#sheet .go.race >> nth=1'); await p.waitForTimeout(400);
-      check('the long course is laid', await p.evaluate(() => window.ride.crew.laps === 1 && window.ride.lap.buoys.length === window.ride.crew.buoys.length && window.ride.app.floats.length === window.ride.crew.buoys.length));
+      check('the long course is laid', await p.evaluate(() => window.ride.crew.laps === 1 && window.ride.lap.buoys.length === window.ride.crew.buoys.length && window.ride.app.floats.length === window.ride.crew.buoys.length + window.ride.app.traffic.marks.length));
       for (let i = 0; i < 60 && (await race()).t < .2; i++) await run(.1);
       // Out in the swell, with somebody just ahead.
       await p.evaluate(() => {

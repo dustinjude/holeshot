@@ -165,7 +165,7 @@ export class Patrol {
     this.sore = Math.max(0, this.sore - dt);
     if (!this.sore && near < 12) for (const q of me.hits) if (q.kind === 'boat') { this.sore = 1.1; this.grip = Math.min(1, this.grip + .1 + .2 * q.force); out.push({ kind: 'hit' }); break; }
     this.cool = this.time > MORE[1] && (near > CLEAR || (near > HIDE && !h.some(q => q.sees))) ? this.cool + dt : Math.max(0, this.cool - dt * 3);
-    if (this.grip >= 1 || this.cool > COOL) { out.push({ kind: this.grip >= 1 ? 'caught' : 'lost', time: this.time }); this.on = false; this.grip = this.cool = 0; this.rest = 25; }
+    if (this.grip >= 1 || this.cool > COOL) { out.push({ kind: this.grip >= 1 ? 'caught' : 'lost', time: this.time }); for (const q of h) q.b.law = false; this.on = false; this.grip = this.cool = 0; this.rest = 25; }
     return out;
   }
   /** It is over: they turn round and go home, and are taken off the water once they are far enough away. */
@@ -234,7 +234,7 @@ export class Patrol {
   private join(turn: number, from: number, to: number) {
     const s = this.spot(turn, from, to), k = KINDS.patrol;
     if (!s) return false;
-    const b: Boat = { id: 90000 + (this.r() * 9000 | 0), kind: 'patrol', x: s[0], y: 0, z: s[1], yaw: s[2], pitch: 0, roll: 0, speed: 18, len: k.len, beam: k.beam, track: null };
+    const b: Boat = { id: 90000 + (this.r() * 9000 | 0), kind: 'patrol', x: s[0], y: 0, z: s[1], yaw: s[2], pitch: 0, roll: 0, speed: 18, len: k.len, beam: k.beam, track: null, law: true };
     const q = new Hunter(b);
     this.g.boats.push(b); this.g.sea.wakes.tracks.push(q.track); this.hunters.push(q);
     return true;

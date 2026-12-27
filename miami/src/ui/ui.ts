@@ -104,8 +104,15 @@ export class UI {
     const part = (title: string, ...inside: Node[]) => make('section', {}, make('h2', {}, title), ...inside);
     const sound = make('button', { className: 'plain', on: { click: () => { now.sound = !now.sound; sound.textContent = now.sound ? 'Sound is on' : 'Sound is off'; W.sound(now.sound); } } }, now.sound ? 'Sound is on' : 'Sound is off');
     const copy = make('button', { className: 'plain', on: { click: () => {
-      const text = W.report(), done = (ok: boolean) => { copy.textContent = ok ? 'Copied' : 'Could not copy'; setTimeout(() => { copy.textContent = 'Copy my picks'; }, 1800); };
-      navigator.clipboard?.writeText(text).then(() => done(true), () => done(false));
+      const text = W.report(), done = (ok: boolean) => { copy.textContent = ok ? 'Copied' : 'Hold the text below'; setTimeout(() => { copy.textContent = 'Copy my picks'; }, ok ? 1800 : 5000); };
+      // Inside another page the new way to copy can be refused. The old one, out of a text box, still works there.
+      const old = () => {
+        const box = make('textarea', { value: text, readOnly: true, className: 'aside' }); let ok = false;
+        document.body.append(box); box.select(); box.setSelectionRange(0, text.length);
+        try { ok = document.execCommand('copy'); } catch { /* not here either */ }
+        box.remove(); return ok;
+      }, sent = navigator.clipboard?.writeText(text);
+      if (sent) sent.then(() => done(true), () => done(old())); else done(old());
     } } }, 'Copy my picks');
     const tune = make('button', { className: 'plain', on: { click: () => { this.dials.hidden = !this.dials.hidden; tune.textContent = this.dials.hidden ? 'Fine tune' : 'Hide fine tuning'; } } }, 'Fine tune');
     this.sheet.append(

@@ -12,16 +12,18 @@ WHITE = (238, 238, 234)
 def c3(h): return ((h >> 16) & 255, (h >> 8) & 255, h & 255)
 
 class Mesh:
-    def __init__(s): s.p = []; s.f = []; s.m = []; s.n = 0
-    def add(s, pts, faces, mat, col=WHITE, tint=0, double=False):
-        """pts: list of (x, y, z); faces: lists of 3 or 4 corner numbers, wound so that the front is seen counter-clockwise."""
+    def __init__(s): s.p = []; s.f = []; s.m = []; s.k = []; s.n = 0; s.calls = 0
+    def add(s, pts, faces, mat, col=WHITE, tint=0, double=False, sure=False, sheet=False):
+        """pts: list of (x, y, z); faces: lists of 3 or 4 corner numbers, wound so that the front is seen counter-clockwise. finish() checks that, unless `sure`:
+        face by face, or by a vote of all its faces for a `sheet`."""
+        s.calls += 1; k = -1 if sure or double else s.calls if sheet else 0
         if isinstance(col, int): col = c3(col)
         o = s.n; s.p.extend([tuple(map(float, q)) for q in pts]); s.n += len(pts); tag = (mat, col[0], col[1], col[2], tint)
         for f in faces:
             f = [o + i for i in f]
             for t in ([f[0], f[1], f[2]], [f[0], f[2], f[3]]) if len(f) == 4 else ([f[0], f[1], f[2]],):
-                s.f.append(t); s.m.append(tag)
-                if double: s.f.append(t[::-1]); s.m.append(tag)
+                s.f.append(t); s.m.append(tag); s.k.append(k)
+                if double: s.f.append(t[::-1]); s.m.append(tag); s.k.append(k)
         return s
     def join(s, o, at=(0, 0, 0), yaw=0, scale=1, mirror=False):
         c, q = cos(yaw), sin(yaw); base = s.n
@@ -29,6 +31,7 @@ class Mesh:
             x, y, z = x * scale, y * scale, z * scale * (-1 if mirror else 1); s.p.append((at[0] + x * c - z * q, at[1] + y, at[2] + x * q + z * c))
         s.n += o.n
         for f, m in zip(o.f, o.m): s.f.append([base + i for i in (f[::-1] if mirror else f)]); s.m.append(m)
+        s.k.extend([k + s.calls if k > 0 else k for k in o.k]); s.calls += o.calls
         return s
     def both(s, o): return s.join(o).join(o, mirror=True)
 
@@ -39,7 +42,7 @@ class Mesh:
         for i in range(h - 1):
             for j in range(w if loop else w - 1):
                 k = (j + 1) % w; a, b, c, d = i * w + j, i * w + k, (i + 1) * w + k, (i + 1) * w + j; F.append([a, d, c, b] if flip else [a, b, c, d])
-        return s.add([q for r in rows for q in r], F, mat, col, tint, double)
+        return s.add([q for r in rows for q in r], F, mat, col, tint, double, sheet=True)
     def fan(s, ring, mat, col=WHITE, tint=0, flip=False):
         n = len(ring); return s.add(ring, tri2(ring, flip), mat, col, tint) if n > 4 else s.add(ring, [list(range(n))[::-1] if flip else list(range(n))], mat, col, tint)
     def box(s, c, size, mat, col=WHITE, tint=0, r=0.0, yaw=0, pitch=0, taper=(1, 1), shift=0):
@@ -129,7 +132,7 @@ class Hull:
     def _w(s, t, p, q): k = max(0, (t - s.mid) / (1 - s.mid)); return max(0, 1 - k ** p) ** q * lerp(s.stern, 1, min(1, t / max(.05, s.mid)) ** .8)
     def sheer(s, t): return (-s.L / 2 + t * s.L, s.sheer_y(t), s.B / 2 * s._w(t, s.full, .62))
     def chin(s, t): return (-s.L / 2 + t * (s.L - s.rake * .62), lerp(s.chy[0], s.chy[1] * s.fore, max(0, (t - .35) / .65) ** 2.2), s.B / 2 * s.chine * s._w(t, s.fine, .85))
-    def keel(s, t): k = max(0, (t - .55) / .45); return (-s.L / 2 + t * (s.L - s.rake), lerp(-s.draft * (1 - s.tuck * (1 - min(1, t / .4)) ** 1.5), s.chy[1] * s.fore * .8, k ** 2.6), 0.)
+    def keel(s, t): k = max(0, (t - .55) / .45); return (-s.L / 2 + t * (s.L - s.rake * .85), lerp(-s.draft * (1 - s.tuck * (1 - min(1, t / .4)) ** 1.5), s.chy[1] * s.fore * .8, k ** 4.4), 0.)          # deep almost to the stem, then up
     def half(s, t, up=5, low=2):
         """One side of a section, from the keel to the sheer."""
         k, c, h = np.array(s.keel(t)), np.array(s.chin(t)), np.array(s.sheer(t)); o = []
@@ -155,7 +158,7 @@ class Hull:
             for a, b in zip(q, q[1:]):
                 if (a[1] - y) * (b[1] - y) <= 0 and a[1] != b[1]: u = (y - a[1]) / (b[1] - a[1]); X.append(lerp(a[0], b[0], u)); Z.append(lerp(a[2], b[2], u)); break
         if X and x <= max(X): i = np.argsort(X); return y, max(0., float(np.interp(x, np.array(X)[i], np.array(Z)[i])) - .045)
-        k = [s.keel(t) for t in np.linspace(.5, 1, 60)]; return max(y, float(np.interp(x, [q[0] for q in k], [q[1] for q in k])) + .05), 0.
+        k = [s.keel(t) for t in np.linspace(.5, .99, 60)] + s.half(.999, 8, 2); return max(y, float(np.interp(x, [q[0] for q in k], [q[1] for q in k])) + .05), 0.
     def build(s, M, n=22, up=5, low=2, mat=HULL, col=WHITE, tint=1, rub=None, transom=True):
         ts = [1 - (1 - i / n) ** 1.35 for i in range(n + 1)]; R = [s.half(t, up, low) for t in ts]
         M.grid(R, mat, col, tint, flip=True); M.grid([[(x, y, -z) for x, y, z in r] for r in R], mat, col, tint)
@@ -188,16 +191,21 @@ class Hull:
 def finish(M, angle=38, rays=40, reach=None, ground=True, sky=None):
     from mathutils.bvhtree import BVHTree
     from mathutils import Vector
-    P = np.array(M.p); F = np.array(M.f); T = np.array(M.m); a, b, c = P[F[:, 0]], P[F[:, 1]], P[F[:, 2]]; N = np.cross(b - a, c - a); area = np.linalg.norm(N, axis=1); keep = area > 1e-7; F, T, N, area = F[keep], T[keep], N[keep], area[keep]; N = N / area[:, None]
+    P = np.array(M.p); F = np.array(M.f); T = np.array(M.m); K = np.array(M.k); a, b, c = P[F[:, 0]], P[F[:, 1]], P[F[:, 2]]; N = np.cross(b - a, c - a); area = np.linalg.norm(N, axis=1); keep = area > 1e-7; F, T, K, N, area = F[keep], T[keep], K[keep], N[keep], area[keep]; N = N / area[:, None]
     # Turn round whatever was wound the wrong way: the front of a face is the side that sees out.
     tr = BVHTree.FromPolygons([tuple(q) for q in P], [tuple(map(int, f)) for f in F]); mid = P[F].mean(1); g = (1 + 5 ** .5) / 2; m = 14; far = float((P.max(0) - P.min(0)).max()) * .8
     hemi = [(cos(2 * pi * i / g) * sqrt(1 - ((i + .5) / m)), sin(2 * pi * i / g) * sqrt(1 - ((i + .5) / m)), sqrt((i + .5) / m)) for i in range(m)]
+    votes = {}
     for f in range(len(F)):
+        if K[f] < 0: continue
         k = N[f]; u = np.cross(k, [0, 1, 0] if abs(k[1]) < .9 else [1, 0, 0]); u /= np.linalg.norm(u); w = np.cross(k, u); see = [0, 0]
         for q, e in enumerate((1, -1)):
             o = Vector(mid[f] + k * e * .004)
             for d in hemi: h = tr.ray_cast(o, Vector(u * d[0] + w * d[1] + k * d[2] * e), far); see[q] += 1 if h[0] is None else 0
-        if see[1] > see[0] + 1: F[f] = F[f][::-1]; N[f] = -N[f]
+        if K[f]: v = votes.setdefault(int(K[f]), [0, 0]); v[0] += see[0] * area[f]; v[1] += see[1] * area[f]
+        elif see[1] > see[0] + 1: F[f] = F[f][::-1]; N[f] = -N[f]
+    for f in range(len(F)):
+        if K[f] > 0 and votes[int(K[f])][1] > votes[int(K[f])][0]: F[f] = F[f][::-1]; N[f] = -N[f]
     key = {}; vid = np.empty(len(P), int)
     for i, q in enumerate(np.round(P * 2000).astype(int)): vid[i] = key.setdefault(tuple(q), len(key))
     at = [[] for _ in key];

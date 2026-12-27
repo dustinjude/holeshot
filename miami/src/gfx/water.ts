@@ -39,7 +39,7 @@ export function seaUniforms(sea: Sea, world: World, wm: WakeMap) {
   return {
     tLongA: { value: live(sea.tex.longA, N, false) }, tMidA: { value: live(sea.tex.midA, N, false) },
     tLongT: { value: live(sea.tex.longT, N, true) }, tMidT: { value: live(sea.tex.midT, N, true) }, tFineT: { value: live(sea.tex.fineT, N, true) },
-    tPatch: { value: live(sea.tex.patch, PN, false) },
+    tPatch: { value: live(sea.tex.patch, PN, true) },
     tReach: { value: map(world.reach, world.rw, world.rh, THREE.RGFormat) }, tSwell: { value: map(s, world.sw, world.sh, THREE.RGBAFormat) }, tSurf: {
       value: map(world.surf, world.sw, world.sh, THREE.RedFormat) },
     tWakes: { value: wm.rt.texture }, uPhase: { value: new THREE.Vector4() }, uSea: { value: new THREE.Vector4(1, 1, world.swell[0].cap, world.swell[1].cap) },
@@ -98,19 +98,21 @@ vec4 mirror(vec3 p,vec3 R,float wide,float tall){
   if(!hit) return vec4(0.);
   vec2 e=smoothstep(vec2(0.),vec2(.07,.04),u)*smoothstep(vec2(0.),vec2(.07,.05),1.-u);
   // Rough water draws things out toward the eye: the look-up is far taller than it is wide. It must not reach below the horizon, where the last frame shows water.
-  vec4 l=uPrevVP*vec4(R.x,.004,R.z,0.); float low=min(l.y/l.w*.5+.5,.96),size=float(textureSize(tPrev,0).x),lod=clamp(log2(max(wide,tall*mix(.40,.16,min(uNight*1.6,1.)))*size),0.,5.);
+  vec4 l=uPrevVP*vec4(R.x,.004,R.z,0.); float low=min(l.y/l.w*.5+.5,.96),size=float(textureSize(tPrev,0).x),lod=clamp(log2(max(wide,tall*mix(.40,.16,smoothstep(.3,.75,uNight)))*size),0.,5.);
   u.y=max(u.y,low); vec3 c=min(textureLod(tPrev,vec2(u.x,max(u.y-tall*.5,low+.002)),lod).rgb,12.);
   c+=min(textureLod(tPrev,vec2(u.x,u.y+tall*.12),lod).rgb,12.)+min(textureLod(tPrev,vec2(u.x,u.y+tall*.75),lod).rgb,12.);
-  c*=.3333; c+=max(c-.02,0.)*4.5*uNight*step(z,3000.);                                     // lamps are far brighter than a picture of them holds
+  c*=.3333; c+=max(c-.02,0.)*4.5*smoothstep(.82,1.,uNight)*step(z,3000.);                    // after dark: lamps are far brighter than a picture of them holds
   return vec4(c,e.x*e.y); }
 
 void main(){
   vec2 Q=vQ,dx=dFdx(Q),dy=dFdy(Q),g=vA.zw; vec3 V=cameraPosition-vW; float dist=length(V); V/=dist;
-  float murk=vB.r,ocean=vB.b; vec2 fd=fieldAt(Q); float high=vC.z,deep=max(fd.y+high,0.);
+  float murk=clamp(vB.r,0.,1.),ocean=clamp(vB.b,0.,1.);   // at the edge of a triangle seen from the side these can come out far below 0, and the water with them
+  vec2 fd=fieldAt(Q); float high=vC.z,deep=max(fd.y+high,0.);
 
   // Foam laid by skis, boats, walls and posts: the near square where there is one, the wide one beyond it.
-  vec4 wk=wakesAt(vW.xz); vec2 nq=(vW.xz-uNf.xy)/uNf.z,ne=abs(nq)*2.; float inN=1.-smoothstep(.82,.98,max(ne.x,ne.y)); vec2 laid=vec2(min(wk.w,1.),min(wk.w*1.2,1.));
-    if(inN>0.) laid=mix(laid,textureLod(tNearF,nq+.5,0.).rg,inN);
+  vec2 wq=(vW.xz-uWm.xy)/uWm.z,we=abs(wq)*2.,nq=(vW.xz-uNf.xy)/uNf.z,nx=dFdx(nq),ny=dFdy(nq),ne=abs(nq)*2.;
+  vec4 wk=texture(tWakes,wq+.5)*(1.-smoothstep(.90,1.,max(we.x,we.y))); float inN=1.-smoothstep(.82,.98,max(ne.x,ne.y)); vec2 laid=vec2(min(wk.w,1.),min(wk.w*1.2,1.));
+    if(inN>0.) laid=mix(laid,textureGrad(tNearF,nq+.5,nx,ny).rg,inN);
 
   // Slopes. Gusts roughen the water in patches; churned water behind a boat lies flat. Ripples finer than the patches hold are added close to the eye.
   float gust=texture2D(tFloor,(Q-uTime*vec2(2.2,.8))/410.).r; float calm=1.-.55*smoothstep(.1,.7,laid.y);
@@ -134,7 +136,7 @@ void main(){
   // By day the small ripples are left out of the ray that looks for things on the shore and put into the blur: with them, one dot meets a white tower and the next one the
   // sky, which looks like grain. After dark they stay in: broken up by them, the lights of the city come all the way to the ski.
   if(F>.03){
-    vec2 sm=mix(a.xy*g.x+vA.xy+pt.yz+wk.yz,s,mix(.18,1.,min(uNight*1.6,1.))); vec3 nm=normalize(vec3(-sm.x,1.,-sm.y)); float ma=dot(nm,V); nm=normalize(nm+V*(.5*(ma+sqrt(ma*ma+.010))-ma)); nm=normalize(nm+Vh*al*.48*(1.-nv)*(1.-nv));
+    vec2 sm=mix(a.xy*g.x+vA.xy+pt.yz+wk.yz,s,mix(.18,1.,smoothstep(.3,.75,uNight))); vec3 nm=normalize(vec3(-sm.x,1.,-sm.y)); float ma=dot(nm,V); nm=normalize(nm+V*(.5*(ma+sqrt(ma*ma+.010))-ma)); nm=normalize(nm+Vh*al*.48*(1.-nv)*(1.-nv));
     vec3 Rm=reflect(-V,nm); Rm.y=abs(Rm.y)+.012+al*.06; Rm=normalize(Rm); float loose=length(s-sm);
     vec4 m=mirror(vW+vec3(0.,.04,0.),Rm,.0015+al*(.012+.16*nv),min(.004+(al*.5+loose*.35)*(1.-nv)*(1.-nv),.11)); refl=mix(refl,m.rgb,m.a); }
   float sunny=sunPast(vW,vec3(0.,1.,0.))*sunNear(vW,vec3(0.,1.,0.));
@@ -185,7 +187,7 @@ void main(){
     col=mix(col,foam+glint*.04,fm*.97); }
 
   col=haze(col,vW); float rim=smoothstep(500.,5200.,dist); if(rim>0.) col=mix(col,textureLod(tSky,vec3(-V.x,.012,-V.z),2.5).rgb,rim*.72);   // the far edge melts into the air
-  gl_FragColor=vec4(col,1.);
+  gl_FragColor=vec4(max(col,vec3(0.)),1.);
 }`;
 
 /** How wide a fan of water the camera can see: the largest angle to either side of where it looks, over every spot on the picture's edge that is not up in the sky. */

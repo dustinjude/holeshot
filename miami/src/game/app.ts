@@ -31,7 +31,8 @@ export class App {
   rest(ski: Ski, on: boolean) { const r = this.rivals.find(q => q.ski === ski); if (r) r.rest = on; }
   /** One tick of everything that is simulated. */
   tick() {
-    const m = this.me, l = Math.max(1, Math.hypot(m.vx, m.vz)), out = this.rivals.filter(r => !r.rest), all = [m, ...out.map(r => r.ski)]; this.sea.step(m.x + m.vx / l * 14, m.z + m.vz / l * 14, all.map(s => s.press())); for (const s of all) s.hits.length = 0; this.traffic.tick(TICK, m.x, m.z);
+    const m = this.me, l = Math.max(1, Math.hypot(m.vx, m.vz)), out = this.rivals.filter(r => !r.rest), all = [m, ...out.map(r => r.ski)]; this.sea.step(m.x + m.vx / l * 14, m.z + m.vz / l * 14, all.map(s => s.press())); for (const s of all) s.hits.length = 0;
+    this.traffic.riders = all.slice(1); this.traffic.tick(TICK, m.x, m.z);
     m.tick(TICK, this.controls); for (const r of out) r.ski.tick(TICK, r.mind(r.ski, TICK)); bump(all, this.traffic.boats, this.floats); all.forEach(s => { for (const h of s.hits) if (this.view.shocks.length < 64) this.view.shocks.push({ ...h, ski: s === m ? 0 : 1 + this.rivals.findIndex(r => r.ski === s) }); }); this.t += TICK;
   }
   /** Draws the state as it is now, `dt` after the last picture. */
