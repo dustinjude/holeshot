@@ -34,12 +34,15 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--sun); outli
 #ride, #ride * { text-shadow: 0 1px 2px rgb(3 20 28 / .55), 0 0 18px rgb(3 20 28 / .28); }
 
 #speed { position: absolute; left: 0; right: 0; bottom: calc(var(--bottom) + 14px); text-align: center; line-height: .8; }
+/* White figures over a white wake: a soft dark patch behind them keeps them readable at midday. */
+#speed::before { content: ''; position: absolute; z-index: -1; left: 50%; bottom: -34px; width: 290px; height: 156px; margin-left: -145px; background: radial-gradient(closest-side, rgb(3 20 28 / .46), rgb(3 20 28 / .26) 55%, transparent); }
 #speed b { font: italic 800 92px/.78 Narrow, sans-serif; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 #speed span { font: italic 700 22px/1 Narrow, sans-serif; margin-left: 6px; opacity: .9; }
 
 #say { position: absolute; left: 20px; right: 20px; top: calc(var(--top) + 118px); text-align: center; }
 #say p { font: italic 750 34px/1.02 Narrow, sans-serif; opacity: 0; transform: translateY(10px); transition: opacity .18s, transform .25s cubic-bezier(.2, .9, .3, 1.2); }
 #say p.on { opacity: 1; transform: none; }
+#say p, #say p small { text-shadow: 0 1px 2px rgb(3 20 28 / .7), 0 0 9px rgb(3 20 28 / .5), 0 0 26px rgb(3 20 28 / .35); }
 #say p small { display: block; font: italic 700 20px/1.2 Narrow, sans-serif; color: var(--sun); }
 
 #clock { position: absolute; left: 0; right: 0; top: calc(var(--top) + 6px); text-align: center; font: italic 750 40px/1 Narrow, sans-serif; font-variant-numeric: tabular-nums; }
@@ -74,8 +77,9 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--sun); outli
 #aim.on { opacity: 1; }
 #aim i { position: absolute; left: -11px; top: -34px; width: 0; height: 0; border: 11px solid transparent; border-bottom-width: 0; border-top: 15px solid var(--c, var(--hot)); filter: drop-shadow(0 1px 2px rgb(3 20 28 / .7)); }
 #aim.edge i { top: -8px; }
-#aim span { position: absolute; left: -60px; width: 120px; top: -56px; text-align: center; font: italic 750 19px/1 Narrow, sans-serif; }
-#aim.edge span { top: 14px; }
+#aim span { position: absolute; left: 0; bottom: 39px; transform: translateX(-50%); white-space: nowrap; font: italic 750 19px/1 Narrow, sans-serif; }
+#aim.edge span { bottom: auto; top: 14px; left: -20px; transform: none; }
+#aim.edge.r span { left: auto; right: -20px; }
 
 /* Somebody is after you: light from behind on both edges, stronger the nearer they are, and a bar that fills as they close their hand. */
 #law { position: absolute; inset: 0; opacity: 0; transition: opacity .4s; }
@@ -98,6 +102,9 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--sun); outli
 
 /* The table after a race. What it would cover goes away while it is up. */
 .read :is(#speed, .hint, #aim, #radio) { opacity: 0; }
+/* The panels wait outside the screen, so whatever holds them has to cut them off there. */
+#panels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+#panels > * { pointer-events: auto; }
 #card { position: absolute; left: 50%; bottom: calc(var(--bottom) + 8px); width: min(400px, calc(100% - 28px)); transform: translateX(-50%); background: rgb(7 23 29 / .94); border-radius: 26px; padding: 20px; transition: transform .3s cubic-bezier(.2, .85, .25, 1), visibility 0s; }
 #card.off { transform: translate(-50%, 115%); visibility: hidden; transition: transform .25s ease-in, visibility 0s .25s; }
 #card h2 { font: italic 850 64px/.85 Narrow, sans-serif; color: var(--sun); }

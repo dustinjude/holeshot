@@ -11,7 +11,7 @@ import { clock, Lap } from './game/lap.ts';
 import { Meter } from './game/meter.ts';
 import { Shots } from './game/shots.ts';
 import { GIVE, Patrol, type Word } from './game/patrol.ts';
-import { PLACES } from './game/places.ts';
+import { FIRST, PLACES } from './game/places.ts';
 import { Radio } from './audio/radio.ts';
 import { Sound } from './audio/sound.ts';
 import { HOURS } from './gfx/hours.ts';
@@ -71,6 +71,7 @@ const ui = new UI(document.body, {
 });
 const input = new Input(ui.pad), sound = new Sound(), radio = new Radio(sound, './', (who, text) => ui.radio(who, text)), feats = new Feats(), meter = new Meter();
 input.scheme = saved.scheme; sound.on = saved.sound; feats.run = saved.run; feats.air = saved.air;
+let lead = -1;                               // how far the first ride of all has come; -1 when it is over or was never needed
 let app: App, crew: Crew, shots: Shots, patrol: Patrol, held = 0, riding = false, paused = false, dirty = true, last = 0, owed = 0, hintAt = 0;
 
 /** Puts the chosen feel, with the player's own changes to it, on the ski. */
@@ -81,12 +82,16 @@ function feel(sliders = true) {
 }
 
 function go(k: string) {
+  lead = -1;
   const p = PLACES.find(q => q.key === k) ?? PLACES[0], [x, z, h] = p.at;
   app.me.place(x, z, h * Math.PI / 180); app.chase.snap(app.me); ui.shut(); patrol.end(); course(COURSES[0]); crew.practice(true); dirty = true;
   if (riding) ui.say(p.name, k === 'downtown' ? 'Go through the buoys to start a lap' : '', 3);
 }
 
-function ride() { sound.open(); sound.mute(!saved.sound); radio.load(); riding = true; shots.ride(); hintAt = app.t; awake(); }
+function ride() {
+  sound.open(); sound.mute(!saved.sound); radio.load(); riding = true; shots.ride(); hintAt = app.t; awake();
+  if (lead === 0) ui.say('Miami', 'Follow the marker to the crew', 3.6);
+}
 /** Keeps the screen from dimming while only the thumbs are busy. The phone forgets it whenever the page is put away. */
 function awake() { void (navigator as unknown as { wakeLock?: { request(k: string): Promise<unknown> } }).wakeLock?.request('screen').catch(() => { /* not allowed here */ }); }
 /** Remembers where the ski is, so that closing the page anywhere picks up on the water there. */
@@ -111,10 +116,11 @@ function course(c: Course) {
 }
 /** Everybody to the start line of a course, or of the last one again. */
 function race(k = chosen.key) {
+  lead = -1;
   course(COURSES.find(c => c.key === k) ?? COURSES[0]); patrol.end(); radio.stop(); ui.shut(); crew.pace = saved.pace; crew.grid(Date.now() % 1e9 | 0); app.chase.snap(app.me); shots.lineUp(); app.traffic.fill(); dirty = true;
 }
 /** The patrol comes for you without a reason, from the menu. */
-function chase() { ui.shut(); if (crew.state !== 'practice') crew.practice(); lap.reset(); patrol.start(); dirty = true; radio.say(['wait'], true); }
+function chase() { lead = -1; ui.shut(); if (crew.state !== 'practice') crew.practice(); lap.reset(); patrol.start(); dirty = true; radio.say(['wait'], true); }
 /** What the chase has to say. */
 function heard(w: Word) {
   if (w.kind === 'on') { lap.reset(); ui.say('Patrol', 'Get out of their sight', 2.8); radio.say(['close', 'saw']); }
@@ -181,6 +187,12 @@ function atLine() {
   stood = 0; race();
   return true;
 }
+/** On to the next place of the first ride once this one is reached, or once the one after it is nearer. */
+function follow() {
+  const a = FIRST[lead], b = FIRST[lead + 1] ?? crew.box, d = Math.hypot(a.x - app.me.x, a.z - app.me.z);
+  if (d > a.r && Math.hypot(b.x - app.me.x, b.z - app.me.z) > Math.hypot(b.x - a.x, b.z - a.z)) return;
+  if (++lead === FIRST.length) lead = -1;
+}
 const STILL = { steer: 0, throttle: 0, brake: 0, weight: 0 }, STOP = { ...STILL, brake: 1 };
 function tick() {
   const c = input.update(TICK);
@@ -188,9 +200,10 @@ function tick() {
   app.controls = !riding || ui.reading ? STILL : held ? STOP : c;
   app.tick();
   const racing = crew.state !== 'practice';
-  for (const w of patrol.tick(TICK, racing || !riding)) heard(w);
+  for (const w of patrol.tick(TICK, racing || !riding || lead >= 0)) heard(w);
   for (const q of crew.tick(TICK, app.controls.throttle)) told(q);
   if (!riding || racing) return;
+  if (lead >= 0) follow();
   if (!patrol.on && atLine()) return;
   const f = feats.tick(app.me, TICK), n = lap.tick(app.me.x, app.me.z, TICK);
   if (f?.kind === 'run') { ui.say(`20 to 65 in ${f.time.toFixed(2)} s`, f.best ? 'Your best' : `Best ${feats.run.toFixed(2)}`, 3.4); if (f.best) { saved.run = f.time; keep(); } }
@@ -228,14 +241,14 @@ function frame(now: number) {
   app.draw(n * TICK);
   const racing = crew.state !== 'practice', me = crew.me, run = racing ? me.lap : lap, round = Math.min(crew.laps, Math.floor(Math.max(0, me.passed - 1) / crew.buoys.length) + 1);
   // What the marker points at: the buoy that comes next, the one a sprint is for, or, with nothing going on, the start line.
-  const b = crew.sprint?.buoy ?? (run.on ? run.buoys[run.next] : null), to = b ?? crew.box, far = Math.hypot(to.x - app.me.x, to.z - app.me.z), aim = !patrol.on && (!!b || far < 420);
+  const b = crew.sprint?.buoy ?? (run.on ? run.buoys[run.next] : null), way = lead >= 0 && !b ? FIRST[lead] : null, to = b ?? way ?? crew.box, far = Math.hypot(to.x - app.me.x, to.z - app.me.z), aim = !patrol.on && (!!b || !!way || far < 420);
   const law = patrol.on ? patrol.hunters : [], near = law.reduce((a, q) => Math.min(a, q.far), 1e9);
   ui.update(n * TICK, {
     mph: app.me.speed / MPH, x: app.me.x, z: app.me.z, yaw: app.me.yaw, input, cam: app.stage.cam, w: innerWidth, h: innerHeight,
     clock: racing ? nth(me.place) : patrol.on ? clock(patrol.time).slice(0, -3) : lap.on ? clock(lap.time) : '',
     law: law.map(q => q.b),
     under: patrol.on ? patrol.cool > .4 ? `Out of sight, ${Math.ceil(GIVE - patrol.cool)}` : patrol.grip > .3 ? 'They nearly have you' : `${law.length} ${law.length > 1 ? 'boats' : 'boat'} after you` : racing ? `${crew.laps > 1 ? `Lap ${round} of ${crew.laps}` : `Buoy ${Math.min(me.passed, crew.buoys.length)} of ${crew.buoys.length}`}, ${clock(Math.max(0, crew.t)).slice(0, -1)}` : lap.on ? (lap.best ? `Best ${clock(lap.best)}` : `Buoy ${lap.next || lap.buoys.length} of ${lap.buoys.length}`) : '',
-    aim: riding && aim ? { x: to.x, z: to.z, far, colour: b ? (b.turn < 0 ? '#ff4b2b' : '#ffd21f') : '#fff8ee', word: b ? '' : 'Race' } : null,
+    aim: riding && aim ? { x: to.x, z: to.z, far, colour: b ? (b.turn < 0 ? '#ff4b2b' : '#ffd21f') : '#fff8ee', word: b ? '' : way?.word ?? 'Race' } : null,
   });
   radio.update(n * TICK);
   if (patrol.on) chatter(near); else blind = afar = false;
@@ -259,9 +272,9 @@ unpack();
   // A patrol boat that takes up the chase leaves the ordinary traffic, if the traffic can spare it.
   patrol = new Patrol({ me: app.me, sea: app.sea, world: app.world, boats: app.traffic.boats, take: b => (app.traffic as unknown as { take?(b: Boat): boolean }).take?.(b) ?? false });
   crew.pace = saved.pace;
-  feel(); go('downtown'); resume(); app.traffic.fill(); sound.prepare();
+  feel(); go(saved.at ? 'downtown' : 'port'); if (!saved.at) lead = 0; resume(); app.traffic.fill(); sound.prepare();
   shots = new Shots(app.chase, crew);
-  (window as unknown as Record<string, unknown>).ride = { app, crew, patrol, input, sound, feats, hold, get lap() { return lap; }, step: () => { tick(); app.chase.update(null, app.me, TICK, app.sea); } }; // for tests, and for looking inside when something is wrong
+  (window as unknown as Record<string, unknown>).ride = { app, crew, patrol, input, sound, feats, hold, get lap() { return lap; }, get lead() { return lead; }, way: () => FIRST[lead], step: () => { tick(); app.chase.update(null, app.me, TICK, app.sea); } }; // for tests, and for looking inside when something is wrong
   // The water needs a few seconds to settle, and the graphics card has to build its programs: both happen behind the cover.
   for (let i = 0; i < 90; i++) app.tick();
   await app.stage.r.compileAsync(app.stage.scene, app.stage.cam);

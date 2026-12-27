@@ -1,5 +1,5 @@
 // Plays the real page as a thumb would and takes pictures on the way:
-//   node miami/tools/page.mjs out-folder [--built miami/dist-page] [--dpr 1] [--only start,ride,menu,race,ocean,chase,wide]
+//   node miami/tools/page.mjs out-folder [--built miami/dist-page] [--dpr 1] [--only start,first,ride,menu,race,ocean,chase,wide]
 // Use --built with the folder tools/pack.mjs makes: that is the page as the private link shows it, under the same rules.
 // Drawing in software is far slower than on a phone, so the ride is moved on by hand and only drawn when a picture is wanted.
 import { join, resolve } from 'node:path';
@@ -8,7 +8,7 @@ import { browse } from './browser.mjs';
 
 const A = process.argv.slice(2);
 const opt = (k, d) => { const i = A.indexOf('--' + k); if (i < 0) return d; const v = A[i + 1]; A.splice(i, 2); return v; };
-const built = opt('built', ''), dpr = Number(opt('dpr', '1')), only = opt('only', 'start,ride,menu,race,ocean,chase,wide').split(','), out = resolve(A[0] ?? 'page');
+const built = opt('built', ''), dpr = Number(opt('dpr', '1')), only = opt('only', 'start,first,ride,menu,race,ocean,chase,wide').split(','), out = resolve(A[0] ?? 'page');
 mkdirSync(out, { recursive: true });
 let bad = 0;
 const check = (name, ok, more = '') => { if (!ok) bad++; console.log((ok ? '  ok   ' : '  FAIL ') + name, more); };
@@ -40,6 +40,24 @@ await browse(async (page, url) => {
   const menu = async () => { await p.tap('#menu'); await p.waitForTimeout(500); };
 
   const parts = {
+    // The first ride of all: steering at the marker from the port to the crew.
+    async first() {
+      const lead = () => p.evaluate(() => window.ride.lead);
+      check('a first visit is led to the crew', (await lead()) === 0, await p.innerText('#say'));
+      await touch('touchStart', [[340, 760, 1]]); await run(1.2); await shot('1a-port');
+      await touch('touchEnd', []);
+      const go = until => p.evaluate(u => {
+        const R = window.ride, real = R.input.update;
+        R.input.update = () => {
+          const w = R.way() ?? R.crew.box, m = R.app.me, a = Math.atan2(w.z - m.z, w.x - m.x) - m.yaw, t = Math.atan2(Math.sin(a), Math.cos(a));
+          return { steer: Math.max(-1, Math.min(1, t * 2.2)), throttle: .85, brake: 0, weight: 0 };
+        };
+        let n = 0; for (; n < 5400 && R.lead >= 0 && R.lead < u; n++) R.step();
+        R.input.update = real; return n / 60;
+      }, until);
+      let t = await go(1); await shot('1b-bridge'); t += await go(4); await shot('1c-downtown'); t += await go(99);
+      check('and gets there', (await lead()) < 0, t.toFixed(0) + ' s'); await shot('1d-crew');
+    },
     async ride() {
       // The right thumb goes down, then the left one, which slides to the right and back.
       await touch('touchStart', [[340, 760, 1]]); await run(3);

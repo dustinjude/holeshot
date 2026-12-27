@@ -17,7 +17,7 @@ const SPOTS = {
   downtown: 'at=-838,662,198&speed=30&throttle=1&secs=3&life=1',
   turn: 'at=-900,700,150&speed=24&throttle=.8&steer=.8&secs=1.6&rivals=3',
   islands: 'at=-215,-640,270&speed=22&secs=2&life=1',
-  port: 'at=-600,-230,205&speed=26&secs=2&life=1',
+  port: 'at=-605,-214,197&speed=26&secs=2&life=1',
   marina: 'at=620,120,40&speed=16&secs=2&life=1',
   cut: 'at=700,430,22&speed=28&throttle=1&secs=2&life=1',
   ocean: 'at=1900,300,60&speed=28&throttle=1&secs=3',

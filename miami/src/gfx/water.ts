@@ -98,7 +98,7 @@ vec4 mirror(vec3 p,vec3 R,float wide,float tall){
   if(!hit) return vec4(0.);
   vec2 e=smoothstep(vec2(0.),vec2(.07,.04),u)*smoothstep(vec2(0.),vec2(.07,.05),1.-u);
   // Rough water draws things out toward the eye: the look-up is far taller than it is wide. It must not reach below the horizon, where the last frame shows water.
-  vec4 l=uPrevVP*vec4(R.x,.004,R.z,0.); float low=min(l.y/l.w*.5+.5,.96),size=float(textureSize(tPrev,0).x),lod=clamp(log2(max(wide,tall*.16)*size),0.,4.5);
+  vec4 l=uPrevVP*vec4(R.x,.004,R.z,0.); float low=min(l.y/l.w*.5+.5,.96),size=float(textureSize(tPrev,0).x),lod=clamp(log2(max(wide,tall*mix(.40,.16,min(uNight*1.6,1.)))*size),0.,5.);
   u.y=max(u.y,low); vec3 c=min(textureLod(tPrev,vec2(u.x,max(u.y-tall*.5,low+.002)),lod).rgb,12.);
   c+=min(textureLod(tPrev,vec2(u.x,u.y+tall*.12),lod).rgb,12.)+min(textureLod(tPrev,vec2(u.x,u.y+tall*.75),lod).rgb,12.);
   c*=.3333; c+=max(c-.02,0.)*4.5*uNight*step(z,3000.);                                     // lamps are far brighter than a picture of them holds
@@ -131,12 +131,17 @@ void main(){
   // than the horizon.
   vec3 Vh=normalize(vec3(V.x,0.,V.z)),nr=normalize(n+Vh*al*.48*(1.-nv)*(1.-nv)),R=reflect(-V,nr); R.y=abs(R.y)+.012+al*.06; R=normalize(R);
   float soft=clamp(log2(al*90.+1.),0.,5.); vec3 refl=textureLod(tEnv,normalize(R+vec3(0.,.02*soft,0.)),max(0.,soft-1.5)).rgb;
-  if(F>.03){ vec4 m=mirror(vW+vec3(0.,.04,0.),R,.0015+al*(.012+.16*nv),min(.002+al*.5*(1.-nv)*(1.-nv),.09)); refl=mix(refl,m.rgb,m.a); }
+  // By day the small ripples are left out of the ray that looks for things on the shore and put into the blur: with them, one dot meets a white tower and the next one the
+  // sky, which looks like grain. After dark they stay in: broken up by them, the lights of the city come all the way to the ski.
+  if(F>.03){
+    vec2 sm=mix(a.xy*g.x+vA.xy+pt.yz+wk.yz,s,mix(.18,1.,min(uNight*1.6,1.))); vec3 nm=normalize(vec3(-sm.x,1.,-sm.y)); float ma=dot(nm,V); nm=normalize(nm+V*(.5*(ma+sqrt(ma*ma+.010))-ma)); nm=normalize(nm+Vh*al*.48*(1.-nv)*(1.-nv));
+    vec3 Rm=reflect(-V,nm); Rm.y=abs(Rm.y)+.012+al*.06; Rm=normalize(Rm); float loose=length(s-sm);
+    vec4 m=mirror(vW+vec3(0.,.04,0.),Rm,.0015+al*(.012+.16*nv),min(.004+(al*.5+loose*.35)*(1.-nv)*(1.-nv),.11)); refl=mix(refl,m.rgb,m.a); }
   float sunny=sunPast(vW,vec3(0.,1.,0.))*sunNear(vW,vec3(0.,1.,0.));
 
   // The sun in it.
   vec3 H=normalize(uSun+V); float nh=max(dot(n,H),1e-3),t2=max(1.-nh*nh,0.)/(nh*nh),a2=2.*var+.00016,D=exp(-t2/a2)/(3.1416*a2*nh*nh*nh*nh),Fh=.02+.98*pow(1.-clamp(dot(V,H),0.,1.),5.);
-  float ns=max(dot(n,uSun),0.),lob=al*.6+.04; vec3 glint=uSunCol*3.1416*min(D*Fh/(4.*(nv+lob)*(1.+lob/(ns+.05))),14.)*.62*sunny;
+  float ns=max(dot(n,uSun),0.),lob=al*.6+.04; vec3 glint=uSunCol*3.1416*min(D*Fh/(4.*(nv+lob)*(1.+lob/(ns+.05))),14.)*mix(.62,.32,uNight)*sunny;
 
   // Below the surface. The way down and back up swallows red first; what is left lights sand, ripples and weed, and the water itself gives back a little of its own colour.
   // the water near the surface is lit by the slope the light comes in through, which gives ripples a body

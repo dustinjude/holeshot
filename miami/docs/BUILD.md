@@ -96,6 +96,8 @@ Loops in shaders need fixed bounds. Do not read pixels back during play.
 
 - Types: `npx tsc -p miami/tsconfig.json --noEmit` from the repo root. Someone else's half-finished file can show errors: only yours count.
 - The water and riding tests in Node: `node --experimental-strip-types --no-warnings miami/test/sea.ts` (and `craft.ts`). `test/node.ts` loads the world and the sea for you.
+- The rest of `test/` runs the same way: `lap.ts`, `pilot.ts`, `race.ts`, `patrol.ts`, `traffic.ts`, `feel.ts`, and `first.ts`, which rides the first ride of all.
+  A new visitor starts at the port and a marker leads him to the crew (`FIRST` in `game/places.ts`). Move a bridge, a dock or a boat lane there and run it again.
 - Pictures: `node miami/tools/shot.mjs out.png "hour=gold&at=-900,300,190&secs=3" [--size 440x956] [--dpr 2]`. Give several `out query` pairs in one call: starting the browser costs more than a picture. All the options are at the top of `lab/lab.ts`; parts
   can be left out (`parts=sky,water,skis`), which is quicker. Two browsers run at a time on this machine and everyone waits for one of the two places, so ask for a few good pictures, not many: about 10 s each at `--dpr 1`, 40 s at `--dpr 2`. Use small
   windows (`--size 440x500`) or `--dpr 1` while working and full size for the final look. Then open the picture with the Read tool and really look. `done` in its output has the draw calls and triangles.

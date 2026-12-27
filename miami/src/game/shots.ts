@@ -20,6 +20,7 @@ export class Shots {
   private a = new THREE.Vector3();
   private b = new THREE.Vector3();
   private fov = 60;
+  private from = { x: 0, z: 0 };             // where the ski was when the pose in p and q was taken: the pose goes along with it
   private line = 1e9;                        // since the crew lined up
 
   constructor(chase: Chase, crew: Crew) {
@@ -40,10 +41,10 @@ export class Shots {
 
   private update(cam: THREE.PerspectiveCamera, c: Craft, dt: number, sea: Sea) {
     this.t += dt;
-    if (!this.riding) { this.round(cam, c); return; }
+    if (!this.riding) { this.round(cam, c); this.from.x = c.x; this.from.z = c.z; return; }
     this.real(cam, c, dt, sea);
     if (this.line < ALONG + ROUND && this.crew.state === 'line') { this.line += dt; this.row(cam); return; }
-    if (this.t < SWING) this.into(cam, soft(clamp(this.t / SWING, 0, 1)), 0);
+    if (this.t < SWING) { this.p.x += c.x - this.from.x; this.p.z += c.z - this.from.z; this.from.x = c.x; this.from.z = c.z; this.into(cam, soft(clamp(this.t / SWING, 0, 1)), 0); }
   }
 
   /** From the pose kept in p, q and fov to where the chase camera wants to be, over a hump `up` metres high. */
@@ -63,7 +64,7 @@ export class Shots {
   private round(cam: THREE.PerspectiveCamera, c: Craft) {
     const w = c.yaw + 2.45 + Math.sin(this.t * .11) * .55, r = 5.6, tall = cam.aspect < 1;
     this.a.set(c.x + Math.cos(w) * r, 1.25 + .25 * Math.sin(this.t * .17), c.z + Math.sin(w) * r);
-    this.b.set(c.x, tall ? 1.35 : .9, c.z);
+    this.b.set(c.x, tall ? .74 : .9, c.z);
     this.look(cam, tall ? 58 : 40);
   }
 

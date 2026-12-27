@@ -69,7 +69,7 @@ export class UI {
     this.start.append(make('h1', {}, 'Holeshot', make('span', {}, 'Miami')), this.foot);
     this.menu.addEventListener('click', () => this.open(true));
     this.ride.append(this.lawE, this.tags, this.aim, this.stick, this.grip, make('div', { id: 'speed' }, this.mph, make('span', {}, 'mph')), make('div', { id: 'say', role: 'status' }, this.sayP), this.clockE, this.mapE, this.hintL, this.hintR, this.radioE, this.menu);
-    root.append(this.canvas, this.pad, this.ride, this.start, this.card, this.sheet);
+    root.append(this.canvas, this.pad, this.ride, this.start, make('div', { id: 'panels' }, this.card, this.sheet));
   }
 
   progress(k: number) { this.bar.style.transform = `scaleX(${k})`; }
@@ -156,17 +156,23 @@ export class UI {
     (e.lastElementChild as HTMLElement).style.transform = `scaleX(${grip.toFixed(3)})`;
   }
 
-  /** Names over the riders nearby, once a frame. */
+  /** Names over the riders nearby, once a frame. Where two would lie on top of each other only the nearer rider keeps his. */
   names(list: Tag[], cam: THREE.PerspectiveCamera, w: number, h: number) {
     while (this.tags.children.length < list.length) this.tags.append(make('span'));
-    [...this.tags.children].forEach((c, i) => {
-      const e = c as HTMLElement, t = list[i], p = t && this.at.set(t.x, t.y, t.z).project(cam), on = !!t && p!.z < 1 && Math.abs(p!.x) < 1.05 && Math.abs(p!.y) < 1;
+    const taken: number[] = [];
+    list.map((t, i) => ({ t, i })).sort((a, b) => a.t.far - b.t.far).forEach(({ t, i }) => {
+      const e = this.tags.children[i] as HTMLElement, p = this.at.set(t.x, t.y, t.z).project(cam);
+      let on = p.z < 1 && Math.abs(p.x) < 1.05 && Math.abs(p.y) < 1;
+      const x = (p.x * .5 + .5) * w, y = (.5 - p.y * .5) * h, k = Math.min(1, .62 + 7 / Math.max(8, t.far)), half = (t.name.length * 4.6 + 5) * k;
+      for (let q = 0; on && q < taken.length; q += 3) if (Math.abs(x - taken[q]) < half + taken[q + 2] && Math.abs(y - taken[q + 1]) < 20 * k) on = false;
       e.classList.toggle('on', on);
       if (!on) return;
+      taken.push(x, y, half);
       if (e.textContent !== t.name) e.textContent = t.name;
       e.style.opacity = String(Math.min(1, Math.max(0, (90 - t.far) / 25)));
-      e.style.transform = `translate(${((p!.x * .5 + .5) * w).toFixed(1)}px,${((.5 - p!.y * .5) * h).toFixed(1)}px) translate(-50%,-100%) scale(${Math.min(1, .62 + 7 / Math.max(8, t.far)).toFixed(2)})`;
+      e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%) scale(${k.toFixed(2)})`;
     });
+    for (let i = list.length; i < this.tags.children.length; i++) this.tags.children[i].classList.remove('on');
   }
 
   /** A word in the middle of the picture for a moment. */
@@ -213,7 +219,7 @@ export class UI {
       const right = behind ? p.x < 0 : p.x > 0;
       x = right ? o.w - 34 : 34; y = o.h * .46;
     }
-    this.aim.classList.toggle('edge', edge);
+    this.aim.classList.toggle('edge', edge); this.aim.classList.toggle('r', edge && x > o.w / 2);
     this.aim.style.setProperty('--c', o.aim.colour);
     this.aim.style.transform = `translate(${x}px,${y}px)`;
     (this.aim.firstElementChild as HTMLElement).style.transform = edge ? `rotate(${x > o.w / 2 ? -90 : 90}deg)` : '';
