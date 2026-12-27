@@ -1,62 +1,14 @@
 {
- "close": {
-  "who": "Patrol",
-  "text": "You on the ski. That was close, and that was quick.",
-  "secs": 3.31
- },
- "saw": {
-  "who": "Patrol",
-  "text": "I saw that. Shut it down for me.",
-  "secs": 2.62
- },
- "wait": {
-  "who": "Patrol",
-  "text": "I'm not going to chase you. I'm fifty-six. I'm going to go wait where you're headed.",
-  "secs": 5.11
- },
- "two": {
-  "who": "Patrol",
-  "text": "Unit two, coming your way. Take your time.",
-  "secs": 3.0
- },
- "there": {
-  "who": "Patrol",
-  "text": "There you are.",
-  "secs": 1.07
- },
- "easy": {
-  "who": "Patrol",
-  "text": "Easy, now. Nobody needs to get hurt.",
-  "secs": 2.71
- },
- "county": {
-  "who": "Patrol",
-  "text": "That's county property you're leaning on.",
-  "secs": 2.44
- },
- "sight": {
-  "who": "Patrol",
-  "text": "I've lost sight. Somebody check the flats. All right?",
-  "secs": 4.69
- },
- "home": {
-  "who": "Patrol",
-  "text": "Everybody goes home sometime.",
-  "secs": 1.91
- },
- "small": {
-  "who": "Patrol",
-  "text": "That's fine. It's a small bay.",
-  "secs": 2.67
- },
- "hard": {
-  "who": "Patrol",
-  "text": "There. That wasn't so hard, was it?",
-  "secs": 3.22
- },
- "breathe": {
-  "who": "Patrol",
-  "text": "Hands off the bars. Breathe. You're all right.",
-  "secs": 4.28
- }
+ "close": {"who": "linwood", "text": "You on the ski. That was close, and that was quick.", "secs": 3.31, "how": "radio"},
+ "saw": {"who": "linwood", "text": "I saw that. Shut it down for me.", "secs": 2.62, "how": "radio"},
+ "wait": {"who": "linwood", "text": "I'm not going to chase you. I'm fifty-six. I'm going to go wait where you're headed.", "secs": 5.11, "how": "radio"},
+ "two": {"who": "linwood", "text": "Unit two, coming your way. Take your time.", "secs": 3.0, "how": "radio"},
+ "there": {"who": "linwood", "text": "There you are.", "secs": 1.07, "how": "radio"},
+ "easy": {"who": "linwood", "text": "Easy, now. Nobody needs to get hurt.", "secs": 2.71, "how": "radio"},
+ "county": {"who": "linwood", "text": "That's county property you're leaning on.", "secs": 2.44, "how": "radio"},
+ "sight": {"who": "linwood", "text": "I've lost sight. Somebody check the flats. All right?", "secs": 4.69, "how": "radio"},
+ "home": {"who": "linwood", "text": "Everybody goes home sometime.", "secs": 1.91, "how": "radio"},
+ "small": {"who": "linwood", "text": "That's fine. It's a small bay.", "secs": 2.67, "how": "radio"},
+ "hard": {"who": "linwood", "text": "There. That wasn't so hard, was it?", "secs": 3.22, "how": "radio"},
+ "breathe": {"who": "linwood", "text": "Hands off the bars. Breathe. You're all right.", "secs": 4.28, "how": "radio"}
 }

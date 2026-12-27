@@ -3,6 +3,7 @@ import './style.css';
 import * as THREE from 'three';
 import { type Input } from '../game/input.ts';
 import { type World } from '../core/world.ts';
+import { make } from './make.ts';
 import { MiniMap } from './map.ts';
 
 export interface Dial { key: string; name: string; about: string; min: number; max: number; step: number; value: number; plain: number }
@@ -17,16 +18,6 @@ export interface Line { place: string; name: string; time: string; me: boolean }
 export interface Tag { name: string; x: number; y: number; z: number; far: number }
 export interface Choices { feels: Pick[]; hours: Pick[]; schemes: Pick[]; places: Pick[]; races: Pick[] }
 
-const make = <K extends keyof HTMLElementTagNameMap>(tag: K, more: Record<string, unknown> = {}, ...inside: (Node | string)[]) => {
-  const e = document.createElement(tag);
-  for (const [k, v] of Object.entries(more)) {
-    if (k === 'on') for (const [n, f] of Object.entries(v as Record<string, EventListener>)) e.addEventListener(n, f);
-    else if (k in e) (e as unknown as Record<string, unknown>)[k] = v;
-    else e.setAttribute(k, String(v));
-  }
-  e.append(...inside);
-  return e;
-};
 export const CREDIT = '© OpenStreetMap contributors, Overture Maps Foundation. Available under the Open Database License. Data from TomTom. Water depth: NOAA. Tower heights: USGS.';
 
 export class UI {
@@ -54,6 +45,7 @@ export class UI {
   private tags = make('div', { id: 'tags' });
   private lawE = make('div', { id: 'law' }, make('i'), make('i'), make('b'));
   private radioE = make('p', { id: 'radio', role: 'status' });
+  private purse = make('div', { id: 'purse' });
   private card = make('div', { id: 'card', className: 'off', role: 'dialog', 'aria-label': 'Race results' });
   // menu
   private sheet = make('div', { id: 'sheet', className: 'off', role: 'dialog', 'aria-label': 'Menu' });
@@ -75,7 +67,7 @@ export class UI {
       const t = e.changedTouches[0], b = e.touches.length && e.cancelable && Math.hypot(t.clientX - x0, t.clientY - y0) < 16 ? (e.target as HTMLElement).closest?.('button') : null;
       if (b) { e.preventDefault(); b.click(); }
     }, { passive: false });
-    this.ride.append(this.lawE, this.tags, this.aim, this.stick, this.grip, make('div', { id: 'speed' }, this.mph, make('span', {}, 'mph')), make('div', { id: 'say', role: 'status' }, this.sayP), this.clockE, this.mapE, this.hintL, this.hintR, this.radioE, this.menu);
+    this.ride.append(this.lawE, this.tags, this.aim, this.stick, this.grip, make('div', { id: 'speed' }, this.mph, make('span', {}, 'mph')), make('div', { id: 'say', role: 'status' }, this.sayP), this.clockE, this.mapE, this.hintL, this.hintR, this.radioE, this.purse, this.menu);
     root.append(this.canvas, this.pad, this.ride, this.start, make('div', { id: 'panels' }, this.card, this.sheet));
   }
 
@@ -200,11 +192,15 @@ export class UI {
     this.sayT = secs;
   }
 
-  /** What somebody on the radio is saying; nothing takes it away. */
-  radio(who: string, text: string) {
+  /** What somebody is saying, in the colour of their name; nothing takes it away. */
+  radio(who: string, text: string, hue = '') {
     this.radioE.classList.toggle('on', !!text);
-    if (text) this.radioE.replaceChildren(make('b', {}, who), text);
+    if (!text) return;
+    const b = make('b', {}, who); b.style.color = hue;
+    this.radioE.replaceChildren(b, text);
   }
+  /** A panel of somebody else's: over the ride, under the menu. */
+  panel(e: HTMLElement) { this.ride.after(e); }
 
   hints(left: string, right: string) {
     this.hintL.textContent = left || this.hintL.textContent; this.hintR.textContent = right || this.hintR.textContent;
@@ -212,13 +208,16 @@ export class UI {
   }
 
   /** Once a frame. Only touches the page where something has changed. */
-  update(dt: number, o: { mph: number; x: number; z: number; yaw: number; input: Input; clock: string; under: string; law: { x: number; z: number }[]; aim: { x: number; z: number; colour: string; far: number; word?: string } | null; cam: THREE.PerspectiveCamera; w: number; h: number }) {
+  update(dt: number, o: { mph: number; x: number; z: number; yaw: number; input: Input; clock: string; under: string; law: { x: number; z: number }[]; aim: { x: number; z: number; colour: string; far: number; word?: string } | null; cam: THREE.PerspectiveCamera; w: number; h: number; carry: number; cash: number }) {
     const n = String(Math.max(0, Math.round(o.mph)));
     if (n !== this.mph.textContent) this.mph.textContent = n;
     if (this.sayT > 0 && (this.sayT -= dt) <= 0) this.sayP.classList.remove('on');
     const c = o.clock + '|' + o.under;
     if (c !== this.shown) { this.shown = c; this.clockE.replaceChildren(o.clock, ...(o.under ? [make('small', {}, o.under)] : [])); }
     this.map?.update(o.x, o.z, o.yaw, o.aim, o.law);
+    // What he has on him is shown as long as he has it: it can still be lost.
+    const m = o.carry ? `$${o.carry}` : '';
+    if (m !== this.purse.dataset.m) { this.purse.dataset.m = m; this.purse.classList.toggle('on', !!m); if (m) this.purse.replaceChildren(m, make('small', {}, 'on you')); }
 
     for (const [e, t, side] of [[this.stick, o.input.stick, true], [this.grip, o.input.grip, false]] as const) {
       e.classList.toggle('on', t.on);

@@ -1,8 +1,9 @@
-// The cameras for the moments when nobody is steering: the slow turn round the ski before the ride, and the look along the start line before a race.
-// The rest of the time the chase camera has it. Each shot ends by swinging in behind the ski.
+// The cameras for the moments when nobody is steering: the slow turn round the ski before the ride, the look along the start line before a race, and whatever shot
+// an event or the story asks for. The rest of the time the chase camera has it. Each shot ends by swinging in behind the ski.
 import * as THREE from 'three';
 import { clamp, type Craft } from '../core/types.ts';
 import { type Sea } from '../core/sea.ts';
+import { type Shot } from './bay.ts';
 import { type Chase } from './camera.ts';
 import { type Crew } from './crew.ts';
 
@@ -23,6 +24,11 @@ export class Shots {
   private fov = 60;
   private from = { x: 0, z: 0 };             // where the ski was when the shot in p and b was taken: the shot goes along with it
   private line = 1e9;                        // since the crew lined up
+  private own: Shot | null = null;           // a shot somebody asked for,
+  private want = 0; private k = 0;           // whether it is on, how far the camera has gone over to it, 0 to 1,
+  private glide = 1;                         // and how many seconds that takes
+  private was = new THREE.Vector3(); private sees = new THREE.Vector3(); private wide = 60;   // the shot before, when one follows another
+  private q = 1;
 
   constructor(chase: Chase, crew: Crew) {
     this.crew = crew;
@@ -30,7 +36,7 @@ export class Shots {
     chase.update = ((cam: THREE.PerspectiveCamera | null, c: Craft, dt: number, sea: Sea) => {
       if (cam) { this.update(cam, c, dt, sea); return; }
       // Time passes without a picture (the tests do that), so the shots move on as well.
-      this.t += dt; this.line += dt;
+      this.t += dt; this.line += dt; this.pass(dt);
       this.real(null as never, c, dt, sea);
     }) as typeof chase.update;
   }
@@ -38,14 +44,43 @@ export class Shots {
   /** The ride begins: from wherever the camera is now, in behind the ski. */
   ride() { this.riding = true; this.t = 0; }
   /** The crew has just lined up. */
-  lineUp() { this.line = 0; }
+  lineUp() { this.line = 0; this.cut(); }
+  /** Goes over to a shot, or back behind the ski (null), in so many seconds; 0 cuts. */
+  shot(s: Shot | null, glide = 1.2) {
+    this.glide = Math.max(1e-3, glide);
+    if (s) { if (this.own && this.k > 0) { const [x, y, z] = this.own.at(), [u, v, w] = this.own.look(); this.was.set(x, y, z); this.sees.set(u, v, w); this.wide = this.own.fov ?? 50; this.q = 0; } this.own = s; this.want = 1; } else this.want = 0;
+    if (glide <= 0) { this.k = this.want; this.q = 1; if (!s) this.own = null; }
+  }
+  /** Straight behind the ski. */
+  cut() { this.own = null; this.want = this.k = 0; this.q = 1; }
+  get on() { return this.k > 0; }
+  private pass(dt: number) {
+    this.k = clamp(this.k + (this.want ? dt : -dt) / this.glide, 0, 1); this.q = Math.min(1, this.q + dt / this.glide);
+    if (!this.k && !this.want) this.own = null;
+  }
 
   private update(cam: THREE.PerspectiveCamera, c: Craft, dt: number, sea: Sea) {
-    this.t += dt;
+    this.t += dt; this.pass(dt);
     if (!this.riding) { this.round(cam, c); this.from.x = c.x; this.from.z = c.z; return; }
     this.real(cam, c, dt, sea);
+    if (this.own && this.k > 0) { this.over(cam); return; }
     if (this.line < ALONG + ROUND && this.crew.state === 'line') { this.line += dt; this.row(cam); return; }
-    if (this.t < SWING) { this.p.x += c.x - this.from.x; this.p.z += c.z - this.from.z; this.b.x += c.x - this.from.x; this.b.z += c.z - this.from.z; this.from.x = c.x; this.from.z = c.z; this.into(cam, soft(clamp(this.t / SWING, 0, 1)), 0); }
+    if (this.t < SWING) {
+      const x = c.x - this.from.x, z = c.z - this.from.z;
+      this.p.x += x; this.p.z += z; this.b.x += x; this.b.z += z; this.from.x = c.x; this.from.z = c.z;
+      this.into(cam, soft(this.t / SWING), .5);
+    }
+  }
+
+  /** Between the chase camera, which has just set `cam`, and the shot that was asked for. */
+  private over(cam: THREE.PerspectiveCamera) {
+    const s = this.own!, k = soft(this.k), q = soft(this.q), [x, y, z] = s.at(), [u, v, w] = s.look(), fov = s.fov ?? 50;
+    const eye = this.a.set(x, y, z), to = this.b.set(u, v, w), sees = this.to.set(0, 0, -10).applyQuaternion(cam.quaternion).add(cam.position);
+    if (q < 1) { eye.lerpVectors(this.was, eye, q); to.lerpVectors(this.sees, to, q); }
+    cam.position.lerp(eye, k); sees.lerp(to, k);
+    cam.up.set(0, 1, 0); cam.lookAt(sees);
+    cam.fov += ((q < 1 ? this.wide + (fov - this.wide) * q : fov) - cam.fov) * k;
+    cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   }
 
   /** From the shot kept in p, b and fov to where the chase camera wants to be, over a hump `up` metres high. What it looks at glides along, so the riders stay in the picture. */

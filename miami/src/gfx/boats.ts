@@ -7,12 +7,12 @@ import { type Part, type View } from './stage.ts';
 import { eye, marks } from '../core/traffic.ts';
 import { type Boat, type Water, clamp, ease } from '../core/types.ts';
 import { type Float } from '../core/bump.ts';
+import { type RaceBuoy } from './boats/buoys.ts';
 import { loadBoats, type Models } from './boats/load.ts';
 import { boatMaterial, glowMaterial, shadeMaterial } from './boats/shade.ts';
 import { AMBER, BLUE, BUOY, GATE, LAMPS, LARGE, LIVERY, SHIRTS, type Rgb } from './boats/looks.ts';
 
-/** A race buoy. Red is left on your left, yellow on your right. */
-export interface RaceBuoy extends Float { colour?: keyof typeof BUOY }
+export { makeBuoys, type RaceBuoy } from './boats/buoys.ts';
 /** The start: the middle of the line, the way it points, and how far out the two marks stand (14 m if left out). */
 export interface Start { x: number; z: number; yaw: number; half?: number }
 export interface BoatsPart extends Part {
@@ -21,10 +21,6 @@ export interface BoatsPart extends Part {
   /** Two tall striped marks with a light band, either side of the start line. */
   start: Start | null;
 }
-/** Race buoys for a course, ready for App.floats and for `buoys` of this part: x, z and which way it is turned, -1 left (red) or 1 right (yellow). */
-export const makeBuoys = (spots: { x: number; z: number; turn: number }[]): RaceBuoy[] =>
-  spots.map(b => ({ x: b.x, z: b.z, r: .7, kind: 'buoy', colour: b.turn < 0 ? 'red' : 'yellow' }));
-
 const SMALL = 1400, BIG = 80, MOST = 512;      // boats at once in each batch, and lamps
 const HIDE = -1;                               // too far off to be made out
 const COME = 1.6;                              // how fast a boat that has just come into range fills in, parts a second

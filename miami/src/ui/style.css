@@ -72,6 +72,11 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--sun); outli
 #radio.on { opacity: 1; }
 #radio b { display: block; font: italic 750 17px/1.1 Narrow, sans-serif; color: var(--sun); }
 
+/* What he has on him, until it is safe at home. */
+#purse { position: absolute; right: var(--right); top: calc(var(--top) + 58px); text-align: right; font: italic 800 26px/1 Narrow, sans-serif; color: var(--sun); font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .3s; }
+#purse.on { opacity: 1; }
+#purse small { display: block; font: 600 13px/1.2 Text, sans-serif; color: var(--paper); }
+
 /* The next buoy: over it when it is in the picture, at the edge when it is not. */
 #aim { position: absolute; left: 0; top: 0; opacity: 0; will-change: transform; }
 #aim.on { opacity: 1; }

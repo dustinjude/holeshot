@@ -6,13 +6,16 @@ import { clamp, ease, mix, smooth, wrapPi, type Boat, type Controls, type Craft,
 import { type Sea } from './sea.ts';
 import { type Solid, type World } from './world.ts';
 
-/** Push from rest (m/s2), the speed at which the jet stops pushing (m/s), drag, sideways grip (g), and a speed limiter if it has one (m/s). */
+/** Push from rest (m/s2), the speed at which the jet stops pushing (m/s), drag, sideways grip (g), a speed limiter if it has one (m/s),
+ *  how long the pump keeps its hold with the hull out of the water (s), and how much too fast it revs because water slips past the impeller (0 to 1). */
 export interface Class {
   a0: number;
   vj: number;
   c2: number;
   mu: number;
   lim?: number;
+  hook?: number;
+  slip?: number;
 }
 export const CLASS: Record<string, Class> = {
   rental: { a0: 8.6, vj: 58, c2: 0.0062, mu: 1.5 },
@@ -125,6 +128,7 @@ export class Ski implements Craft {
   jolt = 0; // every knock so far added up: whoever wants to shake compares it with what it was
   sand = 0; // 0 afloat to 1 high on a beach
   rescues = 0; // how often it had to be lifted out of somewhere it should never have got into
+  two = 0; // somebody on the back seat, 0 to 1: less push, less grip
   private jet = 1; // how much water the intake has
   private flow = 0; // how much of the jet's steering there is: it fades when the throttle shuts
   private top = 0; // the throttle a moment ago
@@ -355,16 +359,16 @@ export class Ski implements Craft {
       Nr = min(2.2 * g, N[3] + N[4] + 0.4 * (N[1] + N[2]));
     s.wet = wet;
     s.load = n / g;
-    s.jet += ((N[3] + N[4] > 0 || s.air < 0.05 ? 1 - 0.7 * s.sand : 0) - s.jet) * min(1, dt * 18);
+    s.jet += ((N[3] + N[4] > 0 || s.air < (c.hook ?? 0.05) ? 1 - 0.7 * s.sand : 0) - s.jet) * min(1, dt * 18);
     // the jet: it pushes only while its intake is in the water, less the faster it goes, and it points where the bars point it. The brake turns it round, which also backs off a beach
     const slow = V < 4 ? s.brake : 0,
       pull = s.help > 0 ? clamp(0.25 + 1.2 * (ch * s.outX + sh * s.outZ), 0.1, 1) : 1, // being turned out of a corner: the jet pulls in full only once the bow points out
-      T = pull * c.a0 * s.throttle * max(0, 1 - u / c.vj) * s.jet * (1 - s.brake) * (c.lim ? clamp((c.lim + 0.6 - u) * 1.2, 0, 1) : 1);
+      T = pull * c.a0 * (1 - 0.16 * s.two) * s.throttle * max(0, 1 - u / c.vj) * s.jet * (1 - s.brake) * (c.lim ? clamp((c.lim + 0.6 - u) * 1.2, 0, 1) : 1);
     const de = s.steer * A.noz * (1 - 0.35 * min(1, V / 36));
     fA += T * cos(de) - slow * 5 * clamp((u + 3.6) / 2, 0, 1);
     fB -= T * sin(de);
     Mr += 1.35 * T * sin(de);
-    s.rpm += (clamp(0.12 + s.throttle * (0.5 + 0.38 * min(1, V / 36) + (s.jet < 0.5 ? 0.25 : 0)) + slow * 0.25, 0, 1) - s.rpm) * min(1, dt * (s.jet < 0.5 ? 14 : 7));
+    s.rpm += (clamp(0.12 + s.throttle * (0.5 + 0.38 * min(1, V / 36) + (s.jet < 0.5 ? 0.25 : 0) + 0.22 * (c.slip ?? 0)) + slow * 0.25, 0, 1) - s.rpm) * min(1, dt * (s.jet < 0.5 ? 14 : 7));
     if (on) {
       // sideways grip at the front of the hull and at the back: it grows with the angle, peaks, then lets go, always in proportion to the load. A shut throttle leaves
       // the bars little to work with after a moment, but the instant it shuts the bow drops in and bites: a short lift tightens the line, a long one runs wide
@@ -375,9 +379,9 @@ export class Ski implements Craft {
       const hs = s.steer * A.hull * (1 - 0.6 * min(1, uu / 38)) * (1 + 0.2 * s.weight) * grip,
         bf = atan2(lat + s.vyaw * 0.95, uu) - hs,
         br = atan2(lat - s.vyaw * 0.9, uu);
-      const mf = c.mu * A.bite * have * (1 + 0.1 * s.weight + A.plant * lift),
+      const mf = c.mu * (1 - 0.06 * s.two) * A.bite * have * (1 + 0.1 * s.weight + A.plant * lift),
         turn = min(1, abs(s.steer) * 1.3),
-        mr = c.mu * A.hold * (1 - 0.1 * s.weight) * (1 - 0.22 * s.brake) * (1 - A.power * s.throttle * s.throttle * turn);
+        mr = c.mu * (1 - 0.06 * s.two) * A.hold * (1 - 0.1 * s.weight) * (1 - 0.22 * s.brake) * (1 - A.power * s.throttle * s.throttle * turn);
       const cF = curve(bf, A.pkF, A.fall),
         cR = curve(br, A.pkR, A.fall),
         Ff = -mf * Nf * grip * cF,

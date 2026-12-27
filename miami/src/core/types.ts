@@ -34,6 +34,13 @@ export interface Boat { id: number; kind: string; x: number; y: number; z: numbe
 
 /** A boat of the patrol that is after somebody: its blue lights flash. */
 export interface Boat { law?: boolean }
+/** What makes a boat of the story look different: no lights at all, every light on, nobody aboard, or a paint of its own (gfx/boats/looks.ts). */
+export interface Boat { dark?: boolean; lit?: boolean; empty?: boolean; paint?: string }
+
+/** What somebody is doing who is not riding. */
+export type Pose = 'stand' | 'wave' | 'cheer' | 'swim' | 'sit' | 'walk' | 'work';
+/** Somebody on a deck, on a dock, on foot or in the water. With `on` the place is measured from that boat or ski: x toward its bow, z to its right, y over the water line. */
+export interface Person { look: string; x: number; y: number; z: number; yaw: number; pose: Pose; since: number; speed?: number; on?: { x: number; y: number; z: number; yaw: number; pitch: number; roll: number } }
 
 /** Where a boat has been: its wake hangs on this. Newest point last. */
 export interface Track { n: number; x: Float32Array; z: Float32Array; t: Float32Array; v: Float32Array; amp: number; lam: number; beam: number } // time of passing, speed then, wake height (m, rest to crest), wave length (m)

@@ -9,7 +9,7 @@ import { type View } from './stage.ts';
 
 export const WM = { size: 320, px: 640, near: 56, nearPx: 512 };
 const MOST = 14, SIDE = 9;               // boats at once, and how many strips the width of a wake is cut into
-const SKIS = 8, SPOTS = 150, LIVE = 15;  // skis at once, how many spots a trail keeps, and how many seconds it can be seen
+const SKIS = 10, SPOTS = 150, LIVE = 15;  // skis at once, how many spots a trail keeps, and how many seconds it can be seen
 const HALF = 4.4;                        // half the width of a ski's trail strip, metres
 const STAMPS = 260, SPLASHES = 28;       // foam round things, and landings that are remembered
 

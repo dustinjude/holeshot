@@ -6,18 +6,18 @@ import { COMMON, PROBE, U } from './common.ts';
 import { filmCube, FILM_GLSL } from './film.ts';
 import { Governor } from './governor.ts';
 import { HOURS, type Hour } from './hours.ts';
-import { type Boat, type Craft, type Hit } from '../core/types.ts';
+import { type Boat, type Craft, type Hit, type Person } from '../core/types.ts';
 import { type Sea } from '../core/sea.ts';
 import { type World } from '../core/world.ts';
 import { cityShade } from './shade.ts';
 import { type SkyPart } from './sky.ts';
 
-/** One ski to draw: how it moves and who is on it (`look` counts through LOOKS in skis.ts). */
-export interface SkiView { craft: Craft; look: number; me: boolean }
+/** One ski to draw: how it moves and who is on it (`look` counts through LOOKS in skis.ts, -1: nobody), who sits behind (see gfx/people.ts), and whether it is only a memory of a ride. */
+export interface SkiView { craft: Craft; look: number; me: boolean; back?: string; ghost?: boolean }
 /** A knock, a landing, a slap that happened since the last picture, and which ski it happened to (its place in `skis`). */
 export interface Shock extends Hit { ski: number }
 /** What a part gets to see each frame. */
-export interface View { t: number; dt: number; frame: number; cam: THREE.PerspectiveCamera; x: number; z: number; sea: Sea; world: World; skis: SkiView[]; boats: Boat[];
+export interface View { t: number; dt: number; frame: number; cam: THREE.PerspectiveCamera; x: number; z: number; sea: Sea; world: World; skis: SkiView[]; boats: Boat[]; people: Person[];
   shocks: Shock[]; stage: Stage; hour: Hour }
 /** One thing on screen: water, sky, city, skis. `object` goes in the scene once. */
 export interface Part { name: string; object?: THREE.Object3D; ready?: Promise<unknown>; hour?(h: Hour, s: Stage): void; before?(v: View): void; update(v: View): void }
