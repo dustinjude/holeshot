@@ -10,6 +10,10 @@ export interface Dial { key: string; name: string; about: string; min: number; m
 export interface Wants {
   ride(): void; pause(on: boolean): void; feel(k: string): void; hour(k: string): void; scheme(k: string): void; place(k: string): void;
   sound(on: boolean): void; dial(k: string, v: number): void; plain(): void; again(): void; race(k?: string): void; chase(): void; report(): string;
+  /** The week's story: from the start again, or on to its next part. */
+  week(what: 'again' | 'skip'): void; radio(on: boolean): void;
+  /** Where the story has got to, for the menu. */
+  story(): string;
 }
 export interface Pick { key: string; name: string; about?: string }
 /** A line of the table after a race, ready to print. */
@@ -51,6 +55,7 @@ export class UI {
   private sheet = make('div', { id: 'sheet', className: 'off', role: 'dialog', 'aria-label': 'Menu' });
   private dials = make('div', { id: 'dials', hidden: true });
   private state = make('p', { id: 'state' });
+  private where = make('p');
   private sayT = 0;
   private shown = '';
   private at = new THREE.Vector3();
@@ -90,7 +95,7 @@ export class UI {
   mended() { document.getElementById('fault')?.remove(); }
 
   /** The menu is filled once the game knows what there is to choose from. */
-  fill(w: World, c: Choices, now: { feel: string; hour: string; scheme: string; sound: boolean }) {
+  fill(w: World, c: Choices, now: { feel: string; hour: string; scheme: string; sound: boolean; radio: boolean }) {
     this.map = new MiniMap(this.mapE, w);
     const W = this.wants;
     const pick = (list: Pick[], on: string, f: (k: string) => void, wrap = false) => {
@@ -102,6 +107,13 @@ export class UI {
     };
     const part = (title: string, ...inside: Node[]) => make('section', {}, make('h2', {}, title), ...inside);
     const sound = make('button', { className: 'plain', on: { click: () => { now.sound = !now.sound; sound.textContent = now.sound ? 'Sound is on' : 'Sound is off'; W.sound(now.sound); } } }, now.sound ? 'Sound is on' : 'Sound is off');
+    const radio = make('button', { className: 'plain', on: { click: () => { now.radio = !now.radio; radio.textContent = now.radio ? 'Radio is on' : 'Radio is off'; W.radio(now.radio); } } }, now.radio ? 'Radio is on' : 'Radio is off');
+    // Starting over takes two taps, so that nobody does it by accident.
+    let sure = 0;
+    const again: HTMLButtonElement = make('button', { className: 'plain', on: { click: () => {
+      if (Date.now() - sure > 4000) { sure = Date.now(); again.textContent = 'Tap again to start over'; setTimeout(() => { again.textContent = 'Start the week again'; }, 4000); return; }
+      sure = 0; W.week('again'); this.open(false);
+    } } }, 'Start the week again');
     const copy = make('button', { className: 'plain', on: { click: () => {
       const text = W.report(), done = (ok: boolean) => { copy.textContent = ok ? 'Copied' : 'Hold the text below'; setTimeout(() => { copy.textContent = 'Copy my picks'; }, ok ? 1800 : 5000); };
       // Inside another page the new way to copy can be refused. The old one, out of a text box, still works there.
@@ -116,13 +128,14 @@ export class UI {
     const tune = make('button', { className: 'plain', on: { click: () => { this.dials.hidden = !this.dials.hidden; tune.textContent = this.dials.hidden ? 'Fine tune' : 'Hide fine tuning'; } } }, 'Fine tune');
     this.sheet.append(
       make('button', { className: 'go', on: { click: () => this.open(false) } }, 'Back to the ride'),
+      part('The week', this.where, make('div', { className: 'row' }, make('button', { className: 'plain', on: { click: () => { W.week('skip'); this.open(false); } } }, 'Skip to the next part'), again)),
       part('Race the crew', ...c.races.map(r => make('button', { className: 'go race', on: { click: () => { W.race(r.key); this.open(false); } } }, r.name, make('small', {}, r.about ?? '')))),
       part('Trouble', make('button', { className: 'go law', on: { click: () => { W.chase(); this.open(false); } } }, 'Outrun the patrol', make('small', {}, 'Or pass one of their boats too close and too fast'))),
       part('Riding', ...pick(c.feels, now.feel, k => W.feel(k))),
       part('Time of day', ...pick(c.hours, now.hour, k => W.hour(k))),
       part('Go to', ...pick(c.places, '', k => { W.place(k); this.open(false); }, true)),
       part('Controls', ...pick(c.schemes, now.scheme, k => W.scheme(k))),
-      make('div', { className: 'row' }, tune, sound), this.dials,
+      make('div', { className: 'row' }, tune, sound, radio), this.dials,
       make('div', { className: 'row' }, copy, make('button', { className: 'plain', on: { click: () => { W.again(); this.open(false); } } }, 'Restart the lap')),
       this.state, make('p', { className: 'credit' }, CREDIT));
   }
@@ -137,7 +150,7 @@ export class UI {
     }), make('button', { className: 'plain', on: { click: () => this.wants.plain() } }, 'Put these back'));
   }
 
-  open(on: boolean) { this.sheet.classList.toggle('off', !on); if (on) { this.sheet.scrollTop = 0; this.state.textContent = this.wants.report(); } this.wants.pause(on); }
+  open(on: boolean) { this.sheet.classList.toggle('off', !on); if (on) { this.sheet.scrollTop = 0; this.state.textContent = this.wants.report(); this.where.textContent = this.wants.story(); } this.wants.pause(on); }
 
   /** The table after a race. */
   results(title: string, small: string, rows: Line[]) {

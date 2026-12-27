@@ -16,7 +16,9 @@ export class Docks {
   readonly there: ((d: Dock, s: Script, b: Bay) => Play | void)[] = [];
   private bay: Bay;
   private script: Script | null = null;
-  private stood = 0; private left: Dock | null = null; private open = 0; private going = false; private told = false;
+  private stood = 0; private left: Dock | null = null; private open = 0; private told = false;
+  /** Something is still going on at this dock: he cannot ride off yet. `stay` is the same, set by the story for as long as it talks to him here. */
+  going = false; stay = false;
 
   constructor(bay: Bay) { this.bay = bay; }
   /** The dock he is close to, if there is one. */
@@ -27,7 +29,7 @@ export class Docks {
     if (this.tied) {
       // With the easy controls the throttle is always open, so there it is a side held down that takes him off.
       const go = b.easy ? Math.abs(b.asked.steer) > .4 : b.asked.throttle > .5;
-      this.open = go && !this.going && !b.face.reading ? this.open + dt : 0;
+      this.open = go && !this.going && !this.stay && !b.face.reading ? this.open + dt : 0;
       if (this.open > .35) this.cast();
       return;
     }
@@ -49,5 +51,5 @@ export class Docks {
     q.start(function* () { for (const f of there) { const p = f(d, q, b); if (p) yield* p; } }, () => { if (this.script === q) { this.going = false; this.script = null; } });
   }
   /** Off the lines and out. */
-  cast() { this.left = this.tied; this.tied = null; this.going = false; this.script?.cut(); this.script = null; this.bay.face.shot(null, .8); this.bay.face.shut(); }
+  cast() { this.left = this.tied; this.tied = null; this.going = this.stay = false; this.script?.cut(); this.script = null; this.bay.face.shot(null, .8); this.bay.face.shut(); }
 }

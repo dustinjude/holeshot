@@ -5,6 +5,11 @@ export interface Somebody {
   before: string;                             // until then
   hue: string;                                // the colour of their name on the screen
 }
+/** What each part of the week is called in the menu. */
+export const PARTS: Record<string, string> = {
+  start: 'Thursday, the first ride', crew: 'Thursday, the crew', round: 'Thursday, an engine with nobody at it', grey: 'Thursday, the grey boat', home: 'Thursday, home',
+  dusk: 'Thursday, the strip', ship: 'Thursday, the ship leaves', nine: 'Thursday, home for the night', done: 'The story stops here for now. The bay is yours.',
+};
 export const PEOPLE: Record<string, Somebody> = {
   kesia: { name: 'Kesia', before: 'Yellow ski', hue: '#ffd76a' },
   linwood: { name: 'Linwood', before: 'Patrol', hue: '#8fc2ff' },

@@ -11,6 +11,7 @@ import { Station } from './audio/station.ts';
 import { type BoatsPart, type RaceBuoy } from './gfx/boats.ts';
 import { CardPanel } from './ui/card.ts';
 import { ScenePanel } from './ui/scene.ts';
+import { Veil } from './ui/veil.ts';
 import { WallPanel } from './ui/wall.ts';
 import { type UI } from './ui/ui.ts';
 
@@ -22,6 +23,7 @@ export class Page implements Face {
   readonly pegs = new WallPanel();
   readonly cards = new CardPanel();
   readonly still: ScenePanel;
+  readonly veil = new Veil();
   /** Something has changed that has to be drawn, even while the ride waits. */
   dirty = true;
   /** Whom he has met: set once the save is there. */
@@ -33,7 +35,8 @@ export class Page implements Face {
   constructor(ui: UI) {
     this.ui = ui;
     this.still = new ScenePanel(k => { this.radio.play(k); return shown(k, this.met); }, () => this.radio.stop());
-    ui.panel(this.still.el); ui.panel(this.pegs.el); ui.panel(this.cards.el);
+    // The one that goes in last lies underneath.
+    ui.panel(this.veil.el); ui.panel(this.still.el); ui.panel(this.pegs.el); ui.panel(this.cards.el);
   }
   /** The picture is there. */
   begin(app: App, shots: Shots) { this.app = app; this.shots = shots; }
@@ -50,7 +53,7 @@ export class Page implements Face {
   // ---- panels ----
   scene(s: Scene): Open {
     const p = this.still;
-    p.open(s, `./still/${s.still}.jpg`);
+    p.open(s, s.still && `./still/${s.still}.jpg`);
     return { get answer() { return p.answer; }, shut: () => p.shut() };
   }
   wall(w: Wall): Open { return this.pegs.open(w); }
@@ -69,5 +72,7 @@ export class Page implements Face {
   shot(s: Shot | null, glide?: number) { this.shots?.shot(s, glide); }
   lineUp() { this.shots?.lineUp(); this.dirty = true; }
   snap() { this.shots?.cut(); this.app.chase.snap(this.app.me); this.dirty = true; }
-  light(l: Light) { this.app.hour(l); this.dirty = true; }
+  light(l: Light, words?: string) { this.veil.over(() => { this.app.hour(l); this.dirty = true; }, words); }
+  /** Once a frame. */
+  tick(dt: number) { this.still.tick(dt); this.veil.tick(dt, !this.app.stage.stale); }
 }

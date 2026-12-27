@@ -15,7 +15,7 @@ import { Law } from './law.ts';
 import { type RaceBuoy } from '../gfx/boats.ts';
 import { PLACES } from './places.ts';
 import { Racing } from './racing.ts';
-import { keep, type Deed, type Light, type Pull, type Save } from './save.ts';
+import { keep, restart, type Deed, type Light, type Pull, type Save } from './save.ts';
 import { Script, type Written } from './script.ts';
 import { Shop } from './shop.ts';
 import { type Sim } from './sim.ts';
@@ -23,7 +23,7 @@ import { Strip } from './strip.ts';
 import { type Speaker, Voice } from './voice.ts';
 import { Week } from '../story/week.ts';
 
-/** A film still with words under it. `lines` are said one after another; then the answers can be tapped. */
+/** A film still with words under it. `lines` are said one after another; then the answers can be tapped. `still` '' shows what the camera sees instead: give it a shot first. */
 export interface Scene { still: string; lines: string[]; asks?: Ask[] }
 /** An answer: what the button says, what it comes to, what it costs, and whether he cannot take it now. */
 export interface Ask { say: string; to: string; costs?: number; off?: boolean }
@@ -72,8 +72,8 @@ export interface Face extends Speaker {
   lineUp(): void;
   /** Puts the camera behind the ski at once: he was put somewhere else. */
   snap(): void;
-  /** Turns the light. */
-  light(l: Light): void;
+  /** Turns the light, behind a picture that goes dark for a moment. `words` stand on it meanwhile: "Friday". */
+  light(l: Light, words?: string): void;
   /** Takes every panel off the screen. */
   shut(): void;
   /** A panel is open: the ski looks after itself. */
@@ -170,6 +170,14 @@ export class Bay {
   race(k?: string) { this.stop(); this.racing.race(k); }
   /** The patrol comes for him without a reason, from the menu. */
   chase() { this.stop(); this.law.start(); }
+  /** The week from its start again: his choices and his bests stay. */
+  again() {
+    const l = this.light;
+    this.stop(); restart(this.save); this.fit();
+    for (const k of Object.keys(this.out)) delete this.out[k];
+    if (this.light !== l) this.face.light(this.light);
+    this.place('port'); this.sim.traffic.fill();
+  }
   /** Remembers where the ski is, so that closing the page anywhere picks up on the water there. */
   here() {
     const { x, z, yaw } = this.me, b = this.busy;

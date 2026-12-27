@@ -48,7 +48,7 @@ export class Stand implements Face {
   shot(s: Shot | null) { this.camera = s; }
   lineUp() { /* nothing to see */ }
   snap() { /* nothing to see */ }
-  light(l: Light) { this.put('light', l); }
+  light(l: Light, words = '') { this.put('light', words ? `${l} / ${words}` : l); }
   shut() { this.open = null; this.reading = false; }
   /** Everything of one kind, as text. */
   all(kind: string) { return this.log.filter(a => a.kind === kind).map(a => a.what); }
@@ -60,7 +60,7 @@ export async function stand(now: Partial<Save> = {}) {
   const { world: w, sea } = await world(), sim = new Sim(), face = new Stand(), save = Object.assign(fresh(), now);
   sim.begin(w, sea); sim.hour(save.light);
   const bay = new Bay(sim, face, save), ways = new Ways(w, SKI);
-  face.now = () => sim.t; face.light = l => { sim.hour(l); };
+  face.now = () => sim.t; { const f = face.light.bind(face); face.light = (l, w) => { sim.hour(l); f(l, w); }; }
   bay.open(); bay.riding = true;
   let way: Way | null = null, to: { x: number; z: number } | null = null, along = 0;
   /** Steers at a place over water that can be ridden, and stops there if `stop` is set. */

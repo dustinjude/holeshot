@@ -5,6 +5,7 @@ import { type Ski } from '../core/craft.ts';
 import { lookNamed } from '../gfx/skis/looks.ts';
 import { type Band, type Person } from '../core/types.ts';
 import { type Bay, type Heard, type Mark, type Noise, type Scene, type Shot } from './bay.ts';
+import { DOCKS } from './docks.ts';
 import { type Mind } from './sim.ts';
 
 export class Things {
@@ -79,6 +80,13 @@ export class Script extends Things {
   *near(at: { x: number; z: number }, r: number, secs?: number): Play<boolean> { return yield* this.until(() => Math.hypot(this.b.me.x - at.x, this.b.me.z - at.z) < r, secs); }
   /** Has these lines said, each as soon as he can listen, and waits for the end of the last. `soon`: how long a line may wait for calm water, seconds. */
   *tell(keys: string[], o?: { gap?: number; soon?: number }): Play { const t = this.b.voice.tell(keys, o); try { while (!t.over) yield; } finally { t.cut(); } }
+  /** Until he is tied up at home, with the marker on it. He stays tied up until this script is over, or until `b.docks.stay` is false again. */
+  *home(word = 'Home'): Play {
+    const b = this.b, h = DOCKS[0];
+    if (b.docks.tied?.key !== 'home') { this.mark({ x: h.x, z: h.z, word }); yield* this.until(() => b.docks.tied?.key === 'home'); this.mark(null); }
+    b.docks.stay = true; this.after(() => { b.docks.stay = false; });
+    while (b.docks.going) yield;
+  }
   /** Shows a still and waits for the answer: the `to` of what was tapped, '' if there was nothing to answer. */
   *scene(s: Scene): Play<string> {
     const v = this.b.voice, o = this.b.face.scene(s);

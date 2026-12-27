@@ -8,6 +8,8 @@ import { BEATS } from './beats.ts';
 export interface Beat {
   key: string;
   day: Day; light: Light;
+  /** Stands on the dark picture when the light turns to it: "Friday". */
+  title?: string;
   /** It can begin here and now. Left out: at once. */
   when?(b: Bay): boolean;
   /** Plays it. Everything it puts on the water through `s` is taken away again at the end, also when it is broken off. */
@@ -18,6 +20,8 @@ export interface Beat {
   once?: boolean;
   /** The patrol and everything else keeps away while it is played. */
   quiet?: boolean;
+  /** It may also begin while he is tied up. */
+  tied?: boolean;
 }
 
 export class Week {
@@ -33,14 +37,16 @@ export class Week {
 
   tick(_dt: number) {
     const b = this.bay, q = this.due;
-    if (this.now || !q || b.busy || (q.when && !q.when(b))) return;
+    if (this.now || !q || (b.busy && !(q.tied && b.busy === 'tied' && !b.docks.going)) || (q.when && !q.when(b))) return;
     this.play(q);
   }
+  /** Leaves this part of the story and goes on to the next one, from the menu. */
+  skip() { const q = this.due; this.cut(); if (q && this.due === q) this.to(q.next?.(this.bay) ?? BEATS[BEATS.indexOf(q) + 1]?.key ?? 'done'); }
   /** Goes to a beat at once: the light turns to its hour. */
   to(key: string) {
     const b = this.bay, q = BEATS.find(e => e.key === key);
     this.cut(); b.save.step = key;
-    if (q) { b.save.day = q.day; if (b.save.light !== q.light) { b.save.light = q.light; b.save.hour = ''; b.face.light(q.light); } }
+    if (q) { b.save.day = q.day; if (b.save.light !== q.light || q.title) { b.save.light = q.light; b.save.hour = ''; b.face.light(q.light, q.title); } }
     b.keep();
   }
   private play(q: Beat) {

@@ -2,6 +2,8 @@
 import { type Sound } from './sound.ts';
 
 export class Station {
+  /** Switched on in the menu. */
+  on = true;
   constructor(_sound: Sound, _base: string) { /* still to come */ }
   /** Plays this song from its beginning; '' lets the radio choose. */
   play(_key: string) { /* still to come */ }

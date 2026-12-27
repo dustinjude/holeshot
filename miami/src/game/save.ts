@@ -17,7 +17,7 @@ export interface Pull { run: number; fit: Fit; far: number[]; mph: number[] }
 
 export interface Save {
   // what he has chosen
-  feel: string; scheme: Scheme; sound: boolean; dials: Record<string, Partial<Feel>>;
+  feel: string; scheme: Scheme; sound: boolean; radio: boolean; dials: Record<string, Partial<Feel>>;
   hour: string;                               // a time of day picked from the menu; '' goes by the week
   // his bests
   laps: Record<string, number>; run: number; air: number; wins: number; lost: number;
@@ -34,7 +34,7 @@ export interface Save {
   pace: number; points: Record<string, number>;
 }
 export const fresh = (): Save => ({
-  feel: 'race', scheme: 'thumbs', sound: true, dials: {}, hour: '',
+  feel: 'race', scheme: 'thumbs', sound: true, radio: true, dials: {}, hour: '',
   laps: {}, run: 0, air: 0, wins: 0, lost: 0,
   week: 1, day: 'thu', light: 'gold', step: 'start',
   cash: 300, carry: 0, owes: { ski: { left: 1800, by: 'mon', missed: 3 } },
@@ -59,4 +59,4 @@ export function load(): Save {
 }
 export function keep(s: Save) { try { store()?.setItem(KEEP, JSON.stringify(s)); } catch { /* not kept */ } }
 /** Everything from the start again, but for what he has chosen and his bests. */
-export function restart(s: Save) { const { feel, scheme, sound, dials, laps, run, air } = s; Object.assign(s, fresh(), { feel, scheme, sound, dials, laps, run, air }); delete s.at; keep(s); }
+export function restart(s: Save) { const { feel, scheme, sound, radio, dials, laps, run, air } = s; Object.assign(s, fresh(), { feel, scheme, sound, radio, dials, laps, run, air }); delete s.at; keep(s); }

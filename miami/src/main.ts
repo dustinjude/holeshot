@@ -10,6 +10,7 @@ import { clock } from './game/lap.ts';
 import { Meter } from './game/meter.ts';
 import { FIRST, PLACES } from './game/places.ts';
 import { load } from './game/save.ts';
+import { PARTS as PARTS_OF } from './story/people.ts';
 import { Shots } from './game/shots.ts';
 import { HOURS } from './gfx/hours.ts';
 import { makeSky } from './gfx/sky.ts';
@@ -59,7 +60,7 @@ const ui = new UI(document.body, {
   ride: () => ride(),
   pause: on => { paused = on; input.clear(); page.dirty = true; if (!on) page.sound.wake(); },
   feel: k => { save.feel = k; feel(); bay.keep(); ui.say(FEEL_PICKS.find(p => p.key === k)?.name ?? k, '', 1.6); },
-  hour: k => { save.hour = k; page.light(bay.light); bay.keep(); },
+  hour: k => { save.hour = k; app.hour(bay.light); page.dirty = true; bay.keep(); },
   scheme: k => { save.scheme = input.scheme = k as Scheme; bay.easy = k === 'easy'; input.used = { steer: false, throttle: false, weight: false }; bay.keep(); },
   place: k => bay.go(k),
   sound: on => { save.sound = on; page.sound.mute(!on); bay.keep(); },
@@ -68,10 +69,13 @@ const ui = new UI(document.body, {
   again: () => { if (bay.racing.on) bay.race(); else bay.go('downtown'); },
   race: k => bay.race(k),
   chase: () => bay.chase(),
+  week: k => { if (k === 'again') bay.again(); else { bay.stop(); bay.week.skip(); } },
+  radio: on => { save.radio = page.station.on = on; bay.keep(); },
+  story: () => `Now: ${PARTS_OF[save.step] ?? save.step}`,
   report,
 });
 const page = new Page(ui), input = new Input(ui.pad);
-input.scheme = save.scheme; page.sound.on = save.sound; page.met = save.met;
+input.scheme = save.scheme; page.sound.on = save.sound; page.station.on = save.radio; page.met = save.met;
 let app: App, bay: Bay;
 let riding = false, paused = false, last = 0, owed = 0, hintAt = 0;
 
@@ -142,7 +146,7 @@ function frame(now: number) {
 /** Draws the bay as it is now, and everything over it. */
 function show(dt: number) {
   const { racing, law, me } = bay, hunters = law.on ? law.patrol.hunters : [];
-  page.still.tick(dt);
+  page.tick(dt);
   page.sound.law = hunters.map(q => q.b);
   page.sound.update(app, dt, !riding ? .55 : page.still.on ? .7 : 0);
   app.chase.lookBack = input.lookBack;
@@ -183,7 +187,7 @@ unpack();
     /** How far the first ride has come: which of its places the marker is on, -1 for none. */
     get lead() { const m = bay.mark; return m ? FIRST.findIndex(p => p.x === m.x && p.z === m.z) : -1; },
     way: () => bay.mark,
-    step: () => { tick(); page.still.tick(TICK); app.chase.update(null, app.me, TICK, app.sea); },
+    step: () => { tick(); page.tick(TICK); app.chase.update(null, app.me, TICK, app.sea); },
   };
   // The water needs a few seconds to settle, and the graphics card has to build its programs: both happen behind the cover.
   for (let i = 0; i < 90; i++) app.tick();

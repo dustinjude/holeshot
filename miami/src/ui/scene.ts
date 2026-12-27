@@ -31,7 +31,8 @@ export class ScenePanel {
 
   open(s: Scene, still: string) {
     this.answer = null; this.on = true; this.since = 0; this.at = -1; this.lines = s.lines;
-    this.img.classList.remove('on'); this.img.src = still;
+    this.img.classList.remove('on'); this.el.classList.toggle('live', !still);
+    if (still) this.img.src = still; else this.img.removeAttribute('src');
     // The drift begins afresh with every picture.
     this.img.style.animation = 'none'; void this.img.offsetWidth; this.img.style.animation = '';
     this.p.replaceChildren(); this.more.classList.remove('on');
