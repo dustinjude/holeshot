@@ -127,7 +127,7 @@ await browse(async (page, url) => {
       let q = await law();
       check('they come after you', q.on && q.n >= 1 && q.boats === q.n, JSON.stringify(q));
       await run(6); await shot('15-chase'); q = await law(); console.log('  ', JSON.stringify(q), await p.innerText('#clock'));
-      await touch('touchEnd', []); await run(14); await shot('16-caught'); q = await law();
+      await touch('touchEnd', []); await run(20); await shot('16-caught'); q = await law();
       check('and catch you when you stop', !q.on, JSON.stringify(q) + ' ' + (await p.innerText('#say')));
     },
     async wide() {

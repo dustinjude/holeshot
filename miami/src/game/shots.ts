@@ -7,7 +7,7 @@ import { type Chase } from './camera.ts';
 import { type Crew } from './crew.ts';
 
 const SWING = 1.5;                           // seconds from the first shot to behind the ski
-const ALONG = 1.45, ROUND = 1.1;             // seconds the start line is looked along, and to come round from there
+const ALONG = 1.25, ROUND = 1.3;             // seconds the start line is looked along, and to come round from there
 const soft = (k: number) => k * k * (3 - 2 * k);
 
 export class Shots {
@@ -16,11 +16,12 @@ export class Shots {
   private real: (cam: THREE.PerspectiveCamera, c: Craft, dt: number, sea: Sea) => void;
   private crew: Crew;
   private p = new THREE.Vector3();
-  private q = new THREE.Quaternion();
+  private end = new THREE.Quaternion();
+  private to = new THREE.Vector3();
   private a = new THREE.Vector3();
   private b = new THREE.Vector3();
   private fov = 60;
-  private from = { x: 0, z: 0 };             // where the ski was when the pose in p and q was taken: the pose goes along with it
+  private from = { x: 0, z: 0 };             // where the ski was when the shot in p and b was taken: the shot goes along with it
   private line = 1e9;                        // since the crew lined up
 
   constructor(chase: Chase, crew: Crew) {
@@ -44,20 +45,23 @@ export class Shots {
     if (!this.riding) { this.round(cam, c); this.from.x = c.x; this.from.z = c.z; return; }
     this.real(cam, c, dt, sea);
     if (this.line < ALONG + ROUND && this.crew.state === 'line') { this.line += dt; this.row(cam); return; }
-    if (this.t < SWING) { this.p.x += c.x - this.from.x; this.p.z += c.z - this.from.z; this.from.x = c.x; this.from.z = c.z; this.into(cam, soft(clamp(this.t / SWING, 0, 1)), 0); }
+    if (this.t < SWING) { this.p.x += c.x - this.from.x; this.p.z += c.z - this.from.z; this.b.x += c.x - this.from.x; this.b.z += c.z - this.from.z; this.from.x = c.x; this.from.z = c.z; this.into(cam, soft(clamp(this.t / SWING, 0, 1)), 0); }
   }
 
-  /** From the pose kept in p, q and fov to where the chase camera wants to be, over a hump `up` metres high. */
+  /** From the shot kept in p, b and fov to where the chase camera wants to be, over a hump `up` metres high. What it looks at glides along, so the riders stay in the picture. */
   private into(cam: THREE.PerspectiveCamera, k: number, up: number) {
+    const e = this.end.copy(cam.quaternion), to = this.to.set(0, 0, -12).applyQuaternion(e).add(cam.position);
     cam.position.lerpVectors(this.p, cam.position, k);
     cam.position.y += up * 4 * k * (1 - k);
-    cam.quaternion.slerpQuaternions(this.q, cam.quaternion, k);
+    const m = this.crew.all[0].ski, a = (1 - k) ** 3, z = k ** 7, o = 1 - a - z;    // by way of the rider himself
+    to.set(a * this.b.x + o * m.x + z * to.x, a * this.b.y + o * (m.y + .8) + z * to.y, a * this.b.z + o * m.z + z * to.z);
+    cam.up.set(0, 1, 0); cam.lookAt(to); cam.quaternion.slerp(e, k ** 10);
     cam.fov = this.fov + (cam.fov - this.fov) * k;
     cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   }
   private look(cam: THREE.PerspectiveCamera, fov: number) {
     cam.position.copy(this.a); cam.up.set(0, 1, 0); cam.fov = fov; cam.lookAt(this.b); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
-    this.p.copy(cam.position); this.q.copy(cam.quaternion); this.fov = fov;
+    this.p.copy(cam.position); this.fov = fov;
   }
 
   /** Before the ride: drifting round the ski, low over the water. */
@@ -76,7 +80,6 @@ export class Shots {
     for (const s of all) half = Math.max(half, Math.abs(-(s.x - x) * uz + (s.z - z) * ux));
     if (this.line < ALONG) {
       const out = half + (tall ? 5.6 : 4) - this.line * 1.3, on = 4.6 - this.line * .6;
-      this.p.copy(cam.position); this.q.copy(cam.quaternion);
       this.a.set(x + ux * on + uz * out, 1.45, z + uz * on - ux * out);
       this.b.set(x - uz * half * .2, .95, z + ux * half * .2);
       this.look(cam, tall ? 52 : 38);

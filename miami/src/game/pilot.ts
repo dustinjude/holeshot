@@ -122,7 +122,7 @@ export class Pilot {
     const l = this.line, c = this.controls, V = Math.max(1, Math.hypot(me.vx, me.vz)), n = l.n, last = l.open ? n - 1 : 1e9;
     // Along the line: only ever forward, and only as far as the nearest point.
     for (let k = 0; k < 6 && this.at < last; k++) { const j = (this.at + 1) % n; if ((l.x[j] - me.x) ** 2 + (l.z[j] - me.z) ** 2 < (l.x[this.at] - me.x) ** 2 + (l.z[this.at] - me.z) ** 2) this.at = j; else break; }
-    if ((l.x[this.at] - me.x) ** 2 + (l.z[this.at] - me.z) ** 2 > 45 * 45) this.find(me.x, me.z);
+    if (this.at < last && (l.x[this.at] - me.x) ** 2 + (l.z[this.at] - me.z) ** 2 > 45 * 45) this.find(me.x, me.z);
 
     // Nobody rides the same line twice: the aim wanders a little, less for the good ones.
     if (this.r() < dt * .7) this.drift = (this.r() - .5) * 3.4 * (1.25 - this.skill.sharp);
@@ -169,7 +169,12 @@ export class Pilot {
     const hold = 15.5 * this.skill.grip * this.push, slow = 5.2;
     let v = this.most;
     for (let k = 0, d = 0; k < 26; k++, d += STEP) {
-      if (this.at + 1 + k >= last) { v = Math.min(v, Math.sqrt(this.end ** 2 + 2 * 3.4 * Math.max(0, Math.hypot(l.x[last] - me.x, l.z[last] - me.z) - 5))); break; }
+      if (this.at + 1 + k >= last) {
+        // The end of the way: slow down for it, and once past it stay stopped instead of turning back.
+        const ex = l.x[last] - me.x, ez = l.z[last] - me.z, before = ex * (l.x[last] - l.x[last - 1]) + ez * (l.z[last] - l.z[last - 1]) > 0;
+        v = Math.min(v, Math.sqrt(this.end ** 2 + 2 * 3.4 * (before ? Math.max(0, Math.hypot(ex, ez) - 5) : 0)));
+        break;
+      }
       const b = Math.abs(l.bend[(this.at + 1 + k) % n]);
       v = Math.min(v, Math.sqrt(hold / Math.max(b, 1e-3) + 2 * slow * Math.max(0, d - 3)));
     }
