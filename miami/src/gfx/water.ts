@@ -142,7 +142,7 @@ void main(){
   // the water near the surface is lit by the slope the light comes in through, which gives ripples a body
   float form=clamp(1.+(dot(n,uSun)-uSun.y)/(uSun.y+.12)*1.15,.45,1.8);
   vec3 Eo=vUp*(.8+.4*nv)+uSunCol*max(uSun.y,0.)*mix(.12,1.,sunny)*form; float ct=sqrt(1.-(1.-nv*nv)/1.77);
-  vec3 Kd=mix(mix(vec3(.46,.108,.112),vec3(.40,.088,.056),ocean),vec3(.85,.62,1.25),murk),Rw=mix(mix(vec3(.010,.048,.055),vec3(.003,.026,.054),ocean),vec3(.030,.040,.014),murk);
+  vec3 Kd=mix(mix(vec3(.46,.116,.088),vec3(.40,.088,.056),ocean),vec3(.85,.62,1.25),murk),Rw=mix(mix(vec3(.008,.044,.063),vec3(.003,.026,.054),ocean),vec3(.030,.040,.014),murk);
   vec3 Tr=exp(-Kd*deep*(1.1+1./ct)),body=Rw*(1.-exp(-Kd*deep*2.6));
   if(Tr.g>.03){
     vec2 bq=Q-V.xz/max(ct*1.33,.35)*deep*.6-n.xz*deep*.32,bx=dx,by=dy; mat2 m=turn(.6);

@@ -3,9 +3,6 @@
 One new game, from an empty folder: open-world Miami on a stand-out race watercraft and on foot, in a phone's browser. The old game in the rest of this repo is
 not touched and nothing here goes live until Dustin says so. This page is the contract between the people building it. Read all of it once.
 
-> **27 Dec, 08:20 UTC.** The job "Skis and riders" (`gfx/skis.ts`) was given to a builder of its own at this time, because it could not wait for a free place. If you were started later with that same job and nobody told you that
-> you are that builder, do not begin: change nothing and return your report at once, with `made` saying "handed over". Everybody else: carry on, this does not concern you.
-
 **What put Dustin off the old one, in his words: "The riding" and "How it looks".** So the first thing he gets is a ride: one or two minutes on water that looks
 real, in front of the real skyline, on his phone, with a ski that feels alive in the hands. Every choice serves that.
 
@@ -42,7 +39,15 @@ real, in front of the real skyline, on his phone, with a ski that feels alive in
 - **Reflections.** Water looks things up in the last frame, then in a small cube drawn round the player. Whatever should show in that cube (big, far or bright things) needs `object.layers.enable(PROBE)`; small near things should not have it.
 - **Order.** Solid things first, the sky last of them (renderOrder 100), the water at 50 as a solid, see-through things (spray, glass, foam cards) with `transparent = true`, which three draws last. Depth is standard, near 0.25 m, far 9 km.
   The frame has 4x MSAA: cut-out leaves should use `alphaToCoverage = true` with `alphaTest`, not blending.
-- **Hours** (`gfx/hours.ts`): `noon`, `gold` (the sun low over the towers from the bay), `dusk` (pink and violet, the city's lights just on), `night`. Check your part in noon, gold and night.
+- **Hours** (`gfx/hours.ts`): `noon`, `gold` (the sun low over the towers from the bay), `dusk` (pink and violet, the city's lights just on), `night`. Check your part in all four. `stage.light(hour)` changes the light once
+  that hour's sky is here; `stage.soon(hour)` fetches it beforehand. Working out where the towers' shade falls takes a tenth of a second or two, so change the hour behind a menu or a fade, never in the middle of a ride.
+- **What the light gives a shader** (`gfx/common.ts`): sky light on a surface is nine numbers, `uSh[9]`, summed from the sky that is on screen (`skyDiffuse(n)` reads them). `sunNear` looks in two shadow maps, 13 mm and 65 mm a dot
+  (`uNearM`, `uFarM`), and only `dress()` gives them to one of three's own materials: an undressed one gets no near shadow. `sunPast` holds the towers' shade and `cloudPast()`, the shade of drifting clouds; `uHaze.w` is how cloudy it is. The
+  picture behind it, `tShade`, has the height of the shade in r, how much sun the ground gets in g, a tile of cloud in b and how far off the caster is in a.
+- **Two rules that iPhones make.** No fragment shader may look at more than 16 textures (the water already has 15). No material with `transmission`: three would draw the whole scene twice.
+- **The picture looks after its own speed** (`gfx/governor.ts`): it draws between 1.25 and 2.25 dots a point, starting at 2, and drops from four to two samples an edge only when that is not enough. `stage.running` says what it is doing. Setting
+  `stage.density` by hand switches it off, so only tests do that. If the phone takes the graphics back, `stage.onlost` is called and drawing goes on by itself afterwards.
+- **What stands where** comes from `World` alone, so that the drawn thing and the solid one never part: `world.solids`, `world.plots` (the island plots that have room for a house), `world.lifts` (boat lifts), `world.dockOf(plot)`, `world.pylons(bridge)`.
 
 ## Who owns what
 
@@ -51,12 +56,12 @@ real, in front of the real skyline, on his phone, with a ski that feels alive in
 | Riding | `core/craft.ts`, `core/bump.ts`, `game/camera.ts`, `test/craft.ts`, `test/feel.ts` |
 | Water | `gfx/water.ts`, `gfx/wakemap.ts`, `public/water/` |
 | Spray | `gfx/spray.ts`, `gfx/lens.ts`, `public/spray/` |
-| Light | `gfx/sky.ts`, `gfx/hours.ts`, `gfx/stage.ts`, `gfx/shade.ts`, `gfx/common.ts`, `public/sky/` |
+| Light | `gfx/sky.ts`, `gfx/hours.ts`, `gfx/stage.ts`, `gfx/shade.ts`, `gfx/common.ts`, `gfx/film.ts`, `gfx/governor.ts`, `public/sky/`, `tools/light/` |
 | City | `gfx/city.ts`, `gfx/city/`, `public/city/` |
 | Shore | `gfx/shore.ts`, `gfx/shore/`, `public/shore/` |
 | Green and homes | `gfx/green.ts`, `gfx/green/`, `public/green/` |
-| Boats | `core/traffic.ts`, `gfx/boats.ts`, `gfx/boats/`, `test/traffic.ts`, `public/boats/` |
-| Skis and riders | `gfx/skis.ts`, `gfx/skis/`, `public/skis/`, `public/models/` |
+| Boats | `core/traffic.ts`, `core/lanes.ts`, `gfx/boats.ts`, `gfx/boats/`, `test/traffic.ts`, `public/boats/`, `tools/boats/` |
+| Skis and riders | `gfx/skis.ts`, `gfx/skis/`, `public/skis/`, `tools/skis/` |
 | Integrator | everything else: `main.ts`, `game/app.ts`, `game/input.ts`, `ui/`, `audio/`, `lab/`, `tools/`, `core/sea.ts`, `core/world.ts`, `core/wakes.ts`, `core/types.ts`, this page |
 
 New files of your own go in the folders above. Tools that make your assets go in `tools/<job>/`, so that anyone can make them again.
@@ -92,14 +97,17 @@ Loops in shaders need fixed bounds. Do not read pixels back during play.
 - Types: `npx tsc -p miami/tsconfig.json --noEmit` from the repo root. Someone else's half-finished file can show errors: only yours count.
 - The water and riding tests in Node: `node --experimental-strip-types --no-warnings miami/test/sea.ts` (and `craft.ts`). `test/node.ts` loads the world and the sea for you.
 - Pictures: `node miami/tools/shot.mjs out.png "hour=gold&at=-900,300,190&secs=3" [--size 440x956] [--dpr 2]`. Give several `out query` pairs in one call: starting the browser costs more than a picture. All the options are at the top of `lab/lab.ts`; parts
-  can be left out (`parts=sky,water,skis`), which is quicker. One browser runs at a time on this machine and everyone waits for the same lock, so ask for a few good pictures, not many: about 6 s each at `--dpr 1`, 25 s at `--dpr 2`. Use small
+  can be left out (`parts=sky,water,skis`), which is quicker. Two browsers run at a time on this machine and everyone waits for one of the two places, so ask for a few good pictures, not many: about 10 s each at `--dpr 1`, 40 s at `--dpr 2`. Use small
   windows (`--size 440x500`) or `--dpr 1` while working and full size for the final look. Then open the picture with the Read tool and really look. `done` in its output has the draw calls and triangles.
+- The whole set at once: `node miami/tools/look.mjs folder [--only noon,night] [--dpr 2] [--wide]` takes twelve places in four hours and puts them on sheets.
+- The page itself, played with real taps: `node miami/tools/page.mjs folder`. The built page as the private link serves it: `npx vite build -c miami/vite.config.ts`, `node miami/tools/pack.mjs`, `node miami/tools/page.mjs folder --built miami/dist-page`.
+  That host refuses kinds of file it does not know (`.bin`, `.glb`), so `pack.mjs` writes them as text and `src/unpack.ts` reads them back.
 - Each foreground command has two minutes at most. The machine has 4 cores and 15 GB for everyone: at most 2 threads for your own heavy work, `nice` in front of it, nothing left running at the end.
 - This machine draws in software: its frame rate says nothing about a phone. Count work instead: draw calls, triangles, look-ups a pixel, layers of overdraw.
 
 Good places (`at=x,z,heading`): towers at close range `-900,300,190`; the finance district `-900,700,190`; between two private islands `0,-640,270` and `-215,-640,270`; under a low bridge `31,-780,270`; along the port towards downtown `-600,-230,205`; past the
 ships `-250,-60,205`; the high bridge `-1270,-480,270`; south side of the port `500,530,185`; the cut to the ocean `700,430,22`; its mouth, where the swell starts `1200,640,22`; open ocean `1900,300,60`; the beach and hotels from the sea `1560,-600,265`; the
-marina `700,250,60`; shallow flats `-400,1000,120` and `-560,1080,150`; mangroves `-620,1500,45`; the river mouth `-1330,250,190` and into it `-1500,262,170`; wide open bay `-700,-1500,200`; the long low causeway `-1330,1400,90`.
+marina `620,120,40`; shallow flats `-400,1000,120` and `-560,1080,150`; mangroves `-620,1500,45`; the river mouth `-1330,250,190` and into it `-1500,262,170`; wide open bay `-700,-1500,200`; the long low causeway `-1330,1400,90`.
 
 ## Reporting
 

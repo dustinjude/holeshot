@@ -259,7 +259,7 @@ ${FILM_GLSL}
 vec3 get(vec2 p){ return texture2D(t,clamp(p*uv1,px*.5,uv1-px*.5)).rgb; }
 float hash(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
 void main(){
-  vec2 p=vUv,c=p-.5; if(wet>.5){ vec3 l=texture2D(lens,p).rgb; p+=(l.rg-.5)*.09*l.b; }
+  vec2 p=vUv,c=p-.5; vec3 l=vec3(.5,.5,0.); if(wet>.5){ l=texture2D(lens,p).rgb; p+=(l.rg-.5)*.09*l.b; }
   float open=texelFetch(eye,ivec2(0),0).r*k.x;
   // Sharpen by the contrast there already is: soft detail gets more, hard edges nothing, so that no edge grows a halo. Judged on exposed light, where the eye would.
   vec2 e=px/uv1; vec3 m=get(p),n=get(p+vec2(0.,e.y)),s=get(p-vec2(0.,e.y)),w=get(p-vec2(e.x,0.)),r=get(p+vec2(e.x,0.));
@@ -269,6 +269,7 @@ void main(){
   if(k.z>.01&&q>.07){ float j=hash(gl_FragCoord.xy+fract(time)*37.)*.9+.1,g=smoothstep(.07,.32,q)*(1.-.75*smoothstep(.1,.4,c.y)); vec3 z=x;
     for(int i=0;i<4;i++) z+=get(p-c*(float(i)+j)*.0065*k.z*g); x=mix(x,z*.2,min(1.,g*3.)); }
   x=mix(x,texture2D(b,p).rgb,k.y)*open*(1.-q*.32);
+  { float rim=length(l.rg-.5)*2.*l.b; x*=1.-.28*rim; x+=x*max(0.,(l.g-.5)-(l.r-.5))*l.b*.5; } // a drop is darker round its rim and lit from above on one side
   x=filmed(x);
   float g1=hash(gl_FragCoord.xy+fract(time*7.13)*vec2(61.7,29.3)),g2=hash(gl_FragCoord.yx+fract(time*5.77)*vec2(17.3,83.1));
   gl_FragColor=vec4(x+(g1+g2-1.)*(1./255.+.006*x*(1.-x)),1.); }`;

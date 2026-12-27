@@ -87,6 +87,9 @@ export class UI {
     document.body.append(make('div', { id: 'fault' }, make('h1', {}, why), make('p', {}, 'If it happens twice, send a picture of this screen.'), make('button', { className: 'go', on: { click: () => location.reload() } }, 'Start again'), make('pre', {}, text.slice(0, 1500) + '\n\n' + navigator.userAgent)));
   }
 
+  /** What went wrong has put itself right. */
+  mended() { document.getElementById('fault')?.remove(); }
+
   /** The menu is filled once the game knows what there is to choose from. */
   fill(w: World, c: Choices, now: { feel: string; hour: string; scheme: string; sound: boolean }) {
     this.map = new MiniMap(this.mapE, w);

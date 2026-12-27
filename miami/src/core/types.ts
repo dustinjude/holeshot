@@ -32,6 +32,9 @@ export interface Craft {
 /** A boat under way or at anchor. `kind` picks the picture and the wake. */
 export interface Boat { id: number; kind: string; x: number; y: number; z: number; yaw: number; pitch: number; roll: number; speed: number; len: number; beam: number; track: Track | null }
 
+/** A boat of the patrol that is after somebody: its blue lights flash. */
+export interface Boat { law?: boolean }
+
 /** Where a boat has been: its wake hangs on this. Newest point last. */
 export interface Track { n: number; x: Float32Array; z: Float32Array; t: Float32Array; v: Float32Array; amp: number; lam: number; beam: number } // time of passing, speed then, wake height (m, rest to crest), wave length (m)
 

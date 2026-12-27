@@ -73,7 +73,7 @@ def console(q, patrol=False):
         else: M.box((-.1, 2.72, 0), (2.7, .1, 2.1), GEL, WHITE, 2); M.box((.1, 1.4, 0), (1.3, 1.1, 1.0), GEL, WHITE)
         for z in (-.36, .36): outboard(M, -4.9, z, 2, top=1.5)
         return M
-    n = [16, 6][q]; inn = H.top(M, .045, .985, .24, GEL, WHITE, n=n, down=sole, inner=(GEL, (226, 226, 220), 0)); ring = [(x, sole, z * .97) for x, y, z in inn]; M.grid([[(x, sole, -z), (x, sole, 0), (x, sole, z)] for x, y, z in ring], DECK, (214, 212, 204), flip=True); H.deck(M, .985, 1, GEL, n=1, m=1, crown=0)
+    n = [16, 6][q]; inn = H.top(M, .045, .985, .24, GEL, WHITE, n=n, down=sole, inner=(GEL, (226, 226, 220), 0)); ring = [(x, min(H.inside(x, sole)[0], y), min(z * .97, H.inside(x, sole)[1])) for x, y, z in inn]; M.grid([[(x, y, -z), (x, y, 0), (x, y, z)] for x, y, z in ring], DECK, (214, 212, 204), flip=True); H.deck(M, .985, 1, GEL, n=1, m=1, crown=0)
     M.box((-4.78, (sole + 1.0) / 2 + .2, 0), (.26, .8, 2.5), GEL, WHITE, r=.03 if q == 0 else 0); M.box((-4.45, sole + .02, 0), (.5, .04, 2.36), TEAK if patrol else DECK, (200, 196, 186))
     if q == 0:
         for g in (1, -1):   # padding along the inside of the gunwale, cleats, rod holders
@@ -81,7 +81,7 @@ def console(q, patrol=False):
             for t in (.1, .52, .86): x, y, z = H.sheer(t); M.tube([(x - .11, y + .05, g * (z - .13)), (x + .11, y + .05, g * (z - .13))], .013, n=4, caps=True); M.box((x, y + .025, g * (z - .13)), (.07, .05, .03), STEEL, CHROME)
             for t in (.2, .3, .42): x, y, z = H.sheer(t); M.tube([(x, y + .016, g * (z - .12)), (x - .03, y + .022, g * (z - .12))], .034, STEEL, CHROME, 7, caps=True)
     # bow: a raised deck and a U of cushions
-    k = [i for i in range(len(ring)) if ring[i][0] > 2.35]; R = [ring[i] for i in k]; M.grid([[(x, sole + .36, -z), (x, sole + .36, 0), (x, sole + .36, z)] for x, y, z in R], DECK, (222, 220, 212), flip=True); x, _, z = R[0]; M.add([(x, sole, -z), (x, sole, z), (x, sole + .36, z), (x, sole + .36, -z)], [[0, 1, 2, 3]], GEL, WHITE, 0, True)
+    k = [i for i in range(len(ring)) if ring[i][0] > 2.35]; R = [(inn[i][0], sole + .36, min(inn[i][2] * .97, H.inside(inn[i][0], sole + .36)[1])) for i in k if H.inside(inn[i][0], sole + .36)[1] > .02]; M.grid([[(x, sole + .36, -z), (x, sole + .36, 0), (x, sole + .36, z)] for x, y, z in R], DECK, (222, 220, 212), flip=True); x, _, z = R[0]; M.add([(x, sole, -z), (x, sole, z), (x, sole + .36, z), (x, sole + .36, -z)], [[0, 1, 2, 3]], GEL, WHITE, 0, True)
     seat = CREAM if not patrol else (70, 74, 80)
     if q == 0 and not patrol:
         for g in (1, -1): M.grid([[(x - .02, sole + .47, g * max(.0, z - .62 if z > .66 else .04)), (x - .02, sole + .48, g * max(.02, z - .02))] for x, y, z in R[:-1]], VINYL, seat, flip=g > 0); M.grid([[(x - .02, sole + .36, g * max(.0, z - .62 if z > .66 else .04)), (x - .02, sole + .47, g * max(.0, z - .62 if z > .66 else .04))] for x, y, z in R[:-1]], VINYL, seat, flip=g < 0); xx, _, zz = R[0]; cushion(M, (xx - .01, sole + .42, g * (zz - .32)), (.1, .12, .62), 0, seat, .03)
@@ -133,6 +133,7 @@ def tender(q):
     M = Mesh(); H = Hull(5.3, 1.7, .3, .32, .62, .7, chine=.9, mid=.45); H.build(M, [14, 6, 3][q], 2, 1, tint=0, col=(236, 236, 232), mat=HULL)
     n = [20, 8, 4][q]; P = []
     for i in range(n + 1): t = i / n; P.append((lerp(-2.8, 2.55, t), .47 + .3 * t ** 3, .86 * max(0, 1 - max(0, (t - .5) / .5) ** 2.6) ** .62))
+    if q < 2: M.ball((2.5, .77, 0), .235, VINYL, (120, 124, 130), 2, n=10 if q == 0 else 6, m=6 if q == 0 else 4)     # where the two tubes meet
     k = [10, 6, 4][q]
     for g in (1, -1): M.tube([(x, y, g * z) for x, y, z in P], [.13] + [.235] * (n - 1) + [.2], VINYL, (120, 124, 130), k, tint=2, caps=True)
     M.grid([[(x, .34, -z), (x, .34, z)] for x, y, z in P[1:]], DECK, (205, 204, 198)); M.box((-2.55, .5, 0), (.14, .5, 1.3), GEL, WHITE)
@@ -307,7 +308,7 @@ def tour(q):
     """A flat two-deck sightseeing boat, glass below, benches in the sun above."""
     M = Mesh(); H = Hull(24.4, 7.4, .95, 1.55, 2.25, 1.5, chine=.93, chy=(.05, .3), full=4.2, fine=3.0, mid=.6, flare=.35, stern=.97); H.build(M, [22, 9, 4][q], [4, 2, 1][q], [2, 1, 1][q], tint=1, rub=(.09, .16, RUBBER, (40, 42, 46)) if q == 0 else None); D = (20, 27, 33); H.deck(M, 0, 1, DECK, (190, 192, 190), n=8 if q == 0 else 2, m=1, crown=0, y=1.45)
     P = [H.sheer(t) for t in np.linspace(.8, 1, 9 if q == 0 else 3)]
-    lo = oblong(-11.2, 8.0, 3.3, 3.3, 1.6, 5 if q < 2 else 2, 2.8); house(lo, lo, 1.45, 4.35, M, GEL, WHITE, 0); y0, y1 = 2.3, 3.75; o = inset(lo, -.02); n = len(o)
+    lo = oblong(-11.2, 8.0, 3.3, 3.3, 1.6, 5 if q < 2 else 2, 2.8); house(lo, lo, 1.45, 4.35, M, GEL, WHITE, 0); y0, y1 = 2.3, 3.75; o = inset(lo, -.03 if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(lo, lo[1:] + lo[:1])) > 0 else .03); n = len(o)
     for i in range(n):
         a, b = o[i], o[(i + 1) % n]; l = hypot(b[0] - a[0], b[1] - a[1]); k = max(1, round(l / 1.7)) if q == 0 else 1
         for j in range(k): u0, u1 = (j + (.04 if k > 1 else 0)) / k, (j + (.96 if k > 1 else 1)) / k; f = lambda u: (lerp(a[0], b[0], u), lerp(a[1], b[1], u)); s, t = f(u0), f(u1); pane(M, (s[0], y0, s[1]), (t[0], y0, t[1]), (t[0], y1, t[1]), (s[0], y1, s[1]), col=D)
@@ -364,10 +365,18 @@ def sail(q, up=True):
 def buoy(q):
     """An inflated race buoy: a fat upright roll, a metre and a half out of the water, with a darker foot and a grab strap."""
     M = Mesh(); n = [24, 12, 7][q]; R = [(-.42, .0), (-.42, .55), (-.30, .66), (0, .70), (.35, .70), (.8, .685), (1.15, .655), (1.36, .56), (1.47, .38), (1.52, .16), (1.53, 0)] if q == 0 else [(-.3, 0), (-.3, .66), (.6, .7), (1.2, .64), (1.45, .4), (1.52, 0)]
-    M.grid([[(r * cos(a), y, r * sin(a)) for a in [2 * pi * k / n for k in range(n)]] for y, r in R], VINYL, (255, 92, 10), 0, loop=True)
+    M.grid([[(r * cos(a), y, r * sin(a)) for a in [2 * pi * k / n for k in range(n)]] for y, r in R], VINYL, (244, 244, 244), 1, loop=True)
     for y, w in (((.12, .05), (.95, .09)) if q == 0 else ()): r = lerp(.70, .675, y); M.grid([[((r + .006) * cos(a), y + d, (r + .006) * sin(a)) for a in [2 * pi * k / n for k in range(n + 1)]] for d in (-w, w)], VINYL, (245, 245, 240) if y > .5 else (36, 37, 40))
     if q == 0: M.tube([(.16 * cos(a), 1.55 + .09 * sin(a), 0) for a in np.linspace(0, pi, 8)], .018, RUBBER, BLACK, 5)
     return M
+def gate(q):
+    """One side of the start: a blown-up column five metres high in black and white bands, with a ring of light near the top."""
+    M = Mesh(); n = [24, 12, 7][q]; Y = [-.35, .5, 1.25, 2.0, 2.75, 3.5, 4.0, 4.4, 5.0]; R = lambda y: .66 - .045 * max(0, y)
+    row = lambda y, r: [(r * cos(a), y, r * sin(a)) for a in [2 * pi * k / n for k in range(n)]]
+    for i, (a, b) in enumerate(zip(Y, Y[1:])):
+        lit = i == 6; mat, col = (SCREEN, (255, 236, 200)) if lit else (GEL, (30, 31, 34)) if i % 2 == 0 else (GEL, (246, 246, 242)); k = .02 if lit else 0
+        M.grid([row(a, R(a) + k), row(b, R(b) + k)], mat, col, 0, loop=True)
+    M.grid([row(5.0, R(5)), row(5.12, R(5) * .8), row(5.17, .02)], GEL, (30, 31, 34), 0, loop=True); return M
 def mark(q, look):
     """A channel mark: a pile with a board on two sides, red three-cornered or green square, a lamp in a cage on top; or the white board with an orange ring that asks for idle speed."""
     M = Mesh(); h = 3.9 if look != 'idle' else 2.5; M.tube([(0, -3.2, 0), (0, h, 0)], [.17, .145], RUST if look != 'idle' else TEAK, (110, 98, 84) if look != 'idle' else (134, 112, 86), [10, 6, 4][q], caps=True)
@@ -386,7 +395,7 @@ def mark(q, look):
     return M
 
 ALL = {'tender': tender, 'pontoon': pontoon, 'console': console, 'patrol': lambda q: console(q, True), 'cruiser': cruiser, 'fisher': fisher, 'yacht': yacht, 'tour': tour, 'sail': sail, 'bare': lambda q: sail(q, False), 'freighter': freighter,
-       'liner': lambda q: liner(q, 326, 41, 11, 9), 'liner2': lambda q: liner(q, 284, 36, 9, 5), 'cargo': cargo, 'buoy': buoy, 'red': lambda q: mark(q, 'red'), 'green': lambda q: mark(q, 'green'), 'idle': lambda q: mark(q, 'idle')}
+       'liner': lambda q: liner(q, 326, 41, 11, 9), 'liner2': lambda q: liner(q, 284, 36, 9, 5), 'cargo': cargo, 'buoy': buoy, 'gate': gate, 'red': lambda q: mark(q, 'red'), 'green': lambda q: mark(q, 'green'), 'idle': lambda q: mark(q, 'idle')}
 if __name__ == '__main__':
     import pickle
     here = os.path.dirname(os.path.abspath(__file__)); keep = os.environ.get('BOATS_CACHE', '/tmp/boats-cache'); os.makedirs(keep, exist_ok=True); want = sys.argv[1:] or list(ALL) + ['crew']; G = {}

@@ -7,22 +7,8 @@ import { type Shape } from './plants.ts';
 export interface Spots { n: number; a: Float32Array; kind: Uint8Array; start: Uint32Array; order: Uint32Array; cell: number; w: number; h: number }
 export const CELL = 40, LAND = 1.25;
 
-/** The plots a house can stand on. A few at the ends of the islands already have one of the city's buildings on them, and those are left alone. */
-export function openPlots(world: World) {
-  const B = world.blocks;
-  return world.built.estates.filter(e => {
-    const c = Math.cos(e[2]), s = Math.sin(e[2]), mx = e[0] - c * 4, mz = e[1] - s * 4, h = e[3] / 2;
-    for (let b = 0; b < B.n; b++) {
-      const i0 = B.start[b], i1 = B.start[b + 1]; if (Math.abs(B.xz[2 * i0] - mx) > 120 || Math.abs(B.xz[2 * i0 + 1] - mz) > 120) continue; let inside = false;
-      for (let i = i0, j = i1 - 1; i < i1; j = i++) {
-        const x = B.xz[2 * i], z = B.xz[2 * i + 1], f = (x - e[0]) * c + (z - e[1]) * s, r = Math.abs((z - e[1]) * c - (x - e[0]) * s); if (f > -e[4] && f < 9 && r < h) return false; // a corner of the building is on the plot
-        if (z > mz !== B.xz[2 * j + 1] > mz && mx < (B.xz[2 * j] - x) * (mz - z) / (B.xz[2 * j + 1] - z) + x) inside = !inside;
-      }
-      if (inside) return false; // the plot is in the middle of the building
-    }
-    return true;
-  });
-}
+/** The plots a house can stand on. */
+export const openPlots = (world: World) => world.plots;
 
 export function findSpots(world: World, shapes: Shape[]): Spots {
   const R = rng(4711), at = (n: string) => shapes.findIndex(s => s.name === n), A: number[] = [], K: number[] = [];
@@ -45,7 +31,9 @@ export function findSpots(world: World, shapes: Shape[]): Spots {
     for (const i of g) { const p = plots[i], dx = x - p.x, dz = z - p.z, f = dx * p.c + dz * p.s, r = Math.abs(-dx * p.s + dz * p.c); if (r < p.w + m && f > -p.d - m && f < 9.5 + m) return true; if (r < 1.6 + m && f > 0) return true; }
     return false;
   };
-  const solid = (x: number, z: number, m: number) => { for (const [a, b] of [[0, 0], [m, 0], [-m, 0], [0, m], [0, -m]]) { const g = G(x + a, z + b); if (g === 7 || g === 5 || (g === 0 && !a && !b)) return true; } return false; };
+  // The port's south quay is bare concrete: cranes run along it.
+  const quay = (x: number, z: number) => x > -420 && x < 520 && z > 430 && z < 520;
+  const solid = (x: number, z: number, m: number) => { if (quay(x, z)) return true; for (const [a, b] of [[0, 0], [m, 0], [-m, 0], [0, m], [0, -m]]) { const g = G(x + a, z + b); if (g === 7 || g === 5 || (g === 0 && !a && !b)) return true; } return false; };
 
   const add = (k: number, x: number, z: number, size: number, turn = R() * 6.283, w = 0, y = LAND, tall = 1) => { A.push(x, y, z, size, turn, R(), tall, w); K.push(k); };
   /** Stands a tree if there is room. `lean` is the angle it leans toward. */

@@ -1,0 +1,82 @@
+# The people aboard: plain figures of a few hundred triangles, dressed for a day on the water, sitting or standing where their boat has room for them.
+# They are meant to be seen from ten metres and more. Each kind of boat has one crew, a model of its own that is drawn with the boat while it is under way.
+import random
+from kit import *
+
+SKINS = [(196, 142, 108), (150, 98, 68), (222, 176, 146), (112, 70, 48), (176, 122, 88)]
+HAIR = [(38, 27, 22), (86, 56, 34), (24, 20, 20), (176, 140, 92), (60, 40, 28)]
+LIGHT, SHADE = (236, 234, 228), (52, 56, 64)
+
+def ring(c, rx, rz, n, yaw=0, tip=0):
+    """An oval round a spot of the spine, long side across; tip leans it forward."""
+    o = []
+    for k in range(n):
+        a = 2 * pi * k / n; x, z = rx * cos(a), rz * sin(a); o.append((c[0] + x * cos(tip), c[1] - x * sin(tip), c[2] + z))
+    return o
+
+def person(M, at, yaw=0, pose='sit', q=0, who=0, top=LIGHT, tint=0, legs=SHADE, seat=.45, long=False, woman=False, cap=None, scale=1.0, reach=None, turn=0.0):
+    """Feet at `at`, facing `yaw`. pose: 'sit' (on a seat that high), 'helm' (standing, hands on a wheel), 'stand' (one hand on something), 'lounge' (sitting back, an arm along the backrest)."""
+    B = Mesh(); skin, hair = SKINS[who % 5], HAIR[who * 3 % 5]; n = 9 if q == 0 else 5; lm = 6 if q == 0 else 3; w = .9 if woman else 1.0; S = SKIN
+    sitting = pose in ('sit', 'lounge'); hip = seat + .10 if sitting else .93; lean = {'sit': .05, 'lounge': -.16, 'helm': .06, 'stand': -.02}[pose]
+    sp = lambda h: (lean * h, hip + h * cos(lean), 0)     # a spot on the spine, h above the hips
+    # Trunk: hips, waist, chest, shoulders, neck.
+    T = [(-.10, .125, .165), (.0, .135, .178 * (1.06 if woman else 1)), (.17, .105, .135 * w), (.32, .118, .160 * w), (.45, .112, .178 * w), (.515, .078, .125 * w), (.55, .055, .062)]
+    if q: T = [T[0], T[2], T[4], T[6]]
+    cut = 2 if q == 0 else 1
+    B.grid([ring(sp(h), a, b, n, tip=lean) for h, a, b in T[:cut + 1]], S, legs, 0, loop=True); B.grid([ring(sp(h), a * 1.03, b * 1.03, n, tip=lean) for h, a, b in T[cut:]], S, top, tint, loop=True)
+    B.fan(ring(sp(T[0][0]), .125, .165, n), S, legs, 0, flip=True)
+    # Head: a little forward of the neck, hair or a cap on it, dark glasses.
+    hx, hy, _ = sp(.72); hx += .015; c = lambda x, y, z: (hx + x * cos(turn) - z * sin(turn), hy + y, x * sin(turn) + z * cos(turn))
+    B.tube([sp(.51), sp(.61)], .048, S, skin, lm); m = 7 if q == 0 else 4
+    B.grid([[c(.098 * sin(a) * cos(b) * (1.02 if cos(b) > 0 else .98) + .012 * (1 if a > 1.8 else 0), .128 * cos(a), .076 * sin(a) * sin(b)) for b in [2 * pi * k / n for k in range(n)]] for a in [pi * i / m for i in range(m + 1)]], S, skin, loop=True, flip=True)
+    back = .035 if not long else .06
+    if cap:
+        B.grid([[c(.107 * sin(a) * cos(b) - .004, .045 + .098 * cos(a), .086 * sin(a) * sin(b)) for b in [2 * pi * k / n for k in range(n)]] for a in [pi / 2 * i / 3 for i in range(4)]], S, cap, loop=True, flip=True)
+        B.add([c(.07, .05, -.07), c(.185, .03, -.05), c(.185, .03, .05), c(.07, .05, .07)], [[0, 1, 2, 3]], S, cap, 0, True)
+    if not cap or long: # hair: a shell a little larger than the head, open at the face, down to the shoulders if it is long
+        low = -.02 if not long else -.20
+        B.grid([[c(-.012 + (.106 if cos(b) < .2 else .098) * r * cos(b), y if cos(b) < .45 else max(y, .052), .088 * r * sin(b) * (1.0 if y > -.05 else .92)) for b in [2 * pi * k / n for k in range(n)]] for y, r in ((.140, .10), (.118, .66), (.062, 1.0), (.0, 1.03), (low, .86 if not long else 1.0))], S, hair, loop=True, double=long)
+    if q == 0: B.box(c(.088, .018, 0), (.035, .036, .148), GLASS, (12, 13, 15), r=.012, yaw=turn)
+    # Legs.
+    for g in (1, -1):
+        h = (0, hip - .02, g * .092)
+        if sitting: kn, an = (.42, seat + .09, g * (.12 if not woman else .08)), (.42 + (.06 if g > 0 else -.02), .07, g * .12)
+        else: kn, an = (.035, .49, g * .105), (-.02 + .03 * g, .07, g * .125)
+        mid = tuple(lerp(np.array(h), np.array(kn), .8)); B.tube([h, tuple(lerp(np.array(h), np.array(kn), .45)), mid], [.092, .086, .078], S, legs, lm); B.tube([tuple(lerp(np.array(h), np.array(kn), .7)), kn, tuple(lerp(np.array(kn), np.array(an), .35)), an], [.062, .052, .053, .034], S, skin, lm); B.box((an[0] + .06, an[1] - .035, an[2]), (.25, .07, .09), S, LIGHT if who % 2 else SHADE, r=.02 if q == 0 else 0)
+    # Arms: from the shoulder to the elbow in a sleeve, then bare.
+    for g in (1, -1):
+        s = np.array(sp(.445)) + np.array([0, 0, g * .195 * w])
+        if pose == 'helm': hand = np.array(reach or (.40, 1.06, .0)) + np.array([0, 0, g * .15]); el = np.array([lerp(s[0], hand[0], .42), min(s[1], hand[1]) - .06, s[2] + g * .06])
+        elif pose == 'lounge' and g > 0: el = np.array([-.14, s[1] - .05, s[2] + .22]); hand = np.array([-.20, s[1] - .06, s[2] + .46])
+        elif pose == 'stand' and g > 0: el = np.array([.10, s[1] - .26, s[2] + .07]); hand = np.array(reach or (.34, s[1] - .30, s[2] + .02))
+        elif sitting: el = np.array([.04, s[1] - .27, s[2] + g * .05]); hand = np.array([.27, seat + .20, g * .11])
+        else: el = np.array([-.03, s[1] - .29, s[2] + g * .05]); hand = np.array([.04, s[1] - .54, s[2] + g * .03])
+        u = lambda a: tuple(s + (el - s) * a); f = lambda a: tuple(el + (hand - el) * a); B.tube([tuple(s + np.array([0, .035, -g * .05])), u(.12), u(.62)], [.048, .066, .055], S, top, lm, tint)
+        B.tube([u(.5), tuple(el), f(.25), f(1)], [.043, .038, .038, .027], S, skin, lm); B.box(tuple(hand + (hand - el) * .12), (.085, .05, .06), S, skin, r=.018 if q == 0 else 0)
+    return M.join(B, at, yaw, scale)
+
+def crew():
+    """Every crew by the name of its boat: crew-console and so on, near and middle."""
+    P = pi; A = {}
+    def console(M, q):
+        person(M, (-.72, .42, 0), 0, 'helm', q, 0, tint=1, legs=(66, 74, 88), cap=(232, 232, 228), reach=(.44, 1.03, 0)); person(M, (1.78, .42, .34), 0, 'sit', q, 2, tint=2, legs=(226, 222, 210), seat=.60, woman=True, long=True, turn=.5); person(M, (-1.55, .42, .78), -.6, 'stand', q, 1, legs=(60, 60, 66), top=(226, 210, 176), turn=-.4)
+    def patrol(M, q): person(M, (-1.95, .42, .52), .15, 'stand', q, 4, top=(58, 66, 80), legs=(40, 44, 54), cap=(34, 40, 54), turn=.3)
+    def tender(M, q): person(M, (-.62, .36, 0), 0, 'helm', q, 3, tint=1, legs=(214, 206, 190), reach=(.36, .92, 0), cap=(40, 52, 78))
+    def pontoon(M, q):
+        d = .62; person(M, (-1.0, d, .72), 0, 'sit', q, 0, tint=1, legs=(70, 80, 96), seat=.62, cap=(236, 236, 232)); person(M, (1.75, d, .80), -P / 2, 'lounge', q, 1, tint=2, legs=(224, 220, 210), seat=.50); person(M, (2.75, d, -.80), P / 2, 'sit', q, 2, tint=1, legs=(96, 60, 70), seat=.50, woman=True, long=True)
+        person(M, (1.3, d, -.80), P / 2, 'lounge', q, 3, top=(230, 190, 90), legs=(56, 62, 74), seat=.50, woman=True, turn=.5); person(M, (-2.5, d, -.80), P / 2 + .3, 'sit', q, 4, tint=2, legs=(216, 212, 200), seat=.50)
+    def cruiser(M, q): s = 1.04; person(M, (-6.75, s, .55), 0, 'lounge', q, 1, tint=2, legs=(222, 218, 208), seat=.55); person(M, (-6.75, s, -.35), .1, 'sit', q, 2, tint=1, legs=(230, 226, 220), seat=.55, woman=True, long=True, turn=.4); person(M, (-5.1, s, .95), 2.6, 'stand', q, 3, top=(214, 224, 230), legs=(70, 78, 92))
+    def fisher(M, q): person(M, (-1.70, 3.76, 0), 0, 'helm', q, 0, tint=1, legs=(78, 84, 96), cap=(230, 230, 226), reach=(.46, .92, 0)); person(M, (-6.62, .84, 0), P, 'sit', q, 1, tint=2, legs=(210, 204, 188), seat=.56, cap=(60, 84, 110)); person(M, (-7.9, .84, 1.5), P - .4, 'stand', q, 4, top=(222, 226, 226), legs=(90, 96, 104))
+    def tour(M, q):
+        r = random.Random(3); tops = [(232, 232, 226), (190, 60, 54), (60, 110, 160), (230, 186, 80), (90, 140, 110), (40, 48, 66), (216, 150, 140)]
+        for i in range(24):
+            x = -9.6 + 1.15 * (i % 12); g = 1 if i < 12 else -1
+            for z in (1.2, 1.85, 2.5):
+                v = r.random()
+                if v < (.27 if q == 0 else .11): person(M, (x + .02, 4.52, g * z + r.uniform(-.1, .1)), r.uniform(-.15, .15), 'sit', max(q, 1), r.randrange(5), top=r.choice(tops), legs=r.choice([SHADE, (214, 208, 196), (80, 92, 116)]), seat=.44, woman=r.random() < .5, long=r.random() < .4, turn=r.uniform(-1.1, 1.1))
+    def sail(M, q): person(M, (-5.5, .57, .15), 0, 'helm', q, 0, tint=1, legs=(222, 216, 200), cap=(236, 236, 232), reach=(.44, .92, 0)); person(M, (-4.1, .57, .95), -P / 2, 'lounge', q, 2, tint=2, legs=(70, 80, 100), seat=.42, woman=True, long=True)
+    def yacht(M, q):
+        a = 5.55; person(M, (-13.5, a, -.8), P, 'sit', q, 2, tint=0, legs=(226, 222, 214), seat=.58, woman=True, long=True) ; person(M, (-13.6, a, 2.9), P + .5, 'stand', q, 0, top=(226, 226, 222), legs=(214, 206, 190)); person(M, (-18.0, 2.8, 1.0), 2.6, 'stand', q, 3, top=(60, 84, 110), legs=(220, 214, 204)); person(M, (-12.9, 8.1, -1.8), .4, 'stand', q, 1, top=(230, 190, 90), legs=(236, 232, 224), woman=True)
+    for f in (console, patrol, tender, pontoon, cruiser, fisher, tour, sail, yacht):
+        for q in (0, 1): M = Mesh(); f(M, q); A[f'crew-{f.__name__}:{q}'] = pack(*finish(M, angle=62, rays=[26, 14][q], reach=.7))
+    return A

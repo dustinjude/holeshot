@@ -20,8 +20,8 @@ import { makeWater } from './gfx/water.ts';
 import { makeCity } from './gfx/city.ts';
 import { makeShore } from './gfx/shore.ts';
 import { makeGreen } from './gfx/green.ts';
-import { makeBoats } from './gfx/boats.ts';
-import { makeSkis } from './gfx/skis.ts';
+import { type BoatsPart, makeBoats, makeBuoys } from './gfx/boats.ts';
+import { LOOKS, makeSkis } from './gfx/skis.ts';
 import { makeSpray } from './gfx/spray.ts';
 import { UI, type Dial, type Pick } from './ui/ui.ts';
 import { unpack } from './unpack.ts';
@@ -50,9 +50,10 @@ const SCHEME_PICKS: Pick[] = [
 ];
 // The dials worth having under a thumb. Those a feel does not have are left out.
 const DIALS: Omit<Dial, 'value' | 'plain'>[] = [
-  { key: 'bars', name: 'Bars', about: 'How fast the ski answers your thumb', min: .5, max: 1.6, step: .05 },
-  { key: 'hull', name: 'Bite', about: 'How hard the front of the hull digs in', min: .5, max: 1.5, step: .05 },
-  { key: 'spin', name: 'Slide', about: 'Lower lets the stern swing further', min: .3, max: 1.8, step: .05 },
+  { key: 'bars', name: 'Bars', about: 'How quickly the ski answers your thumb', min: .5, max: 1.6, step: .05 },
+  { key: 'hull', name: 'Turn', about: 'How tight it turns with the bars all the way over', min: .6, max: 1.5, step: .05 },
+  { key: 'hold', name: 'Grip', about: 'How hard the stern holds on before it lets go', min: .7, max: 1.4, step: .05 },
+  { key: 'drift', name: 'Slide', about: 'How far the stern may swing out', min: .5, max: 1.7, step: .05 },
   { key: 'bank', name: 'Lean', about: 'How far it rolls into a turn', min: .4, max: 1.8, step: .05 },
   { key: 'in', name: 'Chop', about: 'How hard the water hits back', min: .4, max: 1.8, step: .05 },
   { key: 'wtA', name: 'Nose in the air', about: 'How much your weight moves it', min: .3, max: 2, step: .05 },
@@ -104,7 +105,9 @@ let chosen = COURSES[0], lap = new Lap();
 /** Lays a course: its buoys are in the water (a ski that hits one knocks it over, and it swings back), the crew rides it, and the clock knows it. */
 function course(c: Course) {
   chosen = c; crew.course(c); lap = new Lap(c.line); lap.best = saved.laps[c.key] ?? 0;
-  app.floats = crew.buoys.map(b => ({ x: b.x, z: b.z, r: .5, kind: 'buoy' as const }));
+  const buoys = makeBuoys(crew.buoys), drawn = app.stage.part<BoatsPart>('boats');
+  app.floats = buoys;
+  if (drawn) { drawn.buoys = buoys; drawn.start = { ...crew.box }; }
 }
 /** Everybody to the start line of a course, or of the last one again. */
 function race(k = chosen.key) {
@@ -132,11 +135,11 @@ function pause(on: boolean) { paused = on; input.clear(); dirty = true; if (!on)
 
 function report() {
   if (!app) return '';
-  const m = meter.read(), c = app.stage.cost(), name = (l: Pick[], k: string) => l.find(p => p.key === k)?.name ?? k, own = Object.keys(saved.dials[saved.feel] ?? {}).length;
+  const m = meter.read(), c = app.stage.cost(), g = app.stage.running, name = (l: Pick[], k: string) => l.find(p => p.key === k)?.name ?? k, own = Object.keys(saved.dials[saved.feel] ?? {}).length;
   return [
     `Riding: ${name(FEEL_PICKS, saved.feel)}${own ? ' ' + JSON.stringify(saved.dials[saved.feel]) : ''}`, `Time of day: ${name(HOUR_PICKS, saved.hour)}`, `Controls: ${name(SCHEME_PICKS, saved.scheme)}`,
     ...(feats.run ? [`20 to 65: ${feats.run.toFixed(2)} s`] : []), ...(lap.best ? [`Best lap: ${clock(lap.best)}`] : []), ...(feats.air ? [`Longest air: ${feats.air.toFixed(1)} s`] : []),
-    `${Math.round(m.rate)} frames a second, slow ones ${Math.round(m.slow)} ms, worst ${Math.round(m.worst)} ms, sharpness ${app.stage.density.toFixed(2)}, ${c.calls} draws, ${(c.tris / 1e6).toFixed(2)} million triangles`,
+    `${Math.round(m.rate)} frames a second, slow ones ${Math.round(m.slow)} ms, worst ${Math.round(m.worst)} ms, sharpness ${app.stage.density.toFixed(2)} (${g.state}, edges ${g.samples}x), ${c.calls} draws, ${(c.tris / 1e6).toFixed(2)} million triangles`,
   ].join('. ') + '.';
 }
 
@@ -213,7 +216,7 @@ function frame(now: number) {
   meter.add(dt * 1000);
   // Screens that run at sixty get exactly one tick a picture: the small jitter of the clock must not turn into none, then two.
   if (Math.abs(dt - TICK) < .004) dt = TICK; else if (Math.abs(dt - TICK / 2) < .002) dt = TICK / 2;
-  if (paused) { if (dirty) { dirty = false; app.draw(TICK); } sound.update(app, dt, 1); return; }
+  if (paused) { if (dirty || app.stage.stale) { dirty = false; app.draw(TICK); } sound.update(app, dt, 1); return; } // the sky of another hour arrives a moment after it was picked
   owed += dt;
   let n = 0;
   while (owed > TICK * .999 && n < 3) { tick(); owed -= TICK; n++; }
@@ -252,7 +255,7 @@ unpack();
   app = await App.start(ui.canvas, innerWidth, innerHeight, PARTS, { dpr: devicePixelRatio, hour: saved.hour in HOURS ? saved.hour : 'gold', base: './', progress: k => ui.progress(k * .92) });
   ui.fill(app.world, { feels: FEEL_PICKS, hours: HOUR_PICKS, schemes: SCHEME_PICKS, places: PLACES, races: COURSES }, saved);
   if (!(saved.feel in FEELS)) saved.feel = Object.keys(FEELS)[0];
-  crew = new Crew({ me: app.me, boats: app.traffic.boats, add: (look, hands) => app.rival(0, 0, 0, 0, look, hands), rest: (s, on) => app.rest(s, on) }, COURSES[0], CREW);
+  crew = new Crew({ me: app.me, boats: app.traffic.boats, add: (i, hands) => app.rival(0, 0, 0, 0, Math.max(1, LOOKS.findIndex(l => l.name === CREW[i - 1])), hands), rest: (s, on) => app.rest(s, on) }, COURSES[0], CREW);
   // A patrol boat that takes up the chase leaves the ordinary traffic, if the traffic can spare it.
   patrol = new Patrol({ me: app.me, sea: app.sea, world: app.world, boats: app.traffic.boats, take: b => (app.traffic as unknown as { take?(b: Boat): boolean }).take?.(b) ?? false });
   crew.pace = saved.pace;
@@ -265,6 +268,10 @@ unpack();
   app.draw(TICK); ui.progress(1);
   document.addEventListener('visibilitychange', () => { if (document.hidden) { sound.rest(); here(); } else { sound.wake(); last = performance.now(); if (riding) awake(); } });
   setInterval(here, 10e3);
-  ui.canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); here(); ui.fault('The phone took back the memory the picture needs.', 'The picture was lost'); });
+  // The phone may take the graphics back when it is short of memory, and usually gives them again a moment later. The ride waits meanwhile.
+  app.stage.onlost = lost => {
+    if (lost) { here(); ui.fault('The phone took back the memory the picture needs.', 'The picture was lost'); return; }
+    ui.mended(); dirty = true; last = performance.now(); owed = 0;
+  };
   last = performance.now(); requestAnimationFrame(frame); ui.ready();
 })().catch(e => ui.fault(e));

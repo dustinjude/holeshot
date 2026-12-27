@@ -25,7 +25,10 @@ export class Wakes {
   }
   /** Adds every wake at a spot to `o`. `t` is the time on the same clock as `push`. */
   at(x: number, z: number, t: number, o: Water) {
-    for (const k of this.tracks) { const n = k.n; if (n < 2 || k.amp <= 0) continue; let best = LAT * LAT, bi = -1, bu = 0;
+    for (const k of this.tracks) {
+      const n = k.n, b = (k as Track & { box?: Float32Array }).box; // the traffic keeps the box a wake lies in, its reach included, so most of them are passed over at once
+      if (n < 2 || k.amp <= 0 || (b && (x < b[0] || x > b[1] || z < b[2] || z > b[3]))) continue;
+      let best = LAT * LAT, bi = -1, bu = 0;
       for (let i = n - 1; i > 0; i--) { const ax = k.x[i - 1], az = k.z[i - 1], dx = k.x[i] - ax, dz = k.z[i] - az, l = dx * dx + dz * dz; if (l < 1e-6) continue; const px = x - ax, pz = z - az; let u = (px * dx + pz * dz) / l; if (u < 0) u = 0; else if (u > 1) { if (i === n - 1) continue; u = 1; } const ex = px - dx * u, ez = pz - dz * u, d = ex * ex + ez * ez; if (d < best) { best = d; bi = i; bu = u; } }
       if (bi < 0) continue; const i = bi, a = t - (k.t[i - 1] + (k.t[i] - k.t[i - 1]) * bu); if (a < 0 || a > OLD) continue; const v = k.v[i - 1] + (k.v[i] - k.v[i - 1]) * bu, dx = k.x[i] - k.x[i - 1], dz = k.z[i] - k.z[i - 1], l = Math.hypot(dx, dz), tx = dx / l, tz = dz / l, y = (x - k.x[i - 1]) * -tz + (z - k.z[i - 1]) * tx;
       const amp = k.amp * Math.min(1, v / 6) * (1 - Math.max(0, (Math.abs(y) - LAT * .75) / (LAT * .25))); const h = shape(y, a, amp, k.lam, k.beam), hy = (shape(y + .15, a, amp, k.lam, k.beam) - shape(y - .15, a, amp, k.lam, k.beam)) / .3, ha = (shape(y, a + .03, amp, k.lam, k.beam) - h) / .03, along = -ha / Math.max(2, v);

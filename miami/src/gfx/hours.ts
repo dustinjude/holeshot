@@ -45,7 +45,7 @@ export interface Hour {
 export const HOURS: Record<string, Hour> = {
   noon: {
     name: 'noon', label: 'Midday',
-    sun: [105, 48], sunCol: [5.4, 5.05, 4.5],
+    sun: [58, 47], sunCol: [5.4, 5.05, 4.5],
     sky: { file: 'noon', gain: .95, tint: [1, 1, 1], disc: 14, size: .36, glow: .05, near: [1, 1, 1], stars: 0, city: [0, 0, 0] },
     haze: [1 / 9000, 1 / 420, .25], clouds: .6, exposure: .41, eye: .3, night: 0,
     grade: { contrast: 1, sat: 1.1, warm: 0, lift: 0 }, chop: 1, surge: 1,

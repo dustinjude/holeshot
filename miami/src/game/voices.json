@@ -2,61 +2,61 @@
  "close": {
   "who": "Patrol",
   "text": "You on the ski. That was close, and that was quick.",
-  "secs": 0
+  "secs": 3.31
  },
  "saw": {
   "who": "Patrol",
   "text": "I saw that. Shut it down for me.",
-  "secs": 0
+  "secs": 2.62
  },
  "wait": {
   "who": "Patrol",
   "text": "I'm not going to chase you. I'm fifty-six. I'm going to go wait where you're headed.",
-  "secs": 0
+  "secs": 5.11
  },
  "two": {
   "who": "Patrol",
   "text": "Unit two, coming your way. Take your time.",
-  "secs": 0
+  "secs": 3.0
  },
  "there": {
   "who": "Patrol",
   "text": "There you are.",
-  "secs": 0
+  "secs": 1.07
  },
  "easy": {
   "who": "Patrol",
   "text": "Easy, now. Nobody needs to get hurt.",
-  "secs": 0
+  "secs": 2.71
  },
  "county": {
   "who": "Patrol",
   "text": "That's county property you're leaning on.",
-  "secs": 0
+  "secs": 2.44
  },
  "sight": {
   "who": "Patrol",
-  "text": "I've lost sight. Somebody check the flats.",
-  "secs": 0
+  "text": "I've lost sight. Somebody check the flats. All right?",
+  "secs": 4.69
  },
  "home": {
   "who": "Patrol",
-  "text": "All right. Everybody goes home sometime.",
-  "secs": 0
+  "text": "Everybody goes home sometime.",
+  "secs": 1.91
  },
  "small": {
   "who": "Patrol",
   "text": "That's fine. It's a small bay.",
-  "secs": 0
+  "secs": 2.67
  },
  "hard": {
   "who": "Patrol",
   "text": "There. That wasn't so hard, was it?",
-  "secs": 0
+  "secs": 3.22
  },
  "breathe": {
   "who": "Patrol",
   "text": "Hands off the bars. Breathe. You're all right.",
-  "secs": 0
+  "secs": 4.28
  }
 }

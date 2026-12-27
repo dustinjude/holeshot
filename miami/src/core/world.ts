@@ -25,6 +25,8 @@ export class World {
   paint!: Uint8Array;   // what the ground is, on the 1960 x 1840 grid: 0 water 1 bare 2 grass 3 trees 4 sand 5 road 6 paved 7 under a building
   land!: { pos: Float32Array; index: Uint32Array };           // the ground as triangles
   shore: { x0: number; z0: number; x1: number; z1: number; kind: 0 | 1 | 2 }[] = []; // its edge, land on a fixed side (see `landSide`): 0 wall, 1 beach, 2 mangrove or rock
+  plots: Estate[] = [];                                       // the estates that have room for a house: the others have one of the city's towers on them
+  lifts: [x: number, z: number, yaw: number][] = [];          // boat lifts beside the docks
   blocks!: Blocks; built!: Built; solids: Solid[] = []; private grid = new Map<number, number[]>();
 
   static async load(read: Read): Promise<World> {
@@ -51,7 +53,33 @@ export class World {
     for (const e of this.shore) add({ x0: e.x0, z0: e.z0, x1: e.x1, z1: e.z1, r: 0, y1: 1.25, kind: e.kind === 1 ? 'beach' : e.kind === 2 ? 'wild' : 'wall' });
     for (const b of this.built.bridges) for (const q of this.pylons(b)) add({ x0: q[0], z0: q[1], x1: q[0], z1: q[1], r: q[2], y1: 30, kind: 'post' });
     for (const p of this.built.piers) for (let i = 1; i < p.p.length; i++) { const [a, b] = p.p[i - 1], [c, d] = p.p[i]; add({ x0: a, z0: b, x1: c, z1: d, r: p.w / 2, y1: 1.1, kind: 'dock' }); }
-    for (const e of this.built.estates) { const d = this.dockOf(e); if (d) add({ ...d, r: 1.1, y1: 1.05, kind: 'dock' }); }
+    this.plots = this.built.estates.filter(e => !this.taken(e));
+    for (const e of this.plots) { const d = this.dockOf(e); if (d) add({ ...d, r: 1.1, y1: 1.05, kind: 'dock' }); }
+    // A boat lift beside the longer docks: four posts, with the boat's bed between them. All are found before any is added, so that none is in another's way.
+    for (const e of this.plots) {
+      const d = this.dockOf(e); if (!d || e[7] < 9.5 || e[6] % 10 >= 6) continue;
+      const c = Math.cos(e[2]), s = Math.sin(e[2]), side = e[6] % 2 ? 1 : -1, o = side * 3.35, x = d.x1 - c * 3.1 - s * o, z = d.z1 - s * 3.1 + c * o;
+      if (this.dist(x, z) > 4 && this.open(x - s * side, z + c * side, 2.1)) this.lifts.push([x, z, e[2]]);
+    }
+    for (const [x, z, yaw] of this.lifts) {
+      const c = Math.cos(yaw), s = Math.sin(yaw);
+      for (const a of [-1.9, 1.9]) for (const b of [-1.7, 1.7]) { const px = x + c * a - s * b, pz = z + s * a + c * b; add({ x0: px, z0: pz, x1: px, z1: pz, r: .15, y1: 2.5, kind: 'post' }); }
+    }
+  }
+  // Whether one of the city's buildings already stands on a plot: at the ends of the islands a few do, and those get no house, no garden and no dock.
+  private taken(e: Estate) {
+    const B = this.blocks, c = Math.cos(e[2]), s = Math.sin(e[2]), mx = e[0] - c * 4, mz = e[1] - s * 4, h = e[3] / 2;
+    for (let b = 0; b < B.n; b++) {
+      const i0 = B.start[b], i1 = B.start[b + 1]; if (Math.abs(B.xz[2 * i0] - mx) > 120 || Math.abs(B.xz[2 * i0 + 1] - mz) > 120) continue;
+      let inside = false;
+      for (let i = i0, j = i1 - 1; i < i1; j = i++) {
+        const x = B.xz[2 * i], z = B.xz[2 * i + 1], f = (x - e[0]) * c + (z - e[1]) * s, r = Math.abs((z - e[1]) * c - (x - e[0]) * s);
+        if (f > -e[4] && f < 9 && r < h) return true; // a corner of the building is on the plot
+        if (z > mz !== B.xz[2 * j + 1] > mz && mx < (B.xz[2 * j] - x) * (mz - z) / (B.xz[2 * j + 1] - z) + x) inside = !inside;
+      }
+      if (inside) return true; // the plot is in the middle of the building
+    }
+    return false;
   }
   /** An estate's own dock, from its seawall out over the water, or null. */
   dockOf(e: Estate) { if (!e[7]) return null; const c = Math.cos(e[2]), s = Math.sin(e[2]); let x = e[0], z = e[1], k = 0; while (this.dist(x, z) < .4 && k++ < 40) { x += c; z += s; } return k > 39 ? null : { x0: x - c, z0: z - s, x1: x + c * e[7], z1: z + s * e[7] }; }

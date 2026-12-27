@@ -2,7 +2,6 @@
 import { CONCRETE, PLANKS, WOOD, type Look } from './kit.ts';
 import { chance, type Plan } from './plan.ts';
 import { WARM } from './lamps.ts';
-import { type World } from '../../core/world.ts';
 
 /** Where the marinas are: their docks are concrete. */
 const MARINAS: [number, number, number, number][] = [
@@ -12,22 +11,6 @@ const MARINAS: [number, number, number, number][] = [
   [520, -1175, 630, -1045],
   [-1100, 1480, -880, 1640],
 ];
-/** The four posts of each boat lift: x, z, radius. The picture stands them here, so whatever hulls run into can use the same list. */
-export function liftsOf(world: World) {
-  const out: { x: number; z: number; yaw: number }[] = [];
-  for (const e of world.built.estates) {
-    const d = world.dockOf(e);
-    if (!d || e[7] < 9.5 || e[6] % 10 >= 6) continue;
-    const c = Math.cos(e[2]),
-      s = Math.sin(e[2]),
-      side = e[6] % 2 ? 1 : -1,
-      o = side * 3.35,
-      x = d.x1 - c * 3.1 - s * o,
-      z = d.z1 - s * 3.1 + c * o;
-    if (world.dist(x, z) > 4 && world.open(x + -s * side * 1, z + c * side * 1, 2.1)) out.push({ x, z, yaw: e[2] });
-  }
-  return out;
-}
 export function buildDocks(P: Plan) {
   const { world, solid, still, lamps, id } = P;
   const dock = (x0: number, z0: number, x1: number, z1: number, w: number, top: number, hard: boolean, home: boolean, up: number) => {
@@ -125,9 +108,9 @@ export function buildDocks(P: Plan) {
       dock(ax, az, bx, bz, p.w, 1.1, hard, false, (i % 2) * -0.012);
     }
   });
-  for (const e of world.built.estates) {
+  for (const e of world.plots) {
     const d = world.dockOf(e);
     if (d) dock(d.x0, d.z0, d.x1, d.z1, 2.2, 1.05, false, true, 0);
   }
-  for (const l of liftsOf(world)) still.add(id.lift, l.x, 0, l.z, l.yaw);
+  for (const [x, z, yaw] of world.lifts) still.add(id.lift, x, 0, z, yaw);
 }

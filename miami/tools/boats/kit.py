@@ -147,6 +147,15 @@ class Hull:
         for a, b in zip(q, q[1:]):
             if (a[1] - y) * (b[1] - y) <= 0 and a[1] != b[1]: best = lerp(a[2], b[2], (y - a[1]) / (b[1] - a[1]))
         return best
+    def inside(s, x, y):
+        """How far out the inside of the hull is at a height, a hand's breadth in from the skin; where the keel has already risen above that height, the height of the keel there and nothing."""
+        if not hasattr(s, 'fine_lines'): s.fine_lines = [s.half(t, 8, 2) for t in np.linspace(0, .999, 60)]
+        X, Z = [], []
+        for q in s.fine_lines:
+            for a, b in zip(q, q[1:]):
+                if (a[1] - y) * (b[1] - y) <= 0 and a[1] != b[1]: u = (y - a[1]) / (b[1] - a[1]); X.append(lerp(a[0], b[0], u)); Z.append(lerp(a[2], b[2], u)); break
+        if X and x <= max(X): i = np.argsort(X); return y, max(0., float(np.interp(x, np.array(X)[i], np.array(Z)[i])) - .045)
+        k = [s.keel(t) for t in np.linspace(.5, 1, 60)]; return max(y, float(np.interp(x, [q[0] for q in k], [q[1] for q in k])) + .05), 0.
     def build(s, M, n=22, up=5, low=2, mat=HULL, col=WHITE, tint=1, rub=None, transom=True):
         ts = [1 - (1 - i / n) ** 1.35 for i in range(n + 1)]; R = [s.half(t, up, low) for t in ts]
         M.grid(R, mat, col, tint, flip=True); M.grid([[(x, y, -z) for x, y, z in r] for r in R], mat, col, tint)
@@ -161,7 +170,13 @@ class Hull:
         for i in range(n + 1): t = lerp(t0, t1, i / n); x, yy, z = s.sheer(t); yy = y(t) if y else yy; ed.append(((x, yy, z), (x - (w if t > .985 else 0), yy + .012, max(0, z - w))))
         for g in (1, -1):
             M.grid([[(a[0], a[1], g * a[2]), (b[0], b[1], g * b[2])] for a, b in ed], mat, col, tint, flip=g > 0)
-            if down is not None: M.grid([[(b[0], b[1], g * b[2]), (b[0], down, g * b[2] * .97)] for a, b in ed], *inner, flip=g > 0)
+            if down is not None:
+                R = []
+                for a, b in ed:
+                    row = [(b[0], b[1], g * b[2])]
+                    for v in (.5, 1): y1, z1 = s.inside(b[0], lerp(b[1], down, v)); row.append((b[0], min(y1, b[1]), g * min(b[2] * lerp(1, .97, v), z1)))
+                    R.append(row)
+                M.grid(R, *inner, flip=g > 0)
         return [b for a, b in ed]
     def deck(s, M, t0, t1, mat=DECK, col=WHITE, tint=0, n=14, crown=.05, y=None, ins=0, m=2):
         """A deck from side to side at the sheer (or at a height), humped in the middle."""

@@ -18,10 +18,10 @@ export interface Kind {
   rank: number;    // the higher one holds its course, the lower one gives way
 }
 export const KINDS: Record<string, Kind> = {
-  tender: { len: 5.6, beam: 2.2, top: 1.5, draft: .4, knots: 19, amp: .2, lam: 5, plane: 4.5, rank: 0 },
+  tender: { len: 5.6, beam: 2.2, top: 1.5, draft: .4, knots: 19, amp: .25, lam: 5, plane: 4.5, rank: 0 },
   pontoon: { len: 8, beam: 2.6, top: 2.8, draft: .45, knots: 14, amp: .2, lam: 6, plane: 1.5, rank: 1 },
-  console: { len: 9.8, beam: 2.9, top: 2.9, draft: .6, knots: 27, amp: .32, lam: 7, plane: 3.6, rank: 2 },
-  patrol: { len: 10, beam: 3, top: 3.4, draft: .6, knots: 25, amp: .34, lam: 7, plane: 3.4, rank: 3 },
+  console: { len: 9.8, beam: 2.9, top: 2.9, draft: .6, knots: 27, amp: .42, lam: 7, plane: 3.6, rank: 2 },
+  patrol: { len: 10, beam: 3, top: 3.4, draft: .6, knots: 25, amp: .45, lam: 7, plane: 3.4, rank: 3 },
   sail: { len: 12.5, beam: 3.9, top: 18, draft: 1.05, knots: 5, amp: .1, lam: 5, plane: 0, rank: 6 },
   cruiser: { len: 16, beam: 4.6, top: 4.6, draft: .9, knots: 20, amp: .56, lam: 11, plane: 4.2, rank: 4 },
   fisher: { len: 19, beam: 5.7, top: 8.5, draft: 1.15, knots: 23, amp: .7, lam: 13, plane: 3.6, rank: 5 },
@@ -105,13 +105,31 @@ export class Traffic {
     b.speed = Math.min(knots * KNOT, lane.limit(s)); t.want = b.speed; this.boats.push(b); this.trips.push(t); this.wakeSoFar(t, false); this.think(t); return t;
   }
 
-  /** Fills the bay with its everyday traffic. Test pages with life=1 and the game call it once at the start. */
+  /** Fills the bay with its everyday traffic. Test pages with life=1 and the game call it once at the start; after that it does nothing. */
   fill() {
+    if (this.lanes.length) return;
     this.lanes = LANES.map(l => { const d = l.p.split(' ').map(Number), x: number[] = [], z: number[] = []; for (let i = 0, a = 0, b = 0; i < d.length; i += 2) { a += d[i]; b += d[i + 1]; x.push(a / 4); z.push(b / 4); } return new Lane(l.name, l.kinds, x, z, [...l.v].map(c => (c.charCodeAt(0) - 48) * KNOT), [...l.w].map(c => (c.charCodeAt(0) - 48) / 2)); });
     for (const [kind, x, z, h] of BERTHS) this.moor(kind, x, z, h * Math.PI / 180);
     this.lying.forEach((l, i) => { const r = l.k.len / 2 + 14; for (let a = Math.floor((l.b.x - r) / 50); a <= Math.floor((l.b.x + r) / 50); a++) for (let b = Math.floor((l.b.z - r) / 50); b <= Math.floor((l.b.z + r) / 50); b++) { const k = a * 4096 + b, g = this.still.get(k); g ? g.push(i) : this.still.set(k, [i]); } });
     for (const b of this.world.built.bridges) for (let i = 1; i < b.p.length; i++) this.decks.push([b.p[i - 1][0], b.p[i - 1][1], b.p[i][0], b.p[i][1], b.w / 2 + 12]);
     LANES.forEach((d, i) => { const l = this.lanes[i], first = this.rand(); for (let k = 0; k < d.n; k++) for (let tries = 0; tries < 12; tries++) { const kind = d.kinds[(k + tries) % d.kinds.length], s = ((first + k / d.n + tries * .061) % 1) * l.len, p = l.spot(s, this.o); if (!this.trips.every(t => Math.hypot(t.b.x - p.x, t.b.z - p.z) > 60)) continue; this.launch(kind, l, s, this.pace(kind)); break; } });
+  }
+  /** Hands a boat over to somebody else who will steer it from now on, the patrol for one. The boat stays in `boats`; its trip and its wake leave the traffic, and another boat
+   *  sets out somewhere out of sight in its place. False if it is not under way here. The caller takes it out of `boats`, and its track out of the wakes, when he is done with it. */
+  take(b: Boat): boolean {
+    const i = this.trips.findIndex(r => r.b === b); if (i < 0) return false;
+    const r = this.trips[i], T = this.sea.wakes.tracks, k = T.indexOf(r.track), { n, x, z, t, v, amp, lam, beam } = r.track, own: Track = { n, x, z, t, v, amp, lam, beam };
+    this.trips.splice(i, 1); this.turn = 0; b.track = own; b.law = b.kind === 'patrol'; if (k >= 0) T[k] = own; else T.push(own);
+    this.again();
+    return true;
+  }
+  /** One more boat on its way, on any lane, where nobody sees it start. */
+  private again() {
+    for (let tries = 0; tries < 60 && this.lanes.length; tries++) {
+      const lane = this.lanes[(this.rand() * this.lanes.length) | 0], s = this.rand() * lane.len, p = lane.spot(s, this.o), kind = lane.kinds[(this.rand() * lane.kinds.length) | 0];
+      if (Math.hypot(p.x - this.px, p.z - this.pz) < 450 || this.inSight(p.x, p.z) || !this.trips.every(t => Math.hypot(t.b.x - p.x, t.b.z - p.z) > 60)) continue;
+      this.launch(kind, lane, s, this.pace(kind)); return;
+    }
   }
   private pace(kind: string) { return KINDS[kind].knots * (.86 + .24 * this.rand()); }
 
@@ -120,6 +138,7 @@ export class Traffic {
     if (this.seen) { const jump = Math.hypot(px - this.px, pz - this.pz) > 12; if (jump) this.vx = this.vz = 0; else { this.vx = ease(this.vx, (px - this.px) / dt, 2.5, dt); this.vz = ease(this.vz, (pz - this.pz) / dt, 2.5, dt); } } this.px = px; this.pz = pz; this.seen = true;
     if (this.trips.length) { const m = this.trips.length, each = Math.max(1, Math.ceil(m / 30)); for (let i = 0; i < each; i++) this.think(this.trips[this.turn = (this.turn + 1) % m]); } // everybody decides about twice a second, by turns
     if (this.lanes.length && this.n % 12 === 0) this.stage();
+    if (this.n % 30 === 0) { let w = 0; for (const b of this.boats) if (b.track && (b.law || b.id >= 90000)) this.loose[w++] = b; this.loose.length = w; }
     for (const r of this.trips) this.go(r, dt, t); if (this.n % 10 === 1) this.wakesNear(t);
     this.rest(dt);
   }
@@ -130,7 +149,7 @@ export class Traffic {
     for (const r of this.trips) { const k = r.track; box(k); const b = k.box; r.near = false; if (k.n < 2 || b[0] > this.px + NEAR || b[1] < this.px - NEAR || b[2] > this.pz + NEAR || b[3] < this.pz - NEAR) continue; let d = 1e9; for (let i = 0; i < k.n; i++) if (t - k.t[i] < OLD - 4 && k.v[i] > 1) { const x = k.x[i] - this.px, z = k.z[i] - this.pz, e = x * x + z * z; if (e < d) d = e; } if (d > NEAR * NEAR) continue; r.close = d; let i = order.length; order.push(r); while (i > 0 && order[i - 1].close > d) { order[i] = order[i - 1]; i--; } order[i] = r; }
     if (order.length > MOST) order.length = MOST; let w = 0; for (let i = 0; i < T.length; i++) if (!(T[i] as Partial<BoxedTrack>).box) T[w++] = T[i]; T.length = w; for (const r of order) { r.near = true; T.push(r.track); }
   }
-  private order: Trip[] = [];
+  private order: Trip[] = []; private loose: Boat[] = [];     // boats out there that are steered by somebody else
 
   // ---- one boat on its way ----
   private go(r: Trip, dt: number, t: number) {
@@ -150,6 +169,7 @@ export class Traffic {
   private close(r: Trip) {
     const b = r.b, v = Math.max(1, b.speed), C = Math.cos(b.yaw), S = Math.sin(b.yaw); for (const o of this.trips) { if (o === r) continue; const q = o.b, dx = q.x - b.x, dz = q.z - b.z; if (dx > 60 || dx < -60 || dz > 60 || dz < -60 || dx * C + dz * S < -r.k.len * .3) continue; const c = Math.cos(q.yaw), s = Math.sin(q.yaw);
       for (let t = .3; t < 1.6; t += .3) if (gap(b.x + C * v * t, b.z + S * v * t, b.yaw, r.k, q.x + c * q.speed * t, q.z + s * q.speed * t, q.yaw, o.k) < (r.lane.name === 'river' ? 1 : 1.9)) { r.lower = o.k.rank > r.k.rank || (o.k.rank === r.k.rank && o.b.id < b.id); return true; } }
+    for (const q of this.loose) { const dx = q.x - b.x, dz = q.z - b.z; if (Math.abs(dx) > 60 || Math.abs(dz) > 60 || dx * C + dz * S < 0) continue; const c = Math.cos(q.yaw), s = Math.sin(q.yaw); for (let t = .3; t < 1.6; t += .3) if (gap(b.x + C * v * t, b.z + S * v * t, b.yaw, r.k, q.x + c * q.speed * t, q.z + s * q.speed * t, q.yaw, KINDS[q.kind]) < 1.9) { r.lower = true; return true; } }
     return false;
   }
   /** How far the wind lays a sloop over. */
