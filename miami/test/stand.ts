@@ -4,7 +4,7 @@ import { load as world } from './node.ts';
 import { TICK } from '../src/core/sea.ts';
 import { Ways, SKI, type Way } from '../src/core/ways.ts';
 import { clamp, wrapPi, type Controls } from '../src/core/types.ts';
-import { Bay, type Card, type Entry, type Face, type Scene, type Shot, type Wall } from '../src/game/bay.ts';
+import { Bay, type Card, type Entry, type Face, type Heard, type Scene, type Shot, type Wall } from '../src/game/bay.ts';
 import { fresh, type Light, type Save } from '../src/game/save.ts';
 import { Sim } from '../src/game/sim.ts';
 
@@ -28,7 +28,7 @@ export class Stand implements Face {
   hush() { /* nothing sounds */ }
   note() { /* nothing sounds */ }
   flash() { /* nothing to see */ }
-  play(name: string) { this.put('sound', name); this.playing.push(name); let on = true; return { stop: () => { if (on) { on = false; this.playing.splice(this.playing.indexOf(name), 1); } } }; }
+  play(name: Heard) { this.put('sound', name); this.playing.push(name); let on = true; return { stop: () => { if (on) { on = false; this.playing.splice(this.playing.indexOf(name), 1); } } }; }
   scene(scene: Scene) {
     // A scene is read for a second a line, then answered.
     const me = this, at = this.now(); this.put('scene', scene.still); this.open = { scene, at }; this.reading = true;

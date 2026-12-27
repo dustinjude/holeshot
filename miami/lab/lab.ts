@@ -19,6 +19,7 @@ export const PARTS: Record<string, () => Promise<Make>> = {
   green: async () => { const m = await import('../src/gfx/green.ts'); return (_, w) => m.makeGreen(w); },
   boats: async () => { const m = await import('../src/gfx/boats.ts'); return () => m.makeBoats(); },
   skis: async () => { const m = await import('../src/gfx/skis.ts'); return () => m.makeSkis(); },
+  bands: async () => { const m = await import('../src/gfx/bands.ts'); return () => m.makeBands(); },
   people: async () => { const m = await import('../src/gfx/people.ts'); return () => m.makePeople(); },
   shed: async () => { const m = await import('../src/gfx/shed.ts'); return (_, w) => m.makeShed(w); },
   spray: async () => { const m = await import('../src/gfx/spray.ts'); return (s, w) => m.makeSpray(s, w); },

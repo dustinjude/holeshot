@@ -34,7 +34,7 @@ export class App extends Sim {
     a.stage = new Stage(canvas, world, w, h, o);
     if (o.density) a.stage.density = o.density;
     const hour = HOURS[o.hour ?? 'gold'] ?? HOURS.gold;
-    a.view = { t: 0, dt: TICK, frame: 0, cam: a.stage.cam, x: 0, z: 0, sea: a.sea, world, skis: a.skis, boats: a.traffic.boats, people: a.people, shocks: a.shocks, stage: a.stage, hour };
+    a.view = { t: 0, dt: TICK, frame: 0, cam: a.stage.cam, x: 0, z: 0, sea: a.sea, world, skis: a.skis, boats: a.traffic.boats, people: a.people, bands: a.bands, shocks: a.shocks, stage: a.stage, hour };
     a.stage.light(hour); a.sea.chop = hour.chop; a.sea.surge = hour.surge;
     for (const p of parts) a.stage.add(p(a.sea, world));
     step();

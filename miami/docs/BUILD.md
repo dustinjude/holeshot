@@ -78,9 +78,9 @@ The picture above stands on a simulation that also runs in Node. Everything that
 
 | Job | Files |
 |---|---|
-| Kesia and the runaway | `game/acts/look.ts`, `game/acts/round.ts`, `game/mate.ts`, `test/look.ts`, `test/round.ts` |
+| Kesia and the runaway | `game/acts/look.ts`, `game/acts/round.ts`, `game/mate.ts`, `game/gaps.ts`, `gfx/bands.ts`, `test/look.ts`, `test/round.ts` |
 | People on screen | `gfx/people.ts`, `gfx/skis.ts`, `gfx/skis/`, `public/skis/`, `public/people/`, `tools/skis/`, `tools/people/`, `lab/figure.*` |
-| The patrol | `game/patrol.ts`, `game/law.ts`, `test/patrol.ts`, `test/chase.ts` |
+| The patrol | `game/patrol.ts`, `game/law.ts`, `game/acts/gap.ts`, `test/patrol.ts`, `test/chase.ts`, `test/gap.ts` |
 | The ship, the yacht, the white boat | `game/acts/ship.ts`, `game/acts/yacht.ts`, `gfx/boats.ts`, `gfx/boats/`, `core/traffic.ts`, `core/lanes.ts`, `core/helm.ts`, `test/ship.ts`, `test/yacht.ts`, `test/traffic.ts`, `public/boats/`, `tools/boats/` |
 | The garage | `game/strip.ts`, `game/shop.ts`, `core/parts.ts`, `ui/card.*`, `ui/wall.*`, `gfx/shed.ts`, `gfx/shed/`, `public/shed/`, `test/strip.ts`, `test/shop.ts` |
 | Sound | `audio/`, `lab/hear.*`, `tools/hear.mjs`, `tools/voice/`, `public/voice/`, `public/song/`, `public/sound/` |

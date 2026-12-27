@@ -29,6 +29,10 @@ export interface Scene { still: string; lines: string[]; asks?: Ask[] }
 export interface Ask { say: string; to: string; costs?: number; off?: boolean }
 /** Where the camera is when it is not behind the ski: asked every frame, so it can move with things. `fov` is the view from top to bottom, degrees. */
 export interface Shot { at(): [x: number, y: number, z: number]; look(): [x: number, y: number, z: number]; fov?: number }
+/** What can be heard out there that is not one of the ordinary engines. Those that go on until they are stopped: howl (a jet pump with a worn ring, on Linwood's boat),
+ *  engine (an outboard flat out), tender (a small one), diesel (Philomène's two slow ones), party (music and voices on a deck). Once: horn (a ship, one long), horn5 (a ship, five short:
+ *  get out of the way), horn2 (a small boat, two short), surprise (thirty-one people), cheer (a deck of people), splash (somebody goes in), ratchet (a part goes on), lift (his boat lift runs). */
+export type Heard = 'howl' | 'engine' | 'tender' | 'diesel' | 'party' | 'horn' | 'horn5' | 'horn2' | 'surprise' | 'cheer' | 'splash' | 'ratchet' | 'lift';
 /** A sound out on the water that is going on. */
 export interface Noise { stop(): void }
 /** A scene that is on the screen. */
@@ -48,8 +52,8 @@ export interface Face extends Speaker {
   note(hz: number, secs?: number, loud?: number, after?: number): void;
   /** His place in the race flashes: up or down. */
   flash(up: boolean): void;
-  /** A sound that is not an engine: 'horn', 'party', 'splash' and so on (audio/things.ts has the list). With `at` it is heard from there, and may move. */
-  play(name: string, at?: () => { x: number; z: number }, loud?: number): Noise;
+  /** A sound from out there. With `at` it is heard from that spot, which may move: it gets fainter and duller with distance, and comes from its side. */
+  play(name: Heard, at?: () => { x: number; z: number }, loud?: number): Noise;
   /** Shows a still and says its lines. `answer` is null until something is tapped, then the `to` of it, or '' if there was nothing to answer. */
   scene(s: Scene): Open;
   /** Lays the card of the last run over the ride, or takes it away (null). */

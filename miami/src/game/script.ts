@@ -3,8 +3,8 @@ import { type Helm } from '../core/helm.ts';
 import { TICK } from '../core/sea.ts';
 import { type Ski } from '../core/craft.ts';
 import { lookNamed } from '../gfx/skis/looks.ts';
-import { type Person } from '../core/types.ts';
-import { type Bay, type Mark, type Noise, type Scene, type Shot } from './bay.ts';
+import { type Band, type Person } from '../core/types.ts';
+import { type Bay, type Heard, type Mark, type Noise, type Scene, type Shot } from './bay.ts';
 import { type Mind } from './sim.ts';
 
 export class Things {
@@ -21,7 +21,9 @@ export class Things {
   boat(kind: string, x: number, z: number, yaw: number, speed = 0): Helm { const h = this.b.sim.boat(kind, x, z, yaw, speed); this.after(() => this.b.sim.sink(h)); return h; }
   person(p: Omit<Person, 'since'>): Person { const q = this.b.sim.person(p); this.after(() => this.b.sim.leave(q)); return q; }
   /** A sound from out there; see Face.play. */
-  play(name: string, at?: () => { x: number; z: number }, loud?: number): Noise { const n = this.b.face.play(name, at, loud); this.after(() => n.stop()); return n; }
+  play(name: Heard, at?: () => { x: number; z: number }, loud?: number): Noise { const n = this.b.face.play(name, at, loud); this.after(() => n.stop()); return n; }
+  /** A band of colour round a post, for as long as this lasts. What stays for good goes in save.marks instead (see game/gaps.ts). */
+  band(b: Band) { this.b.sim.bands.push(b); this.after(() => { const l = this.b.sim.bands, i = l.indexOf(b); if (i >= 0) l.splice(i, 1); }); }
   /** Points the marker at a place, or at nothing. */
   mark(m: Mark | null) { const b = this.b, was = b.mark; b.mark = m; if (m && !was) this.after(() => { b.mark = null; }); }
   /** Somebody of the story is out here now: they see what he does near them. `where` is a ski, a boat or a spot, and is looked at as it moves. */

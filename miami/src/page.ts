@@ -1,6 +1,6 @@
 // The page as the bay knows it (Face in game/bay.ts): the display, the sound and the camera. main.ts puts it together and keeps it moving.
 import { type App } from './game/app.ts';
-import { type Card, type Entry, type Face, type Noise, type Open, type Scene, type Shot, type Wall } from './game/bay.ts';
+import { type Card, type Entry, type Face, type Heard, type Noise, type Open, type Scene, type Shot, type Wall } from './game/bay.ts';
 import { type Light } from './game/save.ts';
 import { type Shots } from './game/shots.ts';
 import { shown } from './game/voice.ts';
@@ -44,7 +44,7 @@ export class Page implements Face {
   speak(key: string) { return this.radio.play(key); }
   hush() { this.radio.stop(); }
   note(hz: number, secs = .2, loud = 1, after = 0) { this.sound.note(hz, secs, loud, after); }
-  play(name: string, at?: () => { x: number; z: number }, loud?: number): Noise { return this.around.play(name, at, loud); }
+  play(name: Heard, at?: () => { x: number; z: number }, loud?: number): Noise { return this.around.play(name, at, loud); }
   flash(up: boolean) { this.ui.flash(up); }
 
   // ---- panels ----

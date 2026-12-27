@@ -21,13 +21,14 @@ import { makeBoats } from './gfx/boats.ts';
 import { makeSkis } from './gfx/skis.ts';
 import { makeSpray } from './gfx/spray.ts';
 import { makePeople } from './gfx/people.ts';
+import { makeBands } from './gfx/bands.ts';
 import { makeShed } from './gfx/shed.ts';
 import { UI, type Dial, type Pick } from './ui/ui.ts';
 import { Page } from './page.ts';
 import { unpack } from './unpack.ts';
 
 const PARTS: Make[] = [
-  () => makeSky(), (s, w) => makeWater(s, w), (_, w) => makeCity(w), (_, w) => makeShore(w), (_, w) => makeGreen(w), () => makeBoats(), () => makeSkis(), () => makePeople(), (_, w) => makeShed(w), (s, w) => makeSpray(s, w),
+  () => makeSky(), (s, w) => makeWater(s, w), (_, w) => makeCity(w), (_, w) => makeShore(w), (_, w) => makeGreen(w), () => makeBoats(), () => makeSkis(), () => makePeople(), () => makeBands(), (_, w) => makeShed(w), (s, w) => makeSpray(s, w),
 ];
 const FEELS = ALL_FEELS as Record<string, Feel>;
 const FEEL_PICKS: Pick[] = [

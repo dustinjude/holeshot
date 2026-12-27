@@ -5,7 +5,7 @@ import { Ski } from '../core/craft.ts';
 import { Helm } from '../core/helm.ts';
 import { Sea, TICK } from '../core/sea.ts';
 import { Traffic } from '../core/traffic.ts';
-import { type Boat, type Controls, type Person } from '../core/types.ts';
+import { type Band, type Boat, type Controls, type Person } from '../core/types.ts';
 import { type World } from '../core/world.ts';
 import { HOURS } from '../gfx/hours.ts';
 import { type Shock, type SkiView } from '../gfx/stage.ts';
@@ -26,6 +26,8 @@ export class Sim {
   readonly skis: SkiView[] = [];
   readonly helms: Helm[] = [];
   readonly people: Person[] = [];
+  /** Colours round posts: see game/gaps.ts. */
+  readonly bands: Band[] = [];
   /** What has happened to the skis since the last picture. */
   readonly shocks: Shock[] = [];
   floats: Float[] = [];
