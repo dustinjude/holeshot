@@ -57,7 +57,7 @@ export function makeLens() {
           } else if (h.force > .12) { const n = 3 + 15 * h.force; for (let i = 0; i < n; i++) hit(.009 + .010 * h.force * random()); if (h.force > .45) { hit(0, 1);
           hit(0, 1); } } }
         // in somebody's jet, or in the sheet off their side
-        for (const q of v.skis) { if (q === s) continue; const o = q.craft, C = cos(o.yaw), S = sin(o.yaw), dx = eye.x - o.x, dz = eye.z - o.z,
+        for (const q of v.skis) { if (q === s || q.ghost) continue; const o = q.craft, C = cos(o.yaw), S = sin(o.yaw), dx = eye.x - o.x, dz = eye.z - o.z,
           back = -(dx * C + dz * S), side = Math.abs(-dx * S + dz * C); if (back < 1 || back > 17 || o.speed < 5) continue;
           const jet = (1 - smooth(.9 + back * .10, 1.8 + back * .16, side)) * o.throttle * (o.air < .05 ? 1 : 0) * smooth(17, 7, back),
             sheet = back < 8 ? (1 - smooth(2.5, 5, side)) * .25 : 0; rate += jet * 34 + sheet * 16; film = max(film, jet); }

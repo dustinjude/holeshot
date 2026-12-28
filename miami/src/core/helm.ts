@@ -52,6 +52,8 @@ export class Helm {
   rail: Rail | null = null;
   s = 0;                                     // metres along its line
   drift: [vx: number, vz: number] | null = null;   // nobody at the wheel, no engine: it goes with the wind
+  aft = .3;                                  // where its wake begins: behind its middle, as a share of its length
+  private aside: { x: number; z: number; dx: number; dz: number; t: number; secs: number } | null = null;
   private h = new Float32Array(4);
   private vy = 0; private vp = 0; private vr = 0; private trim = 0; private rate = 0; private n = 0;
   private w: Water = { y: 0, sx: 0, sz: 0, vy: 0 };
@@ -65,12 +67,23 @@ export class Helm {
   }
   /** Sends it along a line from where the line is nearest, or from `s` metres along it. */
   along(rail: Rail, knots: number, s = rail.nearest(this.b.x, this.b.z)) { this.rail = rail; this.s = s; this.drift = null; this.want = knots * KNOT; return this; }
+  /** Pushes it sideways to a spot in so many seconds, slowly at first and slowly at the end, without turning it: a ship with thrusters at both ends. */
+  shove(x: number, z: number, secs: number) { const b = this.b; this.aside = { x: b.x, z: b.z, dx: x - b.x, dz: z - b.z, t: 0, secs }; this.rail = null; this.drift = null; this.want = 0; return this; }
+  /** How far it has been pushed, 0 to 1. 1 as well when nobody is pushing it. */
+  get shoved() { const a = this.aside; return a ? a.t / a.secs : 1; }
+  /** How fast it is moving sideways, m/s. */
+  get sway() { const a = this.aside; if (!a) return 0; const u = a.t / a.secs; return 6 * u * (1 - u) * Math.hypot(a.dx, a.dz) / a.secs; }
   /** It has come to the end of its line. */
   get done() { return !!this.rail && !this.rail.round && this.s >= this.rail.long - .5; }
 
   tick(dt: number, sea: Sea, world: World | null = null) {
     const b = this.b, k = this.k, was = b.yaw;
-    if (this.drift) {
+    if (this.aside) {
+      const a = this.aside, u = smooth(0, 1, (a.t = Math.min(a.secs, a.t + dt)) / a.secs);
+      b.speed = Math.max(0, b.speed - this.stop * dt); b.x = a.x + a.dx * u; b.z = a.z + a.dz * u;
+      b.yaw = wrapPi(b.yaw + wrapPi(this.go - b.yaw) * Math.min(1, dt * .2));
+      if (a.t >= a.secs) this.aside = null;
+    } else if (this.drift) {
       b.speed = Math.max(0, b.speed - this.stop * .25 * dt);
       const c = Math.cos(b.yaw), s = Math.sin(b.yaw), x = b.x + (this.drift[0] + c * b.speed) * dt, z = b.z + (this.drift[1] + s * b.speed) * dt;
       if (!world || (world.dist(x, z) > 1 && world.open(x, z, 1))) { b.x = x; b.z = z; }
@@ -92,7 +105,7 @@ export class Helm {
     }
     if (this.rail || this.drift) this.rate = ease(this.rate, wrapPi(b.yaw - was) / dt, 4, dt);
     const c = Math.cos(b.yaw), s = Math.sin(b.yaw);
-    if (b.speed > .6) sea.wakes.push(this.track, b.x - c * k.len * .3, b.z - s * k.len * .3, b.speed, sea.t);
+    if (b.speed > .6) sea.wakes.push(this.track, b.x - c * k.len * this.aft, b.z - s * k.len * this.aft, b.speed, sea.t);
     if (k.len < 100) this.float(dt, sea, c, s);
   }
 

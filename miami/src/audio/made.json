@@ -1,0 +1,17 @@
+{
+  "horn": {"secs":4.55},
+  "blast": {"secs":1.5},
+  "toots": {"secs":1.55},
+  "howl": {"secs":3,"ring":true},
+  "engine": {"secs":2.0338958333333332,"ring":true},
+  "tender": {"secs":1.4634166666666666,"ring":true},
+  "diesel": {"secs":1.8139583333333333,"ring":true},
+  "music": {"secs":16.551729166666668,"ring":true},
+  "talk": {"secs":8,"ring":true},
+  "sing": {"secs":14.427},
+  "surprise": {"secs":6.2},
+  "cheer": {"secs":4.4},
+  "splash": {"secs":2},
+  "ratchet": {"secs":1.75},
+  "lift": {"secs":4.4}
+}

@@ -54,7 +54,8 @@ export const white = (n: number, r: Rng): Wave => { const x = new Float32Array(n
 export function wander(r: Rng, rate: number, round = 0) {
   if (round) {
     // A sum of slow waves that all fit the loop a whole number of times.
-    const top = Math.max(2, Math.round(rate * round)), w = Array.from({ length: Math.min(18, top) }, (_, i) => ({ k: 1 + Math.round(i * (top - 1) / Math.max(1, Math.min(18, top) - 1)), p: r() * 2 * Math.PI, a: .5 + r() }));
+    const top = Math.max(2, Math.round(rate * round)), many = Math.min(18, top);
+    const w = Array.from({ length: many }, (_, i) => ({ k: 1 + Math.round(i * (top - 1) / Math.max(1, many - 1)), p: r() * 2 * Math.PI, a: .5 + r() }));
     const all = Math.sqrt(w.reduce((n, q) => n + q.a * q.a, 0) / 2) * 1.6;
     return (t: number) => { let v = 0; for (const q of w) v += q.a * Math.sin(2 * Math.PI * q.k * t / round + q.p); return clamp(v / all, -1, 1); };
   }
@@ -85,9 +86,9 @@ export function ends(x: Wave, a = .003, b = .02) {
   for (let i = 0; i < m; i++) x[x.length - 1 - i] *= i / m;
   return x;
 }
-/** Holds the loud moments down so that the quiet ones are heard: over `at` it grows only 1/ratio as fast. Quick to close, slow to open. */
-export function hold(x: Wave, at: number, ratio: number, attack = .004, release = .12): Wave {
-  const out = new Float32Array(x.length), a = Math.exp(-1 / (attack * SR)), b = Math.exp(-1 / (release * SR));
+/** Holds the loud moments down so that the quiet ones are heard: over `share` of its peak it grows only 1/ratio as fast. Quick to close, slow to open. */
+export function hold(x: Wave, share: number, ratio: number, attack = .004, release = .12): Wave {
+  const out = new Float32Array(x.length), a = Math.exp(-1 / (attack * SR)), b = Math.exp(-1 / (release * SR)), at = share * peak(x);
   let e = 0;
   for (let i = 0; i < x.length; i++) { const v = Math.abs(x[i]); e = v > e ? v + (e - v) * a : v + (e - v) * b; out[i] = x[i] * (e > at ? (at / e) ** (1 - 1 / ratio) : 1); }
   return out;
@@ -111,7 +112,9 @@ export function wav(path: string, x: Wave) {
 /** Packs a WAV for the phone. Gives its size in bytes. */
 export function mp3(from: string, to: string, rate: number, kbit: number) {
   mkdirSync(dirname(to), { recursive: true });
-  const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', from, '-ac', '1', '-ar', String(rate), '-c:a', 'libmp3lame', '-b:a', `${kbit}k`, '-compression_level', '0', '-map_metadata', '-1', '-write_xing', '0', '-id3v2_version', '0', to], { encoding: 'utf8' });
+  const how = ['-ac', '1', '-ar', String(rate), '-c:a', 'libmp3lame', '-b:a', `${kbit}k`, '-compression_level', '0'];
+  how.push('-map_metadata', '-1', '-write_xing', '0', '-id3v2_version', '0');
+  const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', from, ...how, to], { encoding: 'utf8' });
   if (r.status) throw new Error(r.stderr || 'ffmpeg failed');
   return statSync(to).size;
 }

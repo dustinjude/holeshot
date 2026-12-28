@@ -1,29 +1,39 @@
-// Renders the scripted ride of lab/hear.ts to a WAV file:  node miami/tools/hear.mjs out.wav
-import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
-import { dirname, join, resolve } from 'node:path';
-import { existsSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+// Renders scenes of lab/hear.ts to sound files, through the mixer of the game itself:
+//   node miami/tools/hear.mjs ride.wav                                  the scripted ride alone, as before
+//   node miami/tools/hear.mjs --to folder play cruise one:howl play-voice   scenes by name; "play-voice" is "play" without the voice (also -music, -around, -ride)
+//   --near folder    recordings treated as a voice from close by, for the scenes that need them (tools/voice/cut.py --how near)
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { browse } from './browser.mjs';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), out = resolve(process.argv[2] ?? 'ride.wav');
-const { createServer } = await import('vite');
-const { chromium } = createRequire(join(ROOT, 'x.js'))('playwright');
-const srv = await createServer({ root: ROOT, configFile: join(ROOT, 'vite.config.ts'), logLevel: 'error', cacheDir: join(tmpdir(), 'vite-miami-hear'), server: { port: 0, host: '127.0.0.1', hmr: false, watch: null }, appType: 'mpa' });
-await srv.listen();
-const exe = ['/opt/pw-browsers/chromium_headless_shell', '/opt/pw-browsers/chromium'].find(existsSync);
-const b = await chromium.launch().catch(() => chromium.launch({ executablePath: exe }));
-try {
-  const p = await b.newPage();
-  p.on('pageerror', e => console.log('PAGE ERROR', String(e.stack ?? e).slice(0, 900)));
-  p.on('console', m => { if (['error', 'warning'].includes(m.type())) console.log(m.text().slice(0, 500)); });
-  await p.goto(`http://127.0.0.1:${srv.httpServer.address().port}/lab/hear.html`);
-  await p.waitForFunction(() => window.done || window.fail, null, { timeout: 100e3 });
-  const r = await p.evaluate(() => window.fail ? { fail: window.fail } : { ...window.done, pcm: window.pcm });
-  if (r.fail) throw new Error(r.fail);
-  const pcm = Buffer.from(r.pcm, 'base64'), h = Buffer.alloc(44);
-  h.write('RIFF', 0); h.writeUInt32LE(36 + pcm.length, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(2, 22);
-  h.writeUInt32LE(48000, 24); h.writeUInt32LE(192000, 28); h.writeUInt16LE(4, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(pcm.length, 40);
-  writeFileSync(out, Buffer.concat([h, pcm]));
-  console.log(out, `mixer built in ${r.built} ms`, JSON.stringify(r.hits)); console.log(r.marks.join('\n'));
-} finally { await b.close(); await srv.close(); }
-process.exit(0);
+const A = process.argv.slice(2), opt = (k, d) => { const i = A.indexOf('--' + k); return i < 0 ? d : A.splice(i, 2)[1]; };
+const to = opt('to', ''), near = opt('near', ''), jobs = to ? A.map(s => [join(resolve(to), s.replace(':', '-') + '.wav'), s]) : [[resolve(A[0] ?? 'ride.wav'), 'ride']];
+if (to) mkdirSync(resolve(to), { recursive: true });
+/** 32-bit numbers, so that nothing is rounded or cut off on the way to being measured. */
+function save(file, pcm) {
+  const h = Buffer.alloc(44);
+  h.write('RIFF', 0); h.writeUInt32LE(36 + pcm.length, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(3, 20); h.writeUInt16LE(2, 22);
+  h.writeUInt32LE(48000, 24); h.writeUInt32LE(384000, 28); h.writeUInt16LE(8, 32); h.writeUInt16LE(32, 34); h.write('data', 36); h.writeUInt32LE(pcm.length, 40);
+  writeFileSync(file, Buffer.concat([h, pcm]));
+}
+let bad = 0;
+await browse(async (page, url) => {
+  for (const [file, job] of jobs) {
+    const p = await page(400, 300), [scene, ...drop] = job.split('-');
+    if (near) await p.route('**/near-voices/*.mp3', r => {
+      const f = join(resolve(near), r.request().url().split('/').pop());
+      return existsSync(f) ? r.fulfill({ contentType: 'audio/mpeg', body: readFileSync(f) }) : r.abort();
+    });
+    const t0 = Date.now();
+    await p.goto(`${url}lab/hear.html?scene=${encodeURIComponent(scene)}&drop=${drop.join(',')}&near=${encodeURIComponent('../near-voices')}`);
+    await p.waitForFunction(() => window.done || window.fail, null, { timeout: 110e3 });
+    const r = await p.evaluate(() => window.fail ? { fail: window.fail } : { ...window.done, pcm: window.pcm });
+    if (r.fail) { console.log(job, 'FAILED', r.fail); bad++; } else {
+      save(file, Buffer.from(r.pcm, 'base64'));
+      console.log(file, `rendered in ${((Date.now() - t0) / 1000).toFixed(1)} s, mixer built in ${r.built} ms`, JSON.stringify(r.hits), r.said.join(' | '));
+      if (!to) console.log(r.marks.join('\n'));
+    }
+    await p.close();
+  }
+});
+process.exit(bad ? 1 : 0);

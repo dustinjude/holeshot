@@ -4,6 +4,7 @@
 // The body stands in a T in its own file, facing the bow, in the ski's axes. For every bone this gives the matrix that takes a spot of skin from the pose
 // the mesh was saved in (the bind pose: already sitting on the ski, so the skin never has to stretch far) to where it is now.
 import { Matrix4, Quaternion, Vector3 } from 'three';
+import { smooth } from '../../core/types.ts';
 
 export const BONES = [
   'Hips',
@@ -44,12 +45,21 @@ export class Pose {
   hipQ = new Quaternion();
   chestQ = new Quaternion();
   headQ = new Quaternion();
-  hand = [0, 1].map(() => ({ p: new Vector3(), q: new Quaternion(), open: 0 })); // the wrist, the hand, and how far the fingers have let go (0 closed on the grip, 1 loose)
+  hand = [0, 1].map(() => ({ p: new Vector3(), q: new Quaternion(), open: 0 })); // the wrist, the hand, and how far it has opened (0 closed on the grip, 0.6 loose, 1 flat)
   foot = [0, 1].map(() => ({ p: new Vector3(), q: new Quaternion(), toe: 0 })); // the ankle, the foot, and how far the heel is up (radians the toes bend)
   elbow = [new Vector3(-0.4, -0.5, -0.8), new Vector3(-0.4, -0.5, 0.8)]; // which way elbows and knees point
   knee = [new Vector3(1, 0.5, -0.35), new Vector3(1, 0.5, 0.35)];
   shrug = 0; // shoulders up and forward, 0 to 1
 }
+
+/** How a body's hands were saved: how open they were then, how far knuckles, finger middles and thumb turn for a whole step of `open` (radians), and whether the mesh
+ *  holds a second shape for the flat hand. The riders were saved with their fists closed round the grips. */
+export interface Hands {
+  at: number;
+  turn: [number, number, number];
+  flat: boolean;
+}
+const FISTS: Hands = { at: 0, turn: [0.75, 1.1, 0.3], flat: true };
 
 const X = new Vector3(1, 0, 0),
   Z = new Vector3(0, 0, 1),
@@ -81,7 +91,7 @@ export class Rig {
   readonly rest: Vector3[]; // the joints of the T
   readonly at = BONES.map(() => new Vector3()); // where each joint is now
   readonly q = BONES.map(() => new Quaternion()); // and how its bone has turned away from the T
-  readonly skin: Float32Array; // the matrices for the shader, one after the other
+  readonly skin: Float32Array; // the matrices for the shader, one after the other, and behind them how flat the left and the right hand are
   readonly full = BONES.map(() => new Matrix4()); // from the T to now
   private back: Matrix4[] | null = null; // from the bind pose to the T
   private dir: Vector3[];
@@ -89,8 +99,11 @@ export class Rig {
   private lo: number[];
   private mid: Vector3;
   private knuckle: Vector3[] = [];
+  private how = FISTS;
   /** How far a hand had to be left short of its grip in the last solve, metres. Stays 0 unless a pose asks for the impossible. */
   miss = 0;
+  /** The same for each hand: 0 left, 1 right. */
+  readonly short = [0, 0];
 
   constructor(joints: Record<string, number[]>, skin?: Float32Array) {
     const R = (this.rest = BONES.map((n) => new Vector3(...((joints[n] ?? [0, 0, 0]) as [number, number, number]))));
@@ -102,11 +115,17 @@ export class Rig {
     this.mid = R[LEG[0]].clone().add(R[LEG[1]]).multiplyScalar(0.5);
   }
   /** Says which pose the mesh was saved in, and where the knuckles and the thumb's root are in it (left knuckles, left finger middles, left thumb, then the right ones). */
-  bind(p: Pose, knuckles: number[][]) {
+  bind(p: Pose, knuckles: number[][], how: Hands = FISTS) {
     this.back = null;
+    this.how = how;
     this.solve(p);
     this.back = this.full.map((m) => m.clone().invert());
     this.knuckle = knuckles.map((k) => new Vector3(...(k as [number, number, number])));
+  }
+
+  /** How far the wrist can get from the shoulder joint with a straight arm: 0 left, 1 right. */
+  reach(s: number) {
+    return this.up[s] + this.lo[s];
   }
 
   // Elbow or knee: given root and target, the joint between lies in the plane that holds the pole. Leaves the joint in `mid` and gives the target back in reach.
@@ -160,6 +179,7 @@ export class Rig {
       Q[A].copy(q).multiply(p.chestQ);
       this.hang(A + 1, A);
       const miss = this.bend(at[A + 1], H.p, p.elbow[s], this.up[s], this.lo[s], at[A + 2], at[A + 3]);
+      this.short[s] = Math.max(0, miss);
       if (miss > this.miss) this.miss = miss;
       // Each bone is turned by its direction and by the hinge of the elbow, which stands upright in the T.
       a.copy(at[A + 2])
@@ -211,13 +231,17 @@ export class Rig {
       const k = this.full[i].multiply(this.back[i]);
       k.toArray(S, i * 16);
     }
-    // The fingers hang on the hand and only ever open from the fist they were saved in.
+    // The fingers hang on the hand and open and close from how they were saved. A rider's fist turns at the knuckles up to a loose hand; his flat hand is a shape of its
+    // own in the mesh, and between the two it changes over quickly, while the arm is on its way.
     for (let s = 0; s < 2; s++) {
       const A = ARM[s],
         side = s ? 1 : -1,
-        o = p.hand[s].open,
+        how = this.how,
+        flat = how.flat ? smooth(0.65, 0.95, p.hand[s].open) : 0,
+        o = how.flat ? Math.min(p.hand[s].open, 0.65) * (1 - flat) : p.hand[s].open - how.at,
         w = this.knuckle,
         n = s * 3;
+      S[BONES.length * 16 + s] = flat;
       const H = this.full[A + 3];
       if (!w.length) continue;
       const ax = c.copy(X).multiplyScalar(-side).applyQuaternion(this.bindHand(s)); // the line of the knuckles in the bind pose; turning about it opens the hand
@@ -227,9 +251,9 @@ export class Rig {
           .multiply(B0.makeTranslation(k.x, k.y, k.z))
           .multiply(B1.makeRotationAxis(by, t))
           .multiply(B0.makeTranslation(-k.x, -k.y, -k.z));
-      spin(this.full[A + 4], H, w[n], ax, o * 0.75).toArray(S, (A + 4) * 16);
-      spin(this.full[A + 5], this.full[A + 4], w[n + 1], ax, o * 1.1).toArray(S, (A + 5) * 16);
-      spin(this.full[A + 6], H, w[n + 2], ax, o * 0.3).toArray(S, (A + 6) * 16);
+      spin(this.full[A + 4], H, w[n], ax, o * how.turn[0]).toArray(S, (A + 4) * 16);
+      spin(this.full[A + 5], this.full[A + 4], w[n + 1], ax, o * how.turn[1]).toArray(S, (A + 5) * 16);
+      spin(this.full[A + 6], H, w[n + 2], ax, o * how.turn[2]).toArray(S, (A + 6) * 16);
     }
   }
   private hands: Quaternion[] = [];

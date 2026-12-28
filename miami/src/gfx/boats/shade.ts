@@ -4,12 +4,13 @@ import * as THREE from 'three';
 import { COMMON, withShared } from '../common.ts';
 
 /** Paints for hulls and for what goes with them: name them by number in boats.ts. */
-export const PAINTS = [0xf4f3ee, 0x1c3058, 0x8fc1cf, 0x2a333a, 0x0f4a52, 0xb9242a, 0xd9c9a0, 0x6d8b9c, 0x2f6b4a, 0xe27a2b, 0x1f6fb0, 0x8a2433, 0x35465a, 0x4a5a3a, 0xc8d3d6, 0x7a3b2a, 0xe8160f, 0xffc60a, 0xff5c0a, 0xf4f3ee];
+export const PAINTS = [0xf4f3ee, 0x1c3058, 0x8fc1cf, 0x2a333a, 0x0f4a52, 0xb9242a, 0xd9c9a0, 0x6d8b9c, 0x2f6b4a, 0xe27a2b, 0x1f6fb0, 0x8a2433, 0x35465a, 0x4a5a3a, 0xc8d3d6, 0x7a3b2a, 0xe8160f, 0xffc60a, 0xff5c0a, 0xf4f3ee,
+  0x8b9291, 0x33413f, 0xf4f3ee, 0xf4f3ee];
 
 const VERT = /* glsl */`
 #include <common>
 #include <batching_pars_vertex>
-attribute vec4 aN,aC; uniform vec3 uPaint[20];
+attribute vec4 aN,aC; uniform vec3 uPaint[24];
 varying vec3 vW,vO,vN,vM; varying float vAo; flat varying vec3 vHull,vTrim; flat varying vec4 vB; flat varying float vMat,vTint; varying vec3 vC;
 void main(){
   float id=getIndirectIndex(gl_DrawID); mat4 m=getBatchingMatrix(id); vec4 k=getBatchingColor(id);
@@ -28,7 +29,10 @@ vec3 around(vec3 r,float rough,vec3 w){
   if(r.y>=0.) return e;
   float f=.04+.96*pow(1.-min(1.,-r.y),5.); vec3 sea=uSh[0]*vec3(.10,.24,.26)*1.6; return mix(sea,e,min(1.,f+.06)); }
 void main(){
-  int m=int(vMat+.5),t=int(vTint+.5); float seed=vB.y, len=vB.z, law=step(1.5,vB.w), fade=vB.w-2.*law; vec3 v=normalize(vW-cameraPosition); float dist=length(vW-cameraPosition);
+  int m=int(vMat+.5),t=int(vTint+.5); float seed=vB.y, len=vB.z;
+  // What boats.ts has to say about this boat is packed into one number: how far it has faded in, and then, bit by bit: after somebody, no lights at all, waiting, and how many of its lights are on (0 to 15).
+  float code=floor(vB.w*.5+.01), fade=vB.w-2.*code, law=mod(code,2.), power=1.-mod(floor(code*.5+.01),2.), waits=mod(floor(code*.25+.01),2.), full=floor(code*.125+.01)/15., uN=uNight*power;
+  vec3 v=normalize(vW-cameraPosition); float dist=length(vW-cameraPosition);
   if(fade<.99&&hash12(gl_FragCoord.xy)>fade) discard;
   vec3 n=normalize(vN),mn=normalize(vM); if(dot(n,v)>0.){ n=-n; mn=-mn; }
   vec3 a=vC,emit=vec3(0.); float rough=.35,f0=.04,metal=0.,ao=vAo,alpha=1.,through=0.;

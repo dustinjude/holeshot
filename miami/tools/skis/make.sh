@@ -12,6 +12,6 @@ rider() { # name, source, full size triangles, their share kept in the head, col
   nice "$P" "$T/rider_bake.py" "$1" 2048 "$5" "$6" "$7"; }
 "$P" "$T/extract.py" "$M/people/hero-race.glb" hero; "$P" "$T/extract.py" "$M/racer-45.glb" racer-45
 rider hero "$M/people/hero-race.glb" 24000 .45 hero/img1.png hero/img0.png hero/img2.png 14
-"$P" "$T/hero_paint.py"; "$P" "$T/hero_pack.py" hero 2048 2048; node "$T/pack.mjs" hero.glb "$OUT/hero.glb"
+"$P" "$T/hero_paint.py"; "$P" "$T/hero_pack.py" hero 2048 2048; "$P" "$T/rider_open.py" hero; node "$T/pack.mjs" hero.glb "$OUT/hero.glb"
 rider racer "$M/racer-45.glb" 9000 .8 racer-45/img1.jpeg racer-45/img0.png racer-45/img2.png 6
-"$P" "$T/racer.py"; node "$T/pack.mjs" racer.glb "$OUT/racer.glb"
+"$P" "$T/racer.py"; "$P" "$T/rider_open.py" racer; node "$T/pack.mjs" racer.glb "$OUT/racer.glb"

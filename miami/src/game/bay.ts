@@ -40,9 +40,10 @@ export interface Noise { stop(): void }
 export interface Open { readonly answer: string | null; shut(): void }
 /** Two runs down the strip on one card: the number, what it was, what was changed in between (or what went wrong), and both as lines. `before` is null if there is nothing to compare it with. */
 export interface Card { big: string; small: string; what: string; now: Pull; before: Pull | null }
-/** The wall of the shed, with an outline for every part. `answer` of the open wall is the key of what was tapped, '' to go. */
-export interface Peg { key: string; name: string; about: string; is: 'on' | 'has' | 'buy' | 'dear'; costs?: number }
-export interface Wall { pegs: Peg[]; line: string }
+/** The wall of the shed, with an outline for every part. `answer` of the open wall is the key of what was tapped, '' to go. `mark` is chalked beside a part: the clearance of a wear ring.
+ *  `line` is the money at home. With `shut` there is only a sign to tap that opens it, and he can ride off. */
+export interface Peg { key: string; name: string; about: string; is: 'on' | 'has' | 'buy' | 'dear'; costs?: number; mark?: string }
+export interface Wall { pegs: Peg[]; line: string; shut?: boolean }
 export interface Entry { place: string; name: string; time: string; me: boolean }
 
 /** What the bay needs from the page around it. */
@@ -199,17 +200,18 @@ export class Bay {
     this.rough = m.jolt - this.jolt > .3 ? .8 : Math.max(0, this.rough - TICK); this.jolt = m.jolt;
     this.law.tick(TICK);
     this.racing.tick(TICK, this.sim.controls.throttle);
-    if (this.riding) { this.acts.tick(TICK); d.tick(TICK); this.week.tick(TICK); this.strip.tick(TICK); this.watch(); }
+    if (this.riding) { this.acts.tick(TICK); d.tick(TICK); this.week.tick(TICK); this.strip.tick(TICK); this.shop.tick(TICK); this.watch(); }
     this.voice.tick(TICK, this.calm);
     for (const q of [...this.scripts]) q.tick();
   }
   /** The clock from 20 to 65 and the time in the air. */
   private watch() {
     const f = this.racing.on || this.docks.tied || this.strip.on ? null : this.feats.tick(this.me, TICK), s = this.save;
-    if (f?.kind === 'run') { this.face.say(`20 to 65 in ${f.time.toFixed(2)} s`, f.best ? 'Your best' : `Best ${this.feats.run.toFixed(2)}`, 3.4); if (f.best) { s.run = f.time; this.keep(); } }
-    if (f?.kind === 'air' && !this.acts.on && (f.time > .9 || (f.best && f.time > .8))) { this.face.say(`${f.time.toFixed(1)} s of air`, f.best && f.time > .8 ? 'Your longest' : '', 2); }
+    // Not while somebody is talking to him or racing him.
+    if (f?.kind === 'run') { if (!this.acts.now) this.face.say(`20 to 65 in ${f.time.toFixed(2)} s`, f.best ? 'Your best' : `Best ${this.feats.run.toFixed(2)}`, 3.4); if (f.best) { s.run = f.time; this.keep(); } }
+    if (f?.kind === 'air' && !this.acts.now && (f.time > .9 || (f.best && f.time > .8))) { this.face.say(`${f.time.toFixed(1)} s of air`, f.best && f.time > .8 ? 'Your longest' : '', 2); }
     if (f?.kind === 'air' && f.best) { s.air = f.time; this.keep(); }
   }
   /** The corner of the screen. */
-  board(): Board { return (this.law.on ? this.law.board() : null) ?? this.racing.board() ?? this.acts.board() ?? this.strip.board() ?? { clock: '', under: '' }; }
+  board(): Board { return this.week.board ?? (this.law.on ? this.law.board() : null) ?? this.racing.board() ?? this.acts.board() ?? this.strip.board() ?? { clock: '', under: '' }; }
 }

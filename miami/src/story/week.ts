@@ -1,6 +1,6 @@
 // The week's story, one beat after the other. A beat begins when the day has come to it and he is where it can happen; it is written as a script (beats.ts) that waits
 // for lines, for answers and for places. Closing the page in the middle of one starts that one again next time.
-import { type Bay } from '../game/bay.ts';
+import { type Bay, type Board } from '../game/bay.ts';
 import { type Day, type Light } from '../game/save.ts';
 import { type Play, Script } from '../game/script.ts';
 import { BEATS } from './beats.ts';
@@ -33,6 +33,8 @@ export class Week {
   get on() { return !!this.now; }
   /** The patrol and everything else keeps away. A beat begins as it says; its script can change it on the way. */
   quiet = false;
+  /** What a beat wants in the corner of the screen. */
+  board: Board | null = null;
   /** The beat the week has come to, played or waiting. */
   get due() { return BEATS.find(q => q.key === this.bay.save.step) ?? null; }
 
@@ -52,6 +54,7 @@ export class Week {
   }
   private play(q: Beat) {
     const b = this.bay, s = this.script = new Script(b);
+    s.after(() => { this.board = null; });
     this.now = q; this.quiet = !!q.quiet; b.acts.hold = true;
     s.start(() => q.play(s, b), whole => {
       if (this.script !== s) return;

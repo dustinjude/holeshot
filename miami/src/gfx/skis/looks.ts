@@ -196,7 +196,26 @@ export const LOOKS: Look[] = [
     sleeves: true,
     stout: 0,
   },
+  // Nobody in particular: a grey ski, grey from neck to glove and no number. Always the last one. Any name that is not in this list gets it, so that nobody is ever seen in
+  // the colours of one of the crew by mistake. The people of the bay whose looks Dustin has still to pick ride like this until then.
+  {
+    name: 'plain',
+    number: 0,
+    hull: '#59626b',
+    one: '#262a30',
+    two: '#c9ced3',
+    body: 'racer',
+    kit: ['#262a30', '#4a525d', '#99a1aa'],
+    skin: 0.5,
+    sleeves: true,
+    stout: 0,
+  },
 ];
-/** The place of somebody in LOOKS by name: one of the crew, or, after them, the invented people of the bay. */
-export const lookNamed = (name: string) => Math.max(1, LOOKS.findIndex(l => l.name === name));
+/** The place of somebody in LOOKS by name. */
+export const lookNamed = (name: string) => {
+  const i = LOOKS.findIndex((l) => l.name === name);
+  return i > 0 ? i : LOOKS.length - 1;
+};
 export const lookOf = (i: number) => (i === 0 ? LOOKS[0] : LOOKS[1 + ((Math.abs(i) - 1) % (LOOKS.length - 1))]);
+/** What somebody wears who sits behind a rider. */
+export const passenger = (name: string) => LOOKS[lookNamed(name)];

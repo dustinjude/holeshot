@@ -39,8 +39,9 @@ export class Stand implements Face {
   cards: Card[] = [];
   card(c: Card | null) { if (c) { this.put('card', `${c.big} / ${c.small}`); this.cards.push(c); } }
   wall(w: Wall) {
-    const me = this, at = this.now(); this.put('wall', w.line); this.reading = true;
-    return { get answer() { return me.now() - at > 1 ? me.peg(w) : null; }, shut() { me.reading = false; } };
+    // The sign that opens it stays there until it is tapped: a robot does that by naming what it wants from behind it.
+    const me = this, at = this.now(); this.put('wall', (w.shut ? 'sign ' : '') + w.line); this.reading = !w.shut;
+    return { get answer() { const k = me.now() - at > 1 ? me.peg(w) : null; return w.shut ? k || null : k; }, shut() { me.reading = false; } };
   }
   song(key: string) { this.put('song', key); }
   table(title: string, small: string, rows: Entry[]) { this.put('table', `${title} / ${small}`); this.tables.push(rows); }

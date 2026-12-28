@@ -34,7 +34,12 @@ const player = (): Controls => {
   if (bay.racing.on) { const g = bay.racing.buoy; c = g ? at(g.x + g.gx * 7, g.z + g.gz * 7, 1) : at(m.x + 50, m.z, 1); if (bay.racing.crew.state === 'line' && bay.racing.crew.t < .2) c = { ...c, throttle: 0 }; }
   else if (bay.law.on && !(k && ['The flats', 'Come alongside', 'Stay near her'].includes(k.word))) { const [x, z] = away[run % away.length]; if (Math.hypot(x - m.x, z - m.z) < 120) run++; c = at(x, z, 1); }
   else if (k?.word === 'Stay with her' || k?.word === 'Stay near her') c = at(k.x, k.z + 22, d > 60 ? 1 : .6, d < 45);
-  else if (k) c = at(k.x, k.z, k.word === 'Get his eye' ? 1 : .92, ['Home', 'The strip', 'The islands', 'Come alongside', 'The start', 'In the water', 'Back to the grey boat'].includes(k.word));
+  else if (beat === 'round' && sim.helms.length && (!k || k.word === 'Level with it')) {
+    // Beside the boat that goes round by itself, as fast as it is. The marker is gone while he is where it wants him.
+    const b = sim.helms[0].b, u = Math.cos(b.yaw), w = Math.sin(b.yaw), left = (b.x - m.x) * u + (b.z - m.z) * w;
+    c = { ...at(b.x - w * 3.8 + u * 6, b.z + u * 3.8 + w * 6), throttle: clamp(.4 + (b.speed + clamp(left, -3, 4) - m.speed) * .3, 0, 1) };
+  }
+  else if (k) c = at(k.x, k.z, k.word === 'Get his eye' ? 1 : .92, ['Home', 'The strip', 'The islands', 'Come alongside', 'The start', 'In the water', 'Back to the grey boat', 'Stop beside her'].includes(k.word));
   else if (beat === 'crew') { const a = bay.racing.crew.near(400)[0]; c = a ? at(a.ski.x + Math.sin(a.ski.yaw) * 4, a.ski.z - Math.cos(a.ski.yaw) * 4, 1) : at(-838, 662); }
   else if (beat === 'dusk') { const t = wrapPi(205 * Math.PI / 180 - m.yaw); c = { steer: clamp(t * 2, -1, 1), throttle: Math.abs(t) < .3 ? 1 : .35, brake: 0, weight: 0 }; }
   else c = at(-300, 700, .6);

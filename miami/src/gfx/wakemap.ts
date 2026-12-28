@@ -144,7 +144,7 @@ export class WakeMap {
 
   /** Remembers where each ski is. Called once a frame, and by a test page for every tick it runs without drawing. */
   follow(v: View) {
-    const n = Math.min(SKIS, v.skis.length); for (let i = 0; i < n; i++) this.runs[i].follow(v.skis[i].craft, v.t, v.dt);
+    const n = Math.min(SKIS, v.skis.length); for (let i = 0; i < n; i++) if (v.skis[i].ghost) this.runs[i].n = 0; else this.runs[i].follow(v.skis[i].craft, v.t, v.dt);
     for (let i = n; i < SKIS; i++) this.runs[i].n = 0;
   }
 
@@ -222,7 +222,7 @@ export class WakeMap {
       const plane = b.speed > 6.5 && b.len < 24, off = plane ? -.14 * b.len : 0, h = b.len * (plane ? .36 : .48), c = Math.cos(b.yaw), s = Math.sin(b.yaw);
       this.stamp(b.x + c * off, b.z + s * off, c, s, -h - 1.4, h + 1.4, -b.beam * .5 - 1.4, b.beam * .5 + 1.4, h, b.beam * (plane ? .41 : .47), 2, Math.min(1, .3 + b.speed * .1), b.id);
     }
-    for (let i = 0; i < Math.min(SKIS, v.skis.length); i++) { const c = v.skis[i].craft; if (c.air > .05) continue;
+    for (let i = 0; i < Math.min(SKIS, v.skis.length); i++) { const c = v.skis[i].craft; if (c.air > .05 || v.skis[i].ghost) continue;
       this.stamp(c.x, c.z, Math.cos(c.yaw), Math.sin(c.yaw), -2.4, 2.2, -1.2, 1.2, 1.45, .40, 2, Math.min(.95, .22 + Math.abs(c.speed) * .06), i * 1.7); }
     for (const s of this.splashes) { const age = v.t - s.t; if (age < 0 || age > 11) continue; const r = .9 + 2.1 * s.f;
       this.stamp(s.x, s.z, 1, 0, -r * 2.2, r * 2.2, -r * 2.2, r * 2.2, r, r, 3, .5 + .5 * s.f, age); }

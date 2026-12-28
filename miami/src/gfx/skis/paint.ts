@@ -6,7 +6,16 @@ import { dress } from '../common.ts';
 import { FIT } from './fit.ts';
 import { type Look } from './looks.ts';
 
-/** The plate with the racing number (upper half) and the figures of the little screen (lower half), as one small picture. */
+const plates = new Map<string, THREE.Texture>();
+/** The plate of a look: made the first time somebody wears it and kept, because drawing one takes a moment. */
+export function plateOf(l: Look) {
+  const had = plates.get(l.name);
+  if (had) return had;
+  const p = plate(l);
+  plates.set(l.name, p);
+  return p;
+}
+/** The plate with the racing number (upper half) and the figures of the little screen (lower half), as one small picture. Without a number it is only the colour of the hull. */
 function plate(l: Look) {
   const c = document.createElement('canvas'),
     W = 256;
@@ -14,7 +23,7 @@ function plate(l: Look) {
   const g = c.getContext('2d')!;
   g.fillStyle = '#000';
   g.fillRect(0, 0, W, W);
-  g.fillStyle = '#f4f4f0';
+  g.fillStyle = l.number ? '#f4f4f0' : l.hull;
   g.fillRect(0, 0, W, 128);
   g.fillStyle = l.number === 40 ? l.two : l.hull;
   g.fillRect(0, 116, W, 12);
@@ -22,13 +31,15 @@ function plate(l: Look) {
   g.textAlign = 'center';
   g.textBaseline = 'alphabetic';
   g.font = 'italic 900 116px "Helvetica Neue", Arial, sans-serif';
-  const t = String(l.number),
-    w = g.measureText(t).width;
-  g.save();
-  g.translate(W / 2 - 4, 103);
-  g.scale(Math.min(1.15, 222 / w), 1);
-  g.fillText(t, 0, 0);
-  g.restore();
+  if (l.number) {
+    const t = String(l.number),
+      w = g.measureText(t).width;
+    g.save();
+    g.translate(W / 2 - 4, 103);
+    g.scale(Math.min(1.15, 222 / w), 1);
+    g.fillText(t, 0, 0);
+    g.restore();
+  }
   g.fillStyle = '#fff';
   g.font = '900 44px "Helvetica Neue", Arial, sans-serif';
   for (let i = 0; i < 10; i++) g.fillText(String(i), i * 25.6 + 12.8, 174);
@@ -45,7 +56,8 @@ export interface Paint {
   nozzle: { value: THREE.Vector2 };
   wet: { value: number };
   dial: { value: THREE.Vector2 };
-  plate: THREE.Texture;
+  /** Paints it in the colours and with the number of another look: nothing is made anew. */
+  wear(l: Look): void;
 }
 
 export function paint(mask: THREE.Texture, relief: THREE.Texture, l: Look): Paint {
@@ -53,7 +65,6 @@ export function paint(mask: THREE.Texture, relief: THREE.Texture, l: Look): Pain
     nozzle = { value: new THREE.Vector2() },
     wet = { value: 0 },
     dial = { value: new THREE.Vector2() },
-    number = plate(l),
     rgb = (c: string) => ({ value: new THREE.Color(c) });
   const own = {
     uBars: bars,
@@ -61,7 +72,7 @@ export function paint(mask: THREE.Texture, relief: THREE.Texture, l: Look): Pain
     uWet: wet,
     uDial: dial,
     tMask: { value: mask },
-    tPlate: { value: number },
+    tPlate: { value: plateOf(l) },
     uHull: rgb(l.hull),
     uOne: rgb(l.one),
     uTwo: rgb(l.two),
@@ -144,5 +155,11 @@ normal=normalize(tbn*mapN);`,
         );
     },
   );
-  return { m, bars, nozzle, wet, dial, plate: number };
+  const wear = (k: Look) => {
+    own.uHull.value.set(k.hull);
+    own.uOne.value.set(k.one);
+    own.uTwo.value.set(k.two);
+    own.tPlate.value = plateOf(k);
+  };
+  return { m, bars, nozzle, wet, dial, wear };
 }

@@ -35,6 +35,7 @@ export class Way implements Lead {
   /** The way beside (x, z), whose nearest point is `i`, or `ahead` metres further on. It never leads past its end. */
   spot(i: number, x: number, z: number, ahead = 0): [heading: number, bend: number, x: number, z: number] {
     const X = this.x, Z = this.z, last = this.n - 1;
+    if (last < 1) return [Math.atan2(Z[0] - z, X[0] - x), 0, X[0], Z[0]];   // so near that the way is a single spot: straight to it
     let a = clamp(i, 0, last - 1), dx = X[a + 1] - X[a], dz = Z[a + 1] - Z[a], l = Math.hypot(dx, dz) || 1, u = ((x - X[a]) * dx + (z - Z[a]) * dz) / l;
     if (u < 0 && a > 0) { a--; dx = X[a + 1] - X[a]; dz = Z[a + 1] - Z[a]; l = Math.hypot(dx, dz) || 1; u = ((x - X[a]) * dx + (z - Z[a]) * dz) / l; }
     for (u += ahead; u > l && a < last - 1;) { u -= l; a++; dx = X[a + 1] - X[a]; dz = Z[a + 1] - Z[a]; l = Math.hypot(dx, dz) || 1; }

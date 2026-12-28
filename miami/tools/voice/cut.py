@@ -1,14 +1,19 @@
-# Cuts a recording of several lines into one file a line and makes each sound like a marine radio.
-#   python cut.py <whisper folder> <lines json> <out folder> recording.wav key,key,key [recording.wav key,key ...]
-import json, subprocess, sys, os, tempfile
+# Cuts a recording of several lines into one file a line. A line whose `how` is "radio" is made to sound like a marine radio, one that is "near" like somebody beside him.
+#   python cut.py [--how near] <whisper folder> <folder with the lines json files, or one of them> <out folder> recording.wav key,key,key [recording.wav key,key ...]
+# The length of each is written back into the file its line is in. --how makes all of them one or the other, to try things out.
+import glob, json, re, subprocess, sys, os, tempfile
 import numpy as np, soundfile as sf, torch, torchaudio
 from difflib import SequenceMatcher
 from scipy.signal import butter, sosfilt
 from transformers import WhisperForConditionalGeneration, WhisperProcessor
 
 torch.set_num_threads(2)
-folder, book, out = sys.argv[1:4]
-voices = json.load(open(book))
+args = sys.argv[1:]
+force = args.pop(args.index('--how') + 1) if '--how' in args else None
+args = [a for a in args if a != '--how']
+folder, lines, out = args[:3]
+books = {f: json.load(open(f)) for f in (sorted(glob.glob(lines + '/*.json')) if os.path.isdir(lines) else [lines])}
+voices = {k: l for b in books.values() for k, l in b.items()}
 proc = WhisperProcessor.from_pretrained(folder)
 ear = WhisperForConditionalGeneration.from_pretrained(folder).eval()
 plain = lambda s: ''.join(c for c in s.lower().replace('-', ' ') if c.isalnum() or c == ' ').split()
@@ -59,7 +64,28 @@ def radio(x, sr):
     return y / np.abs(y).max() * .84
 
 
-jobs = sys.argv[4:]
+def near(x, sr):
+    """Somebody two metres away on the water, raising their voice a little over an engine that idles. No room round it, no radio in it."""
+    x = np.asarray(x, dtype=np.float64) / (np.sqrt(np.mean(x ** 2)) + 1e-6) * .12
+    x = sosfilt(butter(2, 130, 'high', fs=sr, output='sos'), x)                    # out of doors nothing carries the lowest part of a voice
+    # Speaking up moves a voice from its bottom to its middle. A phone plays only that, and an engine leaves it free.
+    lift = lambda y, lo, hi, db: y + sosfilt(butter(1, [lo, hi], 'band', fs=sr, output='sos'), y) * (10 ** (db / 20) - 1)
+    x = lift(lift(x, 150, 420, -3.5), 1500, 4200, 5.5)
+    # The ends of sentences come up, shouted words are held: quick to hold, slow to let go.
+    env, e, up, down = np.zeros(len(x)), 1e-4, np.exp(-1 / (.004 * sr)), np.exp(-1 / (.13 * sr))
+    for i, v in enumerate(np.abs(x)):
+        e = v + (e - v) * (up if v > e else down); env[i] = e
+    x = x * (.3 / np.maximum(env, .05)) ** .66
+    x = np.tanh(x * 1.5) / 1.5
+    # The water sends it back once, a hundredth of a second later and dull.
+    late = sosfilt(butter(1, 2600, 'low', fs=sr, output='sos'), np.concatenate([np.zeros(int(sr * .0062)), x]))[:len(x)]
+    y = x + late * .2
+    n = int(sr * .012)
+    y[:n] *= np.linspace(0, 1, n); y[-n:] *= np.linspace(1, 0, n)
+    return y / np.abs(y).max() * .84
+
+
+jobs = args[3:]
 for wav, keys in zip(jobs[::2], jobs[1::2]):
     x, sr = sf.read(wav, dtype='float32')
     x = x if x.ndim == 1 else x.mean(1)
@@ -86,10 +112,19 @@ for wav, keys in zip(jobs[::2], jobs[1::2]):
         s, l = x[a:b], level[a:b]
         on = np.nonzero(l > max(l.max() * .045, .004))[0]
         s = s[max(0, on[0] - int(sr * .04)):on[-1] + int(sr * .1)]
-        y = radio(s, sr)
+        far = (force or voices[k].get('how', 'radio')) == 'radio'
+        y = radio(s, sr) if far else near(s, sr)
         with tempfile.TemporaryDirectory() as t:
             sf.write(f'{t}/a.wav', y, sr)
-            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{t}/a.wav', '-ac', '1', '-ar', '24000', '-b:a', '40k', '-map_metadata', '-1', f'{out}/{k}.mp3'], check=True)
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{t}/a.wav', '-ac', '1', '-ar', '24000', '-b:a', '40k' if far else '56k',
+                            '-map_metadata', '-1', f'{out}/{k}.mp3'], check=True)
         voices[k]['secs'] = round(len(y) / sr, 2)
         print(f"  {k:8} {len(y) / sr:4.1f} s {os.path.getsize(f'{out}/{k}.mp3') / 1000:5.1f} kB  heard: {hear(y, sr)}")
-json.dump(voices, open(book, 'w'), indent=1, ensure_ascii=False)
+# Only the lengths are changed in the files; how they are laid out stays as it is.
+done = {k for j in jobs[1::2] for k in j.split(',')}
+for f, b in books.items():
+    text = was = open(f).read()
+    for k in done & set(b):
+        text = re.sub(r'("%s":\s*\{[^{}]*?"secs":\s*)[\d.]+' % re.escape(k), lambda m: m.group(1) + str(voices[k]['secs']), text)
+    if text != was:
+        open(f, 'w').write(text)

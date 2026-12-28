@@ -377,7 +377,7 @@ export function makeSpray(sea: Sea, world: World): Part {
       u.z += ((cam.z - camWas.z) / v.dt - u.z) * e; } camWas.copy(cam); }
     if (DT > 0) {
       for (let i = 0; i < v.skis.length; i++) { const s = v.skis[i], c = s.craft, m = mem[i] ??= memory(), d = hypot(c.x - cam.x, c.y - cam.y, c.z - cam.z),
-        k = s.me ? 1 : d < 14 ? .55 : d < 35 ? .32 : d < 90 ? .13 : d < 260 ? .045 : 0; if (!k) continue;
+        k = s.me ? 1 : d < 14 ? .55 : d < 35 ? .32 : d < 90 ? .13 : d < 260 ? .045 : 0; if (!k || s.ghost) continue;
         if (first) { // no past yet: pretend the ski has been going round this same curve for a second, so that it does not start with a bare stern
           const now = T; Object.assign(ghost, c); ghost.air = 0; if (c.speed > 3) for (let j = 54; j > c.air * 60; j--) {
             const q = -j / 60, h = c.vyaw * q * .5, r = c.vyaw * q; T = now + q; const vx = c.vx * cos(h) - c.vz * sin(h), vz = c.vx * sin(h) + c.vz * cos(h);

@@ -34,8 +34,8 @@ export const THURSDAY: Beat[] = [
     *play(s, b) {
       s.play('horn', () => QUAY, .7);
       s.mark({ x: FIRST[0].x, z: FIRST[0].z, word: FIRST[0].word });
-      yield* s.until(() => b.me.speed > 9, 25);
-      yield* s.pause(3.5);
+      // She sets out behind him the moment he opens the throttle: it is 300 m to the bridge, and she has two things to say before they race for it.
+      yield* s.until(() => b.me.speed > 2.5, 25);
       yield* act(s, b, 'look', { first: true }, 80);
       for (let i = 0; i < FIRST.length; i++) {
         const p = FIRST[i], q = FIRST[i + 1] ?? b.racing.crew.box, over = () => far(b, p) < p.r || far(b, q) < Math.hypot(q.x - p.x, q.z - p.z);

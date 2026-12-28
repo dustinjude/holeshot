@@ -39,6 +39,37 @@ const names = (f: Fit) => [
 ].filter(Boolean) as string[];
 
 export const FRESH = 12, GONE = 36;            // clearance of a new wear ring and of one that is finished
+/** Three thousandths more in the ring cost about a tenth of a second from 20 to 65: from there on it counts as a change of its own. */
+const FELT = 3;
+/** A clearance as it is written in a shop: .017 */
+export const thou = (gap = FRESH) => `.${String(Math.round(gap)).padStart(3, '0')}`;
+
+/** Puts a part from the wall on: 'wheel-1' is the impeller a step down, 'plate1' the long plate, 'ring' a new wear ring. */
+export function put(fit: Fit, key: string): Fit {
+  if (key === 'ring') return { ...fit, gap: FRESH };
+  const [, place, step] = /^(wheel|plate|spon)(-1|0|1)$/.exec(key) ?? [];
+  return place ? { ...fit, [place]: Number(step) } : { ...fit };
+}
+/** Is this one on? */
+export const isOn = (fit: Fit, key: string) => {
+  const [, place, step] = /^(wheel|plate|spon)(-1|0|1)$/.exec(key) ?? [];
+  return !!place && (fit[place as 'wheel' | 'plate' | 'spon'] ?? 0) === Number(step);
+};
+const WORDS: Record<string, string[]> = {
+  wheel: ['Pitched down', 'Standard pitch', 'Pitched up'],
+  plate: ['Short plate', 'Standard plate', 'Long plate'],
+  spon: ['Sponsons up', 'Sponsons in the middle', 'Sponsons down'],
+};
+/** What is different on the ski between two runs, each thing in two or three words. */
+export function changes(now: Fit, was: Fit): string[] {
+  const out: string[] = [];
+  for (const k of ['wheel', 'plate', 'spon'] as const) if ((now[k] ?? 0) !== (was[k] ?? 0)) out.push(WORDS[k][(now[k] ?? 0) + 1]);
+  const d = (now.gap ?? FRESH) - (was.gap ?? FRESH);
+  if (d <= -1) out.push('New ring'); else if (d >= FELT) out.push(`Ring at ${thou(now.gap)}`);
+  for (const [k, w] of [['grate', 'Intake grate'], ['bars', 'Steering'], ['file', 'Engine map'], ['pipe', 'Exhaust'], ['cool', 'Intercooler'], ['blow', 'Supercharger wheel'], ['light', 'Light hull'],
+    ['trued', 'Hull work']] as const) if ((now[k] ?? 0) !== (was[k] ?? 0)) out.push(w);
+  return out;
+}
 /** How far gone a ring is: 0 fresh, 1 finished. */
 export const wear = (gap = FRESH) => Math.max(0, gap - FRESH) / (GONE - FRESH);
 

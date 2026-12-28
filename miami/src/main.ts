@@ -178,6 +178,8 @@ unpack();
   });
   if (!(save.feel in FEELS)) save.feel = Object.keys(FEELS)[0];
   bay = new Bay(app, page, save);
+  // Where a voice from close by is. No song on the start line, and none of the radio's own choice while the story is telling something.
+  page.radio.from = who => bay.out[who]; page.station.held = () => bay.racing.crew.state === 'line'; page.station.waits = () => bay.week.quiet;
   shots = new Shots(app.chase, bay.racing.crew); page.begin(app, shots);
   ui.fill(app.world, { feels: FEEL_PICKS, hours: HOUR_PICKS, schemes: SCHEME_PICKS, places: PLACES, races: COURSES }, { ...save, hour: bay.light });
   feel(); bay.open(); page.sound.prepare();

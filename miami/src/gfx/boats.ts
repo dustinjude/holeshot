@@ -144,7 +144,7 @@ export function makeBoats(): BoatsPart {
       }
       s.now = want;
     }
-    { const on = b.track && want < 2 && want !== HIDE && s.fade > .8 ? want : HIDE; if (on !== s.aboard) people(s, on); }
+    { const on = b.track && !b.empty && want < 2 && want !== HIDE && s.fade > .8 ? want : HIDE; if (on !== s.aboard) people(s, on); }
     if (want === HIDE) return;
     if (s.fade < 1 || s.law !== law) { s.fade = Math.min(1, s.fade + COME * v.dt); s.law = law; paint(s); }
     o3.position.set(b.x, b.y, b.z); o3.rotation.set(b.roll, -b.yaw, b.pitch, 'YZX'); o3.updateMatrix(); mesh.setMatrixAt(s.at, o3.matrix);

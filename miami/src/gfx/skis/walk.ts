@@ -2,7 +2,7 @@
 // in between them, and between standing and walking, the targets are mixed, so any speed has a step that fits it and the feet do not slide.
 import { Quaternion, Vector3 } from 'three';
 import { clamp, mix, smooth } from '../../core/types.ts';
-import gait from './gait.json';
+import gait from './gait.json' with { type: 'json' };
 import { ARM, handTurn, LEG, Pose, type Rig } from './rig.ts';
 
 interface Stride { period: number; speed: number; rows: number[][] }
@@ -52,7 +52,10 @@ export class Walk {
     const T = this.t, sway = Math.sin(T * .7) * .6 + Math.sin(T * 1.13) * .4, breath = Math.sin(T * 1.7), R = this.rig.rest;
     o.fill(0);
     o[0] = -.005; o[1] = this.leg - .022; o[2] = .012 * sway;
-    for (const [k, x, y, z] of [[3, 0, .02 * sway, -.02], [7, 0, -.03 * sway, -.05 - .008 * breath], [11, 0, .12 * Math.sin(T * .37), .01]]) { q.setFromAxisAngle(Y, y).multiply(new Quaternion().setFromAxisAngle(Z, z)).multiply(new Quaternion().setFromAxisAngle(X, x)); q.toArray(o as unknown as number[], k); }
+    for (const [k, x, y, z] of [[3, 0, .02 * sway, -.02], [7, 0, -.03 * sway, -.05 - .008 * breath], [11, 0, .12 * Math.sin(T * .37), .01]]) {
+      q.setFromAxisAngle(Y, y).multiply(new Quaternion().setFromAxisAngle(Z, z)).multiply(new Quaternion().setFromAxisAngle(X, x));
+      q.toArray(o as unknown as number[], k);
+    }
     for (let s = 0; s < 2; s++) {
       const m = s ? 1 : -1, k = 15 + s * 21;
       v.set(.06, -.965, .17 * m); o[k] = v.x; o[k + 1] = v.y; o[k + 2] = v.z;             // from the shoulder to the wrist
@@ -78,7 +81,9 @@ export class Walk {
     for (let s = 0; s < 2; s++) {
       const m = s ? 1 : -1, i = 15 + s * 21;
       this.a[i + 7 + 2] = mix(R[LEG[s]].z * .92, this.a[i + 7 + 2], .3);                          // the recorded man walks on a line; one in heavy boots does not
-      this.a[i + 2] = mix(.15 * m, this.a[i + 2], mix(.35, .75, run)); u.set(this.a[i], this.a[i + 1], this.a[i + 2]); const l = Math.max(1e-3, u.length()), far = Math.min(.985, l * 1.06); for (let k = 0; k < 3; k++) this.a[i + k] *= far / l;
+      this.a[i + 2] = mix(.15 * m, this.a[i + 2], mix(.35, .75, run));
+      const l = Math.max(1e-3, u.set(this.a[i], this.a[i + 1], this.a[i + 2]).length()), far = Math.min(.985, l * 1.06);
+      for (let k = 0; k < 3; k++) this.a[i + k] *= far / l;
     }
     blend(this.rest, this.a, go, this.a);
     const o = this.a, p = this.pose;

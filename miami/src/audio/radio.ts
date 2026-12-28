@@ -1,5 +1,5 @@
 // The recordings of what people say. Which line is said when is decided in game/voice.ts; this only fetches the files and plays them.
-// A line over the radio already sounds like one (tools/voice/cut.py sees to that); one from close by is a clean recording.
+// A line over the radio already sounds like one (tools/voice/cut.py sees to that); one from close by is a clean recording, and comes from where the speaker is.
 import { ALL } from '../game/voice.ts';
 import { type Sound } from './sound.ts';
 
@@ -8,6 +8,8 @@ export class Radio {
   private base: string;
   private clips = new Map<string, AudioBuffer>();
   private asked = new Set<string>();
+  /** Where one of the people is, for those who speak from close by. Set by the page; nothing means right behind him. */
+  from: (who: string) => { x: number; z: number } | null | undefined = () => null;
 
   constructor(sound: Sound, base: string) { this.sound = sound; this.base = base; }
 
@@ -24,6 +26,10 @@ export class Radio {
     }
   }
   /** Plays a line. False if there is no recording of it, or it is not here yet. */
-  play(key: string) { const b = this.clips.get(key); this.sound.speak(b ?? null); return !!b; }
+  play(key: string) {
+    const b = this.clips.get(key), l = ALL[key];
+    this.sound.speak(b ?? null, l?.how === 'near' ? () => this.from(l.who) : null);
+    return !!b;
+  }
   stop() { this.sound.speak(null); }
 }
