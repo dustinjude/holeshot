@@ -8,7 +8,9 @@ import { HUNG } from './shed/hung.ts';
 import { type World } from '../core/world.ts';
 import { type Part, type View } from './stage.ts';
 
-const NEAR = 110, LAND = 1.25, HOUSE = 103;                      // from how far on the small one does, the height of the lawns, and which plot of the map is his
+const NEAR = 110,
+  LAND = 1.25,
+  HOUSE = 103; // from how far on the small one does, the height of the lawns, and which plot of the map is his
 
 const VERT = /* glsl */ `
 attribute vec4 col,ext; varying vec3 vW,vN,vTint; varying vec2 vUv; varying vec3 vLight; flat varying vec3 vKind;
@@ -19,11 +21,14 @@ void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vN=mat3(modelMatrix
 #ifdef BAKED
   vLight=light.xyz/255.;
 #else
-  vLight=vec3(ext.y/255.,0.,ext.y<128.?.45:0.); // from far away only the back wall is seen lit
+  vLight=vec3(ext.y/255.,0.,ext.y<128.&&normal.x>.9?.3:0.); // from far away only the back wall is seen lit
 #endif
   gl_Position=projectionMatrix*viewMatrix*w; }`;
 
-const FRAG = COMMON + PICS + /* glsl */ `
+const FRAG =
+  COMMON +
+  PICS +
+  /* glsl */ `
 uniform vec3 uLamp; varying vec3 vW,vN,vTint; varying vec2 vUv; varying vec3 vLight; flat varying vec3 vKind; // how much sky, how much of the lamp, and how much lamplight from the walls
 void main(){
   vec3 n=normalize(vN),v=vW-cameraPosition; float far=length(v); v/=far; int l=int(vKind.x+.5),k=int(vKind.y+.5); float p=vKind.z,shine=0.,rough=.5,on=smoothstep(.35,.7,uNight),near=1.-smoothstep(25.,60.,far);
@@ -54,44 +59,90 @@ void main(){
   gl_FragColor=vec4(haze(c,vW),1.); }`;
 
 export function makeShed(world: World): Part {
-  const [x, z, yaw] = world.plots[HOUSE], c = Math.cos(yaw), s = Math.sin(yaw), object = new THREE.Group(), lamp = new THREE.Vector3(...LAMP);
-  object.position.set(x + c * PLACE.f - s * PLACE.r, LAND + PLACE.floor, z + s * PLACE.f + c * PLACE.r); object.rotation.y = -yaw; object.updateMatrixWorld(true); lamp.applyMatrix4(object.matrixWorld);
-  const material = (defines: Record<string, number>) => new THREE.ShaderMaterial({ uniforms: withShared({ tPics: pics, tLamp: lampMap, uLamp: { value: lamp } }), vertexShader: VERT, fragmentShader: FRAG, defines });
+  const [x, z, yaw] = world.plots[HOUSE],
+    c = Math.cos(yaw),
+    s = Math.sin(yaw),
+    object = new THREE.Group(),
+    lamp = new THREE.Vector3(...LAMP);
+  object.position.set(x + c * PLACE.f - s * PLACE.r, LAND + PLACE.floor, z + s * PLACE.f + c * PLACE.r);
+  object.rotation.y = -yaw;
+  object.updateMatrixWorld(true);
+  lamp.applyMatrix4(object.matrixWorld);
+  const material = (defines: Record<string, number>) =>
+    new THREE.ShaderMaterial({ uniforms: withShared({ tPics: pics, tLamp: lampMap, uLamp: { value: lamp } }), vertexShader: VERT, fragmentShader: FRAG, defines });
   const small = new THREE.Mesh(farShed().geometry(), material({}));
   object.add(small);
-  let house: THREE.Mesh | null = null, wall: THREE.Mesh | null = null, turn = -1, lit = false, index: Uint32Array | Uint16Array, hung: ReturnType<typeof buildShed>['hung'] = [];
+  let house: THREE.Mesh | null = null,
+    wall: THREE.Mesh | null = null,
+    turn = -1,
+    lit = false,
+    index: Uint32Array | Uint16Array,
+    hung: ReturnType<typeof buildShed>['hung'] = [];
 
   /** Puts the lamp's pool of light into the picture of all lamplight that the ground looks up, once that has been made. */
   const shine = () => {
-    const im = lampMap.value?.image as { data: Uint8Array; width: number; height: number } | undefined; if (!im || im.width < 100) return;
-    lit = true; const cell = 4900 / im.width, cx = (lamp.x + c * 1.6 + 2450) / cell, cz = (lamp.z + s * 1.6 + 2300) / cell;
-    for (let j = Math.floor(cz) - 3; j <= cz + 3; j++) for (let i = Math.floor(cx) - 3; i <= cx + 3; i++) {
-      const d = Math.hypot(i + .5 - cx, j + .5 - cz) * cell / 6.5; if (d < 1) im.data[j * im.width + i] = Math.min(255, im.data[j * im.width + i] + 120 * (1 - d) ** 2 * (1 + 2 * d));
-    }
+    const im = lampMap.value?.image as { data: Uint8Array; width: number; height: number } | undefined;
+    if (!im || im.width < 100) return;
+    lit = true;
+    const cell = 4900 / im.width,
+      cx = (lamp.x + c * 1.6 + 2450) / cell,
+      cz = (lamp.z + s * 1.6 + 2300) / cell;
+    for (let j = Math.floor(cz) - 3; j <= cz + 3; j++)
+      for (let i = Math.floor(cx) - 3; i <= cx + 3; i++) {
+        const d = (Math.hypot(i + 0.5 - cx, j + 0.5 - cz) * cell) / 6.5;
+        if (d < 1) im.data[j * im.width + i] = Math.min(255, im.data[j * im.width + i] + 120 * (1 - d) ** 2 * (1 + 2 * d));
+      }
     lampMap.value!.needsUpdate = true;
   };
   const build = async () => {
-    const got = await fetch(files.base + 'shed/light.bin'); if (!got.ok) throw new Error('shed light ' + got.status);
-    const light = new Uint8Array(await got.arrayBuffer()), shed = buildShed(), g = shed.kit.geometry(); hung = shed.hung;
+    const got = await fetch(files.base + 'shed/light.bin');
+    if (!got.ok) throw new Error('shed light ' + got.status);
+    const light = new Uint8Array(await got.arrayBuffer()),
+      shed = buildShed(),
+      g = shed.kit.geometry();
+    hung = shed.hung;
     if (light.length !== 4 * shed.kit.n) throw new Error('shed: run tools/shed/bake.ts again');
-    g.setAttribute('light', new THREE.BufferAttribute(light, 4)); index = g.index!.array as Uint16Array;
-    const mat = material({ BAKED: 1 }), parts = g.clone(); parts.setIndex(new THREE.BufferAttribute(index.slice(), 1)); g.setDrawRange(0, shed.body); parts.setDrawRange(0, 0);
-    house = new THREE.Mesh(g, mat); wall = new THREE.Mesh(parts, mat); house.castShadow = true; object.add(house, wall);
-    for (const m of [small, house, wall]) { m.matrixAutoUpdate = false; m.updateMatrixWorld(true); }
+    g.setAttribute('light', new THREE.BufferAttribute(light, 4));
+    index = g.index!.array as Uint16Array;
+    const mat = material({ BAKED: 1 }),
+      parts = g.clone();
+    parts.setIndex(new THREE.BufferAttribute(index.slice(), 1));
+    g.setDrawRange(0, shed.body);
+    parts.setDrawRange(0, 0);
+    house = new THREE.Mesh(g, mat);
+    wall = new THREE.Mesh(parts, mat);
+    house.castShadow = true;
+    object.add(house, wall);
+    for (const m of [small, house, wall]) {
+      m.matrixAutoUpdate = false;
+      m.updateMatrixWorld(true);
+    }
   };
   /** Shows the parts that hang there and leaves out the others. */
   const show = () => {
     if (!wall) return;
-    turn = HUNG.turn; const a = wall.geometry.index!; let n = 0;
-    for (const h of hung) if (HUNG.keys.includes(h.key)) { (a.array as Uint16Array).set(index.subarray(h.from, h.from + h.count), n); n += h.count; }
-    a.needsUpdate = true; wall.geometry.setDrawRange(0, n);
+    turn = HUNG.turn;
+    const a = wall.geometry.index!;
+    let n = 0;
+    for (const h of hung)
+      if (HUNG.keys.includes(h.key)) {
+        (a.array as Uint16Array).set(index.subarray(h.from, h.from + h.count), n);
+        n += h.count;
+      }
+    a.needsUpdate = true;
+    wall.geometry.setDrawRange(0, n);
   };
   return {
-    name: 'shed', object, ready: build(),
+    name: 'shed',
+    object,
+    ready: build(),
     update(v: View) {
       if (!lit) shine();
       if (!house || !wall) return;
-      const near = v.cam.position.distanceTo(object.position) < NEAR; small.visible = !near; house.visible = near; wall.visible = near && HUNG.keys.length > 0;
+      const near = v.cam.position.distanceTo(object.position) < NEAR;
+      small.visible = !near;
+      house.visible = near;
+      wall.visible = near && HUNG.keys.length > 0;
       if (near && turn !== HUNG.turn) show();
     },
   };

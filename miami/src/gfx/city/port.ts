@@ -97,7 +97,8 @@ export function makePort(world: World, t: Trim, lat: Lattice, lamps: Lamps) {
         f = (x + 430) / 6 - i;
       return q[i][1] + (q[i + 1][1] - q[i][1]) * f;
     };
-  const place = [-352, -262, -170, -112, -52, 42, 86, 196, 256, 372, 430];
+  // East of the island's tip the walk down to the water starts in the channel itself, so no crane may stand there: ships pass.
+  const place = [-352, -262, -170, -112, -52, 42];
   place.forEach((x, i) => {
     const z = at(x),
       k = Math.atan2(at(x + 24) - at(x - 24), 48),

@@ -7,6 +7,7 @@ import { type Part, type View } from './stage.ts';
 import { eye, marks } from '../core/traffic.ts';
 import { type Boat, type Water, clamp, ease } from '../core/types.ts';
 import { type Float } from '../core/bump.ts';
+import { aboard, ashore, nobody, type Aboard } from './boats/aboard.ts';
 import { type RaceBuoy } from './boats/buoys.ts';
 import { loadBoats, type Models } from './boats/load.ts';
 import { boatMaterial, glowMaterial, shadeMaterial } from './boats/shade.ts';
@@ -32,7 +33,7 @@ interface Along { at: number; name: string }
 /** What stands for a boat of the traffic on screen. `look` is the name of its model, `flags` what the shader has to know (shade.ts), `on` when every light on it was switched on, -1 if they are not. */
 interface Seen {
   b: Boat; id: number; kind: string; paint: string; look: string; at: number; large: boolean; now: number; fade: number; flags: number; on: number;
-  bare: boolean; seed: number; hull: number; shirts: number; turn: number; crew: Along; strings: Along;
+  bare: boolean; seed: number; hull: number; shirts: number; turn: number; crew: Along; strings: Along; bodies: Aboard;
 }
 /** Something that stays in its place: a race buoy, a mark, one half of the start. */
 interface Still { f: Float; look: string; at: number; now: number; yaw: number; y: number; lx: number; lz: number; px: number; pz: number; paint: number; rides: boolean; far: number; lamp: Rgb }
@@ -132,13 +133,14 @@ export function makeBoats(): BoatsPart {
   const meet = (b: Boat) => {
     const s: Seen = {
       b, id: -1, kind: '', paint: '', look: '', at: -1, large: false, now: HIDE, fade: 1, flags: 0, on: -1, bare: false, seed: 0, hull: 0, shirts: 0, turn,
-      crew: { at: -1, name: '' }, strings: { at: -1, name: '' },
+      crew: { at: -1, name: '' }, strings: { at: -1, name: '' }, bodies: nobody(),
     };
     seen.push(s); known.set(b, s);
     return s;
   };
-  const forget = (i: number) => {
+  const forget = (i: number, v: View) => {
     const s = seen[i];
+    ashore(s.bodies, v);
     show(s, s.crew, ''); show(s, s.strings, '');
     if (s.at >= 0) (s.large ? big! : small!).deleteInstance(s.at);
     known.delete(s.b); seen[i] = seen[seen.length - 1]; seen.pop();
@@ -176,9 +178,11 @@ export function makeBoats(): BoatsPart {
       }
       s.now = want;
     }
-    // Only boats under way have people on them, and the ships, whose rails are never empty.
-    const near = want !== HIDE && want < 2 && s.fade > .8, crew = 'crew-' + (has(s.large, 'crew-' + s.look + ':0') ? s.look : b.kind) + ':' + want;
-    if (show(s, s.crew, near && !b.empty && (b.track || ship) && has(s.large, crew) ? crew : '')) changed = true;
+    // Only boats under way have people on them, and the ships, whose rails are never empty. Close to him real bodies take the places of the still ones.
+    const crewed = want !== HIDE && want < 2 && s.fade > .8 && !b.empty && (!!b.track || ship), crew = 'crew-' + (has(s.large, 'crew-' + s.look + ':0') ? s.look : b.kind) + ':' + want;
+    let still = crewed;
+    if (crewed && !ship) still = !aboard(s.bodies, b, s.look, s.seed, d, v); else if (s.bodies.people.length) ashore(s.bodies, v);
+    if (show(s, s.crew, still && has(s.large, crew) ? crew : '')) changed = true;
     const strings = 'strings-' + s.look + ':' + want;
     if (show(s, s.strings, want !== HIDE && b.lit && !b.dark && has(s.large, strings) ? strings : '')) changed = true;
     if (want === HIDE) return;
@@ -278,10 +282,10 @@ export function makeBoats(): BoatsPart {
       for (const b of v.boats) {
         const s = known.get(b) ?? meet(b);
         s.turn = turn;
-        if (s.id !== b.id || s.kind !== b.kind || s.paint !== (b.paint ?? '')) dress(s);
+        if (s.id !== b.id || s.kind !== b.kind || s.paint !== (b.paint ?? '')) { ashore(s.bodies, v); dress(s); }
         boat(s, v, night);
       }
-      if (seen.length !== v.boats.length) for (let i = seen.length - 1; i >= 0; i--) if (seen[i].turn !== turn) forget(i);
+      if (seen.length !== v.boats.length) for (let i = seen.length - 1; i >= 0; i--) if (seen[i].turn !== turn) forget(i, v);
       for (const s of posts) standing(s, v, night);
       for (const s of laid) standing(s, v, night);
       for (const s of gate) standing(s, v, night);

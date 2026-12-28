@@ -104,4 +104,4 @@ export class Shop {
 
 // Low in front of the lift, looking home between its posts: he and his ski on the left, the shed with its lamp on the right.
 const D = DOCKS[0], c = Math.cos(D.yaw), z = Math.sin(D.yaw), spot = (out: number, right: number, up: number): [number, number, number] => [D.x + c * out - z * right, up, D.z + z * out + c * right];
-export const HOME: Shot = { at: () => spot(4.9, -.75, 1), look: () => spot(-8, -.25, 1.5), fov: 58 };
+export const HOME: Shot = { at: () => spot(4.9, -.2, 1), look: () => spot(-8, -.3, 1.5), fov: 58 };

@@ -4,7 +4,7 @@
 //   node test/gap.ts [one,five]      only these gaps
 import { check, done } from './node.ts';
 import { stand } from './stand.ts';
-import { calm, left, Plain, quick, type Stood, Thumbs, ways } from './flee.ts';
+import { calm, left, PLACES, Plain, quick, type Stood, Thumbs, ways } from './flee.ts';
 import { TICK } from '../src/core/sea.ts';
 import { clamp, MPH, type Boat, type Controls } from '../src/core/types.ts';
 import { before, gapOf, GAPS } from '../src/game/gaps.ts';
@@ -65,7 +65,7 @@ class Threader extends Plain {
   /** He has seen the lights. */
   lit = false;
   constructor(s: Stood, d: Door, how: How, b: Boat) {
-    super(s, [[-900, 760], [-300, 700], [-2900, -200]]);
+    super(s, PLACES['north'].to);
     this.d = d; this.how = how;
     for (let k = 10; k < this.from; k += 4) if (free(d.x - d.c * k, d.z - d.s * k, b, 5) < 2.4) this.from = Math.max(40, k - 8);
     this.way = ways(s).ski.now(me.x, me.z, d.x - d.c * this.from, d.z - d.s * this.from);

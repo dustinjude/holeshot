@@ -40,7 +40,7 @@ export class Week {
 
   tick(_dt: number) {
     const b = this.bay, q = this.due;
-    if (this.now || !q || (b.busy && !(q.tied && b.busy === 'tied' && !b.docks.going)) || (q.when && !q.when(b))) return;
+    if (this.now || !q || b.racing.over > 0 || (b.busy && !(q.tied && b.busy === 'tied' && !b.docks.going)) || (q.when && !q.when(b))) return;
     this.play(q);
   }
   /** Leaves this part of the story and goes on to the next one, from the menu. */

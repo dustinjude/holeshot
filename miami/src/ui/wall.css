@@ -1,6 +1,6 @@
 /* The wall of the shed. It fills the screen: the boards behind, one lamp above, and a row of outlines for each kind of part. */
 #wall { position: absolute; inset: 0; }
-#panels > #wall.off, #panels > #wall.shut { pointer-events: none; }
+#wall.off, #wall.shut { pointer-events: none; }
 #wall .room { position: absolute; inset: 0; overflow: hidden; background: #140d09; transition: opacity .28s, visibility 0s;
   display: flex; flex-direction: column; padding: calc(var(--top) + 4px) calc(var(--right) - 2px) calc(var(--bottom) + 2px) calc(var(--left) - 2px); }
 #wall.off .room, #wall.shut .room { opacity: 0; visibility: hidden; }
@@ -83,6 +83,6 @@
   #wall .done { position: absolute; z-index: 1; right: calc(var(--right) + 2px); top: var(--top); min-width: 92px; min-height: 44px; margin: 0; }
   #wall.few .rows { display: flex; justify-content: center; padding: 4px 0; } #wall.few section { flex: 1; }
   #wall.few .peg span { height: 74px; } #wall.few .peg small { font-size: 16px; } #wall.few .peg span b { font-size: 26px; } #wall.few em { top: calc((100% - 70px) * .5); }
-  #wall .sign { bottom: calc(var(--bottom) + 100px); }
+  #wall .sign { left: auto; right: calc(var(--right) + 24px); bottom: calc(var(--bottom) + 34px); transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { #wall .part, #pull { transition: opacity .2s; } }

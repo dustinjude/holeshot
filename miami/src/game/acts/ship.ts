@@ -34,6 +34,8 @@ const WAVES = [{ at: 104, amp: .46, lam: 15, beam: 29 }, { at: 26, amp: .3, lam:
 const BACK = [{ at: 62, amp: .3, lam: 9 }, { at: -36, amp: .26, lam: 10 }];
 /** Her thrusters: they only make white water. */
 const CHURN = [104, -118];
+/** White water behind something this large lasts: it grows old at this share of the pace of a small boat's. */
+const LASTS = .28;
 /** Half her breadth at the waterline as she is drawn, from 30 m before her middle to her stem. She is fuller there than the pointed box that core/bump.ts takes for a boat. */
 const BOW: [ahead: number, half: number][] = [[30, 17.9], [64, 17.8], [85, 17.2], [92, 16.4], [99, 15.4], [107, 13.9], [114, 12], [121, 9.4], [128, 5.6], [135, .6]];
 const OWN = 120;                              // he has to ride at least this far past her himself: lying still while she goes by is not going through
@@ -152,6 +154,7 @@ class Voyage {
     // White water from her thrusters while they push, on the side she is pushed to.
     const push = Math.min(1, helm.sway * 1.6);
     if (push > .05) CHURN.forEach((at, i) => { const [x, z] = this.spot(at + 3 * Math.sin(t * 1.3 + i * 2), -SIDE - 5 - 3 * push); wakes.push(this.churn[i], x, z, 6 * push, t); });
+    for (const k of [this.wash, ...this.churn]) for (let i = 0; i < k.n; i++) k.t[i] += (1 - LASTS) * TICK;
     if (ship.speed > .8) {
       { const [x, z] = this.spot(-HALF * .97, 0); wakes.push(this.wash, x, z, ship.speed, t); }
       WAVES.forEach((w, i) => { const [x, z] = this.spot(w.at, 0); wakes.push(this.waves[i], x, z, Math.min(6, ship.speed * 1.35), t); });

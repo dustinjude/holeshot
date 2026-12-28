@@ -1,5 +1,5 @@
 /* The card after a run down the strip. It lies in the sky, above the ski and clear of both thumbs, and catches no touch. */
-#panels > #pull { pointer-events: none; }
+#pull { pointer-events: none; }
 #pull { position: absolute; left: 50%; top: calc(var(--top) + 106px); width: min(384px, calc(100% - 28px)); transform: translateX(-50%); padding: 14px 20px 16px; border-radius: 22px;
   background: rgb(7 23 29 / .9); transition: opacity .16s, transform .28s cubic-bezier(.2, .85, .25, 1), visibility 0s; }
 #pull.off { opacity: 0; visibility: hidden; transform: translate(-50%, -14px); transition: opacity .3s, transform .3s, visibility 0s .3s; }

@@ -5,15 +5,19 @@ import bpy, numpy as np   # bpy is Blender itself: loading it is what makes its 
 from math import cos, sin, pi, hypot, atan2, sqrt, radians
 
 # Materials, the same numbers as in src/gfx/boats/shade.ts
-GEL, HULL, GLASS, CLEAR, STEEL, VINYL, TEAK, RUBBER, DECK, CLOTH, SKIN, LAMP, RUST, BOXES, CABINS, SCREEN, POOL, RAILGLASS = range(18)
-# How a colour takes on the boat's own: 0 as it is, 1 the hull colour, 2 the trim colour
+GEL, HULL, GLASS, CLEAR, STEEL, VINYL, TEAK, RUBBER, DECK, CLOTH, SKIN, LAMP, RUST, BOXES, CABINS, SCREEN, POOL, RAILGLASS, LETTERS = range(19)
+# How a colour takes on the boat's own: 0 as it is, 1 the hull colour, 2 the trim colour, 7 as it is and in a cabin whose lamps are on at night
+INDOORS = 7
 WHITE = (238, 238, 234)
 
 def c3(h): return ((h >> 16) & 255, (h >> 8) & 255, h & 255)
 
 class Mesh:
-    def __init__(s): s.p = []; s.f = []; s.m = []; s.k = []; s.n = 0; s.calls = 0
-    def add(s, pts, faces, mat, col=WHITE, tint=0, double=False, sure=False, sheet=False):
+    def __init__(s):
+        s.p = []; s.f = []; s.m = []; s.k = []; s.n = 0; s.calls = 0
+        s.a = []          # for each face how sharp an edge it still smooths over, in degrees; 0 leaves that to finish()
+        s.t = {}          # for the corners of lettering: which spot of the text they have
+    def add(s, pts, faces, mat, col=WHITE, tint=0, double=False, sure=False, sheet=False, soft=0):
         """pts: list of (x, y, z); faces: lists of 3 or 4 corner numbers, wound so that the front is seen counter-clockwise. finish() checks that, unless `sure`:
         face by face, or by a vote of all its faces for a `sheet`."""
         s.calls += 1; k = -1 if sure or double else s.calls if sheet else 0
@@ -22,8 +26,13 @@ class Mesh:
         for f in faces:
             f = [o + i for i in f]
             for t in ([f[0], f[1], f[2]], [f[0], f[2], f[3]]) if len(f) == 4 else ([f[0], f[1], f[2]],):
-                s.f.append(t); s.m.append(tag); s.k.append(k)
-                if double: s.f.append(t[::-1]); s.m.append(tag); s.k.append(k)
+                s.f.append(t); s.m.append(tag); s.k.append(k); s.a.append(soft)
+                if double: s.f.append(t[::-1]); s.m.append(tag); s.k.append(k); s.a.append(soft)
+        return s
+    def write(s, pts, uv, faces, text, ink):
+        """Lettering. uv says which spot of the text a point has, from (0, 0) at its lower left corner to (1, 1); text and ink are numbers that shade.ts knows."""
+        o = s.n; s.add(pts, faces, LETTERS, (0, 0, text), ink, sheet=True)
+        for i, q in enumerate(uv): s.t[o + i] = q
         return s
     def join(s, o, at=(0, 0, 0), yaw=0, scale=1, mirror=False):
         c, q = cos(yaw), sin(yaw); base = s.n
@@ -31,7 +40,8 @@ class Mesh:
             x, y, z = x * scale, y * scale, z * scale * (-1 if mirror else 1); s.p.append((at[0] + x * c - z * q, at[1] + y, at[2] + x * q + z * c))
         s.n += o.n
         for f, m in zip(o.f, o.m): s.f.append([base + i for i in (f[::-1] if mirror else f)]); s.m.append(m)
-        s.k.extend([k + s.calls if k > 0 else k for k in o.k]); s.calls += o.calls
+        s.k.extend([k + s.calls if k > 0 else k for k in o.k]); s.calls += o.calls; s.a.extend(o.a)
+        for i, q in o.t.items(): s.t[base + i] = q
         return s
     def both(s, o): return s.join(o).join(o, mirror=True)
 
@@ -63,7 +73,7 @@ class Mesh:
             for h in (-1, 1):
                 q(idx[-1, g, h][1], idx[1, g, h][1], idx[1, g, h][2], idx[-1, g, h][2], g * h < 0); q(idx[g, -1, h][0], idx[g, 1, h][0], idx[g, 1, h][2], idx[g, -1, h][2], g * h > 0); q(idx[g, h, -1][0], idx[g, h, 1][0], idx[g, h, 1][1], idx[g, h, -1][1], g * h < 0)
                 for k in (-1, 1): t = idx[g, h, k]; F.append([t[0], t[1], t[2]] if g * h * k > 0 else [t[2], t[1], t[0]])
-        return s.add(P, F, mat, col, tint)
+        return s.add(P, F, mat, col, tint, soft=62 if mat == VINYL else 50)     # its edges are shaded round, and a cushion is shaded plump
     def tube(s, path, r, mat=STEEL, col=(205, 208, 212), n=5, tint=0, caps=False, loop=False):
         """A round bar along a path; r may be one number or one for each point."""
         P = [np.array(q, float) for q in path]; m = len(P); rows = []; up = None
@@ -191,9 +201,12 @@ class Hull:
 def finish(M, angle=38, rays=40, reach=None, ground=True, sky=None):
     from mathutils.bvhtree import BVHTree
     from mathutils import Vector
-    P = np.array(M.p); F = np.array(M.f); T = np.array(M.m); K = np.array(M.k); a, b, c = P[F[:, 0]], P[F[:, 1]], P[F[:, 2]]; N = np.cross(b - a, c - a); area = np.linalg.norm(N, axis=1); keep = area > 1e-7; F, T, K, N, area = F[keep], T[keep], K[keep], N[keep], area[keep]; N = N / area[:, None]
-    # Turn round whatever was wound the wrong way: the front of a face is the side that sees out.
-    tr = BVHTree.FromPolygons([tuple(q) for q in P], [tuple(map(int, f)) for f in F]); mid = P[F].mean(1); g = (1 + 5 ** .5) / 2; m = 14; far = float((P.max(0) - P.min(0)).max()) * .8
+    P = np.array(M.p); F = np.array(M.f); T = np.array(M.m); K = np.array(M.k); soft = np.array(M.a, float)
+    a, b, c = P[F[:, 0]], P[F[:, 1]], P[F[:, 2]]; N = np.cross(b - a, c - a); area = np.linalg.norm(N, axis=1); keep = area > 1e-7
+    F, T, K, N, area, soft = F[keep], T[keep], K[keep], N[keep], area[keep], soft[keep]; N = N / area[:, None]
+    # Turn round whatever was wound the wrong way: the front of a face is the side that sees out. Glass that can be seen through does not shut anything in, and lettering is no wall.
+    solid = ~np.isin(T[:, 0], (CLEAR, RAILGLASS, LETTERS))
+    tr = BVHTree.FromPolygons([tuple(q) for q in P], [tuple(map(int, f)) for f in F[solid]]); mid = P[F].mean(1); g = (1 + 5 ** .5) / 2; m = 14; far = float((P.max(0) - P.min(0)).max()) * .8
     hemi = [(cos(2 * pi * i / g) * sqrt(1 - ((i + .5) / m)), sin(2 * pi * i / g) * sqrt(1 - ((i + .5) / m)), sqrt((i + .5) / m)) for i in range(m)]
     votes = {}
     for f in range(len(F)):
@@ -211,13 +224,16 @@ def finish(M, angle=38, rays=40, reach=None, ground=True, sky=None):
     at = [[] for _ in key];
     for f in range(len(F)):
         for k in range(3): at[vid[F[f, k]]].append(f)
-    lim = cos(radians(angle)); out = {}; I = []; V = []
-    W = area ** .5
+    # A normal for every corner: the mean of the faces round it that lie within `lim` of this one. On a box with its edges taken off the large faces count for much more than the
+    # narrow ones, so they stay flat and the edge between them is shaded round.
+    lim = np.cos(np.radians(np.where(soft > 0, soft, angle))); out = {}; I = []; V = []
+    W = np.where(soft == 50, area ** 1.6, area ** .5)
     for f in range(len(F)):
         for k in range(3):
-            v = F[f, k]; q = at[vid[v]]; q = np.array(q); d = N[q] @ N[f]; s = (N[q] * (W[q] * (d > lim))[:, None]).sum(0); s /= np.linalg.norm(s) + 1e-12
-            kk = (vid[v],) + tuple(np.round(s * 60).astype(int)) + tuple(T[f]); i = out.get(kk)
-            if i is None: i = out[kk] = len(V); V.append((*P[v], *s, *T[f]))
+            v = F[f, k]; q = at[vid[v]]; q = np.array(q); d = N[q] @ N[f]; s = (N[q] * (W[q] * (d > lim[f]))[:, None]).sum(0); s /= np.linalg.norm(s) + 1e-12
+            tag = T[f] if T[f][0] != LETTERS else (LETTERS, round(M.t[v][0] * 255), round(M.t[v][1] * 255), T[f][3], T[f][4])
+            kk = (vid[v],) + tuple(np.round(s * 60).astype(int)) + tuple(tag); i = out.get(kk)
+            if i is None: i = out[kk] = len(V); V.append((*P[v], *s, *tag))
             I.append(i)
     V = np.array(V); I = np.array(I).reshape(-1, 3); size = P.max(0) - P.min(0); R = reach or max(1.2, float(size[0]) * .16); tree = tr; ao = np.ones(len(V))
     dirs = np.array([[cos(2 * pi * i / g) * sqrt(1 - ((i + .5) / rays)), sin(2 * pi * i / g) * sqrt(1 - ((i + .5) / rays)), sqrt((i + .5) / rays)] for i in range(rays)])   # more of them straight out: the cosine is built in

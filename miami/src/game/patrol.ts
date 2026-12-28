@@ -16,6 +16,7 @@ const STOP = 6.5;                            // how quickly they lose speed, m/s
 
 const NOTICE = 42, FAST = 52 * MPH;          // nearer than this and quicker than this gets him noticed,
 const KNOCK = .25;                           // and so does running into one this hard
+const FRESH = 14;                            // nobody has shaken them off before this, however well hidden: they have only just begun
 export const TOLD = 5;                       // so many seconds to stop after he was told to, and it is only a word
 const HALT = 10 * MPH;                       // as good as stopped
 const MORE = [0, 7, 30];                     // when the next one joins, seconds into the chase,
@@ -677,7 +678,7 @@ export class Patrol {
     if (this.grip >= 1) { this.over({ kind: 'caught', time: this.time }, 3.5); return; }
 
     const sees = h.some(q => q.sees), late = this.time > TOLD;
-    this.cool = late && !sees ? this.cool + dt : Math.max(0, this.cool - dt * 3);
+    this.cool = this.time > FRESH && !sees ? this.cool + dt : Math.max(0, this.cool - dt * 3);
     // At the edge of the flats the count stands still: it goes on as soon as he is far enough in again.
     this.shut = late && this.closed ? this.shut + dt : late && this.safe ? this.shut : Math.max(0, this.shut - dt * 2);
     const how = near > this.sight ? 'far' : 'sight';

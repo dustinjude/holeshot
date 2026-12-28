@@ -102,7 +102,7 @@ await browse(async (page, url) => {
         crew.me.passed = 27; crew.me.lap.next = 0;
         app.me.place(b.x + b.gx * 6 - b.fx * 30, b.z + b.gz * 6 - b.fz * 30, h, 25); app.chase.snap(app.me);
       });
-      await run(2); await touch('touchEnd', []); await p.waitForTimeout(2200); await shot('11-table');
+      await run(2); await touch('touchEnd', []); await run(2.5); await p.waitForTimeout(500); await shot('11-table');
       const card = await p.innerText('#card');
       check('the table shows six', (card.match(/\d(st|nd|rd|th)/g) ?? []).length >= 6, card.replace(/\s+/g, ' ').slice(0, 220));
       check('the table fits', !(await wide()));
