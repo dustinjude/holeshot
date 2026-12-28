@@ -2,6 +2,7 @@
 // cabins, rust, the ribs of a container. There are no pictures to load. Every pattern is averaged over the width of a pixel, so it goes quiet with distance instead of shimmering.
 import * as THREE from 'three';
 import { COMMON, withShared } from '../common.ts';
+import { lettering } from './type.ts';
 
 /** Paints for hulls and for what goes with them: name them by number in boats.ts. */
 export const PAINTS = [0xf4f3ee, 0x1c3058, 0x8fc1cf, 0x2a333a, 0x0f4a52, 0xb9242a, 0xd9c9a0, 0x6d8b9c, 0x2f6b4a, 0xe27a2b, 0x1f6fb0, 0x8a2433, 0x35465a, 0x4a5a3a, 0xc8d3d6, 0x7a3b2a, 0xe8160f, 0xffc60a, 0xff5c0a, 0xf4f3ee,
@@ -14,7 +15,8 @@ attribute vec4 aN,aC; uniform vec3 uPaint[24]; uniform float uTime;
 varying vec3 vW,vO,vN,vM; varying float vAo; flat varying vec3 vHull,vTrim; flat varying vec4 vB; flat varying float vMat,vTint; varying vec3 vC;
 void main(){
   float id=getIndirectIndex(gl_DrawID); mat4 m=getBatchingMatrix(id); vec4 k=getBatchingColor(id);
-  vO=position; vM=aN.xyz; vAo=aN.w; vC=pow(aC.rgb/255.,vec3(2.2)); vTint=floor(aC.a/32.); vMat=aC.a-32.*vTint;
+  vO=position; vM=aN.xyz; vAo=aN.w; vTint=floor(aC.a/32.); vMat=aC.a-32.*vTint;
+  vC=vMat>17.5?aC.rgb/255.:pow(aC.rgb/255.,vec3(2.2));          // lettering: not a colour but the spot of the text, and which text it is
   vec3 at=position;
   // People at the rail of a ship (tools/boats/people.py), when there is something to cheer: arms up and a small jump, each in a time of his own.
   // They stand in squares of 1.2 m on storeys of 2.95 m, so the place on the ship says who is who; and shoulders, elbows and hands are told apart by their height.
@@ -31,6 +33,14 @@ ${COMMON}
 varying vec3 vW,vO,vN,vM; varying float vAo; flat varying vec3 vHull,vTrim; flat varying vec4 vB; flat varying float vMat,vTint; varying vec3 vC;
 // How much of a pixel is covered by a stripe w wide that comes back every 1, at x.
 float bars(float x,float w,float f){ f=max(f,1e-4); float a=x-f*.5,b=x+f*.5; return clamp((floor(b)*w+min(fract(b),w)-floor(a)*w-min(fract(a),w))/f,0.,1.); }
+// Lettering (type.ts): p is the spot of the text, from its lower left corner. Text 0 is the number on the bow, "FL 2318 QO", which goes by the boat; text 1 is the word on the patrol boats.
+uniform sampler2D tType;
+float letters(vec2 p,int text,float seed){
+  if(text==1) return texture2D(tType,vec2(p.x,(1.+2.*p.y)/3.)).r;
+  float x=p.x*10., c=floor(x), n=floor(fract(seed*51.7)*9000.)+1000.;
+  if(c==2.||c==7.) return 0.;
+  float sign1=c<2.?10.+c:c>7.?c+4.:mod(floor(n/pow(10.,6.-c)+.001),10.);
+  return textureGrad(tType,vec2((sign1+x-c)/16.,p.y/3.),dFdx(vec2(x/16.,p.y/3.)),dFdy(vec2(x/16.,p.y/3.))).r; }
 // The sea and the sky in a direction, for things that shine. Below the horizon there is water: its own colour, and the sky again in the ripples.
 vec3 around(vec3 r,float rough,vec3 w){
   float l=rough*7.; vec3 up=vec3(r.x,abs(r.y)+.02,r.z), e=textureLod(tEnv,up,l).rgb;
@@ -75,20 +85,25 @@ void main(){
   vec3 v=normalize(vW-cameraPosition); float dist=length(vW-cameraPosition);
   if(fade<.99&&hash12(gl_FragCoord.xy)>fade) discard;
   vec3 n=normalize(vN),mn=normalize(vM); if(dot(n,v)>0.){ n=-n; mn=-mn; }
-  vec3 a=vC,emit=vec3(0.); float rough=.35,f0=.04,metal=0.,ao=vAo,alpha=1.,through=0.;
-  if(t==1&&m!=${14}&&m!=${11}&&m!=${13}) a*=vHull/.88; else if(t==2&&m!=${14}) a*=vTrim/.88;
+  vec3 a=vC,emit=vec3(0.); float rough=.35,f0=.04,metal=0.,ao=vAo,alpha=1.,through=0.,ink=1.;
+  if((t==1||t==4&&m==1)&&m!=${14}&&m!=${11}&&m!=${13}) a*=vHull/.88; else if(t==2&&m!=${14}) a*=vTrim/.88;
   vec2 q=abs(mn.x)>abs(mn.z)?vO.zy:vO.xy; if(abs(mn.y)>.7) q=vO.xz; vec2 fw=fwidth(q); float far=max(fw.x,fw.y);
   float lit=max(step(.25,fract(seed*7.31)),full), h=vO.y;
   // The two cruise ships, in the measures of tools/boats/ships.py: where the top deck is, and how far out their sides are.
   bool cruise=len>250.; float top=len>300.?53.45:47.55, side0=len>300.?20.5:18.;
   vec3 WARM=vec3(1.,.60,.27);
-  if(m==0){ rough=.22; a*=.9; }                                                               // gelcoat
+  if(m==18){                                                                           // letters: the paint round them is left out
+    ink=letters(vC.xy,int(vC.z*255.+.5),seed); ink=clamp((ink-.5)/max(fwidth(ink),.02)+.5,0.,1.); if(ink<.02) discard;
+    a=t==1?vec3(.80):t==2?vTrim:vec3(.012,.022,.050); rough=.25; }
+  else if(m==0){ rough=.22; a*=.9; }                                                          // gelcoat
   else if(m==1||(m==12&&t==1)){                                                        // hull: paint above, bottom paint and a stripe at the waterline
     rough=.10; float big=clamp(len/11.,.8,8.), e=fwidth(h)*.75+.002, line=.075*big, boot=.17*big;
     if(m==12){ float s=noise2(vec2(q.x*2.1,q.y*.16))*noise2(vec2(q.x*.7+3.,q.y*.5)), p=noise2(q*.9)*.6+noise2(q*4.)*.4; a=mix(a,vec3(.20,.066,.022),smoothstep(.22,.55,s+.22*p*(1.3-h*.25))); a*=.8+.4*p; rough=.55; }
     vec3 boot3=mix(vTrim,vec3(.012,.016,.022),t==1&&dot(vTrim,vec3(1.))>1.5?1.:0.);
     if(m==1&&len<60.) a=mix(a,boot3,smoothstep(line-e,line+e,h)*(1.-smoothstep(boot-e,boot+e,h)));
     vec3 foul=fract(seed*5.7)<.5?vec3(.035,.045,.07):vec3(.16,.030,.022); a=mix(foul*(.7+.5*noise2(q*2.3)),a,smoothstep(line-e,line+e,h));
+    if(t==4){                                                                          // paint that has seen some years: dull, with streaks below the rail
+      float y=noise2(vec2(q.x*7.,h*.7))*.6+noise2(vec2(q.x*2.3+5.,h*.4))*.4; rough=.42; a*=.84+.26*noise2(q*vec2(.9,1.6)); a=mix(a,a*vec3(.62,.54,.45),smoothstep(.52,.86,y)*smoothstep(.1,.9,h)*.7); }
     float wet=1.-smoothstep(.10,.34,h-.10*noise2(vec2(q.x*1.7,uTime*.5))*min(big,2.)-.05*big); a*=1.-.42*wet; rough=mix(rough,.05,wet);
     if(len>200.){ float p=bars(q.x/9.,.012,fw.x/9.)+bars(h/2.6,.02,fw.y/2.6); a*=1.-.10*min(1.,p); rough=.3; a=mix(a,a*vec3(.80,.68,.55),smoothstep(.55,.95,noise2(vec2(q.x*.6,h*.05)))*.35); }
     if(cruise&&m==1){
@@ -109,12 +124,16 @@ void main(){
       float d=max(0.,14.9-h), x=abs(fract((vO.x+128.)/10.6+.5)-.5)*10.6;
       emit=in1*win*night+(1.-win)*a*vec3(1.,.66,.36)*night*1.25*exp(-d*.15)*(.30+.9*exp(-x*x/(1.6+d*1.5)))*smoothstep(len*.36,len*.29,vO.x)*smoothstep(-len*.5,-len*.47,vO.x); } }
   else if(m==2){                                                                       // dark glass, with a lit cabin behind it at night
-    rough=.03; f0=.085; vec2 c=floor(q/vec2(1.9,2.6)); float r=hash12(c+seed*91.); a=mix(a,a*2.4+vec3(.004,.007,.008),.35+.4*r);
-    emit=vec3(1.,.62,.30)*night*lit*(.35+.9*r)*(len>30.?.5:.45)*(.55+.45*smoothstep(.1,.9,fract(q.y/2.6)))*max(step(.25,r),step(.01,full));
+    rough=.03; f0=.085; vec2 c=floor(q/vec2(1.9,2.6)); float r=hash12(c+seed*91.);
+    if(len<30.){                                                                       // one long cabin, a lamp every two metres under its ceiling; the small boats have no lights in there
+      float x=(fract(q.x/2.1+seed)-.5)*2.1; emit=len<12.?vec3(0.):vec3(1.,.60,.28)*night*lit*(.09+.60*exp(-x*x*3.2)*smoothstep(-.5,.9,sin(h*2.6-1.6)));
+    } else {
+      a=mix(a,a*2.4+vec3(.004,.007,.008),.35+.4*r);
+      emit=vec3(1.,.62,.30)*night*lit*(.35+.9*r)*.5*(.55+.45*smoothstep(.1,.9,fract(q.y/2.6)))*max(step(.25,r),step(.01,full)); }
     if(cruise&&h>20.6&&h<top){
       if(vO.x>len*.25) emit=vec3(.10,.22,.16)*night*(.15+.25*step(.7,r));                                 // on the bridge they keep it dark, to see out
       else if(shaft(vO.x/len)){ emit=shaftLight(vO.x,h,len,top)*night*.8; a=vec3(.02,.025,.03); } } }
-  else if(m==3){ rough=.02; f0=.06; alpha=.26; a*=.3; }                                // clear screens
+  else if(m==3){ rough=.02; f0=.06; alpha=t==3?.44:.26; a*=.3; }                       // clear screens, and the tinted windows of a cabin one can see into
   else if(m==4){ metal=1.; rough=.20; }                                                // rails
   else if(m==5&&t==1){ rough=.34; through=.35; emit=vHull*night*.55*(.6+.4*smoothstep(-.2,1.2,h)); }   // race buoys: blown up, so the sun comes through them, and lit from inside at night
   else if(m==5||m==15){ rough=.50; }                                                   // upholstery, rubber boats
@@ -160,6 +179,11 @@ void main(){
       if(t==3&&shaft(vO.x/len)){ float post=bars((vO.x-len*(vO.x<0.?-.21:.095))/(len*(vO.x<0.?.045:.035))*4.+.05,.1,fwidth(vO.x)/2.8); a=mix(vec3(.02,.025,.03),vC,post); emit=shaftLight(vO.x,h,len,top)*night*.8*(1.-post); } } }
   else if(m==16){ vec2 p=vO.xz*1.1; float w=noise2(p*2.+uTime)*noise2(p*2.3-uTime*.8+4.); a=vC; rough=.04; emit=vC*night*(.9+1.5*w); }
   else if(m==17){ rough=.03; f0=.05; alpha=len>100.?.40:.26; a*=.5; }                  // glass in rails
+  // A cabin with its lamps on; and the cockpit of the white cruiser, under the lamp in its roof.
+  if(t==7) emit+=a*vec3(1.,.70,.42)*night*lit*(.30+1.05*ao);
+  if(len>15.9&&len<16.1&&vO.x<-3.3&&h>.4&&m!=11){
+    vec3 L=vec3(-4.6,3.2,0.)-vO; float d2=dot(L,L);
+    emit+=a*vec3(1.,.70,.42)*night*max(full,lit*step(.45,seed))*max(0.,dot(mn,L)/sqrt(d2)+.25)*2.2/(1.+.55*d2); }
   // What the lamps of a cruise ship fall on.
   if(cruise&&night>.01&&(m==0||m==8)){
     float side=abs(vO.z), storey=floor((h-21.+(mn.y>.5?.1:0.))/CABIN.y);
@@ -184,7 +208,9 @@ void main(){
   // The sun thrown up by the ripples onto whatever stands over the water: thin wavering threads, strongest at the waterline.
   if(m<=1&&dist<60.&&h<1.6&&n.y<.4&&uNight<.5){ vec2 p=vec2(q.x*1.5,h*9.); float e=noise2(p+uTime*vec2(.9,1.6))-noise2(p*1.3-uTime*vec2(1.1,.7)+7.),k=max(0.,1.-abs(e)*3.4);
     c+=a*uSunCol*uSun.y*k*k*noise2(vec2(q.x*.9-uTime*.4,h*1.6+3.))*.22*smoothstep(1.4,.05,h)*smoothstep(60.,25.,dist); }
-  vec3 R=reflect(v,n); float fr=pow(1.-nv,5.)*(1.-.75*rough); vec3 Fs=F+(max(vec3(1.-rough),F)-F)*fr; float occ=mix(smoothstep(.0,.55,ao),1.,.1);
+  // The water that a shiny hull mirrors is never still.
+  vec3 R=reflect(v,n); if(m<=1&&dist<70.&&h<3.) R.y+=(noise2(vec2(q.x*1.1+uTime*.35,h*4.5-uTime*.8))-.5)*.30*smoothstep(3.,.3,h)*smoothstep(70.,30.,dist);
+  float fr=pow(1.-nv,5.)*(1.-.75*rough); vec3 Fs=F+(max(vec3(1.-rough),F)-F)*fr; float occ=mix(smoothstep(.0,.55,ao),1.,.1);
   // Thin bright bars mirror a bit of everything, so they are less blue than the sky.
   vec3 mir=around(R,rough*(metal>.5?.8:1.),vW); if(metal>.5) mir=mix(vec3(dot(mir,vec3(.3,.5,.2))),mir,.35)*1.15+uSunCol*sun*max(nl,0.)*.10; c=c*(1.-(metal>.5?0.:Fs.x))+mir*Fs*occ*(metal>.5?1.:mix(1.,.2,rough*rough*1.6));
   if(nl>0.){ vec3 H=normalize(uSun-v); float nh=max(dot(n,H),0.),al=max(rough*rough,.004)+far*.02; float d=nh*nh*(al*al-1.)+1.,D=al*al/(3.1416*d*d); float g=al*.5; float V=.25/((nv*(1.-g)+g)*(nl*(1.-g)+g)); vec3 fh=F+(1.-F)*pow(1.-clamp(dot(H,-v),0.,1.),5.); c+=uSunCol*nl*sun*min(D*V,60.)*3.1416*.32*fh; }
@@ -193,10 +219,10 @@ void main(){
     vec3 L=vec3(-.1,3.1,0.)-vO; float d2=dot(L,L), on=waits>.5?pow(max(0.,cos(atan(vO.z,vO.x+.1)-uTime*3.456)),4.):flashing(step(0.,vO.z));
     c+=vec3(.08,.30,2.1)*(a+.03)*on*max(0.,dot(mn,L)/sqrt(d2)+.15)/(.5+.35*d2)*1.6*uNight; }
   if(alpha<.99){ alpha=min(1.,alpha+Fs.x); c=c/max(alpha,.2)*.85; }
-  c+=emit; gl_FragColor=vec4(haze(c,vW),alpha); }`;
+  c+=emit; gl_FragColor=vec4(haze(c,vW),alpha*ink); }`;
 
 export function boatMaterial() {
-  const m = new THREE.ShaderMaterial({ uniforms: withShared({ uPaint: { value: PAINTS.map(h => new THREE.Color().setHex(h, THREE.SRGBColorSpace).convertSRGBToLinear()) } }), vertexShader: VERT, fragmentShader: FRAG, side: THREE.FrontSide }); m.alphaToCoverage = true; return m;
+  const m = new THREE.ShaderMaterial({ uniforms: withShared({ uPaint: { value: PAINTS.map(h => new THREE.Color().setHex(h, THREE.SRGBColorSpace).convertSRGBToLinear()) }, tType: { value: lettering() } }), vertexShader: VERT, fragmentShader: FRAG, side: THREE.FrontSide }); m.alphaToCoverage = true; return m;
 }
 /** What draws the shadows: clear screens and glass rails cast none. */
 export function shadeMaterial() {

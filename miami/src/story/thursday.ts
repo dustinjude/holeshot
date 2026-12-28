@@ -102,11 +102,11 @@ export const THURSDAY: Beat[] = [
       yield* s.pause(1.6);
       yield* b.shop.wall(s, ['wheel-1']);
       b.docks.stay = false;
-      const n = b.save.pulls.length, line = { x: STRIP.x, z: STRIP.z };
+      const n = b.strip.runs, line = { x: STRIP.x, z: STRIP.z };
       s.mark({ ...line, word: 'The strip' });
       yield* s.until(() => far(b, line) < 25 || far(b, line) > 700, 120);
       s.mark(null);
-      yield* s.until(() => b.save.pulls.length > n || far(b, line) > 700, 90);
+      yield* s.until(() => b.strip.runs > n || far(b, line) > 700, 90);
       yield* s.until(() => !b.strip.on, 12);
       yield* s.pause(6);
     } },

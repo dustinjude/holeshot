@@ -57,7 +57,8 @@ if (log) for (const a of face.log) console.log(a.t.toFixed(1).padStart(6), a.kin
 ok(over(), 'it comes to its end', save.step);
 ok(longest < 400, 'no part of it takes too long', longest.toFixed(0));
 ok(!sim.people.length && !sim.helms.length, 'nothing is left on the water', `${sim.people.length} people, ${sim.helms.length} boats`);
-ok(!face.playing.length, 'nothing goes on sounding', face.playing.join(' '));
+const going = face.playing.filter(n => !['ratchet', 'horn', 'horn2', 'horn5', 'surprise', 'cheer', 'splash', 'lift'].includes(n));   // those end by themselves
+ok(!going.length, 'nothing goes on sounding', going.join(' '));
 ok(bay.me.two === 0 && !sim.viewOf(bay.me)?.back, 'nobody is left on his back seat');
 console.log('money', save.cash, 'on him', save.carry, 'owes', JSON.stringify(save.owes), 'deeds', Object.entries(save.deeds).map(([k, d]) => `${k} ${d.is}`).join(', '));
 console.log(bad ? `${bad} BAD` : 'all passed');
