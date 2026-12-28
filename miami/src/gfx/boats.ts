@@ -200,13 +200,13 @@ export function makeBoats(): BoatsPart {
     const list = LAMPS[s.look] ?? LAMPS[b.kind];
     if (!list) return;
     const idle = b.len < 100 && (!b.track || (b.empty === true && b.speed < .3));
-    const each = ([x, y, z, colour, size]: Lamp, k: number) => { P.set(x, y, z).applyMatrix4(o3.matrix); lamp(P.x, P.y, P.z, colour, k, size); };
+    const each = ([x, y, z, colour, size]: Lamp, k: number, wide = 1) => { P.set(x, y, z).applyMatrix4(o3.matrix); lamp(P.x, P.y, P.z, colour, k, size * wide); };
     for (const l of list) {
       const colour = l[3];
       if (colour === BLUE) {
         // The old boat has one lamp that turns; the others flash from side to side when they are after somebody. Bright enough at noon to be made out at 400 m, and no blinder at night.
         const k = !law ? 0 : s.flags & 4 || s.look === 'grey' ? turning(s, v.t, s.flags & 4 ? .55 : 1.5, cam.x - b.x, cam.z - b.z) : flashing(v.t, l[2] > 0);
-        if (k > .02) each(l, k * (1.9 - .9 * night));
+        if (k > .02) each(l, k * (1.9 - .9 * night), 1 + (1 - night) * d / 250);
       } else if (colour === TURNS) { const k = turning(s, v.t, .7, cam.x - b.x, cam.z - b.z); if (b.speed > .3 && k > .02) each(l, k * (1.2 - .4 * night)); }
       else if (all) each(l, Math.max(night, .5) * all / 12);
       else if (night >= .2 && !(colour === AMBER ? s.seed < .45 || b.empty : idle && s.seed > .3)) each(l, night);   // on some boats somebody has the deck lights on, and most boats in a dock are dark
