@@ -1,5 +1,6 @@
 # Builds every boat, ship, buoy and mark of the bay and packs them into public/boats/boats.bin.
 #   <Blender's python> miami/tools/boats/boats.py [names]
+# With names, only those are built again; the others come from the folder BOATS_CACHE names, which a first run without names fills. BOATS_OUT writes somewhere else, to try things.
 # All of it is drawn up here from numbers: our own designs, with no maker's names or marks. Each boat comes in three weights: near, middle and far.
 import sys, os, random, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -411,4 +412,4 @@ if __name__ == '__main__':
                 for q in range(3): M = ALL[name](q); got[f'{name}:{q}'] = pack(*finish(M, angle=34 if name in ('cruiser', 'yacht', 'fisher') else 38, rays=[44, 24, 12][q]))
             pickle.dump(got, open(f, 'wb')); print(name, {k: (g['n'], g['i'] // 3) for k, g in got.items()}, f'{time.time() - t:.1f} s', flush=True)
         if os.path.exists(f): G.update(pickle.load(open(f, 'rb')))
-    out = os.path.join(here, '../../public/boats/boats.bin'); os.makedirs(os.path.dirname(out), exist_ok=True); print('file', store(G, {}, out), 'corners', sum(g['n'] for g in G.values()), 'triangles', sum(g['i'] for g in G.values()) // 3)
+    out = os.environ.get('BOATS_OUT') or os.path.join(here, '../../public/boats/boats.bin'); os.makedirs(os.path.dirname(out), exist_ok=True); print('file', store(G, {}, out), 'corners', sum(g['n'] for g in G.values()), 'triangles', sum(g['i'] for g in G.values()) // 3)

@@ -324,7 +324,7 @@ export class Sound {
 
   private others(a: App, dt: number, live: number) {
     const all: { c: Craft | Boat; d: number }[] = [];
-    for (const s of a.view.skis) if (!s.me) all.push({ c: s.craft, d: this.where(s.craft.x, s.craft.z)[0] });
+    for (const s of a.view.skis) if (!s.me && !s.ghost) all.push({ c: s.craft, d: this.where(s.craft.x, s.craft.z)[0] });
     for (const b of a.view.boats) {
       if (Math.abs(b.speed) < .5 || this.own.some(o => Math.hypot(o.x - b.x, o.z - b.z) < 3)) continue;
       const d = this.where(b.x, b.z)[0] - b.len * .4; if (d < 160) all.push({ c: b, d: d * 1.4 });

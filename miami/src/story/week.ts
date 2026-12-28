@@ -55,6 +55,8 @@ export class Week {
   private play(q: Beat) {
     const b = this.bay, s = this.script = new Script(b);
     s.after(() => { this.board = null; });
+    // Whoever skips ahead in the menu has met on Thursday whom everybody meets on Thursday.
+    if (q.day !== 'thu') for (const w of ['kesia', 'linwood', 'renan']) b.meet(w);
     this.now = q; this.quiet = !!q.quiet; b.acts.hold = true;
     s.start(() => q.play(s, b), whole => {
       if (this.script !== s) return;

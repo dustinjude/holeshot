@@ -1,4 +1,88 @@
-#wall { position: fixed; inset: 0; padding: calc(var(--top) + 20px) 20px 20px; display: grid; gap: 8px; align-content: end; background: #0b0d12e6; }
-#wall.off { display: none; }
-#wall.shut { background: none; pointer-events: none; }
-#wall button { pointer-events: auto; min-height: 44px; }
+/* The wall of the shed. It fills the screen: the boards behind, one lamp above, and a row of outlines for each kind of part. */
+#wall { position: absolute; inset: 0; }
+#panels > #wall.off, #panels > #wall.shut { pointer-events: none; }
+#wall .room { position: absolute; inset: 0; overflow: hidden; background: #140d09; transition: opacity .28s, visibility 0s;
+  display: flex; flex-direction: column; padding: calc(var(--top) + 4px) calc(var(--right) - 2px) calc(var(--bottom) + 2px) calc(var(--left) - 2px); }
+#wall.off .room, #wall.shut .room { opacity: 0; visibility: hidden; }
+#wall.shut .room { transition: opacity .28s, visibility 0s .28s; }
+/* What was put on is seen going on before the wall goes. */
+#wall.off .room { transition: opacity .4s .75s, visibility 0s 1.15s; }
+#wall canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#wall .lamp { position: absolute; left: 50%; top: -92px; width: 340px; height: 200px; margin-left: -170px; background: radial-gradient(closest-side, rgb(255 214 140 / .62), rgb(255 190 105 / .22) 45%, rgb(255 180 90 / 0)); }
+
+#wall .money { position: relative; font: 600 15px/1 Text, sans-serif; color: #f6e6cb; height: 30px; display: flex; align-items: baseline; gap: 6px; padding-left: 6px; }
+#wall .money b { font: italic 800 27px/1 Narrow, sans-serif; color: var(--sun); font-variant-numeric: tabular-nums; }
+#wall .rows { position: relative; flex: 1; min-height: 0; display: grid; grid-template-rows: 1.28fr .66fr 1.26fr 1.06fr; gap: 2px; }
+#wall section { min-height: 0; display: flex; flex-direction: column; }
+#wall h2 { font: italic 800 22px/1 Narrow, sans-serif; color: #f6e6cb; padding: 4px 6px 2px; }
+#wall section > div { flex: 1; min-height: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; }
+
+#wall .peg { position: relative; min-height: 0; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 3px; }
+#wall .peg svg { flex: 1; min-height: 0; width: 100%; overflow: visible; }
+#wall .peg span { display: block; min-height: 58px; padding-top: 3px; }
+#wall .peg span b { display: block; font: italic 780 19px/1.1 Narrow, sans-serif; color: var(--paper); }
+#wall .peg small { display: block; font: 560 13px/1.24 Text, sans-serif; color: #ecdcc2; text-wrap: balance; }
+#wall .peg, #wall .money, #wall h2 { text-shadow: 0 1px 3px rgb(12 7 4 / .9), 0 0 10px rgb(12 7 4 / .6); }
+
+/* The paint on the wall, and the part in it. */
+#wall .line { fill: none; stroke: #f1e4cb; stroke-linejoin: round; stroke-linecap: round; transition: stroke .3s, opacity .3s; }
+#wall .part { transition: opacity .32s, transform .42s cubic-bezier(.5, 0, .8, .4); transform-origin: 60px 60px; }
+#wall .has .part { filter: drop-shadow(2px 6px 4px rgb(10 6 3 / .75)); }
+#wall .buy .part, #wall .dear .part { opacity: 0; }
+#wall .buy .nail, #wall .dear .nail { opacity: .8; }
+#wall .on .part { opacity: 0; transform: translateY(46px) scale(1.12); }
+#wall .on .nail { opacity: .8; }
+#wall .on .line { stroke: var(--sea); }
+#wall .dear .line { opacity: .5; }
+/* A sponson does not hang on the wall: it is a drawing of where it is bolted on. */
+#wall .spon .part { opacity: .8; transform: none; filter: none; }
+#wall .spon .on .part { opacity: 1; }
+#wall .spon .chalk { opacity: .75; } #wall .spon .on .chalk { opacity: 1; }
+#wall .hole { fill: #0e0906; stroke: #f1e4cb; stroke-width: .6; }
+
+/* The tag on it: where it is, or what it costs. */
+#wall em { position: absolute; left: 50%; top: calc((100% - 58px) * .53); transform: translate(-50%, -50%); font: italic 780 18px/1 Narrow, sans-serif; white-space: nowrap; }
+#wall em:empty { display: none; }
+#wall .on em { color: #7ff0e6; }
+#wall .buy em, #wall .dear em { padding: 7px 11px 7px 19px; border-radius: 3px; background: #f0e2c4; color: #2a1c10; font-size: 23px; rotate: -4deg; text-shadow: none; box-shadow: 1px 4px 7px rgb(10 6 3 / .6); transition: background .15s; }
+#wall .buy em::before, #wall .dear em::before { content: ''; position: absolute; left: 7px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #2a1c10; }
+#wall .dear em { background: #9c8a6c; box-shadow: none; }
+#wall .ask em { background: var(--sun); rotate: 0deg; }
+#wall .peg:active:not(:disabled) svg { transform: scale(.96); }
+#wall .plate .buy em, #wall .plate .dear em { font-size: 20px; padding: 6px 9px 6px 16px; }
+#wall .spon em { top: calc((100% - 58px) * .16); }
+
+/* The wear ring has a row to itself, with the words beside it. */
+#wall .ring .peg { flex-direction: row; text-align: left; gap: 14px; padding-left: 14px; }
+#wall .ring .peg svg { flex: none; width: 104px; height: 100%; }
+#wall .ring .peg span { min-height: 0; flex: 1; padding: 0; }
+#wall .ring .peg span b { font-size: 25px; font-variant-numeric: tabular-nums; } #wall .ring .peg small { font-size: 14.5px; }
+#wall .ring em { left: 66px; top: 50%; }
+#wall .ring .on em { font-size: 16px; }
+
+#wall .done { position: relative; align-self: center; min-width: 150px; min-height: 48px; margin-top: 4px; border-radius: 24px; background: rgb(255 240 214 / .16); font: italic 780 22px/1 Narrow, sans-serif; }
+#wall .done:active { background: var(--paper); color: var(--ink); }
+#wall .sign { position: absolute; left: 50%; bottom: calc(var(--bottom) + 126px); transform: translateX(-50%); min-width: 156px; min-height: 52px; padding: 0 24px; border-radius: 26px; pointer-events: auto; background: rgb(7 23 29 / .78); font: italic 780 24px/1 Narrow, sans-serif; transition: opacity .3s; }
+#wall .sign:active { background: var(--paper); color: var(--ink); }
+#wall:not(.shut) .sign { opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* Only one or two outlines: what the story asks for hangs alone in the light. */
+#wall.few .rows { grid-template-rows: minmax(0, 1fr); align-content: center; padding: 9vh 0 15vh; }
+#wall.few h2 { display: none; }
+#wall.few .peg span b { font-size: 34px; } #wall.few .peg small { font-size: 19px; } #wall.few .peg span { min-height: 96px; }
+#wall.few em { top: calc((100% - 96px) * .5); font-size: 28px; }
+#wall.few .peg svg { max-width: 330px; }
+
+@media (max-height: 800px) { #wall .peg span { min-height: 52px; } #wall .peg small { font-size: 12.5px; line-height: 1.2; } #wall h2 { font-size: 20px; padding-top: 1px; } }
+@media (orientation: landscape) and (max-height: 560px) {
+  #wall .money { position: absolute; z-index: 1; left: calc(var(--left) + 2px); top: calc(var(--top) + 2px); }
+  #wall .rows { grid-template: minmax(0, 1fr) minmax(0, 1fr) / repeat(12, minmax(0, 1fr)); padding-top: 14px; }
+  #wall .wheel { grid-area: 1 / 1 / 2 / 8; } #wall .ring { grid-area: 1 / 8 / 2 / 13; } #wall .plate { grid-area: 2 / 1 / 3 / 7; } #wall .spon { grid-area: 2 / 7 / 3 / 13; }
+  #wall h2 { font-size: 18px; text-align: center; padding: 0; }
+  #wall .peg span { height: 51px; min-height: 0; } #wall .peg small { font-size: 12px; line-height: 1.18; } #wall .ring .peg span { height: auto; }
+  #wall .done { position: absolute; z-index: 1; right: calc(var(--right) + 2px); top: var(--top); min-width: 92px; min-height: 44px; margin: 0; }
+  #wall.few .rows { display: flex; justify-content: center; padding: 4px 0; } #wall.few section { flex: 1; }
+  #wall.few .peg span { height: 74px; } #wall.few .peg small { font-size: 16px; } #wall.few .peg span b { font-size: 26px; } #wall.few em { top: calc((100% - 70px) * .5); }
+  #wall .sign { bottom: calc(var(--bottom) + 100px); }
+}
+@media (prefers-reduced-motion: reduce) { #wall .part, #pull { transition: opacity .2s; } }

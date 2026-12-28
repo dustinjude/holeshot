@@ -74,5 +74,5 @@ export class Page implements Face {
   snap() { this.shots?.cut(); this.app.chase.snap(this.app.me); this.dirty = true; }
   light(l: Light, words?: string) { this.veil.over(() => { this.app.hour(l); this.dirty = true; }, words); }
   /** Once a frame. */
-  tick(dt: number) { this.still.tick(dt); this.veil.tick(dt, !this.app.stage.stale); }
+  tick(dt: number) { this.ui.talk(this.still.on || this.pegs.on); this.still.tick(dt); this.veil.tick(dt, !this.app.stage.stale); }
 }

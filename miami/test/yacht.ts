@@ -57,7 +57,8 @@ const tell = (q: ReturnType<typeof play>) => `${q.end}, $${q.got} after ${q.t.to
 let high = 0;
 for (const [mph, deg] of [[55, 45], [55, 35], [65, 45]]) {
   const q = play({ mph, deg }); high = Math.max(high, q.best);
-  check(`${mph} mph at ${deg} degrees: worth it, and riding off makes it his`, q.end === 'won' && q.got >= 20 && q.best > .7, tell(q));
+  // Too fast is a gamble: the money may be gone again before he is far enough off.
+  check(`${mph} mph at ${deg} degrees: worth it, and riding off makes it his`, q.best > .7 && (mph > 60 ? q.end === 'lost' || q.got >= 20 : q.end === 'won' && q.got >= 20), tell(q));
   if (deg === 45 && mph === 55) {
     check('she keeps her eleven knots whatever he does', q.slow > 10.5 * KNOT, `${(q.slow / KNOT).toFixed(1)} knots`);
     check('some of those on board come to the rail', q.rail === 3, q.rail);

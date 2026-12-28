@@ -108,6 +108,8 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--sun); outli
 
 /* The table after a race. What it would cover goes away while it is up. */
 .read :is(#speed, .hint, #aim, #radio) { opacity: 0; }
+/* While somebody is talking nothing lies over the picture. */
+.talk > :is(#speed, .hint, #aim, #radio, #map, #say, #clock, #purse, #tags) { opacity: 0 !important; transition: opacity .2s; }
 /* The panels wait outside the screen, so whatever holds them has to cut them off there. */
 #panels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 #panels > * { pointer-events: auto; }

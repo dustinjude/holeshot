@@ -12,7 +12,7 @@ export const LIVERY: Record<string, [hull: number, trim: number][]> = {
   tour: [[0, 10], [0, 8]],
   yacht: [[0, 0], [1, 0], [0, 0], [12, 0]],
   freighter: [[4, 5], [15, 6], [1, 5]],
-  liner: [[0, 1]], liner2: [[0, 4]], cargo: [[3, 10]],
+  liner: [[0, 1]], liner2: [[0, 22]], cargo: [[3, 10]],
 };
 /** A boat with a paint of its own: what Boat.paint may say. `model`: it has a shape of its own as well, and lamps under that name in LAMPS. */
 export interface Named { hull: number; trim: number; model?: string }
@@ -74,9 +74,9 @@ export const LAMPS: Record<string, Lamp[]> = {
   freighter: [[-15, 13.1, 0, WHITE, .8], [-13, 7.4, -3.3, RED, .7], [-13, 7.4, 3.3, GREEN, .7], [-10.8, 4.6, -1.6, AMBER, 1.6]],
   grey: [[-.5, 3.55, 0, WHITE, .5], [4.2, 1.5, -.45, RED, .45], [4.2, 1.5, .45, GREEN, .45], [.35, 3.42, 0, BLUE, 1.6]],
   tow: [[-1.6, 4.05, 0, TURNS, 1.5], [3.9, 1.45, -.8, RED, .45], [3.9, 1.45, .8, GREEN, .45], [-2.7, 3.0, 0, AMBER, 1.1]],
-  // The ships: masthead, sides and stern as the law of the sea has them, a row along the open deck over the boats and one along the top.
+  // The ships: masthead, sides and stern as the law of the sea has them; and the lamps that tools/boats/ships.py hangs over the open gallery and along the top deck.
   liner2: [[62.4, 67, 0, WHITE, 2.6], [-62.5, 69.4, 0, WHITE, 2.6], [89.6, 37.4, -21.6, RED, 2.6], [89.6, 37.4, 21.6, GREEN, 2.6], [-141.5, 20, 0, STERN, 2.4],
-    ...row(-128, 84, 10.6, 20.2, 17.6, DECK, 1.1), ...row(-128, 84, 13.25, 48.9, 17.4, DECK, 1.2)],
+    ...row(-124.06, 82, 7, 20.5, 15.8, DECK, 1.0), ...row(-116.06, 75, 9, 50.2, 16.8, DECK, 1.1)],
   liner: [[74, 71, 0, WHITE, 2.6], [-72, 74, 0, WHITE, 2.6], [102.8, 40.5, -24, RED, 2.6], [102.8, 40.5, 24, GREEN, 2.6], [-162, 20, 0, STERN, 2.4],
-    ...row(-146, 97, 12.1, 20.2, 20.1, DECK, 1.1), ...row(-146, 97, 15.2, 52, 19.9, DECK, 1.2)],
+    ...row(-143.59, 95, 7, 20.5, 18.3, DECK, 1.0), ...row(-135.59, 87, 9, 56.1, 19.3, DECK, 1.1)],
 };

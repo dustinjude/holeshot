@@ -162,6 +162,8 @@ export class UI {
   }
   /** The table goes away when the player rides somewhere else. */
   shut() { this.card.classList.add('off'); this.ride.classList.remove('read'); }
+  /** While somebody is talking, nothing else is on the glass. */
+  talk(on: boolean) { this.ride.classList.toggle('talk', on); }
   get reading() { return !this.card.classList.contains('off'); }
   /** The place flashes: up or down. */
   flash(up: boolean) { const c = this.clockE.classList; c.remove('up', 'down'); c.add(up ? 'up' : 'down'); setTimeout(() => c.remove('up', 'down'), 900); }

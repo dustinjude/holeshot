@@ -55,6 +55,44 @@ def person(M, at, yaw=0, pose='sit', q=0, who=0, top=LIGHT, tint=0, legs=SHADE, 
         B.tube([u(.5), tuple(el), f(.25), f(1)], [.043, .038, .038, .027], S, skin, lm); B.box(tuple(hand + (hand - el) * .12), (.085, .05, .06), S, skin, r=.018 if q == 0 else 0)
     return M.join(B, at, yaw, scale)
 
+ARM = 5     # the tint that marks the arms of somebody at a ship's rail: the shader throws them up when there is something to cheer
+def passenger(M, at, yaw, r):
+    """Somebody leaning on the rail of a ship, seen from fifteen metres and more, in under a hundred triangles. Shoulders, elbows and hands stay at heights
+    that the shader can tell apart (src/gfx/boats/shade.ts)."""
+    B = Mesh(); size = r.uniform(.97, 1.03); w = r.uniform(.86, 1.08)
+    top = r.choice([(236, 234, 228), (226, 84, 66), (64, 120, 172), (238, 196, 92), (96, 156, 128), (44, 52, 74), (222, 156, 146), (206, 214, 222)])
+    legs = r.choice([(52, 56, 64), (214, 208, 196), (80, 92, 116), top]); skin = r.choice(SKINS); hair = r.choice(HAIR)
+    ring5 = lambda y, a, b: [(.14 * max(0, y - .85) + a * cos(t), y, b * sin(t)) for t in [2 * pi * k / 5 for k in range(5)]]
+    B.grid([ring5(0, .09, .15), ring5(.86, .13, .17 * w)], SKIN, legs, loop=True)
+    B.grid([ring5(.84, .13, .175 * w), ring5(1.40, .11, .19 * w), ring5(1.50, .05, .06)], SKIN, top, loop=True)
+    B.ball((.10, 1.63, 0), .105, SKIN, skin, n=5, m=3, squash=(1, 1.25, .85)); B.ball((.08, 1.65, 0), .118, SKIN, hair, n=5, m=2, squash=(1, 1.15, .95), half=True)
+    for g in (1, -1): B.tube([(.08, 1.40, g * .19 * w), (.22, 1.16, g * .25), (.42, 1.02, g * .13)], [.052, .042, .034], SKIN, skin if r.random() < .6 else top, 3, tint=ARM)
+    M.join(B, at, yaw, size)
+
+def rails(L, B, decks):
+    """The people of a cruise ship (ships.py, liner): along the open gallery with the lifeboats, on some of the balconies and along the top deck. They stand in the middle of
+    squares of 1.2 m, by which the shader tells them apart when they jump."""
+    M = Mesh(); r = random.Random(11); h = B / 2; a0, a1 = -L * .465, L * .30; spot = lambda x: 1.2 * (int(x // 1.2) + .5)
+    davits = [lerp(-L * .33, L * .24, (i - .5) / 4) for i in range(5)]
+    for g in (1, -1):
+        face = g * pi / 2
+        x = a0 + 6
+        while x < a1 - 4:                                                           # the gallery: in twos and threes
+            for _ in range(r.choice((1, 2, 2, 3))):
+                u = spot(x)
+                if all(abs(u - d) > 1.3 for d in davits): passenger(M, (u, 14.7, g * (h - .55)), face + r.uniform(-.4, .4), r)
+                x += 1.2
+            x += r.uniform(3, 14)
+        for k in range(decks):                                                      # balconies
+            for i in range(-40, 26):
+                c = 3.1 * (i + .5)
+                if not a0 + 18 < c < a1 - 14 or -L * .22 < c < -L * .155 or L * .085 < c < L * .14 or r.random() > .045: continue
+                out = 1.1 if k > 1 and -L * .165 < c < L * .095 else 0
+                passenger(M, (spot(c), 21 + k * 2.95, g * (h + out - .42)), face + r.uniform(-.3, .3), r)
+        x = a0 + 18
+        while x < a1 - 14: passenger(M, (spot(x), 21 + decks * 2.95, g * (h - .75)), face + r.uniform(-.5, .5), r); x += r.uniform(3, 20)
+    return M
+
 def crew():
     """Every crew by the name of its boat: crew-console and so on, near and middle."""
     P = pi; A = {}
@@ -77,6 +115,7 @@ def crew():
     def sail(M, q): person(M, (-5.5, .57, .15), 0, 'helm', q, 0, tint=1, legs=(222, 216, 200), cap=(236, 236, 232), reach=(.44, .92, 0)); person(M, (-4.1, .57, .95), -P / 2, 'lounge', q, 2, tint=2, legs=(70, 80, 100), seat=.42, woman=True, long=True)
     def yacht(M, q):
         a = 5.55; person(M, (-13.5, a, -.8), P, 'sit', q, 2, tint=0, legs=(226, 222, 214), seat=.58, woman=True, long=True) ; person(M, (-13.6, a, 2.9), P + .5, 'stand', q, 0, top=(226, 226, 222), legs=(214, 206, 190)); person(M, (-18.0, 2.8, 1.0), 2.6, 'stand', q, 3, top=(60, 84, 110), legs=(220, 214, 204)); person(M, (-12.9, 8.1, -1.8), .4, 'stand', q, 1, top=(230, 190, 90), legs=(236, 232, 224), woman=True)
+    A['crew-liner2:0'] = pack(*finish(rails(284, 36, 9), angle=80, rays=8, reach=.5))
     for f in (console, patrol, tender, pontoon, cruiser, fisher, tour, sail, yacht):
         for q in (0, 1): M = Mesh(); f(M, q); A[f'crew-{f.__name__}:{q}'] = pack(*finish(M, angle=62, rays=[26, 14][q], reach=.7))
     return A

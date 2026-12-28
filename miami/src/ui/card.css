@@ -1,2 +1,24 @@
-#card { position: fixed; left: 0; right: 0; bottom: 40%; text-align: center; pointer-events: none; }
-#card.off { display: none; }
+/* The card after a run down the strip. It lies in the sky, above the ski and clear of both thumbs, and catches no touch. */
+#panels > #pull { pointer-events: none; }
+#pull { position: absolute; left: 50%; top: calc(var(--top) + 106px); width: min(384px, calc(100% - 28px)); transform: translateX(-50%); padding: 14px 20px 16px; border-radius: 22px;
+  background: rgb(7 23 29 / .9); transition: opacity .16s, transform .28s cubic-bezier(.2, .85, .25, 1), visibility 0s; }
+#pull.off { opacity: 0; visibility: hidden; transform: translate(-50%, -14px); transition: opacity .3s, transform .3s, visibility 0s .3s; }
+#pull .top { display: flex; align-items: baseline; gap: 12px; font-variant-numeric: tabular-nums; }
+#pull b { font: italic 850 82px/.84 Narrow, sans-serif; letter-spacing: -.02em; color: var(--sun); }
+/* The last run has one colour, in words and in its line. */
+#pull span { font: italic 750 32px/1 Narrow, sans-serif; color: #b7c7cc; }
+#pull p { font: italic 750 27px/1.15 Narrow, sans-serif; margin: 6px 0 10px; color: var(--paper); }
+#pull p:empty { margin-top: 0; }
+#pull svg { display: block; width: 100%; overflow: visible; }
+#pull path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+#pull .now { stroke: var(--sun); stroke-width: 3.5; }
+#pull .was { stroke: #a3b6bc; stroke-width: 3; }
+#pull .level { stroke: rgb(255 248 238 / .4); stroke-width: 1.5; }
+#pull .ahead { fill: var(--sea); }
+#pull .behind { fill: var(--hot); }
+#pull text { font: italic 750 22px/1 Narrow, sans-serif; fill: var(--paper); }
+@media (orientation: landscape) and (max-height: 560px) {
+  #pull { left: calc(var(--left) + 108px); top: var(--top); width: 300px; transform: none; padding: 10px 16px 12px; }
+  #pull.off { transform: translateY(-14px); }
+  #pull b { font-size: 60px; } #pull span { font-size: 26px; } #pull p { font-size: 23px; margin: 4px 0 8px; }
+}

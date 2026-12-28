@@ -18,6 +18,8 @@ export interface Class {
   slip?: number;
 }
 export const CLASS: Record<string, Class> = {
+  /** Kesia's white one, on the Monday she comes for his: a touch quicker than stock. */
+  hers: { a0: 12.9, vj: 80.5, c2: 0.0042, mu: 1.95 },
   rental: { a0: 8.6, vj: 58, c2: 0.0062, mu: 1.5 },
   showroom: { a0: 12.4, vj: 76, c2: 0.0044, mu: 1.8, lim: 31.3 },
   stock: { a0: 12.6, vj: 79, c2: 0.0042, mu: 1.95 },

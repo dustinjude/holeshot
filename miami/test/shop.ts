@@ -7,9 +7,10 @@ import { GONE } from '../src/core/parts.ts';
 import { type Wall } from '../src/game/bay.ts';
 
 const { bay, face, sim, save, ride } = await stand({ step: 'done', light: 'dusk' }), home = DOCKS[0], shop = bay.shop;
+bay.acts.hold = true;                          // nothing else comes up on the water
 /** Taps these one after the other, each as soon as the wall can take a tap, and then closes it. */
 function taps(...keys: string[]) { const l = [...keys]; let last: Wall | null = null; face.peg = w => { if (w === last) return ''; last = w; return l.shift() ?? ''; }; return () => !l.length; }
-const nobody = () => sim.rivals.every(r => r.off) && !sim.people.length && !sim.helms.length;
+const there = () => [sim.rivals.filter(r => !r.off).length, sim.people.length, sim.helms.length].join(), before = there();
 const peg = (k: string) => shop.look([k]).pegs[0], sounds = () => face.all('sound').filter(q => q === 'ratchet').length;
 
 bay.put(home.x - 2, home.z + 5, home.yaw); ride(2);
@@ -38,10 +39,9 @@ check('and now he is out of money', peg('wheel1').is === 'dear' && peg('ring').i
 // The ring: hardly in deep water, faster over the shallows, fast on sand.
 bay.stop(); const gap = () => save.fit.gap!;
 const wear = (x: number, z: number, h: number, secs: number) => { save.fit = { ...save.fit, gap: 12 }; bay.fit(); bay.put(x, z, h * Math.PI / 180); ride(secs, { ...HANDS, throttle: 1, steer: .55 }); return (gap() - 12) / secs * 60; };
-const deep = wear(-900, -300, 200, 80), shoal = wear(-400, 1000, 120, 30);
+const deep = wear(-900, -300, 200, 80), shoal = wear(60, 1030, 120, 20);
 check('riding opens the ring, and shallow water does it faster', deep > .05 && deep < .4 && shoal > deep * 4, `${deep.toFixed(2)} thousandths a minute flat out in deep water, ${shoal.toFixed(1)} over the shallows`);
-save.fit = { ...save.fit, gap: 26 }; bay.fit(); ride(60, () => ({ ...HANDS, throttle: 1, steer: .55 }));
-save.fit = { ...save.fit, gap: 35.9 }; bay.fit(); bay.put(-400, 1000, 2); ride(30, { ...HANDS, throttle: 1, steer: .55 });
+save.fit = { ...save.fit, gap: 35.7 }; bay.fit(); bay.put(60, 1030, 2); ride(20, { ...HANDS, throttle: 1, steer: .55 });
 check('it is worn out at some point and no further', gap() === GONE && peg('ring').is === 'dear', `${peg('ring').mark}: ${peg('ring').about}`);
 bay.go('downtown'); bay.stop(); tie(); save.cash = 90; const slow = bay.me.class.a0;
 all = taps('ring'); ride(4, HANDS, all); ride(1.5);
@@ -57,6 +57,6 @@ check('and he may leave it', got === '' && save.fit.wheel === -1 && !face.readin
 const w = shop.look().pegs;
 check('every outline has one short sentence', w.length === 10 && w.every(p => p.about.length > 8 && p.about.length < 70), String(Math.max(...w.map(p => p.about.length))));
 bay.stop(); ride(3);
-check('nothing is left over', bay.scripts.size === 0 && !face.reading && face.camera === null && nobody() && !face.playing.some(q => q !== 'ratchet'), `${bay.scripts.size} scripts, ${face.playing.join(' ')}`);
+check('nothing is left over', bay.scripts.size === 0 && !face.reading && face.camera === null && there() === before, `${bay.scripts.size} scripts, ${there()}`);
 console.log('   ', (performance.now() / 1000).toFixed(1), 's for', sim.t.toFixed(0), 's on the water');
 done();

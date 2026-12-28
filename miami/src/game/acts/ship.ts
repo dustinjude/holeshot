@@ -63,6 +63,7 @@ class Voyage {
     this.b = b; this.ship = moored(b)!;
     const q = this.ship;
     this.berth = { x: q.x, z: q.z, yaw: q.yaw };
+    if (at) Object.assign(q, { x: WAY.x + C * at, z: WAY.z + S * at, yaw: WAY.yaw, speed: this.pace(at) });
     this.helm = new Helm('liner2', q.x, q.z, q.yaw, 0, q);
     this.helm.aft = .47;
     this.waves = WAVES.map(w => boxed(w.amp, w.lam, w.beam, true));
@@ -95,7 +96,7 @@ class Voyage {
     const b = this.b, traffic = b.sim.traffic, left = b.light;
     s.after(() => this.home());
     traffic.sail({ ...WAY, at, left: REACH, right: 24, b: this.ship }, at > 0);
-    if (at) { this.ship.yaw = WAY.yaw; this.ship.speed = this.pace(at); } else {
+    if (!at) {
       b.face.play('horn', () => this.ship, 1);
       yield* s.pause(HORN);
       this.helm.go = WAY.yaw;
@@ -144,7 +145,7 @@ class Voyage {
     const { sim } = this.b, { helm, ship } = this, wakes = sim.sea.wakes, t = sim.sea.t;
     if (this.under) helm.want = this.pace(this.at);
     helm.tick(TICK, sim.sea);
-    if (sim.traffic.fairway) sim.traffic.fairway.at = this.at;
+    if (sim.traffic.fairway?.b === ship) sim.traffic.fairway.at = this.at;
     // The biggest waves in the game begin where the jetties end.
     const sea = smooth(SEA - 460, SEA + 140, this.at), { port, sea: open } = STERN;
     helm.track.amp = mix(port.amp, open.amp, sea); helm.track.lam = mix(port.lam, open.lam, sea); helm.track.beam = mix(port.beam, open.beam, sea);

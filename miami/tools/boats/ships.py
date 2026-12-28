@@ -6,32 +6,60 @@ def bays(M, x0, x1, y, z, h, depth, pitch, g, slab=WHITE, side=(222, 224, 226), 
     """One deck of balconies along one side: the slab's edge, the sheets of glass in front, the dark window wall behind and the partitions between."""
     s = lambda v: g * v
     M.add([(x0, y, s(z)), (x1, y, s(z)), (x1, y, s(z - depth)), (x0, y, s(z - depth))], [[0, 1, 2, 3]], DECK, (150, 146, 138)); M.add([(x0, y - .32, s(z)), (x1, y - .32, s(z)), (x1, y, s(z)), (x0, y, s(z))], [[0, 1, 2, 3]], GEL, slab)
-    M.add([(x0, y - .32, s(z)), (x1, y - .32, s(z)), (x1, y - .32, s(z - depth)), (x0, y - .32, s(z - depth))], [[0, 1, 2, 3]], GEL, (205, 206, 204)); M.add([(x0, y, s(z - depth)), (x1, y, s(z - depth)), (x1, y + h - .3, s(z - depth)), (x0, y + h - .3, s(z - depth))], [[0, 1, 2, 3]], CABINS, (238, 236, 228), 1)
+    M.add([(x0, y - .32, s(z)), (x1, y - .32, s(z)), (x1, y - .32, s(z - depth)), (x0, y - .32, s(z - depth))], [[0, 1, 2, 3]], GEL, (205, 206, 204)); M.add([(x0, y, s(z - depth)), (x1, y, s(z - depth)), (x1, y + h - .3, s(z - depth)), (x0, y + h - .3, s(z - depth))], [[0, 1, 2, 3]], CABINS, (238, 236, 228), 1, double=True)
     M.add([(x0, y + .1, s(z - .03)), (x1, y + .1, s(z - .03)), (x1, y + 1.1, s(z - .03)), (x0, y + 1.1, s(z - .03))], [[0, 1, 2, 3]], RAILGLASS, glass, 0, True)
-    n = max(1, round((x1 - x0) / pitch))
-    for i in range(n + 1): x = lerp(x0, x1, i / n); M.add([(x, y, s(z - depth)), (x, y, s(z - .1)), (x, y + h - .3, s(z - .1)), (x, y + h - .3, s(z - depth))], [[0, 1, 2, 3]], GEL, side, 0, True)
+    # The partitions stand where the shader thinks one cabin ends and the next begins: at whole multiples of the pitch.
+    between = [pitch * i for i in range(int(np.ceil((x0 + 1) / pitch)), int((x1 - 1) // pitch) + 1)]
+    for x in [x0, *between, x1]: M.add([(x, y, s(z - depth)), (x, y, s(z - .1)), (x, y + h - .3, s(z - .1)), (x, y + h - .3, s(z - depth))], [[0, 1, 2, 3]], GEL, side, 0, True)
 
 def lifeboat(M, x, y, z, g, L=11.5):
     R = [(-.5, .1), (-.46, .75), (-.3, 1), (.3, 1), (.44, .8), (.5, .1)]; M.grid([[(x + a * L, y + (1.45 * sin(t) if sin(t) > 0 else 1.25 * sin(t)) * (.55 + .45 * k), z + g * 0 + 1.9 * cos(t) * k) for t in [2 * pi * j / 8 for j in range(8)]] for a, k in R], GEL, (244, 112, 26), 0, loop=True)
     M.grid([[(x + a * L, y - .1 + (1.28 * sin(t)) * (.55 + .45 * k), z + (1.96 * cos(t)) * k) for t in [pi + pi * j / 6 for j in range(7)]] for a, k in R], GEL, (240, 240, 236), 0, double=False)
     for u in (-.33, .33): M.box((x + u * L, y + 1.9, z - g * .6), (.5, .5, 3.4), GEL, (236, 236, 232)); M.box((x + u * L, y + .2, z - g * 2.3), (.5, 3.4, .4), GEL, (236, 236, 232))
 
+def counter(M, H, q, top):
+    """The stern of a cruise ship: the hull runs on for a few metres behind its square end, round in plan and leaning out over the water, with an open deck on it."""
+    w, n = H.sheer(0)[2], [22, 12, 6][q]
+    rim = lambda aft, y: [(-H.L / 2 - aft * abs(cos(a)) ** .55, y, w * np.sign(sin(a)) * abs(sin(a)) ** .5) for a in np.linspace(-pi / 2, pi / 2, n + 1)]
+    lines = [(-2.5, .1), (.6, .5), (2.4, 2.6), (5, 5.0), (9, 7.2), (top, 8.6)] if q < 2 else [(-2.5, .1), (2.4, 2.6), (top, 8.6)]
+    M.grid([rim(aft, y) for y, aft in lines], HULL, WHITE, 1)
+    deck = rim(8.6, top); M.add(deck, tri2(deck), DECK, (150, 132, 108))
+    if q < 2:
+        M.grid([[(x + .15, y0, z * .99) for x, _, z in deck] for y0 in (top + .06, top + 1.15)], RAILGLASS, (120, 160, 170), 0, double=True)
+        M.tube([(x + .15, top + 1.2, z * .99) for x, _, z in deck], .05, STEEL, (205, 208, 212), 4 if q == 0 else 3)
+
+def anchor(M, H, g):
+    """An anchor drawn up into its pocket, on one side of the bow."""
+    s = H.half(.945, 10, 2)[3:]; x, y, z = s[5]; a, b = np.array(s[4]), np.array(s[6]); up = (b - a) / np.linalg.norm(b - a)
+    M.ball((x, y, g * (z - .55)), 1.5, RUBBER, (26, 27, 29), n=12, m=6, squash=(1, 1.25, .5))
+    at = lambda u, v: (x + u + up[0] * v, y + up[1] * v, g * (z + up[2] * v + .22))
+    M.tube([at(0, -1.0), at(0, 1.1)], .16, RUST, (60, 58, 56), 6, caps=True)
+    M.tube([at(-.95, .1), at(-.6, -.75), at(0, -1.05), at(.6, -.75), at(.95, .1)], [.07, .2, .24, .2, .07], RUST, (60, 58, 56), 6, caps=True)
+
 def liner(q, L, B, decks, nb):
     """A white cruise ship: a long hull with ports, a gallery of lifeboats, decks of balconies, a stepped front with a wide bridge, glass domes, slides and a raked funnel."""
-    M = Mesh(); f0, d = 15.6, 2.95; H = Hull(L, B, 8.4, 14.6, 19.5, 17, chine=.985, chy=(-2.5, .05), full=6.0, fine=3.2, mid=.70, flare=1.5, stern=.96); H.build(M, [34, 14, 7][q], [6, 3, 2][q], [2, 1, 1][q], tint=1); h = B / 2; a0, a1 = -L * .465, L * .30; D = (18, 24, 31)
+    M = Mesh(); f0, d = 15.6, 2.95; H = Hull(L, B, 8.4, 14.6, 19.5, 17, chine=.985, chy=(-2.5, .05), full=6.0, fine=3.2, mid=.70, flare=1.5, stern=.96); H.build(M, [34, 14, 7][q], [6, 3, 2][q], [2, 1, 1][q], tint=1, transom=False); h = B / 2; a0, a1 = -L * .465, L * .30; D = (18, 24, 31)
+    counter(M, H, q, H.sheer_y(0))
     H.deck(M, 0, 1, DECK, (120, 140, 140), n=16 if q == 0 else 6, m=1, crown=0); top = f0 + 5.4 + decks * d
-    # two rows of ports and a band of sea-view windows: the shader draws the rows on a strip laid on the side
-    for y0, y1, x0, x1 in ((6.6, 12.8, -L * .45, L * .31),):
-        for g in (1, -1): M.add([(x0, y0, g * (h + .03)), (x1, y0, g * (h + .03)), (x1, y1, g * (h + .03)), (x0, y1, g * (h + .03))], [[0, 1, 2, 3]], CABINS, (240, 240, 236), 2)
+    # The rows of windows in the hull and the sweep of colour on the bow are drawn by the shader, straight onto the hull.
+    if q == 0:
+        for g in (1, -1): anchor(M, H, g)
+    if q < 2: M.add([(a0, f0 - .9, h - 3.6), (a0, f0 - .9, 3.6 - h), (a0, f0 + 5.2, 3.6 - h), (a0, f0 + 5.2, h - 3.6)], [[0, 1, 2, 3]], CABINS, (225, 225, 220), 4)      # and behind, over the open deck at the stern
     # the gallery with the lifeboats: set back, dark behind
-    y = f0; 
+    y = f0; ge = a1 - 2           # where the gallery ends, before the bow draws in
     if q < 2:
         for g in (1, -1):
-            M.add([(a0, y - .9, g * (h - 3.6)), (a1 + 4, y - .9, g * (h - 3.6)), (a1 + 4, y + 5.2, g * (h - 3.6)), (a0, y + 5.2, g * (h - 3.6))], [[0, 1, 2, 3]], CABINS, (225, 225, 220), 1); M.add([(a0, y + 5.1, g * h), (a1 + 4, y + 5.1, g * h), (a1 + 4, y + 5.1, g * (h - 3.6)), (a0, y + 5.1, g * (h - 3.6))], [[0, 1, 2, 3]], GEL, (215, 215, 212))
-            M.add([(a0, y - .9, g * (h - .1)), (a1 + 4, y - .9, g * (h - .1)), (a1 + 4, y + .3, g * (h - .1)), (a0, y + .3, g * (h - .1))], [[0, 1, 2, 3]], GEL, WHITE, 0, True)
+            M.add([(a0, y - .9, g * (h - 3.6)), (ge, y - .9, g * (h - 3.6)), (ge, y + 5.2, g * (h - 3.6)), (a0, y + 5.2, g * (h - 3.6))], [[0, 1, 2, 3]], CABINS, (225, 225, 220), 1); M.add([(a0, y + 5.1, g * h), (a1 + 4, y + 5.1, g * h), (a1 + 4, y + 5.1, g * (h - 3.6)), (a0, y + 5.1, g * (h - 3.6))], [[0, 1, 2, 3]], GEL, (215, 215, 212))
+            # a low wall along its edge with a rail on top, so that the people behind it can be seen from the water; and its end, where the front of the ship begins
+            M.add([(a0, y - .9, g * (h - .1)), (ge, y - .9, g * (h - .1)), (ge, y - .15, g * (h - .1)), (a0, y - .15, g * (h - .1))], [[0, 1, 2, 3]], GEL, WHITE, 0, True)
+            if q == 0:
+                M.tube([(a0, y + .22, g * (h - .1)), (ge, y + .22, g * (h - .1))], .05, STEEL, (205, 208, 212), 4)
+                for x in np.arange(a0 + 3.5, ge, 7.0): M.box((x, y + .02, g * (h - .1)), (.09, .4, .09), GEL, WHITE)
+            M.add([(ge, y - .9, g * (h - .02)), (ge, y - .9, g * (h - 3.6)), (ge, y + 5.2, g * (h - 3.6)), (ge, y + 5.2, g * (h - .02))], [[0, 1, 2, 3]], GEL, WHITE, 0, True)
+            M.add([(ge, y - .9, g * (h - .02)), (a1 + 4, y - .9, g * (h - .25)), (a1 + 4, y + 5.2, g * (h - .25)), (ge, y + 5.2, g * (h - .02))], [[0, 1, 2, 3]], GEL, WHITE, 0, True)
             for i in range(nb if q == 0 else 0): lifeboat(M, lerp(-L * .33, L * .24, i / (nb - 1)), y + 2.2, g * (h - 1.6), g)
             for i in range(nb if q == 1 else 0): x = lerp(-L * .33, L * .24, i / (nb - 1)); M.box((x, y + 1.9, g * (h - 1.6)), (10.6, 2.6, 3.2), GEL, (244, 112, 26), taper=(.8, .7))
-            for i in range(nb + 1): x = lerp(-L * .33, L * .24, (i - .5) / (nb - 1)); M.box((x, y + 2.1, g * (h - .5)), (1.2, 6.2, .9), GEL, WHITE)
+            for i in range(nb): x = lerp(-L * .33, L * .24, (i - .5) / (nb - 1)); M.box((x, y + 2.1, g * (h - .5)), (1.2, 6.2, .9), GEL, WHITE)
     else: M.box(((a0 + a1) / 2, y + 2.4, 0), (a1 - a0, 5.6, B - 3), GLASS, (60, 52, 46))
     # balcony decks; every few there is a bulge in the outline amidships, and the front steps back
     y = f0 + 5.4
@@ -75,15 +103,6 @@ def liner(q, L, B, decks, nb):
             for i in range(3): M.box((L * .40, 18.3 + .6, (i - 1) * 5), (3, 1.4, 2), GEL, WHITE, r=.2)
             M.tube([(L * .44, 18.8, 0), (L * .44, 27, 0)], .35, GEL, WHITE, 6)
         M.box((-L * .05, top + .12, 0), (26, .2, 9), POOL, (60, 190, 205)); M.box((-L * .05, top + .1, 0), (30, .16, 13), GEL, WHITE)
-    # a coloured sweep on the bow
-    for g in (1, -1):
-        R = []; n = [18, 8, 3][q]
-        for i in range(n + 1): t = lerp(.60, .985, i / n); s = H.half(t, 10, 2)[3:]; a = .28 + .46 * (i / n) ** 1.6; b = a + .05 + .22 * (i / n); row = []; 
-        for i in range(n + 1):
-            t = lerp(.60, .985, i / n); s = H.half(t, 10, 2)[3:]; a = .55 - .3 * (1 - i / n) ** 1.5; b = a + .04 + .26 * (i / n) ** 1.3; row = []
-            for v in (a, (a + b) / 2, b): f = v * (len(s) - 1); k = min(len(s) - 2, int(f)); u = f - k; row.append((lerp(s[k][0], s[k + 1][0], u), lerp(s[k][1], s[k + 1][1], u), g * (lerp(s[k][2], s[k + 1][2], u) + .06)))
-            R.append(row)
-        M.grid(R, HULL, (40, 120, 170), 2)
     return M
 
 BOX = [(150, 52, 40), (36, 84, 140), (44, 104, 72), (196, 190, 178), (206, 120, 34), (90, 96, 104), (128, 34, 46), (28, 62, 96), (222, 218, 208), (70, 128, 140)]

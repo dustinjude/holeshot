@@ -71,8 +71,8 @@ export const FRIDAY: Beat[] = [
     *play(s, b) {
       yield* s.wake();
       if (b.deed('friday') !== 'no') {
-        const her = s.person({ look: 'kesia', x: -78.2, y: 1.1, z: -126.2, yaw: 2.1, pose: 'sit' });
-        s.shot({ at: () => [-80.8, 1.9, -122.6], look: () => [her.x, her.y + .8, her.z], fov: 40 }, 0);
+        const her = s.person({ look: 'kesia', x: -84.3, y: 1.07, z: -110.9, yaw: 0, pose: 'sit' });
+        s.shot({ at: () => [-80.6, 1.5, -107.4], look: () => [her.x, her.y + .8, her.z], fov: 34 }, 0);
         yield* s.pause(.8);
         const shoes = b.deed('shoes') === 'said';
         yield* s.scene({ still: '', lines: ['k-fee'], asks: [shoes ? { say: 'I said shoes', to: 'x' } : { say: 'You said it was empty', to: 'x' }] });
@@ -149,7 +149,7 @@ function* run(s: Script, b: Bay, w: ReturnType<Script['boat']>): Play {
     };
     yield* s.any(come(), look());
     b.sim.sink(g); b.week.quiet = false;
-    if (!caught && !b.law.on) b.law.start({ from: { x: at.x, z: at.z, yaw: at.yaw }, say: ['close', 'saw'] });
+    if (!caught && !b.law.on) b.law.start({ from: { x: at.x, z: at.z, yaw: at.yaw }, say: ['close', 'saw'], alone: true });
   };
   yield* s.all(radio(), decoy());
   if (caught) {
@@ -175,7 +175,7 @@ function* run(s: Script, b: Bay, w: ReturnType<Script['boat']>): Play {
   s.out('kesia', me);
   b.did('white', 'with');
   const ring = b.deed('ring');
-  if (!b.law.on) b.law.start({ say: ['there'] });
+  if (!b.law.on) b.law.start({ say: ['there'], alone: true });
   b.face.song('sube-el-puente');
   s.mark({ ...FLATS, word: 'The flats' });
   const words = function* (): Play {

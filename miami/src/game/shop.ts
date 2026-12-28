@@ -3,6 +3,7 @@
 import { FRESH, GONE, isOn, put, thou } from '../core/parts.ts';
 import { TICK } from '../core/sea.ts';
 import { clamp } from '../core/types.ts';
+import { hang } from '../gfx/shed/hung.ts';
 import { type Bay, type Peg, type Shot, type Wall } from './bay.ts';
 import { DOCKS } from './docks.ts';
 import { type Play, type Script } from './script.ts';
@@ -29,6 +30,7 @@ const DEEP = .0035, SHOAL = .055, SAND = 1;
 export class Shop {
   private bay: Bay;
   private worn = 0;                            // what the ring has lost since it was last put into the numbers
+  private hung: unknown[] = [];                // the save as it was when the parts were last hung on the wall of the shed itself
   private night: Script | null = null;
   constructor(bay: Bay) {
     this.bay = bay;
@@ -58,8 +60,8 @@ export class Shop {
   *wall(_s: Script, only?: string[]): Play<string> {
     for (;;) {
       const o = this.bay.face.wall(this.look(only));
-      try { while (o.answer === null) yield; } finally { o.shut(); }
-      const k = o.answer ?? '';
+      let k: string | null = null;
+      try { while ((k = o.answer) === null) yield; } finally { o.shut(); }
       if (!k || this.put(k)) return k;
       yield;
     }
@@ -89,7 +91,8 @@ export class Shop {
 
   /** The ring wears while the pump works. */
   tick(dt: number) {
-    const b = this.bay, m = b.me, f = b.save.fit, gap = f.gap ?? FRESH;
+    const b = this.bay, m = b.me, f = b.save.fit, gap = f.gap ?? FRESH, own = b.save.parts;
+    if (this.hung[0] !== f || this.hung[1] !== own) { this.hung = [f, own]; hang(THINGS.filter(t => t.costs && t.key !== 'ring' && own.includes(t.key) && !isOn(f, t.key)).map(t => t.key)); }
     if (b.docks.tied || m.throttle < .05 || m.air > .1 || gap >= GONE) return;
     const shoal = clamp((1.5 - b.sim.world.depth(m.x, m.z)) / .9, 0, 1);
     this.worn += dt * m.throttle * (DEEP + SHOAL * shoal + SAND * m.sand);
@@ -99,6 +102,6 @@ export class Shop {
   }
 }
 
-// From the water in front of the lift, looking back: his ski between the posts and the shed with its lamp behind.
+// Low in front of the lift, looking home between its posts: he and his ski on the left, the shed with its lamp on the right.
 const D = DOCKS[0], c = Math.cos(D.yaw), z = Math.sin(D.yaw), spot = (out: number, right: number, up: number): [number, number, number] => [D.x + c * out - z * right, up, D.z + z * out + c * right];
-export const HOME: Shot = { at: () => spot(7.2, 1.7, 1.55), look: () => spot(-8, -.6, 1.5), fov: 42 };
+export const HOME: Shot = { at: () => spot(4.9, -.75, 1), look: () => spot(-8, -.25, 1.5), fov: 58 };

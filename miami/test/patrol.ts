@@ -135,12 +135,12 @@ ride(120, () => {
   const boats = sim.boats.filter(b => b.kind === 'patrol');
   most = Math.max(most, boats.filter(b => b.paint === 'grey').length);
   for (const b of boats) {
-    if (paint.has(b) && paint.get(b) !== b.paint) { changes++; if (Math.hypot(b.x - me.x, b.z - me.z) < 500 && sim.traffic.sees(b.x, b.z)) seen++; }
+    if (paint.has(b) && paint.get(b) !== b.paint) { changes++; if ((p as unknown as { eyed(b: Boat, far: number): boolean }).eyed(b, 500)) seen++; }
     paint.set(b, b.paint);
   }
   return r.hands();
 });
-check('one of those that go about the bay is grey, never two, and it never changes before his eyes', most === 1 && !seen, `${changes} changes`);
+check('one of those that go about the bay is grey, never two, and it never changes before his eyes', most === 1 && !seen, `${changes} changes, ${seen} of them seen, at most ${most} grey`);
 
 // ---- what it costs ----
 calm(s, 'new'); me.place(...PLACES['the cut, going in'].at, 25); law.start();

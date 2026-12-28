@@ -165,7 +165,8 @@ export function makePeople(): Part {
     round.up.applyAxisAngle(Y, o.life.yaw);
     o.life.update(p.pose, water, round, dt);
     folk.bones(o.row, o.life);
-    o.lamp = ease(o.lamp, (p.on as Partial<Boat> | undefined)?.lit ? U.uNight.value : 0, 9, dt);
+    // On a dock or a lawn he stands in the light of its lamps.
+    o.lamp = ease(o.lamp, (p.on as Partial<Boat> | undefined)?.lit ? U.uNight.value : !p.on && !water ? U.uNight.value * .6 : 0, 9, dt);
     folk.state(o.row, o.wet, o.dress.glasses && !night && !water, o.lamp * LAMP);
     const k = o.dress.tall;
     B.compose(P.set(px, y, pz), Q.setFromAxisAngle(Y, -o.life.yaw), S.setScalar(k));

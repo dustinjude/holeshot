@@ -13,6 +13,9 @@ const secs = ride(150, () => bay.mark ? at(bay.mark.x, bay.mark.z, .9) : HANDS, 
 check('the marker leads to the crew', bay.week.now === null && save.step !== 'start', `${secs.toFixed(0)} s, now "${save.step}"`);
 check('and is gone after that', bay.mark === null);
 
+// From here on the bay is his alone: the week's own story has a test of its own, test/week.ts.
+bay.stop(); save.step = 'done'; ride(.5);
+
 // Riding into the start line begins a race.
 const box = bay.racing.crew.box;
 let t = ride(60, () => at(box.x, box.z, .8, true), () => bay.racing.on);
@@ -27,7 +30,7 @@ bay.chase(); ride(2);
 check('the patrol comes', bay.busy === 'chase' && face.all('voice').length > 0, face.all('voice').at(-1));
 t = ride(60, HANDS, () => !bay.law.on);
 check('and has him when he stands still', !bay.law.on && face.all('say').some(q => q.startsWith('Caught')), `${t.toFixed(0)} s`);
-ride(4);
+ride(20, HANDS, () => !face.playing.length);           // his boat goes home, and howls a little longer
 
 // Something that comes up, with one of everything in it, broken off in the middle.
 class Try extends Act {
@@ -40,12 +43,13 @@ class Try extends Act {
   }
   tick(dt: number): State { this.t += dt; return this.t < 1 ? 'offer' : this.t < 30 ? 'on' : 'won'; }
 }
-const count = (b: Bay) => [sim.rivals.filter(r => !r.off).length, sim.helms.length, sim.people.length, face.playing.length, b.mark ? 1 : 0, Object.keys(b.out).length].join();
+// The five of the crew may be out there or not: that is a race's doing. Whoever is out there besides them is not.
+const count = (b: Bay) => [Math.max(0, sim.rivals.filter(r => !r.off).length - 5), sim.helms.length, sim.people.length, face.playing.length, b.mark ? 1 : 0, Object.keys(b.out).length].join();
 bay.acts.acts.push(new Try()); const before = count(bay);
 bay.acts.start('try'); ride(2, { ...HANDS, throttle: .4 });
 check('something comes up', bay.busy === 'act' && count(bay) !== before, count(bay));
 bay.race(); ride(1);
-check('a race breaks it off and nothing of it is left', count(bay) === before && bay.busy === 'race', count(bay));
+check('a race breaks it off and nothing of it is left', count(bay) === before && bay.busy === 'race', `was ${before}, is ${count(bay)}`);
 bay.go('downtown'); ride(1);
 bay.acts.start('try'); bay.acts.now!.end('over'); bay.acts.now = null;   // even ended by hand
 check('nor when it ends by itself', count(bay) === before, count(bay));

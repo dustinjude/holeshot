@@ -7,7 +7,7 @@ import { type Hunter, type Lair, Patrol, type Side, TOLD, type Word } from './pa
 
 /** What Linwood's boat does, mph, by what is in its pump. */
 const PUMP = { sick: 62, new: 75, old: 60 };
-const LATE = 45;                             // he got away through a gap if he was in it so many seconds before they lost him
+const LATE = 120;                            // he got away through a gap if he was in it so many seconds before they lost him
 const TWICE = 2;                             // so often through the same one, and Linwood lies in it the next time
 const FROM: Record<Side, string> = { left: 'From the left', right: 'From the right', ahead: 'Ahead', behind: 'Behind you' };
 

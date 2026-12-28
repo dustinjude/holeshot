@@ -10,7 +10,7 @@ import { type Float } from '../core/bump.ts';
 import { type RaceBuoy } from './boats/buoys.ts';
 import { loadBoats, type Models } from './boats/load.ts';
 import { boatMaterial, glowMaterial, shadeMaterial } from './boats/shade.ts';
-import { AMBER, BLUE, BUOY, GATE, LAMPS, LARGE, LIVERY, SHIRTS, type Rgb } from './boats/looks.ts';
+import { AMBER, BLUE, BUOY, GATE, LAMPS, LARGE, LIVERY, NAMED, SHIRTS, STRINGS, TURNS, type Lamp, type Rgb } from './boats/looks.ts';
 
 export { makeBuoys, type RaceBuoy } from './boats/buoys.ts';
 /** The start: the middle of the line, the way it points, and how far out the two marks stand (14 m if left out). */
@@ -21,12 +21,19 @@ export interface BoatsPart extends Part {
   /** Two tall striped marks with a light band, either side of the start line. */
   start: Start | null;
 }
-const SMALL = 1400, BIG = 80, MOST = 512;      // boats at once in each batch, and lamps
+const SMALL = 1400, BIG = 80, MOST = 900;      // boats at once in each batch, and lamps
 const HIDE = -1;                               // too far off to be made out
 const COME = 1.6;                              // how fast a boat that has just come into range fills in, parts a second
+const STEERED = 90000;                         // boats counted from here on are steered by somebody (core/helm.ts)
+const WAITS = 7;                               // a patrol boat with its lamps on that goes slower than this, m/s, is not after anybody: they turn slowly
 
-/** What stands for a boat of the traffic on screen. `crew` is the place of its people in the batch, `aboard` which model of them shows. */
-interface Seen { b: Boat; id: number; kind: string; at: number; large: boolean; now: number; fade: number; law: boolean; bare: boolean; seed: number; hull: number; turn: number; crew: number; aboard: number }
+/** Something that goes along with a boat and has a place of its own in the batch: its people, its strings of lamps. `name` is the model that shows, '' for none. */
+interface Along { at: number; name: string }
+/** What stands for a boat of the traffic on screen. `look` is the name of its model, `flags` what the shader has to know (shade.ts), `on` when every light on it was switched on, -1 if they are not. */
+interface Seen {
+  b: Boat; id: number; kind: string; paint: string; look: string; at: number; large: boolean; now: number; fade: number; flags: number; on: number;
+  bare: boolean; seed: number; hull: number; shirts: number; turn: number; crew: Along; strings: Along;
+}
 /** Something that stays in its place: a race buoy, a mark, one half of the start. */
 interface Still { f: Float; look: string; at: number; now: number; yaw: number; y: number; lx: number; lz: number; px: number; pz: number; paint: number; rides: boolean; far: number; lamp: Rgb }
 
@@ -82,42 +89,57 @@ export function makeBoats(): BoatsPart {
   const still = (f: Float, look: string, yaw: number, far: number, lampOf: Rgb, paint = 0, rides = false): Still =>
     ({ f, look, at: put(small!, look + ':2'), now: HIDE, yaw, y: 0, lx: 0, lz: 0, px: 0, pz: 0, paint, rides, far, lamp: lampOf });
 
-  const modelOf = (s: Seen) => s.kind === 'sail' && s.bare ? 'bare' : s.kind;
-  const paint = (s: Seen) => (s.large ? big! : small!).setColorAt(s.at, four.set(s.hull, s.seed, s.b.len, s.fade + (s.law ? 2 : 0)));
-  /** Its people get on or off: they have a place of their own in the batch, and only boats under way have any. */
-  const ashore = (s: Seen) => { if (s.crew >= 0) (s.large ? big! : small!).deleteInstance(s.crew); s.crew = -1; s.aboard = HIDE; };
-  const people = (s: Seen, want: number) => {
-    const mesh = s.large ? big! : small!, name = 'crew-' + s.kind;
-    if (s.crew < 0) {
-      if (!shapes[s.large ? 1 : 0].has(name + ':0')) { s.aboard = want; return; }
-      s.crew = put(mesh, name + ':1');
-      mesh.setColorAt(s.crew, four.set(SHIRTS[Math.floor(s.seed * 97) % SHIRTS.length] + 32 * SHIRTS[Math.floor(s.seed * 991) % SHIRTS.length], s.seed, 9, 1));
-    }
-    if (want === HIDE) mesh.setVisibleAt(s.crew, false);
-    else { mesh.setGeometryIdAt(s.crew, shapes[s.large ? 1 : 0].get(name + ':' + want)!); if (s.aboard === HIDE) mesh.setVisibleAt(s.crew, true); }
-    s.aboard = want;
+  const has = (large: boolean, name: string) => shapes[large ? 1 : 0].has(name);
+  const modelOf = (s: Seen) => s.look === 'sail' && s.bare ? 'bare' : s.look;
+  const paint = (s: Seen) => {
+    const mesh = s.large ? big! : small!;
+    mesh.setColorAt(s.at, four.set(s.hull, s.seed, s.b.len, s.fade + 2 * s.flags));
+    // Its people and its lamps know the same about it; a length of 9 because they are small, whatever boat they are on.
+    if (s.crew.name) mesh.setColorAt(s.crew.at, four.set(s.shirts, s.seed, 9, 1 + 2 * s.flags));
+    if (s.strings.name) mesh.setColorAt(s.strings.at, four.set(0, s.seed, 9, 1 + 2 * s.flags));
   };
-  /** Gives a boat that is new, or has become another one, its model, paint and seed. The paint goes by its number, so that a boat always looks the same. */
+  /** Shows a model along with a boat, or none (''). True if it was not there before: it has no colours yet. */
+  const show = (s: Seen, a: Along, name: string) => {
+    if (a.name === name) return false;
+    const mesh = s.large ? big! : small!, fresh = !!name && a.at < 0;
+    if (!name) { mesh.deleteInstance(a.at); a.at = -1; }
+    else if (fresh) { a.at = put(mesh, name); mesh.setVisibleAt(a.at, true); } else mesh.setGeometryIdAt(a.at, shapes[s.large ? 1 : 0].get(name)!);
+    a.name = name;
+    return fresh;
+  };
+  /** Gives a boat that is new, or has become another one, its model, paint and seed. The paint goes by its number, so that a boat always looks the same; a boat of the story
+   *  has the paint that was asked for, or else the first one its kind has. */
   const dress = (s: Seen) => {
-    const b = s.b, liveries = LIVERY[b.kind] ?? LIVERY.console, h = Math.abs(Math.sin(b.id * 127.1 + 3.7) * 43758.5453) % 1, pick = liveries[Math.floor(h * liveries.length)];
-    const large = LARGE.has(b.kind);
-    ashore(s);
-    s.id = b.id; s.seed = h * 13.7 % 1; s.bare = !b.track; s.hull = pick[0] + 32 * pick[1];
+    const b = s.b, liveries = LIVERY[b.kind] ?? LIVERY.console, h = Math.abs(Math.sin(b.id * 127.1 + 3.7) * 43758.5453) % 1, large = LARGE.has(b.kind);
+    const own = b.paint ? NAMED[b.paint] : undefined, pick = own ? [own.hull, own.trim] : liveries[b.id >= STEERED ? 0 : Math.floor(h * liveries.length)];
+    show(s, s.crew, ''); show(s, s.strings, '');
+    s.id = b.id; s.paint = b.paint ?? ''; s.seed = h * 13.7 % 1; s.bare = !b.track; s.hull = pick[0] + 32 * pick[1];
+    s.shirts = SHIRTS[Math.floor(s.seed * 97) % SHIRTS.length] + 32 * SHIRTS[Math.floor(s.seed * 991) % SHIRTS.length];
+    s.look = own?.model && has(large, own.model + ':2') ? own.model : b.kind;
     if (s.at < 0 || large !== s.large) {
       if (s.at >= 0) (s.large ? big! : small!).deleteInstance(s.at);
-      s.large = large; s.kind = b.kind; s.at = put(large ? big! : small!, modelOf(s) + ':2');
+      s.large = large; s.at = put(large ? big! : small!, modelOf(s) + ':2');
     } else if (s.now !== HIDE) (large ? big! : small!).setVisibleAt(s.at, false);
     s.kind = b.kind; s.now = HIDE;
   };
+  /** How many of its lights are on, 0 to 15, where 12 is all of them: when somebody throws the switch they are too bright for a moment. */
+  const burning = (s: Seen, t: number) => {
+    if (!s.b.lit || s.b.dark) { s.on = -1; return 0; }
+    if (s.on < 0) s.on = t;
+    return Math.round(12 + 3 * Math.exp(-(t - s.on) * 5));
+  };
   /** Boats come and go while riding: the patrol brings its own and takes them away again. */
   const meet = (b: Boat) => {
-    const s: Seen = { b, id: -1, kind: '', at: -1, large: false, now: HIDE, fade: 1, law: false, bare: false, seed: 0, hull: 0, turn, crew: -1, aboard: HIDE };
+    const s: Seen = {
+      b, id: -1, kind: '', paint: '', look: '', at: -1, large: false, now: HIDE, fade: 1, flags: 0, on: -1, bare: false, seed: 0, hull: 0, shirts: 0, turn,
+      crew: { at: -1, name: '' }, strings: { at: -1, name: '' },
+    };
     seen.push(s); known.set(b, s);
     return s;
   };
   const forget = (i: number) => {
     const s = seen[i];
-    ashore(s);
+    show(s, s.crew, ''); show(s, s.strings, '');
     if (s.at >= 0) (s.large ? big! : small!).deleteInstance(s.at);
     known.delete(s.b); seen[i] = seen[seen.length - 1]; seen.pop();
   };
@@ -131,37 +153,61 @@ export function makeBoats(): BoatsPart {
   };
 
   // ---- each frame ----
+  /** A lamp that turns, `turns` times a second: how bright it is where the camera stands. The shader has the same line for the lamp itself. */
+  const turning = (s: Seen, t: number, turns: number, dx: number, dz: number) => {
+    const a = (t * turns + s.seed) * 6.2832;
+    return Math.max(0, (Math.cos(a) * dx + Math.sin(a) * dz) / Math.max(.1, Math.hypot(dx, dz))) ** 6;
+  };
+  /** Two quick flashes on one side, then two on the other. */
+  const flashing = (t: number, right: boolean) => { const p = (t * 1.5 + (right ? .5 : 0)) % 1; return p < .1 || (p > .18 && p < .28) ? 1 : 0; };
+
   function boat(s: Seen, v: View, night: number) {
-    const b = s.b, cam = v.cam.position, d = Math.hypot(b.x - cam.x, b.z - cam.z), mesh = s.large ? big! : small!;
-    const far = (b.len > 100 ? 1e9 : b.kind === 'sail' ? 1900 : 520 + b.len * 70) * (s.now === HIDE ? 1 : 1.05);
-    const want = d > far ? HIDE : weight(b.len > 100 ? b.len * .42 : b.len, d, s.now, !b.track && b.len < 100), law = b.law === true;
+    const b = s.b, cam = v.cam.position, d = Math.hypot(b.x - cam.x, b.z - cam.z), mesh = s.large ? big! : small!, ship = b.len > 100;
+    const far = (ship ? 1e9 : b.kind === 'sail' ? 1900 : 520 + b.len * 70) * (s.now === HIDE ? 1 : 1.05);
+    const want = d > far ? HIDE : weight(ship ? b.len * .42 : b.len, d, s.now, !b.track && !ship);
+    const law = b.law === true, waits = law && b.speed < WAITS, flags = (law ? 1 : 0) + (b.dark ? 2 : 0) + (waits ? 4 : 0) + 8 * burning(s, v.t);
+    let changed = flags !== s.flags;
+    s.flags = flags;
     if (want !== s.now) {
       if (want === HIDE) mesh.setVisibleAt(s.at, false);
       else {
         mesh.setGeometryIdAt(s.at, shapes[s.large ? 1 : 0].get(modelOf(s) + ':' + want)!);
-        if (s.now === HIDE) { mesh.setVisibleAt(s.at, true); s.fade = v.frame < 3 || d < far * .7 ? 1 : 0;   // already near: the player was put here, so it is simply there
-          s.law = law; paint(s); }
+        if (s.now === HIDE) { mesh.setVisibleAt(s.at, true); s.fade = v.frame < 3 || d < far * .7 ? 1 : 0; changed = true; }   // already near: the player was put here, so it is simply there
       }
       s.now = want;
     }
-    { const on = b.track && !b.empty && want < 2 && want !== HIDE && s.fade > .8 ? want : HIDE; if (on !== s.aboard) people(s, on); }
+    // Only boats under way have people on them, and the ships, whose rails are never empty.
+    const near = want !== HIDE && want < 2 && s.fade > .8, crew = 'crew-' + (has(s.large, 'crew-' + s.look + ':0') ? s.look : b.kind) + ':' + want;
+    if (show(s, s.crew, near && !b.empty && (b.track || ship) && has(s.large, crew) ? crew : '')) changed = true;
+    const strings = 'strings-' + s.look + ':' + want;
+    if (show(s, s.strings, want !== HIDE && b.lit && !b.dark && has(s.large, strings) ? strings : '')) changed = true;
     if (want === HIDE) return;
-    if (s.fade < 1 || s.law !== law) { s.fade = Math.min(1, s.fade + COME * v.dt); s.law = law; paint(s); }
+    if (s.fade < 1) { s.fade = Math.min(1, s.fade + COME * v.dt); changed = true; }
+    if (changed) paint(s);
     o3.position.set(b.x, b.y, b.z); o3.rotation.set(b.roll, -b.yaw, b.pitch, 'YZX'); o3.updateMatrix(); mesh.setMatrixAt(s.at, o3.matrix);
-    if (s.aboard !== HIDE && s.crew >= 0) mesh.setMatrixAt(s.crew, o3.matrix);
+    if (s.crew.name) mesh.setMatrixAt(s.crew.at, o3.matrix);
+    if (s.strings.name) mesh.setMatrixAt(s.strings.at, o3.matrix);
+    if (!b.dark) lights(s, v, night, d);
+  }
 
-    if (!law && (night < .2 || d > 1500)) return;
-    const list = LAMPS[b.kind];
+  function lights(s: Seen, v: View, night: number, d: number) {
+    const b = s.b, law = b.law === true, cam = v.cam.position, all = s.flags >> 3;
+    if (!law && !all && (night < .2 || d > 1500 && b.len < 100)) return;
+    const list = LAMPS[s.look] ?? LAMPS[b.kind];
     if (!list) return;
-    const flick = v.t * 2.2 % 1;
-    for (const [x, y, z, colour, size] of list) {
-      let k = night;
-      if (colour === BLUE) { if (!law || (z > 0 ? flick < .5 : flick >= .5) || v.t * 13 % 1 < .4) continue; k = .5 + 2.2 * night; }
-      else if (night < .2) continue;
-      else if (colour === AMBER) { if (s.seed < .45) continue; }          // somebody is aboard and has the deck lights on
-      else if (!b.track && s.seed > .3) continue;                         // most boats in a dock are dark
-      P.set(x, y, z).applyMatrix4(o3.matrix); lamp(P.x, P.y, P.z, colour, k, size);
+    const idle = b.len < 100 && (!b.track || (b.empty === true && b.speed < .3));
+    const each = ([x, y, z, colour, size]: Lamp, k: number) => { P.set(x, y, z).applyMatrix4(o3.matrix); lamp(P.x, P.y, P.z, colour, k, size); };
+    for (const l of list) {
+      const colour = l[3];
+      if (colour === BLUE) {
+        // The old boat has one lamp that turns; the others flash from side to side when they are after somebody. Bright enough at noon to be made out at 400 m, and no blinder at night.
+        const k = !law ? 0 : s.flags & 4 || s.look === 'grey' ? turning(s, v.t, s.flags & 4 ? .55 : 1.5, cam.x - b.x, cam.z - b.z) : flashing(v.t, l[2] > 0);
+        if (k > .02) each(l, k * (1.9 - .9 * night));
+      } else if (colour === TURNS) { const k = turning(s, v.t, .7, cam.x - b.x, cam.z - b.z); if (b.speed > .3 && k > .02) each(l, k * (1.2 - .4 * night)); }
+      else if (all) each(l, Math.max(night, .5) * all / 12);
+      else if (night >= .2 && !(colour === AMBER ? s.seed < .45 || b.empty : idle && s.seed > .3)) each(l, night);   // on some boats somebody has the deck lights on, and most boats in a dock are dark
     }
+    if (all) for (const l of STRINGS[s.look] ?? []) each(l, Math.max(night, .5) * all / 12);
   }
 
   function standing(s: Still, v: View, night: number) {
@@ -232,7 +278,7 @@ export function makeBoats(): BoatsPart {
       for (const b of v.boats) {
         const s = known.get(b) ?? meet(b);
         s.turn = turn;
-        if (s.id !== b.id || s.kind !== b.kind) dress(s);
+        if (s.id !== b.id || s.kind !== b.kind || s.paint !== (b.paint ?? '')) dress(s);
         boat(s, v, night);
       }
       if (seen.length !== v.boats.length) for (let i = seen.length - 1; i >= 0; i--) if (seen[i].turn !== turn) forget(i);

@@ -116,6 +116,12 @@ export class Bay {
     this.fit();
     this.racing = new Racing(this); this.law = new Law(this); this.acts = new Director(this, ACTS); this.docks = new Docks(this); this.week = new Week(this);
     this.strip = new Strip(this); this.shop = new Shop(this);
+    // His ski comes back as soon as there is money for it at home.
+    this.docks.there.push(d => {
+      if (d.key !== 'home' || save.marks.ski !== 'gone' || save.cash < 600) return;
+      delete save.marks.ski; const o = save.owes.ski; if (o) { o.left -= 600; o.missed = 0; }
+      this.pay(-600, 'Your ski is back'); this.fit();
+    });
   }
 
   get me(): Ski { return this.sim.me; }
@@ -148,7 +154,7 @@ export class Bay {
   play(f: Written, then?: (whole: boolean) => void) { return new Script(this).start(f, then); }
   /** Puts what he has chosen on his ski: the way of riding with his own changes to it, and what is bolted on. */
   fit() {
-    const s = this.save, plain = (FEELS as Record<string, Feel>)[s.feel] ?? FEEL, { class: c, feel } = build(s.fit, CLASS.stock, { ...plain, ...s.dials[s.feel] });
+    const s = this.save, plain = (FEELS as Record<string, Feel>)[s.feel] ?? FEEL, { class: c, feel } = build(s.fit, s.marks.ski === 'gone' ? CLASS.rental : CLASS.stock, { ...plain, ...s.dials[s.feel] });
     this.me.class = c; this.me.feel = feel;
   }
   // ---- going somewhere else ----

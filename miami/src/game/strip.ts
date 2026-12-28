@@ -17,7 +17,7 @@ const EACH = 6;                                 // ticks between two notes of a 
 const RUNS = 6;                                 // so many runs are remembered
 const WAITS = 30, LEAVES = 48;                  // from this near the pale ski waits on the line; from this far it is gone again
 const LONG = 12, WIDE = 10;                     // "on the line" is this far along the strip and this far to each side of it
-const BESIDE = 2;                               // the pale ski rides this far to his side
+const BESIDE = 1.6;                              // the pale ski rides this far to his side
 const SHOWN = 6.5;                              // seconds the card stays
 const IDLE: Controls = { steer: 0, throttle: 0, brake: 0, weight: 0 }, OPEN: Controls = { ...IDLE, throttle: 1 };
 

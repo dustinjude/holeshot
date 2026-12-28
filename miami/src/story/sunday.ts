@@ -10,13 +10,13 @@ import { type Play, type Script } from '../game/script.ts';
 import { type Beat } from './week.ts';
 
 /** Where people stand at his place: on the finger dock beside his berth, at the bench, and where a boat comes alongside. */
-const DOCK = { x: -85.2, y: 1.15, z: -111.6 }, BENCH = { x: -78.2, y: 1.1, z: -126.2 };
+const DOCK = { x: -84.3, y: 1.07, z: -110.9 }, BENCH = { x: -83.8, y: 1.07, z: -112 };
 const FROM: [number, number, number] = [-80.6, 1.5, -107.4];
 /** The camera looks up at somebody on the dock, from beside his ski. */
 const face = (s: Script, p: { x: number; y: number; z: number }, high = 1.25, glide = 1.4) => s.shot({ at: () => FROM, look: () => [p.x, p.y + high, p.z], fov: 34 }, glide);
 
 /** Out in the dark off his dock, where her one light is. */
-const OUT = { x: -250, z: 60 }, IDLE = { steer: 0, throttle: 0, brake: 0, weight: 0 };
+const OUT = { x: -300, z: -178 }, IDLE = { steer: 0, throttle: 0, brake: 0, weight: 0 };
 const this_board = (b: Bay, clock: string, under: string) => { b.week.board = { clock, under }; };
 
 export const SUNDAY: Beat[] = [
@@ -24,7 +24,7 @@ export const SUNDAY: Beat[] = [
     *play(s, b) {
       const rode = !['', 'no'].includes(b.deed('friday')), cook = s.person({ look: 'renan', ...BENCH, yaw: 2.1, pose: 'work' });
       yield* s.wake();
-      s.shot({ at: () => [-80.8, 1.9, -122.6], look: () => [cook.x, cook.y + 1, cook.z], fov: 40 }, 1.2);
+      s.shot({ at: () => FROM, look: () => [cook.x, cook.y + 1, cook.z], fov: 34 }, 1.2);
       yield* s.pause(1.3);
       // He has answered the phone, too: whatever impeller was lying on the bench is gone, and there is $60.
       const spare = ['wheel0', 'wheel-1', 'wheel1'].find(k => b.save.parts.includes(k) && !isOn(b.save.fit, k));
@@ -34,7 +34,7 @@ export const SUNDAY: Beat[] = [
       b.did('name', name, true);
       yield* s.scene({ still: '', lines: [name === 'told' ? 'r-boss' : 'r-liar'] });
       if (rode) yield* alongside(s, b);
-      s.shot({ at: () => [-80.8, 1.9, -122.6], look: () => [cook.x, cook.y + 1, cook.z], fov: 30 }, 1.2);
+      s.shot({ at: () => FROM, look: () => [cook.x, cook.y + 1, cook.z], fov: 30 }, 1.2);
       yield* s.pause(1.6);
       yield* s.scene({ still: '', lines: ['r-small'] });
       s.shot(null, 1);
@@ -73,10 +73,10 @@ export const SUNDAY: Beat[] = [
       const h = { x: -80.4, z: -111.4 }, m = new Mate(b.sim.world, b.ways, 1), me = b.me;
       m.gap = 2.6; m.ahead = -.4;
       yield* s.wake();
-      const her = s.ski(OUT.x, OUT.z, 2.5, 0, 'kesia-white', (k, dt) => go ? m.drive(k, me, b.sim.skis.map(v => v.craft as Ski), b.sim.traffic.boats, dt) : IDLE, 'hers');
+      const her = s.ski(OUT.x, OUT.z, .4, 0, 'kesia-white', (k, dt) => go ? m.drive(k, me, b.sim.skis.map(v => v.craft as Ski), b.sim.traffic.boats, dt) : IDLE, 'hers');
       let go = false;
       s.out('kesia', her);
-      s.shot({ at: () => [-88, 2.6, -119], look: () => [OUT.x, 1.2, OUT.z], fov: 26 }, 1.6);
+      s.shot({ at: () => [-92, 2.4, -104], look: () => [OUT.x, 6, OUT.z], fov: 24 }, 1.6);
       yield* s.pause(3.4);
       yield* s.tell(['k-morning']);
       yield* s.pause(.8);
