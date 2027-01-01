@@ -1,6 +1,6 @@
 # Pictures from words on this machine's processor, with one face kept the same from picture to picture.
 #   python worker.py <work folder> [how many at most]        reads <work>/queue/*.json, writes <work>/out/<name>.png, and stops when the queue is empty
-# A job: {name, prompt, w, h, seed, steps, [face: name of w/face-<name>.npy, hold: 0 to 1], [init, strength, mask]}. Linear layers run as 8-bit whole numbers, the rest in full precision.
+# A job: {name, prompt, w, h, seed, steps, [face: name of w/face-<name>.npy, hold: 0 to 1, after: steps before the face comes in], [init, strength, mask]}. Linear layers run as 8-bit whole numbers, the rest in full precision.
 import sys,json,os,time,math,gc,glob,warnings; warnings.filterwarnings('ignore')
 import torch,torch.nn as nn,numpy as np; from PIL import Image
 from safetensors.torch import load_file
@@ -67,6 +67,7 @@ for _ in range(MOST):
         if J.get('mask'): mk=torch.from_numpy(np.asarray(Image.open(J['mask']).convert('L').resize((w//8,h//8),Image.BILINEAR))).float()[None,None]/255
     x=nz()*S[0]+(0 if x0 is None else x0)
     for i in range(n):                                           # DPM++ SDE, two looks a step
+        HOLD[0]=float(J.get('hold',.6)) if J.get('face') and i>=J.get('after',0) else 0.   # the scene takes shape first, then the face comes in
         a,b=S[i],S[i+1]; d=eps0(x,a)
         if b==0: x=d
         else:
