@@ -12,6 +12,7 @@ export class ScenePanel {
   answer: string | null = null;
   on = false;
   private img = make('img', { alt: '', draggable: false });
+  private pic = '';
   private p = make('p', { role: 'status' });
   private asks = make('div', { className: 'asks off' });
   private more = make('i', { className: 'more' });
@@ -25,16 +26,20 @@ export class ScenePanel {
     this.el.append(this.img, make('div', { className: 'words' }, this.p, this.asks, this.more));
     this.el.addEventListener('click', e => { if (!(e.target as HTMLElement).closest('button')) this.next(); });
     this.img.addEventListener('load', () => this.img.classList.add('on'));
+    // No picture to be had: the bay is the picture, as where there is none.
+    this.img.addEventListener('error', () => { if (this.pic) { this.pic = ''; this.el.classList.add('live'); } });
   }
   /** The still covers everything: nothing behind it needs to be drawn. */
   get covers() { return this.on && this.since > .5 && this.img.classList.contains('on'); }
 
   open(s: Scene, still: string) {
     this.answer = null; this.on = true; this.since = 0; this.at = -1; this.lines = s.lines;
-    this.img.classList.remove('on'); this.el.classList.toggle('live', !still);
-    if (still) this.img.src = still; else this.img.removeAttribute('src');
-    // The drift begins afresh with every picture.
-    this.img.style.animation = 'none'; void this.img.offsetWidth; this.img.style.animation = '';
+    // The next part of the same scene keeps its picture as it is; a new one comes up out of the dark, and its drift begins afresh.
+    if (still !== this.pic || !this.img.classList.contains('on')) {
+      this.pic = still; this.img.classList.remove('on'); this.el.classList.toggle('live', !still);
+      if (still) this.img.src = still; else this.img.removeAttribute('src');
+      this.img.style.animation = 'none'; void this.img.offsetWidth; this.img.style.animation = '';
+    }
     this.p.replaceChildren(); this.more.classList.remove('on');
     this.asks.classList.add('off');
     this.asks.replaceChildren(...(s.asks ?? []).map(a => make('button', { disabled: !!a.off, on: { click: () => { if (this.last && this.answer === null) { this.hush(); this.answer = a.to; } } } },

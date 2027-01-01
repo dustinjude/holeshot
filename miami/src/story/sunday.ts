@@ -28,15 +28,15 @@ export const SUNDAY: Beat[] = [
       yield* s.pause(1.3);
       // He has answered the phone, too: whatever impeller was lying on the bench is gone, and there is $60.
       const spare = ['wheel0', 'wheel-1', 'wheel1'].find(k => b.save.parts.includes(k) && !isOn(b.save.fit, k));
-      yield* s.scene({ still: '', lines: ['r-eggs', ...(rode ? ['r-zero'] : []), ...(spare ? ['r-phone'] : [])] });
+      yield* s.scene({ still: 'renan-eggs', lines: ['r-eggs', ...(rode ? ['r-zero'] : []), ...(spare ? ['r-phone'] : [])] });
       if (spare) { b.save.parts = b.save.parts.filter(k => k !== spare); b.pay(60, 'For the spare impeller'); yield* s.pause(1.8); }
-      const name = yield* s.scene({ still: '', lines: ['r-who'], asks: [{ say: 'Kesia Monteiro', to: 'told' }, { say: 'Never met her', to: 'kept' }] });
+      const name = yield* s.scene({ still: 'renan-eggs', lines: ['r-who'], asks: [{ say: 'Kesia Monteiro', to: 'told' }, { say: 'Never met her', to: 'kept' }] });
       b.did('name', name, true);
-      yield* s.scene({ still: '', lines: [name === 'told' ? 'r-boss' : 'r-liar'] });
+      yield* s.scene({ still: 'renan-eggs', lines: [name === 'told' ? 'r-boss' : 'r-liar'] });
       if (rode) yield* alongside(s, b);
       s.shot({ at: () => FROM, look: () => [cook.x, cook.y + 1, cook.z], fov: 30 }, 1.2);
       yield* s.pause(1.6);
-      yield* s.scene({ still: '', lines: ['r-small'] });
+      yield* s.scene({ still: 'renan-small', lines: ['r-small'] });
       s.shot(null, 1);
       yield* s.pause(1.5);
       // What Linwood made of Friday goes by what he was given on Thursday.
@@ -61,9 +61,9 @@ export const SUNDAY: Beat[] = [
       }
       const her = s.person({ look: 'kesia', ...DOCK, yaw: 0, pose: 'stand' }); s.out('kesia', her);
       face(s, her); yield* s.pause(1.2);
-      const a = yield* s.scene({ still: '', lines: ['k-sheet', 'k-five'], asks: [{ say: 'I have the money', to: 'money' }, { say: "Then don't come", to: 'dont' }, { say: 'Stay', to: 'stay' }] });
+      const a = yield* s.scene({ still: 'kesia-sheet', lines: ['k-sheet', 'k-five'], asks: [{ say: 'I have the money', to: 'money' }, { say: "Then don't come", to: 'dont' }, { say: 'Stay', to: 'stay' }] });
       b.did('sheet', a, true);
-      yield* s.scene({ still: '', lines: [a === 'money' ? 'k-know' : a === 'dont' ? 'k-nice' : b.deed('ring') === 'old' ? 'k-let' : 'k-ask', 'k-moving'] });
+      yield* s.scene({ still: 'kesia-sheet', lines: [a === 'money' ? 'k-know' : a === 'dont' ? 'k-nice' : b.deed('ring') === 'old' ? 'k-let' : 'k-ask', 'k-moving'] });
       yield* s.pause(1);
     } },
 
@@ -121,8 +121,8 @@ function* alongside(s: Script, b: Bay): Play {
   boat.b.paint = 'tow'; s.out('philomene', her); s.play('diesel', () => boat.b, .8);
   s.shot({ at: () => [-84.6, 2.3, -109.4], look: () => [boat.b.x, boat.b.y + 1.9, boat.b.z], fov: 34 }, 1.4);
   yield* s.pause(1.6); b.meet('philomene');
-  const a = yield* s.scene({ still: '', lines: ['p-say'], asks: [{ say: 'It was drifting', to: 'hers' }, { say: 'We left it like that', to: 'his' }] });
+  const a = yield* s.scene({ still: 'philomene-line', lines: ['p-say'], asks: [{ say: 'It was drifting', to: 'hers' }, { say: 'We left it like that', to: 'his' }] });
   b.did('boat', a, true);
-  yield* s.scene({ still: '', lines: a === 'hers' ? ['p-bon', 'p-free'] : ['p-all'] });
+  yield* s.scene({ still: 'philomene-line', lines: a === 'hers' ? ['p-bon', 'p-free'] : ['p-all'] });
   yield* s.pause(.6);
 }

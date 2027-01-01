@@ -95,8 +95,8 @@ export const SATURDAY: Beat[] = [
       const man = s.person({ look: 'linwood', x: -85.2, y: 1.15, z: -111.6, yaw: 0, pose: 'sit' });
       s.shot({ at: () => [-80.6, 1.5, -107.4], look: () => [man.x, man.y + .8, man.z], fov: 34 }, 0);
       yield* s.pause(1.2);
-      const a = yield* s.scene({ still: '', lines: ['l-paid'], asks: [{ say: "I'll fix it now", to: 'fix' }, { say: 'It was to slow you down', to: 'slow' }] });
-      yield* s.scene({ still: '', lines: [a === 'fix' ? 'l-somebody' : 'l-did'] });
+      const a = yield* s.scene({ still: 'linwood-blanket', lines: ['l-paid'], asks: [{ say: "I'll fix it now", to: 'fix' }, { say: 'It was to slow you down', to: 'slow' }] });
+      yield* s.scene({ still: 'linwood-blanket', lines: [a === 'fix' ? 'l-somebody' : 'l-did'] });
       b.did('blanket', a, true);
       yield* s.pause(1.6);
     } },

@@ -86,10 +86,10 @@ export const THURSDAY: Beat[] = [
       // From the water side, a little below him, with his boat behind.
       s.shot({ at: () => [-80.6, 1.5, -107.4], look: () => [man.x, man.y + 1.25, man.z], fov: 34 }, 1.6);
       yield* s.pause(1.7);
-      const a = yield* s.scene({ still: '', lines: ['l-screams', chase === 'caught' ? 'l-caught' : chase === 'stopped' ? 'l-asked' : 'l-away', 'l-ring'], asks: [
+      const a = yield* s.scene({ still: 'linwood-pump', lines: ['l-screams', chase === 'caught' ? 'l-caught' : chase === 'stopped' ? 'l-asked' : 'l-away', 'l-ring'], asks: [
         { say: 'Put a new ring in it', to: 'new' }, { say: 'Clean the old one, say it is new', to: 'old' }, { say: 'Take it to the county', to: 'county' }] });
       if (a !== 'county') { yield* s.pause(.4); s.play('ratchet'); yield* s.pause(1.6); s.play('ratchet'); yield* s.pause(1.4); }
-      yield* s.scene({ still: '', lines: [a === 'new' ? 'l-new' : a === 'old' ? 'l-old' : 'l-oar'] });
+      yield* s.scene({ still: 'linwood-pump', lines: [a === 'new' ? 'l-new' : a === 'old' ? 'l-old' : 'l-oar'] });
       // Of the 250 a new ring costs 180; the old one costs nothing but what comes of it.
       if (a !== 'county') b.pay(a === 'new' ? 70 : 250, a === 'new' ? 'Linwood paid 250, the ring was 180' : 'Linwood paid for a new ring');
       b.did('ring', a, true);

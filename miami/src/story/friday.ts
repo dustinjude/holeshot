@@ -53,12 +53,12 @@ export const FRIDAY: Beat[] = [
       const said = new Set<string>();
       let lines = ['k-white', 'k-empty'], a = '';
       for (;;) {
-        a = yield* s.scene({ still: '', lines, asks: [
+        a = yield* s.scene({ still: 'kesia-white', lines, asks: [
           { say: "I'm in", to: 'in' }, { say: 'There are shoes here', to: 'shoes' }, { say: 'He owes me money', to: 'owes' }, { say: 'Not me', to: 'no' }].filter(q => !said.has(q.to)) });
         if (a !== 'shoes' && a !== 'owes') break;
         said.add(a); lines = [a === 'shoes' ? 'k-shoes' : 'k-feel'];
       }
-      if (a === 'no') yield* s.scene({ still: '', lines: ['k-slower'] });
+      if (a === 'no') yield* s.scene({ still: 'kesia-white', lines: ['k-slower'] });
       if (said.has('shoes')) b.did('shoes', 'said', true);
       b.did('friday', a === 'no' ? 'no' : said.size ? 'asked' : 'once', true);
       s.shot(null, 1.1); b.held = 0;
@@ -75,12 +75,12 @@ export const FRIDAY: Beat[] = [
         s.shot({ at: () => [-80.6, 1.5, -107.4], look: () => [her.x, her.y + .8, her.z], fov: 34 }, 0);
         yield* s.pause(.8);
         const shoes = b.deed('shoes') === 'said';
-        yield* s.scene({ still: '', lines: ['k-fee'], asks: [shoes ? { say: 'I said shoes', to: 'x' } : { say: 'You said it was empty', to: 'x' }] });
-        yield* s.scene({ still: '', lines: [shoes ? 'k-heard' : 'k-thirty', 'k-forks'] });
+        yield* s.scene({ still: 'kesia-cake', lines: ['k-fee'], asks: [shoes ? { say: 'I said shoes', to: 'x' } : { say: 'You said it was empty', to: 'x' }] });
+        yield* s.scene({ still: 'kesia-cake', lines: [shoes ? 'k-heard' : 'k-thirty', 'k-forks'] });
         yield* s.pause(1.2);
-        yield* s.scene({ still: '', lines: ['k-lock'], asks: [{ say: 'And you left it?', to: 'x' }] });
+        yield* s.scene({ still: 'kesia-cake', lines: ['k-lock'], asks: [{ say: 'And you left it?', to: 'x' }] });
         const short = b.save.cash < ENTRY;
-        yield* s.scene({ still: '', lines: ['k-working', b.deed('friday') === 'once' ? 'k-noticed' : 'k-thought', ...(short ? ['k-fifty'] : [])] });
+        yield* s.scene({ still: 'kesia-cake', lines: ['k-working', b.deed('friday') === 'once' ? 'k-noticed' : 'k-thought', ...(short ? ['k-fifty'] : [])] });
         s.shot(null, .8);
         if (short) { b.pay(150, 'From Kesia'); yield* s.pause(2.2); }
       } else yield* s.pause(1.5);
