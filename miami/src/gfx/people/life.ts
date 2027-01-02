@@ -139,6 +139,7 @@ export class Life {
         if (does === 'wave') this.wave(p, a);
         else if (does === 'cheer') this.cheer(p);
         else if (does === 'work') this.work(p);
+        else if (does === 'steer') this.steer(p);
       }
       this.settle(p);
       this.within(p);
@@ -232,7 +233,7 @@ export class Life {
   // He turns to face the way he should, or him, by stepping round: a foot is lifted when the body has turned away over it.
   private steps(a: Around, dt: number) {
     const him = wrapPi(a.him - a.yaw),
-      turns = this.does === 'wave' || this.does === 'cheer' ? 1 : this.does === 'work' ? 0 : smooth(9, 5, a.far) * this.care,
+      turns = this.does === 'wave' || this.does === 'cheer' ? 1 : this.does === 'work' || this.does === 'steer' ? 0 : smooth(9, 5, a.far) * this.care,
       want = a.yaw + (Math.abs(him) > 0.7 ? (him - 0.7 * Math.sign(him)) * turns : 0),
       off = wrapPi(want - this.yaw);
     if (this.fresh) {
@@ -481,6 +482,27 @@ export class Life {
     H.q.slerp(q, k);
     H.open = mix(H.open, open, k);
     p.elbow[s].lerp(v, k);
+  }
+
+  // At the wheel: his eyes are on the water ahead, his hands give a little this way and that, and now and then he looks over at whoever comes near.
+  private steer(p: Pose) {
+    const T = this.t,
+      turn = 0.16 * Math.sin(T * 0.83) + 0.1 * Math.sin(T * 1.9 + this.seed * 9) + 0.05 * Math.sin(T * 4.3),
+      c = Math.sin(T * 1.3);
+    p.chestQ.multiply(q.setFromAxisAngle(Z, -0.07)).multiply(q.setFromAxisAngle(X, 0.25 * turn));
+    this.head(p, mix(0.22 * Math.sin(T * 0.37) + 0.1 * c, this.gaze.x, this.care), mix(0.04 + 0.03 * c, this.nod.x, this.care), 0.1 * turn);
+    p.shrug = 0.1;
+    for (let s = 0; s < 2; s++) {
+      const m = s ? 1 : -1,
+        H = p.hand[s],
+        a = turn + (s ? -0.25 : 0.25), // the hands lie a little over the middle of the wheel
+        y = -m * Math.sin(a),
+        z = m * Math.cos(a);
+      H.p.set(p.hip.x + 0.37 - 0.3 * y * 0.19, p.hip.y + 0.09 + 0.19 * y, p.hip.z + 0.19 * z);
+      handTurn(H.q, !!s, v.set(0.86, 0.42, -0.3 * m), w.set(-0.25, 0.9, 0.35 * m));
+      H.open = 0.18;
+      p.elbow[s].set(-0.35, -0.75, 0.75 * m);
+    }
   }
 
   // Both hands at something waist high: they work in spells, stop, and begin again; his eyes are on them, and now and then on whoever comes near.

@@ -4,6 +4,7 @@ import os, sys
 import bpy
 import numpy as np
 from mathutils.kdtree import KDTree
+from people import BODIES
 
 W = sys.argv[1]
 FACE = (0.655, 0.33, 0.96, 0.635)  # the front of the head in the skin's layout, as in cloth.py
@@ -14,23 +15,31 @@ SIZE = {
     "far": {0: 116, 1: 40, 2: 74, 3: 56, 4: 20, 5: 26, 6: 0},
     "shade": {0: 44, 1: 20, 2: 38, 3: 34, 4: 12, 5: 10, 6: 0},
 }
+# The four of the story are looked at from close by, and never more than two of them at once.
+OWN = {
+    "near": {0: 6400, 1: 2600, 2: 2600, 3: 1100, 4: 300, 5: 400, 6: 1200, 7: 200},
+    "mid": {0: 1500, 1: 420, 2: 420, 3: 200, 4: 60, 5: 130, 6: 260, 7: 0},
+    "far": {0: 260, 1: 80, 2: 110, 3: 64, 4: 20, 5: 26, 6: 0},
+    "shade": SIZE["shade"],
+}
 
 
 def cut(P, F, UV, keep, n):
-    """collapses edges until n triangles are left, last where `keep` is near 1; the picture coordinates go along"""
+    """collapses edges until n triangles are left, last where `keep` is near 1 and never where it is 1; the picture coordinates go along"""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     me = bpy.data.meshes.new("m")
     me.from_pydata([(p[0], -p[2], p[1]) for p in P], [], [tuple(map(int, f)) for f in F])
     lay = me.uv_layers.new(name="uv")
     lay.data.foreach_set("uv", np.asarray(UV, np.float32).reshape(-1))
     me.update()
+    n += int((keep[F] >= 1).any(1).sum())  # what is not to be touched comes on top
     o = bpy.data.objects.new("m", me)
     bpy.context.scene.collection.objects.link(o)
     bpy.context.view_layer.objects.active = o
     o.select_set(True)
     if n < len(F):
         g = o.vertex_groups.new(name="cut")
-        for i, x in enumerate(1 - np.clip(keep, 0, 0.99)):
+        for i, x in enumerate(np.where(keep >= 1, 0, 1 - np.clip(keep, 0, 0.99))):  # the cutting leaves alone what weighs nothing
             g.add([i], float(x), "REPLACE")
         m = o.modifiers.new("d", "DECIMATE")
         m.ratio = n / len(F)
@@ -178,7 +187,7 @@ def flat_ears(P, uv, w):
     return P
 
 
-def zones(uv, w, hand):
+def zones(uv, w, hand, own=False):
     """How closely the skin keeps its shape, 0 to 1. The cutting takes the edge with the smallest length times this, so twice as much means triangles half as long. Fine round
     mouth, nose and eyes and on the hands, close enough at elbows and knees to bend, wide everywhere else. `uv` is the place in the skin's own layout, `w` the bones,
     `hand` how much hands get."""
@@ -190,6 +199,7 @@ def zones(uv, w, hand):
     k = np.where(w[:, 5] > 0.6, 0.16, k)  # under the hair
     k = np.where(face, 0.6, k)
     ear = (1.0 if hand > 0.4 else 0.5) * np.clip(1.6 - np.hypot((a - 0.64) / 0.09, (b - 0.44) / 0.07), 0, 1) * (w[:, 5] > 0.6)
+    k = np.where((w[:, 5] > 0.6) & own & (a > 0.3), np.maximum(k, 0.34), k)  # jaw and temples of those who have a face of their own
     k = np.maximum(k, 0.6 * ear)
     soft = lambda d: np.clip(1.6 - d, 0, 1)
     # close up the lips and the eyes have a shape of their own; from further off they are only in the picture, and their creases would be a heap of splinters
@@ -200,15 +210,16 @@ def zones(uv, w, hand):
     k = np.where(face, k + 0.38 * fine, k)
     joint = 4 * np.maximum.reduce([w[:, 7] * w[:, 8], w[:, 14] * w[:, 15], 0.8 * w[:, 20] * w[:, 21], 0.8 * w[:, 24] * w[:, 25], w[:, 8] * w[:, 9], w[:, 15] * w[:, 16]])
     k = np.maximum(k, k + (0.16 + 0.2 * ~legs) * np.clip(joint * 1.4, 0, 1))
-    return np.maximum(k, hand * np.clip(w[:, HANDS].sum(1) * 1.2 + 0.8 * w[:, TIPS].sum(1), 0, 1.8))
+    k = np.maximum(k, hand * np.clip(w[:, HANDS].sum(1) * 1.2 + 0.8 * w[:, TIPS].sum(1), 0, 1.8))
+    return np.where(own & (ear > 0), 1.0, np.minimum(k, 0.99))  # an ear is all folds: it stays as it is
 
 
-for name in sys.argv[2].split(",") if len(sys.argv) > 2 else sorted(f[:-4] for f in os.listdir(W) if f.endswith(".npz") and "-" not in f):
+for name in sys.argv[2].split(",") if len(sys.argv) > 2 else [n for n in BODIES if os.path.exists(os.path.join(W, n + ".npz"))]:
     D = np.load(os.path.join(W, name + ".npz"), allow_pickle=True)
     ball = next(p for p in D["parts"] if p["name"] == "eyes")
     eyes = ball["P"][sorted({i for f in ball["F"] for i in f})]
     out = {}
-    for level, size in SIZE.items():
+    for level, size in (OWN if "like" in BODIES[name] else SIZE).items():
         got = []
         for part in D["parts"]:
             if part["name"] == ("hair-plain" if level == "near" else "hair"):
@@ -237,7 +248,7 @@ for name in sys.argv[2].split(",") if len(sys.argv) > 2 else sorted(f[:-4] for f
                 if k == 0:
                     place = np.zeros((len(P), 2))
                     place[ix.reshape(-1)] = u.reshape(-1, 2)
-                    keep = zones(place, w, 0.5 if level == "near" else 0.44)
+                    keep = zones(place, w, 0.5 if level == "near" else 0.44, level == "near" and "like" in BODIES[name])
                     if level != "near":
                         P = flat_ears(P, place, w)
                 elif k == 1:  # the crown is what stands out against the sky
@@ -247,7 +258,9 @@ for name in sys.argv[2].split(",") if len(sys.argv) > 2 else sorted(f[:-4] for f
                     f, u = mend(q, f, u, facing(P, ix, q))
                 if k == 1:
                     f, u = crumbs(f, u)
-                got.append(dict(part=part["name"], pic=part["pic"], kind=int(k), P=q, F=f, UV=u))
+                whole = {tuple(p) for p in np.round(P[keep >= 1] * 1e4).astype(int)}  # ears that were left as they are
+                ear = np.array([tuple(p) in whole for p in np.round(q * 1e4).astype(int)], bool)
+                got.append(dict(part=part["name"], pic=part["pic"], kind=int(k), P=q, F=f, UV=u, ear=ear))
         out[level] = np.array(got, object)
     np.savez(os.path.join(W, name + "-lod.npz"), **out)
     print(name, {l: sum(len(g["F"]) for g in out[l]) for l in out}, flush=True)

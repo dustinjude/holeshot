@@ -12,7 +12,7 @@ from people import BODIES
 SIZE = (85, 100)  # dots across and up for each face
 WIDE = 1.25  # how far round the head it goes to either side, in radians
 MORE = 4  # drawn this much larger, then shrunk
-ORDER = list(BODIES)
+ORDER = [n for n in BODIES if "like" not in BODIES[n]]  # the four of the story have theirs in a picture of their own (cast.py)
 
 
 def front(name):

@@ -118,6 +118,17 @@ A single instanced mesh of thousands of detailed things with culling off is the 
 Pictures as WebP or JPEG (PNG only where exact), sizes in powers of two. No AVIF, HEIC or M4A. Models as `.glb` (meshopt compression is fine: `MeshoptDecoder` from three/addons). iPhones cannot filter 32-bit float textures: use half floats.
 Loops in shaders need fixed bounds. Do not read pixels back during play.
 
+### People with a face of their own
+
+Kesia, Linwood, Philomène and Renan (Dustin picked each from three pictures) have heads shaped after those pictures, and their face and hair in `public/people/cast.webp`. Everybody else shares
+`folk.webp`. `tools/people/make.sh` makes all of it and says which file does what. To add somebody: a picture Dustin has chosen, then the same face from straight ahead in even light with the mouth shut
+and no glasses (`tools/stills`), saved as `art/faces/front/<name>.jpg`; a body in `people.py` with `like`, colours in `src/gfx/people/cast.json`, the name in `CAST` in `cast.py`, and how the hair
+lies in `LIES` there. Look at the result from the front, the side and the corner in all four hours: `lab/figure.html?show=looks&look=<name>&n=1&from=side&far=.8&high=1.6&up=1.6&fov=24`.
+
+- Their mouths and eyes do not move. Whoever talks is shown as a picture (`art/`), and the body is for when he is seen on a dock or a boat.
+- Whoever steers a boat has the pose `steer`; `work` is for hands on something low. Everybody near looks into the eye of the camera, not at the ski.
+- `cast.webp` has room for these four. A fifth needs the layout in `cast.py` (`spot`, `crown`, `SUIT`) changed.
+
 ## Trying things
 
 - Types: `npx tsc -p miami/tsconfig.json --noEmit` from the repo root. Someone else's half-finished file can show errors: only yours count.

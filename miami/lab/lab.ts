@@ -5,6 +5,7 @@
 //   life=1                 the bay's everyday traffic as well
 //   rivals=3               that many riders alongside, holding the same line
 //   view=ahead,up,right,fov   a still camera at that offset from the ski (up is above the sea), looking at it; `look=ahead,up,right` looks at that spot instead
+//   by=boat                `view` and `look` are measured from the nearest boat, not from the ski: to see who is on it
 //   course=downtown       the buoys and the start line of that course
 //   density=2 frames=8 samples=4
 import { App, THREE, type Make } from '../src/game/app.ts';
@@ -41,6 +42,6 @@ export const PARTS: Record<string, () => Promise<Make>> = {
     steer(); a.tick(); a.chase.update(a.stage.cam, a.me, 1 / 60, a.sea); if (i < n - 90) a.view.shocks.length = 0;
     a.view.t = a.t; a.view.dt = 1 / 60; (a.stage.part('water') as any)?.wakes?.follow?.(a.view); // nothing is drawn yet, but the water has to know where the skis went
   }
-  const three = (k: string) => q.get(k)?.split(',').map(Number), see = three('view'), to = three('look'), real = a.chase.update.bind(a.chase); if (see) a.chase.update = (cam, m, dt, s) => { real(cam, m, dt, s); if (!cam) return; const C = Math.cos(m.yaw), S = Math.sin(m.yaw), put = (v: number[]) => new THREE.Vector3(m.x + C * v[0] - S * v[2], v[1], m.z + S * v[0] + C * v[2]); cam.position.copy(put(see)); cam.up.set(0, 1, 0); cam.lookAt(to ? put(to) : new THREE.Vector3(m.x, m.y + .4, m.z)); cam.fov = see[3] ?? 50; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); };
+  const three = (k: string) => q.get(k)?.split(',').map(Number), see = three('view'), to = three('look'), real = a.chase.update.bind(a.chase); if (see) a.chase.update = (cam, m, dt, s) => { real(cam, m, dt, s); if (!cam) return; const near = (d: number, b: { x: number; z: number }) => Math.hypot(b.x - m.x, b.z - m.z) - d, o = q.has('by') ? a.boats.reduce((p, b) => near(0, b) < near(0, p) ? b : p) : m, C = Math.cos(o.yaw), S = Math.sin(o.yaw), put = (v: number[]) => new THREE.Vector3(o.x + C * v[0] - S * v[2], v[1], o.z + S * v[0] + C * v[2]); cam.position.copy(put(see)); cam.up.set(0, 1, 0); cam.lookAt(to ? put(to) : new THREE.Vector3(m.x, m.y + .4, m.z)); cam.fov = see[3] ?? 50; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); };
   const frames = num('frames', 8), t0 = performance.now(); for (let i = 0; i < frames; i++) { if (i) { steer(); a.tick(); } a.draw(1 / 60); } const px = new Uint8Array(4), gl = a.stage.r.getContext(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const m = a.me; document.title = 'done'; (window as any).done = { ms: Math.round((performance.now() - t0) / frames), ...a.stage.cost(), x: +m.x.toFixed(1), z: +m.z.toFixed(1), mph: +(m.speed / .44704).toFixed(1), air: +m.air.toFixed(2) };
 })().catch(e => { (window as any).fail = String(e?.stack ?? e); });

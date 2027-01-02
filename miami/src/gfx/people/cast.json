@@ -1,0 +1,6 @@
+{
+  "kesia": { "skin": "#a87c5c", "hair": "#0d0b0b", "top": "#d8a51c", "trousers": "#16181d", "shoes": "#1c1c1e", "gold": "#c99a3a", "inner": "#16181d" },
+  "linwood": { "skin": "#6a4a37", "hair": "#55514d", "top": "#9a8a6c", "trousers": "#33373f", "shoes": "#2a211b", "gold": "#c99a3a", "inner": "#33373f" },
+  "philomene": { "skin": "#765440", "hair": "#7f7c7a", "top": "#1b2740", "trousers": "#23262d", "shoes": "#1c1c1e", "gold": "#b98e48", "inner": "#dcd8cd" },
+  "renan": { "skin": "#b08667", "hair": "#1c1410", "top": "#dcdad4", "trousers": "#57493a", "shoes": "#6b4a30", "gold": "#c99a3a", "inner": "#57493a" }
+}

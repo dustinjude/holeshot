@@ -8,6 +8,7 @@ import faces, form, rays
 from cloth import FACE, tile
 from export import write
 from people import BODIES
+import cast
 
 W, OUT = sys.argv[1], sys.argv[2]
 NAMES = sys.argv[3].split(",") if len(sys.argv) > 3 else list(BODIES)
@@ -25,6 +26,8 @@ def picture(g, body):
     uv, pic = np.asarray(g["UV"], float), g["pic"]
     if pic == "eyes":
         return uv
+    if pic == "male_casualsuit05":
+        return np.clip(uv, 0.002, 0.998) * cast.SUIT[2:] + cast.SUIT[:2]
     if pic == "skin":
         x0, y0, x1, y1 = FACE
         uv = (uv - [x0, y0]) / [x1 - x0, y1 - y0]
@@ -38,6 +41,14 @@ def picture(g, body):
         t = t or (0, 0, 1, 1)
     out = np.clip(uv, 0.002, 0.998) * t[2:] + t[:2]
     return np.where(ok[:, None, None], out, PLAIN)
+
+
+def locks(P, f, h, body):
+    """picture coordinates of the hair of the four (cast.py)"""
+    u, v, _ = cast.comb(P, h)
+    u, t = u[f], cast.crown(body)
+    u = np.where((np.ptp(u, 1) > 0.5)[:, None] & (u < 0.5), 1.0, u)  # across the back of the head, where the picture begins and ends
+    return np.clip(np.stack([u, v[f]], -1), 0.008, 0.992) * t[2:] + t[:2]
 
 
 def mouth(g, f):
@@ -54,9 +65,10 @@ def before(P, f, h, body):
     u, v, _ = faces.unroll(P, h)
     u, v = u[f], v[f]
     ok = (abs(u - 0.5) < 0.95).all(1) & (np.ptp(u, 1) < 0.8) & (P[f][..., 0] > h[0] - 0.02).all(1) & (v > -0.2).any(1)
-    t = faces.front(body)
+    own = "like" in BODIES[body]
+    t = cast.spot(body) if own else faces.front(body)
     out = np.clip(np.stack([u, v], -1), 0.012, 0.988) * t[2:] + t[:2]
-    return np.where(ok[:, None, None], out, PLAIN)
+    return np.where(ok[:, None, None], out, [t[0] + 0.004, t[1] + 0.004] if own else PLAIN)
 
 
 def face_again(g, part):
@@ -81,7 +93,7 @@ def face_again(g, part):
         near = np.argsort(np.minimum.reduce([((q - p) ** 2).sum(1) for q in (A, B, C, (A + B + C) / 3)]))[:24]
         best = (9.0, None)
         for i in near:
-            d, w = nearest_on(p, A[i], B[i], C[i])
+            d, w = form.nearest_on(p, A[i], B[i], C[i])
             if d < best[0]:
                 best = (d, w @ uv[i])
         if best[0] < 0.012:
@@ -92,26 +104,6 @@ def face_again(g, part):
             if q is not None and abs(q - out[i, k]).max() < 0.05:
                 out[i, k] = q
     return out
-
-
-def nearest_on(p, a, b, c):
-    """the spot of a triangle that is nearest to p: how far, and the shares of its three corners"""
-    best = (9.0, None)
-    u, v, w = b - a, c - a, p - a
-    g = np.array([[u @ u, u @ v], [u @ v, v @ v]])
-    if abs(np.linalg.det(g)) > 1e-16:
-        s, t = np.linalg.solve(g, [w @ u, w @ v])
-        if s >= 0 and t >= 0 and s + t <= 1:
-            return float(np.linalg.norm(w - s * u - t * v)), np.array([1 - s - t, s, t])
-    for i, (x, y) in enumerate(((a, b), (b, c), (c, a))):
-        e = y - x
-        t = np.clip((p - x) @ e / max(e @ e, 1e-12), 0, 1)
-        d = float(np.linalg.norm(p - x - t * e))
-        if d < best[0]:
-            k = np.zeros(3)
-            k[i], k[(i + 1) % 3] = 1 - t, t
-            best = (d, k)
-    return best
 
 
 def tri(F):
@@ -290,7 +282,7 @@ for name in NAMES:
         lips = []  # how near every corner is to a mouth that is only paint
         for g in L[level]:
             f = g["F"]
-            if g["pic"] == "skin" and level == "near":
+            if g["pic"] == "skin" and level == "near" and "like" not in BODIES[name]:
                 g["UV"] = face_again(g, next(p for p in D["parts"] if p["name"] == "skin"))
             P.append(g["P"]), F.append(f + n)
             n += len(g["P"])
@@ -313,16 +305,20 @@ for name in NAMES:
                 P[-1] = P[-1] - a * (deep * k)[:, None]
             lips.append(mouth(g, f) if level == "near" and g["kind"] == 0 else np.zeros(len(a)))
             mask = np.full(len(a), float(g["pic"] in ("shoes02", "shoes05"))) if g["kind"] == 4 else pits(g["P"], b, S) if g["kind"] == 2 else b[:, 28]
-            C.append(np.stack([np.full(len(a), g["kind"] * 32 / 255.0), np.ones(len(a)), mask, np.ones(len(a))], 1))
+            # the last number says which of the two pictures the place in it is meant for: 0 is that of the four (cast.py)
+            own = "like" in BODIES[name] and g["kind"] in (0, 1, 7) or g["pic"] == "male_casualsuit05"
+            C.append(np.stack([np.full(len(a), g["kind"] * 32 / 255.0), np.ones(len(a)), mask, np.full(len(a), 0.0 if own else 1.0)], 1))
             if level == "shade":
                 T.append(np.broadcast_to(PLAIN, (len(f), 3, 2)))
-            elif g["pic"] == "skin" and level != "near":
-                T.append(before(g["P"], f, faces.head(eyes), name))
+            elif g["kind"] == 1 and "like" in BODIES[name]:
+                T.append(locks(g["P"], f, cast.head(eyes), name))
+            elif g["pic"] in ("skin", "eyes") and (level != "near" or "like" in BODIES[name]) and (g["pic"] == "skin" or "like" in BODIES[name]):
+                T.append(before(g["P"], f, (cast if "like" in BODIES[name] else faces).head(eyes), name))
             else:
                 T.append(picture(g, name))
                 m = (lips[-1][f] > 0).all(1)
                 if m.any():  # the lips are folds that a few corners cannot follow: seen from in front they are simply painted
-                    T[-1][m] = before(g["P"], f, faces.head(eyes), name)[m]
+                    T[-1][m] = before(g["P"], f, (cast if "like" in BODIES[name] else faces).head(eyes), name)[m]
         if level != "shade":
             gap = 0.002 if level == "near" else 0.004
             for low, tops in ((3, (2,)), (0, (3, 2, 1))):  # trousers under the shirt, skin under everything
@@ -330,7 +326,10 @@ for name in NAMES:
                     for j, o in enumerate(L[level]):
                         if g["kind"] == low and o["kind"] in tops:
                             whole = full[(o["part"], o["kind"])].tri
+                            was = P[i]
                             P[i] = tuck(P[i], N[i], g["F"], P[j][o["F"]], whole, gap)
+                            if o["kind"] == 1 and "like" in BODIES[name]:  # an ear goes through the hair over it
+                                P[i] = np.where(g["ear"][:, None], was, P[i])
                             if o["kind"] == 1 and not cropped:
                                 P[i] = comb(P[i], g["F"], eyes, P[j][o["F"]], whole, full[(g["part"], 0)].tri, gap)
         P, N, F, C, B, T = np.concatenate(P), np.concatenate(N), np.concatenate(F), np.concatenate(C), np.concatenate(B), np.concatenate(T)
@@ -347,7 +346,7 @@ for name in NAMES:
             # A face has small hollows that a few corners cannot follow: there the shade is evened out and never deep, and in the simpler levels it is in the picture. On a shirt
             # single dark corners, where two pieces of it lie on each other, go the same way.
             skin, shirt = (C[:, 0] < 0.05) & (B[:, 5] > 0.5), abs(C[:, 0] - 2 * 32 / 255.0) < 0.01
-            for part, near, least in ((skin, 9, 0.62 if level == "near" else 0.8), (shirt, 13, 0.3)):
+            for part, near, least in ((skin, 9, 0.62 if level == "near" else 0.8), (shirt, 13, 0.6 if "like" in BODIES[name] else 0.3)):
                 d, i = cKDTree(P[part]).query(P[part], k=near)
                 v = np.median(C[part, 1][i], 1)
                 if part is skin:  # and what the fringe shades runs out softly

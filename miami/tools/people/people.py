@@ -75,6 +75,41 @@ BODIES = {
         shape=dict(sex="male", old=0.35, muscle=0.6, weight=0.56, race=(0.4, 0.1, 0.5)),
         wear=[dict(name="male_casualsuit01", sleeve=0.75), dict(name="shoes03", kind=4)],
     ),
+    # The four of the story, each with a face of their own: `like` is the portrait the head is shaped after (likeness.py).
+    "kesia": dict(
+        tall=1.69,
+        hair=dict(top=0.009, side=0.007, front=0.001, bun=0.034, wave=0.015, full=0.022),
+        glasses=False,
+        like="kesia",
+        hoops=0.026,
+        shape=dict(sex="female", old=0.1, muscle=0.6, weight=0.46, race=(0.4, 0.15, 0.45)),
+        wear=[dict(name="male_casualsuit05", inner=3), dict(name="shoes03", kind=4)],
+    ),
+    "linwood": dict(
+        tall=1.80,
+        hair=dict(top=0.007, side=0.0045, high=0.014, wave=0.015, full=0.03),
+        glasses=False,
+        like="linwood",
+        shape=dict(sex="male", old=0.48, muscle=0.55, weight=0.6, race=(0.9, 0, 0.1)),
+        wear=[dict(name="male_casualsuit01", sleeve=1.3), dict(name="shoes03", kind=4)],
+    ),
+    "philomene": dict(
+        tall=1.66,
+        hair=dict(top=0.038, side=0.027, front=-0.010, wave=0.07, full=0.07, over_ears=0.006),
+        glasses="wire",
+        like="philomene",
+        hoops=0.009,
+        shape=dict(sex="female", old=0.5, muscle=0.5, weight=0.68, race=(0.9, 0, 0.1)),
+        wear=[dict(name="male_casualsuit05", inner=5), dict(name="shoes03", kind=4)],
+    ),
+    "renan": dict(
+        tall=1.82,
+        hair=dict(top=0.018, side=0.012, front=0.008, wave=0.13, full=0.04),
+        glasses=False,
+        like="renan",
+        shape=dict(sex="male", old=0.12, muscle=0.62, weight=0.48, race=(0.1, 0.05, 0.85)),
+        wear=[dict(name="male_casualsuit03", sleeve=1.25), dict(name="shoes01", kind=4)],
+    ),
 }
 # Nobody looks grim: the corners of the mouth a little up and the brows not drawn down. Guests are out to enjoy themselves.
 def mood(name):

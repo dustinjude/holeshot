@@ -38,7 +38,7 @@ export interface Boat { law?: boolean }
 export interface Boat { dark?: boolean; lit?: boolean; empty?: boolean; paint?: string }
 
 /** What somebody is doing who is not riding. */
-export type Pose = 'stand' | 'wave' | 'cheer' | 'swim' | 'sit' | 'walk' | 'work';
+export type Pose = 'stand' | 'wave' | 'cheer' | 'swim' | 'sit' | 'walk' | 'work' | 'steer';
 /** Somebody on a deck, on a dock, on foot or in the water. `look`: a name in LOOKS, or a kind of person the crowd has (gfx/people.ts). With `on` the place is measured from that boat or ski: x toward its bow, z to its right, y over the water line. */
 export interface Person { look: string; x: number; y: number; z: number; yaw: number; pose: Pose; since: number; speed?: number; on?: { x: number; y: number; z: number; yaw: number; pitch: number; roll: number } }
 

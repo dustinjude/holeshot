@@ -155,14 +155,15 @@ LINE = np.array(
 )
 
 
-def crop(head, ears, eyes, middle, top, side, front=0.0, high=0.0, h=0.003, over=None):
+def crop(head, ears, eyes, middle, top, side, front=0.0, high=0.0, h=0.003, over=None, wave=0.05, bun=0.0, low=0.0, full=0.034, over_ears=0.0):
     """Hair cut short: a coat on the skull that is `top` metres thick on the crown and `side` over the ears, `front` more above the forehead, and that runs out to nothing along
-    the hairline and round the ears. `high` moves the hairline up over the forehead. `over` cuts it off, as under a cap. Returns points, faces, and how near each point is to
-    where the hair ends (1 is there)."""
+    the hairline and round the ears. `high` moves the hairline up over the forehead. `over` cuts it off, as under a cap. `wave` is how deep the locks are, `bun` the size of a knot
+    at the back, `low` how much further down the neck it goes, `full` how far from its edge it has its whole thickness, `over_ears` how much of the ears it covers (metres).
+    Returns points, faces, and how near each point is to where the hair ends (1 is there)."""
     a = np.arange(0, 181.0)
-    line = nd.gaussian_filter1d(np.interp(a, LINE[:, 0], LINE[:, 1]) + high * smooth(60, 30, a), 4, mode="nearest")
+    line = nd.gaussian_filter1d(np.interp(a, LINE[:, 0], LINE[:, 1]) + high * smooth(60, 30, a) - low * smooth(95, 130, a), 4, mode="nearest")
     slope = np.gradient(line, np.radians(1) * 0.085)
-    kd = cKDTree(ears)
+    kd = cKDTree(ears[ears[:, 1] < ears[:, 1].max() - over_ears])
 
     def inside(q):
         """how far a spot is from where the hair ends, negative outside"""
@@ -170,7 +171,7 @@ def crop(head, ears, eyes, middle, top, side, front=0.0, high=0.0, h=0.003, over
         r = (q[:, 1] - eyes[1] - np.interp(s, a, line)) / np.hypot(1, np.interp(s, a, slope))
         return np.minimum(r, kd.query(q)[0] - 0.005), s
 
-    lo, hi = np.array([middle - 0.16, eyes[1] - 0.11, -0.13]), np.array([middle + 0.17, eyes[1] + 0.17, 0.13])
+    lo, hi = np.array([middle - 0.19, eyes[1] - 0.14, -0.15]), np.array([middle + 0.17, eyes[1] + 0.19, 0.15])
     n = np.ceil((hi - lo) / h).astype(int) + 1
     g = np.stack(np.meshgrid(*[lo[k] + np.arange(n[k]) * h for k in range(3)], indexing="ij"), -1).reshape(-1, 3)
     r, s = inside(g)
@@ -180,10 +181,17 @@ def crop(head, ears, eyes, middle, top, side, front=0.0, high=0.0, h=0.003, over
     # locks that lie from the crown down, so that the outline is not that of a ball
     t = np.radians(s) * np.sign(g[:, 2])
     k = smooth(0.02, 0.07, np.hypot(g[:, 0] - middle, g[:, 2]))
-    long = long * (1 + k * (0.05 * np.sin(5 * t + 40 * y) + 0.05 * np.sin(11 * t + 1.7 + 25 * y)))
-    long = np.where(r > 0, long * smooth(0, 0.034, r) + 0.0012 * smooth(0, 0.004, r), np.maximum(-0.006, 0.8 * r))
+    long = long * (1 + k * wave * (np.sin(5 * t + 40 * y) + np.sin(11 * t + 1.7 + 25 * y) + (np.sin(17 * t - 70 * y) if wave > 0.08 else 0)))
+    long = np.where(r > 0, long * smooth(0, full, r) + 0.0012 * smooth(0, 0.004, r), np.maximum(-0.006, 0.8 * r))
     # beside the open spots where the ears are the skin seems to go on outwards: no hair grows there
     f = np.minimum(long - head.far(g), long + 0.008 - head.off(g))
+    if bun:
+        c = np.array([middle - 0.118, eyes[1] + 0.045, 0])
+        d = (g - c) * [1, 1.1, 0.95]
+        twist = 1 + 0.05 * np.sin(3 * np.arctan2(d[:, 1], d[:, 2]) + np.linalg.norm(d, axis=1) * 150)
+        b = bun * twist - np.linalg.norm(d, axis=1)
+        m = np.clip(0.5 + (f - b) / 0.016, 0, 1)
+        f = b + (f - b) * m + 0.008 * m * (1 - m)  # the two run into each other
     if over is not None:
         f = np.minimum(f, over(g))
     P, F = skin_of(nd.gaussian_filter(f.reshape(n), 0.6), lo, h)
@@ -284,6 +292,88 @@ def glasses(head, bare, eyes, ear):
         p = np.concatenate([c + [0, 0.0032, 0], c - [0, 0.0032, 0]])
         f = np.array([g for i in range(5) for g in ((i, i + 1, i + 7), (i, i + 7, i + 6))])
         parts.append((p, f if m > 0 else f[:, ::-1]))
+    return join(parts)
+
+
+def nearest_on(p, a, b, c):
+    """the spot of a triangle that is nearest to p: how far, and the shares of its three corners"""
+    best = (9.0, None)
+    u, v, w = b - a, c - a, p - a
+    g = np.array([[u @ u, u @ v], [u @ v, v @ v]])
+    if abs(np.linalg.det(g)) > 1e-16:
+        s, t = np.linalg.solve(g, [w @ u, w @ v])
+        if s >= 0 and t >= 0 and s + t <= 1:
+            return float(np.linalg.norm(w - s * u - t * v)), np.array([1 - s - t, s, t])
+    for i, (x, y) in enumerate(((a, b), (b, c), (c, a))):
+        e = y - x
+        t = np.clip((p - x) @ e / max(e @ e, 1e-12), 0, 1)
+        d = float(np.linalg.norm(p - x - t * e))
+        if d < best[0]:
+            k = np.zeros(3)
+            k[i], k[(i + 1) % 3] = 1 - t, t
+            best = (d, k)
+    return best
+
+
+def tube(line, r, sides=4, shut=False):
+    """a thin wire along a row of spots"""
+    n, line = len(line), np.asarray(line, float)
+    d = unit(np.roll(line, -1, 0) - np.roll(line, 1, 0)) if shut else unit(np.gradient(line, axis=0))
+    u = unit(np.cross(d, np.where(abs(d[:, 1:2]) > 0.9, [[1.0, 0, 0]], [[0, 1.0, 0]])))
+    w = np.cross(d, u)
+    a = np.arange(sides) * 2 * np.pi / sides
+    P = (line[:, None] + r * (np.cos(a)[None, :, None] * u[:, None] + np.sin(a)[None, :, None] * w[:, None])).reshape(-1, 3)
+    F = []
+    for i in range(n if shut else n - 1):
+        for j in range(sides):
+            p, q, s, t = i * sides + j, i * sides + (j + 1) % sides, (i + 1) % n * sides + j, (i + 1) % n * sides + (j + 1) % sides
+            F += [(p, q, t), (p, t, s)]
+    F = np.array(F)
+    if (np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]]) * (P[F].mean(1) - line[(F[:, 0] // sides)])).sum() < 0:
+        F = F[:, ::-1]
+    return P, F
+
+
+def hoop(lobe, r):
+    """an earring under the lobe: a ring that hangs along the head, or a drop if it is small"""
+    a = np.linspace(0, 2 * np.pi, 22 if r > 0.015 else 8, endpoint=False)
+    out = np.array([0, 0, np.sign(lobe[2])])
+    c = lobe + out * 0.004 - [0, r * 0.94, 0]
+    k = 1.0 if r > 0.015 else 0.62
+    return tube(c + np.stack([np.cos(a) * r * 0.94 * k, np.sin(a) * r, 0 * a], 1), 0.0014 if r > 0.015 else r * 0.45, 4 if r > 0.015 else 6, True)
+
+
+def wires(head, bare, balls, ear):
+    """glasses of thin wire: two rims as wide as the eye sockets, a bridge, and two arms to behind the ears"""
+    parts, a = [], np.linspace(0, 2 * np.pi, 22, endpoint=False)
+    rims = []
+    for b in balls:
+        m = np.sign(b[2])
+        c, s = np.cos(a), np.sin(a)
+        z = b[2] + m * 0.0035 + 0.0245 * np.sign(c) * abs(c) ** 0.85
+        y = b[1] - 0.0045 + 0.0185 * np.sign(s) * abs(s) ** 0.85 + 0.0015 * m * c * (s > 0)
+        x = np.full(len(a), b[0] + 0.05)
+        for _ in range(30):
+            x -= np.clip(head.far(np.stack([x, y, z], 1)) - 0.006, -0.01, 0.01)
+        flat = np.polyfit(abs(z), x, 1)  # a lens is flat, and the two of them bend a little round the face
+        x = np.polyval(flat, abs(z))
+        for _ in range(20):
+            x += max(0.0, 0.003 - head.far(np.stack([x, y, z], 1)).min()) * 0.5
+        rims.append((np.stack([x, y, z], 1), m))
+        parts.append(tube(rims[-1][0], 0.0008, 4, True))
+    near = [r[np.argmin(abs(r[:, 2]) + 0.3 * abs(r[:, 1] - r[:, 1].mean() - 0.004))] for r, _ in rims]
+    t = np.linspace(0, 1, 6)[:, None]
+    parts.append(tube(near[0] * (1 - t) + near[1] * t + [0.003, 0.004, 0] * (4 * t * (1 - t)), 0.0009))
+    for r, m in rims:
+        p = r[np.argmax(abs(r[:, 2]) + 0.6 * (r[:, 1] - r[:, 1].mean()))]
+        t = np.linspace(0, 1, 8)
+        x, y = p[0] + (ear[0] + 0.006 - p[0]) * t, p[1] + (ear[1] + 0.004 - p[1]) * t
+        w = np.full(len(t), m * 0.12)
+        for _ in range(60):
+            w -= m * np.clip(bare.far(np.stack([x, y, w], 1)) - 0.003, -0.002, 0.002)
+        w[0] = p[2]
+        w[1:] = np.maximum(abs(w[1:]), abs(p[2]) + 0.001) * m
+        parts.append(tube(np.stack([x, y, w], 1), 0.0011))
     return join(parts)
 
 

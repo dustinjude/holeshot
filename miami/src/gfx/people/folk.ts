@@ -42,10 +42,11 @@ const HANDED = `
 centroid varying vec4 vCol,vWhat,vRest; flat varying vec4 vPrint,vMore; flat varying vec3 vSkin; flat varying float vLamp;`;
 
 // In `color`: which of KINDS it is, how much open sky it sees, and a mask (shoes with a light sole, the edge of the hair, the armpits of a shirt).
-const material = (rows: THREE.DataTexture, cloth: THREE.Texture) =>
-  dress(new THREE.MeshStandardMaterial({ metalness: 0, side: THREE.DoubleSide }), function folk(s) {
+const material = (rows: THREE.DataTexture, cloth: THREE.Texture, cast: THREE.Texture) =>
+  dress(new THREE.MeshStandardMaterial({ metalness: 0, side: THREE.DoubleSide, alphaToCoverage: true }), function folk(s) {
     s.uniforms.tFolk = { value: rows };
     s.uniforms.tCloth = { value: cloth };
+    s.uniforms.tCast = { value: cast };
     s.vertexShader = s.vertexShader
       .replace('#include <normal_pars_vertex>', inside(THREE.ShaderChunk.normal_pars_vertex))
       .replace('#include <common>', `${READ}\nattribute vec4 color;${HANDED}`)
@@ -54,13 +55,13 @@ const material = (rows: THREE.DataTexture, cloth: THREE.Texture) =>
       .replace(
         '#include <begin_vertex>',
         `${MOVE}
-{ float kind=floor(color.r*255./32.+.5); vCol=folkAt(${COLOURS}+int(kind)); vWhat=vec4(kind,color.g,color.b,uv.x); vRest=vec4(position,uv.y);
+{ float kind=floor(color.r*255./32.+.5); vCol=folkAt(${COLOURS}+int(kind)); vWhat=vec4(kind,color.g,color.b,uv.x+(color.a<.5?2.:0.)); vRest=vec4(position,uv.y);
 vPrint=folkAt(${COLOURS + KINDS.length}); vMore=folkAt(${COLOURS + KINDS.length + 1}); vSkin=folkAt(${COLOURS}).rgb; vLamp=folkAt(${COLOURS + KINDS.length + 2}).x;
 if(kind==6.&&vMore.z<.5) transformed=vec3(0.); }`,
       );
     s.fragmentShader = s.fragmentShader
       .replace('#include <normal_pars_fragment>', inside(THREE.ShaderChunk.normal_pars_fragment))
-      .replace('#include <common>', `#include <common>\nuniform sampler2D tCloth;${HANDED}\nfloat kKind,kSky,kRough,kStrand,kFlesh,kInside,kDeep; vec2 kSlope;`)
+      .replace('#include <common>', `#include <common>\nuniform sampler2D tCloth,tCast;${HANDED}\nfloat kKind,kSky,kRough,kStrand,kFlesh,kInside,kDeep; vec2 kSlope;`)
       .replace('#include <color_fragment>', CLOTH)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=kRough;')
       .replace('#include <normal_fragment_maps>', RELIEF)
@@ -70,25 +71,32 @@ if(kind==6.&&vMore.z<.5) transformed=vec3(0.); }`,
 // vPrint: the second colour and what is printed in it (1 stripes, 2 flowers). vMore: how large, whether trousers or skirt are of the same cloth, sunglasses, how wet.
 // vLamp: light from the lamps of a boat.
 // The picture of cloth and faces (tools/people/cloth.py): red and blue are slopes, green is light and dark.
+// The four people of the story have a picture of their own (tools/people/cast.py), for whatever has its place in the picture two to the right: faces, eyes and hair are colour there.
 // What is seen from behind is the inside of a sleeve or a skirt, and darker. At the edge of a shape, or in a sliver of a triangle, it is only a dot of the far side that peeps
 // through, and that has to look like its neighbours: so the slope is never turned round, and only what faces well away counts as inside.
 const CLOTH = /* glsl */ `
 kInside=gl_FrontFacing?0.:smoothstep(.35,.75,-dot(normalize(vNormal),normalize(vViewPosition)));
 kKind=floor(vWhat.x+.5); kSky=vWhat.y*mix(1.,.25,kInside); kRough=vCol.a; kStrand=0.; kFlesh=float(kKind==0.); vec3 col=vCol.rgb;
-vec2 at=vec2(vWhat.w,vRest.w); vec3 tx=texture2D(tCloth,at).rgb; kSlope=(tx.rb-.502)*2.5; kDeep=min(1.,tx.g*1.992); kDeep*=kDeep*kDeep;
+vec2 at=vec2(vWhat.w,vRest.w); vec3 tx=texture2D(tCloth,at).rgb; bool own=vWhat.w>1.5,face=own&&kKind<2.||own&&kKind==7.;
+if(own){ tx=texture2D(tCast,at-vec2(2.,0.)).rgb; if(face){ col=tx*(tx*(tx*.305306011+.682171111)+.012522878); tx=vec3(.502); } }
+kSlope=(tx.rb-.502)*2.5; kDeep=min(1.,tx.g*1.992); kDeep*=kDeep*kDeep;
 if(vPrint.a>.5&&(kKind==2.||(kKind==3.&&vMore.y>.5))){
   float k; vec2 q=vPrint.a<1.5?vRest.zy/vMore.x:at*vec2(6.,3.)/vMore.x; float w=max(fwidth(q.y),1e-4); // a tile of the picture holds about 1.5 m of cloth
   if(vPrint.a<1.5){ float s=abs(fract(q.y)-.5)*2.; k=mix(smoothstep(.5-w,.5+w,s),.5,smoothstep(.35,.8,w)); }
   else { w+=fwidth(q.x); vec2 i=floor(q),h=hash22(i),f=fract(q)-.5-(h-.5)*.42; float a=atan(f.y,f.x)+h.y*6.28,r=length(f);
     k=1.-smoothstep(-w,w,r-(.25+.09*cos(5.*a))*(.7+.5*h.x)); k*=1.-.6*smoothstep(.09+w,.05-w,r); k=mix(k,.26,smoothstep(.4,1.,w)); }
   col=mix(col,vPrint.rgb,k); }
-if(kKind==1.){
+float cover=1.;
+if(face&&kKind==1.){
+  kStrand=min(1.,dot(col,vec3(1.5))); vec2 way=(at-vec2(2.,0.))*vec2(2600.,90.); float n=.6*noise2(way)+.4*noise2(way*vec2(.37,.6)+50.); // single hairs, along the strands of the picture
+  float w=length(fwidth(way.x)); n=mix(n,.5,smoothstep(.6,2.,w)); cover=smoothstep(.95,.60,vWhat.z-(.5-n)*.9); if(cover<.04) discard; }
+else if(kKind==1.){
   // strands run down and back from the crown, with coarser locks among them; where the hair runs out the skin shows between them
   vec2 way=normalize(vec2(vRest.x+.02,vRest.z)+1e-5); float f=1.-smoothstep(.25,.9,length(fwidth(way))*34.),y=vRest.y;
   float s=mix(.5,.65*noise2(way*34.+vec2(0.,y*6.)+80.)+.35*noise2(way*83.+vec2(y*9.,0.)+190.),f),l=noise2(way*9.+vec2(y*16.,0.)+20.);
   float bare=smoothstep(.75,1.,vWhat.z); kStrand=s; kFlesh=smoothstep(.45,.85,vWhat.z+(s-.5)*.7*(1.-bare));
   col=mix(col*(.35+.75*s+.55*l),vSkin*mix(.7,1.,bare),kFlesh); }
-else if(kKind==7.){ float r=length(at-.5)/.45,w=fwidth(r); col=mix(vec3(.5,.46,.42),mix(col,vec3(.004),smoothstep(.2+w,.2-w,r)),smoothstep(.5+w,.5-w,r)); }
+else if(kKind==7.&&!face){ float r=length(at-.5)/.45,w=fwidth(r); col=mix(vec3(.5,.46,.42),mix(col,vec3(.004),smoothstep(.2+w,.2-w,r)),smoothstep(.5+w,.5-w,r)); }
 else {
   if(kKind==2.) kSlope*=1.-vWhat.z; // in the armpits the picture of folds is squashed
   // wear and folds show less on light cloth; the light sole of a sneaker is plain rubber
@@ -97,7 +105,7 @@ else {
   float tone=tx.g*1.992,white=kKind==0.?smoothstep(1.5,1.7,tone):0.; // from some way off the eyes are in the picture, and tones above 1.5 are their whites
   col=mix(mix(col,vec3(.55),sole)*tone,vec3(.5,.46,.42)*(tone-1.)*1.1,white); }
 col*=1.-vMore.w*(kKind==0.?.06:kKind<4.?.45:.2); kRough=mix(kRough,kKind==0.?.42:.38,vMore.w);
-diffuseColor=vec4(col*(.55+.45*kSky),1.);`;
+diffuseColor=vec4(col*(.55+.45*kSky),cover);`;
 // Folds and seams tip the surface along the way their picture runs over the body.
 const RELIEF = /* glsl */ `
 if(!gl_FrontFacing) normal=-normal;
@@ -171,7 +179,8 @@ export class Folk {
   }
 
   async load() {
-    const [{ shapes: all, extras }, cloth] = await Promise.all([shapes('people/folk.glb'), tex('people/folk.webp', { data: true, flip: false, aniso: 4 })]),
+    const pic = (n: string) => tex(`people/${n}.webp`, { data: true, flip: false, aniso: 4 });
+    const [{ shapes: all, extras }, cloth, cast] = await Promise.all([shapes('people/folk.glb'), pic('folk'), pic('cast')]),
       names = Object.keys(extras.bodies as object);
     const batch = (list: THREE.BufferGeometry[], m: THREE.Material) => {
       let v = 0,
@@ -187,7 +196,7 @@ export class Folk {
     };
     this.batch = batch(
       names.flatMap((n) => LEVELS.map((l) => all[`${n}-${l}`])),
-      material(this.rows, cloth),
+      material(this.rows, cloth, cast),
     );
     this.shade = batch(
       names.map((n) => all[n + '-shade']),

@@ -13,7 +13,7 @@ import { Folk, MOST } from './people/folk.ts';
 import { type Around, Life } from './people/life.ts';
 import { dressed, type Dress, pick } from './people/looks.ts';
 
-const DOES = ['stand', 'wave', 'cheer', 'sit', 'work', 'swim'] as const;
+const DOES = ['stand', 'wave', 'cheer', 'sit', 'work', 'steer', 'swim'] as const;
 const NEAR = 5.2,
   MID = 15, // metres from the eye at which somebody becomes simpler, on a lens as wide as the one behind the ski
   CLOSE = 4, // so many at most are drawn with every fold at once
@@ -154,7 +154,7 @@ export function makePeople(): Part {
       turn = p.on ? p.on.yaw : 0;
     round.him = Math.atan2(dz, dx) - turn;
     round.far = Math.hypot(dx, dz);
-    round.high = 1.35 - P.y;
+    round.high = Math.max(1.35, v.cam.position.y - 0.1) - P.y; // close by he looks into the eye of whoever sees him, which stands a little over the player's
     round.fast = were.fast;
     round.yaw = p.yaw;
     round.speed = p.pose === 'walk' ? o.speed : 0;
@@ -167,7 +167,7 @@ export function makePeople(): Part {
     folk.bones(o.row, o.life);
     // On a dock or a lawn he stands in the light of its lamps.
     o.lamp = ease(o.lamp, (p.on as Partial<Boat> | undefined)?.lit ? U.uNight.value : !p.on && !water ? U.uNight.value * .6 : 0, 9, dt);
-    folk.state(o.row, o.wet, o.dress.glasses && !night && !water, o.lamp * LAMP);
+    folk.state(o.row, o.wet, o.dress.glasses && (o.dress.wire || (!night && !water)), o.lamp * LAMP);
     const k = o.dress.tall;
     B.compose(P.set(px, y, pz), Q.setFromAxisAngle(Y, -o.life.yaw), S.setScalar(k));
     o.m.multiplyMatrices(A, B);

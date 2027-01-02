@@ -242,7 +242,7 @@ def shallow(P, F, met):
 
 def build(name, spec, W0, out):
     global BONES
-    V = mh.shaped(**spec["shape"], more=mood(name))
+    V = mh.shaped(**spec["shape"], more=likeness(out) if "like" in spec else mood(name))
     P0, T0, F0, FT0, G0 = mh.base()
     names, W = W0
     k = spec["tall"] / ((V[G_body()].max(0) - V[G_body()].min(0))[1] * 0.1)
@@ -267,6 +267,10 @@ def build(name, spec, W0, out):
         of = lambda side: w[:, [i for i, n in enumerate(names) if n.startswith(side) and ("Arm" in n or "Hand" in n)]].sum(1)
         arms = of("Left") + of("Right")
         kind = kinds(g, Q, J, k, c.get("kind"))
+        if "inner" in c:  # the shirt under the jacket has a colour of its own: of the two small pieces of the top it is the one that goes down to the belt
+            small = {l: [i for i, f in enumerate(F) if L[f[0]] == l] for l in np.unique([L[f[0]] for f, q in zip(F, kind) if q == 2])}
+            small = {l: fs for l, fs in small.items() if len(fs) < 600}
+            kind[small[min(small, key=lambda l: Q[[v for i in small[l] for v in F[i]], 1].min())]] = c["inner"]
         mask = np.zeros(len(V), bool)
         mask[g.hide] = True
         drop = np.isin(kind, [q for q in range(10) if "only" in c and q != c["only"]] + [8])
@@ -369,7 +373,18 @@ def build(name, spec, W0, out):
     if spec.get("cap"):
         P, f = form.cap(head, brow, nape, brow[0] - (brow[0] + nape[0]) / 2)
         extra("cap", P, f, 5, only(P, "Head"))
-    if spec.get("glasses", True) and not spec.get("cap"):
+    if spec.get("hoops"):  # earrings: rings that hang from the lobes, drops where the number is small
+        for s in "lr":
+            i, _ = mh.target(f"ears/{s}-ear-lobe-incr")
+            lobe = where[i[np.argsort(where[i, 1])[:6]]].mean(0)
+            P, f = form.hoop(lobe, spec["hoops"])
+            extra("hoop-" + s, P, f, 6 if spec["glasses"] else 5, only(P, "Head"))
+    if spec.get("glasses") == "wire":
+        ear = skull[np.argmax(abs(skull[:, 2]) - 9 * (skull[:, 1] < eyes[1] - 0.03))]
+        balls = [where[np.unique(np.concatenate([F0[i] for i, g in enumerate(G0) if g == s]))] for s in ("helper-l-eye", "helper-r-eye")]
+        P, f = form.wires(head, bare, [(b.max(0) + b.min(0)) / 2 for b in balls], np.array([ear[0], eyes[1], ear[2]]))
+        extra("glasses", P, f, 6, only(P, "Head"))
+    elif spec.get("glasses", True) and not spec.get("cap"):
         ear = skull[np.argmax(abs(skull[:, 2]) - 9 * (skull[:, 1] < eyes[1] - 0.03))]
         P, f = form.glasses(head, bare, eyes, np.array([ear[0], eyes[1], ear[2]]))
         extra("glasses", P, f, 6, only(P, "Head"))
@@ -399,6 +414,11 @@ def build(name, spec, W0, out):
             hand[s + n] = (H @ q)[:3]
     np.savez(out + ".npz", parts=np.array(res, object), knuckles=np.array([hand[s + n] for s in ("Left", "Right") for n in ("Middle1", "Middle2", "Thumb1")]))
     return res
+
+
+def likeness(out):
+    """the shape controls that likeness.py has found for a portrait"""
+    return [(n, float(w)) for n, w in np.load(out + "-like.npz", allow_pickle=True)["more"]]
 
 
 def covered(P, faces, parts):

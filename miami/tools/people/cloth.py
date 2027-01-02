@@ -34,7 +34,8 @@ def shrink(a, n):
     return a[: k * n, : k * n].reshape(n, k, n, k, *a.shape[2:]).mean((1, 3))
 
 
-def load(path, n=N, linear=False):
+def load(path, n=None, linear=False):
+    n = n or N
     a = np.asarray(Image.open(path).convert("RGB"), np.float32) / 255
     if linear:
         a = a**2.2

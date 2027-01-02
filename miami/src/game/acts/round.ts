@@ -296,7 +296,7 @@ export class Round extends Act {
     if (p?.on && T < 1.3) { const k = smooth(.6, 1.2, T); p.x = HELM.x - .5 * (1 - k); p.z = HELM.z + .85 * (1 - k); }
     if (this.roar && T > 1.3) {
       this.roar.stop(); this.roar = null;
-      if (p) { p.x = HELM.x; p.z = HELM.z; p.yaw = 0; b.sim.pose(p, 'work'); }
+      if (p) { p.x = HELM.x; p.z = HELM.z; p.yaw = 0; b.sim.pose(p, 'steer'); }
       // It runs on for a little, straightens up and settles.
       h.go = h.b.yaw + .25; h.rail = null; h.want = 0; h.stop = 1.7;
     }

@@ -1,6 +1,7 @@
 // What people have on. The shapes come from public/people/folk.glb (tools/people/people.py says which body wears what); here they get their colours.
 // A crowd is dealt out like cards: the body that is seen least so far comes next, so that no two of the same stand side by side while others are left.
 import * as THREE from 'three';
+import CAST from './cast.json' with { type: 'json' };
 
 /** The things a body is made of, in the order the file numbers them. */
 export const KINDS = ['skin', 'hair', 'top', 'trousers', 'shoes', 'cap', 'glasses', 'eyes'] as const;
@@ -14,6 +15,7 @@ export interface Dress {
   size: number; // of the print, metres
   all: boolean; // a dress: skirt and top are one piece of cloth
   glasses: boolean;
+  wire?: boolean; // glasses to see with, which stay on
   tall: number; // a little more or less than the body was made
 }
 
@@ -96,17 +98,22 @@ function patrol(seed: number): Dress {
   return d;
 }
 
-/** Four people of the story have not been cast yet. Until they are, plain people stand in for them, always the same ones, who say nothing about what they will look like. */
-const STAND_IN: Record<string, () => Dress> = {
-  kesia: () => plain('h2', 0.5, HAIR[1], STONE[0], '#3a4250', '#2a211b'),
-  philomene: () => plain('h2', 0.5, HAIR[1], STONE[1], '#2d3138', '#2a211b'),
-  linwood: () => patrol(0.5),
-  renan: () => plain('m1', 0.5, HAIR[1], '#c9c5bb', '#46505c', '#c9bfae'),
-};
+/** The four people of the story, with the faces Dustin picked. Their heads and the picture of their faces come from tools/people (likeness.py, cast.py), which reads the same colours. */
+function cast(name: keyof typeof CAST): Dress {
+  const c = CAST[name],
+    d = plain(name, 0, c.hair, c.top, c.trousers, c.shoes),
+    wire = name === 'philomene'; // her glasses and earrings are gold, and what the others have a cap for is the blouse under her cardigan
+  d.colours[0] = set(c.skin);
+  d.colours[5] = set(wire ? c.inner : c.gold);
+  d.colours[6] = set(c.gold);
+  d.rough[5] = wire ? ROUGH[2] : 0.3;
+  d.rough[6] = 0.3;
+  d.glasses = d.wire = wire;
+  return d;
+}
 
 export function dressed(look: string, seed: number, least: (of: string[]) => string): Dress {
-  const named = STAND_IN[look];
-  if (named) return named();
+  if (look in CAST) return cast(look as keyof typeof CAST);
   if (look === 'worker') return worker(seed);
   if (look === 'patrol') return patrol(seed);
   return guest(seed, least);

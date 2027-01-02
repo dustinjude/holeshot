@@ -8,17 +8,17 @@ type Place = [x: number, y: number, z: number, yaw: number, pose: Pose];
 const LEFT = -Math.PI / 2, RIGHT = Math.PI / 2, BACK = Math.PI;
 /** The same places as the still crews have. Whoever steers comes first. */
 const PLACES: Record<string, Place[]> = {
-  tender: [[-.62, .34, 0, 0, 'work']],
-  console: [[-.76, .42, 0, 0, 'work'], [1.12, 1.03, .26, .15, 'sit'], [-1.75, .42, .8, .3, 'stand']],
-  patrol: [[.14, .40, .42, 0, 'work'], [-2.0, .40, .55, .15, 'stand']],
-  grey: [[0, .40, 0, 0, 'work']],
-  tow: [[-1.62, .58, 0, 0, 'work']],
+  tender: [[-.62, .34, 0, 0, 'steer']],
+  console: [[-.76, .42, 0, 0, 'steer'], [1.12, 1.03, .26, .15, 'sit'], [-1.75, .42, .8, .3, 'stand']],
+  patrol: [[.14, .40, .42, 0, 'steer'], [-2.0, .40, .55, .15, 'stand']],
+  grey: [[0, .40, 0, 0, 'steer']],
+  tow: [[-1.62, .58, 0, 0, 'steer']],
   pontoon: [[-1.0, 1.27, .72, 0, 'sit'], [1.75, 1.13, .84, LEFT, 'sit'], [2.7, 1.13, -.84, RIGHT, 'sit'], [1.2, 1.13, -.84, RIGHT, 'sit'], [-2.5, 1.13, -.84, RIGHT, 'sit']],
-  sail: [[-5.5, .57, .1, 0, 'work'], [-4.1, .97, .95, LEFT, 'sit']],
-  cruiser: [[.14, 1.38, .55, 0, 'work'], [-6.75, 1.57, .55, 0, 'sit'], [-6.75, 1.57, -.45, .1, 'sit'], [-5.0, 1.02, .95, 2.6, 'stand']],
-  fisher: [[-1.7, 3.76, 0, 0, 'work'], [-7.9, .84, 1.4, BACK - .4, 'stand'], [-6.72, 1.4, 0, BACK, 'sit']],
+  sail: [[-5.5, .57, .1, 0, 'steer'], [-4.1, .97, .95, LEFT, 'sit']],
+  cruiser: [[.14, 1.38, .55, 0, 'steer'], [-6.75, 1.57, .55, 0, 'sit'], [-6.75, 1.57, -.45, .1, 'sit'], [-5.0, 1.02, .95, 2.6, 'stand']],
+  fisher: [[-1.7, 3.76, 0, 0, 'steer'], [-7.9, .84, 1.4, BACK - .4, 'stand'], [-6.72, 1.4, 0, BACK, 'sit']],
 };
-const LOOK: Record<string, string> = { patrol: 'patrol', grey: 'linwood', tow: 'worker' };
+const LOOK: Record<string, string> = { patrol: 'patrol', grey: 'linwood', tow: 'philomene' };
 
 const COME = 60, GO = 70;                      // metres from the eye at which bodies take over from the still crew, and at which they leave again
 const WAVES = 26;                              // this near, somebody on every other boat waves to him once
